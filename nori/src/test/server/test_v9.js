@@ -55,7 +55,7 @@ ok(sf.ok&&sf.done&&sf.add===1&&sf.head.includes('남기는 방'),'파일 「남�
 ok(sf.notes.some(x=>/uriyagi/.test(x.msg)),'틀린 방 주소 알림');
 ok(post(C,{fn:'info',args:[],c:c1}).res.room===ROOM2&&post(C,{fn:'info',args:[],c:c2}).res.room===ROOM,'가게 방 · 틀린 건 기본 방');
 const c3=JSON.parse(m.props.SHOPS)[2]; ok(post(C,{fn:'info',args:[],c:c3}).res.room===ROOM2,'새 가게도 방');
-const dl=post(C,{fn:'shopsDl',args:['999999']}).res; ok(dl.head.slice(-3).join()==='무료/유료,남기는 방,손님 주소'&&dl.rows[0][10]===ROOM2&&dl.rows[0][7]!==undefined,'내려받기 「남기는 방」 · 메모 자리 그대로');
+const dl=post(C,{fn:'shopsDl',args:['999999']}).res; ok(dl.head.slice(9,11).join()==='무료/유료,남기는 방'&&dl.rows[0][10]===ROOM2&&dl.rows[0][7]!==undefined,'내려받기 「남기는 방」 · 메모 자리 그대로');
 sf=post(C,{fn:'shopFile',args:['999999',[['가게 번호','남기는 방'],[c1,ROOM]],true,false]}).res; ok(sf.diff===1&&sf.diffs[0].col==='남기는 방','다른 방은 켤 때만(미리 보기 다름 1)');
 
 // 3 무료 하루 한 건 · 선물
@@ -158,5 +158,24 @@ m.props.NORI_FREE_DAY='';
   q.clearCache(); ok(post(q.ctx,{fn:'list',args:[adm],c}).res.ok===true,'10분 지나면(캐시 비면) 다시 됨');
   ok(post(q.ctx,{fn:'shopFile',args:['999999',[]]}).res.msg&&!q.cache['pinx_base'],'파일 내용 틀림은 번호 틀림으로 세지 않음');
   post(q.ctx,{fn:'shopFile',args:['1',[['상호'],['a']]]}); ok(q.cache['pinx_base']==='1','파일 올리기 번호 틀림은 셈'); }
+// 8 유료 기간 · 가게 명함 · 우리 가게 숫자 (261129)
+{ const q=mk(BASE), Q=q.ctx; Q.setup(); Q.addShop(); Q.addShop(); const [a,b]=JSON.parse(q.props.SHOPS), d=Q.kday_, now=Date.now();
+  let r=post(Q,{fn:'shopFile',args:['999999',[['가게 번호','무료/유료','유료 끝나는 날','가게 명함'],[a,'유료',d(now+10*864e5),'C1005'],[b,'유료',d(now-864e5),'https://uriyagi.kr/card/C-1003/'],['','유료','내일','아무']],false,false,'req00009','x.csv']}).res;
+  ok(r.done&&r.notes.some(x=>/끝나는 날/.test(x.msg))&&r.notes.some(x=>/명함 번호/.test(x.msg)),'파일: 끝나는 날 · 명함 칸 읽고 틀린 값 알림');
+  let ia=post(Q,{fn:'info',args:[],c:a}).res, ib=post(Q,{fn:'info',args:[],c:b}).res;
+  ok(ia.plan==='paid'&&ia.left===10&&ia.ended===false&&ia.card==='https://uriyagi.kr/card/C-1005/','유료 10일 남음 · 명함 C1005 → C-1005 주소');
+  ok(ib.plan==='free'&&ib.ended===true&&ib.card==='https://uriyagi.kr/card/C-1003/','끝나는 날 지나면 유료 멈춤 · ended 안내 · 명함 주소에서 번호만');
+  const put=(id,dev,c)=>post(Q,{fn:'put',args:[{id:'r'+id,t:Date.now(),name:'김',win:true,code:'AB12',dev}],c});
+  ok(put('3000000001','dend00001',b).ok&&put('3000000002','dend00001',b).err==='limit','끝난 가게 손님은 무료 하루 한 건으로 돌아감(놀이는 그대로)');
+  ok(put('3000000003','dend00002',a).ok&&put('3000000004','dend00002',a).ok,'기간 안 유료 가게는 세지 않음');
+  const i0=post(Q,{fn:'info',args:[]}).res; ok(i0.plan==='free'&&i0.until===''&&i0.ended===false&&i0.card==='','기본 가게 무료 · 명함 없음');
+  q.props.BASE_PLAN='paid'; q.props.BASE_CARD='C-1001'; ok(post(Q,{fn:'info',args:[]}).res.plan==='paid'&&post(Q,{fn:'info',args:[]}).res.card.endsWith('C-1001/'),'기본 가게 BASE_PLAN · BASE_CARD');
+  const dl=post(Q,{fn:'shopsDl',args:['999999']}).res; ok(dl.head.slice(-3).join()==='가게 명함,유료 끝나는 날,손님 주소','내려받기 두 칸 더함');
+  // 우리 가게 숫자
+  const adm=JSON.parse(q.props['SHOP_'+a]).admin, pl=(o)=>post(Q,{fn:'play',args:[Object.assign({v:'v',t:Date.now(),g:'gl',o:'win',vs:'cpu',sc:'1:0',dev:'dsum00001'},o)],c:a});
+  pl({}); pl({o:'lose'}); pl({g:'bc'}); pl({vs:'two'});
+  const st=post(Q,{fn:'stats',args:[adm,7],c:a}).res;
+  ok(st.ok&&st.sum.n===3&&st.sum.win===2&&st.sum.rate===67&&st.days[d(now)]===3&&st.plan.plan==='paid','숫자: 사장님과 한 판 3 · 이김 2 · 67% · 오늘 3 · 등급');
+  ok(post(Q,{fn:'stats',args:['000000',7],c:a}).res.ok===false,'숫자는 관리자 번호로만'); }
 console.log(n-f+'/'+n+' 통과');
 process.exit(f?1:0);
