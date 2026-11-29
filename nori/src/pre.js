@@ -151,7 +151,7 @@ window.NA=(function(){
   var AC=null; function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; }
   function tone(f,dur,vol){ var c=ac(); if(!c) return; var t=c.currentTime, g=c.createGain(), o=c.createOscillator(); g.gain.setValueAtTime(vol||.5,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.type='triangle'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.6,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur); }
   function beat(){ return; if(!OPT.voice) return; tone(196,.2,.55); tone(98,.22,.5); }
-  function speak(t){ if(!OPT.voice||!window.speechSynthesis) return; try{ var u=new SpeechSynthesisUtterance(String(t).replace(/[!·]/g,'')); u.lang='ko-KR'; u.pitch=.2; u.rate=1.15; var v=speechSynthesis.getVoices().filter(function(x){ return /ko/i.test(x.lang); }); if(v.length) u.voice=v[0]; speechSynthesis.speak(u); }catch(e){} }
+  function speak(t){ if(!OPT.voice||!window.speechSynthesis) return; try{ var u=new SpeechSynthesisUtterance(String(t).replace(/[!·]/g,'')); u.lang='ko-KR'; u.pitch=.2; u.rate=1.15; u.volume=.7; var v=speechSynthesis.getVoices().filter(function(x){ return /ko/i.test(x.lang); }); if(v.length) u.voice=v[0]; speechSynthesis.speak(u); }catch(e){} }
   function vib(p){ if(!OPT.sfx) return; try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
   /* 말 알아듣기: re 의 몇째 묶음이 맞았는지 → map */
   function mic(re,map,cb,interim){ if(!SR){ cb(null); return; } var rec, fin=false, to=0; function end(k){ if(fin) return; fin=true; clearTimeout(to); try{ rec.abort(); }catch(e){} cb(k); }

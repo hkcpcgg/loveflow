@@ -1,4 +1,5 @@
-/* 그때 그 놀이 · 소리 묶음 v1 (261121) — 녹음 파일 없이 폰에서 바로 만들어 내는 소리(저작권 걱정 없음).
+/* 그때 그 놀이 · 소리 묶음 v2 (261129 · 상품 공사 소통 60번 · 대표 261129 11:07 「날카로운 소리는 빼고」) — 전체 크기 0.85 를 0.5 로 · 3200Hz 위를 걸러 쨍한 끝을 무디게 · 유리구슬 · 땡그랑 · 이김 · 알 딱 소리를 한 옥타브 낮춤. 놀이 고유 소리(탁 · 팍 · 퐁)는 그대로.
+   (이전) 소리 묶음 v1 (261121) — 녹음 파일 없이 폰에서 바로 만들어 내는 소리(저작권 걱정 없음).
    stone 바둑돌 「탁」 · clack 알끼리 「딱」 · flick 손가락 튕김 · fall 판 밖으로 · slap 딱지 「팍」 · flip 딱지 뒤집힘
    glass 유리구슬 「팅」 · pong 투호 「퐁」 · dart 다트 「툭」 · putt 퍼팅 「톡」 · cup 컵 「딸그락」 · ding 컵 「땡그랑」 · thud 턱 「퉁」 · bow 활시위 · target 과녁 「딱」 · miss 빗나감 · win 이김 · lose 짐. 첫 손대기 뒤에 소리가 납니다(폰 규칙). */
 var SND=(function(){
@@ -7,7 +8,7 @@ var SND=(function(){
   function ac(){
     if(!on){ return null; }
     if(!ctx){ var A=window.AudioContext||window.webkitAudioContext; if(!A){ return null; }
-      ctx=new A(); master=ctx.createGain(); master.gain.value=.85; master.connect(ctx.destination);
+      ctx=new A(); master=ctx.createGain(); master.gain.value=.5; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200; lp.Q.value=.5; master.connect(lp); lp.connect(ctx.destination);
       nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate); var d=nb.getChannelData(0); for(var i=0;i<d.length;i++){ d[i]=Math.random()*2-1; } }
     if(ctx.state==='suspended'){ ctx.resume(); }
     return ctx;
@@ -28,7 +29,7 @@ var SND=(function(){
     /* 좋은 비자나무 판에 바둑돌 — 높고 맑은 「탁」 + 판 울림 */
     stone:go(function(t,v){ burst(t,.045,3400,1.4,.9*v); tone(t,1180,.11,.32*v,'sine'); tone(t,2360,.05,.12*v,'triangle'); burst(t,.07,380,.7,.28*v,'lowpass'); }),
     /* 알끼리 부딪힘 — 짧고 단단한 「딱」 */
-    clack:go(function(t,v){ tone(t,3700,.035,.38*v,'triangle'); tone(t,5300,.022,.18*v,'sine'); burst(t,.025,4600,3,.35*v); }),
+    clack:go(function(t,v){ tone(t,1850,.035,.34*v,'triangle'); tone(t,2650,.022,.14*v,'sine'); burst(t,.025,2300,3,.3*v); }),
     /* 손가락으로 알 튕기기 */
     flick:go(function(t,v){ burst(t,.03,2200,2,.45*v); tone(t,1700,.025,.12*v,'triangle'); }),
     /* 판 밖으로 떨어짐 — 툭 */
@@ -38,7 +39,7 @@ var SND=(function(){
     /* 딱지 뒤집힘 — 휙 */
     flip:go(function(t,v){ burst(t,.16,600,1.2,.22*v,'bandpass',2400); }),
     /* 유리구슬 — 맑은 「팅」 */
-    glass:go(function(t,v){ tone(t,2900,.45,.18*v,'sine'); tone(t,4370,.28,.1*v,'sine'); tone(t,6650,.16,.06*v,'sine'); burst(t,.02,7000,2,.2*v); }),
+    glass:go(function(t,v){ tone(t,1450,.45,.16*v,'sine'); tone(t,2185,.28,.08*v,'sine'); tone(t,3325,.16,.04*v,'sine'); burst(t,.02,3500,2,.14*v); }),
     /* 투호 화살이 놋쇠 병에 쏙 — 퐁 */
     pong:go(function(t,v){ tone(t,640,.28,.3*v,'sine',430); tone(t,1290,.14,.1*v,'sine'); tone(t,1870,.6,.045*v,'sine'); burst(t,.03,1500,2,.22*v); }),
     /* 다트가 나무 원판에 꽂힘 — 툭 */
@@ -56,8 +57,8 @@ var SND=(function(){
     /* 화살 빗나감 — 쉭 */
     miss:go(function(t,v){ burst(t,.28,3000,.8,.18*v,'bandpass',900); }),
     /* 골프 컵에 쏙 — 쇠 컵 「땡그랑」 (맑게 울리고 작게 튕김) */
-    ding:go(function(t,v){ tone(t,2093,.55,.26*v,'sine'); tone(t,3140,.38,.14*v,'sine'); tone(t,4710,.22,.08*v,'sine'); tone(t,1046,.3,.08*v,'triangle'); burst(t,.015,6000,2,.25*v); }),
-    win:go(function(t,v){ [784,880,1047,1175,1568].forEach(function(f,i){ tone(t+i*.09,f,.22,.2*v,'triangle'); }); }),
+    ding:go(function(t,v){ tone(t,1046,.55,.22*v,'sine'); tone(t,1570,.38,.1*v,'sine'); tone(t,2355,.22,.05*v,'sine'); tone(t,523,.3,.08*v,'triangle'); burst(t,.015,3000,2,.15*v); }),
+    win:go(function(t,v){ [392,440,523,587,784].forEach(function(f,i){ tone(t+i*.09,f,.22,.2*v,'triangle'); }); }),
     lose:go(function(t,v){ tone(t,392,.22,.2*v,'triangle'); tone(t+.2,330,.35,.2*v,'triangle',300); })
   };
   /* 부딪힘처럼 한꺼번에 많이 나는 소리는 잠깐 사이를 둠 */

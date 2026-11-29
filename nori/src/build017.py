@@ -1,5 +1,9 @@
 import re, base64
 m=open('그때그놀이-016_메인화면7차_오목·알까기·소리_261121.html',encoding='utf-8').read()
+# 261129 소리 묶음은 늘 sound.js 원본으로(016 안 옛 사본 갈음 · 상품 공사 소통 60번)
+_i=m.find('/* 그때 그 놀이 · 소리 묶음'); _j=m.find('return S;\n})();',_i)+len('return S;\n})();')
+assert _i>0 and _j>_i
+m=m[:_i]+open('sound.js',encoding='utf-8').read().strip()+m[_j:]
 css=m[m.index('<style>')+7:m.index('</style>')]
 # body: from top bar to end of .body
 a=m.index('<div class="top">'); b=m.index('<p class="cap">메인 7차')
