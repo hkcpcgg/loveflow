@@ -35,6 +35,8 @@ window.GIFT=(function(){
     fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args||[],c:C}),signal:ac?ac.signal:undefined}).then(function(x){ return x.json(); }).then(function(j){
       /* v7 서버: stop = 잘라내기 스위치 · full = 오늘 한도 — 다시 보내지 않음 */
       if(j&&j.err==='stop'){ STOP=true; if(fn==='put') toast('선물은 잠시 쉬어요 · 놀이는 그대로 즐기세요'); if(lim) lim('stop'); return; }
+      /* v9 서버: 관리자 · 직원 번호를 10분에 열 번 넘게 틀리면 잠시 막힘 */
+      if(j&&j.err==='many'){ toast('번호를 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요'); if(lim) lim('many'); return; }
       if(j&&j.err==='full'){ if(fn==='put') toast('오늘 준비한 선물이 다 나갔어요'); if(lim) lim('full'); return; }
       /* v9 서버: limit = 무료 하루 한 건 (총괄 65번) — 안내만 띄움 */
       if(j&&j.err==='limit'){ if(lim) lim('limit'); else limitSheet(); return; }
@@ -210,7 +212,7 @@ window.GIFT=(function(){
 
   /* ── 관리자 창 ── */
   function adminLogin(){
-    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>관리자 창</h3><label>관리자 번호<input id="aP" inputmode="numeric" maxlength="8" placeholder="처음 번호 0000"></label><button class="go dark" type="button" data-c="in">들어가기</button>'+(CL?'<p class="note">가게를 열 때 받은 관리자 번호를 넣으세요.</p>':'<p class="note">시험판 처음 번호는 0000이에요. 들어가서 바꾸세요.</p>'));
+    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>관리자 창</h3><label>관리자 번호<input id="aP" inputmode="numeric" maxlength="8" placeholder="'+(CL?'관리자 번호':'처음 번호 0000')+'"></label><button class="go dark" type="button" data-c="in">들어가기</button>'+(CL?'<p class="note">가게를 열 때 받은 관리자 번호를 넣으세요.</p>':'<p class="note">시험판 처음 번호는 0000이에요. 들어가서 바꾸세요.</p>'));
     gs.querySelector('[data-c=x]').addEventListener('click',close);
     gs.querySelector('[data-c=in]').addEventListener('click',function(){ var p=$('aP').value.trim();
       if(CL){ run('list',[p],function(r){ if(r&&r.ok){ apin=p; MASTER=null; if(!C){ run('shopsDl',[p],function(d){ if(d&&d.ok){ MASTER=d; var t=gs.querySelector('.tabs2'); if(t&&!t.querySelector('[data-t=shops]')){ admin(gs.querySelector('.tabs2 [aria-selected=true]').getAttribute('data-t')); } } },function(){}); } REC=r.recs; REC.forEach(function(x){ sent[x.id]=JSON.stringify(x); }); try{ localStorage.setItem('nori-recs',JSON.stringify(REC)); }catch(e){} admin('rec'); } else { $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } }); return; }

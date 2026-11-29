@@ -150,5 +150,13 @@ m.props.NORI_FREE_DAY='';
   ok(q.tab('S1','판기록').rows[1][3]==="'1:0",'점수는 글자로(시트가 시각으로 바꾸지 않게)');
   q.props.NORI_STOP='all'; ok(pl({}).err==='stop'&&q.props.NORI_STOP_SEEN,'멈춤 stop · 처음 본 때 적음'); q.props.NORI_STOP='';
   q.props.LF_REPORT_KEY='K'; const u=post(q.ctx,{fn:'usage_count',day:q.ctx.day_(),key:'K'}); ok(u.ok&&Object.keys(u.rows[0]).pop()==='region','usage_count 그대로'); }
+// 7 번호 무작위 대입 막기 (261129)
+{ const q=mk(BASE); q.ctx.setup(); q.ctx.addShop(); const c=JSON.parse(q.props.SHOPS)[0], adm=JSON.parse(q.props['SHOP_'+c]).admin;
+  for(let i=0;i<10;i++) post(q.ctx,{fn:'list',args:['00000'+i],c});
+  ok(post(q.ctx,{fn:'list',args:[adm],c}).err==='many','열 번 틀리면 맞는 번호도 잠시 막힘');
+  ok(post(q.ctx,{fn:'list',args:['999999']}).ok,'다른 가게(기본 가게)는 그대로');
+  q.clearCache(); ok(post(q.ctx,{fn:'list',args:[adm],c}).res.ok===true,'10분 지나면(캐시 비면) 다시 됨');
+  ok(post(q.ctx,{fn:'shopFile',args:['999999',[]]}).res.msg&&!q.cache['pinx_base'],'파일 내용 틀림은 번호 틀림으로 세지 않음');
+  post(q.ctx,{fn:'shopFile',args:['1',[['상호'],['a']]]}); ok(q.cache['pinx_base']==='1','파일 올리기 번호 틀림은 셈'); }
 console.log(n-f+'/'+n+' 통과');
 process.exit(f?1:0);
