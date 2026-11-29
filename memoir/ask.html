@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ memoir/ask.html · v122 · 261125 · [대표 OK 16:17 · GPT · 총괄 협의] 질문 아래 조용한 글줄 둘 — 「그때 적은 기억 한 줄 가져오기」(같은 휴대폰에서 그때 그 놀이 뒤 적은 한 줄이 있을 때만 · 답 칸 끝에 붙임) · 「그 시절 놀이로 기억 떠올리기 ›」(/nori/?edu=1 새 창). 지금의 나 · 말씀하기 어려웠던 일 · 사진과 물건 · 이름 남긴 뒤는 감춤. [무손] 저장 · 게이트 · 그 밖 v121 전부. -->
+<!-- ★ 현재 버전 ▶ memoir/ask.html · v123 · 261129 · [상품 공사 1번 · 대표 OK 261129 11:21] ①「말로 하기」 이야기 마침 종소리(880 · 1318Hz · 크기 0.25)를 공용 축하 소리 LFFx.cheer 로 ②질문 읽어 주기 크기 0.7 · 내 목소리 다시 듣기 0.8 ③이어 묻기: 입구마다 한 번에 더해, 답이 80자보다 짧으면 그 질문에서 한 번 더 ④fx.js ?v=4. [무손] 그 밖 v122 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ memoir/ask.html · v122 · 261125 · [대표 OK 16:17 · GPT · 총괄 협의] 질문 아래 조용한 글줄 둘 — 「그때 적은 기억 한 줄 가져오기」(같은 휴대폰에서 그때 그 놀이 뒤 적은 한 줄이 있을 때만 · 답 칸 끝에 붙임) · 「그 시절 놀이로 기억 떠올리기 ›」(/nori/?edu=1 새 창). 지금의 나 · 말씀하기 어려웠던 일 · 사진과 물건 · 이름 남긴 뒤는 감춤. [무손] 저장 · 게이트 · 그 밖 v121 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/ask.html · v121 · 261125 · [대표 261124 19:39 「직접 사진을 찍어 올리는 기능이 빠졌다」] 사진 넣는 칸을 누르면 「📷 사진 찍기 · 🖼️ 앨범에서 고르기」를 먼저 고름(/lf/photo-pick.js v1 · 안드로이드 새 사진 창에 카메라가 없어서 · 아이폰은 기본 메뉴라 그대로). -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/ask.html · v120 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. 사진 설명 칸 안내 「편하게 두어 줄이면 됩니다」 › 「편하게 적어 주세요」. kit.js 꼬리표 ?v=20. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/ask.html · v119 · 261124 · [통합 표준 v0.2 4장 4 · 대표 OK 261124 21:37] 360 너비에서 질문 아래 단추 셋(질문 듣기 · 지금 저장 · 쓴 글 보기)이 화면 밖으로 16px 넘치던 것 — 400 이하에서 단추 안 여백 · 간격 · 글자 조금 줄임 · 340 이하에선 동그라미 그림을 걷고 글만. 누르는 높이 48 그대로. [무손] 그 밖 v118 전부. -->
@@ -865,7 +866,7 @@ function speak(){
   var Q=cur();
   var text=Q.open+" "+document.getElementById("recall").textContent+" "+Q.q;
   var u=new SpeechSynthesisUtterance(text);
-  u.lang="ko-KR"; u.rate=_ttsR; u.pitch=_ttsP;
+  u.lang="ko-KR"; u.rate=_ttsR; u.pitch=_ttsP; u.volume=0.7;
   if(_voice) u.voice=_voice;
   u.onend=function(){ lb.classList.remove("playing"); };
   lb.classList.add("playing");
@@ -2189,7 +2190,7 @@ function say_(){
   if(speechSynthesis.speaking){ hush_(); return; }
   try{ if(!_voice){ pickVoice(); } }catch(e){}
   var Q=cur(); if(!Q){ return; }
-  var u=new SpeechSynthesisUtterance(((Q.recall||'')+' '+Q.q).trim()); u.lang='ko-KR'; u.rate=_ttsR; u.pitch=_ttsP;
+  var u=new SpeechSynthesisUtterance(((Q.recall||'')+' '+Q.q).trim()); u.lang='ko-KR'; u.rate=_ttsR; u.pitch=_ttsP; u.volume=0.7;
   try{ if(_voice){ u.voice=_voice; } }catch(e){}
   u.onend=function(){ var x=$('tkVo'); if(x){ x.classList.remove('playing'); var t=$('tkVoT'); if(t){ t.textContent='다시 듣기'; } } };
   if(b){ b.classList.add('playing'); var t=$('tkVoT'); if(t){ t.textContent='안내를 들려드리고 있어요'; } }
@@ -2453,7 +2454,7 @@ window.tkNA_=function(){
 window.tkHere_=function(){ recKill_(); hush_(); var b=$('tk'); if(b){ b.classList.remove('on'); b.innerHTML=''; } TK.on=false; normal_(true); pill_(); try{ $('ans').focus(); }catch(e){} };
 
 /* ── ⑥ 여기까지 ── */
-function chime_(){ try{ var A=window.AudioContext||window.webkitAudioContext, ac=new A(); [880,1318].forEach(function(f,i){ var o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.connect(g); g.connect(ac.destination); var t=ac.currentTime+i*.18; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.25,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.9); o.start(t); o.stop(t+1); }); }catch(e){} }
+function chime_(){ try{ if(window.LFFx&&LFFx.cheer){ LFFx.cheer(); } }catch(e){} }   /* ★v123 공용 축하 소리(중저음 · 크기 중하) */
 function done_(name, idx){
   hush_();
   on_('<div class="tk-bell">🔔</div>'
@@ -2617,7 +2618,7 @@ function dueTxt_(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); ret
 var RVAU=null;
 window.tkRvPlay_=function(btn,i){
   if(RVAU && !RVAU.paused){ RVAU.pause(); document.querySelectorAll('.tkv .p.on').forEach(function(b){ b.classList.remove('on'); }); if(RVAU._i===i){ return; } }
-  var go=function(u){ if(!u){ btn.textContent='지금은 들을 수 없어요'; return; } RVAU=RVAU||new Audio(); RVAU._i=i; RVAU.src=u; btn.classList.add('on'); RVAU.onended=function(){ btn.classList.remove('on'); }; RVAU.play().catch(function(){ btn.classList.remove('on'); }); };
+  var go=function(u){ if(!u){ btn.textContent='지금은 들을 수 없어요'; return; } RVAU=RVAU||new Audio(); RVAU.volume=0.8; RVAU._i=i; RVAU.src=u; btn.classList.add('on'); RVAU.onended=function(){ btn.classList.remove('on'); }; RVAU.play().catch(function(){ btn.classList.remove('on'); }); };
   var loc=TK.url[ci+'_'+i]; if(loc){ go(loc); return; }
   var sv=((TK.srv&&TK.srv.list)||[]).filter(function(x){ return x.place===PLACE_BASE+ci && x.qi===i; })[0]; if(!sv){ return; }
   btn.textContent='불러오는 중이에요…';
@@ -3002,7 +3003,7 @@ function speak2(){
   if(speechSynthesis.speaking){ speechSynthesis.cancel(); if(lb){ lb.classList.remove('playing'); } return; }
   try{ if(!_voice){ pickVoice(); } }catch(e){}
   var it=item(A2.cur); if(!it){ return; }
-  var u=new SpeechSynthesisUtterance(it.q); u.lang='ko-KR'; u.rate=_ttsR; u.pitch=_ttsP;
+  var u=new SpeechSynthesisUtterance(it.q); u.lang='ko-KR'; u.rate=_ttsR; u.pitch=_ttsP; u.volume=0.7;
   try{ if(_voice){ u.voice=_voice; } }catch(e){}
   u.onend=function(){ if(lb){ lb.classList.remove('playing'); } };
   if(lb){ lb.classList.add('playing'); } speechSynthesis.speak(u);
@@ -3016,7 +3017,7 @@ function next(){
   save(id);
   if(count()>=GOAL && !lget('g',0)){ lput('g',1); A2.gatherDue=true; }
   var fq=null;   /* ★v110 830 · 97차 모인 것 4 — 낱말 잘라 넣는 틀(548 · 747) 끔 · 시트 「이어 묻기」가 있는 질문에만 · 한 입구에 한 번 · ⚑ · 입구 16 · 아픈 답에는 안 띄움 */
-  if(!A2.fuShown[id] && String(it.follow||'').trim() && !it.flag && it.door!==HARD && !A2.fuDoor[it.door] && !hurt_(o.a)){ fq={q:it.follow,w:null}; }
+  if(!A2.fuShown[id] && String(it.follow||'').trim() && !it.flag && it.door!==HARD && (!A2.fuDoor[it.door] || String(o.a||'').replace(/\s/g,'').length<80) && !hurt_(o.a)){ fq={q:it.follow,w:null}; }
   if(fq){ A2.fuShown[id]=1; lput('f', A2.fuShown); A2.fuDoor[it.door]=1; lput('fd', A2.fuDoor); nav(function(){ follow(id, fq); }); return; }
   goNext(id);
 }
@@ -3354,6 +3355,6 @@ window.LF_WAY = {
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('pfile'));</script>
 <script src="/lf/frame.js?v=20"></script><!-- ★[칸 27-2] 화면 틀 공용 부품 -->
-<script src="/lf/fx.js?v=3" defer></script>
+<script src="/lf/fx.js?v=4" defer></script>
 </body>
 </html>

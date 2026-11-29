@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/sample.html · v3 · 261126 · [대표 261126 19:08] 카드 바로 아래 봉투 다시 보기 · 나도 카드 보내기 큰 단추 · 둘러보기는 맨 밑 -->
+<!-- ★ 현재 버전 ▶ card/sample.html · v3.1 · 261129 · [상품 공사 1번 · 대표 OK 261129] 견본 배경 방울(659 · 587 · 523Hz · 크기 0.12)을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v3 전부. -->
+<!-- (이전) card/sample.html · v3 · 261126 · [대표 261126 19:08] 카드 바로 아래 봉투 다시 보기 · 나도 카드 보내기 큰 단추 · 둘러보기는 맨 밑 -->
 <!-- (이전) card/sample.html · v2 · 261123 · [대표 261123 20:10 · 20:22 · 21:05 OK] 표 먼저(서비스명 · 무료 서비스 · 유료 서비스 · 색 없이 글만) · 견본 단추는 표 아래 · 함께 전하는 마음 = 사랑흐름 선물(선택 · 무엇인지 보기) · 견본 카드 단추는 선물 · 매장 안내 · 명함 · 홈페이지만 · 카드 아래 「사랑흐름 둘러보기」(마음 한마디 · 마음 도화지 · 여행의 기록). 카드 내용은 D 묶음만 갈아 끼움.
      (이전) card/sample.html · v1 · 261123 · 견본 첫 꼴. -->
 <script src="/lf/pass.js"></script>
@@ -190,6 +191,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
 .cmp{table-layout:fixed}.cmp th:nth-child(1){width:28%}.cmp th:nth-child(2),.cmp th:nth-child(3){width:36%}.cmp td.k{width:auto}
 .tour{max-width:460px;margin:18px auto 0;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 14px 6px;box-shadow:0 8px 22px rgba(0,0,0,.22)}.tour .tt{font-size:13px;font-weight:700;color:#8a7a6a;text-align:center;margin-bottom:4px}.tour a{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #f0e7da;text-decoration:none;color:#2b2321;font-size:15px;font-weight:600}.tour a:first-of-type{border-top:0}.tour a .i{font-size:18px}.tour a b{margin-left:auto;color:#b5a796}
 </style>
+<script src="/lf/fx.js?v=4" defer></script>
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -356,9 +358,7 @@ function bgm(btn){ /* 견본 배경 소리: 은은한 방울 소리 */
   if(BG){ clearInterval(BG); BG=null; btn.querySelector('.ic').textContent='♪'; return; }
   try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
   var notes=[659,587,523,587,659,659,659], i=0;
-  function ring(){ var o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=notes[i++%notes.length];
-    g.gain.setValueAtTime(.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(.12,AC.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.9);
-    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+1); }
+  function ring(){ var f=notes[i++%notes.length]; try{ if(window.LFFx){ LFFx.soft(f,0,.9); } }catch(e){} }   /* ★v3.1 공용 소리(중저음 · 크기 중하) */
   ring(); BG=setInterval(ring,520); btn.querySelector('.ic').textContent='❚❚';
 }
 function build(root){

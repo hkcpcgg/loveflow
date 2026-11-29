@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ journey/result.html · v1-26 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 전달 · 여권 발급 · 저장 · 불러오는 중 안내 「~요」. 여행자 유형 · 결과 글은 그대로. [무손] 그 밖 v1-25 전부. -->
+<!-- ★ 현재 버전 ▶ journey/result.html · v1-27 · 261129 · [상품 공사 1번 · 대표 OK 261129] 소리 tone() 을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v1-26 전부. -->
+<!-- (이전) journey/result.html · v1-26 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 전달 · 여권 발급 · 저장 · 불러오는 중 안내 「~요」. 여행자 유형 · 결과 글은 그대로. [무손] 그 밖 v1-25 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ journey/result.html · v1-25 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) journey/result.html · v1-24 · 261124 · [통합 표준 v0.2 단추 말 · 대표 261124 21:04 「글은 그냥 고치시고」] 단추 「휴대폰 기본 앱에서 열기」 (카톡 메뉴 이름 안내는 그대로). 모양 · 동작은 그대로.
    (이전) journey/result.html · v1-23 · 261119 · [829 · 97차 모인 것 8] 신뢰를 깎는 말 걷음 — ①마음 흐름 막대 옆 숫자(0% 포함) 걷음 · 막대는 그대로(0 이어도 빈 막대로 보이지 않게 가장 짧게 8) ②편지 다리 「그 마음은, 아직 그분은 모르고 있어요」 걷음(돌아가신 분께 사실처럼 읽힘) ③「엄마과(와)」 → 받침 보고 「엄마와의 · 아버지와의 · 남편과의」. [무손] 그 밖 v1-22 전부.
@@ -237,6 +238,7 @@
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"
         integrity="sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka" crossorigin="anonymous"></script>
 <script>try{ if(window.Kakao && !Kakao.isInitialized()){ Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); } }catch(e){}</script>
+<script src="/lf/fx.js?v=4" defer></script>
 </head>
 <body>
 <div id="lfKakaoBar" style="display:none;background:#FEE500;color:#3A2E00;padding:11px 14px;font-size:13px;line-height:1.55;text-align:center"><b>카카오톡 안에서는 저장·인쇄가 제한돼요.</b><br><span style="font-size:12.5px">우측 위 <b>⋯</b> 를 눌러 <b>다른 브라우저로 열기</b> 하시면 편하게 저장돼요.</span><button id="lfKkBtn" style="display:none;margin:8px auto 0;padding:8px 18px;border:none;border-radius:18px;background:#1E4A76;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer">휴대폰 기본 앱에서 열기</button></div>
@@ -545,7 +547,7 @@ function gaugeRow(name,p,say){
 /* ── 사운드 ── */
 var AC=null, muted=false;
 function ac(){ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();} return AC; }
-function tone(f,d,pk,ty,dl){ if(muted)return; var c=ac(),t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05);}
+function tone(f,d,pk,ty,dl){ if(muted)return; try{ if(window.LFFx){ LFFx.soft(f,dl||0,d); } }catch(e){} }   /* ★261129 상품 공사 1번 · 공용 소리(중저음 · 크기 중하) */
 function arriveChord(){ [130.81,164.81,196.00,261.63].forEach(function(f,k){ tone(f,1.1,0.06,'triangle',k*0.14); }); }
 function departSound(){ [130.81,164.81,196.00].forEach(function(f,k){ tone(f,1.0,0.07,'triangle',k*0.05); }); [196.00,261.63,329.63,392.00].forEach(function(f,k){ tone(f,0.7,0.08,'triangle',0.55+k*0.13); }); }
 function toggleSound(e){ e.stopPropagation(); muted=!muted; document.getElementById('sndbtn').textContent=muted?'🔇':'🔊'; }

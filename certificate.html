@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ certificate.html · v10 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
+<!-- ★ 현재 버전 ▶ certificate.html · v11 · 261129 · [상품 공사 1번 · 대표 OK 261129] 띵 소리(880Hz 2초 등)와 틀림 소리를 공용 소리 lf/fx.js v4 로(중저음 · 크기 중하 · 스며들 듯). [무손] 그 밖 v10 전부.
+   (이전) certificate.html · v10 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) certificate.html · v9 · 261121 · [883 · 이사회 110차 GPT 6-5] 방문 통계(GA4)에 주소 뒤 꼬리(?id=사랑흐름 여권번호 · ?no=주문번호 · paymentKey · ?t=선물 열쇠 · ?k= 등)가 함께 가던 것 — 주소는 앞부분(경로)만 보내게. gtag config. [무손] 그 밖 전부. -->
 <!-- (이전)  certificate.html · v8 · 261118 · [736 · 738 · 739 · 741 · 261118 사용자 둘러보기] 738 같은 말 찾아 고침 — 물음 머리 「마지막 한 문항 · 마지막 — · 마지막 질문」 → 「이제 한 문항만 더예요 · (뺌) · 이제 한 문항만 더예요」. [무손] 그 밖 전부. -->
 <!-- (이전) certificate.html · v7 · 261116 · [카톡 첫인상 그림 교체 · 대표 OK 261116 17:39 「B로 가자」] og-image.png 새 그림(1200×630 · 나를 가운데 둔 관계망 · 「서로의 언어를 알면, 사랑은 더욱 깊어집니다」 · 「MBTI와 사랑흐름 LFRI™로 두 사람 사이를 이어갑니다」) — 그림 주소에 ?v=261116 붙임(카카오 · 네이버가 새 그림을 받게). [무손] 그 밖 v6 전부. -->
@@ -373,6 +374,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sa
   .lf-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:.25s;z-index:1050}
   .lf-backdrop.open{opacity:1;visibility:visible}
 </style>
+<script src="/lf/fx.js?v=4" defer></script>
 </head>
 <body>
 <div class="page">
@@ -2413,28 +2415,8 @@ function savePDF(){
     window.print();
   }
 }
-function playError(){
-  try{
-    var ctx=new(window.AudioContext||window.webkitAudioContext)();
-    var osc=ctx.createOscillator();var gain=ctx.createGain();
-    osc.connect(gain);gain.connect(ctx.destination);
-    osc.frequency.value=280;osc.type='sine';
-    gain.gain.setValueAtTime(0.06,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.4);
-    osc.start(ctx.currentTime);osc.stop(ctx.currentTime+0.4);
-  }catch(e){}
-}
-function playDing(freq,dur){
-  try{
-    var ctx=new(window.AudioContext||window.webkitAudioContext)();
-    var osc=ctx.createOscillator();var gain=ctx.createGain();
-    osc.connect(gain);gain.connect(ctx.destination);
-    osc.frequency.value=freq||880;osc.type='sine';
-    gain.gain.setValueAtTime(0.08,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+(dur||1.2));
-    osc.start(ctx.currentTime);osc.stop(ctx.currentTime+(dur||1.2));
-  }catch(e){}
-}
+function playError(){ try{ if(window.LFFx){ LFFx.soft(280,0,.4); } }catch(e){} }   /* ★v11 공용 소리 */
+function playDing(freq,dur){ try{ if(window.LFFx){ LFFx.soft(freq||880,0,Math.min(dur||1.2,1.2)); } }catch(e){} }   /* ★v11 공용 소리 · 높은 음은 중저음으로 접힘 · 길이 1.2초까지 */
 function showMidToast(msg){
   var el=document.createElement('div');
   el.textContent=msg;
