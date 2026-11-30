@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script src="/lf/frame.js?v=39"></script>
+<title>사랑흐름 서비스 이용 · 구성 고르기 (시안)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 대표님 검토용 · 실제 손님 화면과 거의 같게
+   IDEA: 사랑흐름 휴대폰 화면 한 대 — 위 띠 · 견본 한 장씩 넘기기 · ← ⌂ → · 푸터 · 길목 띠까지
+   PICTURE: 가운데 견본 한 장(옆 상품은 안 보임) · 손가락 넘김 표시 · 크게 보기
+   COLOUR and TYPE: 실제 사이트 색 남색 #1E4A76 · 금색 #C9A96E · 모래 #F4EEE4 · Noto Sans KR / 명함 이름만 Noto Serif KR
+   LAYOUT: 넓으면 휴대폰 + 오른쪽 메모 · 좁으면 휴대폰이 화면 가득 · 메모는 그 아래 */
+:root{color-scheme:light;--navy:#1E4A76;--gold:#C9A96E;--sand:#F4EEE4;--cream:#FFFCF7;--ink:#2E3A46;--sub:#5d6772;--line:#ECE4D8;--green:#2A7F6E;--amb:#8a5a12}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font-family:inherit}
+.top{max-width:1240px;margin:0 auto;padding:18px 16px 6px}
+.top h1{font-size:clamp(22px,3vw,30px);margin:0;color:var(--navy);line-height:1.2}
+.top p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.tmp{}
+.main{padding:0}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);padding:6px 0 30px}.top{padding:14px 14px 4px}}
+/* 휴대폰 */
+.ph{background:var(--sand);max-width:480px;margin:0 auto;position:relative}
+
+.bar{flex:0 0 52px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:var(--navy);color:#fff;padding:0 8px}
+.bar .lg{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;justify-self:center}.bar .lg img{width:28px}
+.bar b{text-align:center;font-size:15.5px;font-weight:900}.bar span{font-size:22px;text-align:center}
+.body{background:var(--sand)}
+.tab{flex:0 0 60px;background:var(--navy);display:flex;justify-content:space-around;align-items:center}
+.tab div{color:#fff;font-size:11px;text-align:center;opacity:.9}.tab i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;margin:0 auto 2px}.tab svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 견본 넘기기 */
+.cnt{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px}
+.cnt b{color:var(--navy);font-size:17px}.cnt small{color:var(--sub);font-size:14px}
+.pager{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;padding:0 14px}
+.frame{background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden;height:min(520px,58vh);position:relative;cursor:zoom-in;box-shadow:0 6px 18px rgba(30,74,118,.10)}
+.frame .fade{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bigb{min-height:44px;padding:0 12px;border:0;background:none;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.frame .in{height:100%;overflow:hidden;pointer-events:none}
+.frame .big{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(30,74,118,.92);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.frame .lbl{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:var(--navy);font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+.desc{padding:12px 4px 4px}.desc h3{margin:0;font-size:19px;color:var(--navy)}
+.desc p{margin:4px 0 0;font-size:15px}.desc dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}.desc dt{color:var(--sub)}.desc dd{margin:0}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 4px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;color:var(--navy);cursor:pointer}
+.ctl button:disabled{opacity:.3}
+.dts{display:flex;gap:6px}.dts i{width:8px;height:8px;border-radius:50%;background:#cfc6b8}.dts i.on{background:var(--navy);width:22px;border-radius:4px}
+.hand{position:absolute;left:50%;top:38%;transform:translateX(-50%);background:rgba(30,40,55,.78);color:#fff;border-radius:16px;padding:10px 16px;font-size:14px;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:3;transition:opacity .4s}
+.hand svg{width:30px;height:30px}
+@media(prefers-reduced-motion:no-preference){.hand svg{animation:sw 1.4s ease-in-out 3}@keyframes sw{0%,100%{transform:translateX(10px)}50%{transform:translateX(-14px)}}}
+.acts{padding:8px 14px 4px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.g{background:var(--gold);color:#3b2a10}.btn.o{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.4}
+.btn:focus-visible,.ctl button:focus-visible,.opt:focus-visible,.chk:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.freeln{margin:12px 14px 0;padding:12px;border-radius:12px;background:#fff;border:1px dashed #cfc6b8;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.freeln button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer;white-space:nowrap}
+.way{display:flex;justify-content:center;gap:26px;margin:22px 0 10px}
+.way button{border:0;cursor:pointer;font-family:inherit;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px}
+.ft{padding:12px 16px 16px;border-top:1px solid #EFE7DA;color:#9d8f80}
+.ft .l{font-size:11px;text-align:center;line-height:1.9}.ft .l a{margin:0 5px;white-space:nowrap}.ft .l a.pv{font-weight:700;color:#7d6f60}
+.ft .b{font-size:9px;line-height:1.75;margin-top:4px}.ft .b span{white-space:nowrap;margin-right:6px}
+/* 단계 화면 */
+.st{padding:16px 14px}
+.st h2{font-size:19px;margin:0 0 4px;color:var(--navy)}.st>p{margin:0 0 10px;color:var(--sub);font-size:15px}
+.seg{display:flex;gap:6px;background:#fff;border-radius:12px;padding:4px;border:1px solid var(--line)}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;font-size:15px;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff;font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer;min-height:52px}
+.opt b{display:block;font-size:16.5px}.opt small{color:var(--sub);display:block}.opt em{font-style:normal;font-size:13px;color:var(--green)}
+.opt.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.field{margin:9px 0}.field label{display:block;font-size:14px;color:var(--sub);margin-bottom:3px}
+.field input{width:100%;min-height:46px;border:1px solid #d9cfbf;border-radius:10px;padding:8px 11px;font:16px "Noto Sans KR",sans-serif;background:#fff}
+.sec{font-size:14px;font-weight:700;color:var(--navy);margin:16px 0 4px}
+.chk{display:grid;grid-template-columns:26px 44px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:#fff;cursor:pointer;color:var(--ink);font-size:15px;min-height:56px}
+.chk .bx{width:22px;height:22px;border:2px solid #a99d8c;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:14px}
+.chk.on .bx{background:var(--navy);border-color:var(--navy)}
+.chk .th{width:44px;height:44px;border-radius:9px;background-size:cover;background-position:center}
+.chk em{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}
+.chk.own{opacity:.65;cursor:default}
+details.more summary{cursor:pointer;color:var(--navy);font-weight:700;min-height:46px;display:flex;align-items:center}
+.sum{background:#fff;border-radius:12px;border:1px solid var(--line);padding:6px 14px;margin-top:8px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1ebe1;font-size:15px}.sum div:last-child{border:0;font-weight:700;font-size:17px}
+.rw{display:flex;gap:8px;flex-wrap:wrap}.rw span{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 4px;font-size:14px}.rw i{width:28px;height:28px;border-radius:50%;background:#e6edf4 center/cover}
+.opt.job{position:relative;padding:14px 40px 14px 16px}.opt.job b{font-size:18px}.opt.job small{margin-top:3px;line-height:1.5}.opt.job .go{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--navy)}
+.from{font-size:13.5px;color:var(--green);font-weight:700;margin:0 0 6px}.row2{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.row2 .chk{margin:6px 0}.smpb{min-height:56px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:14px;cursor:pointer}
+.gift{background:#fff8ec;border:1px solid #ecd9b8;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+/* 크게 보기 */
+.ov{position:fixed;inset:0;background:rgba(15,22,32,.86);z-index:50;display:none;flex-direction:column;align-items:center;padding:12px}
+.ov.on{display:flex}
+.ov .hd{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;color:#fff;padding:4px 2px 10px}
+.ov .hd button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}
+.ov .sc{width:100%;max-width:480px;flex:1;overflow-y:auto;background:#fff;border-radius:18px}
+/* 견본 속 화면들 */
+.nc .bd{height:7px;background:linear-gradient(90deg,#1E4A76,#C9A96E)}
+.nc .fr{padding:18px 18px 10px}.nc .br{display:flex;align-items:center;gap:8px}.nc .br img{width:44px}
+.nc .br b{font-size:20px;font-weight:900;color:var(--gold);letter-spacing:1px;line-height:1}.nc .br small{display:block;font-size:9.5px;letter-spacing:5px;color:var(--gold)}
+.nc .who{display:flex;gap:14px;align-items:center;margin-top:16px}.nc .who img{width:92px;height:92px;border-radius:20px;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.nc .ti{font:700 14px "Noto Serif KR",serif;color:#444}.nc .nm{font:900 32px/1.05 "Noto Serif KR",serif;letter-spacing:4px;color:#222}.nc .hj{font:700 13px "Noto Serif KR",serif;color:#888;letter-spacing:3px}
+.nc .ln{margin-top:14px;font-size:14px;line-height:1.9}.nc .ln b{display:inline-block;width:18px;color:var(--gold)}
+.nc .ic{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11.5px;text-align:center;color:var(--navy)}
+.nc .ic i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 3px;border-radius:50%;background:#fff;border:1px solid #E7DFD3;box-shadow:0 1px 5px rgba(0,0,0,.09)}.nc .ic svg{width:20px;height:20px;fill:none;stroke:#1E4A76;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.nc .two span{min-height:42px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--navy);color:#fff}.nc .two span+span{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.nc .wk{padding:4px 14px 12px;font-size:13.5px}.nc .wk div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.nc .wk b{color:var(--navy);display:block}
+.tail{text-align:center;font-size:12px;color:#9d8f80;padding:10px 0 16px}.tail u{color:var(--navy);font-weight:700}
+.hm .hd2{background:var(--navy);color:#fff;padding:16px}.hm .hd2 b{font-size:18px;display:block}.hm .hd2 small{opacity:.85}
+.hm .gp{padding:10px 14px 0;font-size:13px;font-weight:700;color:var(--sub)}
+.hm .it{display:flex;gap:10px;align-items:center;margin:8px 14px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14.5px}
+.hm .it i{width:46px;height:46px;border-radius:10px;background-size:cover;background-position:center;flex:0 0 46px;background-color:#e6edf4}
+.hm .it span{margin-left:auto;color:var(--navy);font-size:13px;white-space:nowrap}
+.po{padding:14px}.po .tb{display:flex;gap:6px;margin-bottom:10px}.po .tb span{font-size:12.5px;padding:5px 9px;border-radius:14px;background:#f1ebe1}.po .tb span.on{background:var(--navy);color:#fff}
+.po .pp{border-radius:14px;background:linear-gradient(160deg,#24508A,#13305a);color:#fff;padding:22px 18px;text-align:center}
+.po .pp b{font-size:30px;display:block;margin:6px 0}.po .pp .qr{width:96px;height:96px;margin:14px auto 6px;background:#fff;border-radius:8px;display:grid;place-items:center;color:#13305a;font-weight:900}
+.po .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.po .bt span{min-height:42px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:700;border:1.5px solid var(--navy);color:var(--navy)}
+.po .bt span:first-child{background:var(--navy);color:#fff}
+.po ul{font-size:13.5px;padding-left:18px;color:var(--sub)}
+.sc2 img{width:100%;display:block}.sc2 .tx{padding:14px;font-size:14.5px}
+.sc2 .gf{margin:0 14px 12px;border:1px solid #ecd9b8;background:#fff8ec;border-radius:12px;padding:10px;font-size:13.5px}
+.rm img{width:100%;display:block}.rm .tx{padding:12px 14px;font-size:14.5px}.rm .ps{display:flex;gap:8px;padding:0 14px 12px}.rm .ps i{flex:1;height:84px;border-radius:10px;background-size:cover;background-position:center}
+.nr{padding:20px 16px;text-align:center}.nr .bd2{width:170px;height:170px;margin:10px auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,#E9F5EC 0 40%,#2A7F6E 41% 44%,#E9F5EC 45% 70%,#C9A96E 71% 74%,#E9F5EC 75%);display:grid;place-items:center;font-size:56px}
+.sl{display:grid;place-items:center;height:100%;padding:30px;text-align:center;color:var(--sub);background:repeating-linear-gradient(45deg,#f7f3ec 0 12px,#fff 12px 24px)}
+.sl b{font-size:20px;color:#7b7f86}
+/* 메모 */
+.note{background:#fff;border-radius:18px;padding:18px 20px;border:1px solid #dfe4ea}
+.note h2{font-size:18px;margin:0 0 6px;color:var(--navy)}.note h3{font-size:16px;margin:16px 0 4px;color:var(--navy)}
+.note ol,.note ul{margin:4px 0 0;padding-left:20px}.note li{margin:5px 0;font-size:15px}
+.note .src{font-size:13.5px;color:var(--sub)}
+.k{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:10px;background:#f7eedd;color:var(--amb);margin-right:4px}
+@media(max-width:900px){.note{margin:0 14px;border-radius:14px}}
+</style></head><body data-lf-title="사랑흐름 서비스 이용">
+<!-- /use/pack/ · 구성 고르기 시안 v0.9 · 261130 · 총괄 · 명함 방 명함 만들기가 끝난 뒤 이어지는 화면 · 대표님 결정(18:29 주소 · 18:35 구성 · 18:45 앞 화면은 명함 방 것) · 아직 어디에도 링크하지 않음 · noindex · 값 자리 · 결제로 가지 않음 -->
+
+
+<div class="main">
+ <div class="ph" id="ph">
+    <div class="body" id="body"></div>
+  
+ </div>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="견본 크게 보기"><div class="hd"><b id="ovT"></b><button id="ovX">닫기</button></div><div class="sc" id="ovS"></div></div>
+
+<script>
+{
+const IM={c1001:'https://uriyagi.kr/card/C-1001/photo.jpg',santa1:'/card/img/santa1.jpg',santa3:'/card/img/santa3.jpg',hike:'/rec/seed/sample/hike/h1.jpg',dabok:'/rec/seed/dabok/d05.jpg',still:'/promo/still/%EC%A0%95%EC%A7%80_3_%ED%95%9C%EC%86%A1%EC%9D%B4%EA%B0%80%EC%B0%A8%EC%98%A4%EB%A5%B4%EB%8B%A4.png',logo:'/logo.png',h7:'/rec/seed/sample/hike/h7.jpg',b5:'/rec/seed/sample/bike/b5.jpg',b1:'/rec/seed/sample/bike/b1.jpg',h6:'/rec/seed/sample/hike/h6.jpg',n06_hanok_room_color:'/img/era/n06_hanok_room_color.jpg',og:'/card/og.jpg',nori:'/nori/icon-192.png',ic_poster:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTgiIGZpbGw9IiMyNDUwOEEiLz48cmVjdCB4PSIyNCIgeT0iMTQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI2NiIgcng9IjUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iMjEiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNiIgcng9IjMiIGZpbGw9IiNDOUE5NkUiLz48cmVjdCB4PSIzMCIgeT0iNDIiIHdpZHRoPSIzNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzI0NTA4QSIvPjxyZWN0IHg9IjMwIiB5PSI1MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjOWZiM2NjIi8+PHJlY3QgeD0iNTIiIHk9IjYwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9IiMxMzMwNWEiLz48cmVjdCB4PSI1NSIgeT0iNjMiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI2MCIgeT0iNjgiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4=',ic_sol:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTgiIGZpbGw9IiNFRUYxRjQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM1NTVmNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTgiIHk9IjIwIiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIHJ4PSI0Ii8+PHJlY3QgeD0iNTIiIHk9IjIwIiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIHJ4PSI0Ii8+PHJlY3QgeD0iMTgiIHk9IjU0IiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIHJ4PSI0Ii8+PHJlY3QgeD0iNTIiIHk9IjU0IiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjQzlBOTZFIiBzdHJva2U9IiNDOUE5NkUiLz48L2c+PHBhdGggZD0iTTQ0IDMxaDhNMzEgNDJ2MTJNNjUgNDJ2MTJNNDQgNjVoOCIgc3Ryb2tlPSIjNTU1ZjZiIiBzdHJva2Utd2lkdGg9IjQiLz48L3N2Zz4=',ic_car:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTgiIGZpbGw9IiNFOEYwRjgiLz48cGF0aCBkPSJNMjAgNThsNi0xNmE2IDYgMCAwIDEgNi00aDMyYTYgNiAwIDAgMSA2IDRsNiAxNnYxMkgyMHoiIGZpbGw9IiMxRTRBNzYiLz48cGF0aCBkPSJNMzAgNDRoMzZsNCAxMEgyNnoiIGZpbGw9IiNjZmUwZjAiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjcwIiByPSI3IiBmaWxsPSIjMkUzQTQ2Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI3MCIgcj0iNyIgZmlsbD0iIzJFM0E0NiIvPjwvc3ZnPg==',qr:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDIzIDIzIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHg9Ii0xIiB5PSItMSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjIzIiBmaWxsPSIjZmZmIi8+PGcgZmlsbD0iIzEzMzA1YSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI4IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE3IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTgiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE0IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEzIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMCIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNSIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE2IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTciIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOCIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEyIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOSIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMiIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE0IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTUiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNiIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTkiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI4IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE1IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNyIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOCIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEyIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEzIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE0IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE1IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE2IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE3IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI3IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTMiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTUiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTgiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTkiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOSIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNSIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNSIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNiIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjE0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjE0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjExIiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE3IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI4IiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjkiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTIiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTMiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTciIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMCIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyIiB5PSIxNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjE2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIxNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjE2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOSIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMCIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNSIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOCIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOSIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMCIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjE3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iMTciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjE3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iMTciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5IiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwIiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjExIiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEzIiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE0IiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE3IiB5PSIxNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iMTgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIxOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iMTgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI4IiB5PSIxOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjkiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTMiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTciIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMCIgeT0iMTkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIxOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjE5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOSIgeT0iMTkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMCIgeT0iMTkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNiIgeT0iMTkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iMjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQiIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTgiIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTkiIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9nPjwvc3ZnPg=='};
+/* 견본 일곱 · 글은 서비스 이용 화면(/use/) v1.2 그대로 */
+const P=[
+ {n:'디지털 명함(유료)',no:'①',u:'uriyagi.kr/card/C-1001/',a:'내 이름과 사업을 알리는 첫 번째 도구예요.',w:'유료 · 주문 제작 · 새로 꾸민 명함',who:'사람 · 사업장',get:'예약 · SNS 단추 · 메뉴 · 서비스 · 약도 · 모바일 홈페이지(추가)',th:'c1001'},
+ {n:'모바일 홈페이지',no:'②',u:'uriyagi.kr/home/',a:'명함에서 한 걸음 더, 사업을 소개하는 공간이에요.',w:'서비스 · 사진 · 위치 · 사업 소개를 한 화면에 모아요.',who:'손님께 가게를 더 자세히 알리고 싶은 분',get:'홈페이지 링크. 명함과 서로 이어져요.',th:'hike'},
+ {n:'디지털 포스터',no:'③',u:'/card/poster-sample.html',a:'행사 · 할인 소식을 한 장에 알려요.',w:'날짜 · 장소 · 내용을 넣은 포스터를 링크로 나눠요.',who:'개업 · 할인 · 행사를 알리고 싶은 분',get:'포스터 링크와 QR',th:'ic_poster'},
+ {n:'시즌 카드',no:'④',u:'/card/sample.html',a:'손님께 다시 인사하고 관계를 이어 가요.',w:'연말 · 명절 같은 날에 가게 이름으로 카드를 보내요.',who:'단골손님께 인사하고 싶은 분',get:'카드 링크. 받는 분이 열면 알 수 있어요.',th:'santa1'},
+ {n:'우리 이야기방',no:'⑤',u:'uriyagi.kr/?plaza=1',a:'모임의 사진과 이야기를 회원이 함께 쌓아요.',w:'초대 링크로 회원을 불러 사진 · 이야기를 함께 올려요.',who:'모임 · 단체',get:'이야기방 링크',th:'still'},
+ {n:'그때 그 놀이(매장)',no:'⑥',u:'/nori/',a:'가게에서 손님이 옛날 놀이를 즐겨요.',w:'손님이 휴대폰으로 옛날 놀이를 하고 가게 선물을 받아요.',who:'손님이 머물다 가는 가게',get:'가게 놀이 링크와 QR',th:'nori'},
+ {n:'통합 솔루션',no:'⑦',u:'준비 중',a:'가게 · 단체의 일을 한곳에서 하는 업무 화면이에요.',w:'회원 · 일정 · 행사 · 회계를 한 화면에서 함께 관리해요.',who:'가게 · 협회 · 종중 같은 단체',get:'우리 단체 업무 화면',th:'ic_sol'}];
+const V=[
+ ()=>`<div class="nc"><div class="bd"></div><div class="fr"><div class="br"><img src="${IM.logo}" alt=""><div><b>사랑흐름</b><small>LOVE FLOW</small></div></div>
+  <div class="who"><img src="${IM.c1001}" alt="황규찬 사진"><div><div class="ti">대표</div><div class="nm">황규찬</div><div class="hj">黃圭燦</div></div></div>
+  <div class="ln"><b>M</b>010-2355-3565<br><b>T</b>070-4158-7786<br><b>W</b>www.loveflow.ai.kr<br><b>A</b>경기도 파주시 매봉길 17-13</div></div>
+  <div class="ic">${[['홈페이지','<path d="M3 11l9-7 9 7M5 10v10h14V10"/>'],['전화','<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>'],['제안서','<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'],['SNS','<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>'],['길찾기','<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>']].map(([n,p])=>`<div><i><svg viewBox="0 0 24 24">${p}</svg></i>${n}</div>`).join('')}</div>
+  <div class="two"><span>연락처 저장</span><span>내 명함 보내기</span></div>
+  <div class="wk"><b style="display:block;margin-top:4px">하는 일</b><div><b>기록 콘텐츠 제작 및 운영</b>마음여행 · 한 편의 기록 · 미리 써 보는 나의 자서전 · 우리 이야기 · 기관 맞춤 기록</div><div><b>디지털 명함 · 모바일 홈페이지 · 시즌 카드</b>명함과 모바일 홈페이지 제작 · 한 해 시즌 카드 제작과 발송</div><div><b>디지털 문해 · AI 교육</b>디지털 문해 교육 · 현장 실무 AI · 사랑흐름 안내자 양성</div></div>
+  <div class="tail">사랑흐름 · 디지털 명함 · 모바일 홈페이지 제작<br><u>무료 디지털 명함 만들기</u></div></div>`,
+ ()=>`<div class="hm"><div class="hd2"><b>모바일 홈페이지 견본</b><small>이 모양으로 만들어 드립니다</small></div>
+  <div class="gp">단체 · 모임</div>${[['학교 동창회','h7'],['동네 운동 모임','b5'],['러닝 크루','b1'],['종친회','n06_hanok_room_color']].map(([x,k])=>`<div class="it"><i style="background-image:url(${IM[k]})"></i>${x}<span>견본 보기 ›</span></div>`).join('')}
+  <div class="gp">개인 · 영업</div>${[['자동차 영업','ic_car'],['보험 설계사','hike'],['지역 의원','h6'],['사랑흐름 대표 황규찬','c1001']].map(([x,k])=>`<div class="it"><i style="background-image:url(${IM[k]})"></i>${x}<span>견본 보기 ›</span></div>`).join('')}
+  <div class="tail">사랑흐름 · 디지털 명함 · 모바일 홈페이지 제작</div></div>`,
+ ()=>`<div class="po"><p style="margin:0 0 8px;font-size:14px">가게 · 단체가 5분이면 만드는 행사 포스터예요. 카톡으로 보내고, 현수막 · 전단의 QR로도 같은 포스터가 열려요.</p>
+  <div class="tb"><span class="on">🎻 동네 음악회</span><span>🥐 가게 잔치</span><span>📱 배움 교실</span></div>
+  <div class="pp"><small>사랑흐름 디지털 포스터 · 견본</small><b>동네 음악회</b><div class="qr"><img src="${IM.qr}" alt="QR 견본" style="width:84px;height:84px"></div><small>휴대폰 카메라로 비추면 이 포스터가 열려요</small></div>
+  <div class="bt"><span>참가 신청하기</span><span>길 찾기</span><span>공유하기</span><span>링크 복사</span></div>
+  <ul><li>엔진 하나로 음악회 · 가게 잔치 · 배움 교실 어떤 행사든 그림과 글만 갈아 끼워요.</li><li>포스터 한 장마다 바뀌지 않는 주소와 QR이 하나씩 생겨요.</li><li>행사가 지나면 저절로 「지난 행사」로 바뀌고, 신청 단추는 내려가요.</li></ul>
+  <div class="tail"><u>나도 포스터 만들기</u> · 가입 없이 5분이면 만들어요 ›</div></div>`,
+ ()=>`<div class="sc2"><img src="${IM.santa1}" alt="시즌 카드 견본 그림"><div class="tx"><b style="color:var(--navy)">사랑흐름 마음 카드 · 견본</b><br>카드 그림 · 손글씨 이름 · 끝인사 · 서명 · 목소리 인사 · 배경 소리 · 매장 안내(예약 · 오시는 길)</div>
+  <div class="gf">🎁 카드와 함께 사랑흐름 여행을 선물해요. 받는 분은 카드 속 「선물 열어 보기」를 눌러 바로 여행을 시작해요.</div><div class="tx" style="padding-top:0"><b style="color:var(--navy)">받는 분이 처음 보는 봉투</b></div><img src="${IM.og}" alt="마음 카드 봉투" style="padding:0 14px 10px"><img src="${IM.santa3}" alt="" style="padding:0 14px 14px"><div class="tail"><u>나도 카드 보내기</u></div></div>`,
+ ()=>`<div class="rm"><img src="${IM.still}" alt="우리 이야기 그림"><div class="tx"><b style="color:var(--navy)">우리 이야기 · 마당</b><br>모임의 사진과 이야기를 회원이 함께 쌓아요. 초대 링크로 회원을 불러 사진 · 이야기를 함께 올려요.</div><div class="ps"><i style="background-image:url(${IM.hike})"></i><i style="background-image:url(${IM.h7})"></i><i style="background-image:url(${IM.b1})"></i></div><div class="tail">견본 사진 · <u>이야기방 만들기</u></div></div>`,
+ ()=>`<div class="nr"><b style="color:var(--navy);font-size:18px">그때 그 놀이</b><p style="margin:4px 0;font-size:14px">옛날 놀이를 휴대폰으로</p><img src="${IM.nori}" alt="그때 그 놀이" style="width:150px;height:150px;border-radius:32px;margin:10px auto;display:block"><p style="font-size:14.5px">손님이 휴대폰으로 옛날 놀이를 하고 가게 선물을 받아요.<br>손님은 무료로 놀아요.</p><div class="tail">가게 놀이 링크와 QR</div></div>`,
+ ()=>`<div class="sl"><div><b>준비 중</b><p>통합 솔루션 견본은 아직 없습니다.<br>완성품처럼 보이는 화면은 만들지 않습니다(GPT 설계도 다-3).</p></div></div>`];
+const T=[
+ {n:'가게·매장형',h:'음식점 · 카페 · 가게',t:['b'],l:'찾아오는 손님에게 가게와 소식을 알리고 재방문을 돕습니다',x:'음식점 · 식당 · 카페 · 빵집 · 치킨 · 주점 · 꽃집 · 미용실 · 네일 · 옷가게 · 동네 마트 · 약국 · 정육점 · 반찬가게',m:'KSKSNSS',f:['메뉴·대표 서비스','영업시간','예약·주문 방법']},
+ {n:'방문·현장형',h:'영업 · 출장 · 방문 서비스',t:['b'],l:'현장 상담 이후에도 소개와 연락이 이어집니다',x:'자동차 영업 · 보험 설계사 · 부동산 · 인테리어 · 수리 · 청소 · 이사 · 방문 교사 · 출장 요리',m:'KKSSNNS',f:['주요 서비스','서비스 지역','상담·예약 방법']},
+ {n:'강좌·문화형',h:'문화센터 · 학원 · 교실',t:['b','o'],l:'강좌·행사·참여 안내를 한곳에 모읍니다',x:'문화센터 · 문화원 · 평생학습관 · 학원 · 공방 · 요리 교실 · 음악 · 미술 · 운동 교실',m:'KKKSSSS',f:['기관·강좌명','일정·장소','신청 방법']},
+ {n:'회원·모임형',h:'모임 · 단체 · 협회',t:['o'],l:'구성원 소개와 소식·기록을 함께 나눕니다',x:'동창회 · 종친회 · 향우회 · 협회 · 상인회 · 동호회 · 봉사 모임',m:'KKSKKSS',f:['단체명','회원 수 범위','정기 일정']},
+ {n:'전문·개인 활동형',h:'작가 · 강사 · 프리랜서',t:['p','b'],l:'활동과 전문성을 소개하고 새로운 연결을 만듭니다',x:'작가 · 강사 · 디자이너 · 사진가 · 상담사 · 프리랜서',m:'KKSSSNS',f:['활동 분야','경력·작업','대표 결과물']},
+ {n:'직접 구성형',h:'직접 고를게요',t:['p','b','o'],l:'필요한 상품을 직접 골라 구성합니다',x:'',m:'KSSSSSS',f:[]}];
+const TG=[['o','단체 · 기관'],['b','개인 사업자'],['p','개인']];
+let st=0,cur=0,tg='b',ty=-1,sel=new Set(),own=false,gift=false,hint=true;
+const $=id=>document.getElementById(id);
+const tmp=s=>`<span class="tmp">${s}</span>`;
+const owned=i=>own&&i===0;
+const kind=i=>ty<0?'S':T[ty].m[i];
+const FT=`<div class="way"><button data-nav="back" aria-label="앞 화면">←</button><button data-nav="home" aria-label="처음 화면">⌂</button><button data-nav="fwd" aria-label="다음 화면">→</button></div><div class="ft"><div class="l"><a>서비스 이용</a><a>소개</a><a>이용약관</a><a class="pv">개인정보처리방침</a><a>환불정책</a><a>문의</a></div><div class="b"><span>사랑흐름</span><span>대표 황규찬</span><span>사업자 285-17-02228</span><span>통신판매 제2025-경기파주-1747호</span><span>개인정보책임 유상열</span><span>경기도 파주시 매봉길 17-13</span><span>070-4158-7786</span><span>hkcpcgg@gmail.com</span></div><div class="b">© 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.</div></div>`;
+
+function $tb(){const G=[['내 여행','#C9A96E','<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>'],['마음 전하기','#8A6FC9','<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'],['사랑흐름 여행','#E58A5F','<path d="M4 8a2 2 0 002-2h12a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H6a2 2 0 00-2-2v-2a2 2 0 000-4z"/>'],['둘러보기','#C25B7C','<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>'],['우리 이야기','#2E7D6B','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/>']];document.getElementById('tabbar').innerHTML=G.map(([n,c,p])=>`<div><i style="background:${c}"><svg viewBox="0 0 24 24">${p}</svg></i>${n}</div>`).join('');}
+function rec(i){const m=T[i].m,K=[0,1,3,4];P.forEach((_,k)=>{if(!K.includes(k)&&k!==6&&(m[k]==='K'||m[k]==='S'))K.push(k)});K.sort();return{K};}
+function step(){
+ if(st===0) return `<div class="st"><p class="from">${tmp('디지털 명함에서 이어서 왔어요')}</p><h2>${tmp('어떤 일을 하시나요?')}</h2><p>${tmp('누르면 바로 맞는 구성을 차려 드려요.')}</p>
+  ${T.map((t,i)=>`<button class="opt job" data-ty="${i}"><b>${tmp(t.h)}</b>${t.x?`<small>${t.x}</small>`:`<small>${tmp('필요한 것을 직접 고릅니다')}</small>`}<span class="go">›</span></button>`).join('')}</div>`;
+ if(st===1){const r=rec(ty);
+  const row=k=>{const on=sel.has(k),p=P[k],soon=k===6,rc=r.K.includes(k);
+   return `<div class="row2"><button class="chk ${on?'on':''} ${soon?'own':''}" data-i="${k}" ${soon?'disabled':''} aria-pressed="${on}"><span class="bx">${on?'✓':''}</span><span class="th" style="background-image:url(${IM[p.th]})"></span><span>${p.no} ${p.n}${rc?` <small style="color:var(--green);font-weight:700">${tmp('추천')}</small>`:''}${k===0?`<small style="display:block;color:var(--sub);font-size:12.5px">${tmp('지금 명함 번호 · 주소 · QR 그대로')}</small>`:''}</span><em>${soon?'준비 중':k===1?'주문제작':'값 자리'}</em></button><button class="smpb" data-big="${k}" aria-label="${p.n} 견본 보기">견본</button></div>`;};
+  return `<div class="st"><h2>${tmp(T[ty].h)}</h2><p>${tmp('추천은 미리 담아 두었어요. 누르면 빼고, 다시 누르면 담겨요.')}</p>
+  ${P.map((_,k)=>row(k)).join('')}
+  <div class="sum" style="margin-top:12px"><div><span>담은 것</span><span>${sel.size}개</span></div></div>
+  <button class="btn" data-go="2" ${sel.size?'':'disabled'}>다음</button></div>`;}
+ if(st===2){const pk=[...sel].sort();
+  return `<div class="st"><h2>${tmp('최종 구성과 합계 확인')}</h2><p>결제 전에 고르신 것과 값을 확인하세요.</p><div class="sum">${pk.map(i=>`<div><span>${P[i].no} ${P[i].n}</span><span>${i===1?'주문제작 · 상담 뒤 값':'값 자리'}</span></div>`).join('')}<div><span>합계</span><span>값 자리 합</span></div></div>
+  <button class="btn" data-go="3">구매하기</button></div>`;}
+ return `<div class="st"><h2>${tmp('신청을 받았어요')}</h2><p>고르신 상품은 나의 사랑흐름에서 이어서 만들 수 있어요.</p><div class="opt"><b>나의 사랑흐름</b><small>이용권 · 만드는 중 · 완성</small></div><button class="btn o" data-reset="1">처음으로</button><p style="font-size:13px;color:var(--sub)">시안이라 결제로 가지 않습니다.</p></div>`;
+}
+const HS=['job','pick','sum','done'];
+function ok(n){return n===0||(ty>=0&&(n<2||sel.size>0));}
+function nav(n,push){if(!ok(n))return;st=n;if(push!==false){try{history.pushState(null,'','#'+HS[n]);}catch(e){}}const b=$('body');if(b)b.scrollTop=0;try{window.scrollTo(0,0);}catch(e){}draw();}
+window.addEventListener('popstate',()=>{const n=HS.indexOf((location.hash||'#job').slice(1));if(n>=0&&ok(n)){st=n;draw();}else{st=0;draw();}});
+function draw(){ $('body').innerHTML=step(); }
+const NOTES=[
+ ['어떤 일을 하시나요',['이 화면은 명함 방의 명함 만들기(종이 명함 찍기 · 글자 읽기 · 확인)가 끝난 뒤에 이어집니다. 앞 화면은 명함 방이 지은 것을 그대로 씁니다.','명함 정보는 명함 방에서 넘겨받아 다시 묻지 않습니다(맨 위 한 줄).','업종을 누르면 바로 구성 화면으로 넘어갑니다.'],''],
+ ['구성 확인',['어떤 일이든 ①명함(유료) · ②홈페이지 · ④시즌 카드 · ⑤우리 이야기방은 늘 담기고, 일에 맞는 ③포스터 · ⑥놀이가 더해집니다(대표님 18시 35분). ⑦은 준비 중.','①은 지금 쓰는 명함 번호 · 주소 · QR 그대로 유료로 바뀝니다(창고 G24).','줄마다 「견본」을 누르면 그 상품 견본이 크게 열립니다. 견본은 지금 실제 견본 그대로.'],''],
+ ['최종 구성과 합계',['고른 것의 값만 더합니다. 할인 없음 · 다른 상품 권유 없음.'],''],
+ ['끝',['나의 사랑흐름 · 이용권 장부로 들어갑니다.'],'']];
+function note(){const k=Math.min(st,3),[h,l,x]=NOTES[k];
+ $('note').innerHTML=`<h2>${h}</h2><ol>${l.map(s=>`<li>${s}</li>`).join('')}</ol>${x}
+ <h3>어디에 붙나</h3><ul><li>명함 방의 명함 만들기 → 명함 완성 끝 화면의 추천 자리(명함 방 시안에 이미 있음) → 이 화면(www.loveflow.ai.kr/use/pack/)</li><li>/use/ 에서 오는 손님은 명함 방 만들기 화면으로 먼저 갑니다.</li><li>무료 명함은 명함 방 그대로.</li></ul><h3>대표님 확인</h3><ol><li>이 차례(명함 방 화면 → 어떤 일 → 구성 → 합계)로 갈까요?</li></ol>`;
+ const o=$('own');if(o){o.checked=own;o.onchange=e=>{own=e.target.checked;sel.delete(0);draw();};}
+}
+$('body').addEventListener('click',e=>{const b=e.target.closest('button,[data-big]');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.nav){if(d.nav==='home'){ty=-1;sel=new Set();return nav(0);}if(d.nav==='back'){if(st>0)history.back();return;}if(d.nav==='fwd'){return nav(st+1);}return;}
+ if(d.big!==undefined){const i=+d.big;$('ovT').textContent=P[i].no+' '+P[i].n+' · 견본';$('ovS').innerHTML=V[i]();$('ov').classList.add('on');$('ovX').focus();return;}
+ if(d.go){return nav(+d.go);}
+ if(d.gift){gift=true;return nav(1);}
+ if(d.free){$('note').insertAdjacentHTML('afterbegin','<p class="src"><span class="k">시안</span>무료 이용은 지금 만드는 화면 uriyagi.kr/card/new/ 로 바로 갑니다. 이 흐름과 섞지 않습니다.</p>');return;}
+ if(d.tg){tg=d.tg;return draw();}
+ if(d.ty){const n=+d.ty;if(n!==ty){ty=n;sel=new Set(rec(n).K);}return nav(1);}
+ if(d.i){const i=+d.i;if(i===6)return;sel.has(i)?sel.delete(i):sel.add(i);return draw();}
+ if(d.all){P.forEach((_,i)=>{if(kind(i)==='K'&&!owned(i))sel.add(i)});return draw();}
+ if(d.reset){ty=-1;sel=new Set();return nav(0);}
+});
+
+$('ovX').onclick=()=>$('ov').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('on');});
+draw();
+}
+</script>
+<div id="lfFoot"></div><script src="/lf-foot.js?v=15" defer></script>
+</body></html>
