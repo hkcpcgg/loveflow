@@ -14,7 +14,7 @@
  */
 (function(){
   if (window.__lfSvc) return; window.__lfSvc = 1;
-  var LF='https://www.loveflow.ai.kr', UR='https://uriyagi.kr', KK='http://pf.kakao.com/_ExndxfX/chat', SOL='https://cwp-dev.pages.dev/#/intro';
+  var LF='https://www.loveflow.ai.kr', UR='https://uriyagi.kr', KK='https://pf.kakao.com/_ExndxfX/chat', SOL='https://cwp-dev.pages.dev/#/intro';
   var CARD="<svg width='24' height='18' viewBox='0 0 24 18' aria-hidden='true'><rect x='1' y='1' width='22' height='16' rx='2.5' fill='#fff' stroke='#1E4A76' stroke-width='1.6'/><circle cx='7.5' cy='7' r='2.4' fill='#1E4A76'/><path d='M3.8 13.2c.7-2.2 2.2-3.1 3.7-3.1s3 .9 3.7 3.1' fill='#1E4A76'/><rect x='13' y='5.2' width='7' height='1.6' rx='.8' fill='#C9A96E'/><rect x='13' y='8.6' width='6' height='1.3' rx='.6' fill='#4A525C'/><rect x='13' y='11.4' width='4.5' height='1.3' rx='.6' fill='#4A525C'/></svg>";
   /* [상품표, 아이콘, 윗줄, 아랫줄, 주소] */
   var BIZ=[

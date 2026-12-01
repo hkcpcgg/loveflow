@@ -29,7 +29,7 @@
    ═══════════════════════════════════════════════════════════════ */
 (function () {
 
-  var KAKAO = "http://pf.kakao.com/_ExndxfX/chat";
+  var KAKAO = "https://pf.kakao.com/_ExndxfX/chat";
   /* ★v8 다른 도메인에서 부를 때는 사랑흐름 주소를 앞에 붙임 */
   var O = "", URI = false;
   try { URI = /(^|\.)uriyagi\.kr$/.test(location.hostname || ""); } catch (e) {}   /* ★v16 ③ */
