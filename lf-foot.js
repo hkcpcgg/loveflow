@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf-foot.js · v14 · 261126 · [대표 OK 261126 17:10] 푸터 메뉴 줄 맨 앞에 「서비스 이용」(→ 사랑흐름 /use/ · 다른 주소에서 불러도 사랑흐름으로). [무손] 그 밖 v13 전부.
+   현재 버전 ▶ lf-foot.js · v16 · 261201 · [소통 대장 311번 공지 · 다섯 방 받음 뒤 · 총괄 지음] ① 서비스 띠(data-lf-svc)가 붙은 화면은 「패밀리 사이트 ▾」를 저절로 뺌(띠와 같은 내용 · 307번) ② 메뉴 줄 「문의」를 카카오 노랑 바탕으로(307번 · 대표님 17시 12분) ③ uriyagi.kr 에서 부르면 「이용약관 · 개인정보처리방침」이 우리 이야기 약관(uriyagi.kr/terms/ · /privacy/)으로(303 · 312번) ④ 다시 그리기 window.LFFoot.paint()(302번 · 앱). [무손] 사업자 정보 · © 줄 · 글자 크기 맞춤 · 그 밖 v15 전부.
+  (이전) lf-foot.js · v15 · 261126 · 메인(/) · 서비스 이용(/use/)에서 패밀리 사이트를 뺌(아래 ★v15).
+  (이전) lf-foot.js · v14 · 261126 · [대표 OK 261126 17:10] 푸터 메뉴 줄 맨 앞에 「서비스 이용」(→ 사랑흐름 /use/ · 다른 주소에서 불러도 사랑흐름으로). [무손] 그 밖 v13 전부.
   (이전) lf-foot.js · v13 · 261123 · [대표 OK 261123 22:28 · 총괄-016 길 2] 「패밀리 사이트 ▾」를 다른 주소(uriyagi.kr 등)에서 불러도 붙임 · uriyagi.kr 에서 「지금 여기」= /card/ 아래는 디지털 명함 만들기, 그 밖은 우리 이야기 · 같은 주소 링크는 같은 창, 다른 주소는 새 창
   (이전) lf-foot.js · v12 · 261123 · [대표 261123 18:43 패밀리 사이트 메모 · 21:55 「쭉쭉 박차」] 메뉴 줄 끝 「패밀리 사이트 ↗」(우리 이야기로만 가던 것) → 「패밀리 사이트 ▾」 단추. 누르면 메뉴 줄 바로 아래로 여섯이 펼쳐짐: 사랑흐름 · 우리 이야기 · 디지털 명함 만들기 · 마음 카드 보내기 · 그때 그 놀이 · 통합 솔루션(준비 중). 지금 보는 곳은 「지금 여기」. 닫혀 있을 때 푸터 네 줄은 그대로. 목록은 FAM 한 곳만 고치면 모든 화면이 같이 바뀜. uriyagi.kr 에서 부를 때(O 있음)는 v11 처럼 안 붙음 — 우리 이야기 방이 같은 부품을 쓰도록 총괄-016 으로 알림.
    (이전) lf-foot.js · v11 · 261117 · [우리 이야기 흔적 걷기 · 대표 OK 261117 13:24] 사랑흐름 화면(O 가 빈 때)에서만 메뉴 줄 맨 끝에 「패밀리 사이트 ↗」(uriyagi.kr · 새 창) — 아래 띠 · ☰ · 메인의 우리 이야기 길을 걷고 남긴 하나뿐인 길. uriyagi.kr 에서 부를 때는 안 붙음. [무손] 그 밖 v10.
@@ -29,7 +31,8 @@
 
   var KAKAO = "http://pf.kakao.com/_ExndxfX/chat";
   /* ★v8 다른 도메인에서 부를 때는 사랑흐름 주소를 앞에 붙임 */
-  var O = "";
+  var O = "", URI = false;
+  try { URI = /(^|\.)uriyagi\.kr$/.test(location.hostname || ""); } catch (e) {}   /* ★v16 ③ */
   try { var hn = location.hostname || ""; if (hn && !/(^|\.)loveflow\.ai\.kr$/.test(hn) && hn !== "localhost" && hn !== "127.0.0.1") { O = "https://www.loveflow.ai.kr"; } } catch (e) {}
 
   /* ★v3 사업자 정보 — 사업자등록증과 똑같이 */
@@ -44,6 +47,7 @@
     + ".lfft-links a{color:#9d8f80;text-decoration:none;cursor:pointer;margin:0 5px;white-space:nowrap}"
     + ".lfft-links a.pv{font-weight:700;color:#7d6f60}"
     + ".lfft-links a:hover{text-decoration:underline}"
+    + ".lfft-links a.kk{background:#FEE500;color:#191919;font-weight:700;border-radius:999px;padding:2px 9px}"   /* ★v16 ② 카카오 노랑 */
     + ".lfft-biz{font-size:8.6px;line-height:1.75;margin-top:4px;text-align:left;word-break:keep-all}"
     + ".lfft-biz span{white-space:nowrap}"
     + ".lfft-biz a{color:#9d8f80;text-decoration:none}"
@@ -89,21 +93,22 @@
     '<a href="tel:' + BIZ.tel.replace(/-/g, "") + '">' + BIZ.tel + '</a>',
     '<a href="mailto:' + BIZ.mail + '">' + BIZ.mail + '</a>'
   ];
-  var HTML = ""
+  function SVC() { try { return !!document.querySelector('[data-lf-svc]'); } catch (e) { return false; } }   /* ★v16 ① 서비스 띠가 있으면 패밀리 사이트 뺌 */
+  function makeHtml() { var NOFAM = MAINPG || SVC(); return ""
     + '<div class="lfft">'
     +   '<div class="lfft-links">'
     +     '<a href="' + O + '/use/">서비스 이용</a>'   /* ★v14 */
     +     '<a href="' + O + '/about.html">소개</a>'
-    +     '<a href="' + O + '/trust.html#terms">이용약관</a>'
-    +     '<a class="pv" href="' + O + '/trust.html#privacy">개인정보처리방침</a>'
+    +     '<a href="' + (URI ? '/terms/' : O + '/trust.html#terms') + '">이용약관</a>'   /* ★v16 ③ */
+    +     '<a class="pv" href="' + (URI ? '/privacy/' : O + '/trust.html#privacy') + '">개인정보처리방침</a>'
     +     '<a href="' + O + '/trust.html#refund">환불정책</a>'
-    +     '<a href="' + KAKAO + '" target="_blank" rel="noopener">문의</a>'
-    +   (MAINPG ? '' : '<button type="button" class="fam">패밀리 사이트 ▾</button>')   /* ★v15 메인은 위에 다 있으니 뺌 */
+    +     '<a class="kk" href="' + KAKAO + '" target="_blank" rel="noopener">문의</a>'   /* ★v16 ② */
+    +   (NOFAM ? '' : '<button type="button" class="fam">패밀리 사이트 ▾</button>')   /* ★v15 메인은 위에 다 있으니 뺌 */
     +   '</div>'
-    +   (MAINPG ? '' : '<div class="lfft-fam">' + famHtml() + '</div>')
+    +   (NOFAM ? '' : '<div class="lfft-fam">' + famHtml() + '</div>')
     +   '<div class="lfft-biz"><span>' + BIZ_ITEMS.join('</span> &middot; <span>') + '</span></div>'
     +   '<div class="lfft-c">&copy; 2026 사랑흐름 &middot; LFRI&trade; &middot; 무단 복제 &middot; 상업적 이용 금지 &middot; Unauthorized use prohibited.</div>'
-    + '</div>';
+    + '</div>'; }
 
   /* 폭에 맞춘 글자 크기 — 사업자 정보가 두 줄에 드는 가장 큰 글자(7~11px) · © 줄은 한 줄에 들게 */
   function fit() {
@@ -125,11 +130,12 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
-  function paint() {
+  function paint(again) {
     css();
+    var HTML = makeHtml();
     var hosts = document.querySelectorAll("#lfFoot, .lf-foot");
     for (var i = 0; i < hosts.length; i++) {
-      if (hosts[i].getAttribute("data-lfft") === "1") { continue; }
+      if (!again && hosts[i].getAttribute("data-lfft") === "1") { continue; }
       hosts[i].innerHTML = HTML;
       /* ★v7 부르는 쪽이 data-refund="0" 이면 메뉴 줄의 「환불정책」을 뺌(파는 것이 없는 화면 · 우리 이야기) */
       if (hosts[i].getAttribute("data-refund") === "0") { var rf = hosts[i].querySelector('a[href$="/trust.html#refund"]'); if (rf) { rf.parentNode.removeChild(rf); } }
@@ -150,6 +156,9 @@
     } catch (e) {}
   }
   function start() { paint(); setTimeout(hqBack, 400); setTimeout(fit, 300); window.addEventListener("resize", fit); window.addEventListener("load", fit); try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); } } catch (e) {} setTimeout(fit, 2500); }   /* ★v10 글꼴이 늦게 와도 다시 맞춤(실폰 3줄 · © 줄 잘림) */
+
+  /* ★v16 ④ 한 페이지 안에서 화면이 바뀌는 곳(앱)은 새 화면을 그린 뒤 window.LFFoot.paint() 한 번 · 띠 유무를 다시 보고 새로 그림 */
+  window.LFFoot = { paint: function () { paint(true); }, ver: 16 };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
