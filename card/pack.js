@@ -1,0 +1,275 @@
+/* ★ 현재 버전 ▶ card/pack.js · v1 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
+   디자인 꾸러미 — 봉투 열(색 두세 가지씩) · 옛 우표 열둘 · 소인(보낸 날) · 직인 여섯(보내는 분 이름 직인 포함) · 봉인 넷 · 소리 여섯.
+   모두 사랑흐름이 직접 그린 그림(SVG)과 직접 지은 소리 — 남의 그림 · 실제 우표를 베끼지 않음 · 음원 파일 없음.
+   만들기(make.html)와 받은 카드(index.html)가 같이 씀. 다른 상품(명함 보내기 · 전단)도 봉투만 따로 불러 쓸 수 있음(아래 「쓰는 법」).
+   ─ 쓰는 법 ─
+     LFPack.random()                          → { env, stamp, post, chop, seal, sound } 무작위 한 벌(post = 오늘 날짜 d + 연월일 여섯 자리)
+     LFPack.dress(봉투 요소, pack, {from:'보내는 분'})  → 봉투 겉(무늬 · 덮개 색 · 우표 · 소인 · 봉인)을 입힘
+     LFPack.chop(key, '보내는 분')              → 직인 SVG 글(카드 끝 보내는 분 옆에 찍음)
+     LFPack.stampSvg(key) · LFPack.envSvg(key) · LFPack.sealSvg(key) · LFPack.postSvg(post)
+     LFPack.sound(key)                        → 받는 분이 열 때 나는 소리(lf/fx.js v5 의 LFFx.sfx)
+     LFPack.picker(상자, pack, 바뀌면(pack), {from:함수})  → 고르기 칸(봉투 · 우표 · 직인 · 봉인 · 소리 · 「다시 섞기」)
+     LFPack.ENV · STAMP · CHOP · SEAL · SOUND  → 목록(k · n)
+   [원칙] 백틱 금지 · 문자열 연결(+)만 · 서버에는 짧은 영문 이름만 저장(마음 카드 서버 13 버전 「꾸러미」 칸)
+   © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
+(function () {
+  if (window.LFPack) { return; }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function svg(vb, inner, extra) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '"' + (extra || '') + '>' + inner + '</svg>'; }
+  function uri(s) { return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s) + '")'; }
+  function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  /* ── 봉투 열 · 색 두세 가지씩 (k = 이름-번호) ── */
+  var ENVD = [
+    { k: 'hanji', n: '한지', v: [['#F3EBDD', '#D9C9AE', '#3B3328'], ['#F4E1E1', '#D8B4B4', '#4A2F33'], ['#E2ECE3', '#B9CDBC', '#2C3B30']] },
+    { k: 'navy', n: '남색 금빛', v: [['#1B2C47', '#C9A45C', '#F3E7CF'], ['#5A1720', '#C9A45C', '#F3E7CF'], ['#173A2B', '#C9A45C', '#F3E7CF']] },
+    { k: 'pass', n: '보딩 패스', v: [['#F7F5F0', '#2F6FB5', '#1D2433'], ['#F7F5F0', '#C8202F', '#1D2433'], ['#F7F5F0', '#2F7D4F', '#1D2433']] },
+    { k: 'window', n: '창문', v: [['#EFE7DA', '#B9A88C', '#3B3328'], ['#FFFFFF', '#C7CCD6', '#1D2433']] },
+    { k: 'check', n: '체크', v: [['#B3242C', '#FFFFFF', '#FFFFFF'], ['#1F5B3A', '#FFFFFF', '#FFFFFF'], ['#1B2C47', '#FFFFFF', '#FFFFFF']] },
+    { k: 'airmail', n: '옛 우체국', v: [['#FBF8F1', '#C8202F', '#1D2433', '#2F5FA8'], ['#FBF8F1', '#C8202F', '#1D2433', '#2F7D4F']] },
+    { k: 'kraft', n: '크라프트', v: [['#C9A77C', '#8E6B45', '#2B1F18'], ['#A9845A', '#6E5230', '#FFF6E8']] },
+    { k: 'saek', n: '색동', v: [['#FFFDF8', '#C8202F', '#1D2433'], ['#1B2C47', '#E6C17A', '#F3E7CF']] },
+    { k: 'holly', n: '호랑가시', v: [['#FBF6EE', '#1F7A43', '#3B3328'], ['#B3242C', '#1F7A43', '#FFFFFF'], ['#1F5B3A', '#C8202F', '#FFFFFF']] },
+    { k: 'night', n: '겨울밤 별빛', v: [['#14213D', '#E6C17A', '#F3E7CF'], ['#2A1A40', '#E6C17A', '#F3E7CF']] }
+  ];
+  var ENV = [];
+  ENVD.forEach(function (d) { d.v.forEach(function (c, i) { ENV.push({ k: d.k + '-' + (i + 1), n: d.n, t: d.k, c: c }); }); });
+  function envOf(k) { for (var i = 0; i < ENV.length; i++) { if (ENV[i].k === k) { return ENV[i]; } } return ENV[0]; }
+
+  /* 봉투 무늬 — 400 × 300 */
+  function envSvg(k) {
+    var e = envOf(k), c = e.c, b = c[0], m = c[1], o = '';
+    o += '<rect width="400" height="300" fill="' + b + '"/>';
+    if (e.t === 'hanji') {
+      var f = [[20, 30, 120, 44], [60, 120, 200, 110], [180, 40, 320, 70], [240, 200, 380, 230], [30, 240, 150, 260], [130, 180, 260, 160], [300, 120, 390, 150], [90, 70, 170, 100]];
+      f.forEach(function (p) { o += '<path d="M' + p[0] + ' ' + p[1] + 'Q' + ((p[0] + p[2]) / 2) + ' ' + (p[1] - 14) + ' ' + p[2] + ' ' + p[3] + '" stroke="' + m + '" stroke-width="1.2" fill="none" opacity=".7"/>'; });
+      for (var h = 0; h < 26; h++) { o += '<circle cx="' + ((h * 97) % 400) + '" cy="' + ((h * 61) % 300) + '" r="' + (1 + h % 3) + '" fill="' + m + '" opacity=".35"/>'; }
+    } else if (e.t === 'navy') {
+      o += '<rect x="12" y="12" width="376" height="276" fill="none" stroke="' + m + '" stroke-width="3"/><rect x="20" y="20" width="360" height="260" fill="none" stroke="' + m + '" stroke-width="1"/>';
+      [[60, 60], [340, 60], [60, 240], [340, 240], [200, 40]].forEach(function (p) { o += '<path d="M' + p[0] + ' ' + (p[1] - 7) + 'l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="' + m + '"/>'; });
+    } else if (e.t === 'pass') {
+      o += '<rect x="0" y="0" width="400" height="46" fill="' + m + '"/><rect x="300" y="46" width="100" height="254" fill="' + m + '" opacity=".1"/>';
+      o += '<path d="M300 52V296" stroke="' + m + '" stroke-width="2" stroke-dasharray="6 6"/>';
+      o += '<text x="20" y="31" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif" letter-spacing="3">사랑흐름 · 마음 탑승권</text>';
+      o += '<path d="M352 18l14 6-14 6-2-4 6-2-6-2z" fill="#fff"/>';
+      o += '<g fill="' + m + '" opacity=".5"><rect x="316" y="230" width="3" height="40"/><rect x="322" y="230" width="1.5" height="40"/><rect x="327" y="230" width="4" height="40"/><rect x="335" y="230" width="2" height="40"/><rect x="341" y="230" width="3" height="40"/><rect x="348" y="230" width="1.5" height="40"/><rect x="353" y="230" width="4" height="40"/><rect x="361" y="230" width="2" height="40"/><rect x="367" y="230" width="3" height="40"/><rect x="374" y="230" width="1.5" height="40"/></g>';
+    } else if (e.t === 'window') {
+      o += '<rect x="40" y="150" width="210" height="80" rx="8" fill="#fff" opacity=".55" stroke="' + m + '" stroke-width="2"/>';
+      o += '<path d="M60 172h150M60 190h120M60 208h90" stroke="' + m + '" stroke-width="2" opacity=".5"/>';
+    } else if (e.t === 'check') {
+      for (var x = 0; x < 400; x += 40) { o += '<rect x="' + x + '" y="0" width="20" height="300" fill="' + m + '" opacity=".18"/>'; }
+      for (var y = 0; y < 300; y += 40) { o += '<rect x="0" y="' + y + '" width="400" height="20" fill="' + m + '" opacity=".18"/>'; }
+    } else if (e.t === 'airmail') {
+      var s2 = c[3] || '#2F5FA8', st = '';
+      for (var a = -40; a < 440; a += 40) { st += '<path d="M' + a + ' 0l20 0-20 16-20 0z" fill="' + m + '"/><path d="M' + (a + 20) + ' 0l20 0-20 16-20 0z" fill="' + s2 + '"/>'; }
+      o += st + '<g transform="translate(0 284)">' + st + '</g>';
+      o += '<text x="24" y="44" font-size="15" font-weight="700" fill="' + s2 + '" font-family="sans-serif" letter-spacing="2">사랑흐름 우체국 · 항공</text>';
+    } else if (e.t === 'kraft') {
+      for (var g = 0; g < 40; g++) { o += '<circle cx="' + ((g * 53) % 400) + '" cy="' + ((g * 37) % 300) + '" r="' + (1 + g % 2) + '" fill="' + m + '" opacity=".35"/>'; }
+      o += '<path d="M0 150H400M200 0V300" stroke="#F3E7CF" stroke-width="5" opacity=".85"/><path d="M188 138q12 -24 24 0q-12 10 -24 0zM188 162q12 24 24 0" fill="none" stroke="#F3E7CF" stroke-width="4"/>';
+    } else if (e.t === 'saek') {
+      var band = ['#C8202F', '#F08A24', '#F5C842', '#2F7D4F', '#2F6FB5', '#8E3B8E'];
+      band.forEach(function (col, i) { o += '<rect x="0" y="' + (i * 7) + '" width="400" height="7" fill="' + col + '"/><rect x="0" y="' + (258 + i * 7) + '" width="400" height="7" fill="' + col + '"/>'; });
+    } else if (e.t === 'holly') {
+      function leaf(x, y, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><path d="M0 0c10-8 26-8 36 0-6 3-6 7 0 10-10 8-26 8-36 0 6-3 6-7 0-10z" fill="' + m + '"/></g>'; }
+      o += leaf(10, 20, 20) + leaf(30, 10, 60) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="40" cy="38" r="5"/><circle cx="50" cy="44" r="5"/><circle cx="44" cy="52" r="5"/></g>';
+      o += leaf(350, 260, -150) + leaf(360, 250, 160) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="352" cy="262" r="5"/><circle cx="362" cy="268" r="5"/><circle cx="356" cy="276" r="5"/></g>';
+    } else if (e.t === 'night') {
+      for (var n = 0; n < 34; n++) { o += '<circle cx="' + ((n * 113) % 400) + '" cy="' + ((n * 71) % 200) + '" r="' + (n % 5 === 0 ? 2 : 1) + '" fill="' + m + '" opacity="' + (n % 3 === 0 ? 1 : .6) + '"/>'; }
+      o += '<path d="M0 300V284q100-16 200 0t200-4V300z" fill="#fff" opacity=".85"/>';
+    }
+    return svg('0 0 400 300', o, ' preserveAspectRatio="xMidYMid slice"');
+  }
+
+  /* ── 옛 우표 열둘 (톱니 테두리 · 바랜 종이 · 「사랑흐름」) ── */
+  var STAMP = [
+    { k: 'magpie', n: '까치', bg: '#DCE8F0' }, { k: 'pine', n: '소나무', bg: '#E6EDDA' }, { k: 'snowman', n: '눈사람', bg: '#DDE6F3' },
+    { k: 'tree', n: '트리', bg: '#F3E1D9' }, { k: 'yeontan', n: '연탄', bg: '#EDE4D6' }, { k: 'bungeo', n: '붕어빵', bg: '#F4E7CF' },
+    { k: 'gyul', n: '귤', bg: '#E7EED9' }, { k: 'bell', n: '종', bg: '#F1E3D3' }, { k: 'candle', n: '촛불', bg: '#E9DDE6' },
+    { k: 'sled', n: '썰매', bg: '#E1EAF1' }, { k: 'hanok', n: '한옥 지붕', bg: '#EFE6D8' }, { k: 'dongbaek', n: '동백', bg: '#E6EEE2' }];
+  function stampOf(k) { for (var i = 0; i < STAMP.length; i++) { if (STAMP[i].k === k) { return STAMP[i]; } } return STAMP[0]; }
+  function perf(w, h, r) {   /* 톱니 테두리 — 가장자리를 반원으로 깎은 모양 */
+    var d = 'M0 0', s = r * 2, i;
+    for (i = 0; i < w; i += s) { d += 'H' + i + 'a' + r + ' ' + r + ' 0 0 0 ' + s + ' 0'; }
+    d += 'H' + w;
+    for (i = 0; i < h; i += s) { d += 'V' + i + 'a' + r + ' ' + r + ' 0 0 0 0 ' + s; }
+    d += 'V' + h;
+    for (i = w; i > 0; i -= s) { d += 'H' + i + 'a' + r + ' ' + r + ' 0 0 0 ' + (-s) + ' 0'; }
+    d += 'H0';
+    for (i = h; i > 0; i -= s) { d += 'V' + i + 'a' + r + ' ' + r + ' 0 0 0 0 ' + (-s); }
+    return d + 'Z';
+  }
+  function motif(k) {
+    if (k === 'magpie') { return '<path d="M16 40q10-14 26-10l10-6-4 8q4 8-4 14-12 6-28-6z" fill="#1D2433"/><path d="M24 38q8 4 16 0" stroke="#fff" stroke-width="4" fill="none"/><path d="M52 24l6-1-5 4z" fill="#1D2433"/><circle cx="48" cy="27" r="1.2" fill="#fff"/><path d="M12 44l-6 8 8-4z" fill="#2F5FA8"/><path d="M18 50h30" stroke="#6B4423" stroke-width="2"/>'; }
+    if (k === 'pine') { return '<path d="M32 10l-14 20h8l-12 16h36l-12-16h8z" fill="#1F5B3A"/><rect x="29" y="46" width="6" height="8" fill="#6B4423"/><path d="M8 56h48" stroke="#8E6B45" stroke-width="2"/>'; }
+    if (k === 'snowman') { return '<circle cx="32" cy="42" r="12" fill="#fff" stroke="#9AA8BA"/><circle cx="32" cy="24" r="8" fill="#fff" stroke="#9AA8BA"/><rect x="25" y="12" width="14" height="4" fill="#1D2433"/><rect x="27" y="4" width="10" height="9" fill="#1D2433"/><path d="M26 31q6 4 12 0" stroke="#C8202F" stroke-width="3" fill="none"/><circle cx="29" cy="23" r="1" fill="#1D2433"/><circle cx="35" cy="23" r="1" fill="#1D2433"/>'; }
+    if (k === 'tree') { return '<path d="M32 8l-16 24h8l-12 18h40l-12-18h8z" fill="#1F7A43"/><rect x="29" y="50" width="6" height="6" fill="#6B4423"/><path d="M32 3l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#E0A800"/><g fill="#C8202F"><circle cx="26" cy="30" r="2"/><circle cx="38" cy="38" r="2"/><circle cx="30" cy="44" r="2"/></g>'; }
+    if (k === 'yeontan') { return '<rect x="16" y="22" width="32" height="30" rx="3" fill="#2A2A2A"/><g fill="#6A6A6A"><circle cx="24" cy="30" r="2.5"/><circle cx="32" cy="30" r="2.5"/><circle cx="40" cy="30" r="2.5"/><circle cx="28" cy="38" r="2.5"/><circle cx="36" cy="38" r="2.5"/><circle cx="32" cy="45" r="2.5"/></g><path d="M26 18c-3-4 3-6 0-10M38 18c-3-4 3-6 0-10" stroke="#C8202F" stroke-width="2" fill="none"/>'; }
+    if (k === 'bungeo') { return '<path d="M10 34q14-16 34-6l10-8v24l-10-8q-20 10-34-2z" fill="#D99A45"/><circle cx="18" cy="32" r="2" fill="#5A3A1A"/><path d="M26 28q4 6 0 12M32 27q4 7 0 14M38 28q4 6 0 12" stroke="#B57A30" stroke-width="1.5" fill="none"/>'; }
+    if (k === 'gyul') { return '<circle cx="32" cy="36" r="16" fill="#F08A24"/><circle cx="26" cy="30" r="3" fill="#F6B05A"/><path d="M32 20q8-8 14-4-6 6-14 4z" fill="#2F7D4F"/><path d="M32 20v-4" stroke="#5A3A1A" stroke-width="2"/>'; }
+    if (k === 'bell') { return '<path d="M32 10c-10 0-14 10-14 20v8l-4 6h36l-4-6v-8c0-10-4-20-14-20z" fill="#D9A63A"/><circle cx="32" cy="48" r="4" fill="#B8862B"/><path d="M24 20q4-6 10-6" stroke="#F6D98A" stroke-width="2" fill="none"/><path d="M20 8q6 4 10 0M34 8q6 4 10 0" stroke="#C8202F" stroke-width="3" fill="none"/>'; }
+    if (k === 'candle') { return '<rect x="25" y="26" width="14" height="28" rx="2" fill="#F3E6D8" stroke="#C9B8A2"/><path d="M32 24c-5-6 0-12 0-16 0 4 5 10 0 16z" fill="#F0A33A"/><circle cx="32" cy="18" r="10" fill="#F0A33A" opacity=".2"/><path d="M18 54h28" stroke="#8E6B45" stroke-width="3"/>'; }
+    if (k === 'sled') { return '<path d="M12 40h34q8 0 8-8" stroke="#6B4423" stroke-width="3" fill="none"/><rect x="16" y="26" width="28" height="10" rx="2" fill="#C8202F"/><path d="M20 36v4M40 36v4" stroke="#6B4423" stroke-width="3"/><rect x="24" y="16" width="12" height="10" fill="#2F7D4F"/><rect x="29" y="16" width="2" height="10" fill="#F5C842"/>'; }
+    if (k === 'hanok') { return '<path d="M6 30q26-14 52 0l-4 4q-22-10-44 0z" fill="#3B3F4A"/><path d="M8 30q-2-6-4-6M56 30q2-6 4-6" stroke="#3B3F4A" stroke-width="3" fill="none"/><rect x="14" y="34" width="36" height="18" fill="#E8D9BE"/><rect x="20" y="38" width="8" height="10" fill="#8E6B45"/><rect x="36" y="38" width="8" height="10" fill="#8E6B45"/><path d="M8 30q24-10 48 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>'; }
+    return '<path d="M16 46q6-14 16-12" stroke="#1F5B3A" stroke-width="3" fill="none"/><path d="M14 44c-4-8 6-12 10-6" fill="#2F7D4F"/><g fill="#C8202F"><circle cx="34" cy="24" r="8"/><circle cx="44" cy="30" r="8"/><circle cx="40" cy="42" r="8"/><circle cx="28" cy="40" r="8"/><circle cx="26" cy="30" r="7"/></g><circle cx="35" cy="33" r="5" fill="#F5C842"/>';
+  }
+  function stampSvg(k) {
+    var s = stampOf(k);
+    return svg('-4 -4 72 84', '<path d="' + perf(64, 76, 2) + '" fill="#FBF7EE" stroke="rgba(0,0,0,.12)" stroke-width=".6"/>'
+      + '<rect x="5" y="5" width="54" height="66" fill="' + s.bg + '"/><rect x="5" y="5" width="54" height="66" fill="none" stroke="#8E7B62" stroke-width=".8"/>'
+      + '<g transform="translate(0 2)">' + motif(s.k) + '</g>'
+      + '<text x="32" y="67" text-anchor="middle" font-size="7.5" font-weight="700" fill="#5A4A3A" font-family="serif">사랑흐름</text>', ' width="100%" height="100%"');
+  }
+
+  /* ── 소인(날짜 도장) · 보낸 날 ── */
+  function today() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return 'd' + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()); }
+  function postDate(p) { var m = /^d(\d\d)(\d\d)(\d\d)$/.exec(String(p || '')); if (!m) { p = today(); m = /^d(\d\d)(\d\d)(\d\d)$/.exec(p); } return '20' + m[1] + '. ' + (+m[2]) + '. ' + (+m[3]); }
+  function postSvg(p, onDark) {
+    var ink = onDark ? 'rgba(243,231,207,.8)' : 'rgba(40,46,70,.72)';
+    return svg('0 0 140 70', '<defs><path id="lfpkArc" d="M14 35a21 21 0 0 1 42 0"/></defs>'
+      + '<circle cx="35" cy="35" r="30" fill="none" stroke="' + ink + '" stroke-width="2"/><circle cx="35" cy="35" r="22" fill="none" stroke="' + ink + '" stroke-width="1"/>'
+      + '<text font-size="7" font-weight="700" fill="' + ink + '" font-family="sans-serif"><textPath href="#lfpkArc" startOffset="50%" text-anchor="middle">사랑흐름 우체국</textPath></text>'
+      + '<text x="35" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + ink + '" font-family="sans-serif">' + esc(postDate(p)) + '</text>'
+      + '<path d="M70 22q8-5 16 0t16 0 16 0 16 0M70 35q8-5 16 0t16 0 16 0 16 0M70 48q8-5 16 0t16 0 16 0 16 0" fill="none" stroke="' + ink + '" stroke-width="2"/>', ' width="100%" height="100%"');
+  }
+
+  /* ── 직인 여섯 ── */
+  var CHOP = [{ k: 'lf', n: '사랑흐름' }, { k: 'maeum', n: '마음' }, { k: 'bok', n: '福' }, { k: 'chuk', n: '축' }, { k: 'name', n: '내 이름' }, { k: 'post', n: '정성 배달' }];
+  var RED = '#B3242C';
+  function nameOf(from) {
+    var s = String(from || '').replace(/\s*(드림|올림|씀|가)$/, '').trim();
+    var w = s.split(/\s+/); s = w[w.length - 1] || '';
+    s = s.replace(/[^가-힣一-鿿㐀-䶿A-Za-z]/g, '');
+    if (s.length > 4) { s = s.slice(-3); }
+    return s || '마음';
+  }
+  function sq(chars) {   /* 네모 낙관 — 글자 둘 · 셋 · 넷 */
+    var c = chars.split(''), t = '', fs, pos;
+    if (c.length === 1) { pos = [[50, 66]]; fs = 54; }
+    else if (c.length === 2) { pos = [[50, 44], [50, 86]]; fs = 38; }
+    else { if (c.length === 3) { c.push('印'); } pos = [[70, 44], [70, 86], [30, 44], [30, 86]]; fs = 36; }
+    for (var i = 0; i < pos.length && i < c.length; i++) { t += '<text x="' + pos[i][0] + '" y="' + pos[i][1] + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="' + RED + '" font-family="serif">' + esc(c[i]) + '</text>'; }
+    return svg('0 0 100 100', '<rect x="4" y="4" width="92" height="92" rx="6" fill="none" stroke="' + RED + '" stroke-width="6"/>' + t, ' width="100%" height="100%"');
+  }
+  function chop(k, from) {
+    if (k === 'maeum') { return sq('마음'); }
+    if (k === 'bok') { return sq('福'); }
+    if (k === 'chuk') { return svg('0 0 100 100', '<circle cx="50" cy="50" r="44" fill="none" stroke="' + RED + '" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="700" fill="' + RED + '" font-family="serif">축</text>', ' width="100%" height="100%"'); }
+    if (k === 'name') { return sq(nameOf(from)); }
+    if (k === 'post') { return svg('0 0 200 60', '<rect x="3" y="3" width="194" height="54" rx="8" fill="none" stroke="' + RED + '" stroke-width="4"/><text x="100" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="' + RED + '" font-family="serif">사랑흐름 우체국</text><text x="100" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="' + RED + '" font-family="serif" letter-spacing="4">정성 배달</text>', ' width="100%" height="100%"'); }
+    return svg('0 0 100 100', '<circle cx="50" cy="50" r="46" fill="' + RED + '"/><circle cx="50" cy="50" r="39" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="serif">사랑</text><text x="50" y="72" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="serif">흐름</text>', ' width="100%" height="100%"');
+  }
+
+  /* ── 봉인 넷 ── */
+  var SEAL = [{ k: 'wax', n: '밀랍' }, { k: 'heart', n: '하트' }, { k: 'star', n: '별' }, { k: 'flow', n: '사랑흐름 문양' }];
+  function sealSvg(k) {
+    var blob = '<path d="M50 4c10 0 14 8 22 10s16 4 18 14-4 16-2 24 6 16-2 24-18 6-24 12-10 10-18 8-14-8-22-10-18-4-20-14 4-16 2-24-6-16 2-24 18-6 24-12 8-8 20-8z" fill="' + (k === 'star' ? '#1B2C47' : k === 'flow' ? '#7A1E2C' : '#A8222C') + '"/><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>';
+    var mark;
+    if (k === 'heart') { mark = '<path d="M50 66c-14-10-22-18-22-27 0-7 5-11 11-11 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 4 11 11 0 9-8 17-22 27z" fill="rgba(255,255,255,.55)"/>'; }
+    else if (k === 'star') { mark = '<path d="M50 26l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z" fill="#E6C17A"/>'; }
+    else if (k === 'flow') { mark = '<path d="M30 56q10-16 20-6t20-6M30 46q10-16 20-6t20-6" fill="none" stroke="#F3E7CF" stroke-width="4" stroke-linecap="round"/>'; }
+    else { mark = '<text x="50" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="rgba(255,255,255,.6)" font-family="serif">사랑</text>'; }
+    return svg('0 0 100 100', blob + mark, ' width="100%" height="100%"');
+  }
+
+  /* ── 소리 여섯 (받는 분이 열 때 · lf/fx.js v5) ── */
+  var SOUND = [{ k: 'dingdong', n: '띵동' }, { k: 'sagak', n: '사각' }, { k: 'tuk', n: '툭' }, { k: 'bell', n: '종' }, { k: 'kung', n: '쿵' }, { k: 'tok', n: '톡' }];
+  function sound(k) { try { if (window.LFFx && LFFx.sfx) { LFFx.sfx(k || 'dingdong'); } } catch (e) { } }
+
+  function keys(a) { return a.map(function (x) { return x.k; }); }
+  function random() { return { env: pickOne(keys(ENV)), stamp: pickOne(keys(STAMP)), post: today(), chop: pickOne(keys(CHOP)), seal: pickOne(keys(SEAL)), sound: pickOne(keys(SOUND)) }; }
+  function fix(p) {   /* 빠지거나 모르는 값은 무작위로 채움(옛 카드 · 다른 기기) */
+    var r = random(); p = p || {};
+    function ok(list, v) { return keys(list).indexOf(v) >= 0; }
+    return { env: ok(ENV, p.env) ? p.env : r.env, stamp: ok(STAMP, p.stamp) ? p.stamp : r.stamp, post: /^d\d{6}$/.test(p.post || '') ? p.post : r.post,
+      chop: ok(CHOP, p.chop) ? p.chop : r.chop, seal: ok(SEAL, p.seal) ? p.seal : r.seal, sound: ok(SOUND, p.sound) ? p.sound : r.sound };
+  }
+
+  /* ── 봉투 입히기 ── */
+  var CSS = '.lfpk-st{position:absolute;right:12px;top:12px;z-index:7;width:30%;max-width:130px;pointer-events:none}'
+    + '.lfpk-st .sp{width:44%;margin-left:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));transform:rotate(3deg)}'
+    + '.lfpk-st .pm{position:absolute;right:22%;top:28%;width:100%;opacity:.95;transform:rotate(-8deg)}'
+    + '.lfpk-sl{display:block;width:100%;height:100%}'
+    + '.lfpk-chop{display:inline-block;width:46px;height:46px;vertical-align:middle;margin-left:6px;opacity:.88;transform:rotate(-4deg)}'
+    + '.lfpk-chop.wide{width:96px;height:30px}'
+    + '.lfpk-chop.hit{animation:lfpkHit .5s ease-out}@keyframes lfpkHit{0%{transform:scale(1.6) rotate(-4deg);opacity:0}60%{transform:scale(.94) rotate(-4deg);opacity:.95}100%{transform:scale(1) rotate(-4deg)}}'
+    + '.lfpk{margin:14px 0 4px;text-align:left}.lfpk .row{margin:10px 0 0}.lfpk .lb{font-size:13.5px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:8px}'
+    + '.lfpk .lb small{font-weight:500;color:#667085}'
+    + '.lfpk .ch{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}'
+    + '.lfpk .ch button{flex:0 0 auto;border:2px solid #E4E0D8;background:#fff;border-radius:12px;padding:4px;cursor:pointer;font:inherit;font-size:11.5px;color:#1D2433;min-width:58px}'
+    + '.lfpk .ch button.on{border-color:#1B2C47;box-shadow:0 0 0 2px rgba(27,44,71,.15)}'
+    + '.lfpk .ch .im{width:64px;height:48px;border-radius:8px;overflow:hidden;background-size:cover;background-position:center}'
+    + '.lfpk .ch .im2{width:44px;height:52px;margin:0 auto}.lfpk .ch .im3{width:44px;height:44px;margin:0 auto}'
+    + '.lfpk .ch b{display:block;font-weight:600;margin-top:3px;white-space:nowrap}'
+    + '.lfpk .mix{border:0;background:#1B2C47;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}'
+    + '.lfpk .pv{position:relative;width:240px;max-width:100%;aspect-ratio:4/3;margin:6px auto 0;border-radius:10px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.18);background-size:cover}'
+    + '.lfpk .pv .sl2{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px}';
+  function css() { if (document.getElementById('lfpkCss')) { return; } var s = document.createElement('style'); s.id = 'lfpkCss'; s.textContent = CSS; document.head.appendChild(s); }
+
+  function dress(el, p, info) {
+    if (!el) { return; }
+    css(); p = fix(p); info = info || {};
+    var e = envOf(p.env), bg = uri(envSvg(p.env));
+    var back = el.querySelector('.back'), flap = el.querySelector('.flap'), front = el.querySelector('.front'), seal = el.querySelector('.seal');
+    if (back) { back.style.background = bg + ' center/cover no-repeat,' + e.c[0]; }
+    if (front && info.pocket) { front.style.background = 'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06)),' + bg + ' center/cover no-repeat'; }
+    if (flap) {
+      var path = flap.querySelector('path');
+      if (path) { path.setAttribute('fill', shade(e.c[0], -0.08)); var line = flap.querySelectorAll('path')[1]; if (line) { line.setAttribute('stroke', e.c[1]); } }
+      else { flap.style.background = shade(e.c[0], -0.1); }
+    }
+    if (seal) { seal.innerHTML = '<span class="lfpk-sl">' + sealSvg(p.seal) + '</span>'; seal.style.background = 'none'; seal.style.boxShadow = 'none'; seal.style.fontSize = '0'; }
+    var ink = e.c[2] || '#fff';
+    (info.ink ? [].concat(info.ink) : [front]).forEach(function (n) { if (n) { n.style.color = ink; n.style.textShadow = light(e.c[0]) ? 'none' : '0 1px 2px rgba(0,0,0,.3)'; } });
+    var hint = el.querySelector('.hint'); if (hint && light(e.c[0])) { hint.style.color = ink; hint.style.background = 'rgba(0,0,0,.07)'; }
+    var st = el.querySelector('.lfpk-st');
+    if (!st) { st = document.createElement('div'); st.className = 'lfpk-st'; el.appendChild(st); }
+    st.innerHTML = '<div class="sp">' + stampSvg(p.stamp) + '</div><div class="pm">' + postSvg(p.post, !light(e.c[0])) + '</div>';
+    return p;
+  }
+  function light(hex) { var n = parseInt(String(hex).slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
+  function shade(hex, f) {
+    var n = parseInt(String(hex).slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function t(c) { return Math.max(0, Math.min(255, Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f))); }
+    return 'rgb(' + t(r) + ',' + t(g) + ',' + t(b) + ')';
+  }
+  function chopHtml(k, from, hit) { return '<span class="lfpk-chop' + (k === 'post' ? ' wide' : '') + (hit ? ' hit' : '') + '" aria-hidden="true">' + chop(k, from) + '</span>'; }
+
+  /* ── 고르기 칸 ── */
+  function picker(box, p, onChange, opt) {
+    if (!box) { return; }
+    css(); opt = opt || {}; p = fix(p);
+    function from() { return typeof opt.from === 'function' ? opt.from() : (opt.from || ''); }
+    function row(lb, list, key, thumb) {
+      return '<div class="row"><div class="lb">' + lb + '</div><div class="ch" data-k="' + key + '">' + list.map(function (x) {
+        return '<button type="button" data-v="' + x.k + '"' + (p[key] === x.k ? ' class="on"' : '') + '>' + thumb(x) + '<b>' + esc(x.n) + '</b></button>';
+      }).join('') + '</div></div>';
+    }
+    function draw() {
+      box.innerHTML = '<div class="lfpk"><div class="lb">꾸러미 <button type="button" class="mix">다시 섞기</button></div>'
+        + '<div class="pv" id="lfpkPv"><div class="sl2">' + sealSvg(p.seal) + '</div></div>'
+        + row('봉투', ENV, 'env', function (x) { return '<div class="im" style=\'background-image:' + uri(envSvg(x.k)) + '\'></div>'; })
+        + row('우표', STAMP, 'stamp', function (x) { return '<div class="im2">' + stampSvg(x.k) + '</div>'; })
+        + row('직인', CHOP, 'chop', function (x) { return '<div class="im3">' + chop(x.k, from()) + '</div>'; })
+        + row('봉인', SEAL, 'seal', function (x) { return '<div class="im3">' + sealSvg(x.k) + '</div>'; })
+        + row('소리', SOUND, 'sound', function () { return '<div class="im3" style="display:grid;place-items:center;font-size:22px">🔔</div>'; })
+        + '</div>';
+      var pv = box.querySelector('#lfpkPv');
+      pv.style.backgroundImage = uri(envSvg(p.env));
+      var st = document.createElement('div'); st.className = 'lfpk-st'; st.innerHTML = '<div class="sp">' + stampSvg(p.stamp) + '</div><div class="pm">' + postSvg(p.post, !light(envOf(p.env).c[0])) + '</div>'; css(); pv.appendChild(st);
+      box.querySelector('.mix').onclick = function () { var post = p.post; p = random(); p.post = post; draw(); sound('tok'); onChange && onChange(p); };
+      [].forEach.call(box.querySelectorAll('.ch button'), function (b) {
+        b.onclick = function () {
+          var k = b.parentNode.getAttribute('data-k'), sl = b.parentNode.scrollLeft; p[k] = b.getAttribute('data-v');
+          if (k === 'sound') { sound(p.sound); } else if (k === 'stamp') { sound('tok'); } else if (k === 'chop' || k === 'seal') { sound('kung'); } else { sound('sagak'); }
+          draw(); var c = box.querySelector('.ch[data-k="' + k + '"]'); if (c) { c.scrollLeft = sl; } onChange && onChange(p);
+        };
+      });
+    }
+    draw();
+    return { get: function () { return p; }, set: function (x) { p = fix(x); draw(); }, redraw: draw };
+  }
+
+  window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopHtml: chopHtml,
+    envSvg: envSvg, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
+})();

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/make.html · v4.2 · 261127 · [사랑흐름 총괄 68번] lf/pay-one.js 꼬리표 ?v=2 › ?v=3 만 바꿈(결제 창 가기 전 맡기기). [무손] 그 밖 v4.1 전부. -->
+<!-- ★ 현재 버전 ▶ card/make.html · v4.3 · 261201 · [④크리스마스 카드 오늘 론칭 · 작업 지시서 225번 v1.2 1장 3 · 2장 · 6장 · 소통 241 · 242 · 대표 OK 13시 11분] ①겉: 「카드 그림」 마흔셋(지금 열셋 + 그림 서른 card/img/xmas · art.js v3) · 들어올 때마다 차례 섞임 · 아래 꾸러미(card/pack.js · 봉투 · 우표 · 직인 · 봉인 · 소리 · 처음엔 무작위 · 「다시 섞기」) ②받는 분: 오늘은 일반형만(카드 한 장 · 링크 하나 · 「받는 분 이름 적기」 화면에서 숨김 · 지우지 않음) ③속: 「권하는 인사말」 크리스마스 여덟 줄(누르면 글칸에 · 그 자리 고치기) ④봉투에 꾸러미 · 카드 끝 보내는 분 옆 직인 · 열 때 고른 소리 ⑤판매 스위치가 켜져 있으면 결제 뒤에 보냄: 카드를 담으면 「결제 전에 확인해 주세요」 상자 › 「구매하기」 › 결제 끝 「구매가 완료됐어요. 이제 카드를 보내실 수 있어요.」 · 「내 카드 보기」 · 「링크 복사」 · 「카톡으로 보내기」 · 「다른 기기로 옮기기 ›」 · 맨 아래 「새해 · 설 인사도 같은 곳에서 만들 수 있어요」 · 「다른 것도 만들기 ›」 ⑥「유료」 표시 · 「무료 · 유료 견본」 걷음(29,900원 하나에 모두) ⑦저장 오류 말 표준 v0.2. 판매 스위치가 꺼져 있으면(값 0) 결제 없이 v4.2 처럼 바로 보냄. 짝꿍: 마음 카드 서버 13 · lf/pay-one.js v4 · card/index.html v3.5. -->
+<!-- (이전) card/make.html · v4.2 · 261127 · [사랑흐름 총괄 68번] lf/pay-one.js 꼬리표 ?v=2 › ?v=3 만 바꿈(결제 창 가기 전 맡기기). [무손] 그 밖 v4.1 전부. -->
 <!-- (이전) card/make.html · v4.1 · 261127 · [총괄 인계 3장 4번 · 마음카드 서버 11 버전 짝] 카드를 담다 서버가 「잠시 쉬고 있어요(멈춤)」 · 「오늘은 여기까지 받아요(하루 선)」로 답하면 그 말을 그대로 띄움(전에는 「연결이 끊겼어요」로만 보임). [무손] 그 밖 v4.0 전부. -->
 <!-- (이전) card/make.html · v4.0 · 261125 · [대표 19:15 · 사랑흐름-총괄-035 파일 올리기 공통 꼴] 받는 분 명단 — 파일 · 붙여 넣기로 올리면 이름(+소속)이 같은 줄은 빈칸만 채움(다른 값은 표에 있던 대로) · 없으면 새로 더함 · 같은 이름이 여럿 · 이름 없는 줄은 「못 맞춘 줄」 · 표 아래 결과 한 줄 「빈칸 채움 · 새로 더함 · 다른 값 · 못 맞춘 줄」 + 「되돌리기」 · 「양식 내려받기」 › 「명단 내려받기」(지금 명단을 엑셀로 · 비었으면 양식 · 엑셀 도구가 없으면 CSV) · 머리 줄은 앞 10줄에서 찾음 · 칸 이름 「소속」도 받음. [무손] 그 밖 v3.9 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v3.9 · 261125 · [착수 차례 5-3] 「고쳐서 다시 보내도 주소는 그대로예요.」 옆에 「다른 기기로 옮기기 ›」(/card/move.html). 그 밖 v3.8 그대로.
@@ -226,6 +227,9 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 .btnrow .go{margin-top:0}
 .hwsave{display:none;gap:8px;justify-content:center;margin-top:8px}.hwsave.on{display:flex}
 .att{display:grid;gap:8px}
+.gre{display:grid;gap:6px}.gre button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;text-align:left;font:inherit;font-size:13.5px;line-height:1.55;color:var(--ink);cursor:pointer}.gre button small{display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:2px}.gre button.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(27,44,71,.12)}
+.full .pic.ia,.cover .pic.ia{height:auto;display:block}.cover .pic.ia img{max-height:none;width:100%}.art .pic img.artimg{width:100%;height:100%;object-fit:cover}
+.paid{border:1.5px solid #E6C17A;background:#FFFBF0;border-radius:14px;padding:14px;margin:6px 0 10px}.paid .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.paid .acts2 a,.paid .acts2 button{display:block;text-align:center;border:0;border-radius:12px;padding:12px 6px;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;background:#F1EDE5;color:var(--navy)}.paid .acts2 .k{background:#FEE500;color:#191919}.nexty{margin-top:14px;font-size:13.5px;color:var(--sub)}.nexty a{color:var(--navy);font-weight:800}
 .h3t{font-size:15px;font-weight:800;color:var(--ink);margin:22px 0 8px;text-align:center}
 .gpanel{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;cursor:default}
 .attc.on .gpanel{display:block}
@@ -317,13 +321,15 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
     <button class="door" type="button" data-next="1">🎁 마음 카드 만들기</button>
     <div class="prep"><div class="t">미리 챙기면 한 번에 끝나요</div>
       <ol><li>준비된 카드 그림이나 사진 (없으면 사랑흐름 그림)</li><li>받으실 분 명단 (이름만)</li><li>넣을 링크 (명함 · 모바일 홈페이지 · 가게)</li><li>전화번호 · 가게 이름</li><li>서명 (한 번 써 두면 저장돼요)</li></ol></div>
-    <div class="samp"><a href="/card/sample.html#free">무료 견본 보기 ›</a><a href="/card/sample.html#pro">유료 견본 보기 ›</a></div>
+    <div class="samp"><a href="/card/sample.html">견본 보기 ›</a></div>
   </section>
 
   <!-- 1 겉 -->
   <section class="step" data-s="1">
     <div class="cover" id="cover"><div class="pic" id="coverPic"></div></div>
+    <div class="h3t" style="margin:16px 0 0;text-align:left">카드 그림</div>
     <div class="arts" id="arts"></div>
+    <div id="packBox"></div>
     <input class="vfile" id="fileP" type="file" accept="image/*">
     <button class="go" type="button" id="coverGo" disabled>다음</button>
   </section>
@@ -332,8 +338,8 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
   <section class="step" data-s="2">
     <h2>누구에게 마음을 전할까요?</h2>
     <div class="menv" id="menv"><div class="bk" id="mbk"></div><div class="cd" id="mcd"></div><div class="fr" id="mfr"><div class="nm" id="mnm">받는 분</div></div><div class="fl"><svg viewBox="0 0 100 58" preserveAspectRatio="none"><path id="mfp" d="M0 0 H100 L50 56 Z" fill="#a8222c"/><path d="M0 0 L50 56 L100 0" fill="none" stroke="#e7c873" stroke-width=".6"/></svg></div><div class="sl">💌</div><span class="sp" style="left:8px;top:-6px">✦</span><span class="sp" style="right:4px;top:30px;animation-delay:.5s">✦</span><span class="sp" style="left:40%;bottom:-8px;animation-delay:1s">✦</span></div>
-    <div class="chips sm" id="who"></div>
-    <div class="seg3" id="rmode" style="grid-template-columns:1fr 1fr"><button type="button" data-r="list" class="on">받는 분 이름 적기<small>한 분 한 분 이름을 적어 보내 드려요</small></button><button type="button" data-r="group">단체로 보내기<small>단체 대화방 · 단체 문자</small></button></div>
+    <div class="chips sm" id="who" style="display:none"></div>
+    <div class="seg3" id="rmode" style="grid-template-columns:1fr 1fr;display:none"><button type="button" data-r="list" class="on">받는 분 이름 적기<small>한 분 한 분 이름을 적어 보내 드려요</small></button><button type="button" data-r="group">단체로 보내기<small>단체 대화방 · 단체 문자</small></button></div>
 
     <div class="pane on" data-p="list">
       <table class="tbl" id="tbl"><thead><tr><th style="width:24%">소속</th><th style="width:24%">이름</th><th style="width:20%">직함</th><th style="width:24%">존칭</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
@@ -362,6 +368,8 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
     <div class="tone" id="tone"><button type="button" data-h="1" class="on">공손하게</button><button type="button" data-h="0">다정하고 편하게</button><button type="button" data-h="b">고객님께</button></div>
     <div class="seg" id="seg" style="margin-top:8px"><button type="button" data-m="short" class="on">짧게 담기</button><button type="button" data-m="more">조금 더 담기</button><button type="button" data-m="own">직접 쓰기</button></div>
     <div class="more" id="more"></div>
+    <div class="h3t" style="text-align:left;margin:16px 0 6px">권하는 인사말</div>
+    <div class="gre" id="gre"></div>
     <div class="paper"><div class="pcap">카드 속에 이렇게 담겨요</div><p class="tip">추가로 전할 마음을 적어 보세요 ✍️</p><textarea id="msg"></textarea></div>
     <p class="hint" id="manyNote" style="display:none">첫 줄 부르는 말은 받는 분 이름마다 저절로 바뀌어요.</p>
     <div class="srow"><button class="sbtn" type="button" id="msgSave">💾 이 글 저장</button><button class="sbtn" type="button" id="msgLoad">📂 저장한 글 불러오기</button></div>
@@ -414,8 +422,10 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 <div class="gleave" id="gLeave"><div class="bx"><h3>결제 창으로 잠시 이동해요</h3><p>카드 결제는 토스 결제 창에서 해요.<br>만들던 카드는 이 휴대폰에 그대로 담아 둘게요.<br>결제를 마치시면 이 자리로 돌아와요.</p><div class="row"><button type="button" class="no" id="gLeaveNo">취소</button><button type="button" class="yes" id="gLeaveGo">결제하러 가기</button></div></div></div>
 <script src="/lf-foot.js" defer></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
-<script src="art.js?v=2"></script>
-<script src="/lf/pay-one.js?v=3"></script>
+<script src="art.js?v=3"></script>
+<script src="/lf/fx.js?v=5"></script>
+<script src="pack.js?v=1"></script>
+<script src="/lf/pay-one.js?v=4"></script>
 <script>
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
@@ -452,7 +462,7 @@ var MORE={
 var ATT=[
  {k:'card',ic:'🪪',n:'내 명함 보내기',d:'받으신 분이 누르면 명함이 열려요',f:[['shop','가게 · 이름  예) 다복'],['url','명함 주소  예) uriyagi.kr/card/C-1001']]},
  {k:'map',ic:'📍',n:'오시는 길',d:'받으신 분이 누르면 지도가 열려요',f:[['shop','가게 이름  예) 다복'],['place','지도에서 찾을 이름  예) 파주 다복 복어']]}];
-var ST={cover:null,shape:'basic',rmode:'list',w:null,tone1:null,m:null,mf:'',mode:'short',picks:{},hw:{to:'',line:'',sig:''},att:[],av:{},gift:'',gno:'',gk:'',gway:'',gkeys:[],gname:'',mute:false,tone2:'1',tone3:'1'},MX={photo:'',voice:''},LIST=[],cur=0;
+var ST={cover:null,shape:'basic',rmode:'group',pack:null,w:null,tone1:null,m:null,mf:'',mode:'short',picks:{},hw:{to:'',line:'',sig:''},att:[],av:{},gift:'',gno:'',gk:'',gway:'',gkeys:[],gname:'',mute:false,tone2:'1',tone3:'1'},MX={photo:'',voice:''},LIST=[],cur=0;
 var ORD=[0,1,2,3,4,5];
 function dots(){$('dots').innerHTML=ORD.map(function(x){return '<i class="'+(x===cur?'on':'')+'"></i>'}).join('')}
 function go(n){if(cur===4)saveHW();cur=n;each('.step',function(s){s.classList.toggle('on',+s.dataset.s===cur)});dots();window.scrollTo({top:0,behavior:'smooth'});
@@ -468,22 +478,29 @@ function tick(){tone(196,0,.2)}function cheer(){tone(196,0,.4);tone(246.94,.1,.4
 /* ── 1 겉 · 카드 모양 ── */
 function coverArt(){return ST.cover==='photo'?null:ART[ST.cover==null?0:ST.cover]}
 function coverInner(h){var a=coverArt();if(!a)return '<img alt="" src="'+MX.photo+'" style="display:block;width:100%">';return art(a.k,a.a)+(a.snow&&!h?snow():'')}
-function autoShape(){var a=coverArt();ST.shape=((a&&a.k.charAt(0)==='x')||(ST.m!=null&&MOOD[ST.m].k==='xmas'))?'stripe':'basic'}
-function paintCover(){var p=$('coverPic'),cv=$('cover');autoShape();p.className='pic';p.style.background='';cv.className='cover'+(ST.cover!=null&&ST.shape==='stripe'?' xmas':'');cv.style.boxShadow=ST.cover==null?'none':'';cv.style.background=ST.cover==null?'transparent':'';
+function autoShape(){var a=coverArt();ST.shape=((a&&(a.k.charAt(0)==='x'||isImg(a)))||(ST.m!=null&&MOOD[ST.m].k==='xmas'))?'stripe':'basic'}
+function paintCover(){var p=$('coverPic'),cv=$('cover');autoShape();p.className='pic'+(isImg(coverArt())&&ST.cover!=='photo'&&ST.cover!=null?' ia':'');p.style.background='';cv.className='cover'+(ST.cover!=null&&ST.shape==='stripe'?' xmas':'');cv.style.boxShadow=ST.cover==null?'none':'';cv.style.background=ST.cover==null?'transparent':'';
  if(ST.cover==='photo'&&MX.photo){p.style.background='#fff';p.innerHTML='<img alt="" src="'+MX.photo+'">'}
  else if(ST.cover!=null){var a=coverArt();p.style.background=a.bg;p.innerHTML=coverInner()}
  else{p.innerHTML='<div class="empty" id="emptyPick"><span><b>🖼️</b>준비된 카드나 사진을 넣어 주세요<br><small style="font-size:13px">아래 그림에서 골라도 돼요</small></span></div>';$('emptyPick').onclick=function(){$('fileP').click()}}
  $('coverGo').disabled=ST.cover==null}
+/* v4.3 그림 목록은 들어올 때마다 차례가 섞여 보임(모두가 첫 그림만 고르지 않게) · 그림 파일은 작은 그림(thumb)으로 */
+var ARTORD=(function(){var o=ART.map(function(a,i){return i});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t}return o})();
+function isImg(a){return !!(a&&a.img)}
 function drawArts(){var h='<button class="art mine" type="button" data-i="photo"><div class="pic">'+(MX.photo?'<img alt="" src="'+MX.photo+'">':'📷')+'</div><b>'+(MX.photo?'다른 것 올리기':'준비된 카드 · 사진')+PT()+'</b></button>';
- h+=ART.map(function(a,i){return '<button class="art" type="button" data-i="'+i+'"><div class="pic" style="background:'+a.bg+'">'+art(a.k,a.a)+'</div><b>'+a.n+'</b></button>'}).join('');$('arts').innerHTML=h;
+ h+=ARTORD.map(function(i){var a=ART[i];return '<button class="art" type="button" data-i="'+i+'"><div class="pic" style="background:'+a.bg+'">'+(isImg(a)?'<img class="artimg" alt="" loading="lazy" src="'+a.th+'">':art(a.k,a.a))+'</div><b>'+a.n+'</b></button>'}).join('');$('arts').innerHTML=h;
  each($('arts').children,function(b){b.classList.toggle('on',String(ST.cover)===b.dataset.i);b.onclick=function(){if(b.dataset.i==='photo'){$('fileP').click();return}
   ST.cover=+b.dataset.i;tick();each($('arts').children,function(x){x.classList.toggle('on',x===b)});paintCover()}})}
 $('fileP').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1600,w=im.width,h=im.height,s=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);MX.photo=c.toDataURL('image/jpeg',.85);ST.cover='photo';tick();drawArts();paintCover()};im.onerror=function(){toast('이 그림은 열 수 없어요. 다른 것을 골라 주세요')};im.src=r.result};r.readAsDataURL(f);this.value=''};
 $('coverGo').onclick=function(){go(2)};
 drawArts();paintCover();
+/* v4.3 꾸러미 — 처음엔 무작위로 골라져 있음 · 「다시 섞기」 */
+ST.pack=window.LFPack?LFPack.random():null;
+var PK=window.LFPack?LFPack.picker($('packBox'),ST.pack,function(p){ST.pack=p},{from:function(){return ($('from')&&$('from').value)||''}}):null;
 
 /* ── 2 받는 분: 한 분 · 여러 분 · 모두에게 한 장 ── */
 each($('rmode').children,function(b){b.onclick=function(){ST.rmode=b.dataset.r;tick();each($('rmode').children,function(x){x.classList.toggle('on',x===b)});each('[data-p]',function(p){p.classList.toggle('on',p.dataset.p===ST.rmode)});ST.msgFor=null;wmCheck()}});
+each('[data-p]',function(p){p.classList.toggle('on',p.dataset.p===ST.rmode)});each($('rmode').children,function(x){x.classList.toggle('on',x.dataset.r===ST.rmode)});   /* v4.3 오늘은 일반형(카드 한 장 · 링크 하나)으로 열림 */
 $('who').innerHTML=WHO.map(function(w,i){return '<button class="chip" type="button" data-i="'+i+'"><span class="ic" style="background:'+w.c+'">'+w.ic+'</span>'+w.k+'</button>'}).join('');
 each($('who').children,function(b){b.onclick=function(){var i=+b.dataset.i,w=WHO[i];tick();if(ST.rmode!=='list')$('rmode').children[0].click();var e=-1;LIST.forEach(function(r,k){if(e<0&&!r.name)e=k});var row={org:'',name:w.k,title:'',hon:w.hon?'께':'에게',rel:i};if(e<0)LIST.push(row);else LIST[e]=row;drawTable()}});
 function blankRows(n){for(var k=0;k<n;k++)LIST.push({org:'',name:'',title:'',hon:'님께'})}
@@ -581,6 +598,18 @@ function setMode(m){ST.mode=m;each($('seg').children,function(x){x.classList.tog
  if(m==='own'){$('msg').value=((recipients()[0]||{}).op||RCP().call+',')+'\n';$('msg').focus()}else{$('msg').value=draft()}}
 each($('seg').children,function(b){b.onclick=function(){tick();setMode(b.dataset.m)}});
 function enterMsg(){var f=named()[0];$('tone').style.display=(ST.rmode==='list'&&f&&f.rel!=null&&f.name===WHO[f.rel].k&&named().length===1)?'none':'';if(ST.m==null&&!ST.mf){ST.m=0;each($('moods').children,function(x){x.classList.toggle('on',x.dataset.i==='0')})}$('manyNote').style.display=(ST.rmode==='list'&&named().length>1)?'block':'none';var key=ST.rmode+'|'+named().map(function(r){return addr(r)}).join(';')+'|'+ST.m+'|'+ST.mf+'|'+ST.tone2+'|'+ST.tone3;if(ST.msgFor!==key){ST.msgFor=key;ST.picks={};setMode('short')}}
+/* v4.3 권하는 인사말 · 크리스마스 여덟 줄(대표 OK 12월 1일 13시 11분 · 소통 242) — 누르면 글칸에 들어가고 그 자리에서 고칠 수 있음 */
+var GRE=[['가게 손님 · 짧게','올 한 해 저희를 찾아 주셔서 고맙습니다. 따뜻한 성탄 보내세요.'],
+ ['가게 손님 · 조금 더','문을 열고 찾아와 주신 손님 한 분 한 분이 올해 저희에게 큰 힘이 되었습니다. 메리 크리스마스! 가족과 함께 포근한 성탄 보내시고, 새해에도 반갑게 뵙겠습니다.'],
+ ['거래처 · 짧게','한 해 동안 함께해 주셔서 감사합니다. 즐거운 성탄 보내세요.'],
+ ['거래처 · 조금 더','올해도 믿고 함께해 주신 덕분에 많은 일을 잘 해낼 수 있었습니다. 기쁜 성탄 보내시고, 내년에도 좋은 인연 이어 가기를 바랍니다.'],
+ ['가족 · 친구 · 짧게','올해도 곁에 있어 줘서 고마워요. 메리 크리스마스!'],
+ ['가족 · 친구 · 조금 더','바쁜 한 해였지만 당신 덕분에 웃을 일이 많았어요. 따뜻한 밥 한 끼 함께하며 포근한 크리스마스 보내요. 늘 고맙고 사랑해요.'],
+ ['모임 회원 · 짧게','한 해 동안 모임에 함께해 주신 여러분, 고맙습니다. 즐거운 성탄 보내세요.'],
+ ['모임 회원 · 조금 더','올해도 모임에 함께해 주셔서 고맙습니다. 회원 여러분 모두 기쁜 성탄 보내시고, 새해에도 반갑게 만나요.']];
+$('gre').innerHTML=GRE.map(function(g,i){return '<button type="button" data-i="'+i+'"><small>'+g[0]+'</small>'+g[1]+'</button>'}).join('');
+each($('gre').children,function(b){b.onclick=function(){var g=GRE[+b.dataset.i];tick();ST.mode='own';each($('seg').children,function(x){x.classList.toggle('on',x.dataset.m==='own')});$('more').classList.remove('on');
+ $('msg').value=((recipients()[0]||{}).op||RCP().call+',')+'\n'+g[1];each($('gre').children,function(x){x.classList.toggle('on',x===b)})}});
 $('msgSave').onclick=function(){ls('lf_card_msg_v1',$('msg').value);tick();toast('이 글을 저장했어요. 다음 카드에서 불러올 수 있어요')};
 $('msgLoad').onclick=function(){var v=ls('lf_card_msg_v1');if(!v){toast('저장한 글이 아직 없어요');return}var lines=v.split('\n');var R0=recipients()[0];if(R0&&isOp(lines[0]))lines[0]=R0.op;$('msg').value=lines.join('\n');tick()};
 
@@ -637,7 +666,7 @@ function isOp(x){return x.length<40&&/(,|께|에게)$/.test(x)}
 function msgFor(R){var lines=$('msg').value.split('\n');if(isOp(lines[0]))lines[0]=R.op||R.call+',';return lines.join('\n')}
 function picHtml(){var a=coverArt(),inner=coverInner();if(ST.shape==='polar')return '<div class="pic" style="position:relative">'+inner+'<div class="pcap">'+esc($('dt').value||'')+'</div></div>';
  if(ST.shape==='poster')return '<div class="pic" style="position:relative;background:'+(a?a.bg:'#fff')+'">'+inner+'<div class="ptop">'+esc(RCP().to)+'</div></div>';
- return '<div class="pic'+(a?'':' hp')+'" style="background:'+(a?a.bg:'#fff')+'">'+inner+'</div>'}
+ return '<div class="pic'+(a&&!isImg(a)?'':' hp')+'" style="background:'+(a?a.bg:'#fff')+'">'+inner+'</div>'}
 function acts(){var h=buttonsOut(recipients()[0]).map(function(b,i){var u=b.type==='tel'?'tel:'+b.value:b.value;return '<a class="'+(i?'sub':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+esc(b.label)+'</span><span>›</span></a>'}).join('');
  var vu=vidUrl();if(vu)h+='<a class="sub" href="'+esc(vu)+'" target="_blank" rel="noopener"><span>영상 보기</span><span>›</span></a>';return h?'<div class="acts">'+h+'</div>':''}
 function ticket(){return ''}
@@ -645,12 +674,13 @@ function show(){if(cur===4)saveHW();autoShape();var a=coverArt()||{e:['#9E1420',
  $('mini').style.background=a.bg||'#fff';$('mini').innerHTML=coverInner(1);
  $('tada').textContent=recipients().length>1?'짜잔, 첫 분께 가는 카드예요 (모두 '+recipients().length+'장)':'짜잔, 이렇게 도착해요';
  $('envTo').innerHTML='<small>To.</small>'+(one()&&ST.hw.to?'<img alt="받는 분 이름 손글씨" src="'+ST.hw.to+'">':esc(R.to));
+ if(window.LFPack&&ST.pack){ST.pack.post=LFPack.today();LFPack.dress(e,ST.pack,{pocket:true,ink:$('envTo')})}
  $('stage').style.display='block';$('openBtn').style.display='block';$('full').style.display='none';$('cbar').style.display='none';$('cbar2').style.display='none';$('sendp').classList.remove('on');$('ov').classList.add('on');$('ov').scrollTop=0;
  $('sendBtn').textContent='💌 카드 보내기'}
-function openIt(){var R=recipients()[0]||RCP();$('env').classList.add('open');$('openBtn').style.display='none';cheer();
+function openIt(){var R=recipients()[0]||RCP();$('env').classList.add('open');$('openBtn').style.display='none';if(window.LFPack&&ST.pack&&!ST.mute)LFPack.sound(ST.pack.sound);else cheer();
  setTimeout(function(){$('stage').style.display='none';var f=$('full'),fr=($('from').value||'').trim();
   f.className='full f-'+ST.shape+(ST.shape==='stripe'?' xmas':'');
-  f.innerHTML=picHtml()+'<div class="bd">'+(one()&&ST.hw.to?'<div class="to2"><img alt="받는 분 이름 손글씨" src="'+ST.hw.to+'"></div>':'')+'<p></p>'+(ST.hw.line?'<div class="line1"><img alt="끝인사 손글씨" src="'+ST.hw.line+'"></div>':'')+(ST.hw.sig?'<div class="sig"><img alt="보내는 분 서명" src="'+ST.hw.sig+'"></div>':'')+'<div class="meta">'+esc($('dt').value||'')+(fr?'<br>'+esc(fr)+' 드림':'')+'</div>'+(MX.voice?'<button class="vbtn" type="button" id="pvPlay">▶ 목소리 인사 듣기</button>':'')+ticket()+acts()+'</div><div class="brand"><a href="'+LF+'" target="_blank" rel="noopener"><b>사랑흐름</b> 마음 카드</a><a href="'+LF+'/card/" target="_blank" rel="noopener">나도 카드 보내기 ›</a></div>';
+  f.innerHTML=picHtml()+'<div class="bd">'+(one()&&ST.hw.to?'<div class="to2"><img alt="받는 분 이름 손글씨" src="'+ST.hw.to+'"></div>':'')+'<p></p>'+(ST.hw.line?'<div class="line1"><img alt="끝인사 손글씨" src="'+ST.hw.line+'"></div>':'')+(ST.hw.sig?'<div class="sig"><img alt="보내는 분 서명" src="'+ST.hw.sig+'"></div>':'')+'<div class="meta">'+esc($('dt').value||'')+(fr?'<br>'+esc(fr)+' 드림':'')+(window.LFPack&&ST.pack?LFPack.chopHtml(ST.pack.chop,fr,1):'')+'</div>'+(MX.voice?'<button class="vbtn" type="button" id="pvPlay">▶ 목소리 인사 듣기</button>':'')+ticket()+acts()+'</div><div class="brand"><a href="'+LF+'" target="_blank" rel="noopener"><b>사랑흐름</b> 마음 카드</a><a href="'+LF+'/card/" target="_blank" rel="noopener">나도 카드 보내기 ›</a></div>';
   f.querySelector('p').textContent=msgFor(R);f.style.display='block';$('cbar').style.display='flex';$('cbar2').style.display='flex';
   var pp=$('pvPlay');if(pp)pp.onclick=function(){new Audio(MX.voice).play().catch(function(){})}},1500)}
 $('done').onclick=show;$('openBtn').onclick=openIt;$('env').onclick=function(){if(!$('env').classList.contains('open'))openIt()};
@@ -664,21 +694,30 @@ $('mute').onclick=function(){ST.mute=!ST.mute;$('mute').textContent=ST.mute?'소
 var SENT=[];
 function keep(c,k){try{var o=JSON.parse(localStorage.getItem('lfCardKeys')||'{}');o[c]=k;localStorage.setItem('lfCardKeys',JSON.stringify(o))}catch(e){}}
 function cardOut(R){var m=moodOf(),fr=($('from').value||'').trim(),a=coverArt();
- return {mood:m.k==='free'?ST.mf:m.k,to:R.to,tone:RCP().biz?'고객':RCP().hon?'공손':'편하게',way:ST.shape,art:a?a.k:'photo',greeting:msgFor(R),date:$('dt').value||'',from:fr?fr+' 드림':'',buttons:buttonsOut(R),video:vidUrl()}}
+ return {mood:m.k==='free'?ST.mf:m.k,to:R.to,tone:RCP().biz?'고객':RCP().hon?'공손':'편하게',way:ST.shape,art:a?a.k:'photo',greeting:msgFor(R),date:$('dt').value||'',from:fr?fr+' 드림':'',buttons:buttonsOut(R),video:vidUrl(),pack:ST.pack||null}}
 function saveOne(R,prev){var body={a:'save',card:cardOut(R),hands:{to:one()?(ST.hw.to||''):'',end:ST.hw.line||'',me:ST.hw.sig||''},media:{photo:ST.cover==='photo'?MX.photo:'',voice:MX.voice||''}};
  if(prev&&prev.c){body.c=prev.c;body.k=prev.k}
  if(DEMO)return Promise.resolve({ok:true,c:'shian'+Math.random().toString(36).slice(2,7),k:'x',url:''});
  return fetch(CARD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 $('sendBtn').onclick=function(){var b=this;if(b.disabled)return;
  var RS=recipients();if(!RS.length){toast('받으실 분을 먼저 넣어 주세요');return}
- b.disabled=true;var i=0,out=[];
+ b.disabled=true;var i=0,out=[];if(ST.pack)ST.pack.post=LFPack.today();
+ if(!DEMO&&window.LFPayOne&&!b.__pc){b.__pc=1;b.textContent='카드를 담는 중이에요…';try{sessionStorage.removeItem('lfPayPrice')}catch(e){}LFPayOne.price('card',function(n){PAYON=n>0;b.disabled=false;b.click();b.__pc=0});return}   /* v4.3 판매 스위치를 담기 직전에 다시 물음 */
  function next(){if(i>=RS.length){b.disabled=false;b.textContent='💌 다시 보내기 (주소 그대로)';SENT=out;drawSent();cheer();return}
   b.textContent='카드를 담는 중이에요… ('+(i+1)+'/'+RS.length+')';
   saveOne(RS[i],SENT[i]).then(function(d){if(!d||!d.ok){var x=new Error(d&&d.msg||'');x.lf=1;throw x}var url=d.url||LF+'/card/?c='+d.c;keep(d.c,d.k);out.push({nm:RS[i].nm,to:RS[i].to,c:d.c,k:d.k,url:url});i++;next()})
-  .catch(function(e){b.disabled=false;b.textContent='💌 이어서 보내기';SENT=out;drawSent();var em=e&&e.lf&&e.message;toast(em?em:'앗, '+(i+1)+'번째에서 연결이 끊겼어요. 다시 누르면 이어서 담아요')})}   /* v4.1 서버 안내 말(멈춤 · 하루 선)은 그대로 */
+  .catch(function(e){b.disabled=false;b.textContent='💌 이어서 보내기';SENT=out;drawSent();var em=e&&e.lf&&e.message;toast(em?em:'저장하지 못했어요. 쓰던 내용은 이 화면에 그대로 있어요. 인터넷 연결을 확인한 뒤 다시 해 주세요.')})}   /* v4.1 서버 안내 말(멈춤 · 하루 선)은 그대로 */
  next()};
 function smsHref(t){return (/iPhone|iPad|iPod/.test(navigator.userAgent)?'sms:&body=':'sms:?body=')+encodeURIComponent(t)}
+function paidAll(){if(!PAYON||DEMO)return true;var P=window.LFPayOne?LFPayOne.paidIds():{};return SENT.length&&SENT.every(function(s){return !!P[s.c]})}
 function drawSent(){var fr=($('from').value||'').trim();$('sendp').classList.add('on');$('cbar2').style.display='flex';
+ if(!paidAll()){$('sendH').textContent='';$('sendSub').textContent='';$('sendList').innerHTML='';$('allDone').style.display='none';$('sendList').nextElementSibling.style.display='none';payBox();setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100);return}
+ $('allDone').style.display='';$('sendList').nextElementSibling.style.display='';
+ if(PAYON&&!DEMO&&SENT.length){var s0=SENT[0],url0=s0.url;$('payOne').innerHTML='';$('sendH').textContent='';$('sendSub').textContent='';$('allDone').style.display='none';$('sendList').nextElementSibling.style.display='none';
+  $('sendList').innerHTML='<div class="paid"><h3 style="margin:0 0 4px;font-size:17px">구매가 완료됐어요. 이제 카드를 보내실 수 있어요.</h3><div class="u" style="font-size:12px;color:var(--sub);word-break:break-all">'+esc(url0)+'</div><div class="acts2"><a href="'+esc(url0)+'" target="_blank" rel="noopener">내 카드 보기</a><button type="button" data-w="copy">링크 복사</button><button type="button" class="k" data-w="kko">카톡으로 보내기</button><a href="/card/move.html">다른 기기로 옮기기 ›</a></div></div><p class="nexty">새해 · 설 인사도 같은 곳에서 만들 수 있어요<br><a href="/use/">다른 것도 만들기 ›</a></p>';
+  each($('sendList').querySelectorAll('[data-w]'),function(b){b.onclick=function(){if(b.dataset.w==='copy'){var ok=function(){toast('주소를 복사했어요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url0).then(ok,function(){toast(url0)});else toast(url0);return}
+   if(!window.Kakao||!Kakao.Share){toast('카카오톡 여는 중이에요. 잠시 뒤에 다시 눌러 주세요');return}try{Kakao.Share.sendDefault({objectType:'feed',content:{title:s0.to+', 마음 카드가 도착했어요',description:fr?fr+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:LF+'/card/og.jpg?v=1',link:{mobileWebUrl:url0,webUrl:url0}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:url0,webUrl:url0}}]})}catch(e){toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요')}}});
+  setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100);return}
  $('sendH').textContent=SENT.length>1?'카드 '+SENT.length+'장이 준비됐어요 🎉':'카드가 준비됐어요 🎉';
  $('sendSub').textContent=ST.rmode==='group'?'단톡방이나 단체 문자에 이 주소 하나만 올리면 돼요.':SENT.length>1?'한 분씩 눌러 보내 주세요. 보낸 줄은 흐려져요.':'';
  $('sendList').innerHTML=SENT.map(function(s,i){var txt=s.to+', 마음 카드가 도착했어요. '+s.url;
@@ -693,17 +732,17 @@ function drawSent(){var fr=($('from').value||'').trim();$('sendp').classList.add
  setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100)}
 /* ── 유료 결제 (판매 스위치: 결제 서버에 값이 있을 때만 보임 · /lf/pay-one.js) ── */
 var PAYON=false;
-function PT(){return PAYON?'<span class="paytag">유료</span>':''}
+function PT(){return ''}   /* v4.3 29,900원 하나에 모두 · 「유료」 표시 걷음 */
 function paidUsed(){var u=[];if(ST.cover==='photo')u.push('내 사진');if(MX.voice)u.push('목소리');if(ST.hw.line)u.push('끝인사 손글씨');if(ST.hw.sig)u.push('서명');if(ST.att.indexOf('map')>=0)u.push('오시는 길');if(ST.rmode==='group')u.push('단체로 보내기');return u}
 function payTags(){if(!PAYON)return;[$('tabs').querySelector('[data-t="line"]'),$('tabs').querySelector('[data-t="sig"]'),$('recBtn')].forEach(function(b){if(b&&!b.querySelector('.paytag'))b.insertAdjacentHTML('beforeend',PT())});
  var g=$('rmode').querySelector('[data-r="group"] small');if(g&&!$('rmode').querySelector('.paytag'))g.insertAdjacentHTML('beforebegin',PT());drawArts();if(cur===5)drawAtt()}
-if(!DEMO&&window.LFPayOne)LFPayOne.price('card',function(n){PAYON=n>0;payTags()});
-function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;var used=paidUsed();if(!used.length){$('payOne').innerHTML='';return}
- LFPayOne.render($('payOne'),{kind:'card',ver:'3-8',back:'/card/make.html',items:SENT.map(function(s){return {id:s.c,k:s.k}}),extra:{sent:SENT},note:'넣으신 유료 기능: '+used.join(' · ')+'. 결제하지 않으시면 받는 분께는 이 기능이 빠진 무료 카드로 보여요.',
-  beforeLeave:function(done){draftSave(done)}})}
-function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent;
- function after(){if(r.state==='paid'){cheer();toast('결제가 끝났어요. 유료 카드가 됐어요')}
-  else if(r.state==='linkfail'){toast('결제는 끝났어요. 유료 카드로 바꾸는 중이에요');var tries=0;(function again(){if(++tries>3){toast('유료 카드로 바꾸지 못했어요. 카카오톡으로 알려 주세요');return}setTimeout(function(){LFPayOne.relink(p,function(x){if(x.state==='paid'){payBox();cheer();toast('유료 카드가 됐어요')}else again()})},4000)})()}
+if(!DEMO&&window.LFPayOne)LFPayOne.price('card',function(n){PAYON=n>0});
+function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;
+ LFPayOne.render($('payOne'),{kind:'card',ver:'3-8',confirm:true,name:'사랑흐름 마음 카드 · 크리스마스',back:'/card/make.html',items:SENT.map(function(s){return {id:s.c,k:s.k}}),extra:{sent:SENT},
+  beforeLeave:function(done){draftSave(done)}})}   /* v4.3 결제 전 확인 상자(pay-one v4) · 결제가 끝나야 보내기 단추가 나옴 */
+function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent;if(r.pend)PAYON=true;
+ function after(){if(r.state==='paid'){cheer();drawSent()}
+  else if(r.state==='linkfail'){toast('결제는 끝났어요. 유료 카드로 바꾸는 중이에요');var tries=0;(function again(){if(++tries>3){toast('유료 카드로 바꾸지 못했어요. 카카오톡으로 알려 주세요');return}setTimeout(function(){LFPayOne.relink(p,function(x){if(x.state==='paid'){cheer();drawSent()}else again()})},4000)})()}
   else toast(r.msg||'결제가 끝나지 않았어요')}
  if(!sent||!sent.length){after();return}
  draftLoad(function(o){if(o&&o.ST){draftApply(o);idb(function(db){try{db.transaction('d','readwrite').objectStore('d').delete('draft')}catch(e){}})}
@@ -748,7 +787,7 @@ function draftApply(o){ST=o.ST;LIST=o.LIST||[];MX=o.MX||{photo:'',voice:''};$('m
  each($('rmode').children,function(x){x.classList.toggle('on',x.dataset.r===ST.rmode)});each('[data-p]',function(p){p.classList.toggle('on',p.dataset.p===ST.rmode)});
  each($('moods').children,function(x){x.classList.toggle('on',ST.m!=null&&x.dataset.i===String(ST.m))});each($('tone').children,function(x){x.classList.toggle('on',x.dataset.h===ST.tone2)});
  each($('seg').children,function(x){x.classList.toggle('on',x.dataset.m===ST.mode)});
- if(LIST.length<3)blankRows(3-LIST.length);drawTable();drawArts();paintCover();paintV();markTabs()}
+ if(LIST.length<3)blankRows(3-LIST.length);drawTable();drawArts();paintCover();paintV();markTabs();if(PK&&ST.pack)PK.set(ST.pack)}
 (function(){var q=new URLSearchParams(location.search),gno=q.get('gno'),gk=q.get('gk'),gf=q.get('gfail');if(!gno&&!gf)return;
  try{history.replaceState(null,'','/card/make.html')}catch(e){}
  draftLoad(function(o){if(o&&o.ST){draftApply(o);idb(function(db){try{db.transaction('d','readwrite').objectStore('d').delete('draft')}catch(e){}})}else{toast('만들던 카드를 찾지 못했어요. 처음부터 다시 만들어 주세요')}

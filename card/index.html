@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.4 · 261125 · [착수 차례 5-2 유료 기능 잠금] 잠금은 마음 카드 서버 8 버전이 함(판매 스위치가 켜지고 무료 카드면 유료 기능을 빼고 보냄 · 화면은 받은 대로 그림). 보내신 분 칸에만 「넣으신 유료 기능은 결제하면 받는 분께 보여요.」 한 줄(잠겨서 뺀 것이 있을 때). 그 밖 v3.3 그대로.
+<!-- ★ 현재 버전 ▶ card/index.html · v3.5 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 3 · 2장 5 · 6장] ①마음 카드 서버 13 「결제 전」 카드를 받는 분이 열면 「카드를 준비하고 있어요」 ②보내신 분(고침열쇠)은 결제 전에도 다 보임 · 보내신 분 칸에 결제 전이라는 한 줄 ③카드에 고른 꾸러미(card/pack.js)로 봉투 무늬 · 덮개 · 우표 · 소인(보낸 날) · 봉인을 입히고 · 보내는 분 옆에 직인 · 열 때 고른 소리 ④그림 파일(art.js v3 · 세로 그림)은 통째로 보임 ⑤사진 · 목소리 따로 받기에 고침열쇠를 함께(결제 전 미리보기) · lf/fx.js v5. 꾸러미가 없는 옛 카드는 v3.4 그대로. [무손] 그 밖 v3.4 전부. -->
+<!-- (이전) card/index.html · v3.4 · 261125 · [착수 차례 5-2 유료 기능 잠금] 잠금은 마음 카드 서버 8 버전이 함(판매 스위치가 켜지고 무료 카드면 유료 기능을 빼고 보냄 · 화면은 받은 대로 그림). 보내신 분 칸에만 「넣으신 유료 기능은 결제하면 받는 분께 보여요.」 한 줄(잠겨서 뺀 것이 있을 때). 그 밖 v3.3 그대로.
      (이전) card/index.html · v3.3 · 261123 · [대표 261123 21:05 「무료로 마음을 전하는 전 단계 서비스 링크 다 걸어야」 · 받는 사람 화면 기본 링크 규칙] 카드 아래 「사랑흐름 둘러보기」 상자: 마음 한마디 · 삐뚤빼뚤 마음 도화지 · 여행의 기록. 그 밖 v3.2 그대로.
      (이전) card/index.html · v3 · 261123 · [art.js v2] 그림 꼬리표 ?v=2(옛 연하장 걷고 복주머니). [무손] 그 밖 v2.
 (이전) card/index.html · v2 · 261123 · [만들기 붙임] 번호 없이 열면 만들기(make.html)로 · 카드 모양을 만들기 미리보기와 같게(그림 열셋 card/art.js · 크리스마스 줄무늬 테두리 · 봉투 색 · 날짜와 보내는 분). [무손] 그 밖 v1.
@@ -199,7 +200,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
 </script>
-<script src="art.js?v=2"></script>
+<script src="art.js?v=3"></script>
+<script src="pack.js?v=1"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -210,7 +212,7 @@ var T = {
       repPh:'신고 사유',repGo:'신고하기',repDone:'신고가 접수됐어요. 고마워요',fail:'잠시 연결이 어려워요. 조금 뒤에 다시 해 주세요',
       none:'카드를 찾을 수 없어요',noneP:'주소가 맞는지 한 번 더 봐 주세요.',hidden:'이 카드는 지금 볼 수 없어요',hiddenP:'신고가 들어와 잠시 가려 두었어요.',
       expired:'보관 기간이 지났어요',expiredP:'마음 카드는 보낸 날부터 1년 동안 보관해요.',err:'카드를 불러오지 못했어요',errP:'잠시 뒤에 다시 열어 주세요.',
-      make:'마음 카드 만들기는 곧 열려요',makeP:'12월에 사랑흐름 마음 카드로 고마운 분께 마음을 전해 보세요.',goHome:'사랑흐름 둘러보기 ›',
+      unpaid:'카드를 준비하고 있어요',unpaidP:'',unpaidMine:'결제 전이에요. 받는 분께는 「카드를 준비하고 있어요」로 보여요.',make:'마음 카드 만들기는 곧 열려요',makeP:'12월에 사랑흐름 마음 카드로 고마운 분께 마음을 전해 보세요.',goHome:'사랑흐름 둘러보기 ›',
       from:function(n){return n+' 님이 보낸 카드예요';},dear:'소중한 분께',voice:'목소리 인사 듣기',voiceLoad:'목소리를 꺼내는 중이에요',video:'영상 보기',
       photoWait:'사진을 꺼내는 중이에요',leaveP:function(h){return h+' 사이트로 이동해요. 보낸 분이 넣은 주소예요.';},
       opened:function(t){return '받는 분이 '+t+'에 처음 열어 보셨어요 🎉';},notYet:'아직 받는 분이 열어 보지 않으셨어요.',lockT:'넣으신 유료 기능은 결제하면 받는 분께 보여요.',mineT:'보내신 분께만 보이는 칸이에요',
@@ -220,7 +222,7 @@ var T = {
       repPh:'Reason',repGo:'Report',repDone:'Thank you. Your report was received.',fail:'Connection trouble. Please try again soon.',
       none:'Card not found',noneP:'Please check the address once more.',hidden:'This card is not available now',hiddenP:'It has been hidden for review after a report.',
       expired:'This card has expired',expiredP:'Heart Cards are kept for one year from the day they were sent.',err:'Could not load the card',errP:'Please open it again in a moment.',
-      make:'Making Heart Cards opens soon',makeP:'This December, send your heart to someone dear with a Loveflow Heart Card.',goHome:'Explore Loveflow ›',
+      unpaid:'Your card is being prepared',unpaidP:'',unpaidMine:'Not paid yet. The recipient sees "Your card is being prepared".',make:'Making Heart Cards opens soon',makeP:'This December, send your heart to someone dear with a Loveflow Heart Card.',goHome:'Explore Loveflow ›',
       from:function(n){return 'A card from '+n;},dear:'To someone dear',voice:'Play voice greeting',voiceLoad:'Loading the voice greeting',video:'Watch the video',
       photoWait:'Loading the photo',leaveP:function(h){return 'You are going to '+h+'. The sender added this address.';},
       opened:function(t){return 'First opened on '+t+' 🎉';},notYet:'Not opened yet.',lockT:'Paid features you added will show after payment.',mineT:'Only you, the sender, can see this',
@@ -244,7 +246,7 @@ function toast(m){ var el=$('toast'); el.textContent=m; el.classList.add('on'); 
 function showState(code){
   window.__state = code;
   $('load').style.display='none'; $('envBox').style.display='none'; $('cardWrap').style.display='none';
-  var map = {none:['none','noneP'],hidden:['hidden','hiddenP'],expired:['expired','expiredP'],err:['err','errP'],make:['make','makeP']};
+  var map = {unpaid:['unpaid','unpaidP'],none:['none','noneP'],hidden:['hidden','hiddenP'],expired:['expired','expiredP'],err:['err','errP'],make:['make','makeP']};
   var m = map[code] || map.err, box = $('err');
   box.innerHTML=''; var big=document.createElement('div'); big.className='big'; big.textContent=t(m[0]);
   var p=document.createElement('div'); p.textContent=t(m[1]);
@@ -262,6 +264,7 @@ function api(params){
   return fetch(u).then(function(r){ return r.json(); });
 }
 
+function mk(p){ var k=myKey(CID); if(k) p.k=k; return p; }   /* v3.5 결제 전 미리보기 — 보내신 분 고침열쇠 */
 function handImg(src, cls){ var i=new Image(); i.src=src; i.alt=''; i.className=cls||'hand'; return i; }
 
 function fillCard(d, again){
@@ -275,13 +278,14 @@ function fillCard(d, again){
   var eh = $('endHand'); eh.innerHTML=''; if (h.end) { eh.appendChild(handImg(h.end)); }
   var sg = $('sign'); sg.innerHTML=''; if (h.me) { sg.appendChild(handImg(h.me)); }
   var dt = $('date'); dt.textContent=''; if (c.date) { dt.appendChild(document.createTextNode(c.date)); } if (c.from) { if (c.date) dt.appendChild(document.createElement('br')); dt.appendChild(document.createTextNode(c.from)); }
+  if (window.LFPack && hasPack(c)) { dt.insertAdjacentHTML('beforeend', LFPack.chopHtml(c.pack.chop, c.from || '', !again)); }
   if (!again) { paintFrame(c); }
   if (!again) {
     var pic = $('pic'); pic.innerHTML='';
     if (d.has && d.has.photo) {
       var w=document.createElement('div'); w.className='art'; w.style.height='220px'; w.textContent='';
       var wt=document.createElement('div'); wt.className='wait'; wt.textContent=t('photoWait'); pic.appendChild(w); pic.appendChild(wt);
-      api({a:'media', c:CID, m:'photo'}).then(function(r){ if(r&&r.ok&&r.data){ pic.innerHTML=''; var im=new Image(); im.alt=''; im.className='ph'; im.src=r.data; pic.classList.add('hp'); pic.style.background='#fff'; pic.appendChild(im); } else { drawArt(); } }).catch(drawArt);
+      api(mk({a:'media', c:CID, m:'photo'})).then(function(r){ if(r&&r.ok&&r.data){ pic.innerHTML=''; var im=new Image(); im.alt=''; im.className='ph'; im.src=r.data; pic.classList.add('hp'); pic.style.background='#fff'; pic.appendChild(im); } else { drawArt(); } }).catch(drawArt);
     } else { drawArt(); }
   }
   var vb = $('voiceBox'); vb.innerHTML='';
@@ -293,7 +297,7 @@ function fillCard(d, again){
     b.addEventListener('click', function(){
       if (au) { if (au.paused) { au.play(); ic.textContent='❚❚'; } else { au.pause(); ic.textContent='▶'; } return; }
       tx.textContent=t('voiceLoad');
-      api({a:'media', c:CID, m:'voice'}).then(function(r){
+      api(mk({a:'media', c:CID, m:'voice'})).then(function(r){
         tx.textContent=t('voice'); if(!r||!r.ok){ toast(t('fail')); return; }
         au=new Audio(r.data); au.onended=function(){ ic.textContent='▶'; };
         au.play().then(function(){ ic.textContent='❚❚'; }).catch(function(){ toast(t('fail')); });
@@ -312,22 +316,24 @@ function fillCard(d, again){
     bx.appendChild(a);
   });
   var mb=$('mineBox');
-  if (d.mine) { mb.style.display='block'; mb.textContent = t('mineT')+' · '+(d.opened ? t('opened')(d.opened) : t('notYet'))+(d.locked ? ' '+t('lockT') : ''); } else { mb.style.display='none'; }
+  if (d.mine) { mb.style.display='block'; mb.textContent = t('mineT')+' · '+(d.unpaid ? t('unpaidMine') : (d.opened ? t('opened')(d.opened) : t('notYet')))+(d.locked ? ' '+t('lockT') : ''); } else { mb.style.display='none'; }
 }
 
 function artOf(){ var k=(window.__card&&window.__card.card&&window.__card.card.art)||''; for(var i=0;i<ART.length;i++){ if(ART[i].k===k) return ART[i]; } return null; }
 function drawArt(){
   var pic=$('pic'); pic.innerHTML=''; var A=artOf();
-  if (A) { pic.style.background=A.bg; pic.innerHTML=art(A.k,A.a)+(A.snow?snow():''); return; }
+  if (A) { pic.style.background=A.bg; pic.innerHTML=art(A.k,A.a)+(A.snow?snow():''); pic.classList.toggle('hp', !!A.img); return; }
   var a=document.createElement('div'); a.className='art';
   var s1=document.createElement('div'); s1.textContent='❄ '+t('art')+' ❄'; var s2=document.createElement('small'); s2.textContent=t('art2');
   s1.appendChild(s2); a.appendChild(s1); pic.appendChild(a);
 }
 function paintFrame(c){
-  var A=artOf(), x=(c.mood==='xmas')||(A&&A.k.charAt(0)==='x');
+  var A=artOf(), x=(c.mood==='xmas')||(A&&(A.k.charAt(0)==='x'||!!A.img));
   $('frame').classList.toggle('plain', !x);
   if (A) { var env=$('env'); env.querySelector('.back').style.background='linear-gradient(135deg,'+A.e[1]+','+A.e[2]+')'; env.querySelector('.flap path').setAttribute('fill', A.e[0]); }
+  if (window.LFPack && hasPack(c)) { LFPack.dress($('env'), c.pack, {ink:[$('envTo'), $('envFrom')]}); }   /* v3.5 꾸러미 */
 }
+function hasPack(c){ return !!(c && c.pack && c.pack.env); }
 
 function askLeave(url){
   var host=''; try{ host=new URL(url).hostname; }catch(e){ host=url; }
@@ -348,7 +354,9 @@ $('repGo').onclick=function(){
 function openEnv(){
   var env=$('env'); if (env.classList.contains('open')) return;
   env.classList.add('open');
-  if (window.LFFx && LFFx.twinkle) { try{ LFFx.twinkle(); }catch(e){} }
+  var cp = window.__card && window.__card.card;
+  if (window.LFPack && hasPack(cp)) { LFPack.sound(cp.pack.sound || 'dingdong'); }
+  else if (window.LFFx && LFFx.twinkle) { try{ LFFx.twinkle(); }catch(e){} }
   setTimeout(function(){ $('cardWrap').style.display='block'; env.classList.add('gone');
     requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); }); }, 700);
 }
@@ -380,7 +388,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
   tick();
 })();
 </script>
-<script src="/lf/fx.js?v=4" defer></script>
+<script src="/lf/fx.js?v=5" defer></script>
 <script>window.LF_WAY={home:function(){location.href='/card/make.html';return true}};</script>
 <script src="/lf/frame.js?v=17"></script>
 </body>

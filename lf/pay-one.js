@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v3 · 261127 · [사랑흐름 총괄 68번 · 대표 OK 12:50] 결제 창으로 가기 직전에 마음 카드 서버(12 버전 a=pend)에 「이 주문번호 = 이 장들」을 맡김 › 손님이 돌아오지 못해도 서버가 5분 안에 「유료」로 붙임. 맡기기가 늦거나 안 돼도 결제는 그대로 이어짐(8초 기다림). 그 밖 v2 그대로.
+   현재 버전 ▶ lf/pay-one.js · v4 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 4 · 2장 1 · 2 · 8 · 대표 OK 13시 11분] render 에 confirm:true 를 주면 「결제 전에 확인해 주세요」 상자(상품 · 값(부가세 포함) · 링크 하나를 몇 분께나 · 1년 같은 주소 · 환불 한 줄) + 동의 + 「구매하기」 단추 · 결제 창으로 갈 때 「안전한 결제를 위해 결제 화면으로 이동해요.」 · 결제가 안 끝나면 「결제가 완료되지 않았어요. 만든 카드는 그대로 있어요. 결제 내역을 확인한 뒤 다시 해 주세요.」(표준 v0.2 3장 2). confirm 을 안 주면(포스터) v3 그대로.
+   (이전) lf/pay-one.js · v3 · 261127 · [사랑흐름 총괄 68번 · 대표 OK 12:50] 결제 창으로 가기 직전에 마음 카드 서버(12 버전 a=pend)에 「이 주문번호 = 이 장들」을 맡김 › 손님이 돌아오지 못해도 서버가 5분 안에 「유료」로 붙임. 맡기기가 늦거나 안 돼도 결제는 그대로 이어짐(8초 기다림). 그 밖 v2 그대로.
    (이전) lf/pay-one.js · v2 · 261125 · [착수 차례 5-2 유료 기능 잠금] render 에 note(넣은 유료 기능 · 결제하지 않으면 어떻게 보이는지) 한 줄. 그 밖 v1 그대로.
    (이전) lf/pay-one.js · v1 · 261125 · [착수 차례 5-1 손님 결제 화면 잇기]
    마음 카드 · 디지털 포스터를 다 만든 화면에 붙는 「유료 결제」 상자 하나.
@@ -91,7 +92,8 @@
     + '.lfpo-lv .bx{width:100%;max-width:480px;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center;color:#1D2433}'
     + '.lfpo-lv h3{font-size:17px;margin:0 0 8px}.lfpo-lv p{font-size:14px;color:#667085;line-height:1.7;margin:0 0 16px}'
     + '.lfpo-lv .row{display:flex;gap:8px}.lfpo-lv .row button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}'
-    + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1B2C47;color:#fff}';
+    + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1B2C47;color:#fff}'
+    + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}';
   function css(){ if (document.getElementById('lfpoCss')) { return; } var s = document.createElement('style'); s.id = 'lfpoCss'; s.textContent = CSS; document.head.appendChild(s); }
 
   function toss(cb, fail){
@@ -101,7 +103,8 @@
   }
 
   /* 결제 창으로 가기 전 양해 */
-  function leave(go, W){
+  var FAILC = '결제가 완료되지 않았어요. 만든 카드는 그대로 있어요. 결제 내역을 확인한 뒤 다시 해 주세요.';
+  function leave(go, W, conf){
     css();
     var lv = document.getElementById('lfpoLv');
     if (!lv) {
@@ -110,6 +113,7 @@
       document.body.appendChild(lv);
     }
     document.getElementById('lfpoLvP').innerHTML = '카드 결제는 토스 결제 창에서 해요.<br>만든 ' + W.n + '는 그대로 있어요.<br>결제를 마치시면 이 자리로 돌아와요.';
+    lv.querySelector('h3').textContent = conf ? '안전한 결제를 위해 결제 화면으로 이동해요.' : '결제 창으로 잠시 이동해요';   /* v4 */
     lv.classList.add('on');
     var g = document.getElementById('lfpoGo');
     g.disabled = false; g.textContent = '결제하러 가기';
@@ -131,6 +135,13 @@
     price(o.kind, function(n){
       if (!(n > 0)) { el.innerHTML = ''; return; }   /* 판매 스위치 꺼짐 — 아무것도 안 보임 */
       var nm = o.name || (W.n + ' ' + left.length + W.one);
+      if (o.confirm) {   /* v4 결제 전 확인 상자 */
+        el.innerHTML = '<div class="lfpo"><h4>결제 전에 확인해 주세요</h4>'
+          + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 고쳐도 주소는 그대로예요</li></ul>'
+          + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
+          + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
+          + '<button type="button" class="go" style="margin-top:8px">구매하기</button></div>';
+      } else
       el.innerHTML = '<div class="lfpo"><h4>' + W.up + '로 보내기</h4>'
         + '<div class="sum">' + esc(nm) + ' · <b>' + won(n) + '</b></div>'
         + (o.note ? '<p class="s" style="margin:0 0 6px;color:#1D2433">' + esc(o.note) + '</p>' : '')
@@ -162,7 +173,7 @@
               }catch(e){ back(); tip(el, '결제 창을 열지 못했어요'); }
             }, function(){ back(); tip(el, '결제 창을 불러오지 못했어요'); }); });
           });
-        }, W);
+        }, W, o.confirm);
       };
     });
   }
@@ -219,7 +230,7 @@
       return;
     }
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
-    if (c !== '1') { if (pend && pend.kind === kind) { ls(PEND, ''); } return cb({ state: 'fail', pend: pend, msg: '결제가 끝나지 않았어요. 카드에서 돈은 나가지 않았어요.' }); }
+    if (c !== '1') { if (pend && pend.kind === kind) { ls(PEND, ''); } return cb({ state: 'fail', pend: pend, msg: kind === 'card' ? FAILC : '결제가 끝나지 않았어요. 카드에서 돈은 나가지 않았어요.' }); }
     if (!pend || pend.kind !== kind) { return cb({ state: 'fail', msg: '결제 정보를 찾지 못했어요. 카드에서 돈이 나갔다면 카카오톡으로 알려 주세요.' }); }
     var id = q.get('orderId') || '';
     if (id !== pend.oid) { return cb({ state: 'fail', pend: pend, msg: '결제 정보가 맞지 않아요. 카카오톡으로 알려 주세요.' }); }
