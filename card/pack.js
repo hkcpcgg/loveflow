@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/pack.js · v1.1 · 261201 · [소통 261 · 258] 꾸러미에 biz(보내는 분 명함 번호 c-1001 꼴)를 지킴 · 「다시 섞기」에도 그대로. (이전 v1) 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
+/* ★ 현재 버전 ▶ card/pack.js · v1.2 · 261201 · [대표 15시 29분] 「마음」 직인을 한자 心 한 자로(이름도 心). (이전 v1.1) 261201 · [소통 261 · 258] 꾸러미에 biz(보내는 분 명함 번호 c-1001 꼴)를 지킴 · 「다시 섞기」에도 그대로. (이전 v1) 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
    디자인 꾸러미 — 봉투 열(색 두세 가지씩) · 옛 우표 열둘 · 소인(보낸 날) · 직인 여섯(보내는 분 이름 직인 포함) · 봉인 넷 · 소리 여섯.
    모두 사랑흐름이 직접 그린 그림(SVG)과 직접 지은 소리 — 남의 그림 · 실제 우표를 베끼지 않음 · 음원 파일 없음.
    만들기(make.html)와 받은 카드(index.html)가 같이 씀. 다른 상품(명함 보내기 · 전단)도 봉투만 따로 불러 쓸 수 있음(아래 「쓰는 법」).
@@ -134,7 +134,7 @@
   }
 
   /* ── 직인 여섯 ── */
-  var CHOP = [{ k: 'lf', n: '사랑흐름' }, { k: 'maeum', n: '마음' }, { k: 'bok', n: '福' }, { k: 'chuk', n: '축' }, { k: 'name', n: '내 이름' }, { k: 'post', n: '정성 배달' }];
+  var CHOP = [{ k: 'lf', n: '사랑흐름' }, { k: 'maeum', n: '心' }, { k: 'bok', n: '福' }, { k: 'chuk', n: '축' }, { k: 'name', n: '내 이름' }, { k: 'post', n: '정성 배달' }];
   var RED = '#B3242C';
   function nameOf(from) {
     var s = String(from || '').replace(/\s*(드림|올림|씀|가)$/, '').trim();
@@ -152,7 +152,7 @@
     return svg('0 0 100 100', '<rect x="4" y="4" width="92" height="92" rx="6" fill="none" stroke="' + RED + '" stroke-width="6"/>' + t, ' width="100%" height="100%"');
   }
   function chop(k, from) {
-    if (k === 'maeum') { return sq('마음'); }
+    if (k === 'maeum') { return sq('心'); }   /* v1.2 대표 15시 29분 「마음은 한자 心 으로」 */
     if (k === 'bok') { return sq('福'); }
     if (k === 'chuk') { return svg('0 0 100 100', '<circle cx="50" cy="50" r="44" fill="none" stroke="' + RED + '" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="700" fill="' + RED + '" font-family="serif">축</text>', ' width="100%" height="100%"'); }
     if (k === 'name') { return sq(nameOf(from)); }
