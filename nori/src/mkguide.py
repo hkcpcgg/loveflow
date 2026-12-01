@@ -58,13 +58,16 @@ article p{margin:0 0 10px;white-space:pre-line}.ph{display:flex;gap:8px;justify-
 .go.dark{background:#16181D;color:#FFC21A;margin-top:10px}
 footer{text-align:center;color:#888;font-size:13px;padding:10px 0 30px}
 @media(max-width:380px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.ph.two{flex-direction:column;align-items:center}.ph.two img{width:280px}}</style></head>
-<body><header><a class="back" href="../">‹ 놀이</a><b>그때 그 놀이 사용법</b></header><main>
+<body data-lf-title="그때 그 놀이 사용법"><main>
 <h1>휴대폰 하나로<br>그 시절 놀이 한 판</h1><p class="lead">처음 오셨다면 그림을 보며 한 편씩 따라 해 보세요.<br>노란 말풍선이 가리키는 곳을 누르면 돼요.</p>
 <nav class="tabs"><a href="#c" class="on">손님 사용법</a><a href="#o">사장님 사용법</a></nav>
 <section id="c"><h2 class="sec">손님 한 바퀴</h2>''' + loop(LOOP_C, '#E1262D') + arts(C, 'c') + '''</section>
 <section id="o"><h2 class="sec">사장님 한 바퀴</h2>''' + loop(LOOP_O, '#1E4A76') + arts(O, 'o') + '''</section>
 <a class="go" href="../">놀이하러 가기</a><a class="go dark" href="https://www.loveflow.ai.kr/use/#b-nori" target="_blank" rel="noopener">우리 가게에도 놀이 열기</a>
-<footer>© 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.<br>Unauthorized reproduction, distribution, or commercial use is prohibited.</footer></main>
+</main>
+<div data-lf-svc="nori"></div>
+<div id="lfFoot"></div>
+<script src="/lf/svc-strip.js" defer></script><script src="/lf-foot.js?v=15" defer></script><script src="/lf/frame.js?v=39"></script>
 <script>{var c=(location.search.match(/[?&]c=(\\d{3,4})/)||[])[1];if(c){document.querySelectorAll('a[href="../"]').forEach(function(a){a.href='../?c='+c;});}
 var T=document.querySelectorAll('.tabs a');function on(){var h=location.hash==='#o'?'#o':'#c';T.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h);});}addEventListener('hashchange',on);on();}</script>
 </body></html>'''
