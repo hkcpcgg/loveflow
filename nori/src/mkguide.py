@@ -8,13 +8,13 @@ for f in sorted(glob.glob('shots/guide/*.png')):
     im = Image.open(f).convert('RGB'); w, h = im.size
     im.resize((560, round(h * 560 / w)), Image.LANCZOS).save(DEST + 'img/' + os.path.basename(f)[:-4] + '.jpg', quality=74, optimize=True)
 
-LOOP_C = [('📱', '가게 QR을 찍어요'), ('🪀', '놀이를 골라요'), ('👆', '한 판 해요'), ('🖼️', '결과 사진을 받아요'), ('🎁', '선물 받기'), ('🙌', '직원에게 쿠폰')]
+LOOP_C = [('📱', '가게 QR을 찍어요'), ('🪀', '놀이를 골라요'), ('👆', '한 번 해요'), ('🖼️', '결과 사진을 받아요'), ('🎁', '선물 받기'), ('🙌', '직원에게 쿠폰')]
 LOOP_O = [('💬', '문의하기'), ('🔗', '가게 주소 · QR 받기'), ('🎁', '선물 정하기'), ('📌', 'QR 붙이기'), ('📊', '손님 기록 보기')]
 C = [
  ('가게 QR을 찍어요', '탁자나 벽에 붙은 「그때 그 놀이」 QR을 휴대폰 카메라로 비춰요.\n앱을 깔지 않아도 바로 열려요.\n첫 화면에서 놀이를 하나 골라 눌러요.', ['c1_home']),
  ('누구와 할지 골라요', '「다복 사장님과 한 판」은 가게 사장님과 겨뤄요.\n「친구와 같이 하기」는 폰 하나로 둘이 번갈아 해요.\n무엇을 걸지도 고를 수 있어요. 고른 뒤 「시작!」을 눌러요.', ['c2_ready', 'c2b_go']),
- ('한 판 해요', '화면에 반투명 손가락이 어디를 누를지 알려 줘요.\n누구 차례인지는 양옆 불빛으로 보여요.\n그 시절 이야기도 한 줄씩 나와요.', ['c3_play']),
- ('결과 사진을 받아요', '한 판이 끝나면 결과 카드가 나와요.\n「결과 사진 저장」으로 내 휴대폰에 남기고, 「공유하기」로 친구에게 보내요.\n떠오르는 사람이나 장소를 한 줄 적어 두면 사진에 함께 들어가요.', ['c4_card']),
+ ('한 번 해요', '화면에 반투명 손가락이 어디를 누를지 알려 줘요.\n누구 차례인지는 양옆 불빛으로 보여요.\n그 시절 이야기도 한 줄씩 나와요.', ['c3_play']),
+ ('결과 사진을 받아요', '한 번이 끝나면 결과 카드가 나와요.\n「결과 사진 저장」으로 내 휴대폰에 남기고, 「공유하기」로 친구에게 보내요.\n떠오르는 사람이나 장소를 한 줄 적어 두면 사진에 함께 들어가요.', ['c4_card']),
  ('선물 받기', '결과 카드에서 「선물 받기」를 눌러요.\n이름이나 별명만 적어요. 전화번호는 받지 않아요.\n선물은 하루에 한 번 받을 수 있어요.', ['c5_gift', 'c6_name']),
  ('쿠폰을 직원에게 보여 줘요', '쿠폰 화면을 계산대 직원에게 보여 주면 선물을 드려요.\n받은 쿠폰은 ☰ 메뉴 「내 선물함」에 남아 있어요.', ['c7_coupon']),
  ('가게 이야기방에 남겨요', '첫 화면 「이야기방」 칸이나 결과 카드 「이야기방에 올리기」로 오늘 놀이 추억을 가게 이야기방에 남겨요.', ['c1b_room']),
@@ -36,7 +36,7 @@ def arts(items, pre):
 html = '''<!DOCTYPE html>
 <!-- 그때 그 놀이 · 사용법 · mkguide.py 로 만듦 · 손으로 고치지 말고 mkguide.py 를 고쳐 다시 돌림 · 꼴은 우리 이야기 /guide/ 를 받아 씀 -->
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>그때 그 놀이 사용법</title><meta name="description" content="그때 그 놀이 사용법. 가게 QR 찍기, 놀이 고르기, 한 판, 결과 사진, 선물 받기, 쿠폰까지 그림으로 차근차근. 가게 사장님 사용법도 함께.">
+<title>그때 그 놀이 사용법</title><meta name="description" content="그때 그 놀이 사용법. 가게 QR 찍기, 놀이 고르기, 한 번, 결과 사진, 선물 받기, 쿠폰까지 그림으로 차근차근. 가게 사장님 사용법도 함께.">
 <meta name="robots" content="noindex">
 <style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#1B1A1F;font:18px/1.75 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all}
 a{color:#1E4A76}header{position:sticky;top:0;z-index:2;background:#16181D;color:#fff;display:flex;align-items:center;justify-content:center;padding:12px 16px;min-height:54px}
@@ -59,7 +59,7 @@ article p{margin:0 0 10px;white-space:pre-line}.ph{display:flex;gap:8px;justify-
 footer{text-align:center;color:#888;font-size:13px;padding:10px 0 30px}
 @media(max-width:380px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.ph.two{flex-direction:column;align-items:center}.ph.two img{width:280px}}</style></head>
 <body data-lf-title="그때 그 놀이 사용법"><main>
-<h1>휴대폰 하나로<br>그 시절 놀이 한 판</h1><p class="lead">처음 오셨다면 그림을 보며 한 편씩 따라 해 보세요.<br>노란 말풍선이 가리키는 곳을 누르면 돼요.</p>
+<h1>휴대폰 하나로<br>그 시절 놀이 한 번</h1><p class="lead">처음 오셨다면 그림을 보며 한 편씩 따라 해 보세요.<br>노란 말풍선이 가리키는 곳을 누르면 돼요.</p>
 <nav class="tabs"><a href="#c" class="on">손님 사용법</a><a href="#o">사장님 사용법</a></nav>
 <section id="c"><h2 class="sec">손님 한 바퀴</h2>''' + loop(LOOP_C, '#E1262D') + arts(C, 'c') + '''</section>
 <section id="o"><h2 class="sec">사장님 한 바퀴</h2>''' + loop(LOOP_O, '#1E4A76') + arts(O, 'o') + '''</section>
