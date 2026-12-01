@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/sample.html · v3.2 · 261201 · [④크리스마스 카드 · 대표 15시 16분 「견본에 설명 필요 없어 · 무료가 없기 때문에」 · 「아래 단추가 치렁치렁 · 같은 것끼리 두세 개 한 줄로」] 무료 · 유료 비교 표 · 무료 견본 걷음 → 열면 바로 견본 카드 하나 · 단추는 같은 묶음끼리 두 개씩 한 줄(첫 단추만 한 줄 가득). [무손] 그 밖 v3.1 전부. -->
+<!-- ★ 현재 버전 ▶ card/sample.html · v3.3 · 261201 · [대표 15시 25분 · 26분 OK] 아래 단추(선물 · 예약 · 오시는 길 · 명함 · 홈페이지)를 작은 동그라미 아이콘 한 줄로(card/icons.js · 선물만 빨강 · 묶음 이름 걷음). [무손] 그 밖 v3.2 전부. -->
+<!-- (이전) card/sample.html · v3.2 · 261201 · [④크리스마스 카드 · 대표 15시 16분 「견본에 설명 필요 없어 · 무료가 없기 때문에」 · 「아래 단추가 치렁치렁 · 같은 것끼리 두세 개 한 줄로」] 무료 · 유료 비교 표 · 무료 견본 걷음 → 열면 바로 견본 카드 하나 · 단추는 같은 묶음끼리 두 개씩 한 줄(첫 단추만 한 줄 가득). [무손] 그 밖 v3.1 전부. -->
 <!-- (이전) card/sample.html · v3.1 · 261129 · [상품 공사 1번 · 대표 OK 261129] 견본 배경 방울(659 · 587 · 523Hz · 크기 0.12)을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v3 전부. -->
 <!-- (이전) card/sample.html · v3 · 261126 · [대표 261126 19:08] 카드 바로 아래 봉투 다시 보기 · 나도 카드 보내기 큰 단추 · 둘러보기는 맨 밑 -->
 <!-- (이전) card/sample.html · v2 · 261123 · [대표 261123 20:10 · 20:22 · 21:05 OK] 표 먼저(서비스명 · 무료 서비스 · 유료 서비스 · 색 없이 글만) · 견본 단추는 표 아래 · 함께 전하는 마음 = 사랑흐름 선물(선택 · 무엇인지 보기) · 견본 카드 단추는 선물 · 매장 안내 · 명함 · 홈페이지만 · 카드 아래 「사랑흐름 둘러보기」(마음 한마디 · 마음 도화지 · 여행의 기록). 카드 내용은 D 묶음만 갈아 끼움.
@@ -192,6 +193,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
 .cmp{table-layout:fixed}.cmp th:nth-child(1){width:28%}.cmp th:nth-child(2),.cmp th:nth-child(3){width:36%}.cmp td.k{width:auto}
 .tour{max-width:460px;margin:18px auto 0;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 14px 6px;box-shadow:0 8px 22px rgba(0,0,0,.22)}.tour .tt{font-size:13px;font-weight:700;color:#8a7a6a;text-align:center;margin-bottom:4px}.tour a{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #f0e7da;text-decoration:none;color:#2b2321;font-size:15px;font-weight:600}.tour a:first-of-type{border-top:0}.tour a .i{font-size:18px}.tour a b{margin-left:auto;color:#b5a796}
 </style>
+<script src="/card/icons.js?v=1"></script>
 <script src="/lf/fx.js?v=4" defer></script>
 </head>
 <body>
@@ -406,6 +408,10 @@ function build(root){
       var gr=el('div','more'); d.more.forEach(function(s){ var im=new Image(); im.src=s; im.alt=''; im.onclick=function(){ document.getElementById('bigImg').src=s; document.getElementById('big').classList.add('on'); }; gr.appendChild(im); }); mr.appendChild(gr);
       ka.innerHTML='<div class="who">'+esc(t.sign)+'</div><div class="bub"><img src="'+d.photo+'" alt=""><div class="t">'+esc(t.kT)+'</div><div class="d">'+esc(t.kD)+'</div></div><div class="cap">'+esc(t.kC)+'</div>';
     }
+    if(window.LFIcons){   /* v3.3 아이콘 한 줄 */
+      bx.appendChild(LFIcons.row(t.btns.map(function(x){ return {u:x.u?d.url[x.u]+(/예약|Book|予約|预约/.test(x.l)?'#book':/길|Direction|アクセス|怎么走/.test(x.l)?'#map':''):'', label:x.l.replace(/^\S+\s/,function(m){ return /[\u3131-\uD79D\w]/.test(m)?m:''; }), type:/선물|gift|プレゼント|礼物/i.test(x.l)?'gift':'',
+        go:x.u?null:function(e){ e.preventDefault(); toast(t.sam||'견본이라 눌러도 넘어가지 않아요'); }}; })));
+    } else {
     var lastG=0, first=true;
     t.btns.forEach(function(x){
       if(pro && x.g!==lastG){ bx.appendChild(el('div','grp',esc(t['g'+x.g]))); lastG=x.g; }
@@ -414,6 +420,7 @@ function build(root){
       else { a.href='#'; a.onclick=function(e){ e.preventDefault(); toast(t.sam||'견본이라 눌러도 넘어가지 않아요'); }; }
       bx.appendChild(a);
     });
+    }
     ft.innerHTML=esc(t.brand)+' · <a href="/card/make.html">'+esc(t.mine)+'</a><br><button class="rep" type="button">'+esc(t.rep)+'</button>';
   }
   paint();
