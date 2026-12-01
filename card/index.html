@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.6 · 261201 · [④크리스마스 카드 · 지시서 1장 5] 번호 없이 열면 입구 card/home.html 로(전에는 만들기 make.html). [무손] 그 밖 v3.5 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.7 · 261201 · [④크리스마스 카드 · 소통 258 · 261] 카드 꾸러미에 보내는 분 명함 번호(biz)가 있으면 우리 이야기 서버 recCardGet(카카오 로그인 없음)으로 읽어 카드 끝에 명함 칸: 얼굴(동그랗게) · 상호 · 이름 · 직함 · 사업장 사진(넓게) · 링크 단추(홈페이지 · 명함 링크 · 「제 명함 보기」) — 다른 곳은 지금처럼 「다른 사이트로 이동해요」를 거침. [무손] 그 밖 v3.6 전부. -->
+<!-- (이전) card/index.html · v3.6 · 261201 · [④크리스마스 카드 · 지시서 1장 5] 번호 없이 열면 입구 card/home.html 로(전에는 만들기 make.html). [무손] 그 밖 v3.5 전부. -->
 <!-- (이전) card/index.html · v3.5 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 3 · 2장 5 · 6장] ①마음 카드 서버 13 「결제 전」 카드를 받는 분이 열면 「카드를 준비하고 있어요」 ②보내신 분(고침열쇠)은 결제 전에도 다 보임 · 보내신 분 칸에 결제 전이라는 한 줄 ③카드에 고른 꾸러미(card/pack.js)로 봉투 무늬 · 덮개 · 우표 · 소인(보낸 날) · 봉인을 입히고 · 보내는 분 옆에 직인 · 열 때 고른 소리 ④그림 파일(art.js v3 · 세로 그림)은 통째로 보임 ⑤사진 · 목소리 따로 받기에 고침열쇠를 함께(결제 전 미리보기) · lf/fx.js v5. 꾸러미가 없는 옛 카드는 v3.4 그대로. [무손] 그 밖 v3.4 전부. -->
 <!-- (이전) card/index.html · v3.4 · 261125 · [착수 차례 5-2 유료 기능 잠금] 잠금은 마음 카드 서버 8 버전이 함(판매 스위치가 켜지고 무료 카드면 유료 기능을 빼고 보냄 · 화면은 받은 대로 그림). 보내신 분 칸에만 「넣으신 유료 기능은 결제하면 받는 분께 보여요.」 한 줄(잠겨서 뺀 것이 있을 때). 그 밖 v3.3 그대로.
      (이전) card/index.html · v3.3 · 261123 · [대표 261123 21:05 「무료로 마음을 전하는 전 단계 서비스 링크 다 걸어야」 · 받는 사람 화면 기본 링크 규칙] 카드 아래 「사랑흐름 둘러보기」 상자: 마음 한마디 · 삐뚤빼뚤 마음 도화지 · 여행의 기록. 그 밖 v3.2 그대로.
@@ -92,6 +93,11 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 .endhand{margin-top:12px}
 .sign{text-align:right;margin-top:12px;font-family:'Nanum Pen Script',cursive;font-size:32px;color:#b3242c;line-height:1.1;overflow-wrap:anywhere}
 .sign .hand{max-height:64px;margin-left:auto;display:block}
+.biz{display:none;margin-top:16px;border-top:1px dashed #e3d6c4;padding-top:14px}.biz.on{display:block}
+.biz .cv{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
+.biz .hd{display:flex;gap:12px;align-items:center}.biz .hd img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 58px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.biz .hd b{display:block;font-size:16px;color:#2b2321}.biz .hd small{display:block;font-size:13px;color:#5b6273;line-height:1.5}
+.biz .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.biz .lk a{font-size:13px;font-weight:700;text-decoration:none;color:#1E4A76;background:#EEF3F8;border-radius:999px;padding:7px 12px}
 .date{text-align:right;font-size:13.5px;color:#5b6273;margin-top:8px;line-height:1.6}
 .voice{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;background:#fff3e6;border:1.5px solid #f0d2b4;border-radius:14px;padding:12px 14px;font:600 15px 'Noto Sans KR',sans-serif;color:#7d1520;cursor:pointer;text-align:left}
 .voice .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#b3242c;color:#fff;font-size:15px;flex-shrink:0}
@@ -171,6 +177,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
         <div class="date" id="date"></div>
         <div id="voiceBox"></div>
         <div class="btns" id="btns"></div>
+        <div class="biz" id="biz"></div>
         <div class="cfoot">
           <span data-t="brand">사랑흐름 마음 카드</span> · <a href="/card/" data-t="mine">나도 카드 보내기</a><br>
           <button class="rep" id="repBtn" type="button" data-t="report">신고</button>
@@ -280,7 +287,7 @@ function fillCard(d, again){
   var sg = $('sign'); sg.innerHTML=''; if (h.me) { sg.appendChild(handImg(h.me)); }
   var dt = $('date'); dt.textContent=''; if (c.date) { dt.appendChild(document.createTextNode(c.date)); } if (c.from) { if (c.date) dt.appendChild(document.createElement('br')); dt.appendChild(document.createTextNode(c.from)); }
   if (window.LFPack && hasPack(c)) { dt.insertAdjacentHTML('beforeend', LFPack.chopHtml(c.pack.chop, c.from || '', !again)); }
-  if (!again) { paintFrame(c); }
+  if (!again) { paintFrame(c); bizLoad(c); }
   if (!again) {
     var pic = $('pic'); pic.innerHTML='';
     if (d.has && d.has.photo) {
@@ -335,6 +342,32 @@ function paintFrame(c){
   if (window.LFPack && hasPack(c)) { LFPack.dress($('env'), c.pack, {ink:[$('envTo'), $('envFrom')]}); }   /* v3.5 꾸러미 */
 }
 function hasPack(c){ return !!(c && c.pack && c.pack.env); }
+/* v3.7 보내는 분 명함 칸 — 우리 이야기 서버 recCardGet(소통 258 · 로그인 없음 · 열린 명함만) */
+var REC='https://script.google.com/macros/s/AKfycbyxGWMrhY9Ffihk56ve-8s_S87fdkg_WEMpJO7q3FZRkdlBZWwkWo8m2Gs-fBbrhoVMOg/exec';
+function bizLoad(c){
+  var no = c && c.pack && /^c-\d{4,6}$/.test(c.pack.biz||'') ? c.pack.biz.toUpperCase() : '';
+  var box=$('biz'); if (!no || box.__no===no) { return; } box.__no=no;
+  var n='lfbz'+Date.now(), sc=document.createElement('script');
+  window[n]=function(d){ try{ delete window[n]; }catch(e){} sc.remove(); if (!d || d.status!=='ok') { return; } bizPaint(d, no); };
+  sc.onerror=function(){}; sc.src=REC+'?action=recCardGet&no='+encodeURIComponent(no)+'&callback='+n; document.head.appendChild(sc);
+}
+function bizPaint(d, no){
+  var box=$('biz'); box.innerHTML='';
+  if (/^https:/i.test(d.cover||'')) { var cv=new Image(); cv.className='cv'; cv.alt=''; cv.src=d.cover; box.appendChild(cv); }
+  var hd=document.createElement('div'); hd.className='hd';
+  if (/^https:/i.test(d.face||'')) { var fc=new Image(); fc.alt=''; fc.src=d.face; hd.appendChild(fc); }
+  var tx=document.createElement('div'), b=document.createElement('b'), s=document.createElement('small');
+  b.textContent=d.name||d.co||''; s.textContent=[d.co&&d.co!==d.name?d.co:'', d.title||''].filter(Boolean).join(' · ');
+  tx.appendChild(b); tx.appendChild(s); hd.appendChild(tx); box.appendChild(hd);
+  var L=[]; if (d.web) { L.push({u:d.web, label:'홈페이지'}); }
+  (d.links||[]).forEach(function(l){ if (l && l.u && L.length<5) { L.push({u:l.u, label:l.label||'바로가기'}); } });
+  L.push({u:'https://uriyagi.kr/card/'+no+'/', label:'제 명함 보기', safe:true});
+  var lk=document.createElement('div'); lk.className='lk';
+  L.forEach(function(x){ var u=/^https?:\/\//i.test(x.u)?x.u:'https://'+x.u; var a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=x.label;
+    if (!x.safe && !/^https:\/\/([^\/]+\.)?(uriyagi\.kr|loveflow\.ai\.kr)(\/|$)/i.test(u)) { a.addEventListener('click', function(e){ e.preventDefault(); askLeave(u); }); }
+    lk.appendChild(a); });
+  box.appendChild(lk); box.classList.add('on');
+}
 
 function askLeave(url){
   var host=''; try{ host=new URL(url).hostname; }catch(e){ host=url; }

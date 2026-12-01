@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/pack.js · v1 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
+/* ★ 현재 버전 ▶ card/pack.js · v1.1 · 261201 · [소통 261 · 258] 꾸러미에 biz(보내는 분 명함 번호 c-1001 꼴)를 지킴 · 「다시 섞기」에도 그대로. (이전 v1) 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
    디자인 꾸러미 — 봉투 열(색 두세 가지씩) · 옛 우표 열둘 · 소인(보낸 날) · 직인 여섯(보내는 분 이름 직인 포함) · 봉인 넷 · 소리 여섯.
    모두 사랑흐름이 직접 그린 그림(SVG)과 직접 지은 소리 — 남의 그림 · 실제 우표를 베끼지 않음 · 음원 파일 없음.
    만들기(make.html)와 받은 카드(index.html)가 같이 씀. 다른 상품(명함 보내기 · 전단)도 봉투만 따로 불러 쓸 수 있음(아래 「쓰는 법」).
@@ -182,7 +182,8 @@
     var r = random(); p = p || {};
     function ok(list, v) { return keys(list).indexOf(v) >= 0; }
     return { env: ok(ENV, p.env) ? p.env : r.env, stamp: ok(STAMP, p.stamp) ? p.stamp : r.stamp, post: /^d\d{6}$/.test(p.post || '') ? p.post : r.post,
-      chop: ok(CHOP, p.chop) ? p.chop : r.chop, seal: ok(SEAL, p.seal) ? p.seal : r.seal, sound: ok(SOUND, p.sound) ? p.sound : r.sound };
+      chop: ok(CHOP, p.chop) ? p.chop : r.chop, seal: ok(SEAL, p.seal) ? p.seal : r.seal, sound: ok(SOUND, p.sound) ? p.sound : r.sound,
+      biz: /^c-\d{4,6}$/.test(p.biz || '') ? p.biz : '' };   /* v1.1 보내는 분 명함 번호 */
   }
 
   /* ── 봉투 입히기 ── */
@@ -257,7 +258,7 @@
       var pv = box.querySelector('#lfpkPv');
       pv.style.backgroundImage = uri(envSvg(p.env));
       var st = document.createElement('div'); st.className = 'lfpk-st'; st.innerHTML = '<div class="sp">' + stampSvg(p.stamp) + '</div><div class="pm">' + postSvg(p.post, !light(envOf(p.env).c[0])) + '</div>'; css(); pv.appendChild(st);
-      box.querySelector('.mix').onclick = function () { var post = p.post; p = random(); p.post = post; draw(); sound('tok'); onChange && onChange(p); };
+      box.querySelector('.mix').onclick = function () { var post = p.post, biz = p.biz; p = random(); p.post = post; p.biz = biz; draw(); sound('tok'); onChange && onChange(p); };
       [].forEach.call(box.querySelectorAll('.ch button'), function (b) {
         b.onclick = function () {
           var k = b.parentNode.getAttribute('data-k'), sl = b.parentNode.scrollLeft; p[k] = b.getAttribute('data-v');
