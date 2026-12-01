@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/art.js · v3 · 261201 · [④크리스마스 카드 · 소통 236 · 240] 그림 서른 더함(GPT 그림 a01~a20 · 사랑흐름 모던형 m01~m10 · card/img/xmas/) — 이름 pa01~pa20 · pm01~pm10 · art() 가 그림 파일(세로)을 그대로 보여 줌 · 고르기 목록은 thumb. [무손] 그 밖 v2 전부(열세 그림 · 이름 · 모양).
+/* ★ 현재 버전 ▶ card/art.js · v4 · 261201 · [대표 17시 18분 「시안 오늘대로」] card/faces.js(먼저 부름)가 있으면 「내 얼굴 넣기」 열둘(f-…) · 모던 둘(mv-…)을 ART 에 더함 · 얼굴 그림은 window.LF_FACE(보내는 분 얼굴 사진)를 얼굴 자리에 넣어 그림 · ART 마다 g(갈래 f 얼굴 · a 그림 · m 모던 · 없음 = 옛 그림 · 목록에서 숨김 · 옛 카드는 그대로 그림) · 쓸쓸한 그림(pa03 · 07 · 09 · 11 · 12 · 14 · 16 · 19)은 목록에서 숨김. [무손] 그 밖 v3 전부.
+   (이전) card/art.js · v3 · 261201 · [④크리스마스 카드 · 소통 236 · 240] 그림 서른 더함(GPT 그림 a01~a20 · 사랑흐름 모던형 m01~m10 · card/img/xmas/) — 이름 pa01~pa20 · pm01~pm10 · art() 가 그림 파일(세로)을 그대로 보여 줌 · 고르기 목록은 thumb. [무손] 그 밖 v2 전부(열세 그림 · 이름 · 모양).
    (이전) card/art.js · v2 · 261123 · [대표 261123 13:44 「일장기 · 근하신년 같은 일본 표현 쓰지 말 것」] 옛 연하장(謹賀新年 · 붉은 동그라미) 걷고 복주머니로. (이전 v1) 마음 카드 그림 열셋과 그리는 함수(시험판 3.1판 그대로 옮김) · 만들기(make.html)와 받은 카드(index.html)가 같이 씀. */
 var ART=[
  {k:'xtree',n:'반짝이는 트리',bg:'linear-gradient(170deg,#B3121F,#E0323F)',a:'#FFD45C',e:['#9E1420','#B81A27','#86101B'],snow:1},
@@ -87,3 +88,13 @@ ART=ART.concat(ARTI);
 function artImg(k){for(var i=0;i<ARTI.length;i++){if(ARTI[i].k===k)return ARTI[i]}return null}
 var artV2=art;
 art=function(k,a){var I=artImg(k);if(I)return '<img class="artimg" alt="" src="'+I.img+'" style="display:block;width:100%;height:auto">';return artV2(k,a)};
+/* ★v4 내 얼굴 넣기 · 모던 그림(card/faces.js) · 갈래 */
+var ARTX=[];
+(function(){var F=window.FACES||[],M=window.MODS||[],hide=/^pa(03|07|09|11|12|14|16|19)$/;
+ F.forEach(function(f,i){ARTX.push({k:f.k,n:f.n,fi:i,face:1,g:'f',bg:'#FBF8F2',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']})});
+ M.forEach(function(m,i){ARTX.push({k:m.k,n:m.n,mi:i,mod:1,g:'m',bg:'#FBF8F2',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']})});
+ ART.forEach(function(x){if(/^pa\d\d$/.test(x.k)&&!hide.test(x.k))x.g='a';else if(/^pm\d\d$/.test(x.k))x.g='m'})})();
+ART=ART.concat(ARTX);
+function artTall(a){return !!(a&&(a.img||a.face||a.mod))}
+var artV3=art;
+art=function(k,a){for(var i=0;i<ARTX.length;i++){var x=ARTX[i];if(x.k===k){return x.face?window.FACES[x.fi].svg(window.LF_FACE||''):window.MODS[x.mi].svg()}}return artV3(k,a)};

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.10 · 261201 · [소통 248 · 298 · 대표 16시 41분] 바닥글 바로 위에 공통 서비스 띠(lf/svc-strip.js · 상품표 season). [무손] 그 밖 v3.9 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.11 · 261201 · [대표 17시 18분 시안 OK] 「내 얼굴 넣기」 · 모던 그림(card/faces.js · art.js v4)을 그림 · 보내는 분 얼굴 사진(서버 media face)이 오면 얼굴 자리에 넣어 다시 그림 · 다른 그림에 얼굴을 넣었으면 가운데 부드럽게 겹침(테두리 없음). [무손] 그 밖 v3.10 전부. -->
+<!-- (이전) card/index.html · v3.10 · 261201 · [소통 248 · 298 · 대표 16시 41분] 바닥글 바로 위에 공통 서비스 띠(lf/svc-strip.js · 상품표 season). [무손] 그 밖 v3.9 전부. -->
 <!-- (이전) card/index.html · v3.9 · 261201 · [대표 15시 25분 · 26분 OK] 카드 아래 단추 · 명함 링크를 작은 동그라미 아이콘 한 줄로(card/icons.js · 선물만 빨강) · 명함 칸은 얼굴 · 이름 · 사업장 사진만. [무손] 그 밖 v3.8 전부. -->
 <!-- (이전) card/index.html · v3.8 · 261201 · [④크리스마스 카드 · 대표 15시 16분 「봉투는 공통방이 지은 것으로 · 수정본 반영」 · 소통 264 · 266] 꾸러미가 있는 카드는 공통 봉투 부품(우리 이야기 uriyagi.kr/card/env.js v3 · CardEnv.cover)으로 엶(사랑흐름 하트 · 물결 봉인 · 祝 · 경쾌한 띵동 · 봉인이 덮개 끝 · 「○○ 드림」과 직인은 봉투 앞에) · 이 화면이 그리던 봉투 · 카드 끝 직인은 그 경우 안 씀 · 보내는 분이 올린 얼굴 · 사업장 사진(서버 13 a=media face · cover)을 명함 칸에 · 단추는 두 개씩 한 줄. [무손] 그 밖 v3.7 전부. -->
 <!-- (이전) card/index.html · v3.7 · 261201 · [④크리스마스 카드 · 소통 258 · 261] 카드 꾸러미에 보내는 분 명함 번호(biz)가 있으면 우리 이야기 서버 recCardGet(카카오 로그인 없음)으로 읽어 카드 끝에 명함 칸: 얼굴(동그랗게) · 상호 · 이름 · 직함 · 사업장 사진(넓게) · 링크 단추(홈페이지 · 명함 링크 · 「제 명함 보기」) — 다른 곳은 지금처럼 「다른 사이트로 이동해요」를 거침. [무손] 그 밖 v3.6 전부. -->
@@ -101,6 +102,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 .biz .hd{display:flex;gap:12px;align-items:center}.biz .hd img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 58px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .biz .hd b{display:block;font-size:16px;color:#2b2321}.biz .hd small{display:block;font-size:13px;color:#5b6273;line-height:1.5}
 .biz .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.biz .lk a{font-size:13px;font-weight:700;text-decoration:none;color:#1E4A76;background:#EEF3F8;border-radius:999px;padding:7px 12px}
+.pic svg{display:block}.pic.hp svg{width:100%;height:auto;aspect-ratio:3/4}.faceov{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%);pointer-events:none}.faceov img{width:100%;height:100%;object-fit:cover}
 .date{text-align:right;font-size:13.5px;color:#5b6273;margin-top:8px;line-height:1.6}
 .voice{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;background:#fff3e6;border:1.5px solid #f0d2b4;border-radius:14px;padding:12px 14px;font:600 15px 'Noto Sans KR',sans-serif;color:#7d1520;cursor:pointer;text-align:left}
 .voice .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#b3242c;color:#fff;font-size:15px;flex-shrink:0}
@@ -213,7 +215,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
 </script>
-<script src="art.js?v=3"></script>
+<script src="faces.js?v=1"></script>
+<script src="art.js?v=4"></script>
 <script src="pack.js?v=2"></script>
 <script src="icons.js?v=1"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
@@ -331,7 +334,7 @@ function fillCard(d, again){
 function artOf(){ var k=(window.__card&&window.__card.card&&window.__card.card.art)||''; for(var i=0;i<ART.length;i++){ if(ART[i].k===k) return ART[i]; } return null; }
 function drawArt(){
   var pic=$('pic'); pic.innerHTML=''; var A=artOf();
-  if (A) { pic.style.background=A.bg; pic.innerHTML=art(A.k,A.a)+(A.snow?snow():''); pic.classList.toggle('hp', !!A.img); return; }
+  if (A) { window.LF_FACE=BZ.myface||''; pic.style.background=A.bg; pic.innerHTML=art(A.k,A.a)+(A.snow?snow():'')+(BZ.myface&&!A.face?'<div class="faceov"><img alt="" src="'+BZ.myface+'"></div>':''); pic.classList.toggle('hp', window.artTall?artTall(A):!!A.img); return; }   /* v3.11 */
   var a=document.createElement('div'); a.className='art';
   var s1=document.createElement('div'); s1.textContent='❄ '+t('art')+' ❄'; var s2=document.createElement('small'); s2.textContent=t('art2');
   s1.appendChild(s2); a.appendChild(s1); pic.appendChild(a);
@@ -354,7 +357,7 @@ function bizLoad(c, all){
   var no = c && c.pack && /^c-\d{4,6}$/.test(c.pack.biz||'') ? c.pack.biz.toUpperCase() : '';
   var box=$('biz'); if (box.__on) { return; } box.__on=1;
   var has=(all&&all.has)||{};
-  ['face','cover'].forEach(function(m){ if (has[m]) { api(mk({a:'media', c:CID, m:m})).then(function(r){ if (r&&r.ok&&r.data) { BZ['my'+m]=r.data; bizPaint(BZ, no); } }).catch(function(){}); } });   /* v3.8 보내는 분이 올린 얼굴 · 사업장 사진 */
+  ['face','cover'].forEach(function(m){ if (has[m]) { api(mk({a:'media', c:CID, m:m})).then(function(r){ if (r&&r.ok&&r.data) { BZ['my'+m]=r.data; bizPaint(BZ, no); if (m==='face' && !(all.has&&all.has.photo)) { drawArt(); } } }).catch(function(){}); } });   /* v3.8 보내는 분이 올린 얼굴 · 사업장 사진 */
   if (!no) { return; }
   var n='lfbz'+Date.now(), sc=document.createElement('script');
   window[n]=function(d){ try{ delete window[n]; }catch(e){} sc.remove(); if (!d || d.status!=='ok') { return; } Object.keys(d).forEach(function(k){ BZ[k]=d[k]; }); bizPaint(BZ, no); };
