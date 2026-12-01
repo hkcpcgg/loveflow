@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.10 · 261201 · [소통 248 · 298 · 대표 16시 41분] 바닥글 바로 위에 공통 서비스 띠(lf/svc-strip.js · 상품표 season). [무손] 그 밖 v3.9 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.11 · 261201 · [대표 18시 59분 「손글씨는 본문에만 · 봉투는 빼고」 · 인계 v3.4 10 · 11번] 손글씨는 타이핑한 글 옆에 따라 붙음: 받는 분 이름 손글씨(hands.to)는 첫 줄 부르는 말 자리(그 줄 글자 대신) · 끝인사 손글씨(hands.end)는 인사말 끝 줄 바로 아래 · 서명 손글씨(hands.me)는 「○○ 드림」 줄 바로 오른쪽 · 손글씨가 없으면 지금처럼 글자만 · 봉투(공통 봉투 CardEnv · 옛 봉투 #env)에는 손글씨를 쓰지 않음(지금도 글자만 · 그대로) · pack.js ?v=3. [무손] 그 밖 v3.10 전부. -->
+<!-- (이전) card/index.html · v3.10 · 261201 · [소통 248 · 298 · 대표 16시 41분] 바닥글 바로 위에 공통 서비스 띠(lf/svc-strip.js · 상품표 season). [무손] 그 밖 v3.9 전부. -->
 <!-- (이전) card/index.html · v3.9 · 261201 · [대표 15시 25분 · 26분 OK] 카드 아래 단추 · 명함 링크를 작은 동그라미 아이콘 한 줄로(card/icons.js · 선물만 빨강) · 명함 칸은 얼굴 · 이름 · 사업장 사진만. [무손] 그 밖 v3.8 전부. -->
 <!-- (이전) card/index.html · v3.8 · 261201 · [④크리스마스 카드 · 대표 15시 16분 「봉투는 공통방이 지은 것으로 · 수정본 반영」 · 소통 264 · 266] 꾸러미가 있는 카드는 공통 봉투 부품(우리 이야기 uriyagi.kr/card/env.js v3 · CardEnv.cover)으로 엶(사랑흐름 하트 · 물결 봉인 · 祝 · 경쾌한 띵동 · 봉인이 덮개 끝 · 「○○ 드림」과 직인은 봉투 앞에) · 이 화면이 그리던 봉투 · 카드 끝 직인은 그 경우 안 씀 · 보내는 분이 올린 얼굴 · 사업장 사진(서버 13 a=media face · cover)을 명함 칸에 · 단추는 두 개씩 한 줄. [무손] 그 밖 v3.7 전부. -->
 <!-- (이전) card/index.html · v3.7 · 261201 · [④크리스마스 카드 · 소통 258 · 261] 카드 꾸러미에 보내는 분 명함 번호(biz)가 있으면 우리 이야기 서버 recCardGet(카카오 로그인 없음)으로 읽어 카드 끝에 명함 칸: 얼굴(동그랗게) · 상호 · 이름 · 직함 · 사업장 사진(넓게) · 링크 단추(홈페이지 · 명함 링크 · 「제 명함 보기」) — 다른 곳은 지금처럼 「다른 사이트로 이동해요」를 거침. [무손] 그 밖 v3.6 전부. -->
@@ -96,6 +97,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 .endhand{margin-top:12px}
 .sign{text-align:right;margin-top:12px;font-family:'Nanum Pen Script',cursive;font-size:32px;color:#b3242c;line-height:1.1;overflow-wrap:anywhere}
 .sign .hand{max-height:64px;margin-left:auto;display:block}
+.msg .hto{display:block;margin:0 0 4px}.msg .hto .hand{max-height:44px}.endhand.hw2{margin-top:0}.endhand.hw2 .hand{max-height:48px}.date .frm{display:flex;justify-content:flex-end;align-items:center;gap:6px}.date .frm .hand{max-height:46px;max-width:55%}   /* v3.11 손글씨 옆 붙임 */
 .biz{display:none;margin-top:16px;border-top:1px dashed #e3d6c4;padding-top:14px}.biz.on{display:block}
 .biz .cv{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
 .biz .hd{display:flex;gap:12px;align-items:center}.biz .hd img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 58px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -214,7 +216,7 @@ function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');do
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
 </script>
 <script src="art.js?v=3"></script>
-<script src="pack.js?v=2"></script>
+<script src="pack.js?v=3"></script>
 <script src="icons.js?v=1"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script>
@@ -288,11 +290,15 @@ function fillCard(d, again){
   $('envFrom').textContent = c.from ? t('from')(c.from.replace(/\s*드림$/,'')) : '';
   var to = $('to'); to.innerHTML='';
   var g1=(c.greeting||'').split('\n')[0]; to.style.display='';
-  if (h.to) { to.appendChild(handImg(h.to)); } else if (/(께|에게)$/.test(g1)) { to.style.display='none'; } else { to.textContent = c.to ? c.to : t('dear'); }
-  $('msg').textContent = c.greeting || '';
-  var eh = $('endHand'); eh.innerHTML=''; if (h.end) { eh.appendChild(handImg(h.end)); }
-  var sg = $('sign'); sg.innerHTML=''; if (h.me) { sg.appendChild(handImg(h.me)); }
-  var dt = $('date'); dt.textContent=''; if (c.date) { dt.appendChild(document.createTextNode(c.date)); } if (c.from) { if (c.date) dt.appendChild(document.createElement('br')); dt.appendChild(document.createTextNode(c.from)); }
+  /* v3.11 손글씨는 타이핑한 글 옆에 — 받는 분 이름은 첫 줄 부르는 말 자리 · 끝인사는 끝 줄 바로 아래 · 서명은 「○○ 드림」 바로 오른쪽 */
+  var isOp1 = g1.length < 40 && /(,|께|에게)$/.test(g1);
+  if (h.to && isOp1) { to.style.display='none'; } else if (h.to) { to.appendChild(handImg(h.to)); } else if (/(께|에게)$/.test(g1)) { to.style.display='none'; } else { to.textContent = c.to ? c.to : t('dear'); }
+  var ms = $('msg'); ms.textContent = '';
+  if (h.to && isOp1) { var ht = document.createElement('span'); ht.className = 'hto'; ht.appendChild(handImg(h.to)); ms.appendChild(ht); ms.appendChild(document.createTextNode((c.greeting || '').split('\n').slice(1).join('\n'))); } else { ms.textContent = c.greeting || ''; }
+  var eh = $('endHand'); eh.innerHTML=''; eh.className = 'endhand' + (h.end ? ' hw2' : ''); if (h.end) { eh.appendChild(handImg(h.end)); }
+  var sg = $('sign'); sg.innerHTML=''; sg.style.display = 'none';   /* v3.11 서명 손글씨는 아래 「○○ 드림」 줄 옆으로 */
+  var dt = $('date'); dt.textContent=''; if (c.date) { dt.appendChild(document.createTextNode(c.date)); }
+  if (c.from || h.me) { var fr = document.createElement('div'); fr.className = 'frm'; if (c.from) { var fs = document.createElement('span'); fs.textContent = c.from; fr.appendChild(fs); } if (h.me) { fr.appendChild(handImg(h.me)); } dt.appendChild(fr); }
   if (window.LFPack && hasPack(c) && !window.CardEnv) { dt.insertAdjacentHTML('beforeend', LFPack.chopHtml(c.pack.chop, c.from || '', !again)); }   /* v3.8 공통 봉투가 있으면 직인은 봉투 앞에 */
   if (!again) { paintFrame(c); bizLoad(c, d); }
   if (!again) {
