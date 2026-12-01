@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>그때 그 놀이 · 구매하기</title>
-<!-- ★ 현재 버전 ▶ nori/buy/index.html · v1 · 261201 · 그때 그 놀이 구매 창 · 대표 지시 19:36 「값은 보여 주지 말고 구매하기 단추만 · 준비 중이라고 달아 놓고 금액 확정되면 풀면 됨」 · 판매 스위치: 사랑흐름 공통 결제 부품 lf/pay-one.js 의 LFPayOne.price('nori') 가 0 이면 「준비 중」 · 값이 들어오면(결제 서버 NORI_PRICE · 상품 공사 몫) 결제 잇기만 더함 · 글은 GPT 이사 회신(2차 · 최종안 v3.0)과 대표 말씀 「준비 중」 그대로 -->
+<!-- ★ 현재 버전 ▶ nori/buy/index.html · v1.1 · 261201 · 대표 20:04 「준비 중은 구매하기 옆 한 줄 · 쓸데없는 말 없앰」 · (이전 v1) · 그때 그 놀이 구매 창 · 대표 지시 19:36 「값은 보여 주지 말고 구매하기 단추만 · 준비 중이라고 달아 놓고 금액 확정되면 풀면 됨」 · 판매 스위치: 사랑흐름 공통 결제 부품 lf/pay-one.js 의 LFPayOne.price('nori') 가 0 이면 「준비 중」 · 값이 들어오면(결제 서버 NORI_PRICE · 상품 공사 몫) 결제 잇기만 더함 · 글은 GPT 이사 회신(2차 · 최종안 v3.0)과 대표 말씀 「준비 중」 그대로 -->
 <link rel="stylesheet" href="/lf/look.css?v=1">
 <style>
 :root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--paper:#F7F2E8;--ink:#1F2933;--sub:#4A525C;--line:#E7E0D3}
@@ -26,10 +26,8 @@ h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 10px}
 .pick input{width:20px;height:20px;accent-color:#1E4A76;margin:0}
 .pick label:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .buy{display:block;width:100%;text-align:center;font-size:17px}
-.state{display:inline-block;margin:12px 0 0;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sub);font-size:14px}
-.soon{display:none;margin:16px 0 0;padding:16px 18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;color:var(--navy);font-size:15.5px}
-.soon.on{display:block}
-.back{display:block;margin:26px 0 0;text-align:center}
+.buy .tag{display:inline-block;margin-left:10px;padding:1px 10px;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:13px;font-weight:400;vertical-align:2px}
+.back{display:block;margin:12px 0 0;text-align:center}
 </style>
 </head>
 <body data-lf-title="그때 그 놀이 구매하기">
@@ -42,9 +40,7 @@ h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 10px}
   <label><input type="radio" name="k" value="mine" checked> 우리 가게 이용권</label>
   <label><input type="radio" name="k" value="gift"> 이용권 선물</label>
  </div>
- <button type="button" class="lf-btn buy" id="buy">구매하기</button>
- <div style="text-align:center"><span class="state" id="st">준비 중</span></div>
- <p class="soon" id="soon">놀이를 먼저 만나 보세요.<br>가게에 마련하는 이용권은 곧 안내해 드립니다.</p>
+ <button type="button" class="lf-btn buy" id="buy">구매하기<span class="tag" id="st">준비 중</span></button>
  <a class="lf-btn-o back" href="/nori/">놀이 체험하기</a>
 </div>
 <div data-lf-svc="nori"></div>
@@ -56,9 +52,8 @@ h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 10px}
   var OPEN = false;
   try{ if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('nori', function(n){ OPEN = n > 0; if (OPEN) { document.getElementById('st').style.display = 'none'; } }); } }catch(e){}
   document.getElementById('buy').onclick = function(){
-    if (!OPEN) { document.getElementById('soon').classList.add('on'); return; }
+    if (!OPEN) { return; }   /* 준비 중 */
     /* 값이 정해지면 여기에 결제 잇기(LFPayOne · kind:'nori')를 더함 */
-    document.getElementById('soon').classList.add('on');
   };
 })();
 </script>
