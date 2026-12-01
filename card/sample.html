@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/sample.html · v3.1 · 261129 · [상품 공사 1번 · 대표 OK 261129] 견본 배경 방울(659 · 587 · 523Hz · 크기 0.12)을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v3 전부. -->
+<!-- ★ 현재 버전 ▶ card/sample.html · v3.2 · 261201 · [④크리스마스 카드 · 대표 15시 16분 「견본에 설명 필요 없어 · 무료가 없기 때문에」 · 「아래 단추가 치렁치렁 · 같은 것끼리 두세 개 한 줄로」] 무료 · 유료 비교 표 · 무료 견본 걷음 → 열면 바로 견본 카드 하나 · 단추는 같은 묶음끼리 두 개씩 한 줄(첫 단추만 한 줄 가득). [무손] 그 밖 v3.1 전부. -->
+<!-- (이전) card/sample.html · v3.1 · 261129 · [상품 공사 1번 · 대표 OK 261129] 견본 배경 방울(659 · 587 · 523Hz · 크기 0.12)을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v3 전부. -->
 <!-- (이전) card/sample.html · v3 · 261126 · [대표 261126 19:08] 카드 바로 아래 봉투 다시 보기 · 나도 카드 보내기 큰 단추 · 둘러보기는 맨 밑 -->
 <!-- (이전) card/sample.html · v2 · 261123 · [대표 261123 20:10 · 20:22 · 21:05 OK] 표 먼저(서비스명 · 무료 서비스 · 유료 서비스 · 색 없이 글만) · 견본 단추는 표 아래 · 함께 전하는 마음 = 사랑흐름 선물(선택 · 무엇인지 보기) · 견본 카드 단추는 선물 · 매장 안내 · 명함 · 홈페이지만 · 카드 아래 「사랑흐름 둘러보기」(마음 한마디 · 마음 도화지 · 여행의 기록). 카드 내용은 D 묶음만 갈아 끼움.
      (이전) card/sample.html · v1 · 261123 · 견본 첫 꼴. -->
@@ -89,7 +90,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 .date{text-align:right;font-size:13.5px;color:#5b6273;margin-top:8px;line-height:1.6}
 .voice{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;background:#fff3e6;border:1.5px solid #f0d2b4;border-radius:14px;padding:12px 14px;font:600 15px 'Noto Sans KR',sans-serif;color:#7d1520;cursor:pointer;text-align:left}
 .voice .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#b3242c;color:#fff;font-size:15px;flex-shrink:0}
-.btns{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.btns .grp,.btns .btn.main{grid-column:1/-1}.btns .btn.sub{padding:11px 6px;font-size:14.5px;word-break:keep-all}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;font:600 16px 'Noto Sans KR',sans-serif;border-radius:12px;padding:13px;border:0;cursor:pointer}
 .btn.main{background:#b3242c;color:#fff}
 .btn.sub{background:#fff;color:#7d1520;border:1.5px solid #e4cfc2}
@@ -251,9 +252,9 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
 </div>
 
 <div id="vPro" class="view" style="display:none">
-  <div class="sect"><a class="home" href="#">⌂ 처음 화면</a><span class="lbl gold">유료 견본</span></div>
+  <div class="sect"><span class="lbl gold">견본</span></div>
   <div class="sample pro" data-k="pro"></div>
-  <div class="sect"><a class="home" href="#free">‹ 무료 견본 보기</a></div>
+  <div class="sect"><a class="home" href="/card/make.html">크리스마스 카드 만들기 ›</a></div>
 </div>
 
 </div>
@@ -424,7 +425,7 @@ function build(root){
   root._open=open;
 }
 function route(){
-  var h=location.hash.replace('#','');
+  var h='pro';   /* v3.2 무료 견본 · 비교 표 걷음 — 언제나 견본 카드 하나 */
   document.getElementById('vHome').style.display=(h==='free'||h==='pro')?'none':'';
   document.getElementById('vFree').style.display=h==='free'?'':'none';
   document.getElementById('vPro').style.display=h==='pro'?'':'none';
