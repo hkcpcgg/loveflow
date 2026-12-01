@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/sample.html · v3.3 · 261201 · [대표 15시 25분 · 26분 OK] 아래 단추(선물 · 예약 · 오시는 길 · 명함 · 홈페이지)를 작은 동그라미 아이콘 한 줄로(card/icons.js · 선물만 빨강 · 묶음 이름 걷음). [무손] 그 밖 v3.2 전부. -->
+<!-- ★ 현재 버전 ▶ card/sample.html · v3.4 · 261201 · [대표 15시 51분 「선물 아이콘은 사랑흐름 여행권 같은 선물을 넣으려던 기획 · 지금은 빼고 나중에 첨부」] 견본 아이콘 줄에서 선물 뺌(소통 280번에 나중 할 일로 적음). [무손] 그 밖 v3.3 전부. -->
+<!-- (이전) card/sample.html · v3.3 · 261201 · [대표 15시 25분 · 26분 OK] 아래 단추(선물 · 예약 · 오시는 길 · 명함 · 홈페이지)를 작은 동그라미 아이콘 한 줄로(card/icons.js · 선물만 빨강 · 묶음 이름 걷음). [무손] 그 밖 v3.2 전부. -->
 <!-- (이전) card/sample.html · v3.2 · 261201 · [④크리스마스 카드 · 대표 15시 16분 「견본에 설명 필요 없어 · 무료가 없기 때문에」 · 「아래 단추가 치렁치렁 · 같은 것끼리 두세 개 한 줄로」] 무료 · 유료 비교 표 · 무료 견본 걷음 → 열면 바로 견본 카드 하나 · 단추는 같은 묶음끼리 두 개씩 한 줄(첫 단추만 한 줄 가득). [무손] 그 밖 v3.1 전부. -->
 <!-- (이전) card/sample.html · v3.1 · 261129 · [상품 공사 1번 · 대표 OK 261129] 견본 배경 방울(659 · 587 · 523Hz · 크기 0.12)을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v3 전부. -->
 <!-- (이전) card/sample.html · v3 · 261126 · [대표 261126 19:08] 카드 바로 아래 봉투 다시 보기 · 나도 카드 보내기 큰 단추 · 둘러보기는 맨 밑 -->
@@ -409,7 +410,7 @@ function build(root){
       ka.innerHTML='<div class="who">'+esc(t.sign)+'</div><div class="bub"><img src="'+d.photo+'" alt=""><div class="t">'+esc(t.kT)+'</div><div class="d">'+esc(t.kD)+'</div></div><div class="cap">'+esc(t.kC)+'</div>';
     }
     if(window.LFIcons){   /* v3.3 아이콘 한 줄 */
-      bx.appendChild(LFIcons.row(t.btns.map(function(x){ return {u:x.u?d.url[x.u]+(/예약|Book|予約|预约/.test(x.l)?'#book':/길|Direction|アクセス|怎么走/.test(x.l)?'#map':''):'', label:x.l.replace(/^\S+\s/,function(m){ return /[\u3131-\uD79D\w]/.test(m)?m:''; }), type:/선물|gift|プレゼント|礼物/i.test(x.l)?'gift':'',
+      bx.appendChild(LFIcons.row(t.btns.filter(function(x){ return !/선물|gift|プレゼント|礼物/i.test(x.l); }).map(function(x){ return {u:x.u?d.url[x.u]+(/예약|Book|予約|预约/.test(x.l)?'#book':/길|Direction|アクセス|怎么走/.test(x.l)?'#map':''):'', label:x.l.replace(/^\S+\s/,function(m){ return /[\u3131-\uD79D\w]/.test(m)?m:''; }), type:/선물|gift|プレゼント|礼物/i.test(x.l)?'gift':'',
         go:x.u?null:function(e){ e.preventDefault(); toast(t.sam||'견본이라 눌러도 넘어가지 않아요'); }}; })));
     } else {
     var lastG=0, first=true;
