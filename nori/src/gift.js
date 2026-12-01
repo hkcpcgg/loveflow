@@ -31,7 +31,7 @@ window.GIFT=(function(){
     a.href=window.NORI_CARD; a.textContent=shop()+' 가게 소개 ›'; }
   /* 관리자 창 · 지금 무료 · 유료 한 줄 (유료 기간이 끝나면 유료 기능만 멈추고 안내 · 무료 손님 놀이는 그대로) */
   function planLine(){ var md=function(u){ return Number(u.slice(5,7))+'월 '+Number(u.slice(8,10))+'일'; };
-    if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 서비스가 끝났어요</b> ('+md(PI.until)+'까지) · 가게 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 손님 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 상담하기 ›</a></div>';
+    if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 이용 기간이 지났어요</b> ('+md(PI.until)+'까지) · 가게 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 손님 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 상담하기 ›</a></div>';
     if(PI.plan==='paid') return '<div class="sum">지금 <b style="color:#1E4A76">유료</b>'+(PI.until?' · '+md(PI.until)+'까지'+(PI.left!=null&&PI.left<=30?' · <b>'+PI.left+'일 남았어요</b> <a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">이어서 쓰기 상담 ›</a>':''):'')+'</div>';
     return '<div class="sum">지금 <b style="color:#1E4A76">무료</b> · 가게 이름 넣기 · 선물 직접 정하기 · 우리 가게 숫자는 유료로 넓어져요 <a href="https://www.loveflow.ai.kr/use/#b-nori" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">알아보기 ›</a></div>'; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ roomFix(); cardFix(); }); else { roomFix(); cardFix(); }
@@ -266,7 +266,7 @@ window.GIFT=(function(){
         +'<h3 style="margin:14px 0 0;font-size:16px">우리 가게 QR</h3>'
         +'<div class="sum">손님이 이 QR 로 들어오면 <b>'+esc(sp.s||'다복')+'</b> 놀이 · 선물 · 기록으로 이어져요.<br><span style="font-size:12.5px;word-break:break-all;color:#6B5A30">'+esc(qrURL())+'</span></div>'
         +'<img id="qrP" alt="우리 가게 QR 포스터" style="display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px">'
-        +'<div class="row2"><button class="go dark" type="button" data-c="qrs">QR 사진 저장</button><button class="go light" type="button" data-c="qru">주소 복사</button></div>'
+        +'<div class="row2"><button class="go dark" type="button" data-c="qrs">QR 사진 저장</button><button class="go light" type="button" data-c="qru">링크 복사</button></div>'
         +'<p class="note" style="margin:0">저장이 안 되면 그림을 길게 눌러 저장하세요. 인쇄는 A4 한 장에 크게 뽑으면 돼요.</p>'
         /* 261126 사랑흐름 서비스 이용 입구 (총괄 47번 · 놀이 22번 v1.1) — 「매장」 칸 맨 아래 한 줄 · 개인 사업자 칸 */
         +'<p class="fuse" style="margin:14px 0 0;text-align:center"><a href="https://www.loveflow.ai.kr/use/#b" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 10px;font-size:14px;font-weight:800;color:#1E4A76;text-decoration:none">우리 가게를 더 알리려면 · 사랑흐름 서비스 이용 ›</a></p>';
@@ -317,7 +317,7 @@ window.GIFT=(function(){
         R.innerHTML=h; try{ R.scrollIntoView({block:'start'}); }catch(e){} var nb=R.querySelector('[data-c=fNew]'); if(nb){ nb.addEventListener('click',function(){ csv('그때그놀이_새가게번호',[['가게 번호','상호','관리자 번호','직원 번호','손님 주소']].concat(d.news.map(function(x){ return [x.c,x.s,x.admin,x.staff,x.url]; }))); }); }
         run('shopsDl',[apin],function(z){ if(z&&z.ok){ MASTER=z; var L=$('fL'); if(L){ L.innerHTML=shopsList(); } var n=gs.querySelector('.sum b'); if(n&&/곳$/.test(n.textContent)){ n.textContent=MASTER.rows.length+'곳'; } } },function(){}); return; }
       if(d.diff){ h+='<label style="flex-direction:row;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="fOv" style="width:auto"> 다른 값 '+d.diff+'곳은 파일대로</label>'; }
-      h+='<div class="row2" style="grid-template-columns:1.4fr 1fr"><button class="go dark" type="button" data-c="fGo"'+((d.fill+d.add+d.diff)?'':' disabled')+'>가게 올리기</button><button class="go light" type="button" data-c="fNo">그만두기</button></div>';
+      h+='<div class="row2" style="grid-template-columns:1.4fr 1fr"><button class="go dark" type="button" data-c="fGo"'+((d.fill+d.add+d.diff)?'':' disabled')+'>가게 올리기</button><button class="go light" type="button" data-c="fNo">취소</button></div>';
       if(d.diffs.length){ h+='<p class="note"><b>다른 값</b></p>'+few(d.diffs,3,function(x){ return '<p class="note">'+x.line+'째 줄 · '+esc(x.name)+' · '+esc(x.col)+': 지금 「'+esc(x.old)+'」 › 파일 「'+esc(x.now)+'」</p>'; }); }
       if(d.misses.length){ h+='<p class="note"><b>못 맞춘 줄</b></p>'+few(d.misses,3,function(x){ return '<p class="note" style="color:#E1262D">'+x.line+'째 줄 · '+(x.name?esc(x.name)+' · ':'')+esc(x.why)+'</p>'; }); }
       if(d.notes.length){ h+='<p class="note"><b>넣지 않은 칸</b></p>'+few(d.notes,3,function(x){ return '<p class="note">'+x.line+'째 줄 · '+esc(x.msg)+'</p>'; }); }
@@ -375,7 +375,7 @@ window.GIFT=(function(){
   var bur=document.querySelector('.burger'); if(bur){ bur.style.cursor='pointer'; bur.setAttribute('role','button'); bur.setAttribute('aria-label','메뉴'); bur.setAttribute('tabindex','0');
     bur.addEventListener('click',function(e){ e.stopPropagation(); menu.classList.toggle('on'); }); }
   document.addEventListener('click',function(){ menu.classList.remove('on'); });
-  menu.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; menu.classList.remove('on'); var mm=b.getAttribute('data-m'); if(mm==='mine'){ myBox(); } else if(mm==='guide'){ location.href='guide/'+(C?'?c='+C:''); } else if(mm==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { toast('브라우저 메뉴에서 「홈 화면에 추가」를 눌러 주세요'); } } else if(mm==='share'){ var f=document.getElementById('fShare'); if(f){ f.click(); } } else { adminLogin(); } });
+  menu.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; menu.classList.remove('on'); var mm=b.getAttribute('data-m'); if(mm==='mine'){ myBox(); } else if(mm==='guide'){ location.href='guide/'+(C?'?c='+C:''); } else if(mm==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { toast('크롬 · 사파리 메뉴에서 「홈 화면에 추가」를 눌러 주세요'); } } else if(mm==='share'){ var f=document.getElementById('fShare'); if(f){ f.click(); } } else { adminLogin(); } });
   marquee(); shopText();
   /* v3.12 · 서버 v9 info.room(남기는 방) · info.ask(상담하기 가는 곳) */
   function roomSet(x){ if(!x) return; PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; }

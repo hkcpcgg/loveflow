@@ -17,6 +17,7 @@ head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.12 · 261129 — 대표
 <script src="/lf/frame.js"></script>
 '''
 assert h.count('<head>')==1
+h=h.replace('<meta name="robots" content="noindex">\n','').replace('<meta name="robots" content="noindex">','')  # 원본 시험판 검색 제외 줄은 손님 화면에서 뺌(총괄 335번 ④)
 h=h.replace('<head>','<head>\n'+head,1)
 h=h.replace('<script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>','<script src="/lf-foot.js" defer></script>')
 open(OUT+'/index.html','w',encoding='utf-8').write(h)
