@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/art.js · v5 · 261202 · [대표 9시 20분 「사진 추가해서 올리세요」] GPT 그림 열하나 더함(대표님이 첨부한 12장 중 같은 그림 하나 뺌 · 모던 · 동양풍 · 아이 · 어르신 · xmas_b13~b23 · 900×1350 · thumb 240×360) — 이름 pb13~pb23 · 그림 66장. [무손] 그 밖 v4 전부.
+/* ★ 현재 버전 ▶ card/art.js · v6 · 261202 · [대표 9시 46분 「올려주세요」] 새해 · 연하장 GPT 그림 열하나 더함(대표님 첨부 13장 중 같은 그림 하나 · 붉은 동그라미 해가 든 까치 그림 하나는 대표님 판단 기다려 뺌) · card/img/ny/ny_01~11(900×1350 · thumb 240×360) · 이름 pn01~pn11 · ny:1 = 새해 그림(만들기 목록 맨 아래에 차례대로 · 크리스마스 줄무늬 테두리 없이) · 그림 77장. [무손] 그 밖 v5 전부.
+   (이전) card/art.js · v5 · 261202 · [대표 9시 20분 「사진 추가해서 올리세요」] GPT 그림 열하나 더함(대표님이 첨부한 12장 중 같은 그림 하나 뺌 · 모던 · 동양풍 · 아이 · 어르신 · xmas_b13~b23 · 900×1350 · thumb 240×360) — 이름 pb13~pb23 · 그림 66장. [무손] 그 밖 v4 전부.
    (이전) card/art.js · v4 · 261202 · [대표 12월 2일 8시 35분 · 9시 「배경 · 분위기 중심 · 글자 없이 · 사람 없이」] GPT 그림 열둘 더함(대표님이 GPT 이사께 받아 첨부 · 한 장씩 그린 원본 1024×1536 › 900×1350 · card/img/xmas/xmas_b01~b12 · 고르기 목록 thumb 240×360) — 이름 pb01~pb12 · 봉투 남색 · 어제 a01~a20 · m01~m10 그대로. [무손] 그 밖 v3 전부.
    (이전) card/art.js · v3 · 261201 · [④크리스마스 카드 · 소통 236 · 240] 그림 서른 더함(GPT 그림 a01~a20 · 사랑흐름 모던형 m01~m10 · card/img/xmas/) — 이름 pa01~pa20 · pm01~pm10 · art() 가 그림 파일(세로)을 그대로 보여 줌 · 고르기 목록은 thumb. [무손] 그 밖 v2 전부(열세 그림 · 이름 · 모양).
    (이전) card/art.js · v2 · 261123 · [대표 261123 13:44 「일장기 · 근하신년 같은 일본 표현 쓰지 말 것」] 옛 연하장(謹賀新年 · 붉은 동그라미) 걷고 복주머니로. (이전 v1) 마음 카드 그림 열셋과 그리는 함수(시험판 3.1판 그대로 옮김) · 만들기(make.html)와 받은 카드(index.html)가 같이 씀. */
@@ -107,7 +108,18 @@ var ARTI=[
  {k:'pb20',n:'리본과 방울',img:'/card/img/xmas/xmas_b20.jpg',th:'/card/img/xmas/thumb/xmas_b20_t.jpg',bg:'#FBF3E6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
  {k:'pb21',n:'초록 금빛 장식',img:'/card/img/xmas/xmas_b21.jpg',th:'/card/img/xmas/thumb/xmas_b21_t.jpg',bg:'#0F4A2A',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
  {k:'pb22',n:'종이 트리',img:'/card/img/xmas/xmas_b22.jpg',th:'/card/img/xmas/thumb/xmas_b22_t.jpg',bg:'#F6EEDC',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
- {k:'pb23',n:'금빛 선 트리',img:'/card/img/xmas/xmas_b23.jpg',th:'/card/img/xmas/thumb/xmas_b23_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']}];
+ {k:'pb23',n:'금빛 선 트리',img:'/card/img/xmas/xmas_b23.jpg',th:'/card/img/xmas/thumb/xmas_b23_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},   /* v6 새해 · 연하장 열하나(ny:1 · 목록 맨 아래 · 줄무늬 테두리 없음) */
+ {k:'pn01',n:'윷과 복주머니',img:'/card/img/ny/ny_01.jpg',th:'/card/img/ny/thumb/ny_01_t.jpg',bg:'#F6E8D6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn02',n:'양 호랑이와 복주머니',img:'/card/img/ny/ny_02.jpg',th:'/card/img/ny/thumb/ny_02_t.jpg',bg:'#F6E8D6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn03',n:'양 호랑이와 윷판',img:'/card/img/ny/ny_03.jpg',th:'/card/img/ny/thumb/ny_03_t.jpg',bg:'#F6E8D6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn04',n:'양 호랑이 나란히',img:'/card/img/ny/ny_04.jpg',th:'/card/img/ny/thumb/ny_04_t.jpg',bg:'#F6E8D6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn05',n:'새해 연날리기',img:'/card/img/ny/ny_05.jpg',th:'/card/img/ny/thumb/ny_05_t.jpg',bg:'#2F6FD0',a:'#C8202F',e:['#1B2C47','#24365A','#14213D'],ny:1},
+ {k:'pn06',n:'떡국 한 상',img:'/card/img/ny/ny_06.jpg',th:'/card/img/ny/thumb/ny_06_t.jpg',bg:'#F1E3CF',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn07',n:'학과 소나무',img:'/card/img/ny/ny_07.jpg',th:'/card/img/ny/thumb/ny_07_t.jpg',bg:'#DCE8F4',a:'#C8202F',e:['#1B2C47','#24365A','#14213D'],ny:1},
+ {k:'pn08',n:'눈 속 홍매화',img:'/card/img/ny/ny_08.jpg',th:'/card/img/ny/thumb/ny_08_t.jpg',bg:'#F1E6DA',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn09',n:'들꽃 언덕 아기 양',img:'/card/img/ny/ny_09.jpg',th:'/card/img/ny/thumb/ny_09_t.jpg',bg:'#F8D7B0',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn10',n:'비단 복주머니',img:'/card/img/ny/ny_10.jpg',th:'/card/img/ny/thumb/ny_10_t.jpg',bg:'#E9A040',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+ {k:'pn11',n:'동해 해돋이',img:'/card/img/ny/ny_11.jpg',th:'/card/img/ny/thumb/ny_11_t.jpg',bg:'#F4A060',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1}];
 ART=ART.concat(ARTI);
 function artImg(k){for(var i=0;i<ARTI.length;i++){if(ARTI[i].k===k)return ARTI[i]}return null}
 var artV2=art;
