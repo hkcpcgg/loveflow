@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v39 · 261126 · [대표 OK 261126 17:10 「1번은 일단 넣으시고」] ☰ 맨 위(우리 이야기 · 기록관 위)에 「사랑흐름 서비스 이용」 큰 칸 하나(→ /use/). [무손] 그 밖 v38 전부.
+   현재 버전 ▶ lf/frame.js · v40 · 261203 · [총괄 · 대표 OK 12월 3일 00시 23분 · 보고서 261202_2355 해결 1번] 공통 부품 「늘 새 화면」(lf/fresh.js)을 모든 화면에서 불러 씀 — 휴대폰 · 카톡에 남은 옛 화면이면 열자마자 새 화면으로. [무손] 그 밖 v39 전부.
+   (이전) lf/frame.js · v39 · 261126 · [대표 OK 261126 17:10 「1번은 일단 넣으시고」] ☰ 맨 위(우리 이야기 · 기록관 위)에 「사랑흐름 서비스 이용」 큰 칸 하나(→ /use/). [무손] 그 밖 v38 전부.
    (이전) lf/frame.js · v38 · 261125 · [통합 표준 v0.2 단추 말 · 우리이야기-총괄-018 4장에서 찾음] 공유가 안 될 때 뜨는 말 「주소를 복사했습니다 · 주소를 복사해 주세요」 › 「링크를 복사했어요 · 링크를 복사해 주세요」. 그 밖 v37 그대로.
    (이전) lf/frame.js · v37 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 카톡에서 바깥으로 넘기기 전 한 줄 안내(LFKakaoOut · 이유 · 돌아오는 길 · 막히면 「휴대폰 기본 앱에서 열기」) · 「브라우저 메뉴」 → 「메뉴」 · 넘기는 동작은 그대로(533).
    (이전) lf/frame.js · v36 · 261122 · [놀이-총괄-002 요청 2 · 총괄-002 결정 ②] ☰ 「마음 전하기 (무료)」 맨 아래에 「그때 그 놀이」 한 줄(→ /nori/). [무손] 그 밖 v35 전부.
@@ -74,6 +75,8 @@ window.LFKakaoOut = function (u, auto) {
   if (document.body) { paint(); } else { document.addEventListener('DOMContentLoaded', paint); }
   setTimeout(function () { try { location.replace(go); } catch (e) {} }, auto ? 1400 : 900);
 };
+/* ★v40 늘 새 화면 — 모든 화면 */
+(function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
 /* ★v18 533 카톡 안에서 열리면 바로 바깥 브라우저로 — 한 창에 한 번 · ?kk=0 이면 안 넘김 */
 (function () {
   try {
