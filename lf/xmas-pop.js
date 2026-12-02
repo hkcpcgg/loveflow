@@ -9,6 +9,7 @@
    아래: 「고객에게 특별한 나만의 카드를 선물하세요」 · 아이콘 넷(카드를 골라요 · 나의 마음을 담아요 · 카드 한 장으로 예약까지 · 여러 분께 보내 드려요) · 카카오톡 · 문자 · 이메일 · 링크 · 💌 카드 만들기 · 견본 보기 · 💬 공유하기. 값은 넣지 않음.
    틀(자리 · 닫기 · 띠 · 끄는 날 · 속도)은 총괄 시안 v0.1 그대로 · 휴대폰은 화면 전체 · 하루 한 번 · 12월 25일(한국 시각) 지나면 꺼짐.
    주소 꼬리 ?xpop=1 = 오늘 본 것과 날짜를 무시하고 띄움(시험) · ?xpop=0 = 띄우지 않음.
+   v0.4 고침(11시 24분 대표 OK 「브라보 · 이대로 가자 · 영상을 봤으면 바로 가기가 있어야지」): 장면이 끝나면 그 자리에 「💌 우리 가게 카드 만들기 ›」(만들기 화면 ?from=popend) + 「↻ 다시 보기」.
    (이전) v0.3 · 261202 · [대표 10시 43분 · 44분 · 50분] 봉투 열어 보기 장면 · 휴대폰 화면 전체.
    (이전) v0.2 · 261202 · [소통 377 ③ · 380] 봉투를 눌러 열면 카드 · 강점 넷 · 단추. */
 (function () {
@@ -48,7 +49,7 @@
     + '#lfxp .ey{color:#E7C873;font-size:13px;font-weight:700;letter-spacing:.02em}'
     + '#lfxp h2{margin:6px 0 12px;font:700 21px/1.4 "Gowun Batang","Noto Serif KR",serif;word-break:keep-all;text-shadow:0 1px 3px rgba(0,0,0,.4)}'
     /* 장면 */
-    + '#lfxp .scene{position:relative;height:470px;margin:0 auto;max-width:330px}'
+    + '#lfxp .scene{position:relative;height:470px;margin:0 auto;max-width:330px;transition:height .35s ease}#lfxp .scene.ended{height:516px}'
     + '#lfxp .notif{position:absolute;left:4px;right:4px;top:0;z-index:12;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.96);color:#1f2933;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .4s,opacity .3s}'
     + '#lfxp .notif.bump{animation:lfxpBump .5s ease}'
     + '@keyframes lfxpBump{30%{transform:translateY(-6px) scale(1.03)}}'
@@ -65,6 +66,11 @@
     + '#lfxp .env.open .flap{transform:rotateX(180deg);opacity:0}#lfxp .env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4)}'
     + '#lfxp .opn{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:11;white-space:nowrap;padding:12px 24px;border-radius:999px;border:1px solid #E7C873;background:#C8202F;color:#fff;font:700 16px "Noto Sans KR";cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .3s}'
     + '#lfxp .opn.off{opacity:0;pointer-events:none}'
+    + '#lfxp .end{position:absolute;left:0;right:0;top:410px;z-index:22;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .35s,transform .35s}'
+    + '#lfxp .end.on{opacity:1;pointer-events:auto;transform:none}'
+    + '#lfxp .end a{display:flex;align-items:center;justify-content:center;gap:6px;width:250px;height:50px;border-radius:999px;background:#C8202F;border:1px solid #E7C873;color:#fff;font:800 17px "Noto Sans KR";text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:lfxpPulse 1.6s ease-in-out infinite}'
+    + '@keyframes lfxpPulse{50%{transform:scale(1.04)}}'
+    + '#lfxp .end button{border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:7px 16px;font:600 13.5px "Noto Sans KR";cursor:pointer}'
     + '#lfxp .opn small{display:block;font-weight:400;font-size:12px;color:#ffe6c8;margin-top:2px}'
     + '#lfxp .card{position:absolute;left:50%;top:0;width:286px;margin-left:-143px;border-radius:12px;overflow:hidden;background:#FFFDF8;color:#1f2933;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.4);border:6px solid transparent;border-image:repeating-linear-gradient(45deg,#c62b34 0 10px,#fff 10px 20px) 6;opacity:0;transform:translateY(120px) scale(.86);pointer-events:none;transition:opacity .45s,transform .7s cubic-bezier(.2,.9,.3,1.1)}'
     + '#lfxp .card.on{opacity:1;transform:none;pointer-events:auto}'
@@ -235,6 +241,7 @@
     + '<div class="say">단골 손님 여러 분께 한 번에</div>'
     + '</div>'
     + '<div class="tap" id="lfxpTap"></div>'
+    + '<div class="end" id="lfxpEnd"><a id="lfxpEndGo" href="' + MAKE.replace('pop', 'popend') + '">💌 우리 가게 카드 만들기 ›</a><button type="button" id="lfxpAgain">↻ 다시 보기</button></div>'
     + '<button class="opn" id="lfxpOpen" type="button">✉ 봉투 열어 보기<small>🔊 소리가 나요</small></button>'
     + '</div>'
     + '</div>'
@@ -286,7 +293,7 @@
     ['lfxpCard', 'lfxpTap', 'lfxpMeta', 'lfxpBiz', 'lfxpSend'].forEach(function (x) { cls(x, 'on', false); });
     ['go2', 'go3', 'go4'].forEach(function (c) { cls('lfxpSend', c, false); });
     cls('lfxpCard', 'fold', false); cls('lfxpVc', 'play', false);
-    cls('lfxpNotif', 'off', false); cls('lfxpOpen', 'off', false);
+    cls('lfxpNotif', 'off', false); cls('lfxpOpen', 'off', false); cls('lfxpEnd', 'on', false); cls('lfxpScene', 'ended', false);
     var e = $('lfxpEnv'); if (e) { e.classList.remove('open', 'gone'); }
     var tx = $('lfxpTxt'); if (tx) { tx.textContent = ''; }
     var tp = $('lfxpTap'); if (tp) { tp.style.left = '50%'; tp.style.top = '420px'; }
@@ -321,8 +328,7 @@
     at(22600, function () { cls('lfxpSend', 'go4', true); });
     at(25200, function () {
       cls('lfxpSend', 'on', false); cls('lfxpCard', 'fold', false); snd('bell'); busy = false; tag('xpop_play_end');
-      var o = $('lfxpOpen'); o.innerHTML = '↻ 다시 보기'; o.style.bottom = '-6px'; o.style.padding = '8px 18px'; o.style.fontSize = '14px'; o.style.background = 'rgba(0,0,0,.45)';
-      cls('lfxpOpen', 'off', false);
+      cls('lfxpScene', 'ended', true); cls('lfxpEnd', 'on', true);
     });
   }
 
@@ -377,6 +383,8 @@
     $('lfxpGo').onclick = function () { tag('xpop_make'); };
     $('lfxpSample').onclick = function () { tag('xpop_sample'); };
     $('lfxpOpen').onclick = play;
+    $('lfxpAgain').onclick = function () { tag('xpop_replay'); play(); };
+    $('lfxpEndGo').onclick = function () { tag('xpop_end_make'); };
     $('lfxpEnv').onclick = play;
     $('lfxpEnv').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } };
     w.onclick = function (e) { if (e.target === w) { hide(false); } };
