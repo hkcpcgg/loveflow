@@ -11,7 +11,7 @@ head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.13 · 261202 · 첫 화
 <meta name="apple-mobile-web-app-title" content="그때 그 놀이">
 <meta name="theme-color" content="#FFC93C">
 <meta property="og:title" content="그때 그 놀이">
-<meta property="og:description" content="옛날 놀이 한 판! 다복에서 준비한 푸짐한 선물 받아가세요">
+<meta property="og:description" content="옛날 놀이 한 판! 복요리 맛집 다복에서 준비한 푸짐한 선물 받아가세요">
 <meta property="og:image" content="https://www.loveflow.ai.kr/nori/icon-512.png">
 <script>/* 「그때 이야기」 손님 화면 켬 — v3.5 대표 승인 261125 17:44 · v3.6 261125 19:29 · v3.7 19:55 · v3.8 21:42 */window.NORI_API="'''+API+'''";window.NORI_URL="https://www.loveflow.ai.kr/nori/";window.LFFrame=1;try{localStorage.setItem('lf_home_x','1');}catch(e){}</script>
 <script src="/lf/frame.js"></script>
