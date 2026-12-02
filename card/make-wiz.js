@@ -69,7 +69,7 @@
     { s: 4, t: '끝인사 한마디를 손으로 써요', sub: '예) 사랑해요 · 고맙습니다. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'line', skip: 1 },
     { s: 4, t: '서명을 손으로 써요', sub: '내 이름을 손가락으로 써 주세요. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'sig', skip: 1 },
     { s: 4, t: '목소리를 담아요', sub: '「🎙️ 녹음 또는 파일」을 누르고 말하면 돼요(1분까지). 넣지 않아도 돼요.', show: ['.btnrow', '#recOn', '#vHint', '#vBox'], hide: ['#clr'], skip: 1 },
-    { s: 4, t: '보내는 분 이름을 적어요', sub: '봉투와 카톡 그림에 이 이름이 들어가요.', show: ['.meta2'], ok: function () { return !!($('from').value || '').trim(); }, need: '보내는 분 이름을 적어 주세요  예) 다복식당 홍길동', point: '#from' },
+    { s: 4, t: '보내는 분 이름을 적어요', sub: '봉투와 카톡 그림에 이 이름이 들어가요.', show: ['.meta2'], ok: function () { return !!($('from').value || '').trim(); }, need: '보내는 분 이름을 적어 주세요  예) 프로방스 복요리 맛집 다복', point: '#from' },
     { s: 5, t: '명함 번호가 있으면 불러와요', sub: '우리 이야기 명함 번호를 넣으면 얼굴 · 사업장 사진 · 전화가 한 번에 들어와요. 없으면 「다음」.', show: ['.bizq', '#bizOut'], skip: 1 },
     { s: 5, t: '얼굴이나 로고를 넣어요', sub: '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phCover'], skip: 1 },
     { s: 5, t: '사업장 사진을 넣어요', sub: '가게 · 매장 · 음식 사진이에요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phFace'], skip: 1 },
