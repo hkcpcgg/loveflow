@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v1 · 261202 · [대표 12월 2일 13시 48분~14시 5분 · 실폰으로 카드 만들기를 쓰며 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 손가락 · 그림은 갈래로 풀고 닫고 · 고르면 맨 위로 · 인사말도 갈래로 · 손글씨는 실수로 안 그어지게 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 막연한 지시 말고 초등학생도 하게」]
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2 · 261202 · [대표 17시 11분 「만드는 법 미리 보게」] 맨 위 번호 줄 오른쪽에 작은 「▶ 만드는 법 영상」 단추(누르면 /card/howto.js 창 · 1분 · 소리 없음 큰 자막 · 처음 부를 때 불러옴). [무손] 그 밖 v1 전부. */
+/* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v1 · 261202 · [대표 12월 2일 13시 48분~14시 5분 · 실폰으로 카드 만들기를 쓰며 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 손가락 · 그림은 갈래로 풀고 닫고 · 고르면 맨 위로 · 인사말도 갈래로 · 손글씨는 실수로 안 그어지게 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 막연한 지시 말고 초등학생도 하게」]
    card/make.html 의 다섯 단계(겉 · 받는 분 · 인사말 · 손글씨 · 덧붙이기) 계산은 그대로 두고, 그 위에 「한 화면에 하나씩」 틀을 씌움.
    단계 표(WZ): 화면마다 보일 것(show) · 감출 것(hide) · 넘어가도 되는지(ok) · 안 될 때 말(need) · 건너뛰기(skip).
    맨 위: 「3 / 19 · 봉투를 골라요」 + 막대 · 맨 아래: 「← 이전」 · 「다음 →」(고른 것이 없으면 흐리고 누르면 무엇을 해야 하는지 손가락으로 짚음).
@@ -78,7 +79,7 @@
   N = WZ.length;
 
   /* ── 틀(맨 위 · 맨 아래) ── */
-  var css = '.wz-on .arts{display:block}.wzhd{position:sticky;top:var(--wztop,52px);z-index:30;background:var(--paper,#FBF8F2);padding:10px 2px 8px;margin:0 0 6px}'
+  var css = '.wzn{display:flex;align-items:center;justify-content:space-between;gap:8px}.wzhow{border:1.5px solid #B3261E;background:#fff;color:#B3261E;font:800 12.5px "Noto Sans KR";border-radius:999px;padding:5px 11px;cursor:pointer;flex:none}.wz-on .arts{display:block}.wzhd{position:sticky;top:var(--wztop,52px);z-index:30;background:var(--paper,#FBF8F2);padding:10px 2px 8px;margin:0 0 6px}'
     + '.wzhd .n{font:800 13px "Noto Sans KR";color:#B3261E}.wzhd h2{margin:2px 0 2px;font:800 20px/1.35 "Noto Sans KR";color:#1E2B4A;text-align:left}.wzhd p{margin:0;font-size:14px;color:#5b6470;line-height:1.5;text-align:left;word-break:keep-all}'
     + '.wzhd .bar{height:6px;border-radius:3px;background:#ECE5D8;margin-top:8px;overflow:hidden}.wzhd .bar i{display:block;height:100%;background:#1E4A76;transition:width .3s}'
     + '.wzft{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:96px 1fr;gap:8px;padding:10px 0 12px;background:linear-gradient(rgba(251,248,242,0),var(--paper,#FBF8F2) 30%)}'
@@ -103,9 +104,10 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.classList.add('wz-on');
   var wrap = document.querySelector('.wrap');
-  var hd = document.createElement('div'); hd.className = 'wzhd'; hd.innerHTML = '<div class="n" id="wzN"></div><h2 id="wzT"></h2><p id="wzS"></p><div id="wzOk"></div><div class="bar"><i id="wzBar"></i></div>';
+  var hd = document.createElement('div'); hd.className = 'wzhd'; hd.innerHTML = '<div class="wzn"><div class="n" id="wzN"></div><button type="button" class="wzhow" id="wzHow">▶ 만드는 법 영상</button></div><h2 id="wzT"></h2><p id="wzS"></p><div id="wzOk"></div><div class="bar"><i id="wzBar"></i></div>';
   wrap.insertBefore(hd, wrap.firstChild);
   (function () { var nv = document.querySelector('.lf-nav'); if (nv) { document.documentElement.style.setProperty('--wztop', nv.offsetHeight + 'px'); } })();
+  (function () { var b = document.getElementById('wzHow'); if (!b) return; b.onclick = function () { if (window.LFHowto) { LFHowto.open('make'); return; } var sc = document.createElement('script'); sc.src = '/card/howto.js?v=1'; sc.onload = function () { if (window.LFHowto) LFHowto.open('make'); }; document.head.appendChild(sc); }; })();
   var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">← 이전</button><button type="button" class="nx" id="wzNext">다음 →</button>';
   wrap.appendChild(ft);
 

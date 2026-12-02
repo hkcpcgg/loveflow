@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/home.html · v1.2 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 봉인을 덮개 뾰족한 끝 위로(45% › 56% · 덮개 58% 중 끝 56%). 같은 판에서 · [대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 안내 「카드 보내기」 › 「카드 만들기」. [무손] 그 밖 v1.1 전부. -->
+<!-- ★ 현재 버전 ▶ card/home.html · v1.3 · 261202 · [대표 17시 11분 「카드 영상 … 카드 쪽에도 붙일 자리 · 만드는 법 미리 보게」] 「만들기 · 견본 보기」 바로 아래 「▶ 1분 만에 보는 만드는 법」 칸(영상 첫 그림 + 단추 · 누르면 card/howto.js 창 · 소리 없음 큰 자막 영상 · 창 안 「카드 만들기」). [무손] 그 밖 v1.2 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/home.html · v1.2 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 봉인을 덮개 뾰족한 끝 위로(45% › 56% · 덮개 58% 중 끝 56%). 같은 판에서 · [대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 안내 「카드 보내기」 › 「카드 만들기」. [무손] 그 밖 v1.1 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/home.html · v1.1 · 261201 · [소통 334 · 대표 19시 56분 「나도는 빼고 권고대로」 · 통합 표준 v0.2] 안내 글 잇기 말에서 「나도」 뺌(「카드 보내기」). [무손] 그 밖 v1 전부. -->
 <!-- 261202 · art.js 꼬리표 ?v=5 › ?v=6(새해 그림 열하나 · 대표 9시 46분) · 그 밖 그대로 -->
 <!-- 261202 · art.js 꼬리표 ?v=4 › ?v=5(그림 열하나 b13~b23 더함 · 대표 9시 20분) · 그 밖 그대로 -->
@@ -63,6 +64,7 @@ h1{font-size:23px;line-height:1.45;text-align:center;margin:10px 0 14px;font-fam
 .price{text-align:center}.price .w{font-size:26px;font-weight:800;color:var(--navy)}.price .w small{font-size:14px;font-weight:600;color:var(--sub)}
 .go{display:block;width:100%;margin-top:12px;border:0;border-radius:24px;padding:15px;font:inherit;font-size:16.5px;font-weight:800;background:var(--red);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
 .go.line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.howto{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px;margin:14px 0 0;box-shadow:0 2px 10px rgba(27,44,71,.05);cursor:pointer;border:0;width:100%;text-align:left;font:inherit}.howto img{width:78px;height:139px;object-fit:cover;border-radius:12px;flex:none}.howto .tx b{display:block;font:800 17px/1.4 "Noto Sans KR",sans-serif;color:#1E2B4A}.howto .tx span{display:block;font-size:14px;color:#5b6470;margin-top:4px;line-height:1.5}.howto .tx i{display:inline-block;font-style:normal;margin-top:10px;background:#B3261E;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:9px 18px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .go{margin-top:12px}
 </style>
 </head>
@@ -93,6 +95,7 @@ h1{font-size:23px;line-height:1.45;text-align:center;margin:10px 0 14px;font-fam
   <div class="cardx" id="cardx"></div>
   <div class="thumbs" id="thumbs"></div>
   <div class="row2"><a class="go" href="/card/make.html">크리스마스 카드 만들기</a><button class="go line" type="button" id="sampBtn">견본 보기</button></div>
+<button type="button" class="howto" id="howBtn" aria-label="카드 만드는 법 영상 보기"><img alt="" src="/card/video/howto.jpg?v=1"><span class="tx"><b>▶ 1분 만에 보는 카드 만드는 법</b><span>한 화면에 하나씩, 번호 차례대로 누르면 끝나요. 누를 단추 이름을 큰 글씨로 보여 드려요.</span><i>영상 보기</i></span></button>
 
   <div class="sec"><h3>되는 것</h3><ul>
     <li>카드 그림 · 봉투 · 우표 · 직인 · 봉인 · 소리를 골라요 (처음엔 무작위로 골라져 있어요 · 「다시 섞기」)</li>
@@ -128,6 +131,8 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
   $('env').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
 })();
 </script>
+<script src="/card/howto.js?v=1"></script>
+<script>document.getElementById('howBtn').onclick=function(){if(window.LFHowto)LFHowto.open('home','/card/make.html')}</script>
 <script src="/lf/frame.js?v=17"></script>
 </body>
 </html>
