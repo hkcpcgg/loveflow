@@ -16,6 +16,11 @@ python3 mkall.py && python3 mknori.py && python3 mklab.py   # → loveflow/nori/
 cp loveflow/nori/lab/index.html ../nori/lab/index.html
 ```
 
+## 색 c2 (261202 · 대표 OK)
+```
+python3 mkc2.py loveflow/nori/index.html in && python3 mkc2.py loveflow/nori/lab/index.html in   # mknori · mklab 뒤 늘
+```
+
 ## 사용법 쪽 (261128)
 ```
 python3 test/guideshot.py && python3 mkguide.py        # 흉내 서버 :8766 · nori/t9 · → loveflow/nori/lab/guide/ (올릴 때 python3 mkguide.py live → nori/guide/)

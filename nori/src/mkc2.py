@@ -1,4 +1,5 @@
-# 261202 · 색 시안 c2 (대표 21:17 「온통 누렇다 · 화장실 냄새」) · lab/index.html 을 받아 바깥 틀 색만 바꿔 lab/c2/index.html 로 씀
+# 261202 · 색 c2 · 대표 OK 21:35 「그대로 가세요」 · 빌드 끝에 늘 돌림: python3 mkc2.py loveflow/nori/index.html in · python3 mkc2.py loveflow/nori/lab/index.html in
+# (처음: 색 시안 c2 (대표 21:17 「온통 누렇다 · 화장실 냄새」) · lab/index.html 을 받아 바깥 틀 색만 바꿔 lab/c2/index.html 로 씀
 # 원칙: 남색 #1E4A76 · 금색 #C9A96E 는 가는 선만 · 바탕 #FFFCF7 · 놀이판 안 그림 색(딱지 · 원판 · 사람 그림)은 그대로
 import os,sys,re
 src=sys.argv[1] if len(sys.argv)>1 else 'loveflow/nori/lab/index.html'
@@ -35,5 +36,7 @@ def sub(m):
   return m.group(1)+(base64.b64encode(t2.encode('utf-8')).decode() if t2!=t else m.group(2))+m.group(3)
 s=re.sub(r'(["\'])([A-Za-z0-9+/=]{2000,})(["\'])',sub,s)
 s=fix(s,True)
-s=s.replace('<head>','<head>\n<!-- 색 시안 c2 · 261202 · 바깥 틀만 · 놀이판 안 그림 색 그대로 -->',1)
-os.makedirs('loveflow/nori/lab/c2',exist_ok=True); open('loveflow/nori/lab/c2/index.html','w',encoding='utf-8').write(s); print('c2 ok',n0,len(s))
+s=s.replace('<head>','<head>\n<!-- 색 c2 · 261202 · 바깥 틀만 · 놀이판 안 그림 색 그대로 -->',1)
+if len(sys.argv)>2 and sys.argv[2]=='in': open(src,'w',encoding='utf-8').write(s); print('c2 in',src,n0,len(s))
+else:
+  os.makedirs('loveflow/nori/lab/c2',exist_ok=True); open('loveflow/nori/lab/c2/index.html','w',encoding='utf-8').write(s); print('c2 ok',n0,len(s))
