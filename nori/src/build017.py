@@ -158,6 +158,7 @@ html='''<!DOCTYPE html>
     if(k==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 단추)에서 「홈 화면에 추가」를 눌러 주세요'); } return; }
     var m=document.querySelector('.menu [data-m='+k+']'); if(m){ m.click(); } }); }); })();
 </script>
+<script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </body>
 </html>

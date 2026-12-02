@@ -36,7 +36,7 @@ async def main():
         await pg.evaluate("scrollTo(0,0)")
         await pg.evaluate("document.querySelector('.g[data-go=bc]').click()"); await pg.wait_for_timeout(1500)
         fr = pg.frames[-1]
-        await shot(pg, 'c2_ready', '#naWho [data-w=cpu]', '「다복 사장님과 한 판」이나\n「친구와 같이 하기」를 골라요', 'iframe')
+        await shot(pg, 'c2_ready', '#naWho [data-w=cpu]', '「다복 사장님과 놀이 한 판」이나\n「친구와 같이 하기」를 골라요', 'iframe')
         await fr.click('#naBets [data-b=none]'); await fr.click('#naWho [data-w=cpu]')
         await shot(pg, 'c2b_go', '#naGo', '시작을 눌러요', 'iframe')
         await fr.click('#naGo'); await pg.wait_for_timeout(1600)
