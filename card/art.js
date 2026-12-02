@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/art.js · v4 · 261202 · [대표 12월 2일 8시 35분 · 9시 「배경 · 분위기 중심 · 글자 없이 · 사람 없이」] GPT 그림 열둘 더함(대표님이 GPT 이사께 받아 첨부 · 한 장씩 그린 원본 1024×1536 › 900×1350 · card/img/xmas/xmas_b01~b12 · 고르기 목록 thumb 240×360) — 이름 pb01~pb12 · 봉투 남색 · 어제 a01~a20 · m01~m10 그대로. [무손] 그 밖 v3 전부.
+/* ★ 현재 버전 ▶ card/art.js · v5 · 261202 · [대표 9시 20분 「사진 추가해서 올리세요」] GPT 그림 열하나 더함(대표님이 첨부한 12장 중 같은 그림 하나 뺌 · 모던 · 동양풍 · 아이 · 어르신 · xmas_b13~b23 · 900×1350 · thumb 240×360) — 이름 pb13~pb23 · 그림 66장. [무손] 그 밖 v4 전부.
+   (이전) card/art.js · v4 · 261202 · [대표 12월 2일 8시 35분 · 9시 「배경 · 분위기 중심 · 글자 없이 · 사람 없이」] GPT 그림 열둘 더함(대표님이 GPT 이사께 받아 첨부 · 한 장씩 그린 원본 1024×1536 › 900×1350 · card/img/xmas/xmas_b01~b12 · 고르기 목록 thumb 240×360) — 이름 pb01~pb12 · 봉투 남색 · 어제 a01~a20 · m01~m10 그대로. [무손] 그 밖 v3 전부.
    (이전) card/art.js · v3 · 261201 · [④크리스마스 카드 · 소통 236 · 240] 그림 서른 더함(GPT 그림 a01~a20 · 사랑흐름 모던형 m01~m10 · card/img/xmas/) — 이름 pa01~pa20 · pm01~pm10 · art() 가 그림 파일(세로)을 그대로 보여 줌 · 고르기 목록은 thumb. [무손] 그 밖 v2 전부(열세 그림 · 이름 · 모양).
    (이전) card/art.js · v2 · 261123 · [대표 261123 13:44 「일장기 · 근하신년 같은 일본 표현 쓰지 말 것」] 옛 연하장(謹賀新年 · 붉은 동그라미) 걷고 복주머니로. (이전 v1) 마음 카드 그림 열셋과 그리는 함수(시험판 3.1판 그대로 옮김) · 만들기(make.html)와 받은 카드(index.html)가 같이 씀. */
 var ART=[
@@ -95,7 +96,18 @@ var ARTI=[
  {k:'pb09',n:'유리 장식',img:'/card/img/xmas/xmas_b09.jpg',th:'/card/img/xmas/thumb/xmas_b09_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
  {k:'pb10',n:'장식 공',img:'/card/img/xmas/xmas_b10.jpg',th:'/card/img/xmas/thumb/xmas_b10_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
  {k:'pb11',n:'남색 선물',img:'/card/img/xmas/xmas_b11.jpg',th:'/card/img/xmas/thumb/xmas_b11_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
- {k:'pb12',n:'창가 촛불',img:'/card/img/xmas/xmas_b12.jpg',th:'/card/img/xmas/thumb/xmas_b12_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']}];
+ {k:'pb12',n:'창가 촛불',img:'/card/img/xmas/xmas_b12.jpg',th:'/card/img/xmas/thumb/xmas_b12_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},   /* v5 아래 열하나 더함 */
+ {k:'pb13',n:'썰매 탄 펭귄',img:'/card/img/xmas/xmas_b13.jpg',th:'/card/img/xmas/thumb/xmas_b13_t.jpg',bg:'#BFD3EE',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb14',n:'노을 진 기와집',img:'/card/img/xmas/xmas_b14.jpg',th:'/card/img/xmas/thumb/xmas_b14_t.jpg',bg:'#F4E3D0',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb15',n:'곰과 토끼 인형',img:'/card/img/xmas/xmas_b15.jpg',th:'/card/img/xmas/thumb/xmas_b15_t.jpg',bg:'#D6E3F4',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb16',n:'한옥 마당 트리',img:'/card/img/xmas/xmas_b16.jpg',th:'/card/img/xmas/thumb/xmas_b16_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb17',n:'눈 덮인 소나무',img:'/card/img/xmas/xmas_b17.jpg',th:'/card/img/xmas/thumb/xmas_b17_t.jpg',bg:'#F1EDE6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb18',n:'파스텔 눈집',img:'/card/img/xmas/xmas_b18.jpg',th:'/card/img/xmas/thumb/xmas_b18_t.jpg',bg:'#E9E4F4',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb19',n:'리본과 두 방울',img:'/card/img/xmas/xmas_b19.jpg',th:'/card/img/xmas/thumb/xmas_b19_t.jpg',bg:'#FBF6EE',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb20',n:'리본과 방울',img:'/card/img/xmas/xmas_b20.jpg',th:'/card/img/xmas/thumb/xmas_b20_t.jpg',bg:'#FBF3E6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb21',n:'초록 금빛 장식',img:'/card/img/xmas/xmas_b21.jpg',th:'/card/img/xmas/thumb/xmas_b21_t.jpg',bg:'#0F4A2A',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb22',n:'종이 트리',img:'/card/img/xmas/xmas_b22.jpg',th:'/card/img/xmas/thumb/xmas_b22_t.jpg',bg:'#F6EEDC',a:'#C8202F',e:['#9E1420','#B81A27','#86101B']},
+ {k:'pb23',n:'금빛 선 트리',img:'/card/img/xmas/xmas_b23.jpg',th:'/card/img/xmas/thumb/xmas_b23_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']}];
 ART=ART.concat(ARTI);
 function artImg(k){for(var i=0;i<ARTI.length;i++){if(ARTI[i].k===k)return ARTI[i]}return null}
 var artV2=art;
