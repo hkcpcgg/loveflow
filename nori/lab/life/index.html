@@ -4,308 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E4A76">
 <title>생활 디지털 연습방 · 식당 주문기 (시험판)</title>
-<!-- ★ 현재 버전 ▶ nori/lab/life/index.html · v0.4 시험판 · 261202 · 대표 지적 21:54(「누르라고 손가락질만 하면 로보트 · 매장 · 포장처럼 고를 수 있는 것이 있다는 개념을 먼저 이해시켜라」) · 화면마다 처음에 「알아 두기」 카드(이 화면이 무엇인지 · 고를 수 있는 것과 그 뜻) › 「알겠어요」 › 오늘 주문할 것을 보고 스스로 고름 · 손가락은 「다음으로」를 누를 때만 · 고른 뒤 무엇이 되었는지와 다른 쪽 뜻을 알려 줌 · 말은 초안 · 이전 v0.3 · 대표 지적 21:49(「한 가지만 시키지 말고 +는 늘고 −는 줄고 빼기는 이것 · 하나하나 짚어 알려 줘라 · 60%」) · 짚어 주기(누를 것을 짚고 눌러 보게 한 뒤 무엇이 바뀌었는지 알려 줌): 갈래 바꾸기 · 맵기 고르기 · + · − · 담기 · 장바구니에서 + · − · 빼기 · 메뉴 더 담기 · 한 분 더 오심 / 메뉴 바꾸기 사정 · 짚어 주기 말은 초안(GPT 이사 순화 요청 중) · 색 c2 · 이전 v0.2 · 261202 · 110번 상세 설계 v0.3 + GPT 이사 언어 순화 회신(12월 2일 20시 4분 대표님 전달) · 안내 말 · 말 풀이 · 오늘 주문할 것 · 바로잡는 말은 회신 글자 그대로 · 화면 전체 주문기 · 손님 화면 아님 · 실제 결제 · 주문 없음 · (이전 v0.1) -->
+<!-- ★ 현재 버전 ▶ nori/lab/life/index.html · v0.5 시험판 · 261202 · 대표 지적 22:01(「뒤로 · 앞으로 · 다시 시작 단추가 늘 따라다녀야 · 비빔밥이 안 눌림 · 장바구니가 안 보임 · 주문하면 뜨는 말이 안 보임 · 더 헷갈림 · 짜임새 있게 스토리를 다시」) · 새로 짬: 이야기 아홉 단계(오늘 이야기 · 주문기 켜기 · 매장 포장 · 메뉴 갈래 · 메뉴 자세히 · 혼자 더 담기 · 장바구니 보기 · 상황 바뀜 고치기 · 결제 살펴보기 · 마침) · 단계마다 「알아 두기」 쪽 › 「해 보기」 쪽 · 아래 늘 「‹ 이전 · 처음부터 · 다음 ›」 · 다음은 언제나 눌림(그 단계를 마친 상태로 넘어감) · 주문기가 화면 대부분 · 안내는 주문기 아래 한 칸 · 손가락은 「어디를 누를까요?」를 누를 때만 · 두 번째 연습은 혼자서(알아 두기 · 안내 없이) · 말은 초안(GPT 이사 순화 요청 114번 다음) · 손님 화면 아님 · 실제 결제 · 주문 없음 · 이전 v0.4 -->
 <style>
-:root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--ink:#1F2933;--sub:#4A525C;--line:#E7E0D3;--fs:1}
+:root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--ink:#1F2933;--sub:#4A525C;--line:#E2E6EC;--pale:#EEF2F7;--fs:1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:#2A313B;color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(16px*var(--fs));line-height:1.5;word-break:keep-all;display:flex;flex-direction:column;height:100dvh}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(16px*var(--fs));line-height:1.5;word-break:keep-all;display:flex;flex-direction:column;height:100dvh}
 button{font:inherit;cursor:pointer;color:inherit}
-.top{flex:none;background:var(--navy);color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:6px 8px}
-.top b{text-align:center;font-size:calc(15px*var(--fs))}
-.tb{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:9px;padding:7px 11px;min-height:40px;font-size:calc(14px*var(--fs))}
-.dev{flex:1;min-height:0;padding:8px 8px 0;display:flex}
-.kio{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:7px solid #11161C;border-radius:20px 20px 0 0;border-bottom:0;overflow:hidden;position:relative}
-.kh{flex:none;display:flex;justify-content:space-between;align-items:center;background:#C8102E;color:#fff;padding:10px 14px}
-.kh b{font-size:calc(18px*var(--fs))}
-.kh span{font-size:calc(13px*var(--fs));background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
+/* 맨 위: 지금 어디인지 */
+.top{flex:none;background:var(--navy);color:#fff;padding:5px 10px 6px}
+.top .tb.on{background:#fff;color:var(--navy)}
+.top .t1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top b{font-size:calc(16px*var(--fs))}
+.top .tb{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:8px;padding:4px 9px;min-height:32px;font-size:13px}
+.dots{display:flex;gap:4px;margin-top:4px}
+.dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+.dots i.done{background:#C9D6E6}
+.dots i.now{background:#fff}
+.where{font-size:14px;color:#fff;font-weight:700;margin-top:2px}
+/* 가운데 */
+.mid{flex:1;min-height:0;display:flex;flex-direction:column}
+.page{flex:1;min-height:0;overflow:auto;padding:18px 16px}
+.page h1{color:var(--navy);font-size:calc(23px*var(--fs));line-height:1.4;margin:0 0 10px}
+.page h2{color:var(--navy);font-size:calc(19px*var(--fs));margin:16px 0 6px}
+.page p{margin:8px 0;color:var(--sub);font-size:calc(16.5px*var(--fs))}
+.tag{display:inline-block;background:var(--pale);color:var(--navy);border-radius:999px;padding:3px 12px;font-size:calc(13.5px*var(--fs));font-weight:700;margin-bottom:8px}
+.it{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.it:first-of-type{border-top:0}
+.it .ic{font-size:32px;line-height:1.2;text-align:center}
+.it b{display:block;font-size:calc(18px*var(--fs));color:var(--navy)}
+.it span{font-size:calc(16.5px*var(--fs));color:var(--ink);line-height:1.6}
+.ft{margin:10px 0 0;font-size:calc(15.5px*var(--fs));color:var(--sub);background:var(--pale);border-radius:10px;padding:10px 12px}
+.card{background:#fff;border:1px solid var(--gold);border-radius:16px;padding:16px 18px;margin:12px 0}
+.card h2{margin:0 0 6px}
+.card ul{margin:8px 0;padding-left:20px}
+.card li{margin:4px 0;font-weight:700;font-size:calc(17px*var(--fs))}
+.pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.pick .ic{font-size:44px}
+.pick b{color:var(--navy);font-size:calc(20px*var(--fs))}
+.big1{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:calc(18px*var(--fs));margin-top:14px}
+/* 주문기 */
+.dev{flex:1;min-height:0;padding:8px 8px 0;display:flex;background:#2A313B}
+.kio{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:6px solid #11161C;border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;position:relative}
+.kh{flex:none;display:flex;justify-content:space-between;align-items:center;background:#C8102E;color:#fff;padding:8px 12px}
+.kh b{font-size:calc(17px*var(--fs))}
+.kh button{font-size:calc(13px*var(--fs));background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:999px;padding:4px 12px;min-height:30px}
 .kb{flex:1;min-height:0;overflow:auto;position:relative}
-.kf{flex:none;border-top:2px solid #E3E6EA;background:#F7F8FA;padding:8px 10px;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
-.kf .sum{font-size:calc(14px*var(--fs));color:#3B4652}
-.kf .sum b{display:block;color:#111;font-size:calc(19px*var(--fs))}
-.kbtn{border:0;border-radius:10px;padding:12px 14px;min-height:50px;font-weight:700;font-size:calc(16px*var(--fs))}
+.kf{flex:none;border-top:2px solid #E3E6EA;background:#F7F8FA;padding:7px 9px;display:grid;grid-template-columns:1fr auto auto;gap:7px;align-items:center}
+.kf .sum{font-size:calc(13.5px*var(--fs));color:#3B4652;line-height:1.3}
+.kf .sum b{display:block;color:#111;font-size:calc(18px*var(--fs))}
+.kbtn{border:0;border-radius:10px;padding:10px 12px;min-height:48px;font-weight:700;font-size:calc(15.5px*var(--fs))}
 .del{background:#E9ECF0;color:#333}
 .ord{background:#C8102E;color:#fff}
 .tabs{display:flex;border-bottom:2px solid #E3E6EA;position:sticky;top:0;background:#fff;z-index:2}
-.tabs button{flex:1;border:0;background:#fff;padding:13px 4px;font-weight:700;font-size:calc(16px*var(--fs));color:#5A6470;border-bottom:4px solid transparent}
+.tabs button{flex:1;border:0;background:#fff;padding:11px 2px;font-weight:700;font-size:calc(15.5px*var(--fs));color:#5A6470;border-bottom:4px solid transparent}
 .tabs button.on{color:#C8102E;border-bottom-color:#C8102E}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.mi{border:2px solid #E3E6EA;border-radius:14px;background:#fff;padding:12px 8px;text-align:center}
-.mi .ic{font-size:52px;line-height:1.15;display:block}
-.mi b{display:block;font-size:calc(17px*var(--fs));margin-top:4px}
-.mi small{color:#5A6470;font-size:calc(14px*var(--fs))}
-.idle{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(#fff,#FDF1F2);border:0;width:100%}
-.idle .ic{font-size:80px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.mi{border:2px solid #E3E6EA;border-radius:14px;background:#fff;padding:8px 6px;text-align:center}
+.mi .ic{font-size:40px;line-height:1.15;display:block}
+.mi b{display:block;font-size:calc(16.5px*var(--fs));margin-top:2px}
+.mi small{color:#5A6470;font-size:calc(13.5px*var(--fs))}
+.idle{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#fff,#FDF1F2);border:0;width:100%}
+.idle .ic{font-size:72px}
 .idle b{font-size:calc(24px*var(--fs));color:#C8102E}
 .idle span{font-size:calc(16px*var(--fs));color:#3B4652}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 14px}
-.big{border:2px solid #E3E6EA;border-radius:16px;background:#fff;padding:26px 10px;font-weight:700;font-size:calc(22px*var(--fs))}
-.big .ic{display:block;font-size:56px}
-.q{padding:14px}
-.q .hd{text-align:center}
-.q .hd .ic{font-size:64px}
-.q .hd b{display:block;font-size:calc(22px*var(--fs))}
-.sec{margin-top:14px;border-top:1px solid #E3E6EA;padding-top:12px}
-.sec h4{margin:0 0 8px;font-size:calc(15px*var(--fs));color:#3B4652}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 12px}
+.bigk{border:2px solid #E3E6EA;border-radius:16px;background:#fff;padding:22px 8px;font-weight:700;font-size:calc(22px*var(--fs))}
+.bigk .ic{display:block;font-size:52px}
+.bigk.on{border-color:#C8102E;color:#C8102E}
+.q{padding:10px 12px}
+.q .hd{display:flex;align-items:center;gap:10px}
+.q .hd .ic{font-size:40px;line-height:1}
+.q .hd b{display:block;font-size:calc(20px*var(--fs));line-height:1.25}
+.q .hd small{color:#5A6470}
+.sec{margin-top:8px;border-top:1px solid #E3E6EA;padding-top:7px}
+.sec h4{margin:0 0 6px;font-size:calc(15px*var(--fs));color:#3B4652}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
-.opts button{border:2px solid #E3E6EA;border-radius:999px;background:#fff;padding:10px 16px;min-height:46px;font-size:calc(15px*var(--fs))}
+.opts button{border:2px solid #E3E6EA;border-radius:999px;background:#fff;padding:8px 15px;min-height:44px;font-size:calc(15px*var(--fs))}
 .opts button.on{border-color:#C8102E;color:#C8102E;font-weight:700}
 .qty{display:flex;align-items:center;justify-content:center;gap:22px}
-.qty button{width:58px;height:58px;border-radius:50%;border:2px solid #CBD2DA;background:#fff;font-size:28px;font-weight:700}
-.qty span{font-size:calc(30px*var(--fs));font-weight:700;min-width:44px;text-align:center}
-.put{display:block;width:100%;margin-top:16px;border:0;border-radius:12px;background:#C8102E;color:#fff;font-weight:700;font-size:calc(19px*var(--fs));min-height:56px}
-.cart .row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #E3E6EA}
+.qty button{width:52px;height:52px;border-radius:50%;border:2px solid #CBD2DA;background:#fff;font-size:28px;font-weight:700}
+.qty span{font-size:calc(28px*var(--fs));font-weight:700;min-width:44px;text-align:center}
+.dbtn{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px}
+.dbtn button{border:0;border-radius:12px;min-height:52px;font-weight:700;font-size:calc(17px*var(--fs))}
+.dbtn .bk{background:#E9ECF0;color:#333}
+.dbtn .put{background:#C8102E;color:#fff}
+.cart .row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:10px;border-bottom:1px solid #E3E6EA}
 .cart .row b{font-size:calc(16px*var(--fs))}
 .cart .row small{display:block;color:#5A6470}
-.mini{display:flex;align-items:center;gap:6px}
+.mini{display:flex;align-items:center;gap:5px}
 .mini button{width:40px;height:40px;border-radius:50%;border:1px solid #CBD2DA;background:#fff;font-size:20px}
+.mini b{min-width:22px;text-align:center}
 .rm{border:1px solid #CBD2DA;background:#fff;border-radius:8px;padding:8px 10px;min-height:40px}
-.empty{padding:30px;text-align:center;color:#5A6470}
-.pay{padding:14px}
+.more{display:block;width:calc(100% - 20px);margin:10px;min-height:46px;border:1px solid #CBD2DA;border-radius:10px;background:#fff}
+.empty{padding:26px;text-align:center;color:#5A6470}
+.pay{padding:12px}
 .pay h3{margin:0 0 10px}
-.pay .opts button{flex:1;min-width:30%;padding:16px 8px}
-.exp{margin-top:12px;background:#F7F8FA;border-radius:10px;padding:12px}
-.pop{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
-.pop .in{background:#fff;border-radius:16px;padding:16px;width:100%}
-.pop h3{margin:0 0 10px;font-size:calc(19px*var(--fs))}
-.pop .grid{padding:0;margin-bottom:10px}
-.pop .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pop .row2 button{min-height:54px;border-radius:12px;font-weight:700;font-size:calc(16px*var(--fs))}
-.no{border:2px solid #CBD2DA;background:#fff}
-.yes{border:0;background:#C8102E;color:#fff}
-.page{padding:18px 16px;background:var(--bg);height:100%;overflow:auto}
-.page h1{color:var(--navy);font-size:calc(24px*var(--fs));line-height:1.4;margin:0 0 10px}
-.page p{margin:8px 0;color:var(--sub)}
-.pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.pick .ic{font-size:44px}
-.pick b{color:var(--navy);font-size:calc(20px*var(--fs))}
-.card{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:16px 18px;margin:12px 0}
-.card h2{margin:0 0 6px;color:var(--navy);font-size:calc(19px*var(--fs))}
-.card ul{margin:8px 0;padding-left:20px}
-.card li{margin:3px 0;font-weight:700}
-.start{display:block;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:calc(19px*var(--fs));margin-top:10px}
-.rc{border:2px solid var(--gold);border-radius:16px;padding:16px;background:#fff;margin:14px 0;text-align:center}
-.rc small{display:block;color:var(--sub)}
-.rc b{display:block;color:var(--navy);font-size:calc(22px*var(--fs))}
-.guide{flex:none;background:#fff;border-top:2px solid var(--gold);padding:9px 12px 6px;max-height:34dvh;overflow:auto}
-.guide .w{font-size:calc(13px*var(--fs));color:var(--sub)}
-.guide .d{font-size:calc(18px*var(--fs));font-weight:700;color:var(--navy);margin:2px 0}
-.guide .c{font-size:calc(15px*var(--fs));color:var(--ink)}
-.guide .s,.guide .x{font-size:calc(14px*var(--fs));color:#3E4A57;background:#EEF2F7;border-radius:8px;padding:5px 8px;margin-top:5px}
-.guide .x{color:#7A2E2E;background:#FCEFEF}
-.guide .t{font-size:calc(19px*var(--fs));font-weight:800;color:#fff;background:var(--navy);border-radius:10px;padding:9px 11px;margin:4px 0;line-height:1.45}
-.guide .t i{display:block;font-style:normal;font-weight:600;font-size:calc(15px*var(--fs));color:#DCE6F2;margin-bottom:3px}
-.tools{display:flex;gap:6px;margin-top:6px}
-.tools button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;min-height:36px;font-size:calc(13px*var(--fs));color:var(--navy)}
-.tools button.on{background:var(--navy);color:#fff}
-.bot{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
-.bb{min-height:52px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:calc(17px*var(--fs))}
+.pay .opts button{flex:1;min-width:30%;padding:14px 6px;border-radius:14px}
+.exp{margin-top:10px;background:#F7F8FA;border-radius:10px;padding:10px}
+/* 안내 칸: 주문기 바로 아래 */
+.say{flex:none;background:#fff;border-top:2px solid var(--gold);padding:7px 12px;max-height:30dvh;overflow:auto}
+.say .do{font-size:calc(17.5px*var(--fs));font-weight:800;color:var(--navy);line-height:1.45}
+.say .ok{font-size:calc(15.5px*var(--fs));font-weight:700;color:#fff;background:var(--navy);border-radius:9px;padding:7px 10px;margin-bottom:5px;line-height:1.45}
+.say .fx{font-size:calc(15px*var(--fs));color:#7A2E2E;background:#FCEFEF;border-radius:9px;padding:6px 10px;margin-top:5px}
+.say .row{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.say .row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;min-height:36px;font-size:calc(13.5px*var(--fs));color:var(--navy)}
+.say .row button.on{background:var(--navy);color:#fff}
+/* 맨 아래: 늘 같은 자리 */
+.bot{flex:none;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.bb{min-height:52px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:calc(16px*var(--fs))}
 .bb.go{background:var(--navy);color:#fff}
-#hand{position:fixed;z-index:40;font-size:42px;pointer-events:none;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));animation:poke 1.1s ease-in-out infinite}
+.bb.go.ready{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(30,74,118,.0)}50%{box-shadow:0 0 0 5px rgba(30,74,118,.25)}}
+.bb[disabled]{opacity:.35}
+#hand{position:fixed;z-index:40;font-size:40px;pointer-events:none;display:none;animation:poke 1.1s ease-in-out infinite}
 @keyframes poke{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-8px)}}
-body.nudge .ring{outline:3px solid var(--navy)!important;outline-offset:2px}
-.lit{outline:4px dashed var(--gold);outline-offset:-4px;background-image:linear-gradient(rgba(201,169,110,.12),rgba(201,169,110,.12))}
+.ring{outline:3px solid var(--navy)!important;outline-offset:2px}
 .mpop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .mpop.on{display:flex}
 .mpop .in{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:420px}
 .mpop h3{margin:0 0 10px;color:var(--navy)}
 .mpop p{margin:6px 0;color:var(--sub)}
-.know .it{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid #E7EBF0}
-.know .it:first-of-type{border-top:0}
-.know .it .ic{font-size:30px;line-height:1.2;text-align:center}
-.know .it b{display:block;font-size:calc(18px*var(--fs));color:var(--navy)}
-.know .it span{font-size:calc(16px*var(--fs));color:var(--ink);line-height:1.55}
-.know .ft{margin:8px 0 12px;font-size:calc(15px*var(--fs));color:var(--sub);background:#EEF2F7;border-radius:8px;padding:8px 10px}
-.know h3{font-size:calc(20px*var(--fs))}
-.guide .n{font-size:calc(13.5px*var(--fs));color:var(--sub);margin-top:4px}
+.mpop .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="top"><button class="tb" id="home">처음으로</button><b id="ttl">생활 디지털 연습방</b><button class="tb" id="help">도움말</button></div>
-<div class="dev" id="dev"><div class="kio" id="kio"></div></div>
-<div class="guide" id="guide"></div>
-<div class="bot"><button class="bb" id="again">다시 해 보기</button><button class="bb go" id="next">다음으로</button></div>
-<div class="mpop" id="mpop"><div class="in" id="mpopIn"></div></div>
+<div class="top"><div class="t1"><b id="ttl">생활 디지털 연습방</b><span><button class="tb" id="big">가 크게</button> <button class="tb" id="voice">소리</button> <button class="tb" id="help">도움말</button></span></div><div class="where" id="whr"></div><div class="dots" id="dots"></div></div>
+<div class="mid" id="mid"></div>
+<div class="bot"><button class="bb" id="prev">‹ 이전</button><button class="bb" id="home">처음부터</button><button class="bb go" id="next">다음 ›</button></div>
 <div id="hand">👆</div>
+<div class="mpop" id="mpop"><div class="in" id="mpopIn"></div></div>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)};var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
-var MENU={
- '추천':[{id:'set',n:'비빔밥 세트',ic:'🥗🥤',p:11000,word:'세트'}],
+function won(n){return n.toLocaleString('ko-KR')+'원'}
+var MENU={'추천':[{id:'set',n:'비빔밥 세트',ic:'🥗🥤',p:11000}],
  '식사':[{id:'bib',n:'비빔밥',ic:'🥗',p:9000,opt:1},{id:'doen',n:'된장찌개',ic:'🍲',p:8000,opt:1},{id:'rice',n:'공깃밥',ic:'🍚',p:1000}],
  '음료':[{id:'drink',n:'음료',ic:'🥤',p:2000},{id:'sik',n:'식혜',ic:'🍵',p:3000}],
  '곁들임':[{id:'egg',n:'계란찜',ic:'🍳',p:3000},{id:'kimchi',n:'김치전',ic:'🥞',p:6000}]};
-var ALL={};Object.keys(MENU).forEach(function(k){MENU[k].forEach(function(x){ALL[x.id]=x})});
-var CARDS=[{t:'첫 번째 연습 · 두 분이 드실 거예요.',where:'매장',items:{bib:{q:1,big:0,hot:'맵게'},doen:{q:1,big:0},drink:{q:2}},lines:['매장에서 먹기','비빔밥 1개 (맵게)','된장찌개 1개','음료 2잔'],foot:'메뉴를 담은 뒤, 아래에서 수량과 금액을 확인해 봐요.'},
-           {t:'두 번째 연습 · 혼자 드실 거예요.',where:'포장',items:{doen:{q:1,big:1},drink:{q:1}},lines:['포장하기','된장찌개 곱빼기 1개','음료 1잔'],foot:'이번에는 포장과 메뉴 양을 바꾸는 연습을 해 봐요.'}];
-var G={0:['생활 디지털 연습방','식당 주문기를 골라요.','아직 고른 연습이 없어요.','이곳에서는 생활 속 주문기 화면을 익혀 봅니다.'],
-1:['식당 주문기 연습','오늘 주문할 것을 살펴보고 시작해요.','오늘 주문할 메뉴가 카드에 보여요.','오늘은 메뉴를 고르고, 담고, 고친 뒤 확인하는 연습을 해요.'],
-2:['주문기 처음 화면','화면을 눌러 주문을 시작해요.','아직 담은 메뉴가 없어요.','화면을 누르면 주문이 시작돼요.'],
-3:['매장·포장 선택','매장에서 먹을지, 가져갈지 골라요.','고른 방법이 위쪽에 보여요.','이 화면에서는 먹고 갈지 가져갈지 골라요.'],
-4:['메뉴 고르기','식사 갈래에서 비빔밥을 골라요.','고른 메뉴와 금액이 아래에 보여요.','위에는 메뉴 갈래, 가운데에는 메뉴, 아래에는 담은 메뉴와 금액이 보여요.'],
-5:['메뉴 자세히 보기','맵기나 양을 골라도 되고, 그대로 담아도 돼요.','고른 옵션과 수량이 보여요.','가운데에서 메뉴의 맵기와 양을 살펴보고, 아래에서 담긴 내용을 확인해요.'],
-6:['식사 메뉴','된장찌개를 골라 담아요.','비빔밥과 된장찌개가 아래에 보여요.','메뉴를 더 담으면 아래 목록과 금액이 바뀌어요.'],
-7:['음료 고르기','음료를 두 잔 담아요.','음료 수량과 전체 금액이 보여요.','위에서 음료 갈래를 고르고, 가운데에서 음료와 수량을 정해요.'],
-8:['함께 드시면 좋은 메뉴','필요 없으면 「추가하지 않기」를 눌러요.','추가한 메뉴가 있으면 아래 목록에 보여요.','가게가 권하는 메뉴예요. 꼭 더 담지 않아도 돼요.'],
-9:['장바구니','오늘 주문할 것과 맞는지 살펴봐요.','메뉴·수량·금액이 한곳에 보여요.','줄마다 「−」 「+」로 수량을 바꾸고, 「빼기」로 그 메뉴를 뺄 수 있어요. 아래 「전체 삭제」는 담은 것을 모두 지우니, 처음부터 다시 고를 때만 눌러요.'],
-10:['결제 방법','결제 방법을 살펴보고 연습을 마쳐요.','실제 결제는 하지 않아요.','실제 주문기에서는 결제 단계예요. 여기서는 결제하지 않고 화면만 살펴봐요.'],
-11:['연습 마침','오늘 익힌 내용을 확인해요.','오늘 익힌 것 · 식당 주문','주문을 마치기 전에 메뉴와 수량을 확인하는 것이 중요해요.']};
-var WORD={'매장 / 포장':'여기서 드시면 매장, 가져가시면 포장이에요.','장바구니':'고른 메뉴를 모아 두는 곳이에요.','담기':'고른 메뉴를 장바구니에 넣어요.','옵션':'맵기나 양처럼 메뉴를 더 골라 보는 곳이에요. 안 골라도 돼요.','수량':'몇 개를 드실지 정하는 곳이에요.','전체 삭제':'담은 메뉴를 모두 지워요. 처음부터 다시 고를 때 써요.','결제하기':'실제 주문기에서는 돈을 내는 단계예요. 연습에서는 결제하지 않아요.','주문하기':'고른 메뉴를 확인하는 단계예요. 연습에서는 실제 주문이 들어가지 않아요.','추천 메뉴':'가게가 권하는 메뉴예요. 꼭 고르지 않아도 돼요.','세트':'여러 메뉴를 함께 담은 구성이에요.','곱빼기':'보통보다 양을 더 많이 고르는 것이에요.'};
-var S={round:0,step:0,where:'',cart:[],tab:'식사',cur:null,opt:{hot:'보통',big:0,q:1},voice:false,seen:{},scanned:{},fix:''};
-function won(n){return n.toLocaleString('ko-KR')+'원'}
-function card(){var c=CARDS[S.round];if(S.round!==0||!S.mod)return c;var it={};Object.keys(c.items).forEach(function(k){if(k!=='doen')it[k]=c.items[k]});it.kimchi={q:1};
-  return {t:c.t,where:c.where,items:it,lines:['매장에서 먹기','비빔밥 1개 (맵게)','김치전 1개','음료 2잔'],foot:c.foot}}
-/* v0.3 · 짚어 주기 (대표 21:49) · 누를 곳을 짚고 · 눌러 보게 하고 · 무엇이 바뀌었는지 알려 줌 · 첫 번째 연습에서만 */
-/* v0.4 · 알아 두기 (대표 21:54) · 화면을 처음 볼 때 이 화면이 무엇인지 · 고를 수 있는 것과 그 뜻을 먼저 */
-var KNOW={
- 3:{h:'어디서 드실지 고르는 화면이에요',it:[['🪑','매장','가게 안 자리에 앉아서 드시는 거예요. 음식은 자리로 가져다주거나, 번호를 부르면 가지러 가요.'],['🛍️','포장','음식을 싸서 집이나 다른 곳으로 가져가시는 거예요.']],ft:'둘 중 하나만 골라요. 잘못 고르셔도 나중에 위쪽에서 바꿀 수 있어요.'},
- 4:{h:'메뉴를 고르는 화면이에요',it:[['🗂️','갈래 (맨 위 줄)','추천 · 식사 · 음료 · 곁들임처럼 메뉴를 묶어 둔 이름이에요. 누르면 가운데 메뉴가 바뀌어요.'],['🍽️','메뉴 (가운데)','누르면 바로 담기지 않아요. 맵기와 수량을 정하는 화면이 먼저 나와요.'],['🧺','장바구니 (맨 아래)','지금까지 고른 개수와 금액이 보여요.']],ft:'가게마다 이름은 달라도 생김새는 거의 같아요.'},
- 5:{h:'메뉴를 자세히 정하는 화면이에요',it:[['🌶️','옵션','맵기처럼 둘 중 하나만 고르는 것, 곱빼기처럼 양을 늘리는 것이 있어요. 안 고르면 「보통」으로 담겨요.'],['🔢','수량','「+」는 하나 더, 「−」는 하나 덜이에요. 두 분이 같은 메뉴를 드시면 2로 올려요.'],['🧺','담기','다 정한 뒤 눌러야 장바구니에 들어가요. 누르기 전에는 아무것도 담기지 않아요.']],ft:''},
- 9:{h:'장바구니는 아직 주문하기 전이에요',it:[['🧺','장바구니','고른 메뉴를 모아 둔 바구니예요. 아직 주문도 안 들어갔고, 돈도 나가지 않았어요.'],['🔢','+ · −','줄마다 수량을 늘리고 줄여요. 금액도 함께 바뀌어요.'],['✖️','빼기','그 메뉴 한 줄을 통째로 빼요.'],['🗑️','전체 삭제','담은 것을 모두 지워요. 처음부터 다시 고를 때만 써요.']],ft:'「주문하기」를 누르기 전까지는 얼마든지 고칠 수 있어요.'},
- 10:{h:'돈을 내는 방법을 고르는 화면이에요',it:[['💳','카드','카드를 주문기에 꽂거나 대요.'],['📱','간편결제','휴대폰 결제 화면을 주문기에 비춰요.'],['🧾','카운터','주문만 넣고 돈은 계산대에서 내요.']],ft:'연습에서는 어느 것을 눌러도 돈이 나가지 않아요.'}};
-var KNEW={};
-function know(k,then){if(S.round!==0||KNEW[k]||!KNOW[k]){then&&then();return}KNEW[k]=1;var K=KNOW[k];
-  var was=S.tmsgLast?'<div class="ft" style="background:#1E4A76;color:#fff;margin:0 0 12px">'+S.tmsgLast+'</div>':'';S.tmsgLast='';
-  $('#mpopIn').innerHTML='<div class="know">'+was+'<h3>'+K.h+'</h3>'+K.it.map(function(x){return '<div class="it"><div class="ic">'+x[0]+'</div><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+(K.ft?'<div class="ft">'+K.ft+'</div>':'')+'<button class="start" id="kOk">알겠어요</button></div>';
-  $('#mpop').classList.add('on');place();if(S.voice){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(K.h+'. '+K.it.map(function(x){return x[1]+'. '+x[2]}).join(' ')+' '+K.ft);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
-  $('#kOk').onclick=function(){$('#mpop').classList.remove('on');guide();then&&then();place()}}
-var LS={
- menu:[],
- detail:[{sel:'[data-hot="맵게"]',say:'오늘 비빔밥은 맵게 드시기로 했어요. 맵기를 골라 보세요.',done:function(){return S.opt.hot==='맵게'},ok:'「맵게」로 바뀌었어요. 보통과 맵게는 둘 중 하나만 골라져요.'},
-         {sel:'#pl',say:'두 분이 같은 메뉴를 드실 때는 수량을 늘려요. 2로 늘려 보세요.',done:function(){return S.opt.q>=2},ok:'2개가 되었어요.'},
-         {sel:'#mi',say:'오늘 비빔밥은 한 그릇이에요. 다시 1로 줄여 보세요.',done:function(){return S.opt.q===1},ok:'1개가 되었어요. 늘리고 줄이는 것은 몇 번을 해도 괜찮아요.'},
-         {sel:'#put',say:'다 정하셨으면 장바구니에 넣어 보세요.',done:function(){return !S.detail},ok:'비빔밥이 장바구니에 들어갔어요. 맨 아래 개수와 금액이 바뀐 것을 보세요.'}],
- cart:[{sel:function(){return $('[data-p="'+ci('drink')+'"]')},pre:'장바구니에서는 주문하기 전에 얼마든지 고칠 수 있어요. 상황이 바뀌었다고 생각하고 고쳐 봐요.',say:'한 분이 더 오셨어요. 그분 음료도 시켜야 해요. 음료를 한 잔 늘려 보세요.',done:function(){return qn('drink')>=3},ok:'음료가 3잔이 되고, 금액도 한 잔 값만큼 늘었어요.'},
-       {sel:function(){return $('[data-m="'+ci('drink')+'"]')},say:'그분은 음료를 안 드신대요. 다시 2잔으로 줄여 보세요.',done:function(){return qn('drink')===2},ok:'2잔으로 줄고, 금액도 돌아왔어요.'},
-       {sel:function(){return $('[data-r="'+ci('doen')+'"]')},say:'된장찌개 대신 김치전을 드시고 싶대요. 된장찌개를 장바구니에서 빼 보세요.',done:function(){return qn('doen')===0},ok:'된장찌개 줄이 통째로 없어졌어요. 「빼기」는 몇 개를 담았든 그 메뉴를 다 빼요.',after:function(){S.mod=1}},
-       {sel:'#more',say:'이제 김치전을 담아야 해요. 메뉴 화면으로 돌아가는 단추를 찾아보세요.',done:function(){return S.step!==9||!$('#cartBox')},ok:'메뉴 화면으로 돌아왔어요. 담아 둔 것은 그대로 있어요.'},
-       {sel:'[data-tab="곁들임"]',say:'김치전은 밥이 아니라 곁들여 먹는 음식이에요. 어느 갈래에 있을까요?',done:function(){return S.tab==='곁들임'},ok:'맞아요, 「곁들임」에 있어요.'},
-       {sel:'[data-id="kimchi"]',say:'김치전을 골라 보세요.',done:function(){return S.detail&&S.cur&&S.cur.id==='kimchi'},ok:''},
-       {sel:'#put',say:'장바구니에 넣어 보세요.',done:function(){return qn('kimchi')>0},ok:'김치전이 담겼어요. 「주문하기」를 눌러 장바구니를 다시 살펴봐요.'}]};
-var LQ=[],LMSG='',TAUGHT={};
-function ci(id){return S.cart.findIndex(function(x){return x.id===id})}
-function qn(id){return S.cart.filter(function(x){return x.id===id}).reduce(function(a,x){return a+x.q},0)}
-function teach(k){if(S.round!==0||TAUGHT[k])return;TAUGHT[k]=1;LQ=LS[k].slice();LMSG=(LQ[0].pre?LQ[0].pre+' ':'');S.fix='';lpoint()}
-function lon(){return LQ.length>0}
-function lsel(){var L=LQ[0];return typeof L.sel==='function'?L.sel():$(L.sel)}
-function lpoint(){if(!lon())return false;var e=lsel();point(e);guide();return true}
-function ltick(){if(!lon())return;var L=LQ[0];if(!L.done())return lpoint();LQ.shift();S.nudge=false;if(L.after)L.after();LMSG=L.ok?L.ok+' ':'';S.fix='';
-  if(!lon()){S.tmsgLast=LMSG;LMSG='';guide();setTimeout(function(){(S.step===9?cartHint:(S.detail?hintDetail:hint))()},20);return}lpoint()}
-document.addEventListener('click',function(e){if(lon()&&e.target.closest&&e.target.closest('#kio'))setTimeout(ltick,0)},true);
-function total(){return S.cart.reduce(function(a,c){return a+c.p*c.q},0)}
-function count(){return S.cart.reduce(function(a,c){return a+c.q},0)}
-function chosen(){if(S.step<=1||S.step===11)return G[S.step][2];if(!S.cart.length&&!S.where)return G[S.step][2];
-  var a=[];if(S.where)a.push(S.where);S.cart.forEach(function(c){a.push(c.n+(c.big?' 곱빼기':'')+' '+c.q+'개')});return a.join(' · ')}
-var lastWord='';
-function guide(){var g=G[S.detail?5:S.step].slice();if(S.round===1&&[4,6,7].indexOf(S.detail?5:S.step)>=0&&!S.detail)g[1]='오늘 주문할 것: '+card().lines.join(' · ');var w=lastWord&&WORD[lastWord]?'<div class="s">「'+lastWord+'」: '+WORD[lastWord]+'</div>':'';
-  var scan=S.scanning?'<div class="s">'+g[3]+'</div>':'';
-  var tm=lon()?'<div class="t">'+(LMSG?'<i>'+LMSG+'</i>':'')+LQ[0].say+'</div>':(S.tmsgLast?'<div class="t">'+S.tmsgLast+'</div>':'');S.tmsgLast='';
-  $('#guide').innerHTML='<div class="w">'+g[0]+'</div>'+(tm||'<div class="d">'+g[1]+'</div>')+'<div class="c">'+chosen()+'</div>'+scan+w+(S.fix?'<div class="x">'+S.fix+'</div>':'')+((S.step>=2&&S.step<=10&&!S.nudge&&!S.scanning)?'<div class="n">어디를 누를지 모르겠으면 아래 「다음으로」를 누르세요. 손가락으로 짚어 드려요.</div>':'')+'<div class="tools"><button id="big">글씨 크게</button><button id="voice">소리로 듣기</button></div>';
-  $('#big').classList.toggle('on',document.documentElement.style.getPropertyValue('--fs')==='1.15');$('#voice').classList.toggle('on',S.voice);
-  $('#big').onclick=function(){var on=document.documentElement.style.getPropertyValue('--fs')!=='1.15';document.documentElement.style.setProperty('--fs',on?'1.15':'1');guide();setTimeout(place,40)};
-  if(!('speechSynthesis' in window))$('#voice').style.display='none';
-  $('#voice').onclick=function(){S.voice=!S.voice;guide()};
-  if(S.voice)speak(g)}
-function speak(g){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(g[0]+'. '+(lon()?LMSG+LQ[0].say:g[1])+(S.fix?' '+S.fix:''));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
-function word(w){if(!S.seen[w]){S.seen[w]=1;lastWord=w}else if(lastWord!==w)lastWord=''}
+var ALL={};Object.keys(MENU).forEach(function(k){MENU[k].forEach(function(x){x.tab=k;ALL[x.id]=x})});
+function item(id,q,hot,big){var x=ALL[id];return {id:id,n:x.n,ic:x.ic,p:x.p+(big?1000:0),q:q,hot:hot||'보통',big:big?1:0}}
+
+/* 상태 · K = 주문기 안 · screen = idle where menu detail cart pay */
+var K={screen:'idle',where:'',cart:[],tab:'식사',cur:null,opt:null,paid:''};
+function qn(id){return K.cart.filter(function(x){return x.id===id}).reduce(function(a,x){return a+x.q},0)}
+function ci(id){return K.cart.findIndex(function(x){return x.id===id})}
+function total(){return K.cart.reduce(function(a,c){return a+c.p*c.q},0)}
+function count(){return K.cart.reduce(function(a,c){return a+c.q},0)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+
+/* 이야기 · 오늘 주문할 것 */
+var ORDER1=['매장에서 먹기','비빔밥 1그릇 (맵게)','된장찌개 1그릇','음료 2잔'];
+var ORDER1B=['매장에서 먹기','비빔밥 1그릇 (맵게)','김치전 1장','음료 2잔'];
+var CART1=[item('bib',1,'맵게'),item('doen',1),item('drink',2)];
+var CART1B=[item('bib',1,'맵게'),item('drink',2),item('kimchi',1)];
+
+/* 단계: know = 알아 두기 쪽 · steps = 해 보기 차례 · pre = 이 단계를 시작할 때 주문기 상태 · end = 이 단계를 마친 상태(다음 › 으로 건너뛸 때) */
+var ST=[
+ {name:'연습방 입구',page:function(){return '<h1>생활 디지털 연습방</h1><p>식당에서 주문하고 싶어도 화면이 낯설어 망설여지셨나요?</p><p>이곳에서는 식당 주문기를 천천히 살펴보고, 고를 수 있는 것이 무엇인지 알아본 뒤 직접 주문해 봅니다.</p><p>실제 기기와 화면이 다를 수 있어요. 연습에서는 돈이 나가지 않고, 실제 주문도 들어가지 않습니다.</p><p>틀려도 괜찮아요. 아래 「‹ 이전」으로 언제든 돌아가 다시 볼 수 있어요.</p><button class="pick" id="p1"><span class="ic">🍽️</span><b>식당 주문기</b></button>'},bind:function(){$('#p1').onclick=next}},
+ {name:'오늘 이야기',page:function(){return '<span class="tag">오늘 이야기</span><h1>친구와 둘이 식당에 왔어요</h1><p>점심을 먹으러 들어갔더니, 계산대 대신 주문기가 서 있어요. 주문기에서 직접 골라야 해요.</p><div class="card"><h2>오늘 주문할 것</h2><ul>'+ORDER1.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div><p>이 순서대로 하나씩 해 볼 거예요. 화면마다 먼저 「무엇을 고르는 곳인지」 알아보고, 그다음 직접 눌러 봐요.</p>'}},
+ {name:'주문기 켜기',know:{h:'주문기는 기다리고 있어요',it:[['👆','화면 누르기','처음 주문기는 그림이나 「주문하기」 글씨만 보여요. 화면 아무 곳이나 누르면 주문이 시작돼요.'],['⏱️','오래 두면','한참 안 누르면 처음 화면으로 돌아가는 주문기도 있어요. 놀라지 마시고 다시 누르면 돼요.']]},
+  pre:{screen:'idle'},end:{screen:'where'},
+  steps:[{say:'주문기 화면을 눌러 주문을 시작해 보세요.',sel:'#idle',done:function(){return K.screen!=='idle'},ok:'주문이 시작됐어요. 첫 화면이 나왔어요.'}]},
+ {name:'매장 · 포장',know:{h:'어디서 드실지 고르는 곳이에요',it:[['🪑','매장','가게 안 자리에 앉아서 드시는 거예요. 음식은 자리로 가져다주거나, 번호를 부르면 가지러 가요.'],['🛍️','포장','음식을 싸서 집이나 다른 곳으로 가져가시는 거예요.']],ft:'둘 중 하나만 골라요. 잘못 고르셔도 주문기 맨 위 오른쪽에서 다시 바꿀 수 있어요.'},
+  pre:{screen:'where'},end:{screen:'menu',where:'매장',tab:'식사'},
+  steps:[{say:'오늘은 친구와 가게에서 먹기로 했어요. 둘 중 어느 쪽을 고를까요?',sel:'[data-w="매장"]',done:function(){return K.where==='매장'},ok:'맞아요. 「매장」은 가게 안에서 드신다는 뜻이에요. 맨 위 오른쪽에 「매장」이라고 보여요.',
+   fix:function(){return K.where==='포장'?'「포장」은 음식을 싸서 가져가는 거예요. 오늘은 가게에서 드시니, 맨 위 오른쪽 「포장」을 눌러 다시 골라 보세요.':''}}]},
+ {name:'메뉴 갈래',know:{h:'메뉴를 고르는 곳이에요',it:[['🗂️','갈래 (맨 위 줄)','추천 · 식사 · 음료 · 곁들임처럼 메뉴를 묶어 둔 이름이에요. 누르면 가운데 메뉴가 바뀌어요.'],['🍽️','메뉴 (가운데)','그림을 누르면 바로 담기지 않아요. 맵기와 수량을 정하는 화면이 먼저 나와요.'],['🧺','장바구니 (맨 아래 줄)','지금까지 고른 개수와 금액이 보여요. 아직 아무것도 안 골랐으면 0개예요.']],ft:'가게마다 이름은 달라도 생김새는 거의 같아요.'},
+  pre:{screen:'menu',where:'매장',tab:'식사'},end:{screen:'detail',where:'매장',tab:'식사',cur:'bib'},
+  steps:[{say:'음료는 어디에 있을까요? 맨 위 갈래에서 찾아 눌러 보세요.',sel:'[data-tab="음료"]',done:function(){return K.tab==='음료'},ok:'가운데 메뉴가 음료로 바뀌었어요. 갈래를 누르면 이렇게 메뉴가 바뀌어요.'},
+         {say:'이제 「식사」 갈래로 돌아가 비빔밥 그림을 눌러 보세요.',sel:function(){return K.tab==='식사'?$('[data-id="bib"]'):$('[data-tab="식사"]')},done:function(){return K.screen==='detail'&&K.cur==='bib'},ok:'비빔밥을 누르니 자세히 정하는 화면이 나왔어요. 아직 담긴 것은 아니에요.'}]},
+ {name:'메뉴 자세히',know:{h:'메뉴를 자세히 정하는 곳이에요',it:[['🌶️','옵션','맵기처럼 둘 중 하나만 고르는 것, 곱빼기처럼 양을 늘리는 것이 있어요. 안 고르면 「보통」으로 담겨요.'],['🔢','수량','「+」는 하나 더, 「−」는 하나 덜이에요. 두 분이 같은 메뉴를 드시면 2로 올려요.'],['🧺','담기','다 정한 뒤 눌러야 장바구니에 들어가요. 누르기 전에는 아무것도 담기지 않아요. 「돌아가기」를 누르면 담지 않고 메뉴 화면으로 가요.']]},
+  pre:{screen:'detail',where:'매장',tab:'식사',cur:'bib'},end:{screen:'menu',where:'매장',tab:'식사',cart:[item('bib',1,'맵게')]},
+  steps:[{say:'오늘 비빔밥은 맵게 먹기로 했어요. 맵기를 골라 보세요.',sel:'[data-hot="맵게"]',done:function(){return K.opt&&K.opt.hot==='맵게'},ok:'「맵게」로 바뀌었어요. 보통과 맵게는 둘 중 하나만 골라져요.'},
+         {sel:'#pl',say:'두 분이 같은 메뉴를 드실 때는 수량을 늘려요. 「+」를 눌러 2로 늘려 보세요.',done:function(){return K.opt&&K.opt.q>=2},ok:'2그릇이 되었어요.'},
+         {sel:'#mi',say:'그런데 오늘 비빔밥은 한 그릇이에요. 「−」를 눌러 다시 1로 줄여 보세요.',done:function(){return K.opt&&K.opt.q===1},ok:'1그릇이 되었어요. 늘리고 줄이는 것은 몇 번을 해도 괜찮아요.'},
+         {sel:'#put',say:'다 정하셨으면 「담기」를 눌러 장바구니에 넣어 보세요.',done:function(){return qn('bib')>0},ok:'비빔밥이 담겼어요. 맨 아래 장바구니가 1개, 9,000원으로 바뀌었어요.'}]},
+ {name:'혼자 더 담기',know:{h:'이번에는 혼자 해 봐요',it:[['🍲','된장찌개 1그릇','「식사」 갈래에 있어요. 누르고, 수량을 확인하고, 「담기」.'],['🥤','음료 2잔','「음료」 갈래에 있어요. 이번에는 수량을 2로 올리고 「담기」.']],ft:'다 담으면 맨 아래 장바구니가 4개가 돼요. 모르겠으면 「어디를 누를까요?」를 누르세요.'},
+  pre:{screen:'menu',where:'매장',tab:'식사',cart:[item('bib',1,'맵게')]},end:{screen:'menu',where:'매장',tab:'음료',cart:clone(CART1)},
+  steps:[{say:'된장찌개 1그릇과 음료 2잔을 담아 보세요.',sel:hintAdd,done:function(){return qn('doen')===1&&qn('drink')===2},ok:'모두 담았어요. 장바구니가 4개가 되었어요.',fix:addFix}]},
+ {name:'장바구니 보기',know:{h:'장바구니는 아직 주문하기 전이에요',it:[['🧺','장바구니','고른 메뉴를 모아 둔 바구니예요. 아직 주문도 안 들어갔고, 돈도 나가지 않았어요.'],['📋','보는 법','줄마다 메뉴 이름 · 맵기 · 수량 · 금액이 보여요. 오늘 주문할 것과 하나씩 맞춰 봐요.'],['➕','메뉴 더 담기','빠진 것이 있으면 이 단추로 메뉴 화면에 돌아가요. 담아 둔 것은 그대로 있어요.']],ft:'맨 아래 빨간 「주문하기」를 누르면 장바구니가 열려요.'},
+  pre:{screen:'menu',where:'매장',tab:'음료',cart:clone(CART1)},end:{screen:'cart',where:'매장',cart:clone(CART1)},
+  steps:[{say:'맨 아래 빨간 「주문하기」를 눌러 장바구니를 열어 보세요.',sel:'#ordBtn',done:function(){return K.screen==='cart'},ok:'장바구니가 열렸어요. 비빔밥(맵게) 1 · 된장찌개 1 · 음료 2, 오늘 주문할 것과 같아요.'}]},
+ {name:'상황 바뀜 고치기',know:{h:'장바구니에서 고치는 법',it:[['➕','+ · −','줄마다 수량을 하나씩 늘리고 줄여요. 금액도 함께 바뀌어요.'],['✖️','빼기','그 메뉴 한 줄을 통째로 빼요. 몇 개를 담았든 다 빠져요.'],['🗑️','전체 삭제','담은 것을 모두 지워요. 처음부터 다시 고를 때만 써요. 오늘은 누르지 않아요.']],ft:'「결제하기」를 누르기 전까지는 얼마든지 고칠 수 있어요. 이제 상황이 바뀌었다고 생각하고 고쳐 봐요.'},
+  pre:{screen:'cart',where:'매장',cart:clone(CART1)},end:{screen:'cart',where:'매장',cart:clone(CART1B)},
+  steps:[{say:'친구가 한 명 더 왔어요. 그 친구 음료도 시켜야 해요. 음료를 한 잔 늘려 보세요.',sel:function(){return $('[data-p="'+ci('drink')+'"]')},done:function(){return qn('drink')>=3},ok:'음료가 3잔이 되고, 금액도 2,000원 늘었어요.'},
+         {say:'그 친구는 음료를 안 마신대요. 다시 2잔으로 줄여 보세요.',sel:function(){return $('[data-m="'+ci('drink')+'"]')},done:function(){return qn('drink')===2},ok:'2잔으로 줄고, 금액도 돌아왔어요.'},
+         {say:'된장찌개 대신 김치전을 먹고 싶대요. 된장찌개를 장바구니에서 빼 보세요.',sel:function(){return $('[data-r="'+ci('doen')+'"]')},done:function(){return qn('doen')===0},ok:'된장찌개 줄이 통째로 없어졌어요.'},
+         {say:'김치전을 담아야 해요. 「메뉴 더 담기」를 눌러 메뉴 화면으로 가 보세요.',sel:'#more',done:function(){return K.screen!=='cart'},ok:'메뉴 화면으로 왔어요. 담아 둔 것은 그대로 있어요.'},
+         {say:'김치전은 밥이 아니라 곁들여 먹는 음식이에요. 어느 갈래에 있을까요? 찾아서 담아 보세요.',sel:function(){return K.screen==='detail'?$('#put'):(K.tab==='곁들임'?$('[data-id="kimchi"]'):$('[data-tab="곁들임"]'))},done:function(){return qn('kimchi')>0},ok:'김치전이 담겼어요.'},
+         {say:'「주문하기」를 눌러 장바구니를 다시 열고, 바뀐 주문과 맞는지 보세요.',sel:'#ordBtn',done:function(){return K.screen==='cart'},ok:'비빔밥(맵게) 1 · 음료 2 · 김치전 1. 바뀐 주문과 같아요.'}]},
+ {name:'결제 살펴보기',know:{h:'돈을 내는 방법을 고르는 곳이에요',it:[['💳','카드','카드를 주문기에 꽂거나 대요.'],['📱','간편결제','휴대폰 결제 화면을 주문기에 비춰요.'],['🧾','카운터','주문만 넣고 돈은 계산대에서 내요.']],ft:'연습에서는 어느 것을 눌러도 돈이 나가지 않아요.'},
+  pre:{screen:'cart',where:'매장',cart:clone(CART1B)},end:{screen:'pay',where:'매장',cart:clone(CART1B),paid:'카드'},
+  steps:[{say:'장바구니 맨 아래 「결제하기」를 눌러 보세요.',sel:'#ordBtn',done:function(){return K.screen==='pay'},ok:'돈을 내는 방법을 고르는 화면이 나왔어요.'},
+         {say:'셋 중 아무거나 하나 눌러 보세요.',sel:'[data-pay="카드"]',done:function(){return !!K.paid},ok:'실제 주문기라면 여기서 돈을 내요. 연습은 여기까지예요.'}]},
+ {name:'마침',page:function(){return '<span class="tag">연습 마침</span><h1>잘 익히셨어요.<br>다음에도 천천히 해 봐요.</h1><div class="card"><h2>오늘 익힌 것</h2><ul><li>매장 · 포장: 먹고 갈지, 싸 갈지</li><li>갈래: 누르면 메뉴가 바뀜</li><li>옵션: 맵기는 둘 중 하나</li><li>수량: 「+」 하나 더 · 「−」 하나 덜</li><li>담기: 눌러야 장바구니에 들어감</li><li>장바구니: 주문 전이라 고칠 수 있음</li><li>빼기: 그 메뉴를 통째로</li><li>결제: 카드 · 간편결제 · 카운터</li></ul></div>'+(/[?&]c=/.test(location.search)?'<p>실제 주문은 가게 화면에서 천천히 확인하며 해 보세요.</p>':'')+'<p>모르면 가게 분께 물어보셔도 돼요.</p><button class="big1" id="r2">두 번째 연습 · 혼자 해 보기</button>'},bind:function(){$('#r2').onclick=function(){solo()}}}
+];
+function hintAdd(){if(qn('doen')<1){if(K.screen==='detail'&&K.cur==='doen')return $('#put');return K.tab==='식사'?$('[data-id="doen"]'):$('[data-tab="식사"]')}
+  if(qn('drink')<2){if(K.screen==='detail'&&K.cur==='drink')return (K.opt.q+qn('drink')<2)?$('#pl'):$('#put');return K.tab==='음료'?$('[data-id="drink"]'):$('[data-tab="음료"]')}return null}
+function addFix(){if(qn('doen')>1)return '된장찌개가 '+qn('doen')+'그릇 담겼어요. 오늘은 1그릇이에요. 장바구니에서 줄일 수 있어요.';if(qn('drink')>2)return '음료가 '+qn('drink')+'잔 담겼어요. 오늘은 2잔이에요. 장바구니에서 줄일 수 있어요.';
+  var other=K.cart.filter(function(x){return ['bib','doen','drink'].indexOf(x.id)<0});if(other.length)return '「'+other[0].n+'」은 오늘 주문할 것에 없어요. 장바구니에서 뺄 수 있어요.';return ''}
+
+/* 진행 */
+var P={i:0,ph:'',k:0,ok:'',nudge:false,round:1};
+function setK(o){K={screen:o.screen||'idle',where:o.where||'',cart:clone(o.cart||[]),tab:o.tab||'식사',cur:o.cur||null,opt:o.cur?{hot:'보통',big:0,q:1}:null,paid:o.paid||''}}
+function enter(i,ph){P.i=i;var s=ST[i];P.ph=ph||(s.know&&P.round===1?'know':(s.steps?'do':'page'));P.k=0;P.ok='';P.nudge=false;if(s.pre&&P.ph!=='page')setK(s.pre);if(s.steps&&P.ph==='do'){skipDone()}render()}
+function skipDone(){var s=ST[P.i];while(s.steps&&P.k<s.steps.length&&s.steps[P.k].done())P.k++}
+function stageDone(){var s=ST[P.i];return !s.steps||P.k>=s.steps.length}
+function next(){var s=ST[P.i];hidePop();
+  if(P.round===2){soloNext();return}
+  if(P.ph==='know'){P.ph='do';P.k=0;P.ok='';skipDone();render();return}
+  if(P.i>=ST.length-1)return;
+  enter(P.i+1)}
+function prev(){hidePop();if(P.round===2){if(P.i>0){P.round=1;enter(ST.length-1)}return}
+  var s=ST[P.i];if(P.ph==='do'&&s.know){P.ph='know';setK(s.pre);render();return}if(P.i>0)enter(P.i-1,ST[P.i-1].steps?'do':null)}
+$('#next').onclick=function(){next()};$('#prev').onclick=function(){prev()};
+$('#home').onclick=function(){if(P.i===0&&P.round===1)return;$('#mpopIn').innerHTML='<h3>처음부터 다시 할까요?</h3><p>지금까지 고른 것은 지워지고 연습방 입구로 돌아가요.</p><div class="r2"><button class="big1" style="margin:0;background:#E9ECF0;color:#333" id="hN">취소</button><button class="big1" style="margin:0" id="hY">처음부터</button></div>';$('#mpop').classList.add('on');place();
+  $('#hY').onclick=function(){hidePop();P.round=1;enter(0)};$('#hN').onclick=hidePop};
+$('#help').onclick=function(){$('#mpopIn').innerHTML='<h3>도움말</h3><p>아래 「‹ 이전」은 앞 단계로, 「다음 ›」은 다음 단계로 가요. 「다음 ›」은 아직 다 못 하셨어도 눌러져요. 그 단계를 마친 모습으로 넘어가요.</p><p>어디를 누를지 모르겠으면 주문기 아래 「어디를 누를까요?」를 누르세요. 손가락으로 짚어 드려요.</p><p>실제 기기와 화면이 다를 수 있어요. 연습에서는 돈이 나가지 않고, 실제 주문도 들어가지 않습니다.</p><button class="big1" id="hc">닫기</button>';$('#mpop').classList.add('on');place();$('#hc').onclick=hidePop};
+function hidePop(){$('#mpop').classList.remove('on');place()}
+
+/* 그리기 */
+var FS=1,VOICE=false;
+function head(){var s=ST[P.i];$('#ttl').textContent=P.i===0?'생활 디지털 연습방':'식당 주문기 연습'+(P.round===2?' · 두 번째':'');
+  var n=ST.length-1;$('#dots').innerHTML=P.round===2?'':ST.slice(1).map(function(x,j){var k=j+1;return '<i class="'+(k<P.i?'done':(k===P.i?'now':''))+'"></i>'}).join('');
+  $('#whr').textContent=P.round===2?'혼자 끝까지 해 보세요':(P.i===0?'':(P.i+' / '+n+'  '+s.name+(P.ph==='know'?' · 알아 두기':(P.ph==='do'?' · 해 보기':''))));
+  $('#prev').disabled=(P.i===0&&P.round===1);$('#next').disabled=(P.round===1&&P.i>=ST.length-1);
+  $('#next').textContent=P.ph==='know'?'해 보기 ›':'다음 ›';$('#next').classList.toggle('ready',P.round===1&&P.ph==='do'&&stageDone())}
+function render(){head();var s=ST[P.i],m=$('#mid');
+  if(P.ph==='page'||P.ph==='solo-end'){m.innerHTML='<div class="page">'+(P.ph==='solo-end'?soloEndPage():s.page())+'</div>';if(P.ph==='page'&&s.bind)s.bind();if(P.ph==='solo-end')$('#r3').onclick=function(){P.round=1;enter(0)};point(null);return}
+  if(P.ph==='know'){var K2=s.know;m.innerHTML='<div class="page"><span class="tag">알아 두기</span><h1>'+K2.h+'</h1>'+K2.it.map(function(x){return '<div class="it"><div class="ic">'+x[0]+'</div><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+(K2.ft?'<div class="ft">'+K2.ft+'</div>':'')+'<button class="big1" id="kGo">알겠어요 · 해 보기</button></div>';$('#kGo').onclick=next;point(null);speak(K2.h+'. '+K2.it.map(function(x){return x[1]+'. '+x[2]}).join(' '));return}
+  m.innerHTML='<div class="dev"><div class="kio" id="kio"></div></div><div class="say" id="say"></div>';kio();say()}
+function say(){var s=ST[P.i],st=s.steps&&s.steps[P.k],fx='';
+  if(P.round===2){fx=soloFix();$('#say').innerHTML=(P.ok?'<div class="ok">'+P.ok+'</div>':'')+'<div class="do">'+(K.screen==='pay'&&K.paid?'연습을 다 하셨어요. 「다음 ›」을 눌러 마쳐요.':'오늘 주문할 것: '+SOLO.lines.join(' · '))+'</div>'+(fx?'<div class="fx">'+fx+'</div>':'')+tools(false);bindTools();head();return}
+  if(st&&st.fix)fx=st.fix();
+  var d=st?st.say:'이 단계를 마치셨어요. 「다음 ›」을 눌러 넘어가요.';
+  $('#say').innerHTML=(P.ok?'<div class="ok">'+P.ok+'</div>':'')+'<div class="do">'+d+'</div>'+(fx?'<div class="fx">'+fx+'</div>':'')+tools(!!st);bindTools();head();speak((P.ok?P.ok+' ':'')+d)}
+function tools(h){return h?'<div class="row"><button id="where">어디를 누를까요?</button></div>':''}
+function bindTools(){var w=$('#where');if(w)w.onclick=function(){P.nudge=true;var st=ST[P.i].steps[P.k];var e=typeof st.sel==='function'?st.sel():$(st.sel);point(e)};
+}
+$('#big').onclick=function(){FS=FS>1?1:1.15;document.documentElement.style.setProperty('--fs',FS);$('#big').classList.toggle('on',FS>1);render()};
+if(!('speechSynthesis' in window))$('#voice').style.display='none';
+$('#voice').onclick=function(){VOICE=!VOICE;$('#voice').classList.toggle('on',VOICE);if(VOICE&&$('#say'))say()};
+function speak(t){if(!VOICE)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+/* 손가락 */
 var target=null;
 function point(el){$$('.ring').forEach(function(x){x.classList.remove('ring')});target=el||null;if(el)el.classList.add('ring');place()}
-function place(){var h=$('#hand');document.body.classList.toggle('nudge',!!S.nudge&&!S.scanning);if(!target||!document.body.contains(target)||S.scanning||!S.nudge||$('#mpop').classList.contains('on')){h.style.display='none';return}
-  try{target.scrollIntoView({block:'nearest'})}catch(e){}var r=target.getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width/2-14)+'px';h.style.top=Math.min(r.bottom-12,innerHeight-60)+'px'}
+function place(){var h=$('#hand');if(!target||!document.body.contains(target)||$('#mpop').classList.contains('on')){h.style.display='none';return}
+  try{target.scrollIntoView({block:'nearest'})}catch(e){}var r=target.getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width/2-14)+'px';h.style.top=Math.min(r.bottom-10,innerHeight-120)+'px'}
 addEventListener('resize',place);document.addEventListener('scroll',function(){place()},true);
-var scanT=[];
-function scan(parts,done){scanT.forEach(clearTimeout);scanT=[];if(S.round===1||S.scanned[S.step]||!parts.length){S.scanning=false;done&&done();return}
-  S.scanned[S.step]=1;S.scanning=true;guide();place();
-  function endScan(){scanT.forEach(clearTimeout);$$('.lit').forEach(function(x){x.classList.remove('lit')});S.scanning=false;S.endScan=null;guide();done&&done()}
-  parts.forEach(function(p,i){scanT.push(setTimeout(function(){$$('.lit').forEach(function(x){x.classList.remove('lit')});var e=$(p);if(e)e.classList.add('lit')},i*1400))});
-  scanT.push(setTimeout(endScan,parts.length*1400+200));S.endScan=endScan}
-function shell(inner,foot){return '<div class="kh"><b>견본 식당</b><span id="wh">'+(S.where||'연습 화면')+'</span></div><div class="kb" id="kb">'+inner+'</div>'+(foot?footer():'')}
-function footer(){return '<div class="kf" id="kf"><div class="sum">장바구니 '+count()+'개<b>'+won(total())+'</b></div><button class="kbtn del" id="delAll">전체 삭제</button><button class="kbtn ord" id="ordBtn">주문하기</button></div>'}
-function bindFoot(){var d=$('#delAll');if(d)d.onclick=function(){if(!S.cart.length)return;S.cart=[];S.fix='담은 메뉴를 모두 지웠어요. 다시 골라 볼 수 있어요.';word('전체 삭제');S.detail=false;S.step=4;S.offered=0;menuView();guide();hint()};
-  var o=$('#ordBtn');if(o)o.onclick=function(){word('주문하기');if(!S.cart.length){guide();point($('[data-tab="식사"]'));return}S.detail=false;go(want().length||S.offered?9:8)};
-  var wh=$('#wh');if(wh&&S.step>=4){wh.style.cursor='pointer';wh.onclick=function(){S.detail=false;go(3)}}}
-function page(html){$('#kio').style.border='0';$('#kio').style.borderRadius='0';$('#dev').style.padding='0';$('#kio').innerHTML='<div class="page">'+html+'</div>'}
-function kioOn(){$('#kio').style.border='';$('#kio').style.borderRadius='';$('#dev').style.padding=''}
-var V={};
-V[0]=function(){page('<h1>생활 디지털 연습방</h1><p>식당에서 주문하고 싶어도 화면이 낯설어 망설여지셨나요?</p><p>이곳에서는 식당 주문기를 천천히 살펴보고, 메뉴를 고르고, 수량을 바꾸고, 담은 메뉴를 확인하는 연습을 합니다.</p><p>실제 기기와 화면이 다를 수 있어요. 연습에서는 돈이 나가지 않고, 실제 주문도 들어가지 않습니다.</p><p>틀려도 괜찮아요. 다시 살펴보고 고쳐 볼 수 있습니다.</p><button class="pick" id="p1"><span class="ic">🍽️</span><b>식당 주문기</b></button>');
-  $('#p1').onclick=function(){go(1)};point($('#p1'))};
-V[1]=function(){var c=card();page('<h1>식당 주문기</h1><div class="card"><h2>오늘 주문할 것</h2><div>'+c.t+'</div><ul>'+c.lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul><div>'+c.foot+'</div></div><button class="start" id="st">연습 시작</button>');$('#st').onclick=function(){go(2)};point($('#st'))};
-V[2]=function(){kioOn();$('#kio').innerHTML=shell('<button class="idle" id="idle"><span class="ic">🍽️</span><b>주문하기</b><span>화면을 누르면 주문이 시작돼요.</span></button>',false);$('#idle').onclick=function(){go(3)};point($('#idle'))};
-V[3]=function(){kioOn();know(3);word('매장 / 포장');$('#kio').innerHTML=shell('<div class="two"><button class="big" data-w="매장"><span class="ic">🪑</span>매장</button><button class="big" data-w="포장"><span class="ic">🛍️</span>포장</button></div>',false);
-  $$('[data-w]').forEach(function(b){b.onclick=function(){S.where=b.dataset.w;S.tmsgLast='「'+S.where+'」을 고르셨어요. '+(S.where==='매장'?'가게 안에서 드신다는 뜻이에요.':'싸서 가져가신다는 뜻이에요.')+' 위쪽 오른편에 「'+S.where+'」이라고 보여요. 바꾸고 싶으면 그곳을 누르면 돼요.';S.fix=(S.where!==card().where&&card().where==='매장')?'오늘은 매장에서 드시기로 했어요. 위쪽에서 바꿀 수 있어요.':'';go(S.cart.length?9:4)}});
-  point($('[data-w="'+card().where+'"]'))};
-function menuView(){kioOn();$('#kio').innerHTML=shell('<div class="tabs" id="tabs">'+Object.keys(MENU).map(function(k){return '<button data-tab="'+k+'" class="'+(S.tab===k?'on':'')+'">'+k+'</button>'}).join('')+'</div><div class="grid" id="grid">'+MENU[S.tab].map(function(x){return '<button class="mi" data-id="'+x.id+'"><span class="ic">'+x.ic+'</span><b>'+x.n+'</b><small>견본 '+won(x.p)+'</small></button>'}).join('')+'</div>',true);
-  $$('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.dataset.tab;if(S.tab==='추천')word('추천 메뉴');if(S.tab==='음료'&&S.step===6){S.step=7}menuView();guide();hint()}});
-  $$('[data-id]').forEach(function(b){b.onclick=function(){S.cur=ALL[b.dataset.id];if(S.cur.word)word(S.cur.word);S.opt={hot:'보통',big:0,q:1};S.detail=true;detailView();guide();know(S.cur.opt?5:0,function(){scan(['.q .hd','.q .sec','#kf'],function(){if(S.cur.opt)teach('detail');hintDetail()})})}});bindFoot()}
-function want(){var c=card(),need=[];Object.keys(c.items).forEach(function(id){var w=c.items[id];var have=S.cart.filter(function(x){return x.id===id}).reduce(function(a,x){return a+x.q},0);if(have<w.q)need.push(id)});return need}
-function hint(){if(S.scanning)return;if(lpoint())return;if(S.detail)return;var need=want();var id=need[0];if(!id){point($('#ordBtn'));return}var tab=Object.keys(MENU).filter(function(k){return MENU[k].some(function(x){return x.id===id})})[0];
-  if(S.tab!==tab)point($('[data-tab="'+tab+'"]'));else point($('[data-id="'+id+'"]'))}
-function detailView(){kioOn();var x=S.cur;var opts=x.opt?'<div class="sec"><h4>옵션</h4><div class="opts"><button data-hot="보통" class="'+(S.opt.hot==='보통'?'on':'')+'">보통</button><button data-hot="맵게" class="'+(S.opt.hot==='맵게'?'on':'')+'">맵게</button><button data-big="1" class="'+(S.opt.big?'on':'')+'">곱빼기 +1,000원</button></div></div>':'';
-  $('#kio').innerHTML=shell('<div class="q"><div class="hd"><span class="ic">'+x.ic+'</span><b>'+x.n+'</b><small>견본 '+won(x.p)+'</small></div>'+opts+'<div class="sec"><h4>수량</h4><div class="qty"><button id="mi">−</button><span id="qn">'+S.opt.q+'</span><button id="pl">+</button></div></div><button class="put" id="put">담기</button></div>',true);
-  if(!S.seen['담기'])word('담기');else if(x.opt&&!S.seen['옵션'])word('옵션');else if(x.opt&&!S.seen['곱빼기'])word('곱빼기');else if(!S.seen['수량'])word('수량');
-  $$('[data-hot]').forEach(function(b){b.onclick=function(){S.opt.hot=b.dataset.hot;detailView();guide();hintDetail()}});var bb=$('[data-big]');if(bb)bb.onclick=function(){S.opt.big=S.opt.big?0:1;word('곱빼기');detailView();guide();hintDetail()};
-  $('#mi').onclick=function(){if(S.opt.q>1)S.opt.q--;$('#qn').textContent=S.opt.q;hintDetail()};$('#pl').onclick=function(){S.opt.q++;$('#qn').textContent=S.opt.q;hintDetail()};
-  $('#put').onclick=function(){var p=x.p+(S.opt.big?1000:0);var f=S.cart.filter(function(c){return c.id===x.id&&c.big===S.opt.big&&c.hot===S.opt.hot})[0];if(f)f.q+=S.opt.q;else S.cart.push({id:x.id,n:x.n,ic:x.ic,p:p,q:S.opt.q,big:S.opt.big,hot:S.opt.hot});
-    S.detail=false;S.fix=softFix();var need=want();
-    if(!need.length&&!S.offered){go(8);return}
-    if(need.indexOf('doen')>=0&&need.indexOf('bib')<0){S.tab='식사';go(6);return}
-    if(need.indexOf('drink')>=0&&need.indexOf('doen')<0&&need.indexOf('bib')<0){S.tab='식사';go(7);return}
-    S.step=Math.max(S.step,4);menuView();guide();hint()};
-  bindFoot()}
-function hintDetail(){if(S.scanning)return;if(lpoint())return;var w=card().items[S.cur.id];if(!w){point($('#put'));return}if(w.hot&&S.opt.hot!==w.hot){point($('[data-hot="'+w.hot+'"]'));return}if(w.big&&!S.opt.big){point($('[data-big]'));return}
-  var have=S.cart.filter(function(c){return c.id===S.cur.id}).reduce(function(a,c){return a+c.q},0);if(have+S.opt.q<w.q){point($('#pl'));return}point($('#put'))}
-function softFix(){var c=card();var t='';S.cart.forEach(function(x){if(x.extra)t='추가 메뉴가 담겼어요. 필요 없으면 빼도 괜찮아요.';else if(!c.items[x.id])t='오늘 주문할 것과 다른 메뉴가 담겼어요. 빼고 다시 골라 볼까요?'});
-  var d=c.items.drink;var hv=S.cart.filter(function(x){return x.id==='drink'}).reduce(function(a,x){return a+x.q},0);if(d&&hv>d.q)t='음료가 한 잔 더 담겼어요. 수량을 바꿔 볼까요?';return t}
-V[4]=function(){S.tab='식사';menuView();word('장바구니');know(4,function(){scan(['#tabs','#grid','#kf'],hint)});hint()};
-V[6]=function(){menuView();hint()};
-V[7]=function(){menuView();scan(['#tabs','#grid'],hint);hint()};
-V[8]=function(){S.offered=1;menuView();var k=$('#kio');var d=document.createElement('div');d.className='pop';d.innerHTML='<div class="in"><h3>함께 드시면 좋은 메뉴</h3><div class="grid"><button class="mi" data-add="egg"><span class="ic">🍳</span><b>계란찜</b><small>견본 3,000원</small></button><button class="mi" data-add="rice"><span class="ic">🍚</span><b>공깃밥</b><small>견본 1,000원</small></button></div><div class="row2"><button class="no" id="addN">추가하지 않기</button><button class="yes" id="addY">담기</button></div></div>';k.appendChild(d);
-  var sel='egg';$$('[data-add]').forEach(function(b){b.onclick=function(){sel=b.dataset.add;$$('[data-add]').forEach(function(x){x.style.borderColor=x===b?'#C8102E':''})}});
-  $('#addN').onclick=function(){go(9)};$('#addY').onclick=function(){var a=ALL[sel];S.cart.push({id:a.id,n:a.n,ic:a.ic,p:a.p,q:1,big:0,hot:'보통',extra:1});go(9)};point($('#addN'))};
-V[9]=function(){kioOn();word('장바구니');var rows=S.cart.map(function(c,i){return '<div class="row"><div><b>'+c.ic+' '+c.n+(c.big?' 곱빼기':'')+'</b><small>'+(ALL[c.id].opt?c.hot+' · ':'')+'견본 '+won(c.p*c.q)+'</small></div><div class="mini"><button data-m="'+i+'">−</button><b>'+c.q+'</b><button data-p="'+i+'">+</button></div><button class="rm" data-r="'+i+'">빼기</button></div>'}).join('');
-  $('#kio').innerHTML=shell('<div class="cart" id="cartBox"><div class="tabs" style="position:static"><button class="on">장바구니</button></div>'+(rows||'<div class="empty">담은 메뉴가 없어요.</div>')+'<div style="padding:12px"><button class="rm" id="more" style="width:100%;min-height:48px">메뉴 더 담기</button></div></div>',true);
-  function re(){var m=match();S.fix=lon()?'':(m===true?'오늘 주문할 것을 모두 담으셨어요. 한 번 더 살펴봐요.':m);V[9]();guide();setTimeout(cartHint,30)}
-  $$('[data-m]').forEach(function(b){b.onclick=function(){var c=S.cart[+b.dataset.m];if(c.q>1)c.q--;else S.cart.splice(+b.dataset.m,1);re()}});
-  $$('[data-p]').forEach(function(b){b.onclick=function(){S.cart[+b.dataset.p].q++;re()}});
-  $$('[data-r]').forEach(function(b){b.onclick=function(){S.cart.splice(+b.dataset.r,1);re()}});
-  $('#more').onclick=function(){S.step=4;S.tab='식사';menuView();guide();hint()};
-  bindFoot();$('#ordBtn').onclick=function(){word('주문하기');var m=match();if(m===true){go(10)}else{S.fix=m;guide();cartHint()}};
-  var m=match();S.fix=lon()?'':(m===true?'오늘 주문할 것을 모두 담으셨어요. 한 번 더 살펴봐요.':m);
-  know(9,function(){scan(['#cartBox','#kf'],function(){if(match()===true)teach('cart');cartHint()})});if(!S.scanning&&!$('#mpop').classList.contains('on')&&match()===true)teach('cart');cartHint()};
-function match(){var c=card();if(S.where!==c.where)return c.where==='매장'?'오늘은 매장에서 드시기로 했어요. 위쪽에서 바꿀 수 있어요.':'오늘 주문할 것과 다른 메뉴가 담겼어요. 빼고 다시 골라 볼까요?';
-  if(!S.cart.length)return '담은 메뉴를 모두 지웠어요. 다시 골라 볼 수 있어요.';
-  if(S.cart.some(function(x){return x.extra}))return '추가 메뉴가 담겼어요. 필요 없으면 빼도 괜찮아요.';
-  if(S.cart.some(function(x){return !c.items[x.id]}))return '오늘 주문할 것과 다른 메뉴가 담겼어요. 빼고 다시 골라 볼까요?';
-  var ids=Object.keys(c.items);for(var i=0;i<ids.length;i++){var id=ids[i],w=c.items[id];var have=S.cart.filter(function(x){return x.id===id}).reduce(function(a,x){return a+x.q},0);
-    if(have<w.q)return id==='drink'?'음료가 한 잔 빠졌어요. 장바구니에서 더 담아 볼까요?':'오늘 주문할 것과 다른 메뉴가 담겼어요. 빼고 다시 골라 볼까요?';
-    if(have>w.q)return id==='drink'?'음료가 한 잔 더 담겼어요. 수량을 바꿔 볼까요?':'오늘 주문할 것과 다른 메뉴가 담겼어요. 빼고 다시 골라 볼까요?';
-    if(w.big!==undefined&&S.cart.some(function(x){return x.id===id&&x.big!==w.big}))return '양을 다시 살펴보고 바꿔도 괜찮아요.';
-    if(w.hot&&S.cart.some(function(x){return x.id===id&&x.hot!==w.hot}))return '맵기가 오늘 주문할 것과 달라요. 빼고 다시 담아 볼까요?'}
-  return true}
-function cartHint(){if(S.scanning)return;if(lpoint())return;if(S.step!==9)return;var c=card();if(S.where!==c.where){point($('#wh'));return}
-  var ex=S.cart.findIndex(function(x){return x.extra||!c.items[x.id]});if(ex>=0){point($('[data-r="'+ex+'"]'));return}
-  if(match()===true){point($('#ordBtn'));return}
-  var tot=function(id){return S.cart.filter(function(y){return y.id===id}).reduce(function(a,y){return a+y.q},0)};
-  var over=S.cart.findIndex(function(x){var w=c.items[x.id];return w&&tot(x.id)>w.q});if(over>=0){point($('[data-m="'+over+'"]'));return}
-  var under=S.cart.findIndex(function(x){var w=c.items[x.id];return w&&tot(x.id)<w.q});if(under>=0){point($('[data-p="'+under+'"]'));return}
-  var big=S.cart.findIndex(function(x){var w=c.items[x.id];return w&&((w.big!==undefined&&x.big!==w.big)||(w.hot&&x.hot!==w.hot))});if(big>=0){point($('[data-r="'+big+'"]'));return}
-  point($('#more'))}
-V[10]=function(){kioOn();know(10);word('결제하기');S.paid=0;$('#kio').innerHTML=shell('<div class="pay" id="payBox"><h3>결제하기</h3><div class="opts"><button data-pay="카드">💳<br>카드</button><button data-pay="간편결제">📱<br>간편결제</button><button data-pay="카운터">🧾<br>카운터</button></div><div id="ex"></div><div class="exp">합계 견본 '+won(total())+'</div></div>',false);
-  $$('[data-pay]').forEach(function(b){b.onclick=function(){$$('[data-pay]').forEach(function(x){x.classList.toggle('on',x===b)});$('#ex').innerHTML='<div class="exp">'+WORD['결제하기']+'</div>';S.paid=1;point($('#next'))}});
-  scan(['#payBox'],function(){point($('[data-pay="카드"]'))});point($('[data-pay="카드"]'))};
-V[11]=function(){lastWord='';S.fix='';page('<h1>잘 익히셨어요.<br>다음에도 천천히 해 봐요.</h1><div class="rc"><small>오늘 익힌 것</small><b>식당 주문</b></div><p>주문을 마치기 전에 메뉴와 수량을 확인하는 것이 중요해요.</p>'+(/[?&]c=/.test(location.search)?'<p>실제 주문은 가게 화면에서 천천히 확인하며 해 보세요.</p>':'')+'<p>모르면 창구에 물어보셔도 돼요.</p>'+(S.round===0?'<button class="start" id="r2">다시 해 보기</button>':''));
-  var r2=$('#r2');if(r2){r2.onclick=function(){S.round=1;reset();go(1)};point(r2)}else point(null)};
-function reset(){LQ=[];LMSG='';TAUGHT={};KNEW={};S.mod=0;S.where='';S.cart=[];S.tab='식사';S.fix='';S.offered=0;S.paid=0;S.detail=false;lastWord='';if(S.endScan)S.endScan()}
-function go(n){if(S.endScan){var f=S.endScan;S.endScan=null;scanT.forEach(clearTimeout);$$('.lit').forEach(function(x){x.classList.remove('lit')});S.scanning=false}
-  S.step=n;S.nudge=false;S.detail=false;$('#mpop').classList.remove('on');$('#ttl').textContent=n===0?'생활 디지털 연습방':'식당 주문기';(V[n]||function(){})();guide();setTimeout(place,60)}
-$('#next').onclick=function(){if(S.scanning&&S.endScan){S.endScan();return}if(S.step===10&&S.paid){go(11);return}S.nudge=true;guide();place()};
-$('#again').onclick=function(){var r=S.round;reset();S.round=r;go(S.step===0?0:1)};
-$('#home').onclick=function(){if(S.step<=1||S.step===11){reset();S.round=0;go(0);return}
-  $('#mpopIn').innerHTML='<h3>처음 화면으로 돌아갈까요?</h3><button class="start" id="hY">처음으로</button><button class="bb" id="hN" style="width:100%;margin-top:8px">취소</button>';$('#mpop').classList.add('on');place();
-  $('#hY').onclick=function(){reset();S.round=0;go(0)};$('#hN').onclick=function(){$('#mpop').classList.remove('on');place()}};
-$('#help').onclick=function(){$('#mpopIn').innerHTML='<h3>도움말</h3><p>실제 기기와 화면이 다를 수 있어요. 연습에서는 돈이 나가지 않고, 실제 주문도 들어가지 않습니다.</p><p>틀려도 괜찮아요. 다시 살펴보고 고쳐 볼 수 있습니다.</p><button class="start" id="hc">다음으로</button>';$('#mpop').classList.add('on');place();$('#hc').onclick=function(){$('#mpop').classList.remove('on');place()}};
-go(0);
+/* 누를 때마다: 지금 차례를 마쳤는지 */
+function after(){if(P.round===2){render();return}var s=ST[P.i];if(!s.steps){render();return}var was=P.k,okm='';
+  while(P.k<s.steps.length&&s.steps[P.k].done()){okm=s.steps[P.k].ok;P.k++}
+  if(P.k>was){P.ok=okm;P.nudge=false}else{P.ok=''}
+  kio();say();if(P.nudge&&!stageDone()){var st=s.steps[P.k];point(typeof st.sel==='function'?st.sel():$(st.sel))}else point(null)}
+
+/* 주문기 */
+function kio(){var k=$('#kio');if(!k)return;var hdr='<div class="kh"><b>견본 식당</b>'+(K.where&&K.screen!=='idle'&&K.screen!=='where'?'<button id="wh">'+K.where+'</button>':'<span style="font-size:13px;opacity:.85">연습 화면</span>')+'</div>';
+  var body='',foot=false;
+  if(K.screen==='idle'){body='<button class="idle" id="idle"><span class="ic">🍽️</span><b>주문하기</b><span>화면을 누르면 주문이 시작돼요.</span></button>'}
+  else if(K.screen==='where'){body='<div class="two"><button class="bigk'+(K.where==='매장'?' on':'')+'" data-w="매장"><span class="ic">🪑</span>매장</button><button class="bigk'+(K.where==='포장'?' on':'')+'" data-w="포장"><span class="ic">🛍️</span>포장</button></div>'}
+  else if(K.screen==='menu'){foot=true;body='<div class="tabs" id="tabs">'+Object.keys(MENU).map(function(t){return '<button data-tab="'+t+'" class="'+(K.tab===t?'on':'')+'">'+t+'</button>'}).join('')+'</div><div class="grid">'+MENU[K.tab].map(function(x){return '<button class="mi" data-id="'+x.id+'"><span class="ic">'+x.ic+'</span><b>'+x.n+'</b><small>견본 '+won(x.p)+'</small></button>'}).join('')+'</div>'}
+  else if(K.screen==='detail'){foot=false;var x=ALL[K.cur],o=K.opt;body='<div class="q"><div class="hd"><span class="ic">'+x.ic+'</span><div><b>'+x.n+'</b><small>견본 '+won(x.p)+'</small></div></div>'+(x.opt?'<div class="sec"><h4>옵션 · 맵기</h4><div class="opts"><button data-hot="보통" class="'+(o.hot==='보통'?'on':'')+'">보통</button><button data-hot="맵게" class="'+(o.hot==='맵게'?'on':'')+'">맵게</button><button data-big="1" class="'+(o.big?'on':'')+'">곱빼기 +1,000원</button></div></div>':'')+'<div class="sec"><h4>수량</h4><div class="qty"><button id="mi">−</button><span>'+o.q+'</span><button id="pl">+</button></div></div><div class="dbtn"><button class="bk" id="bk">돌아가기</button><button class="put" id="put">담기</button></div></div>'}
+  else if(K.screen==='cart'){foot=true;body='<div class="cart"><div class="tabs" style="position:static"><button class="on">장바구니</button></div>'+(K.cart.length?K.cart.map(function(c,i){return '<div class="row"><div><b>'+c.ic+' '+c.n+(c.big?' 곱빼기':'')+'</b><small>'+(ALL[c.id].opt?c.hot+' · ':'')+'견본 '+won(c.p*c.q)+'</small></div><div class="mini"><button data-m="'+i+'">−</button><b>'+c.q+'</b><button data-p="'+i+'">+</button></div><button class="rm" data-r="'+i+'">빼기</button></div>'}).join(''):'<div class="empty">담은 메뉴가 없어요.</div>')+'<button class="more" id="more">메뉴 더 담기</button></div>'}
+  else if(K.screen==='pay'){body='<div class="pay"><h3>결제 방법을 골라 주세요</h3><div class="opts"><button data-pay="카드" class="'+(K.paid==='카드'?'on':'')+'">💳<br>카드</button><button data-pay="간편결제" class="'+(K.paid==='간편결제'?'on':'')+'">📱<br>간편결제</button><button data-pay="카운터" class="'+(K.paid==='카운터'?'on':'')+'">🧾<br>카운터</button></div>'+(K.paid?'<div class="exp">연습에서는 결제하지 않아요. 실제 주문기라면 여기서 「'+K.paid+'」로 돈을 내요.</div>':'')+'<div class="exp">합계 견본 '+won(total())+'</div></div>'}
+  k.innerHTML=hdr+'<div class="kb">'+body+'</div>'+(foot?'<div class="kf"><div class="sum">장바구니 '+count()+'개<b>'+won(total())+'</b></div><button class="kbtn del" id="delAll">전체 삭제</button><button class="kbtn ord" id="ordBtn">'+(K.screen==='cart'?'결제하기':'주문하기')+'</button></div>':'');
+  bindK()}
+function bindK(){var on=function(s,f){$$(s).forEach(function(b){b.onclick=function(){f(b);after()}})};
+  on('#idle',function(){K.screen='where'});
+  on('[data-w]',function(b){K.where=b.dataset.w;K.screen='menu';K.tab='식사'});
+  on('#wh',function(){K.screen='where'});
+  on('[data-tab]',function(b){if(K.screen==='menu')K.tab=b.dataset.tab});
+  on('[data-id]',function(b){K.cur=b.dataset.id;K.opt={hot:'보통',big:0,q:1};K.screen='detail'});
+  on('[data-hot]',function(b){K.opt.hot=b.dataset.hot});
+  on('[data-big]',function(){K.opt.big=K.opt.big?0:1});
+  on('#pl',function(){K.opt.q++});on('#mi',function(){if(K.opt.q>1)K.opt.q--});
+  on('#bk',function(){K.screen='menu'});
+  on('#put',function(){var o=K.opt,f=K.cart.filter(function(c){return c.id===K.cur&&c.hot===o.hot&&c.big===o.big})[0];if(f)f.q+=o.q;else K.cart.push(item(K.cur,o.q,o.hot,o.big));K.tab=ALL[K.cur].tab;K.screen='menu'});
+  on('#ordBtn',function(){if(K.screen==='cart'){if(K.cart.length)K.screen='pay'}else K.screen='cart'});
+  on('#more',function(){K.screen='menu'});
+  on('[data-m]',function(b){var c=K.cart[+b.dataset.m];if(c.q>1)c.q--;else K.cart.splice(+b.dataset.m,1)});
+  on('[data-p]',function(b){K.cart[+b.dataset.p].q++});
+  on('[data-r]',function(b){K.cart.splice(+b.dataset.r,1)});
+  on('#delAll',function(){if(!K.cart.length)return;K.cart=[];K.screen='menu'});
+  on('[data-pay]',function(b){K.paid=b.dataset.pay})}
+
+/* 두 번째 연습 · 혼자 */
+var SOLO={lines:['포장하기','된장찌개 곱빼기 1그릇','음료 1잔'],want:{where:'포장',items:[{id:'doen',q:1,big:1},{id:'drink',q:1}]}};
+function solo(){P.round=2;P.i=ST.length-1;P.ph='do';P.ok='';setK({screen:'idle'});
+  $('#mid').innerHTML='';head();$('#mpopIn').innerHTML='<h3>두 번째 연습 · 혼자 해 보기</h3><p>이번에는 알아 두기와 안내 없이 혼자 해 봐요.</p><div class="card" style="margin:10px 0"><h2>오늘 주문할 것</h2><ul>'+SOLO.lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div><p>혼자 드실 음식을 싸 가는 거예요. 곱빼기는 「메뉴 자세히」 화면의 옵션에 있어요.</p><button class="big1" id="sGo">시작하기</button>';$('#mpop').classList.add('on');place();
+  $('#sGo').onclick=function(){hidePop();render()}}
+function soloFix(){if(K.screen==='idle'||K.screen==='where'||K.screen==='detail')return '';var w=SOLO.want;if(K.where&&K.where!==w.where)return '오늘은 싸 가는 거예요. 주문기 맨 위 오른쪽에서 바꿀 수 있어요.';
+  if(K.screen!=='cart'&&K.screen!=='pay')return '';
+  var d=K.cart.filter(function(x){return x.id==='doen'});if(!d.length)return '된장찌개가 아직 없어요. 「메뉴 더 담기」로 담아 보세요.';if(d.some(function(x){return !x.big}))return '된장찌개가 보통으로 담겼어요. 빼고 곱빼기로 다시 담아 볼까요?';if(qn('doen')>1)return '된장찌개가 '+qn('doen')+'그릇이에요. 오늘은 1그릇이에요.';
+  if(qn('drink')!==1)return qn('drink')?'음료가 '+qn('drink')+'잔이에요. 오늘은 1잔이에요.':'음료가 아직 없어요.';
+  var other=K.cart.filter(function(x){return x.id!=='doen'&&x.id!=='drink'});if(other.length)return '「'+other[0].n+'」은 오늘 주문할 것에 없어요.';
+  return K.screen==='cart'?'':''}
+function soloOk(){return K.where===SOLO.want.where&&qn('doen')===1&&K.cart.filter(function(x){return x.id==='doen'}).every(function(x){return x.big})&&qn('drink')===1&&K.cart.every(function(x){return x.id==='doen'||x.id==='drink'})}
+function soloNext(){if(K.screen==='pay'&&K.paid){P.ph='solo-end';render();return}
+  $('#mpopIn').innerHTML='<h3>아직 주문 중이에요</h3><p>장바구니를 열어 오늘 주문할 것과 맞춰 보고, 「결제하기」에서 결제 방법을 하나 눌러 보세요.</p><button class="big1" id="hc">계속하기</button>';$('#mpop').classList.add('on');place();$('#hc').onclick=hidePop}
+function soloEndPage(){var ok=soloOk();return '<span class="tag">두 번째 연습 마침</span><h1>'+(ok?'혼자서 끝까지 하셨어요.':'끝까지 해 보셨어요.')+'</h1>'+(ok?'<p>포장 · 곱빼기 · 수량까지 오늘 주문할 것과 꼭 맞아요.</p>':'<p>오늘 주문할 것과 조금 달랐어요. 다시 해 보면 더 쉬워져요.</p>')+'<p>실제 주문기도 이와 거의 같아요. 모르면 가게 분께 물어보셔도 돼요.</p><button class="big1" id="r3">처음부터 다시 보기</button>'}
+var _after=after;after=function(){if(P.round===2){kio();say();if(K.screen==='pay'&&K.paid){$('#next').classList.add('ready')}return}_after()};
+
+enter(0);
 })();
 </script>
 </body>
