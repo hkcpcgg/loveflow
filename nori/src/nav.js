@@ -163,7 +163,7 @@ window.noriNav=function(o){
    +'.ncard .memo{width:100%;border:0;border-radius:10px;background:#F6F2E8;padding:10px;font:600 14.5px "Noto Sans KR",sans-serif;color:#1B1A1F}.ncard .memo::placeholder{color:#A8996F}.ncard .memo:focus{outline:none;background:#EFE6D2}'
    +'.ncard .ft{display:flex;justify-content:space-between;font-size:11.5px;color:#8A7A50;margin-top:8px}.ncard .ft b{color:#16181D;letter-spacing:.08em}'
    +'.ncard .lure{max-width:440px;margin:8px auto 0;text-align:center;font-size:13.5px;color:#4B4F58}.ncard .lure b{color:#E1262D}'
-   +'.ncard .nlinks{display:flex!important;justify-content:center;gap:4px;margin:6px 0 0;flex-wrap:wrap}.ncard .nlinks button{background:none!important;border:0!important;box-shadow:none!important;min-height:48px;padding:0 12px;font:700 14px "Noto Sans KR",sans-serif;color:#7A6E55;cursor:pointer}.ncard .nlinks button:active{color:#1C1D21}'
+   +'.ncard .nlinks{display:flex!important;justify-content:center;gap:4px;margin:6px 0 0;flex-wrap:wrap}.ncard .nlinks button{background:none!important;border:0!important;box-shadow:none!important;min-height:48px;padding:0 12px;font:700 14px "Noto Sans KR",sans-serif;color:#7A6E55;cursor:pointer}.ncard .nlinks button:active{color:#1C1D21}.ncard .nlinks a{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;font:800 14px "Noto Sans KR",sans-serif;color:#1E4A76;text-decoration:none}'
    +'.ncard .bt2{max-width:440px;margin:0 auto}.ncard .bt2 button{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:14px;min-height:48px;font:800 16px "Noto Sans KR",sans-serif;margin-top:8px;cursor:pointer}'
    +'.ncard .bt2 .gift{background:#E1262D;color:#fff;font-size:17px}.ncard .bt2 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ncard .bt2 .row button{background:#EFEAE0;color:#1B1A1F;font-size:14.5px}'
    +'.ncard .tip{max-width:440px;margin:8px auto 0;font-size:11.5px;color:#8A7A50;text-align:center;line-height:1.5}';
@@ -198,8 +198,10 @@ window.noriNav=function(o){
       +'<div class="bt2">'+(noriEdu()?'':'<button type="button" class="gift">선물 받기</button>')+'<div class="row"><button type="button" data-c="save">결과 사진 저장</button><button type="button" data-c="share">공유하기</button></div></div>'
       /* 사랑흐름-놀이-005 (GPT · 총괄 · 261125): 큰 단추는 셋까지 · 「이야기방에 올리기」 「사랑흐름 둘러보기」는 맨 아래 작은 글줄 · 「자서전 둘러보기」 걷음 */
       /* 사랑흐름-총괄-050 (261126 대표 19:11): 놀이 흐름 안에 다른 서비스 칸 두지 않음 → 「사랑흐름 둘러보기」 걷음 (다른 서비스 길은 첫 화면 아래 「함께하는 곳」 · 바닥글) */
-      +(STORY()?'<p class="nlinks"><button type="button" data-c="story">이야기방에 올리기 ›</button></p>'
-      +'<p class="tip">이야기방에는 저장된 결과 사진을 골라 올려 주세요.</p>':'');
+      /* v3.14 · 가게 명함 보기 ›(261202 · 총괄 444번 ④): 이 가게 명함이 이어져 있을 때만 · 맨 아래 작은 글줄 · 명함에서 온 손님은 같은 창, 아니면 새 창 */
+      +(function(){ var W=window; try{ if(window.parent&&window.parent!==window&&('NORI_CARD' in window.parent)) W=window.parent; }catch(e){} var bk=W.noriCardBack?W.noriCardBack():'', u=bk||W.NORI_CARD||'', st=STORY(); if(!u&&!st) return '';
+        return '<p class="nlinks">'+(st?'<button type="button" data-c="story">이야기방에 올리기 ›</button>':'')+(u?'<a class="ncardlk" href="'+esc2(u)+'"'+(bk?' target="_top"':' target="_blank" rel="noopener"')+'>'+esc2(shop())+' 가게 명함 보기 ›</a>':'')+'</p>'; })()
+      +(STORY()?'<p class="tip">이야기방에는 저장된 결과 사진을 골라 올려 주세요.</p>':'');
     var ph=cd.querySelector('.ph'), im=ph.querySelector('img');
     im.onload=function(){ photo=im; ph.classList.add('has'); };
     [].forEach.call(ph.querySelectorAll('input[type=file]'),function(inp){ inp.addEventListener('change',function(){ var f=inp.files&&inp.files[0]; if(!f) return; im.src=URL.createObjectURL(f); }); });
@@ -348,7 +350,7 @@ window.noriNav=function(o){
  +'.ncard.on .ft{margin-top:4px!important}'
  +'.ncard.on .lure{margin:6px auto 0!important;font-size:12.5px!important}'
  +'.ncard.on .bt2{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px}.ncard.on .bt2 .row{display:contents!important}.ncard.on .bt2 button{margin-top:6px!important;font-size:13.5px!important;white-space:nowrap;padding:0 4px!important;letter-spacing:-.02em}.ncard.on .bt2 .gift{font-size:15px!important}'
- +'.ncard.on .nlinks{margin:0!important}.ncard.on .nlinks button{min-height:40px!important}.ncard.on .tip{margin:0 auto!important;font-size:11px!important}.ncard.on .bt2:not(:has(.gift)){grid-template-columns:1fr 1fr}'
+ +'.ncard.on .nlinks{margin:0!important}.ncard.on .nlinks button,.ncard.on .nlinks a{min-height:40px!important}.ncard.on .tip{margin:0 auto!important;font-size:11px!important}.ncard.on .bt2:not(:has(.gift)){grid-template-columns:1fr 1fr}'
  +'}@media (max-height:600px){.ncard.on .ph{height:72px!important;flex-direction:row!important;gap:8px!important;padding:0 10px!important;white-space:nowrap;font-size:13.5px!important}.ncard.on .ph .pb{gap:6px!important}.ncard.on .ph .pb label{padding:7px 10px!important;font-size:13px!important;white-space:nowrap}.ncard.on .ph>i{font-size:22px!important}.ncard.on .lure{margin-top:4px!important}.ncard.on .tip{display:none!important}'
  +'}';
   document.head.appendChild(st); })();

@@ -17,7 +17,7 @@ window.GIFT=(function(){
   /* 가게 번호 (261125 · 서버 v4): /nori/?c=101 로 들어오면 그 가게 설정 · 기록 · 번호로 놂. 한 번 들어온 폰은 번호를 기억 · 공유 주소에도 붙음 */
   var C=(function(){ var m=/[?&]c=(\d{3,4})(?:&|$)/.exec(location.search), v=m?m[1]:''; try{ if(v){ localStorage.setItem('nori-c',v); } else { v=localStorage.getItem('nori-c')||''; } }catch(e){} return v; })();
   /* 이야기방 「남기기」 주소 (v3.12 · 서버 v9 · 총괄 59번 · 115차 12번): 초대 링크를 이 화면에 적지 않음. 서버 info 가 돌려주는 room(가게 방 › 기본 방 NORI_ROOM_DEFAULT)을 씀 · 없으면 이야기방 단추를 감춤 */
-  window.NORI_ROOM='';
+  window.NORI_ROOM=''; window.NORI_CARD=window.NORI_CARD||'';
   var ASK='https://pf.kakao.com/_ExndxfX/chat', FREE=1, PI={plan:'free',until:'',left:null,ended:false}; /* 상담하기 = 사랑흐름 서비스 이용(/use/) 「문의하기」와 같은 카카오톡 채널 상담 */
   function kday(){ return new Date(Date.now()+9*3600e3).toISOString().slice(0,10); }
   /* 이 폰이 오늘 받은 무료 선물 수 (서버가 정하고, 화면은 이름 적기 전에 미리 알려 주려고만 셈) */
@@ -28,13 +28,19 @@ window.GIFT=(function(){
   /* v3.12 · 가게 소개 ›(261129 대표 말씀): 사장님이 고른 우리 이야기 디지털 명함(무료 · 유료)을 잇기만 · 첫 화면 「함께하는 곳」 위 한 줄 · 명함이 없으면 안 보임 */
   function cardFix(){ var f=document.querySelector('.fam'), a=document.getElementById('nCard'); if(!f) return; if(!window.NORI_CARD){ if(a) a.remove(); return; }
     if(!a){ a=document.createElement('a'); a.id='nCard'; a.target='_blank'; a.rel='noopener'; a.style.cssText='display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 0;font-size:15px;font-weight:800;color:#1E4A76;text-decoration:none'; f.parentNode.insertBefore(a,f); }
-    a.href=window.NORI_CARD; a.textContent=shop()+' 가게 소개 ›'; }
+    a.href=window.NORI_CARD; a.textContent=shop()+' 가게 소개 ›'; backFix(); }
+  /* v3.14 · 명함으로 돌아가기(261202 · 총괄 444번 ④): 명함에서 연 놀이(?from=card)일 때만 첫 화면 맨 위 한 줄 · 돌아갈 곳은 들어온 명함 주소(referrer) › 없으면 이 가게 명함(info.card) · 둘 다 없으면 안 보임 · 같은 창에서 엶 */
+  var BACK=(function(){ var v=''; try{ var r=document.referrer||''; if(/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/?$/.test(r.split(/[?#]/)[0])){ v=r.split(/[?#]/)[0].replace(/\/?$/,'/'); sessionStorage.setItem('nori-cardback',v); } else { v=sessionStorage.getItem('nori-cardback')||''; } }catch(e){} return v; })();
+  window.noriCardBack=function(){ return FROM==='card'?(BACK||window.NORI_CARD||''):''; };
+  function backFix(){ var u=window.noriCardBack(), b=document.getElementById('nBack'), bd=document.querySelector('.app .body'); if(!bd) return; if(!u){ if(b) b.remove(); return; }
+    if(!b){ b=document.createElement('a'); b.id='nBack'; b.style.cssText='display:flex;align-items:center;min-height:48px;margin:0;padding:0 2px;font-size:15px;font-weight:800;color:#1E4A76;text-decoration:none;border-bottom:1px solid #C9A96E'; bd.insertBefore(b,bd.firstChild); }
+    b.href=u; b.textContent='‹ 명함으로 돌아가기'; var a=document.getElementById('nCard'); if(a) a.style.display='none'; /* 같은 명함으로 가는 줄 둘은 두지 않음 */ }
   /* 관리자 창 · 지금 무료 · 유료 한 줄 (유료 기간이 끝나면 유료 기능만 멈추고 안내 · 무료 손님 놀이는 그대로) */
   function planLine(){ var md=function(u){ return Number(u.slice(5,7))+'월 '+Number(u.slice(8,10))+'일'; };
     if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 이용 기간이 지났어요</b> ('+md(PI.until)+'까지) · 가게 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 손님 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 상담하기 ›</a></div>';
     if(PI.plan==='paid') return '<div class="sum">지금 <b style="color:#1E4A76">유료</b>'+(PI.until?' · '+md(PI.until)+'까지'+(PI.left!=null&&PI.left<=30?' · <b>'+PI.left+'일 남았어요</b> <a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">이어서 쓰기 상담 ›</a>':''):'')+'</div>';
     return '<div class="sum">지금 <b style="color:#1E4A76">무료</b> · 가게 이름 넣기 · 선물 직접 정하기 · 우리 가게 숫자는 유료로 넓어져요 <a href="https://www.loveflow.ai.kr/use/#b-nori" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">알아보기 ›</a></div>'; }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ roomFix(); cardFix(); }); else { roomFix(); cardFix(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ roomFix(); cardFix(); backFix(); }); else { roomFix(); cardFix(); backFix(); }
   window.NORI_C=C; if(C&&window.NORI_URL){ window.NORI_URL=String(window.NORI_URL).replace(/[?#].*$/,'')+'?c='+C; }
   function run(fn,args,ok,bad,lim){ if(!CL) return; bad=bad||function(){ toast('서버 연결이 잠깐 안 돼요. 다시 눌러 주세요'); };
     if(GSR){ var r=google.script.run.withSuccessHandler(ok||function(){}).withFailureHandler(bad); r[fn].apply(r,args||[]); return; }
