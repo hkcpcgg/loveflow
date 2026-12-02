@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>그때 그 놀이 · 생활 디지털 연습방 (시험판)</title>
+<!-- ★ 현재 버전 ▶ nori/lab/life/index.html · v0.1 시험판 · 261202 · 109번 장면 설계서 v0.2 · 1 식당 주문기 · 대표님 OK 19:46 · 손님 화면 아님 · 실제 결제 · 주문 · 카메라 · 마이크 · 연락처 · 전화 없음 · 말은 106 · 108 · 109번 GPT 이사 회신 · 검토 문구(초안 표시 문구는 109번 6장대로 다시 검토) -->
+<style>
+:root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--ink:#1F2933;--sub:#4A525C;--line:#E7E0D3;--k:#F3F5F8;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(17px*var(--fs));line-height:1.55;word-break:keep-all;display:flex;flex-direction:column;min-height:100dvh}
+button{font:inherit;cursor:pointer}
+/* 맨 위 줄 · 늘 같은 자리 */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px 12px}
+.top b{text-align:center;font-size:calc(17px*var(--fs))}
+.tb{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:9px 12px;min-height:44px;font-size:calc(15px*var(--fs))}
+.sub{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:#fff}
+.sb{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:40px;color:var(--navy);font-size:calc(14px*var(--fs))}
+.sb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dots{margin-left:auto;display:flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--navy)}
+/* 안내 */
+.say{margin:12px 12px 0;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;font-weight:700;color:var(--navy);font-size:calc(18px*var(--fs));min-height:56px}
+.say small{display:block;font-weight:400;color:var(--sub);font-size:calc(15px*var(--fs));margin-top:4px}
+main{flex:1;padding:12px 12px 120px}
+/* 맨 아래 · 늘 같은 자리 */
+.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.bb{min-height:56px;border-radius:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:calc(18px*var(--fs))}
+.bb.go{background:var(--navy);color:#fff}
+/* 첫 화면 · 끝 화면 */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin:10px 0}
+.card h1{color:var(--navy);font-size:calc(24px*var(--fs));line-height:1.4;margin:0 0 10px}
+.card p{margin:6px 0;color:var(--sub)}
+.big{display:block;width:100%;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:calc(20px*var(--fs));margin-top:14px}
+.pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin:10px 0;color:var(--ink)}
+.pick .ic{font-size:40px}
+.pick b{display:block;color:var(--navy);font-size:calc(20px*var(--fs))}
+.warm{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--sub);font-size:calc(14px*var(--fs))}
+/* 주문기 흉내 화면(실제 기기와 다름) */
+.kio{background:var(--k);border:2px solid #CDD4DE;border-radius:18px;padding:12px;margin-top:4px}
+.kio .kt{display:flex;justify-content:space-between;align-items:center;color:#3B4B5E;font-size:calc(14px*var(--fs));margin-bottom:10px}
+.kio .kt b{font-size:calc(16px*var(--fs))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kb{background:#fff;border:2px solid #CDD4DE;border-radius:14px;padding:16px 10px;min-height:64px;color:#22303F;font-weight:700;font-size:calc(17px*var(--fs))}
+.kb .ic{display:block;font-size:44px;line-height:1.1;margin-bottom:6px}
+.kb small{display:block;font-weight:400;color:#5B6B7E;font-size:calc(14px*var(--fs))}
+.kb.sel{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs .kb{flex:1;padding:10px;min-height:52px}
+.tabs .kb.sel{background:var(--navy);color:#fff}
+.chosen{background:#fff;border:1px dashed #9AA8B8;border-radius:10px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;font-size:calc(15px*var(--fs))}
+.chosen button{border:1px solid #9AA8B8;background:#fff;border-radius:8px;padding:6px 10px;min-height:40px}
+.qty{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}
+.qty button{width:64px;height:64px;border-radius:50%;border:2px solid #CDD4DE;background:#fff;font-size:30px;font-weight:700;color:#22303F}
+.qty span{font-size:calc(32px*var(--fs));font-weight:700;min-width:40px;text-align:center}
+.wide{display:block;width:100%;margin-top:10px}
+.cart{background:#fff;border-radius:12px;border:1px solid #CDD4DE}
+.cart .row{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #E3E8EE;gap:8px}
+.cart .row:last-child{border-bottom:0}
+.cart .row button{border:1px solid #9AA8B8;background:#fff;border-radius:8px;padding:8px 12px;min-height:44px}
+.empty{padding:14px;color:#5B6B7E;text-align:center}
+.note{margin-top:8px;color:#5B6B7E;font-size:calc(14px*var(--fs))}
+.exp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--ink)}
+/* 권유 창 */
+.pop{position:fixed;inset:0;z-index:30;background:rgba(20,30,45,.45);display:none;align-items:center;justify-content:center;padding:18px}
+.pop.on{display:flex}
+.pop .in{background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%}
+.pop h3{margin:0 0 10px;color:#22303F;font-size:calc(20px*var(--fs))}
+/* 손가락 */
+#hand{position:fixed;z-index:40;font-size:44px;pointer-events:none;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));animation:poke 1.1s ease-in-out infinite}
+@keyframes poke{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-8px)}}
+.ring{outline:4px solid var(--gold);outline-offset:3px}
+.done{text-align:center}
+.done .ic{font-size:56px}
+.rc{border:2px solid var(--gold);border-radius:16px;padding:18px;background:#fff;margin:14px 0}
+.rc small{display:block;color:var(--sub)}
+.rc b{display:block;color:var(--navy);font-size:calc(22px*var(--fs));margin-top:4px}
+</style>
+</head>
+<body>
+<div class="top"><button class="tb" id="home">처음으로</button><b id="ttl">생활 디지털 연습방</b><button class="tb" id="help">도움말</button></div>
+<div class="sub"><button class="sb" id="big">글씨 크게</button><button class="sb" id="voice">소리로 듣기</button><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="say" id="say"></div>
+<main id="m"></main>
+<div class="bot"><button class="bb" id="again">다시 해 보기</button><button class="bb go" id="next">다음으로</button></div>
+<div class="pop" id="pop"><div class="in" id="popIn"></div></div>
+<div id="hand">👆</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)}, m=$('#m');
+var FROM_SHOP=/[?&]c=/.test(location.search);
+/* 견본 메뉴(가상) · 사장님 메뉴가 들어오면 이 자리에 */
+var MENU={식사:[{n:'비빔밥',ic:'🥗',p:'견본 8,000원'},{n:'된장찌개',ic:'🍲',p:'견본 8,000원'},{n:'공깃밥',ic:'🍚',p:'견본 1,000원'}],음료:[{n:'음료',ic:'🥤',p:'견본 2,000원'},{n:'식혜',ic:'🍵',p:'견본 3,000원'}]};
+var S={step:'door',where:'',tab:'식사',cart:[],q:1,cur:null,did:false,voice:false};
+/* 진행 점 다섯 = 공통 다섯 단계 */
+var STAGE={intro:1,warm:1,s1:2,s2:2,s3:2,s4:3,s5:3,s6:4,s7:5,s8:5,end:5};
+function dots(){var n=STAGE[S.step]||0;[].forEach.call(document.querySelectorAll('#dots i'),function(e,i){e.classList.toggle('on',i<n)})}
+function say(t,small){$('#say').innerHTML=t+(small?'<small>'+small+'</small>':'');$('#say').style.display=t?'block':'none';if(S.voice&&t)speak(t)}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var target=null;
+function point(el){target=el;document.querySelectorAll('.ring').forEach(function(x){x.classList.remove('ring')});var h=$('#hand');if(!el){h.style.display='none';return}el.classList.add('ring');place()}
+function place(){var h=$('#hand');if(!target||!document.body.contains(target)){h.style.display='none';return}var r=target.getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width/2-14)+'px';h.style.top=(r.bottom-10)+'px'}
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+function go(step){S.step=step;S.did=false;closePop();R[step]();dots();scrollTo(0,0);setTimeout(place,60)}
+function ok(){S.did=true}
+var R={};
+R.door=function(){$('#ttl').textContent='생활 디지털 연습방';say('');m.innerHTML='<div class="card"><h1>그때 그 놀이<br>생활 디지털 연습방</h1><p>생활 속에서 자주 만나는 화면을 천천히 익혀 봅니다.</p></div><button class="pick" id="p1"><span class="ic">🍽️</span><span><b>식당 주문기</b></span></button>';$('#p1').onclick=function(){go('intro')};point($('#p1'))};
+R.intro=function(){$('#ttl').textContent='식당 주문기';say('');m.innerHTML='<div class="card"><h1>식당 주문기</h1><p>생활 속에서 자주 만나는 화면을 천천히 익혀 봅니다.</p><p>실제 기기와 화면이 다를 수 있어요.</p><button class="big" id="st">연습 시작</button></div>';$('#st').onclick=function(){go('warm')};point($('#st'))};
+R.warm=function(){say('여기를 눌러 보세요.');m.innerHTML='<div class="card" style="text-align:center"><button class="kb" id="w" style="width:70%;min-height:110px;font-size:22px">●</button></div>';$('#w').onclick=function(){ok();go('s1')};point($('#w'))};
+R.s1=function(){say('먼저 어디서 드실지 골라요.');m.innerHTML=kio('<div class="two"><button class="kb" id="in"><span class="ic">🪑</span>매장에서 먹기</button><button class="kb" id="out"><span class="ic">🛍️</span>포장하기</button></div>');
+  $('#in').onclick=function(){S.where='매장에서 먹기';ok();go('s2')};$('#out').onclick=function(){S.where='포장하기';ok();go('s2')};point($('#in'))};
+function chosenBar(){return S.where?'<div class="chosen"><span>고른 것: <b>'+S.where+'</b></span><button id="chg">바꾸기</button></div>':''}
+function bindChg(){var c=$('#chg');if(c)c.onclick=function(){go('s1')}}
+R.s2=function(){say('드시고 싶은 갈래를 눌러요.');S.tab='';m.innerHTML=kio(chosenBar()+'<div class="tabs"><button class="kb" data-t="식사">식사</button><button class="kb" data-t="음료">음료</button></div><div id="grid" class="note">갈래를 누르면 메뉴가 나와요.</div>');bindChg();
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){S.tab=b.dataset.t;if(S.tab==='식사'){ok();go('s3')}else{tabs();grid(false);point(document.querySelector('[data-t="식사"]'))}}});point(document.querySelector('[data-t="식사"]'))};
+function tabs(){[].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.classList.toggle('sel',b.dataset.t===S.tab)})}
+function grid(active){var g=$('#grid');g.className='two';g.innerHTML=MENU[S.tab].map(function(x,i){return '<button class="kb" data-i="'+i+'"><span class="ic">'+x.ic+'</span>'+x.n+'<small>'+x.p+'</small></button>'}).join('');
+  [].forEach.call(g.querySelectorAll('[data-i]'),function(b){b.onclick=function(){S.cur=MENU[S.tab][+b.dataset.i];S.q=1;ok();go('s4')}})}
+R.s3=function(){say('이번에는 주문을 담아 볼까요?','비빔밥을 눌러 보세요.');m.innerHTML=kio(chosenBar()+'<div class="tabs"><button class="kb" data-t="식사">식사</button><button class="kb" data-t="음료">음료</button></div><div id="grid"></div>');bindChg();tabs();grid(true);
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){S.tab=b.dataset.t;tabs();grid(true);pointMenu()}});pointMenu()};
+function pointMenu(){var want=S.cart.length?null:'비빔밥';var b=null;[].forEach.call(document.querySelectorAll('[data-i]'),function(x){if(!b&&(!want||x.textContent.indexOf(want)>=0))b=x});if(S.tab!=='식사'&&!S.cart.length)b=document.querySelector('[data-t="식사"]');point(b)}
+R.s4=function(){say('숫자를 바꾸려면 + 와 − 를 눌러요.','다 됐으면 담기를 눌러요.');m.innerHTML=kio('<div style="text-align:center"><div style="font-size:56px">'+S.cur.ic+'</div><b style="font-size:22px">'+S.cur.n+'</b><div class="note">'+S.cur.p+'</div></div><div class="qty"><button id="mi">−</button><span id="qn">'+S.q+'</span><button id="pl">+</button></div><button class="kb wide" id="put">담기</button>');
+  $('#mi').onclick=function(){if(S.q>1)S.q--;$('#qn').textContent=S.q};$('#pl').onclick=function(){S.q++;$('#qn').textContent=S.q;point($('#put'))};
+  $('#put').onclick=function(){var f=S.cart.filter(function(c){return c.n===S.cur.n})[0];if(f)f.q+=S.q;else S.cart.push({n:S.cur.n,ic:S.cur.ic,p:S.cur.p,q:S.q});ok();go('s5')};point($('#pl'))};
+R.s5=function(){say('필요 없으면 닫아도 괜찮아요.');m.innerHTML=kio(cartHtml(false));
+  openPop('<h3>함께 드시겠어요?</h3><div class="two"><button class="kb"><span class="ic">🥤</span>음료<small>견본 2,000원</small></button><button class="kb"><span class="ic">🍚</span>공깃밥<small>견본 1,000원</small></button></div><button class="kb wide" id="addY">추가하기</button><button class="kb wide" id="addN">추가하지 않기</button>');
+  $('#addY').onclick=function(){S.cart.push({n:'음료',ic:'🥤',p:'견본 2,000원',q:1,extra:1});ok();go('s6')};$('#addN').onclick=function(){ok();go('s6')};point($('#addN'))};
+function cartHtml(edit){if(!S.cart.length)return '<div class="cart"><div class="empty">담긴 것이 없어요.</div></div>';return '<div class="kt"><b>담긴 것</b><span>'+(S.where||'')+'</span></div><div class="cart">'+S.cart.map(function(c,i){return '<div class="row"><span>'+c.ic+' '+c.n+' · '+c.q+'개</span>'+(edit?'<button data-x="'+i+'">빼기</button>':'')+'</div>'}).join('')+'</div>'}
+R.s6=function(){say('담긴 것을 한 번 더 살펴봐요.',S.cart.some(function(c){return c.extra})?'더 담긴 것은 빼기를 누르면 빠져요.':'빼고 싶은 것은 빼기, 더 담으려면 메뉴 더 담기를 눌러요.');
+  m.innerHTML=kio(cartHtml(true)+'<button class="kb wide" id="more">메뉴 더 담기</button><button class="kb wide" id="order">주문하기</button>');
+  [].forEach.call(document.querySelectorAll('[data-x]'),function(b){b.onclick=function(){S.cart.splice(+b.dataset.x,1);R.s6();setTimeout(place,30)}});
+  $('#more').onclick=function(){go('s3')};$('#order').onclick=function(){if(!S.cart.length){point($('#more'));return}ok();go('s7')};
+  var ex=document.querySelector('[data-x]');var extra=S.cart.map(function(c){return c.extra}).indexOf(1);point(extra>=0?document.querySelector('[data-x="'+extra+'"]'):$('#order'))};
+R.s7=function(){say('여기까지는 연습이에요. 실제 결제는 하지 않아요.','결제 방법 이름을 눌러 살펴봐요.');
+  m.innerHTML=kio('<div class="kt"><b>결제 방법</b></div><div class="two"><button class="kb" data-p="카드">💳<br>카드</button><button class="kb" data-p="간편 결제">📱<br>간편 결제</button></div><button class="kb wide" data-p="카운터">카운터에서 내기</button><div id="ex"></div>');
+  var EX={'카드':'카드로 내는 방법이에요. 실제 기기에서는 카드를 넣거나 대는 곳이 기기마다 달라요.','간편 결제':'휴대폰으로 내는 방법이에요. 연습에서는 살펴보기만 해요.','카운터':'주문만 하고 돈은 직원에게 내는 방법이에요. 가게마다 있을 수도 없을 수도 있어요.'};
+  [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('[data-p]'),function(x){x.classList.toggle('sel',x===b)});$('#ex').innerHTML='<div class="exp">'+EX[b.dataset.p]+'</div>';ok();point($('#next'))}});
+  point(document.querySelector('[data-p="카드"]'))};
+R.s8=function(){say('담긴 메뉴를 확인하고 마쳐요.');m.innerHTML=kio(cartHtml(false)+'<button class="kb wide" id="fin">주문 확인</button>');$('#fin').onclick=function(){ok();go('end')};point($('#fin'))};
+R.end=function(){say('');point(null);m.innerHTML='<div class="card done"><div class="ic">🎉</div><h1>잘 익히셨어요.<br>다음에도 천천히 해 봐요.</h1><div class="rc"><small>오늘 익힌 것</small><b>식당 주문</b></div>'+(FROM_SHOP?'<p>실제 주문은 가게 화면에서 천천히 확인하며 해 보세요.</p>':'')+'<p>모르면 창구에 물어보셔도 돼요.</p></div>'};
+function kio(inner){return '<div class="kio"><div class="kt"><span>식당 주문기 · 연습 화면</span><b>견본</b></div>'+inner+'</div>'}
+function openPop(h,keep){$('#popIn').innerHTML=h;$('#pop').classList.add('on');if(!keep){document.querySelectorAll('.ring').forEach(function(x){x.classList.remove('ring')});$('#hand').style.display='none';target=null}}
+function closePop(){$('#pop').classList.remove('on')}
+/* 다음으로 · 고르지 않고 눌러도 막히지 않음 · 할 곳을 짚음 */
+var ORDER=['door','intro','warm','s1','s2','s3','s4','s5','s6','s7','s8','end'];
+$('#next').onclick=function(){if(S.step==='end')return;if(S.step==='s7'&&S.did){go('s8');return}if(S.did){var i=ORDER.indexOf(S.step);go(ORDER[i+1]);return}
+  say('먼저 여기를 눌러 보세요.');place()};
+/* 다시 해 보기 · 지금 연습을 처음부터 */
+$('#again').onclick=function(){S.cart=[];S.where='';S.q=1;go(S.step==='door'?'door':'intro')};
+/* 처음으로 · 진행 중이면 묻기 */
+$('#home').onclick=function(){if(S.step==='door'||S.step==='intro'||S.step==='end'){S.cart=[];S.where='';go('door');return}
+  openPop('<h3>처음 화면으로 돌아갈까요?</h3><button class="big" id="hY">처음으로</button><button class="kb wide" id="hN">취소</button>');$('#hY').onclick=function(){S.cart=[];S.where='';go('door')};$('#hN').onclick=function(){closePop();R[S.step]();setTimeout(place,30)}};
+$('#help').onclick=function(){openPop('<h3>도움말</h3><p>손가락 그림이 가리키는 곳을 눌러 보세요.</p><p>잘못 눌러도 괜찮아요. 다시 해 볼 수 있어요.</p><p>실제 기기와 화면이 다를 수 있어요.</p><button class="big" id="hc">닫기</button>');$('#hc').onclick=function(){closePop();if(S.step==='s5')R.s5()}};
+$('#big').onclick=function(){var on=!this.classList.contains('on');this.classList.toggle('on',on);document.documentElement.style.setProperty('--fs',on?1.2:1);setTimeout(place,30)};
+if(!('speechSynthesis' in window))$('#voice').style.display='none';
+$('#voice').onclick=function(){S.voice=!S.voice;this.classList.toggle('on',S.voice);if(S.voice)speak($('#say').textContent||'소리로 들려 드려요');else try{speechSynthesis.cancel()}catch(e){}};
+go('door');
+})();
+</script>
+</body>
+</html>
