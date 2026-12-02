@@ -8,6 +8,7 @@
    아래: 강점 넷 · 💌 카드 만들기 · 견본 보기 · 💬 공유하기 · 오늘 하루 보지 않기 · 닫기. 값은 넣지 않음.
    틀(자리 · 닫기 · 띠 · 끄는 날 · 속도)은 총괄 시안 v0.1 그대로 · 하루 한 번 · 12월 25일(한국 시각) 지나면 창 · 띠 모두 꺼짐 · 메인이 다 열린 뒤 쉬는 틈에 시작.
    주소 꼬리 ?xpop=1 = 오늘 본 것과 날짜를 무시하고 띄움(시험) · ?xpop=0 = 띄우지 않음.
+   v0.3 고침(10시 50분 「화면에 꽉 차지 않잖아」): 휴대폰(가로 640 미만)에서는 창이 화면 전체를 채움(머리줄까지 덮음 · 안에서 내려 봄) · PC 는 가운데 창.
    (이전) v0.2 · 261202 · [소통 377 ③ · 380] 봉투를 눌러 열면 카드 · 강점 넷 · 단추. */
 (function () {
   'use strict';
@@ -35,6 +36,7 @@
     + '#lfxp.on{opacity:1}'
     + '#lfxp .pop{position:relative;width:100%;max-width:440px;max-height:94vh;overflow-y:auto;background:#FFFCF7;border-radius:22px 22px 0 0;transform:translateY(40px);transition:transform .3s ease;font-family:"Noto Sans KR",system-ui,sans-serif;color:#1f2933;-webkit-overflow-scrolling:touch}'
     + '#lfxp.on .pop{transform:none}'
+    + '@media(max-width:639px){#lfxp .pop{height:100%;max-height:100%;border-radius:0;display:flex;flex-direction:column}#lfxp .stage{flex:0 0 auto;padding-top:max(20px,env(safe-area-inset-top))}#lfxp .body{flex:1 0 auto}}'
     + '@media(min-width:640px){#lfxp{align-items:center}#lfxp .pop{border-radius:22px}}'
     + '#lfxp .x{position:absolute;top:10px;right:10px;z-index:20;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:40px;cursor:pointer}'
     + '#lfxp .stage{position:relative;padding:20px 14px 16px;background:#14213D center/cover no-repeat;color:#fff;text-align:center;overflow:hidden}'
