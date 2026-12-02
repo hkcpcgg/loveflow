@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.14 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 옛 봉투(#env) 봉인을 덮개 뾰족한 끝 위로(45% › 56%). 같은 판에서 · [대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 맨 아래 잇기 말 「카드 보내기」 › 「카드 만들기」(Make a card) · pack.js ?v=4(창문 봉투 가운데). [무손] 그 밖 v3.13 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.15 · 261202 · [대표 12월 2일 11시 38분 「메인 안내 창처럼 컬러 통일 · 구현 안 되면 사기」] 카드 아래 단추 card/icons.js v2(메인 안내 창과 같은 네모 칸 · 예약하기 초록 · 「오시는 길」 › 「내비게이션」) · 단추 셋까지 › 여섯까지(서버가 셋까지 저장하던 것은 소통 대장으로 서버 맡은 방께). [무손] 그 밖 전부. -->
+<!-- (이전) card/index.html · v3.14 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 옛 봉투(#env) 봉인을 덮개 뾰족한 끝 위로(45% › 56%). 같은 판에서 · [대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 맨 아래 잇기 말 「카드 보내기」 › 「카드 만들기」(Make a card) · pack.js ?v=4(창문 봉투 가운데). [무손] 그 밖 v3.13 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.13 · 261202 · [대표 9시 46분] 새해 그림(art.js v6 · ny:1)으로 만든 카드는 받는 화면에서도 크리스마스 줄무늬 테두리 없이(만들기 미리보기와 같게). [무손] 그 밖 v3.12 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.12 · 261201 · [소통 334 · 대표 19시 56분 「나도는 빼고 권고대로」 · 통합 표준 v0.2] 맨 아래 잇기 말에서 「나도」 뺌(「카드 보내기」) · 영어도 같은 뜻(「Send a card」). [무손] 그 밖 v3.11 전부. -->
 <!-- 261202 · art.js 꼬리표 ?v=5 › ?v=6(새해 그림 열하나 · 대표 9시 46분) · 그 밖 그대로 -->
@@ -223,7 +224,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 </script>
 <script src="art.js?v=6"></script>
 <script src="pack.js?v=4"></script>
-<script src="icons.js?v=1"></script>
+<script src="icons.js?v=2"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
@@ -331,7 +332,7 @@ function fillCard(d, again){
       }).catch(function(){ tx.textContent=t('voice'); toast(t('fail')); });
     });
   }
-  var list = (c.buttons||[]).slice(0,3);
+  var list = (c.buttons||[]).slice(0,6);   /* v3.15 셋 › 여섯(만들기가 다섯 + 선물까지 보냄 · 서버 v13 은 아직 셋까지 저장 → 소통 대장 요청) */
   if (c.video) { list.push({type:'video', label:t('video'), value:c.video, safe:true}); }
   ICO = list.map(function(x){ return {u: x.type==='tel' ? 'tel:'+x.value : x.value, label: x.label || '', type: x.type,
     go: (x.type!=='tel' && !x.safe) ? function(e){ e.preventDefault(); askLeave(x.value); } : null}; });
