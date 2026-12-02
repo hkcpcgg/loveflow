@@ -1,0 +1,305 @@
+/* ★ 현재 버전 ▶ card/make-wiz.js · v1 · 261202 · [대표 12월 2일 13시 48분~14시 5분 · 실폰으로 카드 만들기를 쓰며 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 손가락 · 그림은 갈래로 풀고 닫고 · 고르면 맨 위로 · 인사말도 갈래로 · 손글씨는 실수로 안 그어지게 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 막연한 지시 말고 초등학생도 하게」]
+   card/make.html 의 다섯 단계(겉 · 받는 분 · 인사말 · 손글씨 · 덧붙이기) 계산은 그대로 두고, 그 위에 「한 화면에 하나씩」 틀을 씌움.
+   단계 표(WZ): 화면마다 보일 것(show) · 감출 것(hide) · 넘어가도 되는지(ok) · 안 될 때 말(need) · 건너뛰기(skip).
+   맨 위: 「3 / 19 · 봉투를 골라요」 + 막대 · 맨 아래: 「← 이전」 · 「다음 →」(고른 것이 없으면 흐리고 누르면 무엇을 해야 하는지 손가락으로 짚음).
+   그림: 갈래(따뜻한 크리스마스 · 모던 · 우리 멋 · 귀여운 · 그린 그림 · 새해)를 누르면 펼치고 다시 누르면 닫음 · 고르면 맨 위 큰 그림으로 올라가고 목록은 접힘.
+   봉투 · 우표 · 직인 · 봉인 · 소리: 우리 이야기 봉투 부품(CardEnv.picker)을 한 줄씩만 보이게 · 「👉 옆으로 밀면 더 있어요」 · ‹ › 단추 · 祝 칸은 가림(env.js v3.4 올라오기 전까지).
+   인사말: 갈래 단추(가게 손님 · 가족 · 친구 · 모임 회원 …)로 그 갈래 글만 보임.
+   손글씨: 받는 분 이름 · 끝인사 · 서명 한 장씩 · 「✍️ 여기를 눌러 쓰기 시작」을 눌러야 써짐(스크롤하다 잘못 그어지는 것 막음).
+   이어 쓰기: 화면을 넘길 때마다 이 휴대폰에 담아 둠(IndexedDB 'resume') · 다시 들어오면 「이어서 만들기 / 처음부터」.
+   [원칙] 백틱 금지 · make.html 의 전역(ST · go · cur · each · $ · toast · draftApply …)을 씀. */
+(function () {
+  'use strict';
+  if (!window.ST || typeof window.go !== 'function') { return; }
+  var W = 0, N = 0, Q = new URLSearchParams(location.search);
+  if (Q.get('wz') === '0') { return; }   /* 시험 · 예전 꼴 */
+
+  /* ── 그림 갈래 ── */
+  var GRP = [
+    { t: '🎄 따뜻한 크리스마스', k: ['pb01','pb02','pb03','pb04','pb05','pb06','pb07','pb08','pb09','pb10','pb11','pb12','pa02','pa04','pa05','pa07','pa08','pa10','pa11','pa13','pa15','pa17','pa18','pa19','pa20'] },
+    { t: '✨ 모던', k: ['pm01','pm02','pm03','pm04','pm05','pm06','pm07','pm08','pm09','pm10','pb19','pb20','pb21','pb22','pb23'] },
+    { t: '🏯 우리 멋 · 동양풍', k: ['pa01','pa03','pa06','pa09','pa14','pa16','pb14','pb16','pb17'] },
+    { t: '🧸 귀여운 · 아이', k: ['pb13','pb15','pb18','pa12','crayon'] },
+    { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','bok','candle'] },
+    { t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise'] }
+  ];
+  var OPEN = {};
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var KIDX = {}; ART.forEach(function (a, i) { KIDX[a.k] = i; });
+  GRP.forEach(function (g) { var ny = g.k[0].indexOf('pn') === 0; g.i = g.k.map(function (k) { return KIDX[k]; }).filter(function (i) { return i != null; }); if (!ny) { shuffle(g.i); } });
+  var seen = {}; GRP.forEach(function (g) { g.i.forEach(function (i) { seen[i] = 1; }); });
+  ART.forEach(function (a, i) { if (!seen[i]) { GRP[0].i.push(i); } });   /* 빠진 그림은 첫 갈래로 */
+  function grpOf(i) { for (var g = 0; g < GRP.length; g++) { if (GRP[g].i.indexOf(i) >= 0) { return g; } } return -1; }
+  function artBtn(i) { var a = ART[i]; return '<button class="art' + (String(ST.cover) === String(i) ? ' on' : '') + '" type="button" data-i="' + i + '"><div class="pic" style="background:' + a.bg + '">' + (isImg(a) ? '<img class="artimg" alt="" loading="lazy" src="' + a.th + '">' : art(a.k, a.a)) + '</div><b>' + a.n + '</b></button>'; }
+  window.drawArts = function () {
+    var h = '<button class="art mine wzmine" type="button" data-i="photo"><div class="pic">' + (MX.photo ? '<img alt="" src="' + MX.photo + '">' : '📷') + '</div><b>' + (MX.photo ? '다른 사진 올리기' : '내 사진 · 준비된 카드 올리기') + '</b></button>';
+    var sg = ST.cover === 'photo' || ST.cover == null ? -1 : grpOf(+ST.cover);
+    if (ST.cover == null && !Object.keys(OPEN).length) { OPEN[0] = 1; }
+    GRP.forEach(function (g, gi) {
+      var on = !!OPEN[gi];
+      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + '</span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button><div class="wzgb">' + (on ? g.i.map(artBtn).join('') : '') + '</div></div>';
+    });
+    $('arts').innerHTML = h;
+    each($('arts').querySelectorAll('.wzgh'), function (b) { b.onclick = function () { var gi = +b.dataset.g; if (OPEN[gi]) { delete OPEN[gi]; } else { OPEN[gi] = 1; } tick(); drawArts(); } });
+    each($('arts').querySelectorAll('.art'), function (b) {
+      b.onclick = function () {
+        if (b.dataset.i === 'photo') { $('fileP').click(); return; }
+        ST.cover = +b.dataset.i; tick(); OPEN = {}; drawArts(); paintCover(); wzMark();
+        try { $('cover').scrollIntoView({ behavior: 'smooth', block: 'start' }); window.scrollBy(0, -70); } catch (e) { window.scrollTo(0, 0); }
+        toast('「' + ART[ST.cover].n + '」 그림을 골랐어요 ✓');
+      };
+    });
+  };
+
+  /* ── 단계 표 ── */
+  function hasTo() { try { return one(); } catch (e) { return true; } }
+  function packRow(n) { return { s: 1, t: n, show: ['#packBox'], row: n }; }
+  var WZ = [
+    { s: 1, t: '카드 그림을 골라요', sub: '갈래를 누르면 그림이 펼쳐져요. 마음에 드는 그림을 한 번 누르세요.', show: ['#cover', '.h3t', '#arts'], ok: function () { return ST.cover != null; }, need: '카드 그림을 먼저 한 장 골라 주세요', point: '#arts' },
+    { s: 1, t: '봉투를 골라요', sub: '받는 분이 가장 먼저 보는 봉투예요.', show: ['#packBox'], row: '봉투' },
+    { s: 1, t: '우표를 골라요', sub: '봉투 오른쪽 위에 붙어요.', show: ['#packBox'], row: '우표' },
+    { s: 1, t: '직인을 골라요', sub: '봉투에 찍히는 도장이에요.', show: ['#packBox'], row: '직인' },
+    { s: 1, t: '봉인을 골라요', sub: '받는 분이 이 봉인을 눌러 봉투를 열어요.', show: ['#packBox'], row: '봉인' },
+    { s: 1, t: '봉투를 열 때 소리를 골라요', sub: '받는 분이 봉투를 열 때 나는 소리예요.', show: ['#packBox'], row: '소리' },
+    { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '#menv', '#rmode', '.pane'], ok: function () { try { return wmOk(); } catch (e) { return true; } }, need: '받는 분 이름이나 부르는 말을 적어 주세요', point: '.pane.on' },
+    { s: 3, t: '인사말을 골라요', sub: '갈래를 누르고, 마음에 드는 글을 한 번 누르세요.', show: ['#moods', '#tone', '#seg', '#more', '.h3t', '#gre'], gre: 1 },
+    { s: 3, t: '인사말을 고쳐 써요', sub: '고른 글이 들어 있어요. 더 하고 싶은 말을 적어도 돼요.', show: ['.paper', '#manyNote', '.srow'] },
+    { s: 4, t: '받는 분 이름을 손으로 써요', sub: '쓰지 않아도 돼요. 「다음」을 누르면 넘어가요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'to', skip: 1, when: hasTo },
+    { s: 4, t: '끝인사 한마디를 손으로 써요', sub: '예) 사랑해요 · 고맙습니다. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'line', skip: 1 },
+    { s: 4, t: '서명을 손으로 써요', sub: '내 이름을 손가락으로 써 주세요. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'sig', skip: 1 },
+    { s: 4, t: '목소리를 담아요', sub: '「🎙️ 녹음 또는 파일」을 누르고 말하면 돼요(1분까지). 넣지 않아도 돼요.', show: ['.btnrow', '#recOn', '#vHint', '#vBox'], hide: ['#clr'], skip: 1 },
+    { s: 4, t: '보내는 분 이름을 적어요', sub: '봉투와 카톡 그림에 이 이름이 들어가요.', show: ['.meta2'], ok: function () { return !!($('from').value || '').trim(); }, need: '보내는 분 이름을 적어 주세요  예) 다복식당 홍길동', point: '#from' },
+    { s: 5, t: '명함 번호가 있으면 불러와요', sub: '우리 이야기 명함 번호를 넣으면 얼굴 · 사업장 사진 · 전화가 한 번에 들어와요. 없으면 「다음」.', show: ['.bizq', '#bizOut'], skip: 1 },
+    { s: 5, t: '얼굴이나 로고를 넣어요', sub: '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phCover'], skip: 1 },
+    { s: 5, t: '사업장 사진을 넣어요', sub: '가게 · 매장 · 음식 사진이에요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phFace'], skip: 1 },
+    { s: 5, t: '누르면 바로 열리는 단추를 골라요', sub: '예약하기 · 전화하기 · 내비게이션 · 내 명함 · 내 링크 — 쓰실 것만 눌러 켜고 적어 주세요.', show: ['#att', '#gWrap'], ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' },
+    { s: 5, t: '다 됐어요! 카드를 봉투에 담아 볼까요', sub: '아래 빨간 「짜잔, 카드 보기」를 누르세요.', show: ['#done'], last: 1 }
+  ];
+  N = WZ.length;
+
+  /* ── 틀(맨 위 · 맨 아래) ── */
+  var css = '.wz-on .arts{display:block}.wzhd{position:sticky;top:var(--wztop,52px);z-index:30;background:var(--paper,#FBF8F2);padding:10px 2px 8px;margin:0 0 6px}'
+    + '.wzhd .n{font:800 13px "Noto Sans KR";color:#B3261E}.wzhd h2{margin:2px 0 2px;font:800 20px/1.35 "Noto Sans KR";color:#1E2B4A;text-align:left}.wzhd p{margin:0;font-size:14px;color:#5b6470;line-height:1.5;text-align:left;word-break:keep-all}'
+    + '.wzhd .bar{height:6px;border-radius:3px;background:#ECE5D8;margin-top:8px;overflow:hidden}.wzhd .bar i{display:block;height:100%;background:#1E4A76;transition:width .3s}'
+    + '.wzft{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:96px 1fr;gap:8px;padding:10px 0 12px;background:linear-gradient(rgba(251,248,242,0),var(--paper,#FBF8F2) 30%)}'
+    + '.wzft button{height:52px;border-radius:14px;font:800 16px "Noto Sans KR";cursor:pointer}.wzft .pv{background:#fff;border:1.5px solid #cfc6b5;color:#1E4A76}.wzft .nx{background:#1E4A76;border:0;color:#fff;box-shadow:0 4px 0 #14365a}'
+    + '.wzft .nx.dim{background:#9aa6b8;box-shadow:none}.wzft .nx.skip{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76;box-shadow:none}'
+    + '.wzx{display:none!important}.wz-on .dots,.wz-on .step .go:not(#done){display:none!important}.wz-on #done{display:block}'
+    + '.wzg{margin:8px 0;border:1.5px solid #E4DCCB;border-radius:14px;background:#fff;overflow:hidden}.wzgh{display:flex;align-items:center;gap:8px;width:100%;padding:13px 14px;border:0;background:#fff;font:800 15.5px "Noto Sans KR";color:#1E2B4A;cursor:pointer;text-align:left}'
+    + '.wzgh span{flex:1}.wzgh em{font-style:normal;font-size:12px;color:#03A14B;font-weight:800}.wzgh i{font-style:normal;font-size:12.5px;color:#1E4A76;font-weight:700}.wzg.open .wzgh{background:#F3EEE4}'
+    + '.wzgb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px}.wzg.open .wzgb{padding:10px}.wzmine{width:100%;margin:4px 0 6px}'
+    + '.wzsw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;font:700 13.5px "Noto Sans KR";color:#B3261E}.wzsw span{animation:wzNudge 1.4s ease-in-out infinite}'
+    + '@keyframes wzNudge{50%{transform:translateX(8px)}}.wzsw button{width:38px;height:38px;border-radius:50%;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76;font:800 18px "Noto Sans KR";cursor:pointer}'
+    + '.wzok{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:#E8F7EE;color:#047A3A;font:800 13px "Noto Sans KR"}'
+    + '.wzpoint{outline:3px solid #E3A008;outline-offset:3px;border-radius:12px;animation:wzBlink .5s 3}@keyframes wzBlink{50%{outline-color:transparent}}'
+    + '.wzfg{position:absolute;z-index:40;font-size:34px;pointer-events:none;animation:wzTap 1s ease-in-out 3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}@keyframes wzTap{50%{transform:translateY(-10px)}}'
+    + '.wzgre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.wzgre button{padding:9px 14px;border-radius:999px;border:1.5px solid #cfc6b5;background:#fff;font:700 14px "Noto Sans KR";color:#1E2B4A;cursor:pointer}.wzgre button.on{background:#1E4A76;border-color:#1E4A76;color:#fff}'
+    + '.pad{position:relative;margin-left:14px!important;margin-right:14px!important}.wzlock{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-radius:inherit;background:rgba(255,255,255,.82);border:2px dashed #1E4A76;cursor:pointer;font:800 17px "Noto Sans KR";color:#1E4A76}'
+    + '.wzlock small{font:500 13px "Noto Sans KR";color:#5b6470}.wzdone{display:block;margin:8px auto 0;padding:9px 18px;border-radius:999px;border:0;background:#E8F7EE;color:#047A3A;font:800 14px "Noto Sans KR";cursor:pointer}'
+    + '.wzres{position:fixed;inset:0;z-index:9000;background:rgba(10,18,30,.55);display:flex;align-items:center;justify-content:center;padding:20px}.wzres .bx{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:22px 18px;text-align:center}'
+    + '.wzres h3{margin:0 0 6px;font:800 19px "Noto Sans KR";color:#1E2B4A}.wzres p{margin:0 0 14px;font-size:14.5px;color:#5b6470;line-height:1.55}.wzres button{display:block;width:100%;height:50px;margin-top:8px;border-radius:14px;font:800 16px "Noto Sans KR";cursor:pointer}'
+    + '.wzres .a{background:#1E4A76;color:#fff;border:0}.wzres .b{background:#fff;color:#1E4A76;border:1.5px solid #cfc6b5}'
+    + '.wzhere{display:block;text-align:center;margin:10px 0 4px;font:800 16px "Noto Sans KR";color:#B3261E;animation:wzTap 1s ease-in-out infinite}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  document.body.classList.add('wz-on');
+  var wrap = document.querySelector('.wrap');
+  var hd = document.createElement('div'); hd.className = 'wzhd'; hd.innerHTML = '<div class="n" id="wzN"></div><h2 id="wzT"></h2><p id="wzS"></p><div id="wzOk"></div><div class="bar"><i id="wzBar"></i></div>';
+  wrap.insertBefore(hd, wrap.firstChild);
+  (function () { var nv = document.querySelector('.lf-nav'); if (nv) { document.documentElement.style.setProperty('--wztop', nv.offsetHeight + 'px'); } })();
+  var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">← 이전</button><button type="button" class="nx" id="wzNext">다음 →</button>';
+  wrap.appendChild(ft);
+
+  /* ── 다른 곳(카드 보기의 「수정」 · 선물 결제에서 돌아옴)이 단계를 옮기면 틀도 따라감 ── */
+  var OG = window.go, IN = 0;
+  window.go = function (n) {
+    OG(n);
+    if (IN) { return; }
+    for (var i = 0; i < N; i++) { if (WZ[i].s === n && (!WZ[i].when || WZ[i].when())) { W = i; break; } }
+    IN = 1; try { apply(); } finally { IN = 0; }
+  };
+  function goIn(n) { IN = 1; try { window.go(n); } finally { IN = 0; } }
+
+  /* ── 보이기 ── */
+  function secOf(s) { return document.querySelector('.step[data-s="' + s + '"]'); }
+  function apply() {
+    var w = WZ[W], sec = secOf(w.s);
+    if (window.cur !== w.s) { goIn(w.s); }
+    each(sec.children, function (c) { c.classList.add('wzx'); });
+    each(sec.querySelectorAll('.wzx .wzx'), function (c) { c.classList.remove('wzx'); });
+    var all = sec.querySelectorAll('*'); each(all, function (c) { c.classList.remove('wzx'); }); each(sec.children, function (c) { c.classList.add('wzx'); });
+    (w.show || []).forEach(function (q) { each(sec.querySelectorAll(q), function (e) { var x = e; while (x && x !== sec) { x.classList.remove('wzx'); x = x.parentNode; } }); });
+    (w.hide || []).forEach(function (q) { each(sec.querySelectorAll(q), function (e) { e.classList.add('wzx'); }); });
+    if (w.s === 1 && !w.row) { secOf(1).querySelector('.h3t').textContent = '카드 그림'; }
+    $('wzN').textContent = (W + 1) + ' / ' + N; $('wzT').textContent = w.t; $('wzS').textContent = w.sub || '';
+    $('wzBar').style.width = Math.round((W + 1) / N * 100) + '%';
+    $('wzPrev').style.visibility = W ? 'visible' : 'hidden';
+    $('wzNext').parentNode.style.display = w.last ? 'grid' : 'grid';
+    $('wzNext').style.display = w.last ? 'none' : '';
+    ft.style.gridTemplateColumns = w.last ? '1fr' : '96px 1fr';
+    if (w.row) { packShow(); }
+    if (w.gre) { greTabs(); }
+    if (w.tab) { var tb = $('tabs').querySelector('[data-t="' + w.tab + '"]'); if (tb) { tb.click(); } padLock(true); }
+    if (w.last) { lastHint(); }
+    wzMark();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    save();
+  }
+  function wzMark() {
+    var w = WZ[W], ok = !w.ok || w.ok(), nx = $('wzNext');
+    nx.classList.toggle('dim', !ok);
+    nx.classList.toggle('skip', !!w.skip && !filled(w));
+    nx.textContent = (w.skip && !filled(w)) ? '건너뛰기 →' : '다음 →';
+    var m = '';
+    if (W === 0 && ST.cover != null) { m = '<span class="wzok">✓ ' + (ST.cover === 'photo' ? '내 사진' : '「' + ART[ST.cover].n + '」') + ' 골랐어요</span>'; }
+    if (w.row && ST.pack) { m = '<span class="wzok">✓ 골랐어요 · 다른 것을 눌러 바꿀 수 있어요</span>'; }
+    $('wzOk').innerHTML = m;
+  }
+  function filled(w) {
+    if (w.tab) { return !!(ST.hw && ST.hw[w.tab]); }
+    if (w.s === 4 && !w.tab) { return !!MX.voice; }
+    if (w.show && w.show[0] === '.bizq') { return !!ST.biz; }
+    if (w.hide && w.hide[0] === '#phCover') { return !!(MX.face); }
+    if (w.hide && w.hide[0] === '#phFace') { return !!(MX.cover); }
+    return true;
+  }
+  function point(q) {
+    var e = document.querySelector(q); if (!e) { return; }
+    e.classList.remove('wzpoint'); void e.offsetWidth; e.classList.add('wzpoint');
+    try { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { }
+    var f = document.createElement('div'); f.className = 'wzfg'; f.textContent = '👇';
+    var r = e.getBoundingClientRect(); f.style.left = (r.left + window.scrollX + Math.min(r.width / 2, 120)) + 'px'; f.style.top = (r.top + window.scrollY - 40) + 'px';
+    document.body.appendChild(f); setTimeout(function () { if (f.parentNode) { f.parentNode.removeChild(f); } }, 3200);
+  }
+  function next() {
+    var w = WZ[W];
+    if (w.ok && !w.ok()) { toast(w.need || '먼저 골라 주세요'); if (w.point) { point(w.point); } return; }
+    if (w.tab) { try { saveHW(); } catch (e) { } padLock(true); }
+    var n = W + 1;
+    while (n < N && WZ[n].when && !WZ[n].when()) { n++; }
+    if (n >= N) { return; }
+    if (WZ[n].s !== w.s) {
+      var from = window.cur;
+      IN = 1;
+      try {
+        if (w.s === 1) { $('coverGo').disabled = false; $('coverGo').click(); }
+        else if (w.s === 2) { $('wmGo').click(); }
+        else { window.go(WZ[n].s); }
+      } finally { IN = 0; }
+      if (window.cur === from) { return; }
+    }
+    tick(); W = n; apply();
+  }
+  function prev() {
+    if (!W) { return; }
+    if (WZ[W].tab) { try { saveHW(); } catch (e) { } }
+    var n = W - 1; while (n > 0 && WZ[n].when && !WZ[n].when()) { n--; }
+    W = n; apply();
+  }
+  $('wzNext').onclick = next; $('wzPrev').onclick = prev;
+  window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.step')) { setTimeout(wzMark, 60); } }, true);
+  document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);
+
+  /* ── 봉투 부품 한 줄씩 ── */
+  function packShow() {
+    var w = WZ[W], box = $('packBox'); if (!box || !w.row) { return; }
+    var pc = box.querySelector('.cepk'); if (!pc) { setTimeout(packShow, 200); return; }
+    var on = false;
+    each(pc.children, function (c) {
+      if (c.classList.contains('lb')) { on = c.textContent.indexOf(w.row) === 0; }
+      c.style.display = on ? '' : 'none';
+      if (c.classList.contains('wzsw')) { c.parentNode.removeChild(c); }
+    });
+    each(pc.querySelectorAll('button'), function (b) { if (b.textContent.replace(/\s/g, '') === '祝') { b.style.display = 'none'; } });
+    var lb = [].filter.call(pc.querySelectorAll('.lb'), function (x) { return x.textContent.indexOf(w.row) === 0; })[0];
+    var ch = lb && lb.nextElementSibling;
+    if (ch && ch.classList.contains('ch') && ch.scrollWidth > ch.clientWidth + 8) {
+      var sw = document.createElement('div'); sw.className = 'wzsw';
+      sw.innerHTML = '<button type="button" aria-label="왼쪽">‹</button><span>👉 옆으로 밀면 더 있어요</span><button type="button" aria-label="오른쪽">›</button>';
+      lb.parentNode.insertBefore(sw, ch);
+      sw.children[0].onclick = function () { ch.scrollBy({ left: -160, behavior: 'smooth' }); };
+      sw.children[2].onclick = function () { ch.scrollBy({ left: 160, behavior: 'smooth' }); };
+    }
+    if (lb) { lb.style.display = 'none'; }
+  }
+  var mo = new MutationObserver(function () { if (WZ[W] && WZ[W].row) { mo.disconnect(); packShow(); mo.observe($('packBox'), { childList: true, subtree: true }); } });
+  mo.observe($('packBox'), { childList: true, subtree: true });
+
+  /* ── 인사말 갈래 ── */
+  function greTabs() {
+    var g = $('gre'); if (!g) { return; }
+    var bar = $('wzGre'); if (!bar) { bar = document.createElement('div'); bar.className = 'wzgre'; bar.id = 'wzGre'; g.parentNode.insertBefore(bar, g); }
+    var keys = [], ix = [];
+    each(g.children, function (b, i) { var k = (GRE[i] && GRE[i][0] || '').split(' · ')[0]; ix.push(k); if (keys.indexOf(k) < 0) { keys.push(k); } });
+    var cur0 = bar.dataset.k; if (!cur0) { var onI = [].indexOf.call(g.children, g.querySelector('.on')); cur0 = ix[onI >= 0 ? onI : 0]; }
+    bar.dataset.k = cur0;
+    bar.innerHTML = keys.map(function (k) { return '<button type="button" class="' + (k === cur0 ? 'on' : '') + '">' + k + '</button>'; }).join('');
+    each(bar.children, function (b) { b.onclick = function () { bar.dataset.k = b.textContent; tick(); greTabs(); }; });
+    each(g.children, function (b, i) { b.style.display = ix[i] === cur0 ? '' : 'none'; });
+  }
+
+  /* ── 손글씨 잠금 ── */
+  function padLock(lock) {
+    var pad = document.querySelector('.pad'); if (!pad) { return; }
+    var L = pad.querySelector('.wzlock'), D = $('wzPadDone');
+    if (lock) {
+      if (!L) { L = document.createElement('div'); L.className = 'wzlock'; L.innerHTML = '✍️ 여기를 눌러 쓰기 시작<small>누른 뒤에 손가락으로 써 주세요</small>'; pad.appendChild(L); L.onclick = function () { padLock(false); }; }
+      L.style.display = ''; if (D) { D.style.display = 'none'; }
+    } else {
+      if (L) { L.style.display = 'none'; }
+      if (!D) { D = document.createElement('button'); D.type = 'button'; D.id = 'wzPadDone'; D.className = 'wzdone'; D.textContent = '✓ 다 썼어요 (잠그기)'; pad.parentNode.insertBefore(D, pad.nextSibling); D.onclick = function () { try { saveHW(); } catch (e) { } padLock(true); wzMark(); }; }
+      D.style.display = '';
+    }
+  }
+
+  /* ── 마지막: 짜잔 · 결제 전 「여기를 누르세요」 ── */
+  function lastHint() {
+    var d = $('done'); if (!d || $('wzHere')) { return; }
+    var h = document.createElement('span'); h.id = 'wzHere'; h.className = 'wzhere'; h.textContent = '👇 여기를 누르세요'; d.parentNode.insertBefore(h, d);
+  }
+  (function () {
+    var sb = $('sendBtn'); if (!sb) { return; }
+    var h = document.createElement('span'); h.className = 'wzhere'; h.textContent = '👇 카드가 마음에 들면 여기를 누르세요'; sb.parentNode.insertBefore(h, sb);
+  })();
+
+  /* ── 이어 쓰기 ── */
+  var SV = 0;
+  function save() {
+    clearTimeout(SV); SV = setTimeout(function () {
+      if (typeof idb !== 'function') { return; }
+      try { if (window.cur === 4) { saveHW(); } } catch (e) { }
+      var o = { v: 1, at: Date.now(), w: W, ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: $('allName').value };
+      idb(function (db) { if (!db) { return; } try { var t = db.transaction('d', 'readwrite'); t.objectStore('d').put(JSON.parse(JSON.stringify(o)), 'resume'); } catch (e) { } });
+    }, 400);
+  }
+  window.addEventListener('pagehide', function () { save(); });
+  function clearResume() { if (typeof idb !== 'function') { return; } idb(function (db) { if (!db) { return; } try { db.transaction('d', 'readwrite').objectStore('d').delete('resume'); } catch (e) { } }); }
+  if ($('allDone')) { $('allDone').addEventListener('click', clearResume); }
+  window.LFWiz = { clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); apply(); }, n: N };
+  function start() { drawArts(); apply(); }
+  var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId/.test(location.search);
+  if (busy || typeof idb !== 'function') { start(); return; }
+  idb(function (db) {
+    if (!db) { start(); return; }
+    try {
+      var q = db.transaction('d').objectStore('d').get('resume');
+      q.onsuccess = function () {
+        var o = q.result;
+        if (!o || !o.ST || Date.now() - (o.at || 0) > 14 * 864e5 || !o.w) { start(); return; }
+        var bx = document.createElement('div'); bx.className = 'wzres';
+        bx.innerHTML = '<div class="bx"><h3>만들던 카드가 있어요</h3><p>' + (o.w + 1) + '번째 화면 「' + esc(WZ[Math.min(o.w, N - 1)].t) + '」까지 만들어 두셨어요.<br>이어서 만들까요?</p><button type="button" class="a">이어서 만들기</button><button type="button" class="b">처음부터 새로 만들기</button></div>';
+        document.body.appendChild(bx);
+        bx.querySelector('.a').onclick = function () {
+          bx.parentNode.removeChild(bx);
+          try { draftApply(o); } catch (e) { }
+          OPEN = {}; drawArts(); paintCover();
+          var tgt = Math.min(o.w, N - 1), s0 = WZ[tgt].s;
+          try { if (s0 >= 2) { goIn(2); } if (s0 >= 3) { goIn(3); } if (s0 >= 4) { goIn(4); } if (s0 >= 5) { goIn(5); } } catch (e) { }
+          W = tgt; apply(); toast('이어서 만들어요 ✓');
+        };
+        bx.querySelector('.b').onclick = function () { bx.parentNode.removeChild(bx); clearResume(); start(); };
+      };
+      q.onerror = function () { start(); };
+    } catch (e) { start(); }
+  });
+})();
