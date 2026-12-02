@@ -218,7 +218,7 @@
     + '<img alt="" id="lfxpImg">'
     + '<div class="bd" id="lfxpTxt"></div>'
     + '<div class="meta" id="lfxpMeta"><span>복요리 맛집 다복 유형숙 드림</span><img alt="다복 도장" src="' + CHOP + '"></div>'
-    + '<div class="biz" id="lfxpBiz"><img class="fc" alt="" src="' + FACE + '"><div class="tx"><b>복요리 맛집 다복</b><small>대표 유형숙 · 파주시 탄현면 매봉길 17-13</small></div><img class="fd" alt="" src="' + FOOD + '"></div>'
+    + '<div class="biz" id="lfxpBiz"><img class="fc" alt="" src="' + FACE + '"><div class="tx"><b>복요리 맛집 다복</b><small>대표 유형숙</small><small>파주 탄현면 매봉길 17-13</small></div><img class="fd" alt="" src="' + FOOD + '"></div>'
     + '<div class="vc" id="lfxpVc"><span>🔊</span><span>유형숙 대표 목소리 인사</span><span class="mini">' + new Array(7).join('<i></i>') + '</span></div>'
     + '<div class="acts"><span data-k="r" class="rv"><b>📅</b>예약하기</span><span data-k="t"><b>📞</b>전화하기</span><span data-k="n"><b>🧭</b>내비게이션</span><span data-k="c"><b>📇</b>내 명함</span></div>'
     + '</div>'
