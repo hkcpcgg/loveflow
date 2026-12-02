@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/pack.js · v1.3 · 261201 · [대표 18시 59분 OK · 인계 v3.4 9번] 봉투 이름이 같은 열(한지 · 한지 · 한지 등)에 색을 붙여 나눔(예 한지 · 미색 · 한지 · 연분홍 · 한지 · 연초록 · 봉투 색을 보고 정함) · 봉투 열쇠(k) · 색 · 그림은 그대로. [무손] 그 밖 v1.2 전부.
+/* ★ 현재 버전 ▶ card/pack.js · v1.4 · 261202 · [대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 「창문」 봉투의 주소 창이 왼쪽 아래에 치우쳐 있던 것을 가운데로 · 봉투 앞 받는 분 이름 자리에 맞춤 · 창 안 가짜 줄 셋 뺌(봉투 25가지 전수검사 · 나머지는 좌우가 맞거나 일부러 그린 꼴). [무손] 그 밖 v1.3 전부.
+   (이전 v1.3) card/pack.js · v1.3 · 261201 · [대표 18시 59분 OK · 인계 v3.4 9번] 봉투 이름이 같은 열(한지 · 한지 · 한지 등)에 색을 붙여 나눔(예 한지 · 미색 · 한지 · 연분홍 · 한지 · 연초록 · 봉투 색을 보고 정함) · 봉투 열쇠(k) · 색 · 그림은 그대로. [무손] 그 밖 v1.2 전부.
    (이전 v1.2) 261201 · [대표 15시 29분] 「마음」 직인을 한자 心 한 자로(이름도 心). (이전 v1.1) 261201 · [소통 261 · 258] 꾸러미에 biz(보내는 분 명함 번호 c-1001 꼴)를 지킴 · 「다시 섞기」에도 그대로. (이전 v1) 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
    디자인 꾸러미 — 봉투 열(색 두세 가지씩) · 옛 우표 열둘 · 소인(보낸 날) · 직인 여섯(보내는 분 이름 직인 포함) · 봉인 넷 · 소리 여섯.
    모두 사랑흐름이 직접 그린 그림(SVG)과 직접 지은 소리 — 남의 그림 · 실제 우표를 베끼지 않음 · 음원 파일 없음.
@@ -55,8 +56,7 @@
       o += '<path d="M352 18l14 6-14 6-2-4 6-2-6-2z" fill="#fff"/>';
       o += '<g fill="' + m + '" opacity=".5"><rect x="316" y="230" width="3" height="40"/><rect x="322" y="230" width="1.5" height="40"/><rect x="327" y="230" width="4" height="40"/><rect x="335" y="230" width="2" height="40"/><rect x="341" y="230" width="3" height="40"/><rect x="348" y="230" width="1.5" height="40"/><rect x="353" y="230" width="4" height="40"/><rect x="361" y="230" width="2" height="40"/><rect x="367" y="230" width="3" height="40"/><rect x="374" y="230" width="1.5" height="40"/></g>';
     } else if (e.t === 'window') {
-      o += '<rect x="40" y="150" width="210" height="80" rx="8" fill="#fff" opacity=".55" stroke="' + m + '" stroke-width="2"/>';
-      o += '<path d="M60 172h150M60 190h120M60 208h90" stroke="' + m + '" stroke-width="2" opacity=".5"/>';
+      o += '<rect x="60" y="166" width="280" height="110" rx="8" fill="#fff" opacity=".55" stroke="' + m + '" stroke-width="2"/>';   /* v1.4 창을 가운데 · 받는 분 이름 자리에 맞춤 · 가짜 줄 뺌 */
     } else if (e.t === 'check') {
       for (var x = 0; x < 400; x += 40) { o += '<rect x="' + x + '" y="0" width="20" height="300" fill="' + m + '" opacity=".18"/>'; }
       for (var y = 0; y < 300; y += 40) { o += '<rect x="0" y="' + y + '" width="400" height="20" fill="' + m + '" opacity=".18"/>'; }
@@ -214,6 +214,7 @@
     var e = envOf(p.env), bg = uri(envSvg(p.env));
     var back = el.querySelector('.back'), flap = el.querySelector('.flap'), front = el.querySelector('.front'), seal = el.querySelector('.seal');
     if (back) { back.style.background = bg + ' center/cover no-repeat,' + e.c[0]; }
+    try { el.classList.toggle('lfpk-win', e.t === 'window'); } catch (x) { }   /* v1.4 창문 봉투 표시 — 부르는 화면이 받는 분 글을 창 가운데에 둘 수 있게 */
     if (front && info.pocket) { front.style.background = 'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06)),' + bg + ' center/cover no-repeat'; }
     if (flap) {
       var path = flap.querySelector('path');
