@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ find/index.html · v15 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 연결 예정 · 여는 중 · 기기 안내 「~요」. [무손] 그 밖 v14 전부. -->
+<!-- ★ 현재 버전 ▶ find/index.html · v16 · 261202 · [소통 365 ① · 11월 21일 규칙 「성명」 › 「이름」] 안내 · 알림의 「성명」 › 「이름」 세 곳. [무손] 그 밖 v15 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ find/index.html · v15 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 연결 예정 · 여는 중 · 기기 안내 「~요」. [무손] 그 밖 v14 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ find/index.html · v14 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) find/index.html · v13 · 261111 · [공사 칸 ⑦ 말 · 577~579 · 점검표 말 사전 v1] 손님 화면 말 — 「마음 여행여권 · 관계 여권 · 마음관리청 · 앞말 없는 여권(여권번호)」 → 「사랑흐름 여권 · 사랑흐름 여권번호」 · 「바탕화면에 두기」 → 「홈 화면에 추가」 · 「장수」 → 「몇 명에게」 · 「담긴 여행」 → 「구성」 · 시트 칸 이름(여권번호)과 본부 표 머리 · 짧은 칩은 그대로 -->
 <!-- (이전) find/index.html · v12 · 261111 · [공사 칸 ⑥ 입구 · 577 · 대표 OK 18:36] 찾은 사랑흐름 여권마다 「사랑흐름 여권 화면 보기 ›」 — 찾을 때 넣으신 연락처 뒤 4자리로 서버(유료여행지도 ⑦ gift v6 giftPassKey)에서 열쇠를 받아 /my/?k= 로(열쇠가 없던 옛 사랑흐름 여권도) · 손님이 더 넣을 칸 없음 · frame.js ?v=24. [무손] 그 밖 v11 전부. -->
@@ -214,7 +215,7 @@
   <div class="card">
     <div class="head">
       <div class="ttl">🗝️ 사랑흐름 여권 찾기</div>
-      <div class="sub">지난 여행의 사랑흐름 여권번호를 잊으셨나요?<br>성명과 연락처를 넣으시면 찾아 드려요</div>
+      <div class="sub">지난 여행의 사랑흐름 여권번호를 잊으셨나요?<br>이름과 연락처를 넣으시면 찾아 드려요</div>
     </div>
 
     <!-- ★[v8] 성명 + 연락처로 찾기 -->
@@ -222,7 +223,7 @@
     <button class="btn" id="findBtn2" onclick="doFindIdent()">🌊 내 사랑흐름 여권번호 찾기</button>
 
     <details class="oldway">
-      <summary>예전에 받으신 번호라 성명·연락처를 남기지 않으셨나요?<br><span style="font-weight:400;color:var(--sub)">관계 · 연락처 뒤 4자리 · 날짜 등으로 찾아 드려요</span></summary>
+      <summary>예전에 받으신 번호라 이름·연락처를 남기지 않으셨나요?<br><span style="font-weight:400;color:var(--sub)">관계 · 연락처 뒤 4자리 · 날짜 등으로 찾아 드려요</span></summary>
     <!-- ★ 관계 선택 = 전면 강조 (한 명과 여행했어도 여러 관계 보여줌 → 다중관계 암시) -->
     <div class="rel-field">
       <div class="flabel">💛 누구와의 여행을 찾으시나요? <span class="req">*</span></div>
@@ -411,7 +412,7 @@ function doFindIdent(){
   function fin(){btn.disabled=false;btn.textContent='🌊 내 사랑흐름 여권번호 찾기';try{delete window[cbName];}catch(e){}}
   window[cbName]=function(res){if(done)return;done=true;fin();
     if(res&&res.status==='bad_contact'){toast('연락처를 다시 확인해 주세요');return;}
-    if(res&&res.status==='need_ident'){toast('성명과 연락처를 적어 주세요');return;}
+    if(res&&res.status==='need_ident'){toast('이름과 연락처를 적어 주세요');return;}
     render(res&&res.candidates?res.candidates:[],true);};
   var url=GAS+'?action=findPassport&name='+encodeURIComponent(r.name)+'&contact='+encodeURIComponent(r.contact)+'&callback='+cbName;
   var sc=document.createElement('script');sc.src=url;sc.onerror=function(){if(done)return;done=true;fin();toast('잠시 후 다시 시도해주세요');};document.body.appendChild(sc);
