@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v4 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 4 · 2장 1 · 2 · 8 · 대표 OK 13시 11분] render 에 confirm:true 를 주면 「결제 전에 확인해 주세요」 상자(상품 · 값(부가세 포함) · 링크 하나를 몇 분께나 · 1년 같은 주소 · 환불 한 줄) + 동의 + 「구매하기」 단추 · 결제 창으로 갈 때 「안전한 결제를 위해 결제 화면으로 이동해요.」 · 결제가 안 끝나면 「결제가 완료되지 않았어요. 만든 카드는 그대로 있어요. 결제 내역을 확인한 뒤 다시 해 주세요.」(표준 v0.2 3장 2). confirm 을 안 주면(포스터) v3 그대로.
+   현재 버전 ▶ lf/pay-one.js · v5 · 261202 · [소통 403 · 419 · 422 · 대표 12월 2일 14시 5분 「결제 창에 계좌이체 · 현금영수증 · 세금계산서」 · 18시 36분 결정 셋 · 18시 44분 「결정 세 가지대로 결제 창 지어서 보여 줘」] 카드 결제 전 확인 상자(confirm · kind card)에 「💳 카드 결제 / 🏦 계좌이체」 두 길. 계좌이체: 입금 계좌(기업은행 289-069734-01-012 · 예금주 사랑흐름 황규찬 · 계좌번호 복사) · 「입금이 확인되면 카드 링크를 보내 드려요」 · 입금하실 분 · 링크 받을 휴대폰 · 증빙(필요 없음 / 현금영수증: 용도 · 번호 / 세금계산서: 상호 · 사업자등록번호 · 담당자 · 연락처 · 받을 이메일 · 사업자등록증 사진 · 명함 사진(골라서)) · 「매달 모아 월말에 한 번 발행」 안내 · 동의 · 「입금 신청하기」 → 마음 카드 서버 15 a=bank(「계좌이체 접수」 탭 · 사진은 비공개 폴더) → 「입금 신청을 받았어요」(이 기기에 기억 · 다시 열어도 그 상자). 포스터 · confirm 없는 것은 v4 그대로.
+   (이전) lf/pay-one.js · v4 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 4 · 2장 1 · 2 · 8 · 대표 OK 13시 11분] render 에 confirm:true 를 주면 「결제 전에 확인해 주세요」 상자(상품 · 값(부가세 포함) · 링크 하나를 몇 분께나 · 1년 같은 주소 · 환불 한 줄) + 동의 + 「구매하기」 단추 · 결제 창으로 갈 때 「안전한 결제를 위해 결제 화면으로 이동해요.」 · 결제가 안 끝나면 「결제가 완료되지 않았어요. 만든 카드는 그대로 있어요. 결제 내역을 확인한 뒤 다시 해 주세요.」(표준 v0.2 3장 2). confirm 을 안 주면(포스터) v3 그대로.
    (이전) lf/pay-one.js · v3 · 261127 · [사랑흐름 총괄 68번 · 대표 OK 12:50] 결제 창으로 가기 직전에 마음 카드 서버(12 버전 a=pend)에 「이 주문번호 = 이 장들」을 맡김 › 손님이 돌아오지 못해도 서버가 5분 안에 「유료」로 붙임. 맡기기가 늦거나 안 돼도 결제는 그대로 이어짐(8초 기다림). 그 밖 v2 그대로.
    (이전) lf/pay-one.js · v2 · 261125 · [착수 차례 5-2 유료 기능 잠금] render 에 note(넣은 유료 기능 · 결제하지 않으면 어떻게 보이는지) 한 줄. 그 밖 v1 그대로.
    (이전) lf/pay-one.js · v1 · 261125 · [착수 차례 5-1 손님 결제 화면 잇기]
@@ -20,7 +21,8 @@
   var PAY = 'https://script.google.com/macros/s/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip_UurBfQ-53bxgq2T63dSre6YO9j4hxBZM1A/exec';
   var CARD = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
   var CK = 'live_ck_nRQoOaPz8LEovWPx0WGN3y47BMw6';
-  var PEND = 'lfPayPend', PAID = 'lfPaidIds';
+  var PEND = 'lfPayPend', PAID = 'lfPaidIds', BANKQ = 'lfBankReq';
+  var BANK = { name: '기업은행', no: '289-069734-01-012', who: '사랑흐름 황규찬' };   /* v5 대표 결정 422번 · 화면에 바로 */
   var WORD = { card: { n: '마음 카드', one: '장', up: '유료 카드', sample: '/card/sample.html', same: '보낸 주소는 그대로예요.' },
                poster: { n: '디지털 포스터', one: '장', up: '유료 포스터', sample: '', same: '주소와 QR은 그대로예요.' } };
   var WAYS = { invite: '초대장', guide: '안내 받아보기', partner: '안내자', org: '기관', ad: '광고', direct: '직접' };
@@ -93,7 +95,25 @@
     + '.lfpo-lv h3{font-size:17px;margin:0 0 8px}.lfpo-lv p{font-size:14px;color:#667085;line-height:1.7;margin:0 0 16px}'
     + '.lfpo-lv .row{display:flex;gap:8px}.lfpo-lv .row button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}'
     + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1B2C47;color:#fff}'
-    + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}';
+    + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}'
+    + '.lfpo .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}'
+    + '.lfpo .pw button{min-height:52px;border:1.5px solid #D8D2C6;background:#fff;border-radius:14px;font:inherit;font-weight:800;font-size:15.5px;color:#1D2433;cursor:pointer}'
+    + '.lfpo .pw button.on{border-color:#1B2C47;background:#1B2C47;color:#fff}'
+    + '.lfpo .acct{background:#F6F2EA;border:1px solid #E4DCCB;border-radius:14px;padding:12px 14px;margin:8px 0 10px}'
+    + '.lfpo .acct .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.9}.lfpo .acct .r span{color:#667085}.lfpo .acct .r b{font-size:15.5px;text-align:right}'
+    + '.lfpo .acct .no{font-size:18px;letter-spacing:.3px}'
+    + '.lfpo .acct button{margin-top:8px;width:100%;min-height:42px;border:0;border-radius:12px;background:#fff;border:1.5px solid #1B2C47;color:#1B2C47;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}'
+    + '.lfpo .bk1{font-size:15px;font-weight:800;color:#B3261E;line-height:1.6;margin:0 0 10px}'
+    + '.lfpo .fl{display:block;margin:10px 0 0;font-size:14px;font-weight:700}.lfpo .fl small{font-weight:500;color:#667085}'
+    + '.lfpo .fl input[type=text],.lfpo .fl input[type=tel],.lfpo .fl input[type=email]{display:block;width:100%;margin-top:5px;min-height:46px;border:1.5px solid #D8D2C6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box}'
+    + '.lfpo .fbtn{display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:46px;border:1.5px dashed #1B2C47;border-radius:12px;color:#1B2C47;font-weight:800;font-size:14.5px;cursor:pointer;background:#fff}'
+    + '.lfpo .ev{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}'
+    + '.lfpo .ev button,.lfpo .ux button{min-height:44px;border:1.5px solid #D8D2C6;background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:14px;color:#1D2433;cursor:pointer;padding:4px}'
+    + '.lfpo .ev button.on,.lfpo .ux button.on{border-color:#1B2C47;background:#EEF2F8;color:#1B2C47}'
+    + '.lfpo .ux{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}'
+    + '.lfpo .evb{border-top:1px dashed #E4DCCB;margin-top:10px;padding-top:2px}'
+    + '.lfpo .mon{font-size:13px;color:#1D2433;background:#FFF6E0;border-radius:10px;padding:8px 10px;margin:10px 0 0;line-height:1.55}'
+    + '.lfpo .shot{display:flex;gap:6px;margin-top:6px}.lfpo .shot img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #ddd}';
   function css(){ if (document.getElementById('lfpoCss')) { return; } var s = document.createElement('style'); s.id = 'lfpoCss'; s.textContent = CSS; document.head.appendChild(s); }
 
   function toss(cb, fail){
@@ -122,6 +142,121 @@
     return lv;
   }
 
+  /* v5 계좌이체 */
+  function bankReq(){ try{ return JSON.parse(ls(BANKQ) || '{}'); }catch(e){ return {}; } }
+  function bankDoneHtml(no, n){
+    return '<div class="lfpo ok"><h4>✓ 입금 신청을 받았어요</h4>'
+      + '<div class="acct" style="text-align:left"><div class="r"><span>은행</span><b>' + BANK.name + '</b></div><div class="r"><span>계좌번호</span><b class="no">' + BANK.no + '</b></div><div class="r"><span>예금주</span><b>' + BANK.who + '</b></div>' + (n ? '<div class="r"><span>보낼 돈</span><b>' + won(n) + '</b></div>' : '') + '<button type="button" class="cpy">계좌번호 복사</button></div>'
+      + '<p class="bk1">입금이 확인되면 카드 링크를 보내 드려요.</p>'
+      + '<p class="msg">접수 번호 ' + esc(no) + ' · 만든 카드는 그대로 있어요.</p></div>';
+  }
+  function copyAcct(el){
+    var b = el.querySelector('.cpy'); if (!b) { return; }
+    b.onclick = function(){
+      var t = BANK.name + ' ' + BANK.no + ' ' + BANK.who;
+      function ok(){ b.textContent = '✓ 복사했어요'; setTimeout(function(){ b.textContent = '계좌번호 복사'; }, 1800); }
+      try{ navigator.clipboard.writeText(BANK.no).then(ok, function(){ prompt('계좌번호', t); }); }catch(e){ prompt('계좌번호', t); }
+    };
+  }
+  function shrink(file, cb){   /* 사진을 긴 변 1600 · jpg 로 줄여 dataURL */
+    if (!file || !/^image\//.test(file.type)) { return cb(''); }
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        try{ cb(c.toDataURL('image/jpeg', 0.82)); }catch(e){ cb(''); }
+      };
+      im.onerror = function(){ cb(''); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(''); };
+    fr.readAsDataURL(file);
+  }
+  function bankHtml(n){
+    return '<div class="wbank" hidden>'
+      + '<div class="acct"><div class="r"><span>은행</span><b>' + BANK.name + '</b></div><div class="r"><span>계좌번호</span><b class="no">' + BANK.no + '</b></div><div class="r"><span>예금주</span><b>' + BANK.who + '</b></div><div class="r"><span>보낼 돈</span><b>' + won(n) + '</b></div><button type="button" class="cpy">계좌번호 복사</button></div>'
+      + '<p class="bk1">입금이 확인되면 카드 링크를 보내 드려요.<br><small style="font-weight:600;color:#667085">만든 카드는 그대로 있어요. 아래를 적고 「입금 신청하기」를 눌러 주세요.</small></p>'
+      + '<label class="fl">입금하실 분 이름<input type="text" class="bn" maxlength="30" placeholder="통장에 찍히는 이름" autocomplete="name"></label>'
+      + '<label class="fl">카드 링크를 받을 휴대폰 번호<input type="tel" class="bp" maxlength="20" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel"></label>'
+      + '<div class="fl">영수증<div class="ev"><button type="button" data-e="none" class="on">필요 없어요</button><button type="button" data-e="cash">현금영수증</button><button type="button" data-e="tax">세금계산서</button></div></div>'
+      + '<div class="evb ecash" hidden>'
+      +   '<div class="fl">쓰는 곳<div class="ux"><button type="button" data-u="개인 소득공제" class="on">개인 (소득공제)</button><button type="button" data-u="사업자 지출증빙">사업자 (지출증빙)</button></div></div>'
+      +   '<label class="fl">현금영수증 번호 <small>휴대폰 번호 또는 사업자등록번호</small><input type="text" class="cn" maxlength="20" inputmode="numeric"></label>'
+      + '</div>'
+      + '<div class="evb etax" hidden>'
+      +   '<label class="fl">상호<input type="text" class="tn" maxlength="40"></label>'
+      +   '<label class="fl">사업자등록번호<input type="text" class="tb" maxlength="12" inputmode="numeric" placeholder="000-00-00000"></label>'
+      +   '<label class="fl">담당자 이름<input type="text" class="tm" maxlength="30"></label>'
+      +   '<label class="fl">담당자 연락처<input type="tel" class="tp" maxlength="20" inputmode="tel"></label>'
+      +   '<label class="fl">계산서 받을 이메일<input type="email" class="te" maxlength="80" autocomplete="email"></label>'
+      +   '<label class="fl">사업자등록증 사진<span class="fbtn">📷 사진 고르기<input type="file" class="tf" accept="image/*" hidden></span></label><div class="shot sf"></div>'
+      +   '<label class="fl">명함 사진 <small>(있으면)</small><span class="fbtn">📷 사진 고르기<input type="file" class="tc" accept="image/*" hidden></span></label><div class="shot sc"></div>'
+      + '</div>'
+      + '<p class="mon" hidden>현금영수증 · 세금계산서는 매달 모아 <b>월말에 한 번</b> 발행해요. 신청한 날 바로 나오지 않아요.</p>'
+      + '<label style="margin-top:8px"><input type="checkbox" class="ag2"> 입금 안내를 확인했어요. 적은 정보는 입금 확인 · 카드 링크 보내기 · 영수증 발행에만 써요</label>'
+      + '<button type="button" class="go gb" style="margin-top:8px">입금 신청하기</button>'
+      + '</div>';
+  }
+  function bankWire(el, o, left, n){
+    var w = el.querySelector('.wbank'), E = 'none', U = '개인 소득공제', F = { biz: '', card: '' };
+    copyAcct(w);
+    function q(c){ return w.querySelector(c); }
+    Array.prototype.forEach.call(w.querySelectorAll('.ev button'), function(b){ b.onclick = function(){
+      E = b.getAttribute('data-e');
+      Array.prototype.forEach.call(w.querySelectorAll('.ev button'), function(x){ x.classList.toggle('on', x === b); });
+      q('.ecash').hidden = E !== 'cash'; q('.etax').hidden = E !== 'tax'; q('.mon').hidden = E === 'none';
+    }; });
+    Array.prototype.forEach.call(w.querySelectorAll('.ux button'), function(b){ b.onclick = function(){
+      U = b.getAttribute('data-u');
+      Array.prototype.forEach.call(w.querySelectorAll('.ux button'), function(x){ x.classList.toggle('on', x === b); });
+    }; });
+    function pic(inp, key, box){
+      inp.onchange = function(){
+        F[key] = ''; box.innerHTML = '';
+        shrink(inp.files && inp.files[0], function(d){ F[key] = d; if (d) { box.innerHTML = '<img alt="" src="' + d + '">'; } else if (inp.files && inp.files[0]) { tip(el, '사진 파일만 올릴 수 있어요'); } });
+      };
+    }
+    pic(q('.tf'), 'biz', q('.sf')); pic(q('.tc'), 'card', q('.sc'));
+    function need(c, m){ var i = q(c); if (!String(i.value || '').trim()) { i.focus(); tip(el, m); return true; } return false; }
+    var gb = q('.gb');
+    gb.onclick = function(){
+      if (need('.bn', '입금하실 분 이름을 적어 주세요') || need('.bp', '카드 링크를 받을 휴대폰 번호를 적어 주세요')) { return; }
+      if (String(q('.bp').value).replace(/\D/g, '').length < 9) { q('.bp').focus(); tip(el, '휴대폰 번호를 다시 확인해 주세요'); return; }
+      if (E === 'cash' && need('.cn', '현금영수증 번호를 적어 주세요')) { return; }
+      if (E === 'tax') {
+        if (need('.tn', '상호를 적어 주세요') || need('.tb', '사업자등록번호를 적어 주세요') || need('.tm', '담당자 이름을 적어 주세요') || need('.tp', '담당자 연락처를 적어 주세요') || need('.te', '계산서 받을 이메일을 적어 주세요')) { return; }
+        if (String(q('.tb').value).replace(/\D/g, '').length !== 10) { q('.tb').focus(); tip(el, '사업자등록번호 10자리를 확인해 주세요'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(q('.te').value).trim())) { q('.te').focus(); tip(el, '이메일을 다시 확인해 주세요'); return; }
+        if (!F.biz) { q('.tf').focus(); tip(el, '사업자등록증 사진을 올려 주세요'); return; }
+      }
+      if (!q('.ag2').checked) { q('.ag2').focus(); tip(el, '입금 안내 확인에 체크해 주세요'); return; }
+      gb.disabled = true; gb.textContent = '신청을 보내는 중이에요…'; tip(el, '');
+      var before = o.beforeLeave || function(d){ d(true); };
+      before(function(ok){
+        if (!ok) { gb.disabled = false; gb.textContent = '입금 신청하기'; tip(el, '만든 내용을 담아 두지 못했어요. 잠시 뒤 다시 해 주세요'); return; }
+        var body = { a: 'bank', kind: 'card', items: left, amount: n, name: q('.bn').value.trim(), phone: q('.bp').value.trim(), ev: E,
+          cash: E === 'cash' ? { use: U, no: q('.cn').value.trim() } : null,
+          tax: E === 'tax' ? { shop: q('.tn').value.trim(), bno: q('.tb').value.trim(), who: q('.tm').value.trim(), tel: q('.tp').value.trim(), mail: q('.te').value.trim(), biz: F.biz, card: F.card } : null };
+        fetch(CARD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.ok) {
+              var R = bankReq(); left.forEach(function(x){ R[x.id] = d.no; }); ls(BANKQ, JSON.stringify(R));
+              el.innerHTML = bankDoneHtml(d.no, n); copyAcct(el);
+              try{ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
+              if (o.onBank) { o.onBank(d.no); }
+              return;
+            }
+            gb.disabled = false; gb.textContent = '입금 신청하기';
+            tip(el, d && d.msg ? d.msg : '신청을 보내지 못했어요. 잠시 뒤 다시 해 주세요');
+          })['catch'](function(){ gb.disabled = false; gb.textContent = '입금 신청하기'; tip(el, '신청을 보내지 못했어요. 잠시 뒤 다시 해 주세요'); });
+      });
+    };
+  }
+
   function render(el, o){
     if (!el) { return; }
     css();
@@ -134,13 +269,17 @@
     }
     price(o.kind, function(n){
       if (!(n > 0)) { el.innerHTML = ''; return; }   /* 판매 스위치 꺼짐 — 아무것도 안 보임 */
+      var BQ = (o.confirm && o.kind === 'card') ? bankReq() : {};
+      if (o.confirm && o.kind === 'card' && left.every(function(x){ return BQ[x.id]; })) { el.innerHTML = bankDoneHtml(BQ[left[0].id], n); copyAcct(el); return; }   /* v5 이미 입금 신청한 카드 */
       var nm = o.name || (W.n + ' ' + left.length + W.one);
       if (o.confirm) {   /* v4 결제 전 확인 상자 */
         el.innerHTML = '<div class="lfpo"><h4>결제 전에 확인해 주세요</h4>'
           + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 고쳐도 주소는 그대로예요</li></ul>'
           + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
-          + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
-          + '<button type="button" class="go" style="margin-top:8px">구매하기</button></div>';
+          + (o.kind === 'card' ? '<div class="pw"><button type="button" data-p="card" class="on">💳 카드 결제</button><button type="button" data-p="bank">🏦 계좌이체</button></div>' : '')
+          + '<div class="wcard"><label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
+          + '<button type="button" class="go" style="margin-top:8px">구매하기</button></div>'
+          + (o.kind === 'card' ? bankHtml(n) : '') + '</div>';
       } else
       el.innerHTML = '<div class="lfpo"><h4>' + W.up + '로 보내기</h4>'
         + '<div class="sum">' + esc(nm) + ' · <b>' + won(n) + '</b></div>'
@@ -150,6 +289,14 @@
         + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
         + '<button type="button" class="go">결제하기</button></div>';
       var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
+      if (o.confirm && o.kind === 'card') {   /* v5 두 길 */
+        bankWire(el, o, left, n);
+        Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
+          var bk = b.getAttribute('data-p') === 'bank';
+          Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(x){ x.classList.toggle('on', x === b); });
+          el.querySelector('.wcard').hidden = bk; el.querySelector('.wbank').hidden = !bk; tip(el, '');
+        }; });
+      }
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
       bt.onclick = function(){
         if (!ag.checked) { ag.focus(); tip(el, '결제 내용을 확인하고 동의에 체크해 주세요'); return; }
@@ -239,5 +386,5 @@
     confirm(pend, cb);
   }
 
-  window.LFPayOne = { render: render, resume: resume, relink: link, price: price, paidIds: paidIds, pending: function(){ try{ return JSON.parse(ls(PEND) || 'null'); }catch(e){ return null; } } };
+  window.LFPayOne = { render: render, resume: resume, relink: link, price: price, paidIds: paidIds, bankReq: bankReq, bank: BANK, pending: function(){ try{ return JSON.parse(ls(PEND) || 'null'); }catch(e){ return null; } } };
 })();
