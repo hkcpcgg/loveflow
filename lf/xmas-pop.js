@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.5 · 261202 · [대표 18시 29분 「다복식당 홍길동 하지 말고 통일시켜 프로방스 복요리 맛집 다복 · 광고가 되게」] 보낸 곳 · 드림 · 명함 칸 · 내비 · 명함 이름을 「프로방스 복요리 맛집 다복」로 통일(드림 줄에서 사람 이름 뺌 · 명함 칸 「대표 유형숙」은 그대로). [무손] 그 밖 v0.4 전부. */
+/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.6 · 261202 · [대표 19시 23분 · 총괄 425 ② 모든 방 같은 꼴: 다 적을 때 「프로방스 마을 복요리 맛집 다복」 · 짧게 「복요리 맛집 다복」] v0.5 의 「프로방스 복요리 맛집 다복」(마을 빠짐 · 틀린 꼴)을 짧은 꼴 「복요리 맛집 다복」으로. [무손] 그 밖 v0.5 전부. */
+/* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.5 · 261202 · [대표 18시 29분 「다복식당 홍길동 하지 말고 통일시켜 프로방스 복요리 맛집 다복 · 광고가 되게」] 보낸 곳 · 드림 · 명함 칸 · 내비 · 명함 이름을 「프로방스 복요리 맛집 다복」로 통일(드림 줄에서 사람 이름 뺌 · 명함 칸 「대표 유형숙」은 그대로). [무손] 그 밖 v0.4 전부. */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.4 · 261202 · [대표 12월 2일 10시 59분 · 11시 9분 · 11시 12분 「복요리 맛집 다복 · 대표 유형숙 · 매봉길 17-13 주소를 박아 직접 광고 · 예약은 네이버 스마트플레이스 바깥 링크 · 전화 화면은 그냥 「다복」 · 내비 끝 지점에도 「다복」 · 지도 느낌 말고 내비게이션 · 얼굴과 가게가 빠졌잖아 · 여러 사람에게 뿌리는 것을 보여 줘 · 작은 글씨 빼고 아이콘으로 · 고객에게 특별한 나만의 카드를 선물 · 카톡 · 문자 · 이메일」 + 다복 도장 · 유형숙 대표 그림 첨부]
    메인 처음 들어오면 뜨는 크리스마스 마음 카드 안내 창. 대표 OK 전 시안(브랜치 holdpop).
    첫 화면(움직임 없음): 다복 로고 + 「💌 카드가 도착했어요 · 복요리 맛집 다복에서 카드를 보냈어요」 + 봉투 + 「✉ 봉투 열어 보기」.
@@ -214,7 +215,7 @@
     + '<div class="ey">사랑흐름 마음 카드 · 크리스마스</div>'
     + '<h2>크리스마스에 전한 마음,<br>새해에도 이어 가세요.</h2>'
     + '<div class="scene" id="lfxpScene">'
-    + '<div class="notif" id="lfxpNotif"><img alt="" src="' + LOGO + '"><span><b>💌 카드가 도착했어요</b><small>프로방스 복요리 맛집 다복에서 카드를 보냈어요</small></span></div>'
+    + '<div class="notif" id="lfxpNotif"><img alt="" src="' + LOGO + '"><span><b>💌 카드가 도착했어요</b><small>복요리 맛집 다복에서 카드를 보냈어요</small></span></div>'
     + '<div class="env" id="lfxpEnv" role="button" tabindex="0" aria-label="봉투 열어 보기">'
     + '<div class="back"></div>'
     + '<div class="flap"><svg viewBox="0 0 100 58" preserveAspectRatio="none"><path d="M0 0 H100 L50 56 Z" fill="#a8222c"/><path d="M0 0 L50 56 L100 0" fill="none" stroke="#e7c873" stroke-width=".6"/></svg></div>'
@@ -224,16 +225,16 @@
     + '<div class="card" id="lfxpCard">'
     + '<img alt="" id="lfxpImg">'
     + '<div class="bd" id="lfxpTxt"></div>'
-    + '<div class="meta" id="lfxpMeta"><span>프로방스 복요리 맛집 다복 드림</span><img alt="다복 도장" src="' + CHOP + '"></div>'
-    + '<div class="biz" id="lfxpBiz"><img class="fc" alt="" src="' + FACE + '"><div class="tx"><b>프로방스 복요리 맛집 다복</b><small>대표 유형숙</small><small>파주 탄현면 매봉길 17-13</small></div><img class="fd" alt="" src="' + FOOD + '"></div>'
+    + '<div class="meta" id="lfxpMeta"><span>복요리 맛집 다복 드림</span><img alt="다복 도장" src="' + CHOP + '"></div>'
+    + '<div class="biz" id="lfxpBiz"><img class="fc" alt="" src="' + FACE + '"><div class="tx"><b>복요리 맛집 다복</b><small>대표 유형숙</small><small>파주 탄현면 매봉길 17-13</small></div><img class="fd" alt="" src="' + FOOD + '"></div>'
     + '<div class="vc" id="lfxpVc"><span>🔊</span><span>유형숙 대표 목소리 인사</span><span class="mini">' + new Array(7).join('<i></i>') + '</span></div>'
     + '<div class="acts"><span data-k="r" class="rv"><b>📅</b>예약하기</span><span data-k="t"><b>📞</b>전화하기</span><span data-k="n"><b>🧭</b>내비게이션</span><span data-k="c"><b>📇</b>내 명함</span></div>'
     + '</div>'
-    + '<div class="ov" id="ovR"><div class="hd"><i>N</i>네이버 예약으로 넘어가요</div><div class="pl"><img alt="" src="' + FOOD + '"><span><b>프로방스 복요리 맛집 다복</b><small>파주시 탄현면 매봉길 17-13</small></span></div>'
+    + '<div class="ov" id="ovR"><div class="hd"><i>N</i>네이버 예약으로 넘어가요</div><div class="pl"><img alt="" src="' + FOOD + '"><span><b>복요리 맛집 다복</b><small>파주시 탄현면 매봉길 17-13</small></span></div>'
     + '<div class="days"><span>목</span><span class="sel">금</span><span>토</span><span>일</span><span>월</span></div><div class="rbtn">예약하기</div><p>가게의 네이버 예약 주소로 바로 이어져요</p><span class="ex" style="color:#e6fff0">예시</span></div>'
     + '<div class="ov" id="ovT"><span class="ex" style="color:#8b97a8">예시</span><div class="ring">📞</div><h4>다복</h4><p>031-948-2714 · 전화 거는 중…</p></div>'
     + '<div class="ov" id="ovN"><div class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V12a4 4 0 0 1 4-4h8"/><path d="M14 4l4 4-4 4"/></svg><span><b>목적지 · 다복</b><small>안내를 시작합니다</small></span></div>' + NAVI + '<div class="ft"><span>🧭 카카오내비 · 카카오맵 길찾기로 이어져요</span><span>예시</span></div></div>'
-    + '<div class="ov" id="ovC"><span class="ex">예시</span><div class="nc"><img class="fc" alt="" src="' + FACE + '"><span><b>유형숙 대표</b><small>프로방스 복요리 맛집 다복<br>📞 031-948-2714</small></span><img class="lg" alt="" src="' + LOGO + '"></div><p>명함도 카드와 함께 열려요</p></div>'
+    + '<div class="ov" id="ovC"><span class="ex">예시</span><div class="nc"><img class="fc" alt="" src="' + FACE + '"><span><b>유형숙 대표</b><small>복요리 맛집 다복<br>📞 031-948-2714</small></span><img class="lg" alt="" src="' + LOGO + '"></div><p>명함도 카드와 함께 열려요</p></div>'
     + '<div class="send" id="lfxpSend">'
     + '<svg class="fly" viewBox="0 0 330 470" preserveAspectRatio="none" aria-hidden="true"><path class="fl" d="M165 190 L70 262" stroke="#fff" stroke-width="2" fill="none"/><path class="fl" d="M165 190 L165 262" stroke="#fff" stroke-width="2" fill="none"/><path class="fl" d="M165 190 L260 262" stroke="#fff" stroke-width="2" fill="none"/></svg>'
     + '<div class="lk">🔗 카드 링크 하나</div>'
