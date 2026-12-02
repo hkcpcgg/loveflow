@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/art.js · v3 · 261201 · [④크리스마스 카드 · 소통 236 · 240] 그림 서른 더함(GPT 그림 a01~a20 · 사랑흐름 모던형 m01~m10 · card/img/xmas/) — 이름 pa01~pa20 · pm01~pm10 · art() 가 그림 파일(세로)을 그대로 보여 줌 · 고르기 목록은 thumb. [무손] 그 밖 v2 전부(열세 그림 · 이름 · 모양).
+/* ★ 현재 버전 ▶ card/art.js · v4 · 261202 · [대표 12월 2일 8시 35분 · 9시 「배경 · 분위기 중심 · 글자 없이 · 사람 없이」] GPT 그림 열둘 더함(대표님이 GPT 이사께 받아 첨부 · 한 장씩 그린 원본 1024×1536 › 900×1350 · card/img/xmas/xmas_b01~b12 · 고르기 목록 thumb 240×360) — 이름 pb01~pb12 · 봉투 남색 · 어제 a01~a20 · m01~m10 그대로. [무손] 그 밖 v3 전부.
+   (이전) card/art.js · v3 · 261201 · [④크리스마스 카드 · 소통 236 · 240] 그림 서른 더함(GPT 그림 a01~a20 · 사랑흐름 모던형 m01~m10 · card/img/xmas/) — 이름 pa01~pa20 · pm01~pm10 · art() 가 그림 파일(세로)을 그대로 보여 줌 · 고르기 목록은 thumb. [무손] 그 밖 v2 전부(열세 그림 · 이름 · 모양).
    (이전) card/art.js · v2 · 261123 · [대표 261123 13:44 「일장기 · 근하신년 같은 일본 표현 쓰지 말 것」] 옛 연하장(謹賀新年 · 붉은 동그라미) 걷고 복주머니로. (이전 v1) 마음 카드 그림 열셋과 그리는 함수(시험판 3.1판 그대로 옮김) · 만들기(make.html)와 받은 카드(index.html)가 같이 씀. */
 var ART=[
  {k:'xtree',n:'반짝이는 트리',bg:'linear-gradient(170deg,#B3121F,#E0323F)',a:'#FFD45C',e:['#9E1420','#B81A27','#86101B'],snow:1},
@@ -82,7 +83,19 @@ var ARTI=[
  {k:'pm07',n:'별똥별',img:'/card/img/xmas/xmas_m07.jpg',th:'/card/img/xmas/thumb/xmas_m07_t.jpg',bg:'#F4EFE6',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
  {k:'pm08',n:'도형 모음',img:'/card/img/xmas/xmas_m08.jpg',th:'/card/img/xmas/thumb/xmas_m08_t.jpg',bg:'#F4EFE6',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
  {k:'pm09',n:'연두 화환',img:'/card/img/xmas/xmas_m09.jpg',th:'/card/img/xmas/thumb/xmas_m09_t.jpg',bg:'#F4EFE6',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
- {k:'pm10',n:'겨울 산',img:'/card/img/xmas/xmas_m10.jpg',th:'/card/img/xmas/thumb/xmas_m10_t.jpg',bg:'#F4EFE6',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']}];
+ {k:'pm10',n:'겨울 산',img:'/card/img/xmas/xmas_m10.jpg',th:'/card/img/xmas/thumb/xmas_m10_t.jpg',bg:'#F4EFE6',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},   /* v4 아래 열둘 더함 */
+ {k:'pb01',n:'금빛 별',img:'/card/img/xmas/xmas_b01.jpg',th:'/card/img/xmas/thumb/xmas_b01_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb02',n:'눈 위의 별',img:'/card/img/xmas/xmas_b02.jpg',th:'/card/img/xmas/thumb/xmas_b02_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb03',n:'숲속 사슴',img:'/card/img/xmas/xmas_b03.jpg',th:'/card/img/xmas/thumb/xmas_b03_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb04',n:'금빛 리본',img:'/card/img/xmas/xmas_b04.jpg',th:'/card/img/xmas/thumb/xmas_b04_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb05',n:'벽난로',img:'/card/img/xmas/xmas_b05.jpg',th:'/card/img/xmas/thumb/xmas_b05_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb06',n:'눈 내리는 마을',img:'/card/img/xmas/xmas_b06.jpg',th:'/card/img/xmas/thumb/xmas_b06_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb07',n:'트리와 선물',img:'/card/img/xmas/xmas_b07.jpg',th:'/card/img/xmas/thumb/xmas_b07_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb08',n:'눈사람',img:'/card/img/xmas/xmas_b08.jpg',th:'/card/img/xmas/thumb/xmas_b08_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb09',n:'유리 장식',img:'/card/img/xmas/xmas_b09.jpg',th:'/card/img/xmas/thumb/xmas_b09_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb10',n:'장식 공',img:'/card/img/xmas/xmas_b10.jpg',th:'/card/img/xmas/thumb/xmas_b10_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb11',n:'남색 선물',img:'/card/img/xmas/xmas_b11.jpg',th:'/card/img/xmas/thumb/xmas_b11_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']},
+ {k:'pb12',n:'창가 촛불',img:'/card/img/xmas/xmas_b12.jpg',th:'/card/img/xmas/thumb/xmas_b12_t.jpg',bg:'#14213D',a:'#C8202F',e:['#1B2C47','#24365A','#14213D']}];
 ART=ART.concat(ARTI);
 function artImg(k){for(var i=0;i<ARTI.length;i++){if(ARTI[i].k===k)return ARTI[i]}return null}
 var artV2=art;
