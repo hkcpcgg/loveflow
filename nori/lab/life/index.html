@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1E4A76">
 <title>생활 디지털 연습방 · 식당 주문기 (시험판)</title>
-<!-- ★ 현재 버전 ▶ nori/lab/life/index.html · v0.5 시험판 · 261202 · 대표 지적 22:01(「뒤로 · 앞으로 · 다시 시작 단추가 늘 따라다녀야 · 비빔밥이 안 눌림 · 장바구니가 안 보임 · 주문하면 뜨는 말이 안 보임 · 더 헷갈림 · 짜임새 있게 스토리를 다시」) · 새로 짬: 이야기 아홉 단계(오늘 이야기 · 주문기 켜기 · 매장 포장 · 메뉴 갈래 · 메뉴 자세히 · 혼자 더 담기 · 장바구니 보기 · 상황 바뀜 고치기 · 결제 살펴보기 · 마침) · 단계마다 「알아 두기」 쪽 › 「해 보기」 쪽 · 아래 늘 「‹ 이전 · 처음부터 · 다음 ›」 · 다음은 언제나 눌림(그 단계를 마친 상태로 넘어감) · 주문기가 화면 대부분 · 안내는 주문기 아래 한 칸 · 손가락은 「어디를 누를까요?」를 누를 때만 · 두 번째 연습은 혼자서(알아 두기 · 안내 없이) · 말은 초안(GPT 이사 순화 요청 114번 다음) · 손님 화면 아님 · 실제 결제 · 주문 없음 · 이전 v0.4 -->
+<!-- ★ 현재 버전 ▶ nori/lab/life/index.html · v0.6 시험판 · 261202 · GPT 이사 115번 회신(22시 17분 대표 전달) 글자 그대로: 입구 · 오늘 이야기 · 단계마다 알아 두기 · 할 일 · 마친 뒤 · 마침 · 「혼자 더 담기」를 「메뉴 더 담기」로 · 친구가 더 오는 대신 음료를 더 마시겠다 › 나눠 마시기 · 「두 분이 같은 메뉴면 2로」 지움 · 결제 고르면 바로 마침 · 안내 칸에 「고른 것」 · 「주문하기」가 장바구니를 여는 연습 단추임을 주문기 아래에 적음 · 매장 포장을 잘못 골랐을 때 · 두 번째 연습 말은 아직 초안 · 이전 v0.5 · 대표 지적 22:01(「뒤로 · 앞으로 · 다시 시작 단추가 늘 따라다녀야 · 비빔밥이 안 눌림 · 장바구니가 안 보임 · 주문하면 뜨는 말이 안 보임 · 더 헷갈림 · 짜임새 있게 스토리를 다시」) · 새로 짬: 이야기 아홉 단계(오늘 이야기 · 주문기 켜기 · 매장 포장 · 메뉴 갈래 · 메뉴 자세히 · 혼자 더 담기 · 장바구니 보기 · 상황 바뀜 고치기 · 결제 살펴보기 · 마침) · 단계마다 「알아 두기」 쪽 › 「해 보기」 쪽 · 아래 늘 「‹ 이전 · 처음부터 · 다음 ›」 · 다음은 언제나 눌림(그 단계를 마친 상태로 넘어감) · 주문기가 화면 대부분 · 안내는 주문기 아래 한 칸 · 손가락은 「어디를 누를까요?」를 누를 때만 · 두 번째 연습은 혼자서(알아 두기 · 안내 없이) · 말은 초안(GPT 이사 순화 요청 114번 다음) · 손님 화면 아님 · 실제 결제 · 주문 없음 · 이전 v0.4 -->
 <style>
 :root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--ink:#1F2933;--sub:#4A525C;--line:#E2E6EC;--pale:#EEF2F7;--fs:1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -108,6 +108,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .say{flex:none;background:#fff;border-top:2px solid var(--gold);padding:7px 12px;max-height:30dvh;overflow:auto}
 .say .do{font-size:calc(17.5px*var(--fs));font-weight:800;color:var(--navy);line-height:1.45}
 .say .ok{font-size:calc(15.5px*var(--fs));font-weight:700;color:#fff;background:var(--navy);border-radius:9px;padding:7px 10px;margin-bottom:5px;line-height:1.45}
+.say .got{font-size:calc(13.5px*var(--fs));color:var(--sub);margin-top:4px}
 .say .fx{font-size:calc(15px*var(--fs));color:#7A2E2E;background:#FCEFEF;border-radius:9px;padding:6px 10px;margin-top:5px}
 .say .row{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
 .say .row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;min-height:36px;font-size:calc(13.5px*var(--fs));color:var(--navy)}
@@ -156,51 +157,51 @@ function count(){return K.cart.reduce(function(a,c){return a+c.q},0)}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 
 /* 이야기 · 오늘 주문할 것 */
-var ORDER1=['매장에서 먹기','비빔밥 1그릇 (맵게)','된장찌개 1그릇','음료 2잔'];
+var ORDER1=['매장에서 먹기','비빔밥 1그릇 · 맵게','된장찌개 1그릇','음료 2잔'];
 var ORDER1B=['매장에서 먹기','비빔밥 1그릇 (맵게)','김치전 1장','음료 2잔'];
 var CART1=[item('bib',1,'맵게'),item('doen',1),item('drink',2)];
 var CART1B=[item('bib',1,'맵게'),item('drink',2),item('kimchi',1)];
 
 /* 단계: know = 알아 두기 쪽 · steps = 해 보기 차례 · pre = 이 단계를 시작할 때 주문기 상태 · end = 이 단계를 마친 상태(다음 › 으로 건너뛸 때) */
 var ST=[
- {name:'연습방 입구',page:function(){return '<h1>생활 디지털 연습방</h1><p>식당에서 주문하고 싶어도 화면이 낯설어 망설여지셨나요?</p><p>이곳에서는 식당 주문기를 천천히 살펴보고, 고를 수 있는 것이 무엇인지 알아본 뒤 직접 주문해 봅니다.</p><p>실제 기기와 화면이 다를 수 있어요. 연습에서는 돈이 나가지 않고, 실제 주문도 들어가지 않습니다.</p><p>틀려도 괜찮아요. 아래 「‹ 이전」으로 언제든 돌아가 다시 볼 수 있어요.</p><button class="pick" id="p1"><span class="ic">🍽️</span><b>식당 주문기</b></button>'},bind:function(){$('#p1').onclick=next}},
- {name:'오늘 이야기',page:function(){return '<span class="tag">오늘 이야기</span><h1>친구와 둘이 식당에 왔어요</h1><p>점심을 먹으러 들어갔더니, 계산대 대신 주문기가 서 있어요. 주문기에서 직접 골라야 해요.</p><div class="card"><h2>오늘 주문할 것</h2><ul>'+ORDER1.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div><p>이 순서대로 하나씩 해 볼 거예요. 화면마다 먼저 「무엇을 고르는 곳인지」 알아보고, 그다음 직접 눌러 봐요.</p>'}},
- {name:'주문기 켜기',know:{h:'주문기는 기다리고 있어요',it:[['👆','화면 누르기','처음 주문기는 그림이나 「주문하기」 글씨만 보여요. 화면 아무 곳이나 누르면 주문이 시작돼요.'],['⏱️','오래 두면','한참 안 누르면 처음 화면으로 돌아가는 주문기도 있어요. 놀라지 마시고 다시 누르면 돼요.']]},
-  pre:{screen:'idle'},end:{screen:'where'},
-  steps:[{say:'주문기 화면을 눌러 주문을 시작해 보세요.',sel:'#idle',done:function(){return K.screen!=='idle'},ok:'주문이 시작됐어요. 첫 화면이 나왔어요.'}]},
- {name:'매장 · 포장',know:{h:'어디서 드실지 고르는 곳이에요',it:[['🪑','매장','가게 안 자리에 앉아서 드시는 거예요. 음식은 자리로 가져다주거나, 번호를 부르면 가지러 가요.'],['🛍️','포장','음식을 싸서 집이나 다른 곳으로 가져가시는 거예요.']],ft:'둘 중 하나만 골라요. 잘못 고르셔도 주문기 맨 위 오른쪽에서 다시 바꿀 수 있어요.'},
-  pre:{screen:'where'},end:{screen:'menu',where:'매장',tab:'식사'},
-  steps:[{say:'오늘은 친구와 가게에서 먹기로 했어요. 둘 중 어느 쪽을 고를까요?',sel:'[data-w="매장"]',done:function(){return K.where==='매장'},ok:'맞아요. 「매장」은 가게 안에서 드신다는 뜻이에요. 맨 위 오른쪽에 「매장」이라고 보여요.',
-   fix:function(){return K.where==='포장'?'「포장」은 음식을 싸서 가져가는 거예요. 오늘은 가게에서 드시니, 맨 위 오른쪽 「포장」을 눌러 다시 골라 보세요.':''}}]},
- {name:'메뉴 갈래',know:{h:'메뉴를 고르는 곳이에요',it:[['🗂️','갈래 (맨 위 줄)','추천 · 식사 · 음료 · 곁들임처럼 메뉴를 묶어 둔 이름이에요. 누르면 가운데 메뉴가 바뀌어요.'],['🍽️','메뉴 (가운데)','그림을 누르면 바로 담기지 않아요. 맵기와 수량을 정하는 화면이 먼저 나와요.'],['🧺','장바구니 (맨 아래 줄)','지금까지 고른 개수와 금액이 보여요. 아직 아무것도 안 골랐으면 0개예요.']],ft:'가게마다 이름은 달라도 생김새는 거의 같아요.'},
-  pre:{screen:'menu',where:'매장',tab:'식사'},end:{screen:'detail',where:'매장',tab:'식사',cur:'bib'},
-  steps:[{say:'음료는 어디에 있을까요? 맨 위 갈래에서 찾아 눌러 보세요.',sel:'[data-tab="음료"]',done:function(){return K.tab==='음료'},ok:'가운데 메뉴가 음료로 바뀌었어요. 갈래를 누르면 이렇게 메뉴가 바뀌어요.'},
-         {say:'이제 「식사」 갈래로 돌아가 비빔밥 그림을 눌러 보세요.',sel:function(){return K.tab==='식사'?$('[data-id="bib"]'):$('[data-tab="식사"]')},done:function(){return K.screen==='detail'&&K.cur==='bib'},ok:'비빔밥을 누르니 자세히 정하는 화면이 나왔어요. 아직 담긴 것은 아니에요.'}]},
- {name:'메뉴 자세히',know:{h:'메뉴를 자세히 정하는 곳이에요',it:[['🌶️','옵션','맵기처럼 둘 중 하나만 고르는 것, 곱빼기처럼 양을 늘리는 것이 있어요. 안 고르면 「보통」으로 담겨요.'],['🔢','수량','「+」는 하나 더, 「−」는 하나 덜이에요. 두 분이 같은 메뉴를 드시면 2로 올려요.'],['🧺','담기','다 정한 뒤 눌러야 장바구니에 들어가요. 누르기 전에는 아무것도 담기지 않아요. 「돌아가기」를 누르면 담지 않고 메뉴 화면으로 가요.']]},
-  pre:{screen:'detail',where:'매장',tab:'식사',cur:'bib'},end:{screen:'menu',where:'매장',tab:'식사',cart:[item('bib',1,'맵게')]},
-  steps:[{say:'오늘 비빔밥은 맵게 먹기로 했어요. 맵기를 골라 보세요.',sel:'[data-hot="맵게"]',done:function(){return K.opt&&K.opt.hot==='맵게'},ok:'「맵게」로 바뀌었어요. 보통과 맵게는 둘 중 하나만 골라져요.'},
-         {sel:'#pl',say:'두 분이 같은 메뉴를 드실 때는 수량을 늘려요. 「+」를 눌러 2로 늘려 보세요.',done:function(){return K.opt&&K.opt.q>=2},ok:'2그릇이 되었어요.'},
-         {sel:'#mi',say:'그런데 오늘 비빔밥은 한 그릇이에요. 「−」를 눌러 다시 1로 줄여 보세요.',done:function(){return K.opt&&K.opt.q===1},ok:'1그릇이 되었어요. 늘리고 줄이는 것은 몇 번을 해도 괜찮아요.'},
-         {sel:'#put',say:'다 정하셨으면 「담기」를 눌러 장바구니에 넣어 보세요.',done:function(){return qn('bib')>0},ok:'비빔밥이 담겼어요. 맨 아래 장바구니가 1개, 9,000원으로 바뀌었어요.'}]},
- {name:'혼자 더 담기',know:{h:'이번에는 혼자 해 봐요',it:[['🍲','된장찌개 1그릇','「식사」 갈래에 있어요. 누르고, 수량을 확인하고, 「담기」.'],['🥤','음료 2잔','「음료」 갈래에 있어요. 이번에는 수량을 2로 올리고 「담기」.']],ft:'다 담으면 맨 아래 장바구니가 4개가 돼요. 모르겠으면 「어디를 누를까요?」를 누르세요.'},
-  pre:{screen:'menu',where:'매장',tab:'식사',cart:[item('bib',1,'맵게')]},end:{screen:'menu',where:'매장',tab:'음료',cart:clone(CART1)},
-  steps:[{say:'된장찌개 1그릇과 음료 2잔을 담아 보세요.',sel:hintAdd,done:function(){return qn('doen')===1&&qn('drink')===2},ok:'모두 담았어요. 장바구니가 4개가 되었어요.',fix:addFix}]},
- {name:'장바구니 보기',know:{h:'장바구니는 아직 주문하기 전이에요',it:[['🧺','장바구니','고른 메뉴를 모아 둔 바구니예요. 아직 주문도 안 들어갔고, 돈도 나가지 않았어요.'],['📋','보는 법','줄마다 메뉴 이름 · 맵기 · 수량 · 금액이 보여요. 오늘 주문할 것과 하나씩 맞춰 봐요.'],['➕','메뉴 더 담기','빠진 것이 있으면 이 단추로 메뉴 화면에 돌아가요. 담아 둔 것은 그대로 있어요.']],ft:'맨 아래 빨간 「주문하기」를 누르면 장바구니가 열려요.'},
-  pre:{screen:'menu',where:'매장',tab:'음료',cart:clone(CART1)},end:{screen:'cart',where:'매장',cart:clone(CART1)},
-  steps:[{say:'맨 아래 빨간 「주문하기」를 눌러 장바구니를 열어 보세요.',sel:'#ordBtn',done:function(){return K.screen==='cart'},ok:'장바구니가 열렸어요. 비빔밥(맵게) 1 · 된장찌개 1 · 음료 2, 오늘 주문할 것과 같아요.'}]},
- {name:'상황 바뀜 고치기',know:{h:'장바구니에서 고치는 법',it:[['➕','+ · −','줄마다 수량을 하나씩 늘리고 줄여요. 금액도 함께 바뀌어요.'],['✖️','빼기','그 메뉴 한 줄을 통째로 빼요. 몇 개를 담았든 다 빠져요.'],['🗑️','전체 삭제','담은 것을 모두 지워요. 처음부터 다시 고를 때만 써요. 오늘은 누르지 않아요.']],ft:'「결제하기」를 누르기 전까지는 얼마든지 고칠 수 있어요. 이제 상황이 바뀌었다고 생각하고 고쳐 봐요.'},
-  pre:{screen:'cart',where:'매장',cart:clone(CART1)},end:{screen:'cart',where:'매장',cart:clone(CART1B)},
-  steps:[{say:'친구가 한 명 더 왔어요. 그 친구 음료도 시켜야 해요. 음료를 한 잔 늘려 보세요.',sel:function(){return $('[data-p="'+ci('drink')+'"]')},done:function(){return qn('drink')>=3},ok:'음료가 3잔이 되고, 금액도 2,000원 늘었어요.'},
-         {say:'그 친구는 음료를 안 마신대요. 다시 2잔으로 줄여 보세요.',sel:function(){return $('[data-m="'+ci('drink')+'"]')},done:function(){return qn('drink')===2},ok:'2잔으로 줄고, 금액도 돌아왔어요.'},
-         {say:'된장찌개 대신 김치전을 먹고 싶대요. 된장찌개를 장바구니에서 빼 보세요.',sel:function(){return $('[data-r="'+ci('doen')+'"]')},done:function(){return qn('doen')===0},ok:'된장찌개 줄이 통째로 없어졌어요.'},
-         {say:'김치전을 담아야 해요. 「메뉴 더 담기」를 눌러 메뉴 화면으로 가 보세요.',sel:'#more',done:function(){return K.screen!=='cart'},ok:'메뉴 화면으로 왔어요. 담아 둔 것은 그대로 있어요.'},
-         {say:'김치전은 밥이 아니라 곁들여 먹는 음식이에요. 어느 갈래에 있을까요? 찾아서 담아 보세요.',sel:function(){return K.screen==='detail'?$('#put'):(K.tab==='곁들임'?$('[data-id="kimchi"]'):$('[data-tab="곁들임"]'))},done:function(){return qn('kimchi')>0},ok:'김치전이 담겼어요.'},
-         {say:'「주문하기」를 눌러 장바구니를 다시 열고, 바뀐 주문과 맞는지 보세요.',sel:'#ordBtn',done:function(){return K.screen==='cart'},ok:'비빔밥(맵게) 1 · 음료 2 · 김치전 1. 바뀐 주문과 같아요.'}]},
- {name:'결제 살펴보기',know:{h:'돈을 내는 방법을 고르는 곳이에요',it:[['💳','카드','카드를 주문기에 꽂거나 대요.'],['📱','간편결제','휴대폰 결제 화면을 주문기에 비춰요.'],['🧾','카운터','주문만 넣고 돈은 계산대에서 내요.']],ft:'연습에서는 어느 것을 눌러도 돈이 나가지 않아요.'},
-  pre:{screen:'cart',where:'매장',cart:clone(CART1B)},end:{screen:'pay',where:'매장',cart:clone(CART1B),paid:'카드'},
-  steps:[{say:'장바구니 맨 아래 「결제하기」를 눌러 보세요.',sel:'#ordBtn',done:function(){return K.screen==='pay'},ok:'돈을 내는 방법을 고르는 화면이 나왔어요.'},
-         {say:'셋 중 아무거나 하나 눌러 보세요.',sel:'[data-pay="카드"]',done:function(){return !!K.paid},ok:'실제 주문기라면 여기서 돈을 내요. 연습은 여기까지예요.'}]},
- {name:'마침',page:function(){return '<span class="tag">연습 마침</span><h1>잘 익히셨어요.<br>다음에도 천천히 해 봐요.</h1><div class="card"><h2>오늘 익힌 것</h2><ul><li>매장 · 포장: 먹고 갈지, 싸 갈지</li><li>갈래: 누르면 메뉴가 바뀜</li><li>옵션: 맵기는 둘 중 하나</li><li>수량: 「+」 하나 더 · 「−」 하나 덜</li><li>담기: 눌러야 장바구니에 들어감</li><li>장바구니: 주문 전이라 고칠 수 있음</li><li>빼기: 그 메뉴를 통째로</li><li>결제: 카드 · 간편결제 · 카운터</li></ul></div>'+(/[?&]c=/.test(location.search)?'<p>실제 주문은 가게 화면에서 천천히 확인하며 해 보세요.</p>':'')+'<p>모르면 가게 분께 물어보셔도 돼요.</p><button class="big1" id="r2">두 번째 연습 · 혼자 해 보기</button>'},bind:function(){$('#r2').onclick=function(){solo()}}}
+ {name:'연습방 입구',page:function(){return '<h1>생활 디지털 연습방</h1><p>식당에서 주문하고 싶어도 화면이 낯설어 망설여지셨나요?</p><p>여기서는 식당 주문기 화면을 천천히 살펴봅니다.<br>무엇을 고를 수 있는지 먼저 알아보고, 직접 눌러 보며 익혀요.</p><p>실제 주문기와 화면이 다를 수 있어요.<br>연습에서는 돈이 나가지 않고, 실제 주문도 들어가지 않습니다.</p><p>잘못 눌러도 괜찮아요. 이전으로 돌아가 다시 해 볼 수 있어요.</p><button class="pick" id="p1"><span class="ic">🍽️</span><b>식당 주문기 연습</b></button>'},bind:function(){$('#p1').onclick=next}},
+ {name:'오늘 이야기',page:function(){return '<span class="tag">오늘 이야기</span><h1>친구와 둘이 식당에 왔어요.</h1><p>점심을 먹으려고 보니 계산대 대신 주문기가 서 있어요.</p><p>오늘은 주문기에서 직접 골라 보기로 했어요.</p><div class="card"><h2>오늘 주문할 것</h2><ul>'+ORDER1.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div><p>먼저 무엇을 고를 수 있는지 알아보고,<br>그다음 하나씩 눌러 봐요.</p>'}},
+ {name:'주문기 켜기',know:{h:'주문기는 기다리고 있어요',it:[['👆','','처음에는 그림이나 「주문하기」 글씨가 보여요.<br>화면을 누르면 주문이 시작돼요.'],['⏱️','','한참 동안 누르지 않으면 처음 화면으로 돌아가는 주문기도 있어요.<br>처음 화면이 나와도 놀라지 마세요. 다시 시작하면 됩니다.']]},
+  pre:{screen:'idle'},
+  steps:[{say:'주문기 화면을 눌러 주문을 시작해 보세요.',sel:'#idle',done:function(){return K.screen!=='idle'},ok:'주문이 시작됐어요.<br>이제 첫 화면에서 무엇을 고를지 살펴봐요.'}]},
+ {name:'매장 · 포장',know:{h:'어디서 드실지 고르는 곳이에요',it:[['🪑🛍️','','「매장」은 가게 안에서 드시는 거예요.<br>「포장」은 음식을 싸서 가져가는 거예요.'],['🔁','','둘 중 하나를 골라요.<br>잘못 골라도 주문기 위쪽에서 바꿀 수 있어요.']]},
+  pre:{screen:'where'},
+  steps:[{say:'오늘은 친구와 가게에서 먹기로 했어요.<br>「매장」과 「포장」 중 무엇을 고를까요?',sel:'[data-w="매장"]',done:function(){return K.where==='매장'},ok:'「매장」을 고르셨어요.<br>가게 안에서 드신다는 뜻이에요.<br>주문기 위쪽에도 「매장」이라고 보여요.',
+   fix:function(){return K.where==='포장'?'「포장」은 음식을 싸서 가져가는 거예요. 오늘은 가게에서 드시니, 주문기 위쪽 「포장」을 눌러 다시 골라 보세요.':''}}]},
+ {name:'메뉴 갈래',know:{h:'메뉴를 고르는 곳이에요',it:[['🗂️','','화면 위쪽에는 「추천 · 식사 · 음료 · 곁들임」처럼 메뉴를 나누어 놓은 이름이 있어요.<br>누르면 가운데 메뉴가 바뀝니다.'],['🍽️','','가운데 메뉴 그림을 누르면 바로 담기지 않을 수 있어요.<br>맵기나 수량을 정하는 화면이 먼저 나올 수 있습니다.'],['🧺','','화면 아래 「장바구니」에는 지금까지 담은 메뉴와 금액이 보여요.<br>아직 담은 것이 없으면 0개로 보여요.']]},
+  pre:{screen:'menu',where:'매장',tab:'식사'},
+  steps:[{say:'음료는 어느 갈래에 있을까요?<br>위쪽에서 「음료」를 찾아 눌러 보세요.',sel:'[data-tab="음료"]',done:function(){return K.tab==='음료'},ok:'가운데 메뉴가 음료로 바뀌었어요.<br>위쪽 갈래를 누르면 가운데 메뉴가 바뀝니다.'},
+         {say:'이제 「식사」를 눌러 비빔밥 그림을 찾아 눌러 보세요.',sel:function(){return K.tab==='식사'?$('[data-id="bib"]'):$('[data-tab="식사"]')},done:function(){return K.screen==='detail'&&K.cur==='bib'},ok:'비빔밥을 누르니 자세히 정하는 화면이 나왔어요.<br>아직 장바구니에 담긴 것은 아니에요.'}]},
+ {name:'메뉴 자세히',know:{h:'메뉴를 자세히 정하는 곳이에요',it:[['🌶️','','「옵션」은 맵기나 양처럼 메뉴를 조금 다르게 정하는 거예요.<br>고르지 않으면 보통으로 담기는 메뉴도 있어요.'],['🔢','','「+」는 하나 더, 「−」는 하나 덜이에요.<br>수량을 바꾸면 화면에 보이는 숫자도 바뀝니다.'],['🧺','','「담기」를 눌러야 장바구니에 들어가요.<br>「돌아가기」를 누르면 담지 않고 메뉴 화면으로 돌아갑니다.']]},
+  pre:{screen:'detail',where:'매장',tab:'식사',cur:'bib'},
+  steps:[{say:'오늘 비빔밥은 맵게 먹기로 했어요.<br>「맵게」를 골라 보세요.',sel:'[data-hot="맵게"]',done:function(){return K.opt&&K.opt.hot==='맵게'},ok:'「맵게」가 골라졌어요.<br>보통과 맵게는 둘 중 하나만 고를 수 있어요.'},
+         {sel:'#pl',say:'이번에는 수량을 바꿔 볼게요.<br>「+」를 눌러 2그릇으로 늘려 보세요.',done:function(){return K.opt&&K.opt.q>=2},ok:'2그릇이 되었어요.<br>「+」를 누르면 하나씩 늘어납니다.'},
+         {sel:'#mi',say:'오늘 비빔밥은 한 그릇이면 돼요.<br>「−」를 눌러 다시 1그릇으로 줄여 보세요.',done:function(){return K.opt&&K.opt.q===1},ok:'1그릇이 되었어요.<br>「−」를 누르면 하나씩 줄어듭니다.<br>수량은 필요한 만큼 늘리고 줄일 수 있어요.'},
+         {sel:'#put',say:'맵기와 수량을 정했어요.<br>「담기」를 눌러 장바구니에 넣어 보세요.',done:function(){return qn('bib')>0},ok:'비빔밥이 담겼어요.<br>아래 장바구니에 1개, 9,000원으로 보여요.'}]},
+ {name:'메뉴 더 담기',know:{h:'이번에는 직접 골라 담아 봐요',it:[['🍲','','된장찌개는 「식사」에서 찾아요.<br>메뉴를 누르고 수량을 확인한 뒤 「담기」를 누릅니다.'],['🥤','','음료는 「음료」에서 찾아요.<br>두 잔을 담으려면 수량을 2로 바꾼 뒤 「담기」를 누릅니다.'],['🧺','','다 담으면 장바구니에 메뉴가 모두 4개 보여요.']]},
+  pre:{screen:'menu',where:'매장',tab:'식사',cart:[item('bib',1,'맵게')]},
+  steps:[{say:'된장찌개 1그릇과 음료 2잔을 담아 보세요.',sel:hintAdd,done:function(){return qn('doen')===1&&qn('drink')===2},ok:'모두 담았어요.<br>비빔밥 1개, 된장찌개 1개, 음료 2개.<br>장바구니에 모두 4개가 보여요.',fix:addFix}]},
+ {name:'장바구니 보기',know:{h:'장바구니는 주문하기 전이에요',it:[['🧺','','장바구니에는 지금까지 고른 메뉴가 모여 있어요.<br>아직 주문이 들어가지 않았고, 돈도 나가지 않았어요.'],['📋','','줄마다 메뉴 이름, 맵기, 수량, 금액을 살펴볼 수 있어요.<br>오늘 주문할 것과 하나씩 맞춰 봐요.'],['➕','','빠진 메뉴가 있으면 「메뉴 더 담기」를 눌러 돌아갈 수 있어요.<br>담아 둔 메뉴는 그대로 남아 있어요.']]},
+  pre:{screen:'menu',where:'매장',tab:'음료',cart:clone(CART1)},
+  steps:[{say:'화면 아래 「주문하기」를 눌러 장바구니를 열어 보세요.',sel:'#ordBtn',done:function(){return K.screen==='cart'},ok:'장바구니가 열렸어요.<br>비빔밥(맵게) 1개, 된장찌개 1개, 음료 2개.<br>오늘 주문할 것과 같은지 살펴봐요.'}]},
+ {name:'상황 바뀜 고치기',know:{h:'장바구니에서 고치는 법',it:[['🔢','','「+」는 그 메뉴를 하나 더 담아요.<br>「−」는 그 메뉴를 하나 줄여요.<br>수량과 금액이 함께 바뀝니다.'],['✖️','','「빼기」는 그 메뉴 한 줄을 통째로 없애요.'],['🗑️','','「전체 삭제」는 장바구니에 담은 것을 모두 지워요.<br>처음부터 다시 고를 때만 사용해요.']],ft:'「결제하기」 전에는 메뉴를 다시 고칠 수 있어요.'},
+  pre:{screen:'cart',where:'매장',cart:clone(CART1)},
+  steps:[{say:'친구가 음료를 한 잔 더 마시겠대요.<br>음료 수량을 3잔으로 늘려 보세요.',sel:function(){return $('[data-p="'+ci('drink')+'"]')},done:function(){return qn('drink')>=3},ok:'음료가 3잔이 되었어요.<br>금액도 2,000원 늘었어요.'},
+         {say:'아, 친구가 음료를 나눠 마신대요.<br>음료를 다시 2잔으로 줄여 보세요.',sel:function(){return $('[data-m="'+ci('drink')+'"]')},done:function(){return qn('drink')===2},ok:'음료가 2잔으로 돌아왔어요.<br>금액도 다시 줄었어요.'},
+         {say:'친구가 된장찌개 대신 김치전을 먹고 싶대요.<br>된장찌개 옆 「빼기」를 눌러 보세요.',sel:function(){return $('[data-r="'+ci('doen')+'"]')},done:function(){return qn('doen')===0},ok:'된장찌개 한 줄이 없어졌어요.<br>「빼기」는 그 메뉴를 통째로 없애는 기능이에요.'},
+         {say:'이제 김치전을 담아야 해요.<br>「메뉴 더 담기」를 눌러 메뉴 화면으로 돌아가 보세요.',sel:'#more',done:function(){return K.screen!=='cart'},ok:'메뉴 화면으로 돌아왔어요.<br>장바구니에 담아 둔 비빔밥과 음료는 그대로 있어요.'},
+         {say:'김치전은 밥이나 찌개가 아니라 곁들여 먹는 음식이에요.<br>어느 갈래에 있을까요? 찾아서 담아 보세요.',sel:function(){return K.screen==='detail'?$('#put'):(K.tab==='곁들임'?$('[data-id="kimchi"]'):$('[data-tab="곁들임"]'))},done:function(){return qn('kimchi')>0},ok:'김치전이 담겼어요.<br>장바구니에서 바뀐 메뉴를 확인할 수 있어요.'},
+         {say:'「주문하기」를 눌러 장바구니를 다시 열고,<br>바뀐 주문과 맞는지 살펴봐요.',sel:'#ordBtn',done:function(){return K.screen==='cart'},ok:'비빔밥(맵게) 1개, 음료 2개, 김치전 1개.<br>바뀐 주문과 같아요.'}]},
+ {name:'결제 살펴보기',know:{h:'돈을 내는 방법을 살펴봐요',it:[['💳','','「카드」는 카드를 꽂거나 대는 방법이에요.'],['📱','','「간편결제」는 휴대폰으로 결제하는 방법이에요.'],['🧾','','「카운터」는 주문한 뒤 계산대에서 돈을 내는 방법이에요.']],ft:'실제 주문기에서는 가게마다 결제 방법이 다를 수 있어요.<br>연습에서는 어떤 것을 눌러도 돈이 나가지 않고 주문도 들어가지 않아요.'},
+  pre:{screen:'cart',where:'매장',cart:clone(CART1B)},
+  steps:[{say:'장바구니 아래 「결제하기」를 눌러 보세요.',sel:'#ordBtn',done:function(){return K.screen==='pay'},ok:'돈을 내는 방법을 고르는 화면이 나왔어요.'},
+         {say:'카드, 간편결제, 카운터 중 하나를 눌러 살펴보세요.',sel:'[data-pay="카드"]',done:function(){return !!K.paid},ok:'실제 주문기라면 이 다음에 결제가 진행돼요.<br>연습은 여기까지예요. 돈은 나가지 않았어요.',after:function(){setTimeout(function(){if(P.i===9&&P.round===1)next()},2600)}}]},
+ {name:'마침',page:function(){return '<span class="tag">연습 마침</span><h1>연습을 마쳤어요</h1><p>잘 익히셨어요. 다음에도 천천히 해 봐요.</p><div class="card"><h2>오늘 익힌 것</h2><ul><li>매장 · 포장: 가게에서 먹을지, 싸 갈지</li><li>메뉴 갈래: 누르면 가운데 메뉴가 바뀜</li><li>옵션: 맵기나 양을 정함</li><li>수량: 「+」 하나 더 · 「−」 하나 덜</li><li>담기: 눌러야 장바구니에 들어감</li><li>장바구니: 주문하기 전에 메뉴를 살펴보고 고침</li><li>빼기: 그 메뉴 한 줄을 통째로 없앰</li><li>결제: 돈을 내는 방법을 고름</li></ul></div>'+(/[?&]c=/.test(location.search)?'<p>실제 주문은 가게 화면에서 천천히 확인하며 해 보세요.</p>':'')+'<p>모르는 것이 있으면 가게 직원에게 물어보셔도 괜찮아요.</p><button class="big1" id="r2">두 번째 연습 · 혼자 해 보기</button>'},bind:function(){$('#r2').onclick=function(){solo()}}}
 ];
 function hintAdd(){if(qn('doen')<1){if(K.screen==='detail'&&K.cur==='doen')return $('#put');return K.tab==='식사'?$('[data-id="doen"]'):$('[data-tab="식사"]')}
   if(qn('drink')<2){if(K.screen==='detail'&&K.cur==='drink')return (K.opt.q+qn('drink')<2)?$('#pl'):$('#put');return K.tab==='음료'?$('[data-id="drink"]'):$('[data-tab="음료"]')}return null}
@@ -235,13 +236,14 @@ function head(){var s=ST[P.i];$('#ttl').textContent=P.i===0?'생활 디지털 �
   $('#next').textContent=P.ph==='know'?'해 보기 ›':'다음 ›';$('#next').classList.toggle('ready',P.round===1&&P.ph==='do'&&stageDone())}
 function render(){head();var s=ST[P.i],m=$('#mid');
   if(P.ph==='page'||P.ph==='solo-end'){m.innerHTML='<div class="page">'+(P.ph==='solo-end'?soloEndPage():s.page())+'</div>';if(P.ph==='page'&&s.bind)s.bind();if(P.ph==='solo-end')$('#r3').onclick=function(){P.round=1;enter(0)};point(null);return}
-  if(P.ph==='know'){var K2=s.know;m.innerHTML='<div class="page"><span class="tag">알아 두기</span><h1>'+K2.h+'</h1>'+K2.it.map(function(x){return '<div class="it"><div class="ic">'+x[0]+'</div><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+(K2.ft?'<div class="ft">'+K2.ft+'</div>':'')+'<button class="big1" id="kGo">알겠어요 · 해 보기</button></div>';$('#kGo').onclick=next;point(null);speak(K2.h+'. '+K2.it.map(function(x){return x[1]+'. '+x[2]}).join(' '));return}
+  if(P.ph==='know'){var K2=s.know;m.innerHTML='<div class="page"><span class="tag">알아 두기</span><h1>'+K2.h+'</h1>'+K2.it.map(function(x){return '<div class="it"><div class="ic">'+x[0]+'</div><div>'+(x[1]?'<b>'+x[1]+'</b>':'')+'<span>'+x[2]+'</span></div></div>'}).join('')+(K2.ft?'<div class="ft">'+K2.ft+'</div>':'')+'<button class="big1" id="kGo">알겠어요 · 이제 직접 해 봐요</button></div>';$('#kGo').onclick=next;point(null);speak((K2.h+'. '+K2.it.map(function(x){return x[2]}).join(' ')+' '+(K2.ft||'')).replace(/<br>/g,' '));return}
   m.innerHTML='<div class="dev"><div class="kio" id="kio"></div></div><div class="say" id="say"></div>';kio();say()}
 function say(){var s=ST[P.i],st=s.steps&&s.steps[P.k],fx='';
   if(P.round===2){fx=soloFix();$('#say').innerHTML=(P.ok?'<div class="ok">'+P.ok+'</div>':'')+'<div class="do">'+(K.screen==='pay'&&K.paid?'연습을 다 하셨어요. 「다음 ›」을 눌러 마쳐요.':'오늘 주문할 것: '+SOLO.lines.join(' · '))+'</div>'+(fx?'<div class="fx">'+fx+'</div>':'')+tools(false);bindTools();head();return}
   if(st&&st.fix)fx=st.fix();
   var d=st?st.say:'이 단계를 마치셨어요. 「다음 ›」을 눌러 넘어가요.';
-  $('#say').innerHTML=(P.ok?'<div class="ok">'+P.ok+'</div>':'')+'<div class="do">'+d+'</div>'+(fx?'<div class="fx">'+fx+'</div>':'')+tools(!!st);bindTools();head();speak((P.ok?P.ok+' ':'')+d)}
+  $('#say').innerHTML=(P.ok?'<div class="ok">'+P.ok+'</div>':'')+'<div class="do">'+d+'</div>'+(fx?'<div class="fx">'+fx+'</div>':'')+'<div class="got">고른 것 · '+got()+'</div>'+tools(!!st);bindTools();head();speak(((P.ok?P.ok+' ':'')+d).replace(/<br>/g,' '))}
+function got(){var a=[];if(K.where)a.push(K.where);K.cart.forEach(function(c){a.push(c.n+(ALL[c.id].opt&&c.hot!=='보통'?'('+c.hot+')':'')+(c.big?' 곱빼기':'')+' '+c.q+'개')});return a.length?a.join(' · '):'아직 없어요'}
 function tools(h){return h?'<div class="row"><button id="where">어디를 누를까요?</button></div>':''}
 function bindTools(){var w=$('#where');if(w)w.onclick=function(){P.nudge=true;var st=ST[P.i].steps[P.k];var e=typeof st.sel==='function'?st.sel():$(st.sel);point(e)};
 }
@@ -258,7 +260,7 @@ addEventListener('resize',place);document.addEventListener('scroll',function(){p
 /* 누를 때마다: 지금 차례를 마쳤는지 */
 function after(){if(P.round===2){render();return}var s=ST[P.i];if(!s.steps){render();return}var was=P.k,okm='';
   while(P.k<s.steps.length&&s.steps[P.k].done()){okm=s.steps[P.k].ok;P.k++}
-  if(P.k>was){P.ok=okm;P.nudge=false}else{P.ok=''}
+  if(P.k>was){P.ok=okm;P.nudge=false;var L=s.steps[P.k-1];if(L.after)L.after()}else{P.ok=''}
   kio();say();if(P.nudge&&!stageDone()){var st=s.steps[P.k];point(typeof st.sel==='function'?st.sel():$(st.sel))}else point(null)}
 
 /* 주문기 */
@@ -269,8 +271,8 @@ function kio(){var k=$('#kio');if(!k)return;var hdr='<div class="kh"><b>견본 �
   else if(K.screen==='menu'){foot=true;body='<div class="tabs" id="tabs">'+Object.keys(MENU).map(function(t){return '<button data-tab="'+t+'" class="'+(K.tab===t?'on':'')+'">'+t+'</button>'}).join('')+'</div><div class="grid">'+MENU[K.tab].map(function(x){return '<button class="mi" data-id="'+x.id+'"><span class="ic">'+x.ic+'</span><b>'+x.n+'</b><small>견본 '+won(x.p)+'</small></button>'}).join('')+'</div>'}
   else if(K.screen==='detail'){foot=false;var x=ALL[K.cur],o=K.opt;body='<div class="q"><div class="hd"><span class="ic">'+x.ic+'</span><div><b>'+x.n+'</b><small>견본 '+won(x.p)+'</small></div></div>'+(x.opt?'<div class="sec"><h4>옵션 · 맵기</h4><div class="opts"><button data-hot="보통" class="'+(o.hot==='보통'?'on':'')+'">보통</button><button data-hot="맵게" class="'+(o.hot==='맵게'?'on':'')+'">맵게</button><button data-big="1" class="'+(o.big?'on':'')+'">곱빼기 +1,000원</button></div></div>':'')+'<div class="sec"><h4>수량</h4><div class="qty"><button id="mi">−</button><span>'+o.q+'</span><button id="pl">+</button></div></div><div class="dbtn"><button class="bk" id="bk">돌아가기</button><button class="put" id="put">담기</button></div></div>'}
   else if(K.screen==='cart'){foot=true;body='<div class="cart"><div class="tabs" style="position:static"><button class="on">장바구니</button></div>'+(K.cart.length?K.cart.map(function(c,i){return '<div class="row"><div><b>'+c.ic+' '+c.n+(c.big?' 곱빼기':'')+'</b><small>'+(ALL[c.id].opt?c.hot+' · ':'')+'견본 '+won(c.p*c.q)+'</small></div><div class="mini"><button data-m="'+i+'">−</button><b>'+c.q+'</b><button data-p="'+i+'">+</button></div><button class="rm" data-r="'+i+'">빼기</button></div>'}).join(''):'<div class="empty">담은 메뉴가 없어요.</div>')+'<button class="more" id="more">메뉴 더 담기</button></div>'}
-  else if(K.screen==='pay'){body='<div class="pay"><h3>결제 방법을 골라 주세요</h3><div class="opts"><button data-pay="카드" class="'+(K.paid==='카드'?'on':'')+'">💳<br>카드</button><button data-pay="간편결제" class="'+(K.paid==='간편결제'?'on':'')+'">📱<br>간편결제</button><button data-pay="카운터" class="'+(K.paid==='카운터'?'on':'')+'">🧾<br>카운터</button></div>'+(K.paid?'<div class="exp">연습에서는 결제하지 않아요. 실제 주문기라면 여기서 「'+K.paid+'」로 돈을 내요.</div>':'')+'<div class="exp">합계 견본 '+won(total())+'</div></div>'}
-  k.innerHTML=hdr+'<div class="kb">'+body+'</div>'+(foot?'<div class="kf"><div class="sum">장바구니 '+count()+'개<b>'+won(total())+'</b></div><button class="kbtn del" id="delAll">전체 삭제</button><button class="kbtn ord" id="ordBtn">'+(K.screen==='cart'?'결제하기':'주문하기')+'</button></div>':'');
+  else if(K.screen==='pay'){body='<div class="pay"><h3>결제 방법을 골라 주세요</h3><div class="opts"><button data-pay="카드" class="'+(K.paid==='카드'?'on':'')+'">💳<br>카드</button><button data-pay="간편결제" class="'+(K.paid==='간편결제'?'on':'')+'">📱<br>간편결제</button><button data-pay="카운터" class="'+(K.paid==='카운터'?'on':'')+'">🧾<br>카운터</button></div>'+'<div class="exp">합계 견본 '+won(total())+'</div></div>'}
+  k.innerHTML=hdr+'<div class="kb">'+body+'</div>'+(foot?'<div class="kf"><div class="sum">장바구니 '+count()+'개<b>'+won(total())+'</b>'+(K.screen==='menu'?'<small style="display:block;font-size:12px;color:#5A6470">「주문하기」를 누르면 장바구니가 열려요 (연습)</small>':'')+'</div><button class="kbtn del" id="delAll">전체 삭제</button><button class="kbtn ord" id="ordBtn">'+(K.screen==='cart'?'결제하기':'주문하기')+'</button></div>':'');
   bindK()}
 function bindK(){var on=function(s,f){$$(s).forEach(function(b){b.onclick=function(){f(b);after()}})};
   on('#idle',function(){K.screen='where'});
@@ -306,7 +308,7 @@ function soloOk(){return K.where===SOLO.want.where&&qn('doen')===1&&K.cart.filte
 function soloNext(){if(K.screen==='pay'&&K.paid){P.ph='solo-end';render();return}
   $('#mpopIn').innerHTML='<h3>아직 주문 중이에요</h3><p>장바구니를 열어 오늘 주문할 것과 맞춰 보고, 「결제하기」에서 결제 방법을 하나 눌러 보세요.</p><button class="big1" id="hc">계속하기</button>';$('#mpop').classList.add('on');place();$('#hc').onclick=hidePop}
 function soloEndPage(){var ok=soloOk();return '<span class="tag">두 번째 연습 마침</span><h1>'+(ok?'혼자서 끝까지 하셨어요.':'끝까지 해 보셨어요.')+'</h1>'+(ok?'<p>포장 · 곱빼기 · 수량까지 오늘 주문할 것과 꼭 맞아요.</p>':'<p>오늘 주문할 것과 조금 달랐어요. 다시 해 보면 더 쉬워져요.</p>')+'<p>실제 주문기도 이와 거의 같아요. 모르면 가게 분께 물어보셔도 돼요.</p><button class="big1" id="r3">처음부터 다시 보기</button>'}
-var _after=after;after=function(){if(P.round===2){kio();say();if(K.screen==='pay'&&K.paid){$('#next').classList.add('ready')}return}_after()};
+var _after=after;after=function(){if(P.round===2){kio();say();if(K.screen==='pay'&&K.paid){setTimeout(function(){if(P.round===2&&K.paid){P.ph='solo-end';render()}},1500)}return}_after()};
 
 enter(0);
 })();
