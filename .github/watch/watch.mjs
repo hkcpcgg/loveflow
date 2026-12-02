@@ -1,4 +1,5 @@
-// 사랑흐름 · 일곱 상품 점검 (watch.mjs) · v1 · 261203 · 총괄 · 대표 OK 12월 3일 02:59 (보고서 261202_2355 해결 4번)
+// 사랑흐름 · 일곱 상품 점검 (watch.mjs) · v2 · 261203 08:40 · ★결제 길: 손님이 고를 수 있는 구성마다 결제 서버 값이 있는지(값 0원 = 결제 막힘 · 대표님 명함 O-0006 「명함 + 모바일 홈 + 쇼룸」이 결제로 안 넘어감) · 결제 막힘 안내 문구가 화면에 있는지
+// (이전) v1 · 261203 · 총괄 · 대표 OK 12월 3일 02:59 (보고서 261202_2355 해결 4번)
 // 올릴 때마다 · 매일 아침 일곱 상품 화면을 휴대폰 · 카톡 화면으로 열어
 //   [어긋남] 이미 정한 원칙(반영 · 값 · 이름 · 아래 ⌂ · 늘 새 화면)과 다른 곳
 //   [고장]   열리지 않음 · 깨진 링크 · 화면 오류 · 느림
@@ -29,6 +30,8 @@ const NAMES = [
 ];
 const OURS = /^https:\/\/(www\.)?(loveflow\.ai\.kr|uriyagi\.kr)\//;
 
+const PAY = 'https://script.google.com/macros/s/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip_UurBfQ-53bxgq2T63dSre6YO9j4hxBZM1A/exec';
+const SELL = { card: '마음 카드', poster: '디지털 전단지', bcard: '유료 명함', bhome: '유료 명함 + 모바일 홈페이지', bshow: '유료 명함 + 모바일 홈페이지 + 쇼룸' };
 const pages = CONF.pages.filter(p => SCOPE === 'all' || (p.repo === SCOPE));
 const out = { bad: [], broken: [], wait: [], ok: [], info: [] };
 const add = (k, p, msg) => out[k].push(`${p.p} · ${p.name} — ${msg}`);
@@ -133,6 +136,7 @@ async function checkPage(browser, p, linkSet) {
     return { txt, links, dock, h: document.documentElement.scrollHeight, ih: innerHeight, fresh: !!window.LF_FRESH };
   });
 
+  if (/결제를 받지 못합니다|다시 결제해 주세요/.test(d.txt)) { add('broken', p, '★결제 막힘 안내 문구가 화면에 보임'); }
   if (!p.nofresh && !d.fresh) { add('bad', p, '늘 새 화면 장치가 안 붙음'); }
   for (const [re, why] of NAMES) { if (re.test(d.txt)) { add('bad', p, `이름 · ${why}`); } }
   if (p.kind === 'landing') {
@@ -204,6 +208,22 @@ async function checkLinks(browser, linkSet) {
   return list.length;
 }
 
+// ★v2 결제 길 — 결제 서버 값표(실서버)
+let PRICES = null;
+if (!LOCAL) {
+  try {
+    const r = await fetch(PAY + '?action=tossConfirm&op=price', { redirect: 'follow' });
+    const t = await r.text(); const m = t.match(/\{[\s\S]*\}/); PRICES = m ? JSON.parse(m[0]) : null;
+  } catch (e) { PRICES = null; }
+} else if (process.env.LOCAL_PRICES) { PRICES = JSON.parse(process.env.LOCAL_PRICES); }
+if (PRICES === null) { out.broken.push('결제 서버 값표를 읽지 못함(결제 서버가 안 열림) · 모든 결제가 막혔을 수 있음'); }
+for (const p of pages) {
+  for (const it of (p.sells || [])) {
+    if (PRICES && !(Number(PRICES[it]) > 0)) { add('broken', p, `★결제 막힘 · 「${SELL[it] || it}」을 고를 수 있는데 결제 서버 값이 0원 · 고르면 결제로 안 넘어감`); }
+    else if (PRICES) { out.ok.push(`${p.p} · ${p.name} 결제 길 「${SELL[it] || it}」 ${Number(PRICES[it]).toLocaleString('ko-KR')}원`); }
+  }
+}
+
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
 const links = new Set();
 for (const p of pages) { await checkPage(browser, p, links); }
@@ -220,7 +240,7 @@ L.push('');
 L.push(`## 1. 어긋남 (정한 원칙과 다름) · ${out.bad.length}건`);
 out.bad.forEach((x, k) => L.push(`${k + 1}. ${x}`)); if (!out.bad.length) { L.push('없음'); }
 L.push('');
-L.push(`## 2. 고장 · ${out.broken.length}건`);
+L.push(`## 2. 고장 · 결제 막힘 · ${out.broken.length}건`);
 out.broken.forEach((x, k) => L.push(`${k + 1}. ${x}`)); if (!out.broken.length) { L.push('없음'); }
 L.push('');
 L.push(`## 3. 대표님 결정 기다림 (사실만 · 보고서 261202_2355 8장) · ${out.wait.length}건`);
