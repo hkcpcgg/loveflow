@@ -3,6 +3,7 @@
    쓰는 법: <script src="/card/howto.js?v=1"></script> 뒤 LFHowto.open()
      · 영상: /card/video/howto.mp4 (720×1280 · 62초 · 소리 없음) · 첫 그림 /card/video/howto.jpg
      · SHORTS: 대표님 유튜브 쇼츠 주소가 오면 적음 · 비어 있으면 「유튜브로 보기」 단추를 보이지 않음(안 되는 것은 보이지 않게)
+     · 「퍼가기」는 /card/howto/#share(링크 · 홈페이지 붙임 코드 · 한 줄 코드)
      · gtag 있으면 howto_open · howto_end 이름표(어디서 열었는지 from)
    © 2026 사랑흐름 · LFRI™ */
 (function () {
@@ -27,7 +28,7 @@
       + '<video src="' + V + '" poster="' + P + '" controls playsinline muted autoplay preload="metadata"></video>'
       + '<div class="b">' + (goHref ? '<a class="go" href="' + goHref + '">카드 만들기</a>' : '')
       + (SHORTS ? '<a class="yt" href="' + SHORTS + '" target="_blank" rel="noopener">유튜브로 보기</a>' : '')
-      + '<button type="button" class="x">닫기</button></div>';
+      + '<a class="yt" href="/card/howto/#share">퍼가기</a><button type="button" class="x">닫기</button></div>';
     document.body.appendChild(w);
     var v = w.querySelector('video');
     v.addEventListener('ended', function () { tag('howto_end', from); });
