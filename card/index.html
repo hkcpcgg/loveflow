@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.18 · 261203 · [급 · 총괄] 카드 서버를 부를 때 카드 번호를 「cid」로(구글 앞단이 「c=영문」을 막아 받는 카드가 「카드를 불러오지 못했어요」) · 마음 카드 서버 17 과 짝(17 을 붙인 뒤에 올림). [무손] 그 밖 v3.17 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.19 · 261203 · [대표 13시 25분 「서명했으면 카드가 완성된 것 · 보내기 단추가 있어야」] 만드신 분 기기(고침열쇠)로 연 결제 끝난 카드에 「카드가 완성됐어요 · 카카오톡 · 문자 · 링크 복사 · 다른 기기로 옮기기」(공통 부품 lf/done.js) · 받는 분에게는 안 보임 · window.LF_SHARE(떠 있는 공유 단추가 이 카드를 보내게 · frame.js 고리는 총괄 몫). [무손] 그 밖 v3.18 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.18 · 261203 · [급 · 총괄] 카드 서버를 부를 때 카드 번호를 「cid」로(구글 앞단이 「c=영문」을 막아 받는 카드가 「카드를 불러오지 못했어요」) · 마음 카드 서버 17 과 짝(17 을 붙인 뒤에 올림). [무손] 그 밖 v3.17 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.17 · 261202 · [대표 18시 14분 견본에서 「카드 만들기 세 군데 · 빨간 것만 · 이름은 까만 글씨로」 · 실제 카드는 견본과 같게] 서명 글씨 색 빨강 › 먹색(#2b211c) · 카드 안 바닥 「카드 만들기」 글자 링크 뺌 → 카드 아래 빨간 「💌 카드 만들기」 하나(견본과 같은 꼴 · ?from=recv). [무손] 그 밖 v3.16 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.16 · 261202 · [대표 12월 2일 11시 52분 「카드 한국어만 · 언어 선택 줄 자체를 없애」] 받는 카드 맨 위 「한국어 | English」 줄을 감춤(코드는 둠 · 늘 한국어). [무손] 그 밖 v3.15 전부. -->
 <!-- (이전) card/index.html · v3.15 · 261202 · [대표 12월 2일 11시 38분 「메인 안내 창처럼 컬러 통일 · 구현 안 되면 사기」] 카드 아래 단추 card/icons.js v2(메인 안내 창과 같은 네모 칸 · 예약하기 초록 · 「오시는 길」 › 「내비게이션」) · 단추 셋까지 › 여섯까지(서버가 셋까지 저장하던 것은 소통 대장으로 서버 맡은 방께). [무손] 그 밖 전부. -->
@@ -201,6 +202,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
       </div>
     </div></div>
     <div class="mine" id="mineBox" style="display:none"></div>
+    <div id="lfDone" style="max-width:460px;margin:12px auto 0;display:none"></div>
     <a class="mineB" href="/card/?from=recv">💌 카드 만들기</a>
   </div>
 </main>
@@ -231,6 +233,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 <script src="pack.js?v=4"></script>
 <script src="icons.js?v=2"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
+<script src="/lf/done.js?v=2"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -343,8 +346,21 @@ function fillCard(d, again){
     go: (x.type!=='tel' && !x.safe) ? function(e){ e.preventDefault(); askLeave(x.value); } : null}; });
   icoPaint();
   var mb=$('mineBox');
+  /* v3.19 만드신 분 기기 · 결제 끝난 카드면 「카드가 완성됐어요 · 보내기」 상자(공통 부품 lf/done.js) · 받는 분에게는 안 보임 */
+  try { var dn=$('lfDone'); if (d.mine && !d.unpaid && window.LFDone && dn) { var u0=location.origin+'/card/?c='+encodeURIComponent(CID); dn.style.display='block';
+    LFDone.mount('lfDone',{what:'카드',url:u0,msg:(c.to?c.to+', ':'')+'마음 카드가 도착했어요.',kakao:cardKakao,move:'/card/move.html',noView:true,color:'#C8202F'}); } else if (dn) { dn.style.display='none'; } } catch (eD) { }
   if (d.mine) { mb.style.display='block'; mb.textContent = t('mineT')+' · '+(d.unpaid ? t('unpaidMine') : (d.opened ? t('opened')(d.opened) : t('notYet')))+(d.locked ? ' '+t('lockT') : ''); } else { mb.style.display='none'; }
 }
+
+/* v3.19 이 카드를 카톡으로 — 공통 봉투(CardEnv)가 있으면 봉투 그림 · 없으면 카카오 공유 · 안 되면 링크 복사 */
+function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://www.loveflow.ai.kr/card/og.jpg?v=1';
+  u=u||(location.origin+'/card/?c='+encodeURIComponent(CID));
+  function cp(){ try{ navigator.clipboard.writeText(u).then(function(){ alert('링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요'); }); }catch(e){ prompt('링크를 복사해 주세요', u); } }
+  try { if (window.CardEnv && CardEnv.kakao && cc.pack) { CardEnv.kakao({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}, u, cp, img); return true; } } catch (e) { }
+  try { if (window.Kakao && Kakao.Share) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
+    Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:cc.from?cc.from.replace(/\s*드림$/,'')+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]}); return true; } } catch (e2) { }
+  cp(); return true; }
+window.LF_SHARE = function(){ if (!CID) { return false; } return cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
 
 function artOf(){ var k=(window.__card&&window.__card.card&&window.__card.card.art)||''; for(var i=0;i<ART.length;i++){ if(ART[i].k===k) return ART[i]; } return null; }
 function drawArt(){

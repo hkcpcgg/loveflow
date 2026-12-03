@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 완성 뒤 「보내기」 상자 (lf/done.js)
- * ★ 현재 버전 ▶ lf/done.js · v0.1 · 2026-12-03 · 상품 공사(④카드) 지음 · 대표님 12시 37분 · 12시 44분
+ * ★ 현재 버전 ▶ lf/done.js · v0.2 · 2026-12-03 13:40 · noView:true 면 「내 ○○ 보기」를 감춤(그 카드 화면 안에 넣을 때 · 같은 곳 가는 단추 하나만) · 그 밖 v0.1 그대로
+ * (이전) lf/done.js · v0.1 · 2026-12-03 · 상품 공사(④카드) 지음 · 대표님 12시 37분 · 12시 44분
  *   「카드가 완성됐어요. 마음을 전할 분들에게 보내드리세요 · 카카오톡 · 문자 · 링크 안내」
  *   「만든 사람은 어디서 확인해? 두 가지 경로」 「공통 부품으로 만들어 7개 상품에 똑같이 들어가게 · 총괄께 드려 승인 뒤 일괄로」
  *
@@ -72,8 +73,8 @@
       + '<button type="button" class="l" data-w="copy"><i>🔗</i>링크 복사</button>'
       + '</div>'
       + '<div class="u" data-w="copy">' + esc(url) + '</div>'
-      + '<div class="mine"><p class="lb">만드신 분 확인용</p>'
-      + '<a class="v" href="' + esc(url) + '" target="_blank" rel="noopener">내 ' + esc(what) + ' 보기<small>받는 분이 보는 화면 그대로예요</small></a>'
+      + '<div class="mine"><p class="lb">' + (o.noView ? '만드신 분께만 보여요' : '만드신 분 확인용') + '</p>'
+      + (o.noView ? '' : '<a class="v" href="' + esc(url) + '" target="_blank" rel="noopener">내 ' + esc(what) + ' 보기<small>받는 분이 보는 화면 그대로예요</small></a>')
       + (o.move ? '<a class="mv" href="' + esc(o.move) + '">다른 기기로 옮기기 ›</a>' : '')
       + '</div></div>'
       + (o.next ? '<p class="lfdn">' + esc(o.next.text || '') + '<br><a href="' + esc(o.next.href) + '">' + esc(o.next.label || '다른 것도 만들기 ›') + '</a></p>' : '');
