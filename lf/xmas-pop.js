@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.2 · 261203 · 「오늘 하루 보지 않기」 기억 이름을 lfXmasPopOff 로(옛 판이 띄울 때마다 적은 lfXmasPop 때문에 오늘 본 분께 작은 팝업이 안 뜨던 것) */
+/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.8 · 261203 · [대표 19시 8분 「포지션이 일반적이지 않음」 → 고름 「가운데 창」] 작은 팝업을 화면 가운데(너비 82% · 최대 330px · 뒤는 살짝 어둡게 · 어두운 곳 누르면 닫힘) · 맨 아래 「오늘 하루 보지 않기 | 닫기」 한 줄 · 위 ✕ 그대로 · [무손] 그 밖 v0.7.2 전부 */
+/* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.2 · 261203 · 「오늘 하루 보지 않기」 기억 이름을 lfXmasPopOff 로(옛 판이 띄울 때마다 적은 lfXmasPop 때문에 오늘 본 분께 작은 팝업이 안 뜨던 것) */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.1 · 261203 · [대표 18시 57분 「오늘 하루 보지 않기는 넣어 놔야지 · 선택권을 줘야지」] 작은 팝업 · 큰 창 모두 「오늘 하루 보지 않기」(고른 날만 안 뜸 · 위 띠는 남음) · 그냥 ✕ · 닫기는 다음에 또 뜸 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7 · 261203 · [대표 18시 53분 「한 번 열었던 데는 팝업이 안 뜸 · 그럴 필요 없음 · 계속 노출 · 사이즈를 줄여 왼쪽 아래에 팝업인 줄 알게 · 열어 보고 닫게 · 매일 · 누가 보든 · 시즌마다 다른 카드」] 들어올 때마다 작은 팝업(왼쪽 아래 · 화면 너비 2/3 · 최대 300px · 「🎄 크리스마스 마음 카드 ✕」 · 「💌 카드가 도착했어요 · 열어 보기」) · 누르면 큰 창 그대로 · 큰 창을 닫으면 작은 팝업으로 돌아감 · ✕ 는 그 화면에서만 닫음(다음에 또 뜸) · 「오늘 하루 보지 않기」 없앰 · ?xpop=1 은 바로 큰 창 · [무손] 그 밖 v0.6 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.6 · 261202 · [대표 19시 23분 · 총괄 425 ② 모든 방 같은 꼴: 다 적을 때 「프로방스 마을 복요리 맛집 다복」 · 짧게 「복요리 맛집 다복」] v0.5 의 「프로방스 복요리 맛집 다복」(마을 빠짐 · 틀린 꼴)을 짧은 꼴 「복요리 맛집 다복」으로. [무손] 그 밖 v0.5 전부. */
@@ -38,12 +39,13 @@
   function snd(k) { try { if (window.LFFx && LFFx.sfx) { LFFx.sfx(k); } } catch (e) { } }
 
   var CSS = ''
-    + '#lfxpMini{position:fixed;left:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(66vw,300px);z-index:9990;border-radius:18px;overflow:hidden;background:#13243A;color:#fff;box-shadow:0 14px 34px rgba(10,20,35,.45);border:2px solid #E7C873;transform:translateY(18px);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
-    + '#lfxpMini.on{transform:none;opacity:1}#lfxpMini .td{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 0 11px;border-top:1px solid rgba(255,255,255,.15);font-size:12.5px;color:#C9D3DF}'
+    + '#lfxpDim{position:fixed;inset:0;z-index:9989;background:rgba(10,16,24,.5);opacity:0;transition:opacity .3s}#lfxpDim.on{opacity:1}'
+    + '#lfxpMini{position:fixed;left:50%;top:50%;width:min(82vw,330px);z-index:9990;border-radius:18px;overflow:hidden;background:#13243A;color:#fff;box-shadow:0 18px 44px rgba(10,20,35,.5);border:2px solid #E7C873;transform:translate(-50%,-46%);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
+    + '#lfxpMini.on{transform:translate(-50%,-50%);opacity:1}#lfxpMini .ft{display:flex;border-top:1px solid rgba(255,255,255,.15)}#lfxpMini .ft button{all:unset;flex:1;cursor:pointer;text-align:center;padding:13px 0;font-size:14px;color:#C9D3DF}#lfxpMini .ft button+button{border-left:1px solid rgba(255,255,255,.15);color:#fff;font-weight:800}'
     + '#lfxpMini .hd{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 12px;background:#C8202F;font:800 12.5px/1.2 inherit}'
     + '#lfxpMini .hd button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.25);text-align:center;line-height:28px;font-size:15px;font-weight:900}'
     + '#lfxpMini .bd{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:0 0 12px;text-align:center}'
-    + '#lfxpMini .pic{height:118px;background:#20324A center/cover no-repeat;position:relative}'
+    + '#lfxpMini .pic{height:150px;background:#20324A center/cover no-repeat;position:relative}'
     + '#lfxpMini .pic::after{content:"✉";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;line-height:54px;border-radius:50%;background:rgba(200,32,47,.95);font-size:24px;box-shadow:0 6px 14px rgba(0,0,0,.35);animation:lfxpPulse 1.6s ease-in-out infinite}'
     + '@keyframes lfxpPulse{50%{transform:translate(-50%,-50%) scale(1.12)}}'
     + '#lfxpMini b{display:block;margin:10px 10px 2px;font-size:15px}#lfxpMini span{display:block;margin:0 10px;font-size:12.5px;color:#F3E3C0;word-break:keep-all}'
@@ -286,12 +288,16 @@
     css();
     var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '크리스마스 마음 카드 안내');
     m.innerHTML = '<div class="hd"><span>🎄 크리스마스 마음 카드</span><button type="button" aria-label="닫기">✕</button></div>'
-      + '<button type="button" class="bd"><div class="pic" style="background-image:url(' + TH + ')"></div><b>💌 카드가 도착했어요</b><span>복요리 맛집 다복에서 카드를 보냈어요</span><i>열어 보기</i></button><button type="button" class="td">오늘 하루 보지 않기</button>';
+      + '<button type="button" class="bd"><div class="pic" style="background-image:url(' + TH + ')"></div><b>💌 카드가 도착했어요</b><span>복요리 맛집 다복에서 카드를 보냈어요</span><i>열어 보기</i></button><div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><button type="button" class="cl">닫기</button></div>';
+    var dm = document.createElement('div'); dm.id = 'lfxpDim'; document.body.appendChild(dm);
     document.body.appendChild(m);
-    m.querySelector('.hd button').onclick = function () { tag('xpop_mini_close'); m.classList.remove('on'); setTimeout(function () { if (m.parentNode) { m.parentNode.removeChild(m); } }, 350); band(); };
-    m.querySelector('.td').onclick = function () { set(KEY, kday()); tag('xpop_mini_today'); m.classList.remove('on'); setTimeout(function () { if (m.parentNode) { m.parentNode.removeChild(m); } }, 350); band(); };
-    m.querySelector('.bd').onclick = function () { tag('xpop_mini_open'); if (m.parentNode) { m.parentNode.removeChild(m); } show(); };
-    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('on'); }); });
+    function gone(mk) { m.classList.remove('on'); dm.classList.remove('on'); setTimeout(function () { [m, dm].forEach(function (x) { if (x.parentNode) { x.parentNode.removeChild(x); } }); }, 350); if (mk !== false) { band(); } }
+    dm.onclick = function () { tag('xpop_mini_close'); gone(); };
+    m.querySelector('.cl').onclick = function () { tag('xpop_mini_close'); gone(); };
+    m.querySelector('.hd button').onclick = function () { tag('xpop_mini_close'); gone(); };
+    m.querySelector('.td').onclick = function () { set(KEY, kday()); tag('xpop_mini_today'); gone(); };
+    m.querySelector('.bd').onclick = function () { tag('xpop_mini_open'); gone(false); show(); };
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('on'); dm.classList.add('on'); }); });
     tag('xpop_mini_show');
   }
   function band() {
