@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ card/mine.html · v1 · 261203 · [대표 13시 54분 「만든 사람은 내 카드 보고 싶잖아 · 내가 만든 카드 보기 버튼이 있어야」] 「내가 만든 카드」 — 이 기기에서 만든 마음 카드 모음(고침열쇠 lfCardKeys · 로그인 없음).
+     한 장마다: 받는 분 · 보내는 분 · 그림 · 결제 상태 · 받는 분이 열어 봤는지 · 「카드 보기」 · 「보내기」(카카오톡 · 문자 · 링크 복사) · 「서명 넣기」. 새것이 위.
+     서버: a=get(cid · k · pv=1 · 열어 본 횟수 안 셈). 다른 기기에서 만든 카드는 「다른 기기로 옮기기」로 가져옴. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내가 만든 카드 · 사랑흐름</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/poster/poster.css?v=1">
+<style>
+.lead{text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink2);word-break:keep-all;margin:0 0 12px}
+.cd{display:flex;gap:12px;background:#fff;border:1px solid #E8E2D6;border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(30,42,58,.06)}
+.cd .pic{flex:0 0 78px;height:104px;border-radius:10px;background:#EEE8DC center/cover no-repeat}
+.cd .tx{flex:1;min-width:0}
+.cd .to{font-weight:800;font-size:16px;color:#1E2A3A;word-break:keep-all}
+.cd .fr{font-size:13px;color:var(--ink2);margin-top:2px}
+.cd .st{font-size:12.5px;margin-top:6px;line-height:1.5}
+.cd .st b{display:inline-block;border-radius:8px;padding:1px 7px;font-size:12px;margin-right:4px}
+.b-paid{background:#E4F2E6;color:#1F5A2B}.b-unpaid{background:#FDECEC;color:#B3242C}.b-free{background:#EEF1F5;color:#55606B}
+.cd .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.cd .acts a,.cd .acts button{display:block;text-align:center;border:0;border-radius:10px;padding:9px 2px;font:700 13px 'Noto Sans KR',sans-serif;text-decoration:none;cursor:pointer;background:#F1EDE5;color:#1E2A3A}
+.cd .acts .v{background:#C8202F;color:#fff}
+.cd .sh{display:none;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.cd .sh.on{display:grid}
+.cd .sh a,.cd .sh button{display:block;text-align:center;border:0;border-radius:10px;padding:9px 2px;font:700 13px 'Noto Sans KR',sans-serif;text-decoration:none;cursor:pointer}
+.cd .sh .k{background:#FEE500;color:#191919}.cd .sh .m{background:#E4F2E6;color:#1F5A2B}.cd .sh .l{background:#E8EEF6;color:#1E4A76}
+.empty{text-align:center;padding:10px 0}
+.foot2{display:flex;gap:8px;margin-top:6px}.foot2 .btn{flex:1}
+</style>
+</head>
+<body data-lf-fab="off" data-lf-title="내가 만든 카드">
+<main class="stage">
+  <p class="lead">이 휴대폰에서 만든 마음 카드예요. 새로 만든 것이 위에 있어요.</p>
+  <div id="list"><p class="lead">카드를 불러오고 있어요…</p></div>
+  <div class="foot2"><a class="btn main" href="/card/make.html">새 카드 만들기</a><a class="btn sub" href="/card/move.html">다른 기기로 옮기기</a></div>
+  <p class="lead" style="margin-top:10px;font-size:13px">다른 휴대폰에서 만든 카드는 「다른 기기로 옮기기」로 가져오면 여기에 보여요.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="lfFoot"></div>
+<script src="https://uriyagi.kr/card/env.js?v=3"></script>
+<script src="/card/art.js?v=6"></script>
+<script>
+(function(){
+  var CARD_API='https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
+  var LF='https://www.loveflow.ai.kr';
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function toast(t){var d=$('toast');d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(function(){d.classList.remove('on')},2400)}
+  function smsHref(t){return (/iPhone|iPad|iPod/.test(navigator.userAgent)?'sms:&body=':'sms:?body=')+encodeURIComponent(t)}
+  function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('링크를 복사했어요. 원하는 곳에 붙여 넣어 보내세요')},function(){toast(t)})}else toast(t)}
+  function artImg(k){try{var A=window.CARD_ART||window.ART||[];for(var i=0;i<A.length;i++){if(A[i].k===k)return A[i].th||A[i].img||''}}catch(e){}return ''}
+  var KEYS={};try{KEYS=JSON.parse(localStorage.getItem('lfCardKeys')||'{}')||{}}catch(e){KEYS={}}
+  var ids=Object.keys(KEYS).reverse().slice(0,40);
+  if(!ids.length){$('list').innerHTML='<div class="empty"><p class="lead">이 휴대폰에서 만든 카드가 아직 없어요.</p></div>';return}
+  $('list').innerHTML='';
+  ids.forEach(function(c){
+    var el=document.createElement('div');el.className='cd';el.innerHTML='<div class="pic"></div><div class="tx"><div class="to">불러오는 중…</div></div>';$('list').appendChild(el);
+    fetch(CARD_API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(KEYS[c])+'&pv=1').then(function(r){return r.json()}).then(function(d){
+      if(!d||!d.ok||!d.card){el.style.display='none';return}
+      var cc=d.card,url=LF+'/card/?c='+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
+      var st=d.unpaid?'<b class="b-unpaid">결제 전</b>받는 분께는 아직 「준비 중」으로 보여요':(d.grade==='유료'?'<b class="b-paid">완성</b>':'<b class="b-free">무료</b>')+(d.opened?'받는 분이 '+esc(d.opened)+'에 처음 열어 보셨어요':(d.unpaid?'':'아직 받는 분이 열어 보지 않으셨어요'));
+      var img=artImg(cc.art);
+      el.innerHTML='<div class="pic"'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'></div><div class="tx"><div class="to">'+esc(cc.to||'받는 분')+'</div><div class="fr">'+esc(cc.from||'')+(cc.date?' · '+esc(cc.date):'')+'</div><div class="st">'+st+'</div>'
+        +'<div class="acts"><a class="v" href="'+esc(url)+'">카드 보기</a><button type="button" data-w="send">보내기</button><a href="/card/sign.html?c='+encodeURIComponent(c)+'">서명 넣기</a></div>'
+        +'<div class="sh"><button type="button" class="k" data-w="kko">카카오톡</button><a class="m" href="'+esc(smsHref(msg))+'">문자</a><button type="button" class="l" data-w="copy">링크 복사</button></div></div>';
+      if(d.unpaid){var sb=el.querySelector('[data-w=send]');sb.textContent='결제하기';sb.setAttribute('data-w','pay')}
+      el.querySelector('.acts').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;
+        if(b.getAttribute('data-w')==='send'){el.querySelector('.sh').classList.toggle('on')}
+        if(b.getAttribute('data-w')==='pay'){location.href=url}});
+      el.querySelector('.sh').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
+        if(w==='copy')copy(msg);
+        if(w==='kko'){var ogi=LF+'/card/og.jpg?v=1';
+          try{if(window.CardEnv&&CardEnv.kakao&&cc.pack){CardEnv.kakao({what:'카드',name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:cc.pack},url,function(){copy(msg)},ogi);return}}catch(x){}
+          try{if(window.Kakao&&Kakao.Share){if(!Kakao.isInitialized())Kakao.init('0c7493c2a8668712a43ccb9cf17387c8');Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:'눌러서 봉투를 열어 보세요',imageUrl:ogi,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:url,webUrl:url}}]});return}}catch(x2){}
+          copy(msg)}});
+    }).catch(function(){el.querySelector('.to').textContent='불러오지 못했어요'});
+  });
+})();
+</script>
+<script src="/lf-foot.js" defer></script>
+<script src="/lf/frame.js?v=17"></script>
+</body>
+</html>

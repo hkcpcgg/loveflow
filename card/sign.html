@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/sign.html · v1.1 · 261203 · [대표 13시 25분] 서명을 넣은 뒤 「카드가 완성됐어요 · 카카오톡 · 문자 · 링크 복사 · 내 카드 보기」(공통 부품 lf/done.js) · 카톡은 봉투 그림 카드로. -->
+<!-- ★ 현재 버전 ▶ card/sign.html · v1.2 · 261203 · 보내기 상자에 「내가 만든 카드 모두 보기 ›」 · done.js ?v=3. -->
+<!-- (이전) ★ 현재 버전 ▶ card/sign.html · v1.1 · 261203 · [대표 13시 25분] 서명을 넣은 뒤 「카드가 완성됐어요 · 카카오톡 · 문자 · 링크 복사 · 내 카드 보기」(공통 부품 lf/done.js) · 카톡은 봉투 그림 카드로. -->
 <!-- (이전) ★ 현재 버전 ▶ card/sign.html · v1 · 261203 · [대표 12시 46분 · 13시 13분 「다복 카드에 손글씨 서명 · 서명 넣을 경로」] 이미 만든 마음 카드에 「손글씨 서명(내 이름)」만 넣거나 바꿈.
      주소 www.loveflow.ai.kr/card/sign.html?c=카드번호 · 이 기기에 그 카드의 고침열쇠(lfCardKeys · 만들기 화면이 넣음)가 있어야 함 · 없으면 「다른 기기로 옮기기」로 안내.
      서버: a=get(cid · k · pv=1 · 열어 본 횟수 안 셈) → a=save(POST 몸 c · k · card 그대로 · hands 는 me 하나만 · media 는 보내지 않음 → 사진 · 목소리 · 다른 손글씨 · 등급 그대로). 주소는 바뀌지 않음.
@@ -51,7 +52,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lfFoot"></div>
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
-<script src="/lf/done.js?v=2"></script>
+<script src="/lf/done.js?v=3"></script>
 <script>
 (function(){
   var CARD_API='https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -89,7 +90,7 @@
     var body={a:'save',c:C,k:K,card:CARD,hands:{me:cv.toDataURL('image/png')}};
     fetch(CARD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
       b.textContent='서명 넣기';
-      if(d&&d.ok){show('done');$('nowImg').src=body.hands.me;$('now').style.display='';if(window.LFDone)LFDone.mount('lfDone',{what:'카드',url:url,msg:(CARD.to?CARD.to+', ':'')+'마음 카드가 도착했어요.',kakao:kk,move:'/card/move.html',color:'#C8202F'})}
+      if(d&&d.ok){show('done');$('nowImg').src=body.hands.me;$('now').style.display='';if(window.LFDone)LFDone.mount('lfDone',{what:'카드',url:url,msg:(CARD.to?CARD.to+', ':'')+'마음 카드가 도착했어요.',kakao:kk,move:'/card/move.html',mine:'/card/mine.html',color:'#C8202F'})}
       else{b.disabled=false;toast(d&&d.code==='key'?'이 기기의 열쇠가 맞지 않아요. 만든 기기에서 다시 해 주세요':'저장하지 못했어요. 잠시 뒤에 다시 눌러 주세요')}
     }).catch(function(){b.disabled=false;b.textContent='서명 넣기';toast('저장하지 못했어요. 잠시 뒤에 다시 눌러 주세요')});
   };

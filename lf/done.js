@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 완성 뒤 「보내기」 상자 (lf/done.js)
- * ★ 현재 버전 ▶ lf/done.js · v0.2 · 2026-12-03 13:40 · noView:true 면 「내 ○○ 보기」를 감춤(그 카드 화면 안에 넣을 때 · 같은 곳 가는 단추 하나만) · 그 밖 v0.1 그대로
+ * ★ 현재 버전 ▶ lf/done.js · v0.3 · 2026-12-03 14:05 · [대표 13시 54분 「만든 사람은 내 카드 보고 싶잖아」] mine:'주소' 를 주면 「내가 만든 ○○ 모두 보기 ›」(그 기기에서 만든 것 모음) · 그 밖 v0.2 그대로
+ * (이전) lf/done.js · v0.2 · 2026-12-03 13:40 · noView:true 면 「내 ○○ 보기」를 감춤(그 카드 화면 안에 넣을 때 · 같은 곳 가는 단추 하나만) · 그 밖 v0.1 그대로
  * (이전) lf/done.js · v0.1 · 2026-12-03 · 상품 공사(④카드) 지음 · 대표님 12시 37분 · 12시 44분
  *   「카드가 완성됐어요. 마음을 전할 분들에게 보내드리세요 · 카카오톡 · 문자 · 링크 안내」
  *   「만든 사람은 어디서 확인해? 두 가지 경로」 「공통 부품으로 만들어 7개 상품에 똑같이 들어가게 · 총괄께 드려 승인 뒤 일괄로」
@@ -21,6 +22,7 @@
  *     msg:'다복 손님 여러분, 마음 카드가 도착했어요.',  // 문자 · 복사 때 주소 앞에 붙는 말
  *     kakao:function(url){ … },            // 각 방 카톡 보내기(없으면 단추가 「복사 뒤 카톡 열기」 안내)
  *     move:'/card/move.html',              // 다른 기기로 옮기기(없으면 숨김)
+ *     mine:'/card/mine.html',              // 내가 만든 ○○ 모두 보기(없으면 숨김) · noView:true 면 「내 ○○ 보기」 감춤
  *     next:{text:'새해 · 설 인사도 같은 곳에서 만들 수 있어요',label:'다른 것도 만들기 ›',href:'/use/'},
  *     color:'#C8202F', onSend:function(way){ … } })</script>
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
@@ -75,6 +77,7 @@
       + '<div class="u" data-w="copy">' + esc(url) + '</div>'
       + '<div class="mine"><p class="lb">' + (o.noView ? '만드신 분께만 보여요' : '만드신 분 확인용') + '</p>'
       + (o.noView ? '' : '<a class="v" href="' + esc(url) + '" target="_blank" rel="noopener">내 ' + esc(what) + ' 보기<small>받는 분이 보는 화면 그대로예요</small></a>')
+      + (o.mine ? '<a class="mv" href="' + esc(o.mine) + '" style="display:block">내가 만든 ' + esc(what) + ' 모두 보기 ›</a>' : '')
       + (o.move ? '<a class="mv" href="' + esc(o.move) + '">다른 기기로 옮기기 ›</a>' : '')
       + '</div></div>'
       + (o.next ? '<p class="lfdn">' + esc(o.next.text || '') + '<br><a href="' + esc(o.next.href) + '">' + esc(o.next.label || '다른 것도 만들기 ›') + '</a></p>' : '');

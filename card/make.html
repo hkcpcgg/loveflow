@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/make.html · v5.4 · 261203 · [대표 12시 37분 · 12시 44분] make-wiz ?v=6(v2.4) · 결제 끝 상자를 공통 부품 lf/done.js v0.1 로(「카드가 완성됐어요 · 마음을 전할 분들에게 보내드리세요」 · 카카오톡 · 문자 · 링크 복사 · 만드신 분 확인용 「내 카드 보기(받는 분이 보는 화면 그대로)」 · 다른 기기로 옮기기). [무손] 그 밖 v5.3 전부. -->
+<!-- ★ 현재 버전 ▶ card/make.html · v5.5 · 261203 · [대표 13시 54분] 완성 상자에 「내가 만든 카드 모두 보기 ›」(card/mine.html) · done.js ?v=3. [무손] 그 밖 v5.4 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.4 · 261203 · [대표 12시 37분 · 12시 44분] make-wiz ?v=6(v2.4) · 결제 끝 상자를 공통 부품 lf/done.js v0.1 로(「카드가 완성됐어요 · 마음을 전할 분들에게 보내드리세요」 · 카카오톡 · 문자 · 링크 복사 · 만드신 분 확인용 「내 카드 보기(받는 분이 보는 화면 그대로)」 · 다른 기기로 옮기기). [무손] 그 밖 v5.3 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.3 · 261203 · [대표 12시 18분] make-wiz.js ?v=5(v2.3 ?art= 그림 골라 두고 시작). [무손] 그 밖 v5.2 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.2 · 261203 · [대표 12월 2일 22시 14분 「값 불필요하면 빼고 · 그림 두 장씩 크게 · 다음 단추 가운데」 · 총괄 448 ② · 「올려」 12월 3일 12시 5분] 결제 위 「카드를 만들면 링크 하나가 생겨요 · 몇 분께 보내도 29,900원 한 번이에요」 두 줄 걷음(바로 아래 결제 전 확인 상자에 같은 말과 값이 있음) · make-wiz.js ?v=4(v2.2 그림 두 장씩 · 여섯 장씩 더 보기 · 첫 장 다음 단추 가운데 · 아래 메뉴 띠 위로). [무손] 그 밖 아래 판 전부(계좌이체 pay-one ?v=5 포함). -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.0 · 261202 · [대표 12월 2일 13시 48분~14시 5분 실폰 점검 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 · 그림 갈래 풀고 닫고 · 고르면 맨 위로 · 손글씨 실수 막기 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 카톡 그림에 홍길동 말고 · 여기를 누르세요」] card/make-wiz.js v1 을 얹음(다섯 단계 계산은 그대로 · 화면을 열아홉 장으로 나눠 한 장씩) · 봉투 이름은 적기 전 「보내는 분」. [무손] 그 밖 v4.15 전부. -->
@@ -459,7 +460,7 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=1"></script>
 <script src="/lf/pay-one.js?v=5"></script>
-<script src="/lf/done.js?v=2"></script>
+<script src="/lf/done.js?v=3"></script>
 <script>
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
@@ -800,7 +801,7 @@ function drawSent(){var fr=($('from').value||'').trim();$('sendp').classList.add
   var kk=function(u){if(window.CardEnv&&ST.pack){CardEnv.kakao(envC(),u,function(){toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요')},LF+'/card/og.jpg?v=1');return}
    if(!window.Kakao||!Kakao.Share){toast('카카오톡 여는 중이에요. 잠시 뒤에 다시 눌러 주세요');return}Kakao.Share.sendDefault({objectType:'feed',content:{title:s0.to+', 마음 카드가 도착했어요',description:fr?fr+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:LF+'/card/og.jpg?v=1',link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]})};
   $('sendList').innerHTML='<div id="lfDone"></div>';
-  if(window.LFDone)LFDone.mount('lfDone',{what:'카드',url:url0,msg:s0.to+', 마음 카드가 도착했어요.',kakao:kk,move:'/card/move.html',next:{text:'새해 · 설 인사도 같은 곳에서 만들 수 있어요',label:'다른 것도 만들기 ›',href:'/use/'},color:'#C8202F'});
+  if(window.LFDone)LFDone.mount('lfDone',{what:'카드',url:url0,msg:s0.to+', 마음 카드가 도착했어요.',kakao:kk,move:'/card/move.html',mine:'/card/mine.html',next:{text:'새해 · 설 인사도 같은 곳에서 만들 수 있어요',label:'다른 것도 만들기 ›',href:'/use/'},color:'#C8202F'});
   try{if(window.LFWiz)LFWiz.clear();var rz=document.querySelector('.wzres');if(rz)rz.remove()}catch(eR){}   /* v5.4 완성 뒤엔 「만들던 카드」 묻지 않음 */
   setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100);return}
  $('sendH').textContent=SENT.length>1?'카드 '+SENT.length+'장이 준비됐어요 🎉':'카드가 준비됐어요 🎉';
