@@ -66,7 +66,7 @@
   function icons(el) {
     function fix() { [].forEach.call(el.querySelectorAll('.pr b[data-n]'), function (b) { var t = window.LFIcon && LFIcon.of(b.getAttribute('data-n')); if (t) b.textContent = t; }); }
     if (window.LFIcon) return fix();
-    var sc = document.querySelector('script[data-lficons]'); if (!sc) { sc = document.createElement('script'); sc.src = '/lf/icons.js?v=1'; sc.setAttribute('data-lficons', '1'); document.head.appendChild(sc); }
+    var sc = document.querySelector('script[data-lficons]'); if (!sc) { sc = document.createElement('script'); sc.src = '/lf/icons.js?v=2'; sc.setAttribute('data-lficons', '1'); document.head.appendChild(sc); }
     sc.addEventListener('load', fix);
   }
   function mount(id, o) {
