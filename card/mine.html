@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/mine.html · v1 · 261203 · [대표 13시 54분 · 13시 58분 · 13시 59분] 「내가 만든 카드」 — 공통 부품 lf/mine.js v0.1 에 카드 데이터만 넘김.
+<!-- ★ 현재 버전 ▶ card/mine.html · v1.1 · 261203 · 옛 카드 날짜가 「2026-11-22T15:00:00.000Z」로 보이던 것 → 「2026년 11월 23일」 · 보내는 분이 없으면 「 · 」 앞 빈칸 없앰. -->
+<!-- (이전) ★ 현재 버전 ▶ card/mine.html · v1 · 261203 · [대표 13시 54분 · 13시 58분 · 13시 59분] 「내가 만든 카드」 — 공통 부품 lf/mine.js v0.1 에 카드 데이터만 넘김.
      맨 위 「만들던 카드 이어 만들기」(make-wiz 이어 쓰기 · IndexedDB lfCard · resume) · 카드마다 카드 보기 · 보내기(카카오톡 · 문자 · 링크) · 고쳐 쓰기(/card/make.html?edit= · make-edit.js · 주소 · 결제 그대로).
      서버: a=get(cid · k · pv=1 · 열어 본 횟수 안 셈). -->
 <html lang="ko">
@@ -20,6 +21,7 @@
 (function(){
   var API='https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec', LF='https://www.loveflow.ai.kr';
   var STEPS=19;
+  function dd(v){v=String(v||'');if(/^\d{4}-\d\d-\d\dT/.test(v)){var t=new Date(new Date(v).getTime()+9*36e5);return t.getUTCFullYear()+'년 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일'}return v}   /* v1.1 옛 카드 날짜(시트 날짜 값) 읽기 좋게 */
   function th(k){try{for(var i=0;i<ART.length;i++){if(ART[i].k===k)return ART[i].th||ART[i].img||''}}catch(e){}return ''}
   function kk(cc,url,msg){return function(){var ogi=LF+'/card/og.jpg?v=1';function cp(){try{navigator.clipboard.writeText(msg)}catch(e){}}
     try{if(window.CardEnv&&CardEnv.kakao&&cc.pack){CardEnv.kakao({what:'카드',name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:cc.pack},url,cp,ogi);return}}catch(e){}
@@ -29,7 +31,7 @@
     resume:function(cb){try{var q=indexedDB.open('lfCard',1);q.onupgradeneeded=function(){q.result.createObjectStore('d')};q.onsuccess=function(){try{var g=q.result.transaction('d').objectStore('d').get('resume');g.onsuccess=function(){var o=g.result;if(!o||!o.ST||!o.w||Date.now()-(o.at||0)>14*864e5){cb(null);return}cb({text:STEPS+'단계 중 '+(o.w+1)+'번째 화면까지 만들어 두셨어요'+(o.all?' · '+o.all:''),href:'/card/make.html?resume=1'})};g.onerror=function(){cb(null)}}catch(e){cb(null)}};q.onerror=function(){cb(null)}}catch(e){cb(null)}},
     load:function(c,k){return fetch(API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json()}).then(function(d){
       if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/card/?c='+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
-      return {title:cc.to||'받는 분',sub:(cc.from||'')+(cc.date?' · '+cc.date:''),img:th(cc.art),state:d.unpaid?'unpaid':(d.grade==='유료'?'paid':'free'),
+      return {title:cc.to||'받는 분',sub:[cc.from||'',dd(cc.date)].filter(Boolean).join(' · '),img:th(cc.art),state:d.unpaid?'unpaid':(d.grade==='유료'?'paid':'free'),
         note:d.unpaid?'받는 분께는 아직 「준비 중」으로 보여요':(d.opened?'받는 분이 '+d.opened+'에 처음 열어 보셨어요':'아직 받는 분이 열어 보지 않으셨어요'),
         url:url,edit:'/card/make.html?edit='+encodeURIComponent(c),msg:msg,kakao:kk(cc,url,msg)}})}});
 })();
