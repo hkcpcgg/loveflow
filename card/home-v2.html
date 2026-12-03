@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- card/home-v2.html · v0.1 시안 · 261203 · 총괄 · 표준 입구 틀 lf/intro.js v0.1 첫 적용(마음 카드) · noindex · 대표 OK 전 실제 입구(home.html)는 그대로 -->
+<html lang="ko">
+<head>
+<script src="/lf/fresh.js?v=2"></script>
+<script src="/lf/pass.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>마음 카드 · 크리스마스 · 사랑흐름</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="크리스마스에 전한 마음, 새해에도 이어 가세요. 사랑흐름 마음 카드.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사랑흐름">
+<meta property="og:title" content="사랑흐름 마음 카드 · 크리스마스">
+<meta property="og:description" content="크리스마스에 전한 마음, 새해에도 이어 가세요.">
+<meta property="og:image" content="https://www.loveflow.ai.kr/card/og.jpg?v=1">
+<meta property="og:url" content="https://www.loveflow.ai.kr/card/">
+<style>
+
+:root{--ink:#1D2433;--sub:#667085;--bg:#F4F2EE;--line:#E4E0D8;--navy:#1B2C47;--red:#C8202F}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+.lf-nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;background:#1E4A76;border-bottom:1px solid #163A5C;padding:10px 14px}
+.lf-nav-home{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.lf-nav-logo{height:34px;width:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;display:block;flex-shrink:0}
+.lf-nav-back{background:none;border:none;cursor:pointer;color:#fff;font-size:24px;line-height:1;padding:2px 8px;font-family:inherit}
+.lf-nav-loc{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#fff;white-space:nowrap;pointer-events:none}
+.lf-nav-burger{background:none;border:none;cursor:pointer;color:#fff;font-size:20px;line-height:1;padding:4px 10px;border-radius:8px;margin-left:auto;font-family:inherit}
+.lf-menu{position:fixed;top:0;right:0;height:100%;width:min(80vw,300px);background:#fff;box-shadow:-8px 0 28px rgba(0,0,0,.16);transform:translateX(100%);transition:transform .25s ease;z-index:1100;display:flex;flex-direction:column;overflow-y:auto}
+.lf-menu.open{transform:translateX(0)}
+.lf-menu-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#163A5C;margin-bottom:6px}
+.lf-menu-head .t{color:#fff;font-weight:800;font-size:15px}
+.lf-menu-close{background:none;border:none;font-size:24px;color:#fff;cursor:pointer;line-height:1;font-family:inherit}
+.lf-menu a{display:flex;align-items:center;gap:11px;padding:13px 20px;color:#1E2A3A;text-decoration:none;font-size:15px;font-weight:600}
+.lf-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:.25s;z-index:1050}
+.lf-backdrop.open{opacity:1;visibility:visible}
+
+
+.wrap{max-width:520px;margin:0 auto;padding:12px 16px 120px}
+.belt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.belt span{flex:0 0 auto;font-size:13px;padding:7px 12px;border-radius:999px;color:#9AA0AA;white-space:nowrap}
+.belt span small{font-size:11px;margin-left:4px}
+.belt a{flex:0 0 auto;font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;white-space:nowrap}
+h1{font-size:23px;line-height:1.45;text-align:center;margin:10px 0 14px;font-family:'Gowun Batang',serif;word-break:keep-all}
+.env{position:relative;max-width:380px;margin:6px auto 0;aspect-ratio:4/3;cursor:pointer}
+.env .back{position:absolute;inset:0;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;transition:transform .8s ease,opacity .3s ease .5s}
+.env .flap svg{width:100%;height:100%;display:block}
+.env .seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:54px;height:54px;z-index:4;transition:opacity .3s}
+.env .front{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 16px 20px;text-align:center}
+.env .whom{font-family:'Gowun Batang',serif;font-size:19px;font-weight:700}
+.env.open .flap{transform:rotateX(180deg);opacity:0}.env.open .seal{opacity:0}
+.thumbs{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}.thumbs img{width:30%;max-width:120px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.cardx{display:none;max-width:380px;margin:14px auto 0;border-radius:14px;overflow:hidden;background:#FFFDF8;box-shadow:0 10px 30px rgba(0,0,0,.2);border:8px solid transparent;border-image:repeating-linear-gradient(45deg,#c62b34 0 12px,#fff 12px 24px) 8}
+.cardx.on{display:block;animation:in .5s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cardx img.top{display:block;width:100%}.cardx .bd{padding:16px 18px 14px;font-size:15px;line-height:1.75;white-space:pre-line}.cardx .meta{text-align:right;font-size:13px;color:#5B6273;margin-top:8px}
+.sec{background:#fff;border-radius:18px;padding:16px 16px 14px;margin:14px 0;box-shadow:0 2px 10px rgba(27,44,71,.05)}
+.sec h3{margin:0 0 8px;font-size:16px}
+.sec ul,.sec ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.8}
+.price{text-align:center}.price .w{font-size:26px;font-weight:800;color:var(--navy)}.price .w small{font-size:14px;font-weight:600;color:var(--sub)}
+.go{display:block;width:100%;margin-top:12px;border:0;border-radius:24px;padding:15px;font:inherit;font-size:16.5px;font-weight:800;background:var(--red);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.go.line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.howto{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px;margin:14px 0 0;box-shadow:0 2px 10px rgba(27,44,71,.05);cursor:pointer;border:0;width:100%;text-align:left;font:inherit}.howto img{width:78px;height:139px;object-fit:cover;border-radius:12px;flex:none}.howto .tx b{display:block;font:800 17px/1.4 "Noto Sans KR",sans-serif;color:#1E2B4A}.howto .tx span{display:block;font-size:14px;color:#5b6470;margin-top:4px;line-height:1.5}.howto .tx i{display:inline-block;font-style:normal;margin-top:10px;background:#B3261E;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:9px 18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .go{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="lf-nav">
+  <a class="lf-nav-home" href="/"><img class="lf-nav-logo" src="https://raw.githubusercontent.com/hkcpcgg/loveflow/main/logo.png" alt=""><span>사랑흐름</span></a>
+  <button class="lf-nav-back" onclick="history.back()" aria-label="뒤로">&lsaquo;</button>
+  <span class="lf-nav-loc">마음 카드</span>
+  <button class="lf-nav-burger" onclick="lfMenuOpen()" aria-label="메뉴">&#9776;</button>
+</div>
+<div class="lf-backdrop" id="lfBackdrop" onclick="lfMenuClose()"></div>
+<nav class="lf-menu" id="lfMenu" aria-label="사이트 메뉴">
+  <div class="lf-menu-head"><span class="t">사랑흐름</span><button class="lf-menu-close" onclick="lfMenuClose()" aria-label="닫기">&times;</button></div>
+  <a href="/">홈</a><a href="/hanmadi/">마음 한마디</a><a href="/draw/">삐뚤빼뚤 마음 도화지</a><a href="/card/">마음 카드</a>
+  <a href="/journey/">여행지도 보기</a><a href="/l/">편지</a><a href="/memoir/">자서전</a><a href="/reenter.html">여권으로 입장</a><a href="/showroom.html">여행의 기록</a>
+</nav>
+
+<div id="lfIntro"></div>
+<div id="lfFoot"></div>
+<script src="/lf-foot.js" defer></script>
+<script src="/lf/intro.js?v=1"></script>
+<script src="/card/howto.js?v=1"></script>
+<script>
+function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
+function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
+var X='/card/img/xmas/';
+LFIntro.mount('lfIntro',{
+  color:'#C8202F',
+  title:'크리스마스에 전한 마음,<br>새해에도 이어 가세요.',
+  samples:[
+    {img:X+'xmas_b06.jpg',tag:'가게 손님께',name:'복요리 맛집 다복',href:'/card/sample.html'},
+    {img:X+'xmas_a01.jpg',tag:'단체 회원께',name:'눈 덮인 한옥',href:'/card/sample.html'},
+    {img:X+'xmas_b05.jpg',tag:'고객께',name:'벽난로',href:'/card/sample.html'},
+    {img:X+'xmas_a06.jpg',tag:'가족 · 지인께',name:'조각보 트리',href:'/card/sample.html'},
+    {img:X+'xmas_b14.jpg',tag:'거래처께',name:'노을 진 기와집',href:'/card/sample.html'},
+    {img:X+'xmas_a08.jpg',tag:'학부모님께',name:'빨간 목도리 눈사람',href:'/card/sample.html'},
+    {img:X+'xmas_b13.jpg',tag:'아이들에게',name:'썰매 탄 펭귄',href:'/card/sample.html'},
+    {img:X+'xmas_a18.jpg',tag:'이웃께',name:'트리가 있는 마을',href:'/card/sample.html'}
+  ],
+  more:{label:'카드 그림 더 보기',href:'/card/sample.html'},
+  can:[
+    {ic:'✉️',t:'봉투를 열면 띵동 소리와 함께 카드가 펼쳐져요'},
+    {ic:'🎨',t:'그림 · 봉투 · 우표 · 직인 · 봉인을 골라요'},
+    {ic:'✍️',t:'손글씨 · 목소리 · 내 사진을 넣어요'},
+    {ic:'📞',t:'카드 안에서 예약 · 전화 · 내비게이션'},
+    {ic:'🔗',t:'링크 하나를 여러 분께 보내요'},
+    {ic:'🛠️',t:'보낸 뒤에도 고치면 바로 바뀌어요'}
+  ],
+  pair:{text:'카드 안에 내 디지털 명함을 함께 담으면, 받는 분이 한 번 눌러 연락처에 저장해요.',
+        items:[{ic:'📇',name:'디지털 명함',href:'https://uriyagi.kr/card/my/'},{ic:'🏠',name:'모바일 홈페이지',href:'https://uriyagi.kr/home/'}]},
+  howto:{img:'/card/video/howto.jpg?v=1',label:'1분 만에 보는 카드 만드는 법',sub:'한 화면에 하나씩, 번호 차례대로 누르면 끝나요.',
+         open:function(){if(window.LFHowto)LFHowto.open('home','/card/make.html')}},
+  make:{label:'크리스마스 카드 만들기',href:'/card/make.html'},
+  fold:[
+    {t:'이어지는 인사',html:'새해 · 설 인사도 같은 곳에서 만들 수 있어요. 받은 카드 아래 「카드 만들기」로 받은 분도 이어서 만들 수 있어요.'},
+    {t:'만드는 차례',html:'1. 그림과 봉투 고르기 › 2. 인사말 쓰기 › 3. 손글씨 · 목소리 · 사진 넣기 › 4. 확인하고 링크 받기 › 5. 카톡 · 문자로 보내기'}
+  ]
+});
+</script>
+<script src="/lf/frame.js?v=17"></script>
+</body>
+</html>
