@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/make.html · v5.3 · 261203 · [대표 12시 18분] make-wiz.js ?v=5(v2.3 ?art= 그림 골라 두고 시작). [무손] 그 밖 v5.2 전부. -->
+<!-- ★ 현재 버전 ▶ card/make.html · v5.4 · 261203 · [대표 12시 37분 · 12시 44분] make-wiz ?v=6(v2.4) · 결제 끝 상자를 공통 부품 lf/done.js v0.1 로(「카드가 완성됐어요 · 마음을 전할 분들에게 보내드리세요」 · 카카오톡 · 문자 · 링크 복사 · 만드신 분 확인용 「내 카드 보기(받는 분이 보는 화면 그대로)」 · 다른 기기로 옮기기). [무손] 그 밖 v5.3 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.3 · 261203 · [대표 12시 18분] make-wiz.js ?v=5(v2.3 ?art= 그림 골라 두고 시작). [무손] 그 밖 v5.2 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.2 · 261203 · [대표 12월 2일 22시 14분 「값 불필요하면 빼고 · 그림 두 장씩 크게 · 다음 단추 가운데」 · 총괄 448 ② · 「올려」 12월 3일 12시 5분] 결제 위 「카드를 만들면 링크 하나가 생겨요 · 몇 분께 보내도 29,900원 한 번이에요」 두 줄 걷음(바로 아래 결제 전 확인 상자에 같은 말과 값이 있음) · make-wiz.js ?v=4(v2.2 그림 두 장씩 · 여섯 장씩 더 보기 · 첫 장 다음 단추 가운데 · 아래 메뉴 띠 위로). [무손] 그 밖 아래 판 전부(계좌이체 pay-one ?v=5 포함). -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.0 · 261202 · [대표 12월 2일 13시 48분~14시 5분 실폰 점검 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 · 그림 갈래 풀고 닫고 · 고르면 맨 위로 · 손글씨 실수 막기 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 카톡 그림에 홍길동 말고 · 여기를 누르세요」] card/make-wiz.js v1 을 얹음(다섯 단계 계산은 그대로 · 화면을 열아홉 장으로 나눠 한 장씩) · 봉투 이름은 적기 전 「보내는 분」. [무손] 그 밖 v4.15 전부. -->
 <!-- (이전) card/make.html · v4.15 · 261202 · [대표 12월 2일 11시 9분 「예약은 네이버 스마트플레이스 바깥 링크」 · 10시 43분 「오시는 길 말고 내비」 · 11시 38분 「메인 안내 창처럼 컬러 통일 · 구현 안 되면 사기」] 덧붙이기에 📅 예약하기(네이버 예약 주소) 더함 · 「오시는 길」 › 🧭 「내비게이션」 · 차례 예약 · 전화 · 내비 · 명함 · 링크(고른 차례 말고 이 차례) · 다섯 모두 카드에 · 카드 아래 단추는 card/icons.js v2(메인 안내 창과 같은 네모 칸 · 예약 초록). [무손] 그 밖 v4.14 전부. -->
@@ -458,6 +459,7 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=1"></script>
 <script src="/lf/pay-one.js?v=5"></script>
+<script src="/lf/done.js?v=1"></script>
 <script>
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
@@ -794,10 +796,12 @@ function drawSent(){var fr=($('from').value||'').trim();$('sendp').classList.add
  if(!paidAll()){$('sendH').textContent='';$('sendSub').textContent='';$('sendList').innerHTML='';$('allDone').style.display='none';$('sendList').nextElementSibling.style.display='none';payBox();setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100);return}
  $('allDone').style.display='';$('sendList').nextElementSibling.style.display='';
  if(PAYON&&!DEMO&&SENT.length){var s0=SENT[0],url0=s0.url;$('payOne').innerHTML='';$('sendH').textContent='';$('sendSub').textContent='';$('allDone').style.display='none';$('sendList').nextElementSibling.style.display='none';
-  $('sendList').innerHTML='<div class="paid"><h3 style="margin:0 0 4px;font-size:17px">구매가 완료됐어요. 이제 카드를 보내실 수 있어요.</h3><div class="u" style="font-size:12px;color:var(--sub);word-break:break-all">'+esc(url0)+'</div><div class="acts2"><a href="'+esc(url0)+'" target="_blank" rel="noopener">내 카드 보기</a><button type="button" data-w="copy">링크 복사</button><button type="button" class="k" data-w="kko">카톡으로 보내기</button><a href="/card/move.html">다른 기기로 옮기기 ›</a></div></div><p class="nexty">새해 · 설 인사도 같은 곳에서 만들 수 있어요<br><a href="/use/">다른 것도 만들기 ›</a></p>';
-  each($('sendList').querySelectorAll('[data-w]'),function(b){b.onclick=function(){if(b.dataset.w==='copy'){var ok=function(){toast('주소를 복사했어요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url0).then(ok,function(){toast(url0)});else toast(url0);return}
-   if(window.CardEnv&&ST.pack){CardEnv.kakao(envC(),url0,function(){toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요')},LF+'/card/og.jpg?v=1');return}   /* v4.5 카톡 그림 = 봉투 겉면 */
-   if(!window.Kakao||!Kakao.Share){toast('카카오톡 여는 중이에요. 잠시 뒤에 다시 눌러 주세요');return}try{Kakao.Share.sendDefault({objectType:'feed',content:{title:s0.to+', 마음 카드가 도착했어요',description:fr?fr+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:LF+'/card/og.jpg?v=1',link:{mobileWebUrl:url0,webUrl:url0}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:url0,webUrl:url0}}]})}catch(e){toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요')}}});
+  /* v5.4 완성 뒤 보내기 상자 = 공통 부품 lf/done.js(카카오톡 · 문자 · 링크 · 내 카드 보기 · 다른 기기로 옮기기) */
+  var kk=function(u){if(window.CardEnv&&ST.pack){CardEnv.kakao(envC(),u,function(){toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요')},LF+'/card/og.jpg?v=1');return}
+   if(!window.Kakao||!Kakao.Share){toast('카카오톡 여는 중이에요. 잠시 뒤에 다시 눌러 주세요');return}Kakao.Share.sendDefault({objectType:'feed',content:{title:s0.to+', 마음 카드가 도착했어요',description:fr?fr+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:LF+'/card/og.jpg?v=1',link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]})};
+  $('sendList').innerHTML='<div id="lfDone"></div>';
+  if(window.LFDone)LFDone.mount('lfDone',{what:'카드',url:url0,msg:s0.to+', 마음 카드가 도착했어요.',kakao:kk,move:'/card/move.html',next:{text:'새해 · 설 인사도 같은 곳에서 만들 수 있어요',label:'다른 것도 만들기 ›',href:'/use/'},color:'#C8202F'});
+  try{if(window.LFWiz)LFWiz.clear();var rz=document.querySelector('.wzres');if(rz)rz.remove()}catch(eR){}   /* v5.4 완성 뒤엔 「만들던 카드」 묻지 않음 */
   setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100);return}
  $('sendH').textContent=SENT.length>1?'카드 '+SENT.length+'장이 준비됐어요 🎉':'카드가 준비됐어요 🎉';
  $('sendSub').textContent=ST.rmode==='group'?'단톡방이나 단체 문자에 이 주소 하나만 올리면 돼요.':SENT.length>1?'한 분씩 눌러 보내 주세요. 보낸 줄은 흐려져요.':'';
@@ -881,7 +885,7 @@ function draftApply(o){ST=o.ST;LIST=o.LIST||[];MX=o.MX||{photo:'',voice:''};$('m
 dots();
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
-<script src="make-wiz.js?v=5"></script>   <!-- v5.0 한 화면에 하나씩 · 번호 · 이어 쓰기 -->
+<script src="make-wiz.js?v=6"></script>   <!-- v5.0 한 화면에 하나씩 · 번호 · 이어 쓰기 -->
 <script src="/lf/frame.js?v=17"></script>
 </body>
 </html>
