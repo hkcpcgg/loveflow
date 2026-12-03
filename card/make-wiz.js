@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.7 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인 화면 끝에 「✏️ 직접 써넣기」 칸 · 누르면 글자 1~4자 · 「도장 만들기」 · 미리 보기 봉투에 바로 · ST.chopTxt(pack.js v1.5 txtCode) · [무손] 그 밖 v2.6 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
+/* (이전) 현재 버전 ▶ card/make-wiz.js · v2.7 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인 화면 끝에 「✏️ 직접 써넣기」 칸 · 누르면 글자 1~4자 · 「도장 만들기」 · 미리 보기 봉투에 바로 · ST.chopTxt(pack.js v1.5 txtCode) · [무손] 그 밖 v2.6 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.6 · 261203 · [대표 18시 27분 실폰 「우표 · 직인 고르는 게 존재감이 없음 · 봉투가 주인공이라 고른 건지 모름 · 고르는 것을 위로 · 하나씩 주인공으로」] 봉투 · 우표 · 직인 · 봉인 · 소리 화면: 고르는 칸이 맨 위 · 크게 세 줄 그물(봉투는 두 줄) · 고른 것은 빨간 테두리 + ✓ · 누르면 「「○○」 우표를 골랐어요 ✓ 「다음」을 누르세요」 · 봉투는 아래 작게 「미리 보기」(봉투 화면만 크게) · 「다시 섞기」는 봉투 화면에만 · [무손] 그 밖 v2.5 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.5 · 261203 · 고쳐 쓰기(?edit=)로 열면 「만들던 카드가 있어요」 묻지 않음 · ?resume=1 이면 묻지 않고 바로 이어 감 · [무손] 그 밖 v2.4 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.4 · 261203 · 결제 돌아옴(?cpay=)도 「만들던 카드가 있어요」 묻지 않음(완성 상자를 가리던 것) · [무손] 그 밖 v2.3 전부 */
@@ -107,7 +108,7 @@
     + '#packBox[data-row] .cepk .ch button.on{border-color:#C8202F;background:#FFF5F5;box-shadow:0 0 0 3px rgba(200,32,47,.18)}#packBox[data-row] .cepk .ch button.on::after{content:"✓";position:absolute;top:-9px;right:-7px;width:26px;height:26px;line-height:26px;border-radius:50%;background:#C8202F;color:#fff;font:900 15px "Noto Sans KR"}'
     + '#packBox[data-row] .cepk select{width:100%;font-size:17px;padding:14px}'
     + '#packBox .wzmy{position:relative}#packBox .wzmy.on{border-color:#C8202F!important;background:#FFF5F5}#packBox .wzmy.on::after{content:"✓";position:absolute;top:-9px;right:-7px;width:26px;height:26px;line-height:26px;border-radius:50%;background:#C8202F;color:#fff;font:900 15px "Noto Sans KR"}'
-    + '.wzmyf{margin:12px 0 4px;padding:12px;border:1.5px dashed #C8202F;border-radius:14px;background:#FFF9F5}.wzmyf p{margin:0 0 8px;font:700 13.5px "Noto Sans KR";color:#1E2A3A}.wzmyf div{display:flex;gap:8px}.wzmyf input{flex:1;min-width:0;font:700 18px "Noto Sans KR";padding:11px 12px;border:1.5px solid #D9D2C5;border-radius:10px}.wzmyf button{border:0;border-radius:10px;padding:0 16px;background:#C8202F;color:#fff;font:800 15px "Noto Sans KR"}'
+    + '.wzmyf{margin:12px 0 4px;padding:12px;border:1.5px dashed #C8202F;border-radius:14px;background:#FFF9F5}.wzmyf .wzshp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.wzmyf .wzshp button{flex:1;border:2px solid #D9D2C5;background:#fff;color:#1E2A3A;padding:10px;border-radius:10px;font:800 15px "Noto Sans KR"}.wzmyf .wzshp button.on{border-color:#C8202F;background:#FFF5F5;color:#C8202F}.wzmyf p{margin:0 0 8px;font:700 13.5px "Noto Sans KR";color:#1E2A3A}.wzmyf div{display:flex;gap:8px}.wzmyf input{flex:1;min-width:0;font:700 18px "Noto Sans KR";padding:11px 12px;border:1.5px solid #D9D2C5;border-radius:10px}.wzmyf .mk{border:0;border-radius:10px;padding:0 16px;background:#C8202F;color:#fff;font:800 15px "Noto Sans KR"}'
     + '.wzsw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;font:700 13.5px "Noto Sans KR";color:#B3261E}.wzsw span{animation:wzNudge 1.4s ease-in-out infinite}'
     + '@keyframes wzNudge{50%{transform:translateX(8px)}}.wzsw button{width:38px;height:38px;border-radius:50%;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76;font:800 18px "Noto Sans KR";cursor:pointer}'
     + '.wzok{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:#E8F7EE;color:#047A3A;font:800 13px "Noto Sans KR"}'
@@ -227,7 +228,7 @@
   document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);
 
   /* ── v2.7 직인 「✏️ 직접 써넣기」(대표 18시 35분 · 네모 도장 틀에 내 글자 1~4자) ── */
-  var MYOPEN = false;
+  var MYOPEN = false, MYROUND = false;
   function chopMine(box, pc) {
     var row = pc.querySelector('.ch[data-k="chop"]'); if (!row || !window.LFPack || !LFPack.txtCode) { return; }
     [].forEach.call(pc.querySelectorAll('.wzmy,#wzMyChop'), function (x) { x.parentNode.removeChild(x); });
@@ -240,10 +241,13 @@
     if (!row._wzMy) { row._wzMy = 1; row.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (b && !b.classList.contains('wzmy')) { ST.chopTxt = null; MYOPEN = false; } }, true); }
     if (!MYOPEN) { return; }
     var f = document.createElement('div'); f.id = 'wzMyChop'; f.className = 'wzmyf';
-    f.innerHTML = '<p>도장에 넣을 글자(1~4자 · 한글 · 한자 · 영문)</p><div><input type="text" maxlength="4" placeholder="예) 다복 · 福壽" value="' + (mine || '') + '"><button type="button">도장 만들기</button></div>';
+    if (mine) { MYROUND = LFPack.txtRound(ST.chopTxt); }
+    f.innerHTML = '<p>도장 모양</p><div class="wzshp"><button type="button" data-r="0"' + (MYROUND ? '' : ' class="on"') + '>▢ 네모</button><button type="button" data-r="1"' + (MYROUND ? ' class="on"' : '') + '>◯ 동그라미</button></div>'
+      + '<p>도장에 넣을 글자(1~4자 · 한글 · 한자 · 영문)</p><div><input type="text" maxlength="4" placeholder="예) 다복 · 福壽" value="' + (mine || '') + '"><button type="button" class="mk">도장 만들기</button></div>';
     row.parentNode.insertBefore(f, row.nextSibling);
-    f.querySelector('button').onclick = function (e) {
-      e.stopPropagation(); var code = LFPack.txtCode(f.querySelector('input').value);
+    [].forEach.call(f.querySelectorAll('.wzshp button'), function (x) { x.onclick = function (e) { e.stopPropagation(); MYROUND = x.getAttribute('data-r') === '1'; [].forEach.call(f.querySelectorAll('.wzshp button'), function (y) { y.classList.toggle('on', y === x); }); }; });
+    f.querySelector('.mk').onclick = function (e) {
+      e.stopPropagation(); var code = LFPack.txtCode(f.querySelector('input').value, MYROUND);
       if (!code) { toast('한글 · 한자 · 영문으로 1~4자를 써 주세요'); return; }
       ST.chopTxt = code; if (ST.pack) { ST.pack.chop = code; } MYOPEN = false;
       chopMine(box, pc); toast('「' + LFPack.txtOf(code) + '」 도장을 만들었어요 ✓ 「다음」을 누르세요');
@@ -255,7 +259,7 @@
     var pc = box.querySelector('.cepk'); if (!pc) { setTimeout(packShow, 200); return; }
     box.setAttribute('data-row', w.row);
     try { var pv0 = box.querySelector('.cepv'); if (pv0 && pv0.previousElementSibling !== pc && pc.nextElementSibling !== pv0) { pv0.parentNode.insertBefore(pc, pv0); } } catch (eM) { }   /* 고르는 칸을 봉투 미리 보기 위로 */   /* v2.6 고르는 칸이 위 · 봉투 미리 보기는 아래 · 칸은 크게 세 줄 그물 */
-    if (!pc._wzTap) { pc._wzTap = 1; pc.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.ch button'); if (!b) { return; } var n = (b.querySelector('b') || b).textContent; var r = WZ[W].row || ''; toast('「' + n + '」 ' + r + ({ '봉투': '를', '우표': '를', '직인': '을', '봉인': '을', '소리': '를' }[r] || '를') + ' 골랐어요 ✓ 「다음」을 누르세요'); }, true); }
+    if (!pc._wzTap) { pc._wzTap = 1; pc.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.ch button'); if (!b || b.classList.contains('wzmy')) { return; } var n = (b.querySelector('b') || b).textContent; var r = WZ[W].row || ''; toast('「' + n + '」 ' + r + ({ '봉투': '를', '우표': '를', '직인': '을', '봉인': '을', '소리': '를' }[r] || '를') + ' 골랐어요 ✓ 「다음」을 누르세요'); }, true); }
     var on = false;
     each(pc.children, function (c) {
       if (c.classList.contains('lb')) { on = c.textContent.indexOf(w.row) === 0; }
