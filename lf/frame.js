@@ -362,7 +362,7 @@ window.LFKakaoOut = function (u, auto) {
       + mi('마음 한마디', 'word', '#E59273', '/hanmadi/')
       + mi('삐뚤빼뚤 마음 도화지', 'draw', '#8A6FC9', '/draw/')
       + mi('관계 나침반', 'compass', '#1D9E75', '/compass.html')
-      + mi('그때 그 놀이', 'spark', '#C0872E', '/nori/')   /* ★v36 놀이-총괄-002 요청 2 */
+      /* ★v43 「그때 그 놀이」는 위 일곱 서비스 칸으로 옮김(두 번 나오지 않게) */
       + '<div class="lfx-grp">사랑흐름 여행</div>'
       + '<button class="lfx-big lfx-b5" data-u="/travel/"><i>' + svg('map', 20) + '</i><span><b>사랑흐름 여행</b><small>여행지도 · 편지 · 자서전</small></span></button>'
       + mi('선물하기', 'gift', '#4B33B0', '/pay.html?mode=gift')   /* ★v24 579 */
