@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/make.html · v5.7 · 261203 · [대표 18시 27분] make-wiz ?v=8(v2.6 · 봉투 · 우표 · 직인 · 봉인 고르는 칸을 위 · 크게). [무손] 그 밖 v5.6 전부. -->
+<!-- ★ 현재 버전 ▶ card/make.html · v5.8 · 261203 · [대표 18시 35분] 직인 「직접 써넣기」(ST.chopTxt 가 꾸러미 chop 이 됨) · pack.js ?v=5(v1.5) · make-wiz ?v=9(v2.7). [무손] 그 밖 v5.7 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.7 · 261203 · [대표 18시 27분] make-wiz ?v=8(v2.6 · 봉투 · 우표 · 직인 · 봉인 고르는 칸을 위 · 크게). [무손] 그 밖 v5.6 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.6 · 261203 · [대표 13시 58분 「고쳐 쓰기 · 이어 쓰기」] 고쳐 쓰기 card/make-edit.js v1(?edit=카드번호 · 주소 · 결제 그대로) · make-wiz ?v=7(v2.5). [무손] 그 밖 v5.5 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.5 · 261203 · [대표 13시 54분] 완성 상자에 「내가 만든 카드 모두 보기 ›」(card/mine.html) · done.js ?v=3. [무손] 그 밖 v5.4 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v5.4 · 261203 · [대표 12시 37분 · 12시 44분] make-wiz ?v=6(v2.4) · 결제 끝 상자를 공통 부품 lf/done.js v0.1 로(「카드가 완성됐어요 · 마음을 전할 분들에게 보내드리세요」 · 카카오톡 · 문자 · 링크 복사 · 만드신 분 확인용 「내 카드 보기(받는 분이 보는 화면 그대로)」 · 다른 기기로 옮기기). [무손] 그 밖 v5.3 전부. -->
@@ -457,7 +458,7 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
 <script src="art.js?v=6"></script>
 <script src="/lf/fx.js?v=5"></script>
-<script src="pack.js?v=4"></script>
+<script src="pack.js?v=5"></script>
 <script src="icons.js?v=2"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=1"></script>
@@ -545,7 +546,7 @@ function envC(){var fr=(($('from')&&$('from').value)||'').trim();return {what:'�
 function packDraw(){var b=$('packBox');if(!b)return;b.innerHTML='';if(!window.CardEnv){if(window.LFPack)LFPack.picker(b,ST.pack,function(p){ST.pack=p});return}
  b.insertAdjacentHTML('beforeend','<button type="button" class="mixb" id="mixBtn">다시 섞기</button><div id="packIn"></div>');
  $('mixBtn').onclick=function(){var biz=ST.pack&&ST.pack.biz;ST.pack=packRand();if(biz)ST.pack.biz=biz;tick();packDraw()};
- CardEnv.picker($('packIn'),envC(),function(p){var biz=ST.pack&&ST.pack.biz;ST.pack={env:p.env,stamp:p.stamp,chop:p.chop,seal:p.seal,sound:p.sound};if(biz)ST.pack.biz=biz})}
+ CardEnv.picker($('packIn'),envC(),function(p){var biz=ST.pack&&ST.pack.biz;ST.pack={env:p.env,stamp:p.stamp,chop:ST.chopTxt||p.chop,seal:p.seal,sound:p.sound};if(biz)ST.pack.biz=biz})}
 function packAuto(e){setTimeout(function(){var b=[].filter.call($('packBox').querySelectorAll('button'),function(x){return x.textContent==='이 봉투로 정하기'})[0];if(b&&!b.disabled)b.click()},30)}
 $('packBox').addEventListener('click',packAuto);$('packBox').addEventListener('change',packAuto);
 ST.pack=packRand();packDraw();
@@ -888,7 +889,7 @@ function draftApply(o){ST=o.ST;LIST=o.LIST||[];MX=o.MX||{photo:'',voice:''};$('m
 dots();
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
-<script src="make-wiz.js?v=8"></script>
+<script src="make-wiz.js?v=9"></script>
 <script src="make-edit.js?v=1"></script>   <!-- v5.6 고쳐 쓰기 ?edit= -->   <!-- v5.0 한 화면에 하나씩 · 번호 · 이어 쓰기 -->
 <script src="/lf/frame.js?v=17"></script>
 </body>

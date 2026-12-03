@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/pack.js · v1.4 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 「창문」 봉투의 주소 창 네모를 아예 그리지 않음 · 직인 고르기 · 무작위에서 祝(축) 뺌(예전 카드에 찍힌 祝 은 그대로 그려짐). 앞서 같은 판에서(대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 「창문」 봉투의 주소 창이 왼쪽 아래에 치우쳐 있던 것을 가운데로 · 봉투 앞 받는 분 이름 자리에 맞춤 · 창 안 가짜 줄 셋 뺌(봉투 25가지 전수검사 · 나머지는 좌우가 맞거나 일부러 그린 꼴). [무손] 그 밖 v1.3 전부.
+/* ★ 현재 버전 ▶ card/pack.js · v1.5 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인에 직접 써넣은 글자(1~4자 · 't-'+16진 · 서버 꾸러미 칸 그대로) · LFPack.txtCode · txtOf · fix 가 지킴 · [무손] 그 밖 v1.4 전부
+   (이전) ★ 현재 버전 ▶ card/pack.js · v1.4 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 「창문」 봉투의 주소 창 네모를 아예 그리지 않음 · 직인 고르기 · 무작위에서 祝(축) 뺌(예전 카드에 찍힌 祝 은 그대로 그려짐). 앞서 같은 판에서(대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 「창문」 봉투의 주소 창이 왼쪽 아래에 치우쳐 있던 것을 가운데로 · 봉투 앞 받는 분 이름 자리에 맞춤 · 창 안 가짜 줄 셋 뺌(봉투 25가지 전수검사 · 나머지는 좌우가 맞거나 일부러 그린 꼴). [무손] 그 밖 v1.3 전부.
    (이전 v1.3) card/pack.js · v1.3 · 261201 · [대표 18시 59분 OK · 인계 v3.4 9번] 봉투 이름이 같은 열(한지 · 한지 · 한지 등)에 색을 붙여 나눔(예 한지 · 미색 · 한지 · 연분홍 · 한지 · 연초록 · 봉투 색을 보고 정함) · 봉투 열쇠(k) · 색 · 그림은 그대로. [무손] 그 밖 v1.2 전부.
    (이전 v1.2) 261201 · [대표 15시 29분] 「마음」 직인을 한자 心 한 자로(이름도 心). (이전 v1.1) 261201 · [소통 261 · 258] 꾸러미에 biz(보내는 분 명함 번호 c-1001 꼴)를 지킴 · 「다시 섞기」에도 그대로. (이전 v1) 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 6장 · 대표님 12월 1일 12시 20분 「같은 그림의 카드를 두 사람이 받는 일이 가장 큰 문제」]
    디자인 꾸러미 — 봉투 열(색 두세 가지씩) · 옛 우표 열둘 · 소인(보낸 날) · 직인 여섯(보내는 분 이름 직인 포함) · 봉인 넷 · 소리 여섯.
@@ -152,7 +153,11 @@
     for (var i = 0; i < pos.length && i < c.length; i++) { t += '<text x="' + pos[i][0] + '" y="' + pos[i][1] + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="' + RED + '" font-family="serif">' + esc(c[i]) + '</text>'; }
     return svg('0 0 100 100', '<rect x="4" y="4" width="92" height="92" rx="6" fill="none" stroke="' + RED + '" stroke-width="6"/>' + t, ' width="100%" height="100%"');
   }
+  /* v1.5 직인 「직접 써넣기」 — 글자 1~4자(한글 · 한자 · 영문)를 't-' + 글자마다 16진 4자리로(서버 꾸러미 칸이 a-z0-9- 만 받음 · 24자 안) */
+  function txtCode(s) { s = String(s || '').replace(/[^가-힣一-鿿㐀-䶿A-Za-z]/g, '').slice(0, 4); if (!s) { return ''; } var o = 't-'; for (var i = 0; i < s.length; i++) { o += ('000' + s.charCodeAt(i).toString(16)).slice(-4); } return o; }
+  function txtOf(k) { var m = /^t-((?:[0-9a-f]{4}){1,4})$/.exec(String(k || '')); if (!m) { return ''; } var o = ''; for (var i = 0; i < m[1].length; i += 4) { o += String.fromCharCode(parseInt(m[1].substr(i, 4), 16)); } return o; }
   function chop(k, from) {
+    if (txtOf(k)) { return sq(txtOf(k)); }   /* v1.5 직접 써넣은 글자 */
     if (k === 'maeum') { return sq('心'); }   /* v1.2 대표 15시 29분 「마음은 한자 心 으로」 */
     if (k === 'bok') { return sq('福'); }
     if (k === 'chuk') { return svg('0 0 100 100', '<circle cx="50" cy="50" r="44" fill="none" stroke="' + RED + '" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="700" fill="' + RED + '" font-family="serif">축</text>', ' width="100%" height="100%"'); }
@@ -183,7 +188,7 @@
     var r = random(); p = p || {};
     function ok(list, v) { return keys(list).indexOf(v) >= 0; }
     return { env: ok(ENV, p.env) ? p.env : r.env, stamp: ok(STAMP, p.stamp) ? p.stamp : r.stamp, post: /^d\d{6}$/.test(p.post || '') ? p.post : r.post,
-      chop: ok(CHOP, p.chop) ? p.chop : r.chop, seal: ok(SEAL, p.seal) ? p.seal : r.seal, sound: ok(SOUND, p.sound) ? p.sound : r.sound,
+      chop: (ok(CHOP, p.chop) || txtOf(p.chop)) ? p.chop : r.chop, seal: ok(SEAL, p.seal) ? p.seal : r.seal, sound: ok(SOUND, p.sound) ? p.sound : r.sound,
       biz: /^c-\d{4,6}$/.test(p.biz || '') ? p.biz : '' };   /* v1.1 보내는 분 명함 번호 */
   }
 
@@ -272,6 +277,6 @@
     return { get: function () { return p; }, set: function (x) { p = fix(x); draw(); }, redraw: draw };
   }
 
-  window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopHtml: chopHtml,
+  window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopHtml: chopHtml, txtCode: txtCode, txtOf: txtOf,
     envSvg: envSvg, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
 })();

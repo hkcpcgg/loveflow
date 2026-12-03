@@ -48,6 +48,7 @@
         st.rmode = 'group'; st.tone3 = /에게$/.test(to) ? '0' : (c.tone === '고객' ? 'b' : '1');
         st.cover = c.art === 'photo' ? 'photo' : artIdx(c.art);
         st.pack = c.pack && c.pack.env ? c.pack : null;
+        st.chopTxt = (st.pack && window.LFPack && LFPack.txtOf && LFPack.txtOf(st.pack.chop)) ? st.pack.chop : null;   /* 직접 써넣은 직인 */
         st.shape = c.way || st.shape;
         var mi = moodIdx(c.mood); st.m = mi; st.mf = mi == null ? (c.mood || '') : '';
         if (st.m == null && !st.mf) { st.m = 0; }
