@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.1 · 261202 · [총괄 425 ②] 보내는 분 예시 「예) 복요리 맛집 다복」. [무손] 그 밖 v2 전부. */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 →」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
+/* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.1 · 261202 · [총괄 425 ②] 보내는 분 예시 「예) 복요리 맛집 다복」. [무손] 그 밖 v2 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2 · 261202 · [대표 17시 11분 「만드는 법 미리 보게」] 맨 위 번호 줄 오른쪽에 작은 「▶ 만드는 법 영상」 단추(누르면 /card/howto.js 창 · 1분 · 소리 없음 큰 자막 · 처음 부를 때 불러옴). [무손] 그 밖 v1 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v1 · 261202 · [대표 12월 2일 13시 48분~14시 5분 · 실폰으로 카드 만들기를 쓰며 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 손가락 · 그림은 갈래로 풀고 닫고 · 고르면 맨 위로 · 인사말도 갈래로 · 손글씨는 실수로 안 그어지게 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 막연한 지시 말고 초등학생도 하게」]
    card/make.html 의 다섯 단계(겉 · 받는 분 · 인사말 · 손글씨 · 덧붙이기) 계산은 그대로 두고, 그 위에 「한 화면에 하나씩」 틀을 씌움.
@@ -25,7 +26,7 @@
     { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','bok','candle'] },
     { t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise'] }
   ];
-  var OPEN = {};
+  var OPEN = {}, MORE = {}, STEP = 6;   /* v2.2 갈래마다 여섯 장씩 · 「더 보기」로 여섯 장 더 */
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var KIDX = {}; ART.forEach(function (a, i) { KIDX[a.k] = i; });
   GRP.forEach(function (g) { var ny = g.k[0].indexOf('pn') === 0; g.i = g.k.map(function (k) { return KIDX[k]; }).filter(function (i) { return i != null; }); if (!ny) { shuffle(g.i); } });
@@ -39,9 +40,11 @@
     if (ST.cover == null && !Object.keys(OPEN).length) { OPEN[0] = 1; }
     GRP.forEach(function (g, gi) {
       var on = !!OPEN[gi];
-      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + '</span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button><div class="wzgb">' + (on ? g.i.map(artBtn).join('') : '') + '</div></div>';
+      var pos = sg === gi ? g.i.indexOf(+ST.cover) : -1, cnt = Math.max(MORE[gi] || STEP, pos >= 0 ? Math.ceil((pos + 1) / STEP) * STEP : 0), rest = g.i.length - cnt;
+      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + ' <small>' + g.i.length + '장</small></span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button><div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
     });
     $('arts').innerHTML = h;
+    each($('arts').querySelectorAll('.wzmore'), function (b) { b.onclick = function () { var gi = +b.dataset.g; MORE[gi] = (MORE[gi] || STEP) + STEP; drawArts(); } });
     each($('arts').querySelectorAll('.wzgh'), function (b) { b.onclick = function () { var gi = +b.dataset.g; if (OPEN[gi]) { delete OPEN[gi]; } else { OPEN[gi] = 1; } tick(); drawArts(); } });
     each($('arts').querySelectorAll('.art'), function (b) {
       b.onclick = function () {
@@ -89,7 +92,7 @@
     + '.wzx{display:none!important}.wz-on .dots,.wz-on .step .go:not(#done){display:none!important}.wz-on #done{display:block}'
     + '.wzg{margin:8px 0;border:1.5px solid #E4DCCB;border-radius:14px;background:#fff;overflow:hidden}.wzgh{display:flex;align-items:center;gap:8px;width:100%;padding:13px 14px;border:0;background:#fff;font:800 15.5px "Noto Sans KR";color:#1E2B4A;cursor:pointer;text-align:left}'
     + '.wzgh span{flex:1}.wzgh em{font-style:normal;font-size:12px;color:#03A14B;font-weight:800}.wzgh i{font-style:normal;font-size:12.5px;color:#1E4A76;font-weight:700}.wzg.open .wzgh{background:#F3EEE4}'
-    + '.wzgb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px}.wzg.open .wzgb{padding:10px}.wzmine{width:100%;margin:4px 0 6px}'
+    + '.wzgb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 10px}.wzgb .art .pic{height:auto;aspect-ratio:3/4}.wzgb .art b{font-size:14px;padding:8px 4px 9px}.wzgh small{font-size:12.5px;font-weight:600;color:#8a8170;margin-left:4px}.wzmore{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:800 15px "Noto Sans KR";cursor:pointer}.wzg.open .wzgb{padding:10px}.wzmine{width:100%;margin:4px 0 6px}'
     + '.wzsw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;font:700 13.5px "Noto Sans KR";color:#B3261E}.wzsw span{animation:wzNudge 1.4s ease-in-out infinite}'
     + '@keyframes wzNudge{50%{transform:translateX(8px)}}.wzsw button{width:38px;height:38px;border-radius:50%;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76;font:800 18px "Noto Sans KR";cursor:pointer}'
     + '.wzok{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:#E8F7EE;color:#047A3A;font:800 13px "Noto Sans KR"}'
@@ -135,10 +138,10 @@
     if (w.s === 1 && !w.row) { secOf(1).querySelector('.h3t').textContent = '카드 그림'; }
     $('wzN').textContent = (W + 1) + ' / ' + N; $('wzT').textContent = w.t; $('wzS').textContent = w.sub || '';
     $('wzBar').style.width = Math.round((W + 1) / N * 100) + '%';
-    $('wzPrev').style.visibility = W ? 'visible' : 'hidden';
+    $('wzPrev').style.visibility = W ? 'visible' : 'hidden'; $('wzPrev').style.display = W ? '' : 'none';   /* v2.2 첫 장은 「다음」 하나만 가운데 */
     $('wzNext').parentNode.style.display = w.last ? 'grid' : 'grid';
     $('wzNext').style.display = w.last ? 'none' : '';
-    ft.style.gridTemplateColumns = w.last ? '1fr' : '96px 1fr';
+    ft.style.gridTemplateColumns = (w.last || !W) ? '1fr' : '96px 1fr';
     if (w.row) { packShow(); }
     if (w.gre) { greTabs(); }
     if (w.tab) { var tb = $('tabs').querySelector('[data-t="' + w.tab + '"]'); if (tb) { tb.click(); } padLock(true); }
@@ -199,6 +202,9 @@
     W = n; apply();
   }
   $('wzNext').onclick = next; $('wzPrev').onclick = prev;
+  /* v2.2 아래 메뉴 띠(#lfxTab)가 「다음」을 덮지 않게 그 높이만큼 위로 */
+  function tabGap() { var t = document.getElementById('lfxTab'), h = 0; if (t) { var r = t.getBoundingClientRect(), cs = getComputedStyle(t); if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0 && r.bottom >= window.innerHeight - 2) { h = Math.round(window.innerHeight - r.top); } } ft.style.bottom = h + 'px'; }
+  tabGap(); setTimeout(tabGap, 600); setTimeout(tabGap, 2000); window.addEventListener('resize', tabGap);
   window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.step')) { setTimeout(wzMark, 60); } }, true);
   document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);
