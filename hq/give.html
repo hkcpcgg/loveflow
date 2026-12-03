@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- hq/give.html · v0.1 시안 · 261203 · 총괄 · 결제 없이 발급(일곱 상품) 시험판 · 본부 ③ 판매 · 발급 › 「🎁 일곱 상품 발급」 칸 안에서 엶 · 대표 OK 11:45 · 실제 발급 없음(장부는 이 화면 안에만) · noindex -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결제 없이 발급 · 시험판</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Gowun+Batang:wght@700&display=swap">
+<style>
+body.inhq .top{padding-top:10px}body.inhq .top h1{font-size:20px}
+/* VOICE: 사랑흐름 본부의 차분한 사무 화면 · 대표님이 바로 눌러 보는 시험판
+   IDEA: 창고 불출 대장 — 내주는 칸, 받는 칸, 장부 칸이 한 줄로 이어짐
+   PICTURE: 위 띠의 세 칸 흐름(발급 › 받는 분 › 장부)이 그대로 탭이 됨
+   COLOUR and TYPE: 사랑흐름 남색 #1E4A76 · 금빛 #C9A96E · 흰 바탕 · Noto Sans KR / 제목 Gowun Batang
+   LAYOUT: 한 열 · 휴대폰에서도 그대로 · 표는 좁으면 줄마다 쌓임 */
+:root{color-scheme:light dark;--bg:light-dark(#F6F3EE,#12161d);--card:light-dark(#fff,#1b2230);--ink:light-dark(#22303f,#e7ebf1);--sub:light-dark(#5f6b78,#9aa6b4);--line:light-dark(#E6DDCF,#2c3647);--navy:light-dark(#1E4A76,#8fb6e3);--gold:#C9A96E;--red:#B3261E;--ok:#2f7d4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",-apple-system,sans-serif;overflow-x:clip}
+.top{background:#1E4A76;color:#fff;padding:16px max(5vw,16px) 0}
+.top h1{font:700 clamp(22px,4vw,30px)/1.25 "Gowun Batang",serif;margin:0 0 4px;text-wrap:balance}
+.top p{margin:0 0 14px;font-size:14px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:11px 16px;border-radius:12px 12px 0 0;font-weight:800;font-size:15px;background:rgba(255,255,255,.12)}
+.tabs a.on{background:var(--bg);color:var(--navy)}
+.tabs a i{font-style:normal;opacity:.7;margin-right:6px}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.note{font-size:13px;color:var(--sub);margin:0 0 14px}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.bx h2{margin:0 0 10px;font-size:17px;color:var(--navy)}
+label.l{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;cursor:pointer}
+.chips button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.chips button small{opacity:.7;margin-left:4px;font-size:12px}
+input,select,textarea{width:100%;min-height:44px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink)}
+textarea{min-height:64px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.go{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:14px}
+.go.gold{background:var(--gold);color:#22303f}.go.red{background:var(--red)}
+.go:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.warn{background:light-dark(#FFF4E5,#3a2c14);border:1px solid #E6C17A;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.links{font-size:13.5px;max-height:220px;overflow:auto;background:light-dark(#FAF8F4,#151b26);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}
+.links div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.links code{overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:light-dark(#EEF3F9,#22324a);color:var(--navy);white-space:nowrap}
+.tag.u{background:light-dark(#E8F4EC,#1d3527);color:var(--ok)}.tag.x{background:light-dark(#F7E7E6,#3a1f1e);color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub)}
+td.n{text-align:right;white-space:nowrap}
+.sm{font-size:13px;min-height:36px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.phone{max-width:380px;margin:0 auto;border:8px solid #1b1f27;border-radius:30px;overflow:hidden;background:#fff;color:#22303f}
+.phone .bar{background:#1E4A76;color:#fff;text-align:center;font-weight:800;padding:12px}
+.phone .in{padding:16px}
+.env{background:#a8222c;color:#fff;border-radius:14px;padding:18px;text-align:center}
+.env b{display:block;font:700 20px/1.4 "Gowun Batang",serif}
+.paid{border:1.5px solid #E6C17A;background:#FFFBF0;border-radius:14px;padding:14px;margin-top:12px}
+.paid h3{margin:0 0 6px;font-size:16.5px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13.5px;text-align:center}
+.flow div{background:light-dark(#EEF3F9,#1b2a40);border-radius:12px;padding:10px 6px}
+.flow b{display:block;color:var(--navy);font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#22303f;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){.row{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:12px}.stack td:empty{display:none}.flow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <h1>결제 없이 발급 · 본부 시험판</h1>
+  <p>선물 · 홍보 · 기관 제안 · 시험용으로 결제 없이 여는 길 · 누르면 실제처럼 움직이지만 실제로 발급되지는 않아요</p>
+  <nav class="tabs" id="tabs">
+    <a href="#issue" data-v="issue"><i>1</i>발급</a>
+    <a href="#receive" data-v="receive"><i>2</i>받는 분 화면</a>
+    <a href="#ledger" data-v="ledger"><i>3</i>불출 장부</a>
+  </nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const P=[['card','사랑흐름 마음 카드',1],['name','디지털 명함',0],['home','모바일 홈페이지',0],['post','디지털 전단지',0],['room','우리 이야기방',0],['nori','그때 그 놀이',0],['cwp','통합 솔루션',0]];
+const WHY=['선물','홍보','기관 제안','시험'];
+const WHO=['개인','단체 · 기관'];
+const DAY_ALERT=50; /* 하루 알림 기준 · 숫자는 대표님이 정함(시험판은 예시) */
+const S={view:'issue',p:'card',why:'선물',who:'개인',batches:[],last:null,open:null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pname=k=>(P.find(x=>x[0]===k)||[,'?'])[1];
+const now=()=>{const d=new Date();return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const rnd=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const url=c=>'www.loveflow.ai.kr/card/make.html?k='+c;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+const copy=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요'),()=>toast('복사가 막혔어요 · 길게 눌러 복사해 주세요'))}catch(e){toast('복사가 막혔어요')}};
+const todayCount=()=>S.batches.reduce((a,b)=>a+b.codes.length,0);
+
+function issueView(){
+  const live=P.find(x=>x[0]===S.p)[2];
+  return `<p class="note">여는 사람: 대표님 · 총괄만(본부 로그인 뒤) · 이 시험판은 누구나 눌러 볼 수 있게 열어 둠</p>
+  <div class="bx"><h2>무엇을 열까요</h2>
+    <label class="l">상품</label>
+    <div class="chips" id="pp">${P.map(x=>`<button type="button" data-p="${x[0]}" class="${S.p===x[0]?'on':''}">${x[1]}${x[2]?'':'<small>다음 차례</small>'}</button>`).join('')}</div>
+    ${live?'':'<div class="warn">이 상품은 결제 길이 아직 이어지지 않아, 시험판에서는 장부에만 적혀요. 마음 카드부터 실제로 이어 붙입니다.</div>'}
+    <div class="row">
+      <div><label class="l" for="qty">몇 개</label><input id="qty" type="number" inputmode="numeric" min="1" max="500" value="10"></div>
+      <div><label class="l">사유</label><div class="chips" id="why">${WHY.map(w=>`<button type="button" data-w="${w}" class="${S.why===w?'on':''}">${w}</button>`).join('')}</div></div>
+    </div>
+  </div>
+  <div class="bx"><h2>누구에게 주나요</h2>
+    <div class="chips" id="who">${WHO.map(w=>`<button type="button" data-o="${w}" class="${S.who===w?'on':''}">${w}</button>`).join('')}</div>
+    <label class="l" for="to">받는 곳 이름</label><input id="to" placeholder="${S.who==='개인'?'예: 홍길동 사장님':'예: ○○문화원 사무국'}">
+    <label class="l" for="memo">메모 (선택)</label><textarea id="memo" placeholder="예: 12월 강좌 수강생용 · 담당자 김○○"></textarea>
+  </div>
+  <div id="lim"></div>
+  <button class="go" id="doIssue" type="button">선물 링크 만들기</button>
+  <div id="result">${S.last?resultHtml(S.last):''}</div>`;
+}
+function resultHtml(b){
+  const all=b.codes.map(c=>'https://'+url(c.c)).join('\n');
+  return `<div class="bx" style="margin-top:14px"><h2>${esc(b.to)} 몫 ${b.codes.length}개를 만들었어요</h2>
+    <p class="note" style="margin:0">${pname(b.p)} · ${b.why} · ${b.at} · 장부 ${b.id}</p>
+    <div class="links">${b.codes.map(c=>`<div><code>${esc(url(c.c))}</code><span class="tag">${c.s}</span></div>`).join('')}</div>
+    <div class="row"><button class="go gold" type="button" data-copy="all">링크 모두 복사</button><button class="go" type="button" data-copy="msg">카톡 안내 글 복사</button></div>
+    <p class="note" style="margin-top:8px">${b.who==='단체 · 기관'?'단체 · 기관에는 링크 묶음을 사무국에 한 번에 넘기면, 사무국이 한 분께 하나씩 나눠 드려요.':'받는 분은 링크를 눌러 결제 없이 바로 만들어요.'}</p>
+  </div><textarea hidden id="allTxt">${esc(all)}</textarea>`;
+}
+function receiveView(){
+  const unused=[];S.batches.forEach(b=>b.codes.forEach(c=>{if(c.s==='안 받음'&&b.p==='card')unused.push([b,c])}));
+  const used=[];S.batches.forEach(b=>b.codes.forEach(c=>{if(c.s!=='안 받음')used.push([b,c])}));
+  const pick=S.open;
+  let phone;
+  if(!pick){phone=`<div class="env"><b>선물 링크를 골라 열어 보세요</b><span style="font-size:14px">왼쪽에서 링크 하나를 누르면 받는 분 화면이 여기에 떠요</span></div>`;}
+  else{
+    const [b,c]=pick;
+    if(c.s==='거둠')phone=`<div class="env" style="background:#5f6b78"><b>쓸 수 없는 선물 링크예요</b><span style="font-size:14px">보내 주신 분께 다시 받아 주세요</span></div>`;
+    else if(c.s==='씀'&&!c.mine)phone=`<div class="env" style="background:#5f6b78"><b>이미 쓰인 선물 링크예요</b><span style="font-size:14px">한 링크는 한 번만 쓸 수 있어요</span></div>`;
+    else phone=`<div class="env"><b>${esc(b.to)}께 드리는 선물</b><span style="font-size:14px">사랑흐름 마음 카드 · 크리스마스</span></div>
+      <p style="font-size:14px;color:#5f6b78;margin:12px 0 0">카드 만들기 맨 끝, 원래 결제 상자가 뜨던 자리예요.</p>
+      ${c.s==='씀'?`<div class="paid"><h3>선물로 만든 카드예요. 이제 보내실 수 있어요.</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sm" type="button">링크 복사</button><button class="sm" type="button" style="background:#FEE500;border-color:#FEE500;color:#191919">카톡으로 보내기</button></div></div>`
+      :`<div class="paid"><h3>선물로 받으셨어요</h3><p style="margin:0;font-size:14px">결제 없이 바로 보내실 수 있어요. 1년 동안 같은 주소로 열려요.</p><button class="go" type="button" id="useIt" style="background:#C8202F">이 카드 보내기</button></div>`}`;
+  }
+  return `<p class="note">받는 분은 결제 화면을 보지 않아요 · 링크 하나는 한 번만 · 거둬들인 링크는 열리지 않아요</p>
+  <div class="row" style="align-items:start">
+    <div class="bx"><h2>아직 안 받은 링크 (마음 카드)</h2>
+      ${unused.length?`<div class="links" style="max-height:300px">${unused.slice(0,40).map(([b,c])=>`<div><button class="sm" type="button" data-open="${c.c}">${c.c}</button><span class="note" style="margin:0">${esc(b.to)}</span></div>`).join('')}</div>`:`<p class="note" style="margin:0">1번 칸에서 마음 카드 링크를 먼저 만들어 주세요.</p>`}
+      ${used.length?`<h2 style="margin-top:14px">받았거나 거둔 링크</h2><div class="links">${used.slice(0,20).map(([b,c])=>`<div><button class="sm" type="button" data-open="${c.c}">${c.c}</button><span class="tag ${c.s==='씀'?'u':'x'}">${c.s}</span></div>`).join('')}</div>`:''}
+    </div>
+    <div class="phone"><div class="bar">마음 카드 만들기</div><div class="in">${phone}</div></div>
+  </div>`;
+}
+function ledgerView(){
+  const tot=todayCount(),u=S.batches.reduce((a,b)=>a+b.codes.filter(c=>c.s==='씀').length,0),x=S.batches.reduce((a,b)=>a+b.codes.filter(c=>c.s==='거둠').length,0);
+  return `<p class="note">한 번 적힌 줄은 지우지 않음 · 고치면 원래 값을 남김 · 매출 통계와 따로 셈(「선물 · 홍보 발급」)</p>
+  <div class="flow" style="margin-bottom:14px"><div><b>${tot}</b>오늘 내준 링크</div><div><b>${u}</b>쓰인 링크</div><div><b>${x}</b>거둔 링크</div></div>
+  <div class="bx"><h2>불출 장부</h2>
+  ${S.batches.length?`<table class="stack"><thead><tr><th>장부</th><th>언제 · 누가</th><th>상품</th><th>사유</th><th>받는 곳</th><th>개수</th><th>씀</th><th></th></tr></thead><tbody>
+  ${S.batches.map(b=>{const used=b.codes.filter(c=>c.s==='씀').length,left=b.codes.filter(c=>c.s==='안 받음').length;
+    return `<tr><td>${b.id}</td><td>${b.at} · 대표</td><td>${pname(b.p)}</td><td>${b.why}</td><td>${esc(b.to)}${b.memo?`<br><small class="note">${esc(b.memo)}</small>`:''}</td><td class="n">${b.codes.length}</td><td class="n">${used}</td><td>${left?`<button class="sm" type="button" data-back="${b.id}">안 쓴 ${left}개 거둬들이기</button>`:'<span class="tag u">끝</span>'}</td></tr>`}).join('')}
+  </tbody></table>`:'<p class="note" style="margin:0">아직 발급한 것이 없어요. 1번 칸에서 만들어 보세요.</p>'}
+  </div>
+  <div class="bx"><h2>실제로 붙일 때 이어지는 곳</h2>
+    <div class="flow"><div><b>본부 발급 화면</b>대표님 · 총괄 키로만 열림</div><div><b>결제 서버 장부</b>있는 선물 원장 · 발급 허가 탭을 넓혀 씀</div><div><b>각 상품 결제 상자</b>공통 lf/pay-one.js 가 링크를 확인하고 결제 대신 통과</div></div>
+    <p class="note" style="margin:10px 0 0">상품마다 따로 짓지 않음 · 결제 상자 하나만 고치면 일곱 상품이 같이 씀 · 하루 ${DAY_ALERT}개 넘으면 대표님께 알림(숫자는 대표님이 정함 · 시험판은 예시)</p>
+  </div>`;
+}
+function render(){
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
+  $('main').innerHTML=S.view==='receive'?receiveView():S.view==='ledger'?ledgerView():issueView();
+  if(S.view==='issue'){const q=$('qty');const chk=()=>{const n=+q.value||0;$('lim').innerHTML=(todayCount()+n>DAY_ALERT)?`<div class="warn">오늘 ${todayCount()+n}개가 돼요. 하루 ${DAY_ALERT}개를 넘으면 대표님께 알림이 가요(막지는 않음).</div>`:''};q.oninput=chk;chk();}
+}
+function go(v){S.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.v){e.preventDefault();go(t.dataset.v);return}
+  if(t.dataset.p){S.p=t.dataset.p;render();return}
+  if(t.dataset.w){S.why=t.dataset.w;render();return}
+  if(t.dataset.o){S.who=t.dataset.o;render();return}
+  if(t.id==='doIssue'){
+    const n=Math.max(1,Math.min(500,parseInt($('qty').value,10)||0)),to=$('to').value.trim();
+    if(!to){$('to').focus();toast('받는 곳 이름을 적어 주세요');return}
+    const b={id:'G-'+String(S.batches.length+1).padStart(3,'0'),at:now(),p:S.p,why:S.why,who:S.who,to:to,memo:$('memo').value.trim(),codes:[]};
+    for(let i=0;i<n;i++)b.codes.push({c:'LFG-'+rnd(4)+'-'+rnd(4),s:'안 받음'});
+    S.batches.unshift(b);S.last=b;render();setTimeout(()=>$('result').scrollIntoView({behavior:'smooth'}),50);return}
+  if(t.dataset.copy==='all'){copy($('allTxt').value);return}
+  if(t.dataset.copy==='msg'){copy(`[사랑흐름] ${S.last.to}께 ${pname(S.last.p)} 선물을 드려요.\n아래 링크를 누르면 결제 없이 바로 만드실 수 있어요(링크 하나에 한 분).\n`+$('allTxt').value);return}
+  if(t.dataset.open){let f=null;S.batches.forEach(b=>b.codes.forEach(c=>{if(c.c===t.dataset.open)f=[b,c]}));S.open=f;render();return}
+  if(t.id==='useIt'&&S.open){S.open[1].s='씀';S.open[1].mine=true;toast('장부에 「씀」으로 적혔어요');render();return}
+  if(t.dataset.back){const b=S.batches.find(x=>x.id===t.dataset.back);let k=0;b.codes.forEach(c=>{if(c.s==='안 받음'){c.s='거둠';k++}});toast(k+'개를 거둬들였어요');render();return}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['issue','receive','ledger'].includes(h)&&h!==S.view){S.view=h;render()}});
+if(new URLSearchParams(location.search).get('in')==='hq')document.body.classList.add('inhq');
+const h0=location.hash.slice(1);S.view=['issue','receive','ledger'].includes(h0)?h0:'issue';
+render();
+}
+</script>
+</body>
+</html>
