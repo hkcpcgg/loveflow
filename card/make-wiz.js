@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.4 · 261203 · 결제 돌아옴(?cpay=)도 「만들던 카드가 있어요」 묻지 않음(완성 상자를 가리던 것) · [무손] 그 밖 v2.3 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.5 · 261203 · 고쳐 쓰기(?edit=)로 열면 「만들던 카드가 있어요」 묻지 않음 · ?resume=1 이면 묻지 않고 바로 이어 감 · [무손] 그 밖 v2.4 전부 */
+/* (이전) 현재 버전 ▶ card/make-wiz.js · v2.4 · 261203 · 결제 돌아옴(?cpay=)도 「만들던 카드가 있어요」 묻지 않음(완성 상자를 가리던 것) · [무손] 그 밖 v2.3 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.3 · 261203 · [대표 12월 3일 12시 18분] 주소 꼬리 ?art=그림열쇠(예 pa01) — 카드 입구 견본에서 누른 그림을 골라 둔 채로 만들기 시작. [무손] 그 밖 v2.2 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 →」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.1 · 261202 · [총괄 425 ②] 보내는 분 예시 「예) 복요리 맛집 다복」. [무손] 그 밖 v2 전부. */
@@ -290,7 +291,7 @@
   if ($('allDone')) { $('allDone').addEventListener('click', clearResume); }
   window.LFWiz = { clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); apply(); }, n: N };
   function start() { drawArts(); apply(); }
-  var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId|cpay=/.test(location.search);
+  var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId|cpay=|edit=/.test(location.search);
   if (busy || typeof idb !== 'function') { start(); return; }
   idb(function (db) {
     if (!db) { start(); return; }
@@ -311,6 +312,7 @@
           W = tgt; apply(); toast('이어서 만들어요 ✓');
         };
         bx.querySelector('.b').onclick = function () { bx.parentNode.removeChild(bx); clearResume(); start(); };
+        if (Q.get('resume') === '1') { try { history.replaceState(null, '', location.pathname); } catch (e) { } bx.querySelector('.a').click(); }   /* v2.5 「내가 만든 카드」 › 「이어 만들기」로 오면 묻지 않고 바로 이어 감 */
       };
       q.onerror = function () { start(); };
     } catch (e) { start(); }
