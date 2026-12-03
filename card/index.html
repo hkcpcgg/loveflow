@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.17 · 261202 · [대표 18시 14분 견본에서 「카드 만들기 세 군데 · 빨간 것만 · 이름은 까만 글씨로」 · 실제 카드는 견본과 같게] 서명 글씨 색 빨강 › 먹색(#2b211c) · 카드 안 바닥 「카드 만들기」 글자 링크 뺌 → 카드 아래 빨간 「💌 카드 만들기」 하나(견본과 같은 꼴 · ?from=recv). [무손] 그 밖 v3.16 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.18 · 261203 · [급 · 총괄] 카드 서버를 부를 때 카드 번호를 「cid」로(구글 앞단이 「c=영문」을 막아 받는 카드가 「카드를 불러오지 못했어요」) · 마음 카드 서버 17 과 짝(17 을 붙인 뒤에 올림). [무손] 그 밖 v3.17 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.17 · 261202 · [대표 18시 14분 견본에서 「카드 만들기 세 군데 · 빨간 것만 · 이름은 까만 글씨로」 · 실제 카드는 견본과 같게] 서명 글씨 색 빨강 › 먹색(#2b211c) · 카드 안 바닥 「카드 만들기」 글자 링크 뺌 → 카드 아래 빨간 「💌 카드 만들기」 하나(견본과 같은 꼴 · ?from=recv). [무손] 그 밖 v3.16 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.16 · 261202 · [대표 12월 2일 11시 52분 「카드 한국어만 · 언어 선택 줄 자체를 없애」] 받는 카드 맨 위 「한국어 | English」 줄을 감춤(코드는 둠 · 늘 한국어). [무손] 그 밖 v3.15 전부. -->
 <!-- (이전) card/index.html · v3.15 · 261202 · [대표 12월 2일 11시 38분 「메인 안내 창처럼 컬러 통일 · 구현 안 되면 사기」] 카드 아래 단추 card/icons.js v2(메인 안내 창과 같은 네모 칸 · 예약하기 초록 · 「오시는 길」 › 「내비게이션」) · 단추 셋까지 › 여섯까지(서버가 셋까지 저장하던 것은 소통 대장으로 서버 맡은 방께). [무손] 그 밖 전부. -->
 <!-- (이전) card/index.html · v3.14 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 옛 봉투(#env) 봉인을 덮개 뾰족한 끝 위로(45% › 56%). 같은 판에서 · [대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 맨 아래 잇기 말 「카드 보내기」 › 「카드 만들기」(Make a card) · pack.js ?v=4(창문 봉투 가운데). [무손] 그 밖 v3.13 전부. -->
@@ -317,7 +318,7 @@ function fillCard(d, again){
     if (d.has && d.has.photo) {
       var w=document.createElement('div'); w.className='art'; w.style.height='220px'; w.textContent='';
       var wt=document.createElement('div'); wt.className='wait'; wt.textContent=t('photoWait'); pic.appendChild(w); pic.appendChild(wt);
-      api(mk({a:'media', c:CID, m:'photo'})).then(function(r){ if(r&&r.ok&&r.data){ pic.innerHTML=''; var im=new Image(); im.alt=''; im.className='ph'; im.src=r.data; pic.classList.add('hp'); pic.style.background='#fff'; pic.appendChild(im); } else { drawArt(); } }).catch(drawArt);
+      api(mk({a:'media', cid:CID, m:'photo'})).then(function(r){ if(r&&r.ok&&r.data){ pic.innerHTML=''; var im=new Image(); im.alt=''; im.className='ph'; im.src=r.data; pic.classList.add('hp'); pic.style.background='#fff'; pic.appendChild(im); } else { drawArt(); } }).catch(drawArt);
     } else { drawArt(); }
   }
   var vb = $('voiceBox'); vb.innerHTML='';
@@ -329,7 +330,7 @@ function fillCard(d, again){
     b.addEventListener('click', function(){
       if (au) { if (au.paused) { au.play(); ic.textContent='❚❚'; } else { au.pause(); ic.textContent='▶'; } return; }
       tx.textContent=t('voiceLoad');
-      api(mk({a:'media', c:CID, m:'voice'})).then(function(r){
+      api(mk({a:'media', cid:CID, m:'voice'})).then(function(r){
         tx.textContent=t('voice'); if(!r||!r.ok){ toast(t('fail')); return; }
         au=new Audio(r.data); au.onended=function(){ ic.textContent='▶'; };
         au.play().then(function(){ ic.textContent='❚❚'; }).catch(function(){ toast(t('fail')); });
@@ -372,7 +373,7 @@ function bizLoad(c, all){
   var no = c && c.pack && /^c-\d{4,6}$/.test(c.pack.biz||'') ? c.pack.biz.toUpperCase() : '';
   var box=$('biz'); if (box.__on) { return; } box.__on=1;
   var has=(all&&all.has)||{};
-  ['face','cover'].forEach(function(m){ if (has[m]) { api(mk({a:'media', c:CID, m:m})).then(function(r){ if (r&&r.ok&&r.data) { BZ['my'+m]=r.data; bizPaint(BZ, no); } }).catch(function(){}); } });   /* v3.8 보내는 분이 올린 얼굴 · 사업장 사진 */
+  ['face','cover'].forEach(function(m){ if (has[m]) { api(mk({a:'media', cid:CID, m:m})).then(function(r){ if (r&&r.ok&&r.data) { BZ['my'+m]=r.data; bizPaint(BZ, no); } }).catch(function(){}); } });   /* v3.8 보내는 분이 올린 얼굴 · 사업장 사진 */
   if (!no) { return; }
   var n='lfbz'+Date.now(), sc=document.createElement('script');
   window[n]=function(d){ try{ delete window[n]; }catch(e){} sc.remove(); if (!d || d.status!=='ok') { return; } Object.keys(d).forEach(function(k){ BZ[k]=d[k]; }); bizPaint(BZ, no); };
@@ -427,7 +428,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
   paintLang();
   if (!CID) { showState('make'); return; }
   if (!/^[a-z0-9]{6,20}$/.test(CID)) { showState('none'); return; }
-  var k = myKey(CID), p = {a:'get', c:CID};
+  var k = myKey(CID), p = {a:'get', cid:CID};
   if (k) p.k = k; if (PV) p.pv = '1';
   api(p).then(function(d){
     if (!d || !d.ok) { showState(d && d.code ? d.code : 'err'); return; }
