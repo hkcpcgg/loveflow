@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v40 · 261203 · [총괄 · 대표 OK 12월 3일 00시 23분 · 보고서 261202_2355 해결 1번] 공통 부품 「늘 새 화면」(lf/fresh.js)을 모든 화면에서 불러 씀 — 휴대폰 · 카톡에 남은 옛 화면이면 열자마자 새 화면으로. [무손] 그 밖 v39 전부.
+   현재 버전 ▶ lf/frame.js · v41 · 261203 · [총괄 · 대표 13시 35분 「위 로고는 사랑흐름 메인 · 아래 ⌂ 는 그 서비스 홈 · 공유는 그 화면 · 앞으로 만들어질 때도 이 규칙」 · 소통 506번 상품 공사 부탁 포함] ① 아래 ⌂ = 그 서비스 홈(경로 표 SVC · /card/ › /card/home.html · /poster/ › /poster/make.html(전단지 입구가 생기면 바꿈) · /nori/ · /use/ · /hanmadi/ · /draw/ · 화면이 LF_SVC 를 주면 그것 · 표에 있는 서비스는 화면의 LF_WAY.home 보다 표가 먼저 — 화면마다 ⌂ 가 달라지는 것을 막음 · 표에 없는 자서전 등은 그대로) ② 공유 = 지금 화면(LF_SHARE 가 있으면 그것 · 없으면 이 주소 + og 제목 · 설명 · 그림 · 고침열쇠 · 로그인 꼬리표는 지움) ③ 위 로고는 그대로 사랑흐름 메인. [무손] 그 밖 v40 전부.
+   (이전) lf/frame.js · v40 · 261203 · [총괄 · 대표 OK 12월 3일 00시 23분 · 보고서 261202_2355 해결 1번] 공통 부품 「늘 새 화면」(lf/fresh.js)을 모든 화면에서 불러 씀 — 휴대폰 · 카톡에 남은 옛 화면이면 열자마자 새 화면으로. [무손] 그 밖 v39 전부.
    (이전) lf/frame.js · v39 · 261126 · [대표 OK 261126 17:10 「1번은 일단 넣으시고」] ☰ 맨 위(우리 이야기 · 기록관 위)에 「사랑흐름 서비스 이용」 큰 칸 하나(→ /use/). [무손] 그 밖 v38 전부.
    (이전) lf/frame.js · v38 · 261125 · [통합 표준 v0.2 단추 말 · 우리이야기-총괄-018 4장에서 찾음] 공유가 안 될 때 뜨는 말 「주소를 복사했습니다 · 주소를 복사해 주세요」 › 「링크를 복사했어요 · 링크를 복사해 주세요」. 그 밖 v37 그대로.
    (이전) lf/frame.js · v37 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 카톡에서 바깥으로 넘기기 전 한 줄 안내(LFKakaoOut · 이유 · 돌아오는 길 · 막히면 「휴대폰 기본 앱에서 열기」) · 「브라우저 메뉴」 → 「메뉴」 · 넘기는 동작은 그대로(533).
@@ -365,18 +366,36 @@ window.LFKakaoOut = function (u, auto) {
   /* ★v29 696 공유하기 — 카카오톡 공유 카드 · 안 되면 휴대폰 공유 창 · 주소 복사 */
   function shareFallback(H) {
     try {
-      if (navigator.share) { navigator.share({ title: '사랑흐름', text: '마음을 잇고, 이야기를 남기다 — 사랑흐름', url: H })['catch'](function () {}); return; }
+      if (navigator.share) { var I = shareInfo(); navigator.share({ title: I.title, text: I.desc, url: H })['catch'](function () {}); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(H).then(function () { alert('링크를 복사했어요'); }, function () { prompt('링크를 복사해 주세요', H); }); return; }
     } catch (e) {}
     prompt('링크를 복사해 주세요', H);
   }
+  /* ★v41 공유는 「지금 있는 화면」을 보냄(대표 261203 13:25 · 13:35 「카드에서 공유했더니 사랑흐름 메인이 붙음」)
+     · 화면이 window.LF_SHARE = { url, title, desc, img } (또는 그것을 돌려주는 함수)를 두면 그것
+     · 없으면 이 화면 주소 + 화면의 og:title · og:description · og:image(없으면 사랑흐름 기본)
+     · 고침열쇠 · 로그인 꼬리표(k · key · me · code · state · cpay · pv · token)는 지우고 보냄 */
+  function shareInfo() {
+    var X = window.LF_SHARE; try { if (typeof X === 'function') { X = X(); } } catch (e) { X = null; }
+    function meta(n) { var m = document.querySelector('meta[property="' + n + '"]'); return m ? (m.getAttribute('content') || '') : ''; }
+    var u = location.origin + location.pathname, q = [];
+    (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) { return; } var k = kv.split('=')[0]; if (!/^(k|key|me|code|state|cpay|pv|token|kerr)$/.test(k)) { q.push(kv); } });
+    if (q.length) { u += '?' + q.join('&'); }
+    var sv = svcOf();
+    return {
+      url: (X && X.url) || u,
+      title: (X && X.title) || meta('og:title') || document.title || (sv ? sv.name : '사랑흐름'),
+      desc: (X && X.desc) || meta('og:description') || '마음을 잇고, 이야기를 남기다',
+      img: (X && X.img) || meta('og:image') || 'https://www.loveflow.ai.kr/og-image.png?v=261117'
+    };
+  }
   function share() {
-    var H = 'https://www.loveflow.ai.kr/';
+    var I = shareInfo(), H = I.url;
     function send() {
       try {
         if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
         Kakao.Share.sendDefault({ objectType: 'feed',
-          content: { title: '사랑흐름', description: '마음을 잇고, 이야기를 남기다', imageUrl: H + 'og-image.png?v=261117', imageWidth: 2400, imageHeight: 1260, link: { mobileWebUrl: H, webUrl: H } },
+          content: { title: I.title, description: I.desc, imageUrl: I.img, link: { mobileWebUrl: H, webUrl: H } },
           buttons: [{ title: '자세히 보기', link: { mobileWebUrl: H, webUrl: H } }] });
       } catch (e) { shareFallback(H); }
     }
@@ -387,7 +406,7 @@ window.LFKakaoOut = function (u, auto) {
     setTimeout(function () { if (!done) { done = 1; shareFallback(H); } }, 5000);
     document.head.appendChild(s);
   }
-  window.LFShare = share;
+  window.LFShare = share; window.LFShareInfo = shareInfo;   /* ★v41 */
 
   function openMenu() {
     var m = document.getElementById('lfxMenu');
@@ -508,8 +527,17 @@ window.LFKakaoOut = function (u, auto) {
      · 화면이 자기 것(.way3 · 본부 #lfHqWay · body data-lf-way="own")을 가졌으면 그것을 씀
      · 화면이 window.LF_WAY = { back, home, fwd } 를 주면 그 뜻으로(자서전 물음 = 앞 물음 · 자서전 홈 · 다음 물음)
      · 글 쓰는 칸을 눌러도 숨지 않음(화면 안에 놓임) */
+  /* ★v41 서비스 홈 표 — 아래 ⌂ 는 그 서비스 홈으로(대표 261203 13:35 · 위 로고만 사랑흐름 메인) · 화면이 window.LF_SVC = { home, name } 를 주면 그것이 먼저 */
+  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드'], ['/poster/', '/poster/make.html', '디지털 전단지'], ['/nori/', '/nori/', '그때 그 놀이'], ['/use/', '/use/', '사랑흐름 서비스 이용'], ['/hanmadi/', '/hanmadi/', '마음 한마디'], ['/draw/', '/draw/', '마음 도화지']];
+  function svcOf() {
+    var S = window.LF_SVC; if (S && S.home) { return S; }
+    var p = location.pathname || '/';
+    for (var i = 0; i < SVC.length; i++) { if (p.indexOf(SVC[i][0]) === 0) { return { home: SVC[i][1], name: SVC[i][2] }; } }
+    return null;
+  }
   function wayHome() {
     var p = location.pathname || '/';
+    var sv = svcOf(); if (sv) { return sv.home; }
     if (p.indexOf('/memoir/') === 0) {
       var pp = ''; try { pp = sessionStorage.getItem('lf_passport') || localStorage.getItem('lf_passport') || ''; } catch (e) {}
       return '/memoir/home.html' + (pp ? '?id=' + encodeURIComponent(pp) : '');
@@ -522,7 +550,7 @@ window.LFKakaoOut = function (u, auto) {
     if (r.indexOf(location.origin) === 0 && history.length > 1) { history.back(); } else { location.href = wayHome(); }
   }
   function wayFwd() { var W = window.LF_WAY; if (W && W.fwd && W.fwd() === true) { return; } history.forward(); }
-  function wayGoHome() { var W = window.LF_WAY; if (W && W.home && W.home() === true) { return; } location.href = wayHome(); }
+  function wayGoHome() { var sv = svcOf(); if (sv) { location.href = sv.home; return; } var W = window.LF_WAY; if (W && W.home && W.home() === true) { return; } location.href = wayHome(); }   /* ★v41 서비스 홈 표가 먼저(화면마다 다른 ⌂ 막음) */
   function way3() {
     if (document.getElementById('lfxWay')) { return; }
     var b = document.body;
