@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.4.2 · 2026-12-03 18:05 · 대표님 18시 1분 「영상이 비슷한 게 둘 · 사랑흐름 홈 팝업으로 달아 놓은 것을 걸어 달라」 · watch 칸에 href(화면) 도 — 누르면 그 화면 위 창(LFPeek)에서 그 화면이 열림 · 닫기 = 그 자리 · src(영상) 는 그대로
  * v0.4.1 · 2026-12-03 17:40 · 대표님 17시 37분 「아래로 늘리지 말고 두 개를 나란히 · 핵심만 · 누르면 안내」 · 영상 칸(watch · howto)을 나란히 두 칸(그림 + ▶ + 짧은 한 줄 · short 칸 · 없으면 label)
  * v0.4 · 2026-12-03 17:30 · 대표님 17시 26분 실폰 「영상을 보고 나서 만들기 · 밑에서 오르락내리락 하며 일을 하라고? · 메인에 걸린 다복 예시를 먼저 보고 › 1분 영상 보고 › 그 밑에 만들기」 · 상품 공사 지음(총괄 확인 · 소통 대장)
  *        차례를 견본 › 실제 보기(more) › 영상들(watch · 새 칸) › 1분 만드는 법(howto) › 「○○ 만들기」 › 내가 만든 › 접힘 › 함께 쓰면 좋은 상품 으로 · 영상이 만들기 아래에 있던 것을 위로
@@ -126,8 +127,8 @@
       a.classList.add('ing'); if (a.classList.contains('go') || a.classList.contains('more')) { a.setAttribute('data-t', a.textContent); a.textContent = '여는 중…'; } });
     window.addEventListener('pageshow', function () { [].forEach.call(el.querySelectorAll('a.ing'), function (a) { a.classList.remove('ing'); if (a.getAttribute('data-t')) { a.textContent = a.getAttribute('data-t'); a.removeAttribute('data-t'); } }); });
     var mn = el.querySelector('#lfiMine'); if (mn && o.mine.check && window.fetch) fetch(o.mine.href.split('?')[0], { method: 'HEAD' }).then(function (r) { if (r.ok) mn.hidden = false; }).catch(function () {});
-    [].forEach.call(el.querySelectorAll('.wt[data-wi]'), function (b) { b.onclick = function () { var v = o.watch[+b.getAttribute('data-wi')]; if (v && v.src) play(v.src, v.label); }; });
+    [].forEach.call(el.querySelectorAll('.wt[data-wi]'), function (b) { b.onclick = function () { var v = o.watch[+b.getAttribute('data-wi')]; if (!v) return; if (v.href) { if (window.LFPeek) { LFPeek.open(v.href, v.label || ''); } else { location.href = v.href; } return; } if (v.src) play(v.src, v.label); }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, ver: '0.4.1' };
+  window.LFIntro = { mount: mount, ver: '0.4.2' };
 })();
