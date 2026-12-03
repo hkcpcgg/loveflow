@@ -1,10 +1,11 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.2 · 2026-12-03 11:35 · 대표님 「강점을 먼저 설명하고 견본을 보게 · 견본 먼저 보고 바로 만들기로 흘러 들어가면 강점을 모른 채 들어감」 › 차례를 강점 › 견본 › 만들기로 바꿈
  * v0.1 · 2026-12-03 · 총괄 지음 · 대표님 12월 3일 11시 10분 · 11시 23분
  *   「견본을 먼저 풍성하게 보여 주고 → 그 속 기능 → 만들기로 · 일곱 상품 표준 틀 하나로 · 말로만 하지 말고 엔진을 장착시켜 줘라」
  *
  * 차례(바꾸지 않음):
- *   ① 제목(강점 한 줄) ② 견본 도는 창(명함 방 card/my v21 꼴 그대로 · 옆으로 · 저절로 넘어감 · 손대면 멈춤 · 누르면 그 견본)
- *   ③ 견본 더 보기 ④ 이런 게 돼요 ⑤ 함께 쓰면 좋은 상품 ⑥ 1분 만드는 법 영상 ⑦ 「○○ 만들기」 단추 하나
+ *   ① 제목(강점 한 줄) ② 이런 게 돼요(강점) ③ 견본 도는 창(「이렇게 쓰여요」 · 명함 방 card/my v21 꼴 · 옆으로 · 저절로 넘어감 · 손대면 멈춤 · 누르면 그 견본)
+ *   ④ 견본 더 보기 ⑤ 함께 쓰면 좋은 상품 ⑥ 1분 만드는 법 영상 ⑦ 「○○ 만들기」 단추 하나
  *   ⑧ 접힘 칸(상품별 · 누르면 펼침)
  *   값은 넣지 않음(값은 만들기 안 · 결제 직전에만)
  *
@@ -31,6 +32,7 @@
       + '.lfi .swr span em{position:absolute;right:0;bottom:2px;font-style:normal;font-size:13px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:3px 10px}'
       + '.lfi .swd{position:absolute;left:0;right:0;bottom:12px;z-index:2;text-align:center;pointer-events:none}.lfi .swd i{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 3px;transition:width .2s}.lfi .swd i.on{background:#fff;width:18px;border-radius:4px}'
       + '.lfi .swb{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1E4A76;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}.lfi .swb.l{left:8px}.lfi .swb.r{right:8px}'
+      + '.lfi .bx0{margin:0 0 18px}.lfi .sh{margin:0 0 8px;font-size:17px;color:#1E4A76;text-align:center}'
       + '.lfi .more{display:block;text-align:center;margin:10px 0 0;padding:13px;border-radius:14px;background:#C9A96E;color:#2E3A46;font-weight:800;font-size:16px;text-decoration:none}'
       + '.lfi .bx{background:#FFFCF7;border:1px solid #E6DDCF;border-radius:16px;padding:14px 16px;margin:14px 0 0}.lfi .bx h2{margin:0 0 8px;font-size:17px;color:#1E4A76}'
       + '.lfi .cn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfi .cn div{background:#fff;border:1px solid #EEE6D9;border-radius:12px;padding:10px;font-size:14px;line-height:1.45;word-break:keep-all}.lfi .cn b{display:block;font-size:22px;margin-bottom:2px}'
@@ -57,11 +59,12 @@
     css(o.color || '#1E4A76');
     var h = '<div class="lfi">';
     if (o.title) h += '<h1>' + o.title + '</h1>';
+    if (o.can && o.can.length) h += '<div class="bx bx0"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c) { return '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
+    h += '<h2 class="sh">' + esc(o.sampleTitle || '이렇게 쓰여요') + '</h2>';
     h += '<div class="sw"><div class="swr">' + (o.samples || []).map(function (s) {
       return '<a class="' + (s.fit === 'contain' ? 'ct' : '') + '" href="' + esc(s.href || '#') + '" style="background-image:url(\'' + esc(s.img) + '\')"><span>' + (s.tag ? '<i>' + esc(s.tag) + '</i>' : '') + '<b>' + esc(s.name) + '</b><em>보기 ›</em></span></a>';
     }).join('') + '</div><div class="swd"></div><button type="button" class="swb l" aria-label="앞 견본">‹</button><button type="button" class="swb r" aria-label="뒤 견본">›</button></div>';
     if (o.more && o.more.href) h += '<a class="more" href="' + esc(o.more.href) + '">' + esc(o.more.label || '견본 더 보기') + ' ›</a>';
-    if (o.can && o.can.length) h += '<div class="bx"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c) { return '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
     if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b>' + p.ic + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
     if (o.howto) h += '<button type="button" class="ht" id="lfiHow"><img alt="" src="' + esc(o.howto.img) + '"><span><b>▶ ' + esc(o.howto.label || '1분 만에 보는 만드는 법') + '</b><span>' + esc(o.howto.sub || '') + '</span></span></button>';
     if (o.make) h += '<a class="go" href="' + esc(o.make.href) + '">' + esc(o.make.label) + '</a>' + (o.make.note ? '<p class="gn">' + esc(o.make.note) + '</p>' : '');
@@ -70,5 +73,5 @@
     car(el.querySelector('.sw'));
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, ver: '0.1' };
+  window.LFIntro = { mount: mount, ver: '0.2' };
 })();
