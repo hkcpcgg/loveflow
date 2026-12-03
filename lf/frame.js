@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v41 · 261203 · [총괄 · 대표 13시 35분 「위 로고는 사랑흐름 메인 · 아래 ⌂ 는 그 서비스 홈 · 공유는 그 화면 · 앞으로 만들어질 때도 이 규칙」 · 소통 506번 상품 공사 부탁 포함] ① 아래 ⌂ = 그 서비스 홈(경로 표 SVC · /card/ › /card/home.html · /poster/ › /poster/make.html(전단지 입구가 생기면 바꿈) · /nori/ · /use/ · /hanmadi/ · /draw/ · 화면이 LF_SVC 를 주면 그것 · 표에 있는 서비스는 화면의 LF_WAY.home 보다 표가 먼저 — 화면마다 ⌂ 가 달라지는 것을 막음 · 표에 없는 자서전 등은 그대로) ② 공유 = 지금 화면(LF_SHARE 가 있으면 그것 · 없으면 이 주소 + og 제목 · 설명 · 그림 · 고침열쇠 · 로그인 꼬리표는 지움) ③ 위 로고는 그대로 사랑흐름 메인. [무손] 그 밖 v40 전부.
+   현재 버전 ▶ lf/frame.js · v42 · 261203 · [총괄 · 대표 OK 13시 53분 「사랑흐름 아이콘을 없애면 유령회사 같다 · 대신 어디로 가는지 알려 줘라」] ① 위 띠 사랑흐름 로고는 그대로 두고 아래에 작은 글 「사랑흐름 홈」(누르면 사랑흐름 메인) ② 아래 ⌂ 아래에 그 서비스 홈 이름(카드 홈 · 전단지 홈 · 놀이 홈 · 서비스 이용 홈 · 마음 한마디 홈 · 도화지 홈 · 자서전 홈 · 그 밖 사랑흐름 홈). [무손] 그 밖 v41 전부.
+   (이전) lf/frame.js · v41 · 261203 · [총괄 · 대표 13시 35분 「위 로고는 사랑흐름 메인 · 아래 ⌂ 는 그 서비스 홈 · 공유는 그 화면 · 앞으로 만들어질 때도 이 규칙」 · 소통 506번 상품 공사 부탁 포함] ① 아래 ⌂ = 그 서비스 홈(경로 표 SVC · /card/ › /card/home.html · /poster/ › /poster/make.html(전단지 입구가 생기면 바꿈) · /nori/ · /use/ · /hanmadi/ · /draw/ · 화면이 LF_SVC 를 주면 그것 · 표에 있는 서비스는 화면의 LF_WAY.home 보다 표가 먼저 — 화면마다 ⌂ 가 달라지는 것을 막음 · 표에 없는 자서전 등은 그대로) ② 공유 = 지금 화면(LF_SHARE 가 있으면 그것 · 없으면 이 주소 + og 제목 · 설명 · 그림 · 고침열쇠 · 로그인 꼬리표는 지움) ③ 위 로고는 그대로 사랑흐름 메인. [무손] 그 밖 v40 전부.
    (이전) lf/frame.js · v40 · 261203 · [총괄 · 대표 OK 12월 3일 00시 23분 · 보고서 261202_2355 해결 1번] 공통 부품 「늘 새 화면」(lf/fresh.js)을 모든 화면에서 불러 씀 — 휴대폰 · 카톡에 남은 옛 화면이면 열자마자 새 화면으로. [무손] 그 밖 v39 전부.
    (이전) lf/frame.js · v39 · 261126 · [대표 OK 261126 17:10 「1번은 일단 넣으시고」] ☰ 맨 위(우리 이야기 · 기록관 위)에 「사랑흐름 서비스 이용」 큰 칸 하나(→ /use/). [무손] 그 밖 v38 전부.
    (이전) lf/frame.js · v38 · 261125 · [통합 표준 v0.2 단추 말 · 우리이야기-총괄-018 4장에서 찾음] 공유가 안 될 때 뜨는 말 「주소를 복사했습니다 · 주소를 복사해 주세요」 › 「링크를 복사했어요 · 링크를 복사해 주세요」. 그 밖 v37 그대로.
@@ -198,8 +199,10 @@ window.LFKakaoOut = function (u, auto) {
     + '.lfx-top{position:fixed;top:0;left:0;right:0;z-index:1500;height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;'
     +   'padding:0 10px;background:var(--lf-navy);color:#fff;box-sizing:border-box;font-family:inherit}'
     + '.lfx-hq{flex:0 0 auto;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#534AB7;color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}'
-    + '.lfx-logo{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;border:0;padding:0;cursor:pointer;flex:0 0 36px;overflow:hidden}'
-    + '.lfx-logo img{width:28px;height:28px;object-fit:contain;display:block}'
+    + '.lfx-logo{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;cursor:pointer;flex:0 0 auto;min-width:48px;color:#fff;font-family:inherit}'
+    + '.lfx-lc{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}'
+    + '.lfx-logo img{width:25px;height:25px;object-fit:contain;display:block}'
+    + '.lfx-ll{font-size:9.5px;line-height:1;font-weight:700;opacity:.9;white-space:nowrap}'   /* ★v42 로고 아래 「사랑흐름 홈」 */
     + '.lfx-title{flex:1;text-align:center;font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
     + '.lfx-slot{position:absolute;right:54px;top:50%;transform:translateY(-50%);display:flex;gap:6px}'
     + '.lfx-slot>*{width:32px!important;height:32px!important;border-radius:50%!important;border:0!important;background:rgba(255,255,255,.12)!important;color:#fff!important;display:grid!important;place-items:center;padding:0!important;cursor:pointer;font-size:14px}'
@@ -442,7 +445,7 @@ window.LFKakaoOut = function (u, auto) {
 
     var top = document.createElement('div');
     top.className = 'lfx-top'; top.id = 'lfxTop';
-    top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 첫 화면"><img src="/logo-96.png" alt=""></button>'
+    top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 홈으로 가기"><span class="lfx-lc"><img src="/logo-96.png" alt=""></span><span class="lfx-ll">사랑흐름 홈</span></button>'
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
       + '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>';
     document.body.insertBefore(top, document.body.firstChild);
@@ -528,13 +531,14 @@ window.LFKakaoOut = function (u, auto) {
      · 화면이 window.LF_WAY = { back, home, fwd } 를 주면 그 뜻으로(자서전 물음 = 앞 물음 · 자서전 홈 · 다음 물음)
      · 글 쓰는 칸을 눌러도 숨지 않음(화면 안에 놓임) */
   /* ★v41 서비스 홈 표 — 아래 ⌂ 는 그 서비스 홈으로(대표 261203 13:35 · 위 로고만 사랑흐름 메인) · 화면이 window.LF_SVC = { home, name } 를 주면 그것이 먼저 */
-  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드'], ['/poster/', '/poster/make.html', '디지털 전단지'], ['/nori/', '/nori/', '그때 그 놀이'], ['/use/', '/use/', '사랑흐름 서비스 이용'], ['/hanmadi/', '/hanmadi/', '마음 한마디'], ['/draw/', '/draw/', '마음 도화지']];
+  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드', '카드 홈'], ['/poster/', '/poster/make.html', '디지털 전단지', '전단지 홈'], ['/nori/', '/nori/', '그때 그 놀이', '놀이 홈'], ['/use/', '/use/', '사랑흐름 서비스 이용', '서비스 이용 홈'], ['/hanmadi/', '/hanmadi/', '마음 한마디', '마음 한마디 홈'], ['/draw/', '/draw/', '마음 도화지', '도화지 홈']];
   function svcOf() {
     var S = window.LF_SVC; if (S && S.home) { return S; }
     var p = location.pathname || '/';
-    for (var i = 0; i < SVC.length; i++) { if (p.indexOf(SVC[i][0]) === 0) { return { home: SVC[i][1], name: SVC[i][2] }; } }
+    for (var i = 0; i < SVC.length; i++) { if (p.indexOf(SVC[i][0]) === 0) { return { home: SVC[i][1], name: SVC[i][2], label: SVC[i][3] }; } }
     return null;
   }
+  function wayLabel() { var sv = svcOf(); if (sv) { return sv.label || (sv.name + ' 홈'); } if ((location.pathname || '').indexOf('/memoir/') === 0) { return '자서전 홈'; } return '사랑흐름 홈'; }   /* ★v42 아래 ⌂ 아래 작은 글 */
   function wayHome() {
     var p = location.pathname || '/';
     var sv = svcOf(); if (sv) { return sv.home; }
@@ -559,11 +563,13 @@ window.LFKakaoOut = function (u, auto) {
       var c = document.createElement('style'); c.id = 'lfxWayCss';
       c.appendChild(document.createTextNode('.lfx-way{display:flex;justify-content:center;gap:26px;margin:22px 0 10px;clear:both}'
         + '.lfx-way button{width:44px;height:44px;border-radius:50%;border:0;background:#1E4A76;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;padding:0}'
-        + '.lfx-way button:active{opacity:.6}@media print{.lfx-way{display:none!important}}'));
+        + '.lfx-way button:active{opacity:.6}@media print{.lfx-way{display:none!important}}'
+        + '.lfx-wc{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}.lfx-wc small{font-size:11.5px;color:#1E4A76;font-weight:700;white-space:nowrap}'));
       (document.head || document.documentElement).appendChild(c);
     }
     var w = document.createElement('div'); w.className = 'lfx-way'; w.id = 'lfxWay';
-    w.innerHTML = '<button type="button" aria-label="앞 화면">&#8592;</button><button type="button" aria-label="홈">&#8962;</button><button type="button" aria-label="앞으로">&#8594;</button>';
+    var hl = wayLabel();
+    w.innerHTML = '<span class="lfx-wc"><button type="button" aria-label="앞 화면">&#8592;</button></span><span class="lfx-wc"><button type="button" aria-label="' + esc(hl) + '">&#8962;</button><small>' + esc(hl) + '</small></span><span class="lfx-wc"><button type="button" aria-label="앞으로">&#8594;</button></span>';   /* ★v42 ⌂ 아래 그 서비스 홈 이름 */
     var bs = w.getElementsByTagName('button'); bs[0].onclick = wayBack; bs[1].onclick = wayGoHome; bs[2].onclick = wayFwd;
     var f = document.getElementById('lfFoot'), at = null;
     if (f) { at = f; while (at.parentNode && at.parentNode !== b && !/(^| )(legal|glegal|lf-foot|foot)( |$)/.test(at.parentNode.className || '')) { at = at.parentNode; } if (at.parentNode && at.parentNode !== b && /(legal|glegal|lf-foot|foot)/.test(at.parentNode.className || '')) { at = at.parentNode; } }
