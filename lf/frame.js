@@ -337,7 +337,8 @@ window.LFKakaoOut = function (u, auto) {
     need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=1', function () { return !!window.LFProd; }, function () {}); }); }
   function prodMenu() { var P = window.LFProd; if (!P) return '';
     var h = '<div class="lfx-grp">사랑흐름 일곱 서비스</div><div class="lfx-two">';
-    P.all.forEach(function (x) { var u = P.go(x); if (!u) return; var now = P.svcOf(location.href) === x;
+    P.all.forEach(function (x) { var u = P.go(x); var now = P.svcOf(location.href) === x;
+      if (!u) { h += '<button class="lfx-mi" disabled style="opacity:.6;cursor:default"><span class="lfx-ci" style="background:#F4EEE4;width:30px;height:30px;flex-basis:30px;font-size:17px">' + P.ic(x) + '</span>' + esc(x.n) + ' <small style="font-size:11px;color:#7d6f60;margin-left:4px">준비 중</small></button>'; return; }
       h += '<button class="lfx-mi' + (now ? ' now' : '') + '" data-u="' + esc(u) + '"><span class="lfx-ci" style="background:#F4EEE4;width:30px;height:30px;flex-basis:30px;font-size:17px">' + P.ic(x) + '</span>' + esc(x.n) + '</button>'; });
     return h + '</div>'; }
   function menuHtml2() {

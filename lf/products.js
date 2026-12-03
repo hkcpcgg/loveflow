@@ -4,7 +4,7 @@
  * ★규칙(바꾸지 않음)
  *   ① 상품의 이름 · 아이콘 · 주소는 이 원장 한 곳에만 적는다. 메인 · ☰ · 서비스 띠 · 바닥 패밀리 · /use/ · 입구의 「함께 쓰면 좋은 상품」 · 아래 ⌂ 가 모두 이것을 읽는다.
  *   ② 주소가 바뀌면 맡은 방은 소통 대장에 한 줄 → 총괄이 이 원장만 고친다(화면마다 고치지 않음).
- *   ③ 칸이 빈 것(null)은 「아직 없음」 — 화면은 그 칸을 감추고 다른 곳으로 둘러 보내지 않는다.
+ *   ③ 입구(entry)가 빈 상품은 화면에 「준비 중」으로 보이고 누르지 않게 한다(대표님 14:4x 「아직 안 된 것들은 준비 중이라고 표현」) — 견본 · 만들기로 둘러 보내지 않는다.
  *   ④ 아이콘은 lf/icons.js 열쇠(k)를 따른다.
  *
  * 칸: k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
@@ -27,7 +27,7 @@
       entry: LF + '/card/home.html', make: LF + '/card/make.html', mine: LF + '/card/mine.html', hall: null,
       home: LF + '/card/home.html', pre: [LF + '/card/'], room: '상품 공사', repo: 'loveflow', who: 'obp', kind: '유료' },
     { no: 5, k: 'room', n: '우리 이야기방', one: '모임 · 가게의 사진과 이야기를 함께 쌓아요.',
-      entry: null, make: UR + '/?open=form&kind=story', mine: null, hall: UR + '/?plaza=1',
+      entry: UR + '/?plaza=1', make: UR + '/?open=form&kind=story', mine: null, hall: UR + '/?plaza=1',
       home: UR + '/?plaza=1', pre: [], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
     { no: 6, k: 'nori', n: '그때 그 놀이', one: '가게에 온 손님이 휴대폰으로 옛날 놀이를 즐기고 선물을 받아요.',
       entry: LF + '/nori/about/', make: LF + '/nori/buy/', mine: null, hall: LF + '/nori/',
@@ -56,7 +56,7 @@
   ];
   function ic(p) { if (p.ic) return p.ic; var L = window.LF_ICON || {}; return L[p.k] || ''; }
   function by(k) { var a = P.concat(X); for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
-  function go(p) { return p ? (p.entry || p.hall || p.make || p.home || null) : null; }   /* 손님을 모실 곳: 입구 › 견본 › 만들기 */
+  function go(p) { return p ? (p.entry || null) : null; }   /* 손님을 모실 곳 = 입구 하나 · 없으면 null → 「준비 중」 */
   function find(name) { var k = window.LFIcon ? LFIcon.key(name) : ''; return k ? by(k) : null; }
   function svcOf(url) { url = url || location.href; var best = null, bl = 0;
     P.forEach(function (p) { (p.pre || []).forEach(function (pr) { if (url.indexOf(pr) === 0 && pr.length > bl) { best = p; bl = pr.length; } }); });

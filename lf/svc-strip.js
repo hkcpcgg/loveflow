@@ -57,6 +57,7 @@
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function link(d,at){
+    if(!d[4]) return '<span class="lfsv-soon" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;opacity:.6"><span class="lfsv-g">'+d[1]+'</span><span class="lfsv-n">'+esc(d[2])+'<br>'+esc(d[3])+'<br><small style="font-size:9.5px;color:#7d6f60">준비 중</small></span></span>';
     var u=d[4]; if(u.indexOf(KK)!==0){var hs='',hi=u.indexOf('#');if(hi>=0){hs=u.slice(hi);u=u.slice(0,hi)}u+=(u.indexOf('?')<0?'?':'&')+'from=svc&at='+encodeURIComponent(at||'')+hs}
     return '<a href="'+u+'" data-to=""'+d[0]+'"><span class="lfsv-g">'+d[1]+'</span><span class="lfsv-n">'+esc(d[2])+'<br>'+esc(d[3])+'</span></a>';
   }
@@ -85,7 +86,7 @@
     box.querySelector('.lfsv-c').addEventListener('click',function(){set(false);try{h.focus()}catch(e){}});
   }
   function fromLedger(){ var P=window.LFProd; if(!P) return; var b=[];
-    P.all.forEach(function(p){ var u=P.go(p); if(!u) return; var n=p.n, i=n.lastIndexOf(' '); b.push([p.k, P.ic(p)||'•', i>0?n.slice(0,i):n, i>0?n.slice(i+1):'', u]); });
+    P.all.forEach(function(p){ var u=P.go(p); var n=p.n, i=n.lastIndexOf(' '); b.push([p.k, P.ic(p)||'•', i>0?n.slice(0,i):n, i>0?n.slice(i+1):'', u||'']); });
     if(b.length) BIZ=b; }
   var LFO='https://www.loveflow.ai.kr';
   function need(src,ok,cb){ if(ok()) return cb(); var sc=document.createElement('script'); sc.src=LFO+src; sc.onload=cb; sc.onerror=cb; document.head.appendChild(sc); }
