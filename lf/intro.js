@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.3.1 · 2026-12-03 15:40 · 소통 530번 ②(대표님 15시 15분 실폰 「눌러도 활성화가 늦게 됨」) · 단추 · 견본 · 더 보기 · 내가 만든 · 함께 쓰면 좋은 상품을 누르는 즉시 「여는 중…」(색 바뀜 · 뒤로 오면 풀림) · 견본은 그림 전체가 단추(그대로) / 527번 ② 함께 쓰면 좋은 상품 넷까지 한 줄(줄 안 바뀜 · 작은 글)
  * v0.3 · 2026-12-03 14:20 · 대표님 14시 4분 「견본 도는 화면 밑에 ○○ 만들기 · 다른 갈래 · 내 ○○ 관리가 따라 올라와야 · 함께 쓰면 좋은 상품이 중간에 끼면 흐름이 깨짐 · 하던 상품을 마무리하고 나서」(소통 517번 ①)
  *        › 차례를 만들기 › 접힘 › 영상 › 함께 쓰면 좋은 상품(맨 끝)으로 · mine 칸(「내가 만든 ○○ ›」 만들기 아래 작은 글 · 514번 · 대표님 OK 14시 6분)
  *        · mine.check:true 면 그 화면이 실제로 있을 때만 보임(아직 안 올라온 화면으로 보내지 않음)
@@ -46,7 +47,8 @@
       + '.lfi .ht{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E6DDCF;border-radius:16px;padding:12px;margin:14px 0 0;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}.lfi .ht img{width:72px;height:128px;object-fit:cover;border-radius:12px;flex:none}.lfi .ht b{display:block;font-size:16.5px;color:#1E2B4A}.lfi .ht span{display:block;font-size:13.5px;color:#5b6470;margin-top:4px;line-height:1.5}'
       + '.lfi .go{display:block;text-align:center;margin:16px 0 0;padding:16px;border-radius:14px;background:var(--lc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.14)}'
       + '.lfi [hidden]{display:none!important}.lfi .mn{display:block;text-align:center;margin:10px 0 0;font-size:14px;font-weight:700;color:#1E4A76;text-decoration:underline;text-underline-offset:3px}'
-      + '.lfi .pr .pi{flex-wrap:wrap}.lfi .pr .pi a{min-width:calc(25% - 8px)}'
+      + '.lfi .pr .pi{flex-wrap:nowrap;gap:6px}.lfi .pr .pi a{min-width:0;padding:10px 2px;word-break:keep-all}.lfi .pr .pi.n4 a{font-size:12px}.lfi .pr .pi.n4 a b{font-size:20px}'
+      + '.lfi a.ing{opacity:.72;pointer-events:none}.lfi .go.ing,.lfi .more.ing{filter:brightness(.88)}.lfi .swr a.ing::before{content:"여는 중…";position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(20,32,48,.45);color:#fff;font-weight:800;font-size:17px}'
       + '.lfi .gn{text-align:center;font-size:13px;color:#667085;margin:8px 0 0}'
       + '.lfi details{background:#fff;border:1px solid #E6DDCF;border-radius:14px;margin:10px 0 0;padding:0 14px}.lfi summary{padding:13px 0;font-weight:800;font-size:15px;color:#1E4A76;cursor:pointer;list-style:none}.lfi summary::after{content:" ▾";color:#999}.lfi details[open] summary::after{content:" ▴"}.lfi details .fd{padding:0 0 12px;font-size:14px;line-height:1.7}';
     document.head.appendChild(s);
@@ -84,12 +86,15 @@
     if (o.mine && o.mine.href) h += '<a class="mn" id="lfiMine"' + (o.mine.check ? ' hidden' : '') + ' href="' + esc(o.mine.href) + '">' + esc(o.mine.label) + ' ›</a>';
     (o.fold || []).forEach(function (f) { h += '<details><summary>' + esc(f.t) + '</summary><div class="fd">' + f.html + '</div></details>'; });
     if (o.howto) h += '<button type="button" class="ht" id="lfiHow"><img alt="" src="' + esc(o.howto.img) + '"><span><b>▶ ' + esc(o.howto.label || '1분 만에 보는 만드는 법') + '</b><span>' + esc(o.howto.sub || '') + '</span></span></button>';
-    if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
+    if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi' + (o.pair.items.length >= 4 ? ' n4' : '') + '">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
     el.innerHTML = h + '</div>';
     car(el.querySelector('.sw'));
     icons(el);
+    el.addEventListener('click', function (e) { if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; var a = e.target.closest && e.target.closest('a[href]'); if (!a || !el.contains(a) || a.getAttribute('href').charAt(0) === '#') return;
+      a.classList.add('ing'); if (a.classList.contains('go') || a.classList.contains('more')) { a.setAttribute('data-t', a.textContent); a.textContent = '여는 중…'; } });
+    window.addEventListener('pageshow', function () { [].forEach.call(el.querySelectorAll('a.ing'), function (a) { a.classList.remove('ing'); if (a.getAttribute('data-t')) { a.textContent = a.getAttribute('data-t'); a.removeAttribute('data-t'); } }); });
     var mn = el.querySelector('#lfiMine'); if (mn && o.mine.check && window.fetch) fetch(o.mine.href.split('?')[0], { method: 'HEAD' }).then(function (r) { if (r.ok) mn.hidden = false; }).catch(function () {});
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, ver: '0.3' };
+  window.LFIntro = { mount: mount, ver: '0.3.1' };
 })();
