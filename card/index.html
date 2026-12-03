@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.20 · 261203 · [대표 13시 54분] 만드신 분 보내기 상자에 「내가 만든 카드 모두 보기 ›」(card/mine.html) · done.js ?v=3. [무손] 그 밖 v3.19 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.21 · 261203 · [대표 15시 8분 「봉투가 처음 한 번만 열림 · 다시 열 때도 봉투가 열려야 · 그게 우리 상품의 재미」] 휴대폰이 열어 둔 화면을 꺼내 보여 줄 때(pageshow persisted)도 봉투부터 · 카드 아래 「✉️ 봉투 다시 열어 보기」. [무손] 그 밖 v3.20 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.20 · 261203 · [대표 13시 54분] 만드신 분 보내기 상자에 「내가 만든 카드 모두 보기 ›」(card/mine.html) · done.js ?v=3. [무손] 그 밖 v3.19 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.19 · 261203 · [대표 13시 25분 「서명했으면 카드가 완성된 것 · 보내기 단추가 있어야」] 만드신 분 기기(고침열쇠)로 연 결제 끝난 카드에 「카드가 완성됐어요 · 카카오톡 · 문자 · 링크 복사 · 다른 기기로 옮기기」(공통 부품 lf/done.js) · 받는 분에게는 안 보임 · window.LF_SHARE(떠 있는 공유 단추가 이 카드를 보내게 · frame.js 고리는 총괄 몫). [무손] 그 밖 v3.18 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.18 · 261203 · [급 · 총괄] 카드 서버를 부를 때 카드 번호를 「cid」로(구글 앞단이 「c=영문」을 막아 받는 카드가 「카드를 불러오지 못했어요」) · 마음 카드 서버 17 과 짝(17 을 붙인 뒤에 올림). [무손] 그 밖 v3.17 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.17 · 261202 · [대표 18시 14분 견본에서 「카드 만들기 세 군데 · 빨간 것만 · 이름은 까만 글씨로」 · 실제 카드는 견본과 같게] 서명 글씨 색 빨강 › 먹색(#2b211c) · 카드 안 바닥 「카드 만들기」 글자 링크 뺌 → 카드 아래 빨간 「💌 카드 만들기」 하나(견본과 같은 꼴 · ?from=recv). [무손] 그 밖 v3.16 전부. -->
@@ -127,6 +128,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 .cfoot a{color:#7d1520;font-weight:600;text-decoration:none}
 .rep{display:inline-block;margin-top:6px;background:none;border:0;color:#b5a796;font:12px 'Noto Sans KR',sans-serif;cursor:pointer;padding:4px 8px}
 .tour{max-width:460px;margin:18px auto 0;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 14px 6px;box-shadow:0 8px 22px rgba(0,0,0,.22)}.tour .tt{font-size:13px;font-weight:700;color:#8a7a6a;text-align:center;margin-bottom:4px}.tour a{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #f0e7da;text-decoration:none;color:#2b2321;font-size:15px;font-weight:600}.tour a:first-of-type{border-top:0}.tour a .i{font-size:18px}.tour a b{margin-left:auto;color:#b5a796}
+.reEnv{display:block;margin:14px auto 0;background:rgba(255,255,255,.92);color:#1E2A3A;border:0;border-radius:22px;padding:10px 20px;font:700 14.5px 'Noto Sans KR',sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .mine{margin:14px auto 0;max-width:460px;background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7;text-align:center}
 
 /* 바닥 시트 */
@@ -202,6 +204,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
         </div>
       </div>
     </div></div>
+    <button type="button" class="reEnv" id="reEnv" style="display:none">✉️ 봉투 다시 열어 보기</button>
     <div class="mine" id="mineBox" style="display:none"></div>
     <div id="lfDone" style="max-width:460px;margin:12px auto 0;display:none"></div>
     <a class="mineB" href="/card/?from=recv">💌 카드 만들기</a>
@@ -438,6 +441,10 @@ function openEnv(){
   setTimeout(function(){ $('cardWrap').style.display='block'; env.classList.add('gone');
     requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); }); }, 700);
 }
+/* v3.21 봉투는 열 때마다 — 카톡 · 문자에서 같은 주소를 다시 누르면 휴대폰이 열어 둔 화면(이미 연 카드)을 그대로 꺼내 보여 주는 일이 있음 → 그때도 봉투부터 · 카드 아래 「봉투 다시 열어 보기」 */
+var reCover = null;
+$('reEnv').addEventListener('click', function(){ window.scrollTo({top:0}); if (reCover) { reCover(); } else { var eb=$('envBox'); if (eb) { $('cardWrap').classList.remove('show'); $('cardWrap').style.display='none'; eb.style.display='block'; var en=$('env'); if(en){ en.classList.remove('gone','open'); } } } });
+window.addEventListener('pageshow', function(e){ if (e.persisted && window.__card) { try { $('reEnv').click(); } catch (x) { } } });
 $('env').addEventListener('click', openEnv);
 $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEnv(); } });
 
@@ -454,8 +461,9 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
     $('load').style.display='none';
     if (window.CardEnv && hasPack(d.card)) {   /* v3.8 공통 봉투(우리 이야기 env.js v3)로 엶 */
       var cc=d.card; $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); });
-      try{ CardEnv.cover({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){}
-    } else { $('envBox').style.display='block'; }
+      reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){} };
+      reCover(); $('reEnv').style.display='block';
+    } else { $('envBox').style.display='block'; $('reEnv').style.display='block'; }
   }).catch(function(){ showState('err'); });
 })();
 
