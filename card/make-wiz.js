@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.5 · 261203 · 고쳐 쓰기(?edit=)로 열면 「만들던 카드가 있어요」 묻지 않음 · ?resume=1 이면 묻지 않고 바로 이어 감 · [무손] 그 밖 v2.4 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.6 · 261203 · [대표 18시 27분 실폰 「우표 · 직인 고르는 게 존재감이 없음 · 봉투가 주인공이라 고른 건지 모름 · 고르는 것을 위로 · 하나씩 주인공으로」] 봉투 · 우표 · 직인 · 봉인 · 소리 화면: 고르는 칸이 맨 위 · 크게 세 줄 그물(봉투는 두 줄) · 고른 것은 빨간 테두리 + ✓ · 누르면 「「○○」 우표를 골랐어요 ✓ 「다음」을 누르세요」 · 봉투는 아래 작게 「미리 보기」(봉투 화면만 크게) · 「다시 섞기」는 봉투 화면에만 · [무손] 그 밖 v2.5 전부 */
+/* (이전) 현재 버전 ▶ card/make-wiz.js · v2.5 · 261203 · 고쳐 쓰기(?edit=)로 열면 「만들던 카드가 있어요」 묻지 않음 · ?resume=1 이면 묻지 않고 바로 이어 감 · [무손] 그 밖 v2.4 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.4 · 261203 · 결제 돌아옴(?cpay=)도 「만들던 카드가 있어요」 묻지 않음(완성 상자를 가리던 것) · [무손] 그 밖 v2.3 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.3 · 261203 · [대표 12월 3일 12시 18분] 주소 꼬리 ?art=그림열쇠(예 pa01) — 카드 입구 견본에서 누른 그림을 골라 둔 채로 만들기 시작. [무손] 그 밖 v2.2 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 →」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
@@ -96,6 +97,14 @@
     + '.wzg{margin:8px 0;border:1.5px solid #E4DCCB;border-radius:14px;background:#fff;overflow:hidden}.wzgh{display:flex;align-items:center;gap:8px;width:100%;padding:13px 14px;border:0;background:#fff;font:800 15.5px "Noto Sans KR";color:#1E2B4A;cursor:pointer;text-align:left}'
     + '.wzgh span{flex:1}.wzgh em{font-style:normal;font-size:12px;color:#03A14B;font-weight:800}.wzgh i{font-style:normal;font-size:12.5px;color:#1E4A76;font-weight:700}.wzg.open .wzgh{background:#F3EEE4}'
     + '.wzgb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 10px}.wzgb .art .pic{height:auto;aspect-ratio:3/4}.wzgb .art b{font-size:14px;padding:8px 4px 9px}.wzgh small{font-size:12.5px;font-weight:600;color:#8a8170;margin-left:4px}.wzmore{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:800 15px "Noto Sans KR";cursor:pointer}.wzg.open .wzgb{padding:10px}.wzmine{width:100%;margin:4px 0 6px}'
+    + '#packBox[data-row] #packIn>p{font-size:12.5px!important;text-align:center}#packBox .cepv+button{display:none!important}'
+    + '#packBox[data-row]:not([data-row="봉투"]) .cepv{zoom:.6;margin:18px auto 0;max-width:100%}#packBox[data-row]:not([data-row="봉투"]) .cepk::after{content:"▼ 미리 보기";display:block;text-align:center;font:700 12.5px "Noto Sans KR";color:#8A8F96;margin:14px 0 0}'
+    + '#packBox[data-row]:not([data-row="봉투"]) .mixb{display:none}'
+    + '#packBox[data-row] .cepk .ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible}#packBox[data-row="봉투"] .cepk .ch{grid-template-columns:repeat(2,1fr)}'
+    + '#packBox[data-row] .cepk .ch button{min-width:0;padding:10px 4px 8px;border-width:2.5px;border-radius:14px;font-size:13px;position:relative}'
+    + '#packBox[data-row] .cepk .im{width:100%;height:92px}#packBox[data-row] .cepk .im2{width:62px;height:74px}#packBox[data-row] .cepk .im3{width:62px;height:62px}#packBox[data-row] .cepk .ch b{white-space:normal;font-size:13px}'
+    + '#packBox[data-row] .cepk .ch button.on{border-color:#C8202F;background:#FFF5F5;box-shadow:0 0 0 3px rgba(200,32,47,.18)}#packBox[data-row] .cepk .ch button.on::after{content:"✓";position:absolute;top:-9px;right:-7px;width:26px;height:26px;line-height:26px;border-radius:50%;background:#C8202F;color:#fff;font:900 15px "Noto Sans KR"}'
+    + '#packBox[data-row] .cepk select{width:100%;font-size:17px;padding:14px}'
     + '.wzsw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;font:700 13.5px "Noto Sans KR";color:#B3261E}.wzsw span{animation:wzNudge 1.4s ease-in-out infinite}'
     + '@keyframes wzNudge{50%{transform:translateX(8px)}}.wzsw button{width:38px;height:38px;border-radius:50%;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76;font:800 18px "Noto Sans KR";cursor:pointer}'
     + '.wzok{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:#E8F7EE;color:#047A3A;font:800 13px "Noto Sans KR"}'
@@ -145,7 +154,7 @@
     $('wzNext').parentNode.style.display = w.last ? 'grid' : 'grid';
     $('wzNext').style.display = w.last ? 'none' : '';
     ft.style.gridTemplateColumns = (w.last || !W) ? '1fr' : '96px 1fr';
-    if (w.row) { packShow(); }
+    if (w.row) { packShow(); } else { try { $('packBox').removeAttribute('data-row'); } catch (eR) { } }
     if (w.gre) { greTabs(); }
     if (w.tab) { var tb = $('tabs').querySelector('[data-t="' + w.tab + '"]'); if (tb) { tb.click(); } padLock(true); }
     if (w.last) { lastHint(); }
@@ -218,16 +227,19 @@
   function packShow() {
     var w = WZ[W], box = $('packBox'); if (!box || !w.row) { return; }
     var pc = box.querySelector('.cepk'); if (!pc) { setTimeout(packShow, 200); return; }
+    box.setAttribute('data-row', w.row);
+    try { var pv0 = box.querySelector('.cepv'); if (pv0 && pv0.previousElementSibling !== pc && pc.nextElementSibling !== pv0) { pv0.parentNode.insertBefore(pc, pv0); } } catch (eM) { }   /* 고르는 칸을 봉투 미리 보기 위로 */   /* v2.6 고르는 칸이 위 · 봉투 미리 보기는 아래 · 칸은 크게 세 줄 그물 */
+    if (!pc._wzTap) { pc._wzTap = 1; pc.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.ch button'); if (!b) { return; } var n = (b.querySelector('b') || b).textContent; var r = WZ[W].row || ''; toast('「' + n + '」 ' + r + ({ '봉투': '를', '우표': '를', '직인': '을', '봉인': '을', '소리': '를' }[r] || '를') + ' 골랐어요 ✓ 「다음」을 누르세요'); }, true); }
     var on = false;
     each(pc.children, function (c) {
       if (c.classList.contains('lb')) { on = c.textContent.indexOf(w.row) === 0; }
       c.style.display = on ? '' : 'none';
       if (c.classList.contains('wzsw')) { c.parentNode.removeChild(c); }
     });
-    each(pc.querySelectorAll('button'), function (b) { if (b.textContent.replace(/\s/g, '') === '祝') { b.style.display = 'none'; } });
+    each(pc.querySelectorAll('button'), function (b) { var nb = b.querySelector('b'); if ((nb ? nb.textContent : b.textContent).replace(/\s/g, '') === '祝') { b.style.display = 'none'; } });
     var lb = [].filter.call(pc.querySelectorAll('.lb'), function (x) { return x.textContent.indexOf(w.row) === 0; })[0];
     var ch = lb && lb.nextElementSibling;
-    if (ch && ch.classList.contains('ch') && ch.scrollWidth > ch.clientWidth + 8) {
+    if (false && ch && ch.classList.contains('ch') && ch.scrollWidth > ch.clientWidth + 8) {   /* v2.6 그물로 다 보이니 「옆으로 밀면」 안내는 쓰지 않음 */
       var sw = document.createElement('div'); sw.className = 'wzsw';
       sw.innerHTML = '<button type="button" aria-label="왼쪽">‹</button><span>👉 옆으로 밀면 더 있어요</span><button type="button" aria-label="오른쪽">›</button>';
       lb.parentNode.insertBefore(sw, ch);
