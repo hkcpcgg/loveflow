@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 →」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.3 · 261203 · [대표 12월 3일 12시 18분] 주소 꼬리 ?art=그림열쇠(예 pa01) — 카드 입구 견본에서 누른 그림을 골라 둔 채로 만들기 시작. [무손] 그 밖 v2.2 전부. */
+/* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 →」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.1 · 261202 · [총괄 425 ②] 보내는 분 예시 「예) 복요리 맛집 다복」. [무손] 그 밖 v2 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2 · 261202 · [대표 17시 11분 「만드는 법 미리 보게」] 맨 위 번호 줄 오른쪽에 작은 「▶ 만드는 법 영상」 단추(누르면 /card/howto.js 창 · 1분 · 소리 없음 큰 자막 · 처음 부를 때 불러옴). [무손] 그 밖 v1 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v1 · 261202 · [대표 12월 2일 13시 48분~14시 5분 · 실폰으로 카드 만들기를 쓰며 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 손가락 · 그림은 갈래로 풀고 닫고 · 고르면 맨 위로 · 인사말도 갈래로 · 손글씨는 실수로 안 그어지게 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 막연한 지시 말고 초등학생도 하게」]
@@ -205,6 +206,8 @@
   /* v2.2 아래 메뉴 띠(#lfxTab)가 「다음」을 덮지 않게 그 높이만큼 위로 */
   function tabGap() { var t = document.getElementById('lfxTab'), h = 0; if (t) { var r = t.getBoundingClientRect(), cs = getComputedStyle(t); if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0 && r.bottom >= window.innerHeight - 2) { h = Math.round(window.innerHeight - r.top); } } ft.style.bottom = h + 'px'; }
   tabGap(); setTimeout(tabGap, 600); setTimeout(tabGap, 2000); window.addEventListener('resize', tabGap);
+  /* v2.3 ?art=그림열쇠 — 카드 입구 견본에서 누른 그림을 골라 둔 채로 시작(대표 12월 3일 12시 18분) */
+  try { var qa = new URLSearchParams(location.search).get('art'); if (qa && KIDX[qa] != null && ST.cover == null) { ST.cover = KIDX[qa]; OPEN = {}; drawArts(); paintCover(); wzMark(); toast('「' + ART[ST.cover].n + '」 그림을 골라 두었어요 ✓'); } } catch (eA) { }
   window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.step')) { setTimeout(wzMark, 60); } }, true);
   document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);
