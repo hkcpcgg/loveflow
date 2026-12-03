@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.9 · 261203 · [대표 19시 19분 「텍스트를 중간에 수시로 고칠 자리」] 인사말 고르는 화면에도 글칸(.paper)을 함께 · 갈래 단추 여러 줄로 접힘 없이 · [무손] 그 밖 v2.8 전부 */
+/* (이전) 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.7 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인 화면 끝에 「✏️ 직접 써넣기」 칸 · 누르면 글자 1~4자 · 「도장 만들기」 · 미리 보기 봉투에 바로 · ST.chopTxt(pack.js v1.5 txtCode) · [무손] 그 밖 v2.6 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.6 · 261203 · [대표 18시 27분 실폰 「우표 · 직인 고르는 게 존재감이 없음 · 봉투가 주인공이라 고른 건지 모름 · 고르는 것을 위로 · 하나씩 주인공으로」] 봉투 · 우표 · 직인 · 봉인 · 소리 화면: 고르는 칸이 맨 위 · 크게 세 줄 그물(봉투는 두 줄) · 고른 것은 빨간 테두리 + ✓ · 누르면 「「○○」 우표를 골랐어요 ✓ 「다음」을 누르세요」 · 봉투는 아래 작게 「미리 보기」(봉투 화면만 크게) · 「다시 섞기」는 봉투 화면에만 · [무손] 그 밖 v2.5 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.5 · 261203 · 고쳐 쓰기(?edit=)로 열면 「만들던 카드가 있어요」 묻지 않음 · ?resume=1 이면 묻지 않고 바로 이어 감 · [무손] 그 밖 v2.4 전부 */
@@ -73,7 +74,7 @@
     { s: 1, t: '봉인을 골라요', sub: '받는 분이 이 봉인을 눌러 봉투를 열어요.', show: ['#packBox'], row: '봉인' },
     { s: 1, t: '봉투를 열 때 소리를 골라요', sub: '받는 분이 봉투를 열 때 나는 소리예요.', show: ['#packBox'], row: '소리' },
     { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '#menv', '#rmode', '.pane'], ok: function () { try { return wmOk(); } catch (e) { return true; } }, need: '받는 분 이름이나 부르는 말을 적어 주세요', point: '.pane.on' },
-    { s: 3, t: '인사말을 골라요', sub: '갈래를 누르고, 마음에 드는 글을 한 번 누르세요.', show: ['#moods', '#tone', '#seg', '#more', '.h3t', '#gre'], gre: 1 },
+    { s: 3, t: '인사말을 골라요', sub: '갈래를 누르고, 마음에 드는 글을 한 번 누르세요.', show: ['#moods', '#tone', '#seg', '#more', '.h3t', '#gre', '.paper'], gre: 1 },   /* v2.9 고른 글을 바로 아래 글칸에서 고침 */
     { s: 3, t: '인사말을 고쳐 써요', sub: '고른 글이 들어 있어요. 더 하고 싶은 말을 적어도 돼요.', show: ['.paper', '#manyNote', '.srow'] },
     { s: 4, t: '받는 분 이름을 손으로 써요', sub: '쓰지 않아도 돼요. 「다음」을 누르면 넘어가요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'to', skip: 1, when: hasTo },
     { s: 4, t: '끝인사 한마디를 손으로 써요', sub: '예) 사랑해요 · 고맙습니다. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'line', skip: 1 },
@@ -287,7 +288,7 @@
     var g = $('gre'); if (!g) { return; }
     var bar = $('wzGre'); if (!bar) { bar = document.createElement('div'); bar.className = 'wzgre'; bar.id = 'wzGre'; g.parentNode.insertBefore(bar, g); }
     var keys = [], ix = [];
-    each(g.children, function (b, i) { var k = (GRE[i] && GRE[i][0] || '').split(' · ')[0]; ix.push(k); if (keys.indexOf(k) < 0) { keys.push(k); } });
+    each(g.children, function (b, i) { var L0 = (GRE[i] && GRE[i][0] || ''), k = L0.lastIndexOf(' · ') > 0 ? L0.slice(0, L0.lastIndexOf(' · ')) : L0;   /* v2.9 갈래 이름에 「 · 」가 있어도(직원 · 동료) 끝 말만 뗌 */ ix.push(k); if (keys.indexOf(k) < 0) { keys.push(k); } });
     var cur0 = bar.dataset.k; if (!cur0) { var onI = [].indexOf.call(g.children, g.querySelector('.on')); cur0 = ix[onI >= 0 ? onI : 0]; }
     bar.dataset.k = cur0;
     bar.innerHTML = keys.map(function (k) { return '<button type="button" class="' + (k === cur0 ? 'on' : '') + '">' + k + '</button>'; }).join('');
