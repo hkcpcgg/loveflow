@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7 · 261203 · [대표 18시 53분 「한 번 열었던 데는 팝업이 안 뜸 · 그럴 필요 없음 · 계속 노출 · 사이즈를 줄여 왼쪽 아래에 팝업인 줄 알게 · 열어 보고 닫게 · 매일 · 누가 보든 · 시즌마다 다른 카드」] 들어올 때마다 작은 팝업(왼쪽 아래 · 화면 너비 2/3 · 최대 300px · 「🎄 크리스마스 마음 카드 ✕」 · 「💌 카드가 도착했어요 · 열어 보기」) · 누르면 큰 창 그대로 · 큰 창을 닫으면 작은 팝업으로 돌아감 · ✕ 는 그 화면에서만 닫음(다음에 또 뜸) · 「오늘 하루 보지 않기」 없앰 · ?xpop=1 은 바로 큰 창 · [무손] 그 밖 v0.6 전부 */
+/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.1 · 261203 · [대표 18시 57분 「오늘 하루 보지 않기는 넣어 놔야지 · 선택권을 줘야지」] 작은 팝업 · 큰 창 모두 「오늘 하루 보지 않기」(고른 날만 안 뜸 · 위 띠는 남음) · 그냥 ✕ · 닫기는 다음에 또 뜸 */
+/* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7 · 261203 · [대표 18시 53분 「한 번 열었던 데는 팝업이 안 뜸 · 그럴 필요 없음 · 계속 노출 · 사이즈를 줄여 왼쪽 아래에 팝업인 줄 알게 · 열어 보고 닫게 · 매일 · 누가 보든 · 시즌마다 다른 카드」] 들어올 때마다 작은 팝업(왼쪽 아래 · 화면 너비 2/3 · 최대 300px · 「🎄 크리스마스 마음 카드 ✕」 · 「💌 카드가 도착했어요 · 열어 보기」) · 누르면 큰 창 그대로 · 큰 창을 닫으면 작은 팝업으로 돌아감 · ✕ 는 그 화면에서만 닫음(다음에 또 뜸) · 「오늘 하루 보지 않기」 없앰 · ?xpop=1 은 바로 큰 창 · [무손] 그 밖 v0.6 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.6 · 261202 · [대표 19시 23분 · 총괄 425 ② 모든 방 같은 꼴: 다 적을 때 「프로방스 마을 복요리 맛집 다복」 · 짧게 「복요리 맛집 다복」] v0.5 의 「프로방스 복요리 맛집 다복」(마을 빠짐 · 틀린 꼴)을 짧은 꼴 「복요리 맛집 다복」으로. [무손] 그 밖 v0.5 전부. */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.5 · 261202 · [대표 18시 29분 「다복식당 홍길동 하지 말고 통일시켜 프로방스 복요리 맛집 다복 · 광고가 되게」] 보낸 곳 · 드림 · 명함 칸 · 내비 · 명함 이름을 「프로방스 복요리 맛집 다복」로 통일(드림 줄에서 사람 이름 뺌 · 명함 칸 「대표 유형숙」은 그대로). [무손] 그 밖 v0.4 전부. */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.4 · 261202 · [대표 12월 2일 10시 59분 · 11시 9분 · 11시 12분 「복요리 맛집 다복 · 대표 유형숙 · 매봉길 17-13 주소를 박아 직접 광고 · 예약은 네이버 스마트플레이스 바깥 링크 · 전화 화면은 그냥 「다복」 · 내비 끝 지점에도 「다복」 · 지도 느낌 말고 내비게이션 · 얼굴과 가게가 빠졌잖아 · 여러 사람에게 뿌리는 것을 보여 줘 · 작은 글씨 빼고 아이콘으로 · 고객에게 특별한 나만의 카드를 선물 · 카톡 · 문자 · 이메일」 + 다복 도장 · 유형숙 대표 그림 첨부]
@@ -37,7 +38,7 @@
 
   var CSS = ''
     + '#lfxpMini{position:fixed;left:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(66vw,300px);z-index:9990;border-radius:18px;overflow:hidden;background:#13243A;color:#fff;box-shadow:0 14px 34px rgba(10,20,35,.45);border:2px solid #E7C873;transform:translateY(18px);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
-    + '#lfxpMini.on{transform:none;opacity:1}'
+    + '#lfxpMini.on{transform:none;opacity:1}#lfxpMini .td{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 0 11px;border-top:1px solid rgba(255,255,255,.15);font-size:12.5px;color:#C9D3DF}'
     + '#lfxpMini .hd{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 12px;background:#C8202F;font:800 12.5px/1.2 inherit}'
     + '#lfxpMini .hd button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.25);text-align:center;line-height:28px;font-size:15px;font-weight:900}'
     + '#lfxpMini .bd{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:0 0 12px;text-align:center}'
@@ -271,7 +272,7 @@
     + '<a class="go" id="lfxpGo" href="' + MAKE + '">💌 카드 만들기</a>'
     + '<div class="two"><a class="ghost" id="lfxpSample" href="' + SAMPLE + '">견본 보기</a><button class="kakao" id="lfxpShare" type="button">💬 공유하기</button></div>'
     + '</div>'
-    + '<div class="foot"><button id="lfxpClose" type="button">닫기</button></div>'
+    + '<div class="foot"><button id="lfxpToday" type="button">오늘 하루 보지 않기</button><button id="lfxpClose" type="button">닫기</button></div>'
     + '</div><div class="toast" id="lfxpToast"></div>';
 
   function css() { if ($('lfxpCss')) { return; } var s = document.createElement('style'); s.id = 'lfxpCss'; s.textContent = CSS; document.head.appendChild(s); }
@@ -284,9 +285,10 @@
     css();
     var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '크리스마스 마음 카드 안내');
     m.innerHTML = '<div class="hd"><span>🎄 크리스마스 마음 카드</span><button type="button" aria-label="닫기">✕</button></div>'
-      + '<button type="button" class="bd"><div class="pic" style="background-image:url(' + TH + ')"></div><b>💌 카드가 도착했어요</b><span>복요리 맛집 다복에서 카드를 보냈어요</span><i>열어 보기</i></button>';
+      + '<button type="button" class="bd"><div class="pic" style="background-image:url(' + TH + ')"></div><b>💌 카드가 도착했어요</b><span>복요리 맛집 다복에서 카드를 보냈어요</span><i>열어 보기</i></button><button type="button" class="td">오늘 하루 보지 않기</button>';
     document.body.appendChild(m);
     m.querySelector('.hd button').onclick = function () { tag('xpop_mini_close'); m.classList.remove('on'); setTimeout(function () { if (m.parentNode) { m.parentNode.removeChild(m); } }, 350); band(); };
+    m.querySelector('.td').onclick = function () { set(KEY, kday()); tag('xpop_mini_today'); m.classList.remove('on'); setTimeout(function () { if (m.parentNode) { m.parentNode.removeChild(m); } }, 350); band(); };
     m.querySelector('.bd').onclick = function () { tag('xpop_mini_open'); if (m.parentNode) { m.parentNode.removeChild(m); } show(); };
     requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('on'); }); });
     tag('xpop_mini_show');
@@ -387,10 +389,10 @@
   function hide(today) {
     var w = $('lfxp'); if (!w) { return; }
     stop();
-    tag(today ? 'xpop_today' : 'xpop_close');   /* v0.7 하루 보지 않기 없앰 · 닫으면 작은 팝업으로 */
+    if (today) { set(KEY, kday()); tag('xpop_today'); } else { tag('xpop_close'); }   /* v0.7.1 하루 보지 않기는 손님이 고를 때만 · 그냥 닫으면 작은 팝업으로 */
     w.classList.remove('on'); setTimeout(function () { if (w.parentNode) { w.parentNode.removeChild(w); } }, 260);
     document.removeEventListener('keydown', esc);
-    setTimeout(mini, 300);
+    if (today) { band(); } else { setTimeout(mini, 300); }
   }
   function esc(e) { if (e.key === 'Escape') { hide(false); } }
 
@@ -404,6 +406,7 @@
     $('lfxpImg').src = IMG;
     $('lfxpX').onclick = function () { hide(false); };
     $('lfxpClose').onclick = function () { hide(false); };
+    $('lfxpToday').onclick = function () { hide(true); };
     $('lfxpShare').onclick = share;
     $('lfxpGo').onclick = function () { tag('xpop_make'); };
     $('lfxpSample').onclick = function () { tag('xpop_sample'); };
@@ -424,6 +427,7 @@
 
   function start() {
     if (force) { show(); return; }   /* ?xpop=1(홍보 주소 · 카드 입구 「받는 분 화면 보기」)은 바로 큰 창 */
+    if (get(KEY) === kday()) { band(); return; }   /* v0.7.1 손님이 「오늘 하루 보지 않기」를 고른 날만 쉼 */
     mini();   /* v0.7 들어올 때마다 작은 팝업(왼쪽 아래) */
   }
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(start, { timeout: 2500 }); } else { setTimeout(start, 600); } }
