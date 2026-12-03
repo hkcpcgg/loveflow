@@ -1,4 +1,7 @@
 /* 사랑흐름 공통 부품 · 서비스 띠 (lf/svc-strip.js)
+ * v1.2 · 2026-12-03 14:55 · 총괄 · 대표님 14시 25분 「일곱 아이템에서 수정이 일어나면 모든 링크에 반영 · 독립된 창으로 넘어가 낭떠러지」
+ *   ① 일곱 상품 칸을 상품 원장(lf/products.js · 아이콘 lf/icons.js)에서 읽음 — 이름 · 아이콘 · 주소를 여기 따로 적지 않음(아래 BIZ 는 원장을 못 불렀을 때만)
+ *   ② 새 창(_blank) 걷음 — 같은 창으로 감(뒤로 가기 · 위 로고로 돌아옴)
  * v1.1 · 2026-12-01 20:20 · 총괄 지음 · 소통 대장 311번 공지 · 다섯 방 받음 뒤
  *   ① 「통합 솔루션」 칸 주소 https://cwp-dev.pages.dev/#/intro (284 · 326번) · # 앞에 셈 꼬리를 붙여 앱 길이 깨지지 않게
  *   ② 다시 그리기 window.LFSvc.paint() (302번 · 한 페이지 안에서 화면이 바뀌는 앱)
@@ -55,7 +58,7 @@
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function link(d,at){
     var u=d[4]; if(u.indexOf(KK)!==0){var hs='',hi=u.indexOf('#');if(hi>=0){hs=u.slice(hi);u=u.slice(0,hi)}u+=(u.indexOf('?')<0?'?':'&')+'from=svc&at='+encodeURIComponent(at||'')+hs}
-    return '<a href="'+u+'" target="_blank" rel="noopener" data-to="'+d[0]+'"><span class="lfsv-g">'+d[1]+'</span><span class="lfsv-n">'+esc(d[2])+'<br>'+esc(d[3])+'</span></a>';
+    return '<a href="'+u+'" data-to=""'+d[0]+'"><span class="lfsv-g">'+d[1]+'</span><span class="lfsv-n">'+esc(d[2])+'<br>'+esc(d[3])+'</span></a>';
   }
   function build(box){
     var at=box.getAttribute('data-lf-svc')||'';
@@ -81,12 +84,18 @@
     h.addEventListener('click',function(){set(!box.classList.contains('on'))});
     box.querySelector('.lfsv-c').addEventListener('click',function(){set(false);try{h.focus()}catch(e){}});
   }
+  function fromLedger(){ var P=window.LFProd; if(!P) return; var b=[];
+    P.all.forEach(function(p){ var u=P.go(p); if(!u) return; var n=p.n, i=n.lastIndexOf(' '); b.push([p.k, P.ic(p)||'•', i>0?n.slice(0,i):n, i>0?n.slice(i+1):'', u]); });
+    if(b.length) BIZ=b; }
+  var LFO='https://www.loveflow.ai.kr';
+  function need(src,ok,cb){ if(ok()) return cb(); var sc=document.createElement('script'); sc.src=LFO+src; sc.onload=cb; sc.onerror=cb; document.head.appendChild(sc); }
+  function run0(){ if(!document.querySelector('[data-lf-svc]')) return; need('/lf/icons.js?v=2',function(){return !!window.LFIcon},function(){ need('/lf/products.js?v=1',function(){return !!window.LFProd},function(){ fromLedger(); run(); }); }); }
   function run(){
     if(!document.getElementById('lfsv-css')){var st=document.createElement('style');st.id='lfsv-css';st.textContent=css;document.head.appendChild(st)}
     var list=document.querySelectorAll('[data-lf-svc]');
     for(var i=0;i<list.length;i++){if(!list[i].__lf){list[i].__lf=1;build(list[i])}}
   }
   /* v1.1 ② 한 페이지 안에서 화면이 바뀌는 곳(앱)은 새 화면을 그린 뒤 window.LFSvc.paint() 한 번 · 새로 생긴 자리만 그림 */
-  window.LFSvc={paint:run,ver:'1.1'};
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run)}else{run()}
+  window.LFSvc={paint:run,ver:'1.2'};
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run0)}else{run0()}
 })();

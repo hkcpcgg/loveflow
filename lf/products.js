@@ -1,0 +1,66 @@
+/* 사랑흐름 공통 부품 · 상품 원장 (lf/products.js) — 「누가 어디 사는지」 한 장
+ * v0.1 · 2026-12-03 14:50 · 총괄 · 대표님 14시 25분 「손님이 오면 어느 곳으로 모셔야 하는지 나와야 · 일곱 아이템에서 수정이 일어나면 모든 링크에 반영 · 여기는 20년 전 저기는 최근판이면 안 됨」
+ *
+ * ★규칙(바꾸지 않음)
+ *   ① 상품의 이름 · 아이콘 · 주소는 이 원장 한 곳에만 적는다. 메인 · ☰ · 서비스 띠 · 바닥 패밀리 · /use/ · 입구의 「함께 쓰면 좋은 상품」 · 아래 ⌂ 가 모두 이것을 읽는다.
+ *   ② 주소가 바뀌면 맡은 방은 소통 대장에 한 줄 → 총괄이 이 원장만 고친다(화면마다 고치지 않음).
+ *   ③ 칸이 빈 것(null)은 「아직 없음」 — 화면은 그 칸을 감추고 다른 곳으로 둘러 보내지 않는다.
+ *   ④ 아이콘은 lf/icons.js 열쇠(k)를 따른다.
+ *
+ * 칸: k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
+ *     hall 견본 모음 · home ⌂ 서비스 홈 · pre 이 상품 화면들의 주소 앞머리(⌂ 판단) · room 맡은 방 · repo 저장소 · who 대상(o 단체 · b 사업자 · p 개인) · kind 무료/유료/주문 · no 상품 번호
+ * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
+ */
+(function () {
+  var LF = 'https://www.loveflow.ai.kr', UR = 'https://uriyagi.kr', CW = 'https://cwp-dev.pages.dev';
+  var P = [
+    { no: 1, k: 'card', n: '디지털 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함 한 장에 담아요.',
+      entry: UR + '/card/my/', make: UR + '/card/new/', mine: UR + '/card/my/?m=1', hall: UR + '/card/hall/',
+      home: UR + '/card/my/', pre: [UR + '/card/'], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
+    { no: 2, k: 'home', n: '모바일 홈페이지', one: '명함에서 한 걸음 더, 사업 · 단체를 소개하는 작은 홈페이지예요.',
+      entry: UR + '/home/', make: UR + '/card/new/?m=pay&hm=1', mine: UR + '/card/my/?m=1', hall: UR + '/home/hall/',
+      home: UR + '/home/', pre: [UR + '/home/'], room: '우리 이야기', repo: 'uriyagi', who: 'ob', kind: '유료 · 주문' },
+    { no: 3, k: 'poster', n: '디지털 전단지', one: '행사 · 할인 · 모집 소식을 한 장에 담아 링크로 나눠요.',
+      entry: null, make: LF + '/poster/make.html', mine: null, hall: LF + '/card/poster-sample.html',
+      home: LF + '/poster/make.html', pre: [LF + '/poster/'], room: '상품 공사', repo: 'loveflow', who: 'ob', kind: '유료' },
+    { no: 4, k: 'mcard', n: '마음 카드', one: '봉투를 열면 소리와 함께 펼쳐지는 계절 인사 카드예요.',
+      entry: LF + '/card/home.html', make: LF + '/card/make.html', mine: LF + '/card/mine.html', hall: null,
+      home: LF + '/card/home.html', pre: [LF + '/card/'], room: '상품 공사', repo: 'loveflow', who: 'obp', kind: '유료' },
+    { no: 5, k: 'room', n: '우리 이야기방', one: '모임 · 가게의 사진과 이야기를 함께 쌓아요.',
+      entry: null, make: UR + '/?open=form&kind=story', mine: null, hall: UR + '/?plaza=1',
+      home: UR + '/?plaza=1', pre: [], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
+    { no: 6, k: 'nori', n: '그때 그 놀이', one: '가게에 온 손님이 휴대폰으로 옛날 놀이를 즐기고 선물을 받아요.',
+      entry: LF + '/nori/about/', make: LF + '/nori/buy/', mine: null, hall: LF + '/nori/',
+      home: LF + '/nori/', pre: [LF + '/nori/'], room: '그때 그 놀이', repo: 'loveflow', who: 'ob', kind: '무료 · 유료' },
+    { no: 7, k: 'cwp', n: '통합 솔루션', one: '회계 · 회의 · 직인 같은 단체 · 사업 사무를 한곳에서 해요.',
+      entry: CW + '/#/intro', make: null, mine: null, hall: null,
+      home: CW + '/#/intro', pre: [CW + '/'], room: 'AI 협업', repo: 'cwp(별도)', who: 'ob', kind: '주문' }
+  ];
+  /* 일곱 상품 밖 · 사랑흐름 본래 서비스(여행 · 기록 · 무료 마음 전하기) — 같은 꼴 */
+  var X = [
+    { k: 'map', n: '마음 여행지도', one: '그분과의 기억을 따라 마음의 지도를 받아요.', entry: LF + '/item/map/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '사랑흐름 여행' },
+    { k: 'mail', ic: '✉️', n: '마음여행', one: '여행지도에 편지를 더해 그분께 보내요.', entry: LF + '/item/set/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '사랑흐름 여행' },
+    { k: 'book', n: '한 편의 기록', one: '살아오신 이야기를 한 권의 기록으로.', entry: LF + '/item/memoir/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '사랑흐름 여행' },
+    { k: 'word', ic: '💬', n: '마음 한마디', one: '전하고 싶은 한마디를 예쁘게 담아 보내요.', entry: LF + '/hanmadi/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' },
+    { k: 'draw', ic: '🎨', n: '마음 도화지', one: '손가락으로 그린 그림에 마음을 실어요.', entry: LF + '/draw/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' },
+    { k: 'comp', ic: '🧭', n: '관계 나침반', one: '나와 그분 사이를 가볍게 비춰 봐요.', entry: LF + '/compass.html', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' }
+  ];
+  /* 방 안내 — 「몇 호실에 누가」 */
+  var ROOMS = [
+    { r: '총괄', does: '교통정리 · 원장 · 공통 부품 · 메인 · 서비스 고르기(/use/) · 본부', at: LF + '/', hq: LF + '/hq/?hq=1' },
+    { r: '상품 공사', does: '③전단지 · ④마음 카드 · 사랑흐름 여행 · 결제', at: LF + '/card/home.html' },
+    { r: '우리 이야기', does: '①명함 · ②모바일 홈페이지 · ⑤우리 이야기방', at: UR + '/' },
+    { r: '그때 그 놀이', does: '⑥그때 그 놀이', at: LF + '/nori/about/' },
+    { r: 'AI 협업', does: '⑦통합 솔루션', at: CW + '/#/intro' },
+    { r: '운영 관리', does: '돈 · 대장 · 백업 · 리스크 · 지표', at: LF + '/hq/?hq=1' }
+  ];
+  function ic(p) { if (p.ic) return p.ic; var L = window.LF_ICON || {}; return L[p.k] || ''; }
+  function by(k) { var a = P.concat(X); for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
+  function go(p) { return p ? (p.entry || p.hall || p.make || p.home || null) : null; }   /* 손님을 모실 곳: 입구 › 견본 › 만들기 */
+  function find(name) { var k = window.LFIcon ? LFIcon.key(name) : ''; return k ? by(k) : null; }
+  function svcOf(url) { url = url || location.href; var best = null, bl = 0;
+    P.forEach(function (p) { (p.pre || []).forEach(function (pr) { if (url.indexOf(pr) === 0 && pr.length > bl) { best = p; bl = pr.length; } }); });
+    return best; }
+  window.LF_PRODUCTS = P; window.LF_PRODUCTS_X = X; window.LF_ROOMS = ROOMS;
+  window.LFProd = { all: P, extra: X, rooms: ROOMS, by: by, find: find, go: go, ic: ic, svcOf: svcOf, ver: '0.1' };
+})();

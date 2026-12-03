@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf-foot.js · v16 · 261201 · [소통 대장 311번 공지 · 다섯 방 받음 뒤 · 총괄 지음] ① 서비스 띠(data-lf-svc)가 붙은 화면은 「패밀리 사이트 ▾」를 저절로 뺌(띠와 같은 내용 · 307번) ② 메뉴 줄 「문의」를 카카오 노랑 바탕으로(307번 · 대표님 17시 12분) ③ uriyagi.kr 에서 부르면 「이용약관 · 개인정보처리방침」이 우리 이야기 약관(uriyagi.kr/terms/ · /privacy/)으로(303 · 312번) ④ 다시 그리기 window.LFFoot.paint()(302번 · 앱). [무손] 사업자 정보 · © 줄 · 글자 크기 맞춤 · 그 밖 v15 전부.
+   현재 버전 ▶ lf-foot.js · v17 · 261203 · [총괄 · 대표 14:25 「일곱 아이템 수정이 모든 링크에 반영 · 독립된 창으로 넘어가 낭떠러지」] 「패밀리 사이트」 목록을 상품 원장(lf/products.js)에서 읽음 · 사랑흐름 + 일곱 상품 · 같은 창으로 감(새 창 걷음) · 원장을 못 부르면 아래 FAM 그대로
+  (이전) lf-foot.js · v16 · 261201 · [소통 대장 311번 공지 · 다섯 방 받음 뒤 · 총괄 지음] ① 서비스 띠(data-lf-svc)가 붙은 화면은 「패밀리 사이트 ▾」를 저절로 뺌(띠와 같은 내용 · 307번) ② 메뉴 줄 「문의」를 카카오 노랑 바탕으로(307번 · 대표님 17시 12분) ③ uriyagi.kr 에서 부르면 「이용약관 · 개인정보처리방침」이 우리 이야기 약관(uriyagi.kr/terms/ · /privacy/)으로(303 · 312번) ④ 다시 그리기 window.LFFoot.paint()(302번 · 앱). [무손] 사업자 정보 · © 줄 · 글자 크기 맞춤 · 그 밖 v15 전부.
   (이전) lf-foot.js · v15 · 261126 · 메인(/) · 서비스 이용(/use/)에서 패밀리 사이트를 뺌(아래 ★v15).
   (이전) lf-foot.js · v14 · 261126 · [대표 OK 261126 17:10] 푸터 메뉴 줄 맨 앞에 「서비스 이용」(→ 사랑흐름 /use/ · 다른 주소에서 불러도 사랑흐름으로). [무손] 그 밖 v13 전부.
   (이전) lf-foot.js · v13 · 261123 · [대표 OK 261123 22:28 · 총괄-016 길 2] 「패밀리 사이트 ▾」를 다른 주소(uriyagi.kr 등)에서 불러도 붙임 · uriyagi.kr 에서 「지금 여기」= /card/ 아래는 디지털 명함 만들기, 그 밖은 우리 이야기 · 같은 주소 링크는 같은 창, 다른 주소는 새 창
@@ -74,10 +75,16 @@
     { k: 'nori', ic: '🪁', bg: '#E9F5EC', nm: '그때 그 놀이',       ds: '옛날 놀이를 휴대폰으로',          u: 'https://www.loveflow.ai.kr/nori/' },
     { k: 'sol',  ic: '🧩', bg: '#F1F1F1', nm: '통합 솔루션',        ds: '',                               u: '', soon: 1 }
   ];
-  function famHere(){ var p = location.pathname || '/', hn = ''; try { hn = location.hostname || ''; } catch (e) {}
+  function famHere0(){ var p = location.pathname || '/', hn = ''; try { hn = location.hostname || ''; } catch (e) {}
     if (/(^|\.)uriyagi\.kr$/.test(hn)) { return /^\/card\//.test(p) ? 'nc' : 'uri'; }   /* ★v13 우리 이야기 쪽 */
     if (/^\/card\//.test(p)) return 'card'; if (/^\/nori\//.test(p)) return 'nori'; return 'lf'; }
-  function famSame(u){ try { return !!u && new URL(u).hostname === location.hostname; } catch (e) { return false; } }
+  var BGS = ['#E8F0F8','#EAF4EE','#FFF3E0','#FDEEE6','#F0EAF8','#E9F5EC','#F1F1F1'];
+  function famLedger(){ var P = window.LFProd; if (!P) return; var f = [FAM[0]];
+    P.all.forEach(function(p, i){ var u = P.go(p); f.push({ k: 'p_' + p.k, ic: P.ic(p), bg: BGS[i % BGS.length], nm: p.n, ds: p.one, u: u || '', soon: u ? 0 : 1 }); });
+    FAM = f; }
+  function famHere(){ var P = window.LFProd; if (P) { var sv = P.svcOf(location.href); if (sv) return 'p_' + sv.k; if (/(^|\.)loveflow\.ai\.kr$/.test(location.hostname) && !/^\/(card|nori|poster)\//.test(location.pathname)) return 'lf'; return ''; } return famHere0(); }
+  function famSame(u){ return true; }
+  function famSame0(u){ try { return !!u && new URL(u).hostname === location.hostname; } catch (e) { return false; } }
   function famHtml(){ var h = famHere(), out = '';
     for (var i = 0; i < FAM.length; i++) { var f = FAM[i], here = f.k === h, cls = here ? 'here' : (f.soon ? 'soon' : '');
       out += '<a class="' + cls + '" href="' + (here || f.soon ? '#' : f.u) + '"' + (here || f.soon || famSame(f.u) ? '' : ' target="_blank" rel="noopener"') + '><span class="lfam-i" style="background:' + f.bg + '">' + f.ic + '</span><span class="lfam-t"><span class="lfam-n">' + f.nm + '</span>' + (f.ds ? '<span class="lfam-d">' + f.ds + '</span>' : '') + '</span><span class="lfam-g">' + (here ? '지금 여기' : (f.soon ? '준비 중' : '›')) + '</span></a>'; }
@@ -155,7 +162,10 @@
       var bp = parseFloat(getComputedStyle(document.body).paddingTop) || 0; document.body.style.paddingTop = (bp + 52) + "px";
     } catch (e) {}
   }
-  function start() { paint(); setTimeout(hqBack, 400); setTimeout(fit, 300); window.addEventListener("resize", fit); window.addEventListener("load", fit); try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); } } catch (e) {} setTimeout(fit, 2500); }   /* ★v10 글꼴이 늦게 와도 다시 맞춤(실폰 3줄 · © 줄 잘림) */
+  function ledger(cb){ var O = 'https://www.loveflow.ai.kr';
+    function need(src, ok, n){ if (ok()) return n(); var sc = document.createElement('script'); sc.src = O + src; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); }
+    need('/lf/icons.js?v=2', function(){ return !!window.LFIcon; }, function(){ need('/lf/products.js?v=1', function(){ return !!window.LFProd; }, function(){ famLedger(); cb(); }); }); }
+  function start() { ledger(function(){ paint(true); }); paint(); setTimeout(hqBack, 400); setTimeout(fit, 300); window.addEventListener("resize", fit); window.addEventListener("load", fit); try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); } } catch (e) {} setTimeout(fit, 2500); }   /* ★v10 글꼴이 늦게 와도 다시 맞춤(실폰 3줄 · © 줄 잘림) */
 
   /* ★v16 ④ 한 페이지 안에서 화면이 바뀌는 곳(앱)은 새 화면을 그린 뒤 window.LFFoot.paint() 한 번 · 띠 유무를 다시 보고 새로 그림 */
   window.LFFoot = { paint: function () { paint(true); }, ver: 16 };

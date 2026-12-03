@@ -6768,13 +6768,15 @@ function dkSales(){
   slsCall({action:'hqSales'},function(d){ if(d.status!=='ok'){ dkErr(d); return; } SLS.d=d; slsPaint(); });
 }
 function slsPaint(){
-  var d=SLS.d, N=d.nums||{}, tab=SLS.tab||'card'; if(['card','order','pay','bulk','issued','gift','give','sum'].indexOf(tab)<0){ tab='card'; }
+  var d=SLS.d, N=d.nums||{}, tab=SLS.tab||'card'; if(['card','order','pay','bulk','issued','gift','give','map','sum'].indexOf(tab)<0){ tab='card'; }
   var mm=String(d.month||'').slice(5).replace(/^0/,'');
   var h=dkHead('판매 · 발급',mm+'월 · 카드 결제 · 주문 · 환불됨 표시 · 입금 · 발급 — 연락처는 싣지 않습니다 · 입금자명 · 성명은 「입금 · 발급」에서 입금 확인용으로만');
   var CN=[['card',N.card,'카드 결제 · '+mm+'월',slsWon(N.cardSum),0],['card',N.cancel,'결제취소 · '+mm+'월','토스에서 취소 → 30분 안에 막힘',0],['card',N.miss,'여권 안 받음','결제했는데 발급 전에 나감',1],['wait',N.wait,'발급 기다림','오픈마켓 · 계좌이체 확인',1]];
   h+='<div class="dk-cards">'+CN.map(function(c){ return '<button type="button" class="dk-n'+(c[4]&&c[1]?' hot':(c[1]?'':' zero'))+'" data-sn="'+c[0]+'"><b>'+(c[1]||0)+'</b><span>'+esc(c[2])+'</span><span style="font-size:12px">'+esc(c[3])+'</span></button>'; }).join('')+'</div>';
-  h+='<div class="chipline" style="margin-bottom:8px">'+[['card','카드 결제'],['order','주문 · 환불됨 표시'],['pay','입금 · 발급'],['bulk','대량 발급'],['issued','발급 목록'],['gift','🎁 선물 발급'],['give','🎁 일곱 상품 발급'],['sum','갈래별 합계']].map(function(c){ return '<button type="button" class="chip s'+(c[0]===tab?' on':'')+'" data-st="'+c[0]+'">'+esc(c[1])+'</button>'; }).join('')+'</div>';
-  if(tab==='give'){   /* ★261203 일곱 상품 결제 없이 발급 · 시험판 */
+  h+='<div class="chipline" style="margin-bottom:8px">'+[['card','카드 결제'],['order','주문 · 환불됨 표시'],['pay','입금 · 발급'],['bulk','대량 발급'],['issued','발급 목록'],['gift','🎁 선물 발급'],['give','🎁 일곱 상품 발급'],['map','🗺 안내도 · 누가 어디'],['sum','갈래별 합계']].map(function(c){ return '<button type="button" class="chip s'+(c[0]===tab?' on':'')+'" data-st="'+c[0]+'">'+esc(c[1])+'</button>'; }).join('')+'</div>';
+  if(tab==='map'){   /* ★261203 15시 · 대표 「몇 호실에 누가 있는지 경로를 정확히」 · 상품 원장 lf/products.js 를 그대로 보임 */
+    h+='<iframe class="dk-fr" src="/hq/map.html?in=hq&v=1" title="안내도"></iframe>';
+  } else if(tab==='give'){   /* ★261203 일곱 상품 결제 없이 발급 · 시험판 */
     h+='<iframe class="dk-fr" src="/hq/give.html?in=hq&v=1" title="일곱 상품 발급"></iframe>';
   } else if(SLS_FR[tab]){   /* ★v95 칸 3-나 — 예전 관리 화면(admin)을 본부 틀 안에 · 같은 본부 로그인 */
     h+='<iframe class="dk-fr" src="/admin.html?in=hq&tab='+tab+'&v=22" title="'+esc(SLS_FR[tab])+'"></iframe>';

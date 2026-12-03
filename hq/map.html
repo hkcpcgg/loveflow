@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- ★ hq/map.html · v0.1 · 261203 · [총괄 · 대표 14:25 「각 방의 본부가 어디야 · 새 들어 살더라도 몇 호실에 누가 있는지 경로를 정확히」] 사랑흐름 안내도 — 상품 원장(lf/products.js)을 표로 보임 · 주소마다 눌러 바로 열기 · 빈 칸 = 「아직 없음」(빨강) · 방 안내 · 원장을 고치면 이 표도 저절로 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>사랑흐름 안내도 · 누가 어디</title>
+<style>
+body{margin:0;background:#F6F2EA;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#2E3A46}
+.w{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0 2px;color:#1E2A3A}.sb{font-size:13.5px;color:#667085;margin:0 0 14px;line-height:1.6}
+h2{font-size:16.5px;color:#1E4A76;margin:20px 0 8px}
+.c{background:#fff;border:1px solid #E6DDCF;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.c .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.c .hd b{font-size:17px}.c .hd .ic{font-size:26px}.c .hd .rm{margin-left:auto;font-size:12.5px;font-weight:800;color:#fff;background:#1E4A76;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.c .one{font-size:13.5px;color:#5b6470;margin:0 0 8px}
+.g{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:13.5px}.g dt{color:#7d6f60;font-weight:700}.g dd{margin:0;word-break:break-all}
+.g a{color:#1E4A76}.no{color:#C8202F;font-weight:800}
+.rt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13.5px}.rt th,.rt td{border-bottom:1px solid #EEE6D9;padding:9px 10px;text-align:left;vertical-align:top}.rt th{background:#FBF7EF;color:#1E4A76}
+.rule{background:#FFF8E8;border:1px solid #EAD9AE;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.7}
+</style></head><body><div class="w" id="w">불러오는 중…</div>
+<script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=1"></script>
+<script>(function(){var P=window.LFProd,w=document.getElementById('w');if(!P){w.textContent='원장을 못 불렀어요';return;}
+function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function L(u){return u?'<a href="'+e(u)+'" target="_top">'+e(u.replace(/^https:\/\//,''))+'</a>':'<span class="no">아직 없음</span>'}
+var h='<h1>🗺 사랑흐름 안내도 — 누가 어디</h1><p class="sb">상품 원장(lf/products.js v'+P.ver+')을 그대로 보여요. 메인 · ☰ · 서비스 띠 · 바닥 패밀리 · 서비스 고르기(/use/) · 아래 ⌂ 가 모두 이 표를 읽어요. 주소가 바뀌면 맡은 방이 소통 대장에 한 줄 → 총괄이 원장 한 곳만 고쳐요.</p>';
+h+='<h2>방 안내 — 몇 호실에 누가</h2><table class="rt"><tr><th>방</th><th>맡은 일</th><th>들어가는 곳</th></tr>'+P.rooms.map(function(r){return '<tr><td><b>'+e(r.r)+'</b></td><td>'+e(r.does)+'</td><td>'+L(r.hq||r.at)+'</td></tr>'}).join('')+'</table>';
+h+='<h2>일곱 서비스</h2>'+P.all.map(function(x){return '<div class="c"><div class="hd"><span class="ic">'+P.ic(x)+'</span><b>'+x.no+' · '+e(x.n)+'</b><span class="rm">'+e(x.room)+'</span></div><p class="one">'+e(x.one)+'</p><dl class="g">'
+ +'<dt>입구 (손님 첫 화면)</dt><dd>'+L(x.entry)+'</dd><dt>만들기</dt><dd>'+L(x.make)+'</dd><dt>내가 만든 것</dt><dd>'+L(x.mine)+'</dd><dt>견본 모음</dt><dd>'+L(x.hall)+'</dd><dt>⌂ 서비스 홈</dt><dd>'+L(x.home)+'</dd><dt>저장소 · 구분</dt><dd>'+e(x.repo)+' · '+e(x.kind)+'</dd></dl></div>'}).join('');
+h+='<h2>일곱 서비스 밖 — 사랑흐름 여행 · 마음 전하기</h2><table class="rt"><tr><th></th><th>이름</th><th>갈래</th><th>주소</th><th>방</th></tr>'+P.extra.map(function(x){return '<tr><td>'+P.ic(x)+'</td><td><b>'+e(x.n)+'</b></td><td>'+e(x.grp)+'</td><td>'+L(x.entry)+'</td><td>'+e(x.room)+'</td></tr>'}).join('')+'</table>';
+h+='<h2>손님 길 — 바꾸지 않는 규칙</h2><div class="rule">① 위 띠 사랑흐름 로고(「사랑흐름 홈」) = 사랑흐름 메인 ② 아래 ⌂ = 그 서비스 홈(위 표의 ⌂) ③ ← → = 앞 · 다음 화면 ④ 공유 = 지금 화면 ⑤ 다른 주소(우리 이야기 · 통합 솔루션)로 갈 때도 같은 창 · 그 화면에도 위 로고 ⑥ 손님을 모실 곳 = 입구 › (없으면) 견본 모음 › 만들기 — 「아직 없음」(빨강)은 그 방 할 일</div>';
+w.innerHTML=h;})();</script></body></html>
