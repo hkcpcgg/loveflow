@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.21 · 261203 · [대표 15시 8분 「봉투가 처음 한 번만 열림 · 다시 열 때도 봉투가 열려야 · 그게 우리 상품의 재미」] 휴대폰이 열어 둔 화면을 꺼내 보여 줄 때(pageshow persisted)도 봉투부터 · 카드 아래 「✉️ 봉투 다시 열어 보기」. [무손] 그 밖 v3.20 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.22 · 261203 · [대표 15시 15분 「봉투를 누르는 게 아니고 글자(단추)를 누름 · 아무 데나 눌러도 열리게 · 면적을 넓게」] 봉투 화면 어디를 눌러도 열림(「바로 보기」만 빼고) · 안내 글 「👆 아무 데나 누르면 봉투가 열려요」. [무손] 그 밖 v3.21 전부. -->
+<!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.21 · 261203 · [대표 15시 8분 「봉투가 처음 한 번만 열림 · 다시 열 때도 봉투가 열려야 · 그게 우리 상품의 재미」] 휴대폰이 열어 둔 화면을 꺼내 보여 줄 때(pageshow persisted)도 봉투부터 · 카드 아래 「✉️ 봉투 다시 열어 보기」. [무손] 그 밖 v3.20 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.20 · 261203 · [대표 13시 54분] 만드신 분 보내기 상자에 「내가 만든 카드 모두 보기 ›」(card/mine.html) · done.js ?v=3. [무손] 그 밖 v3.19 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.19 · 261203 · [대표 13시 25분 「서명했으면 카드가 완성된 것 · 보내기 단추가 있어야」] 만드신 분 기기(고침열쇠)로 연 결제 끝난 카드에 「카드가 완성됐어요 · 카카오톡 · 문자 · 링크 복사 · 다른 기기로 옮기기」(공통 부품 lf/done.js) · 받는 분에게는 안 보임 · window.LF_SHARE(떠 있는 공유 단추가 이 카드를 보내게 · frame.js 고리는 총괄 몫). [무손] 그 밖 v3.18 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.18 · 261203 · [급 · 총괄] 카드 서버를 부를 때 카드 번호를 「cid」로(구글 앞단이 「c=영문」을 막아 받는 카드가 「카드를 불러오지 못했어요」) · 마음 카드 서버 17 과 짝(17 을 붙인 뒤에 올림). [무손] 그 밖 v3.17 전부. -->
@@ -461,7 +462,10 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
     $('load').style.display='none';
     if (window.CardEnv && hasPack(d.card)) {   /* v3.8 공통 봉투(우리 이야기 env.js v3)로 엶 */
       var cc=d.card; $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); });
-      reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){} };
+      reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){}
+        /* v3.22 봉투 화면 아무 데나 눌러도 열림(「봉투를 눌러 열어 보세요」 글 · 빈 곳 · 위 제목) — 「바로 보기」만 빼고 · 처음 보는 분은 글자를 누름 */
+        try{ var cv=document.getElementById('cenv'); if(cv){ cv.style.cursor='pointer'; var ch=cv.querySelector('.ch'); if(ch){ ch.textContent='👆 아무 데나 누르면 봉투가 열려요'; }
+          cv.addEventListener('click', function(ev){ if(ev.target.closest('.sk')||ev.target.closest('.env')) return; var en=cv.querySelector('.env'); if(en) en.click(); }); } }catch(e2){} };
       reCover(); $('reEnv').style.display='block';
     } else { $('envBox').style.display='block'; $('reEnv').style.display='block'; }
   }).catch(function(){ showState('err'); });
