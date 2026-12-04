@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1 · 261203 · [대표 13시 58분 · 13시 59분 「고쳐 쓰기 · 이어 쓰기 · 공통 부품으로」] 이미 만든 카드 고쳐 쓰기.
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.1 · 261204 · 단추가 있던 카드는 첫 화면 「사업장 홍보 · 네」 + 가게 정보로 채움 */
+/* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1 · 261203 · [대표 13시 58분 · 13시 59분 「고쳐 쓰기 · 이어 쓰기 · 공통 부품으로」] 이미 만든 카드 고쳐 쓰기.
    주소 /card/make.html?edit=카드번호 · 이 기기의 고침열쇠(lfCardKeys)로 서버에서 카드(a=get · pv=1)와 사진 · 목소리 · 얼굴 · 사업장 사진(a=media)을 받아
    만들기 화면을 그 카드 내용으로 채움(그림 · 봉투 꾸러미 · 받는 분 · 인사말 · 보내는 분 · 날짜 · 단추 · 손글씨 셋 · 사진).
    「💌 보내기」를 누르면 같은 주소로 다시 저장(saveOne prev = {c,k}) · 주소 · 결제 그대로 · 이미 「유료」면 결제 상자 없이 완성 상자.
@@ -56,6 +57,7 @@
         st.msgFor = 'group||' + st.m + '|' + st.mf + '|' + st.tone2 + '|' + st.tone3;   /* 인사말 칸에 들어가도 권하는 글로 덮지 않음(make.html enterMsg 와 같은 열쇠) */
         btnsBack(c.buttons, st);
         st.hw = { to: h.to || '', line: h.end || '', sig: h.me || '' };
+        st.bizOn = st.att.length > 0; st.bizInfo = st.bizOn ? { name: String(c.from || '').replace(/\s*드림$/, ''), tel: st.av.tel || '', addr: st.av.place || '', book: st.av.book || '', card: st.av.url || '' } : null;   /* v1.1 첫 화면 가게 정보(lf/biz.js) */
         var o = { v: 1, at: Date.now(), w: 0, ST: st, LIST: [], MX: { photo: M[0], voice: M[1], face: M[2], cover: M[3] },
           msg: c.greeting || '', from: String(c.from || '').replace(/\s*드림$/, ''), dt: c.date || '', all: to.replace(/\s*(님께|께|에게)$/, '') };
         draftApply(o);
