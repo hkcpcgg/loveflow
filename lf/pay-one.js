@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v5 · 261202 · [소통 403 · 419 · 422 · 대표 12월 2일 14시 5분 「결제 창에 계좌이체 · 현금영수증 · 세금계산서」 · 18시 36분 결정 셋 · 18시 44분 「결정 세 가지대로 결제 창 지어서 보여 줘」] 카드 결제 전 확인 상자(confirm · kind card)에 「💳 카드 결제 / 🏦 계좌이체」 두 길. 계좌이체: 입금 계좌(기업은행 289-069734-01-012 · 예금주 사랑흐름 황규찬 · 계좌번호 복사) · 「입금이 확인되면 카드 링크를 보내 드려요」 · 입금하실 분 · 링크 받을 휴대폰 · 증빙(필요 없음 / 현금영수증: 용도 · 번호 / 세금계산서: 상호 · 사업자등록번호 · 담당자 · 연락처 · 받을 이메일 · 사업자등록증 사진 · 명함 사진(골라서)) · 「매달 모아 월말에 한 번 발행」 안내 · 동의 · 「입금 신청하기」 → 마음 카드 서버 15 a=bank(「계좌이체 접수」 탭 · 사진은 비공개 폴더) → 「입금 신청을 받았어요」(이 기기에 기억 · 다시 열어도 그 상자). 포스터 · confirm 없는 것은 v4 그대로.
+   현재 버전 ▶ lf/pay-one.js · v5.1 · 261204 · [상품 공사 · 대표 17:59 「카드 결제를 계속 눌렀는데 아래 확인이 또 있었다 · 헛손질」] 확인 상자(confirm · card): 「결제 방법을 골라 주세요」 · 동의 체크 + 구매하기 두 번 → 「동의하고 카드로 결제하기 · 값」 한 번 · 이미 고른 방법을 또 누르면 다음 할 일로 데려가고 깜빡임. [무손] 그 밖 v5 전부.
+   (이전) lf/pay-one.js · v5 · 261202 · [소통 403 · 419 · 422 · 대표 12월 2일 14시 5분 「결제 창에 계좌이체 · 현금영수증 · 세금계산서」 · 18시 36분 결정 셋 · 18시 44분 「결정 세 가지대로 결제 창 지어서 보여 줘」] 카드 결제 전 확인 상자(confirm · kind card)에 「💳 카드 결제 / 🏦 계좌이체」 두 길. 계좌이체: 입금 계좌(기업은행 289-069734-01-012 · 예금주 사랑흐름 황규찬 · 계좌번호 복사) · 「입금이 확인되면 카드 링크를 보내 드려요」 · 입금하실 분 · 링크 받을 휴대폰 · 증빙(필요 없음 / 현금영수증: 용도 · 번호 / 세금계산서: 상호 · 사업자등록번호 · 담당자 · 연락처 · 받을 이메일 · 사업자등록증 사진 · 명함 사진(골라서)) · 「매달 모아 월말에 한 번 발행」 안내 · 동의 · 「입금 신청하기」 → 마음 카드 서버 15 a=bank(「계좌이체 접수」 탭 · 사진은 비공개 폴더) → 「입금 신청을 받았어요」(이 기기에 기억 · 다시 열어도 그 상자). 포스터 · confirm 없는 것은 v4 그대로.
    (이전) lf/pay-one.js · v4 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 4 · 2장 1 · 2 · 8 · 대표 OK 13시 11분] render 에 confirm:true 를 주면 「결제 전에 확인해 주세요」 상자(상품 · 값(부가세 포함) · 링크 하나를 몇 분께나 · 1년 같은 주소 · 환불 한 줄) + 동의 + 「구매하기」 단추 · 결제 창으로 갈 때 「안전한 결제를 위해 결제 화면으로 이동해요.」 · 결제가 안 끝나면 「결제가 완료되지 않았어요. 만든 카드는 그대로 있어요. 결제 내역을 확인한 뒤 다시 해 주세요.」(표준 v0.2 3장 2). confirm 을 안 주면(포스터) v3 그대로.
    (이전) lf/pay-one.js · v3 · 261127 · [사랑흐름 총괄 68번 · 대표 OK 12:50] 결제 창으로 가기 직전에 마음 카드 서버(12 버전 a=pend)에 「이 주문번호 = 이 장들」을 맡김 › 손님이 돌아오지 못해도 서버가 5분 안에 「유료」로 붙임. 맡기기가 늦거나 안 돼도 결제는 그대로 이어짐(8초 기다림). 그 밖 v2 그대로.
    (이전) lf/pay-one.js · v2 · 261125 · [착수 차례 5-2 유료 기능 잠금] render 에 note(넣은 유료 기능 · 결제하지 않으면 어떻게 보이는지) 한 줄. 그 밖 v1 그대로.
@@ -96,6 +97,7 @@
     + '.lfpo-lv .row{display:flex;gap:8px}.lfpo-lv .row button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}'
     + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1B2C47;color:#fff}'
     + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}'
+    + '.lfpo .pwq{margin:12px 0 0;font-weight:800;font-size:14.5px;color:#1D2433}.lfpo .agt{margin:8px 0 0}.lfpo .wcard .go{background:#C8202F!important;color:#fff!important}@keyframes lfpoB{0%,100%{box-shadow:0 0 0 0 rgba(200,32,47,0)}50%{box-shadow:0 0 0 6px rgba(200,32,47,.35)}}.lfpo-blink{animation:lfpoB .5s ease 3}'
     + '.lfpo .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}'
     + '.lfpo .pw button{min-height:52px;border:1.5px solid #D8D2C6;background:#fff;border-radius:14px;font:inherit;font-weight:800;font-size:15.5px;color:#1D2433;cursor:pointer}'
     + '.lfpo .pw button.on{border-color:#1B2C47;background:#1B2C47;color:#fff}'
@@ -276,9 +278,9 @@
         el.innerHTML = '<div class="lfpo"><h4>결제 전에 확인해 주세요</h4>'
           + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 고쳐도 주소는 그대로예요</li></ul>'
           + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
-          + (o.kind === 'card' ? '<div class="pw"><button type="button" data-p="card" class="on">💳 카드 결제</button><button type="button" data-p="bank">🏦 계좌이체</button></div>' : '')
-          + '<div class="wcard"><label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
-          + '<button type="button" class="go" style="margin-top:8px">구매하기</button></div>'
+          + (o.kind === 'card' ? '<p class="pwq">결제 방법을 골라 주세요</p><div class="pw"><button type="button" data-p="card" class="on">💳 카드 결제</button><button type="button" data-p="bank">🏦 계좌이체</button></div>' : '')
+          + '<div class="wcard">' + (o.kind === 'card' ? '<input type="checkbox" class="ag" checked hidden><p class="s agt">위 내용을 확인했고, 아래 단추를 누르면 결제에 동의하는 것으로 봐요</p><button type="button" class="go" style="margin-top:6px">동의하고 카드로 결제하기 · ' + won(n) + '</button>'
+          : '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label><button type="button" class="go" style="margin-top:8px">구매하기</button>') + '</div>'
           + (o.kind === 'card' ? bankHtml(n) : '') + '</div>';
       } else
       el.innerHTML = '<div class="lfpo"><h4>' + W.up + '로 보내기</h4>'
@@ -293,6 +295,7 @@
         bankWire(el, o, left, n);
         Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
           var bk = b.getAttribute('data-p') === 'bank';
+          if (b.classList.contains('on')) { var tg = el.querySelector(bk ? '.wbank' : '.wcard .go'); if (tg) { try { tg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (eS) { } tg.classList.remove('lfpo-blink'); void tg.offsetWidth; tg.classList.add('lfpo-blink'); } tip(el, bk ? '아래에 입금하실 분 · 휴대폰을 적고 「입금 신청하기」를 눌러 주세요' : '빨간 「동의하고 카드로 결제하기」를 누르면 결제 창이 열려요'); return; }   /* v5.1 이미 고른 단추를 또 누르면 다음 할 일로(대표 12/4 17:59 「헛손질」) */
           Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(x){ x.classList.toggle('on', x === b); });
           el.querySelector('.wcard').hidden = bk; el.querySelector('.wbank').hidden = !bk; tip(el, '');
         }; });

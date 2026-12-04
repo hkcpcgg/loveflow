@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v3.0.2 · 261204 · [대표 17:49 「입력 창이 좁아」] 글 쓰는 동안(html.lfx-typing) 단계 머리 · 「이전 · 다음」 붙박이를 풀고 설명 · 진행 막대 숨김 / v3.0.1 · [대표 15:33 · 549] 첫 화면 제목 「사업장 · 단체 홍보도 같이 하실 건가요?」 · biz.js v0.2(조회) / v3.0 · [대표 12월 4일 9시 37분 ~ 10시 21분 · 소통 544] 첫 화면 「사업장 홍보도 같이?」(lf/biz.js) · 사진 · 단추를 앞으로(아니요면 건너뜀) · 명함 번호 화면 걷음(불러오기는 첫 화면으로) · 마지막 확인 화면 항목마다 ✏️ 수정(고친 뒤 「다음」=확인 화면) · 「↶ 한 획 지우기」 · 쓰거나 넣으면 「다음」 · [무손] 그 밖 v2.9.1 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v3.0.3 · 261204 · [대표 17:59] 사진 화면에 들어올 때마다 넣어 둔 사진을 다시 그림 · 넣어 둔 사진이 있으면 「✓ 넣어 둔 사진이 있어요 · 그대로 다음 · 바꾸기 · 빼기」 / v3.0.2 · [대표 17:49 「입력 창이 좁아」] 글 쓰는 동안(html.lfx-typing) 단계 머리 · 「이전 · 다음」 붙박이를 풀고 설명 · 진행 막대 숨김 / v3.0.1 · [대표 15:33 · 549] 첫 화면 제목 「사업장 · 단체 홍보도 같이 하실 건가요?」 · biz.js v0.2(조회) / v3.0 · [대표 12월 4일 9시 37분 ~ 10시 21분 · 소통 544] 첫 화면 「사업장 홍보도 같이?」(lf/biz.js) · 사진 · 단추를 앞으로(아니요면 건너뜀) · 명함 번호 화면 걷음(불러오기는 첫 화면으로) · 마지막 확인 화면 항목마다 ✏️ 수정(고친 뒤 「다음」=확인 화면) · 「↶ 한 획 지우기」 · 쓰거나 넣으면 「다음」 · [무손] 그 밖 v2.9.1 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9.1 · 261204 · ★고장 고침: 「목소리를 담아요」에 녹음 단추가 안 보이던 것(.wz-on .step .go 를 모두 숨기는 규칙이 「🎙️ 녹음 또는 파일」 · 「다시 쓰기」까지 숨김) · [무손] 그 밖 v2.9 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9 · 261203 · [대표 19시 19분 「텍스트를 중간에 수시로 고칠 자리」] 인사말 고르는 화면에도 글칸(.paper)을 함께 · 갈래 단추 여러 줄로 접힘 없이 · [무손] 그 밖 v2.8 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
@@ -86,8 +86,8 @@
   function packRow(n) { return { s: 1, t: n, show: ['#packBox'], row: n }; }
   var WZ = [
     { s: 5, t: '사업장 · 단체 홍보도 같이 하실 건가요?', sub: '고르시면 꼭 필요한 것만 차례로 나와요.', show: ['#lfBiz'], biz: 1, ok: function () { var b = window.LFBiz ? LFBiz.get() : { on: false }; return b.on === false || (b.on === true && !!b.name && !!b.tel); }, need: '「네」 또는 「아니요」를 골라 주세요 · 「네」면 상호와 전화를 적어 주세요', point: '#lfBiz' },   /* v3.0 첫 화면(대표 12월 4일 · 소통 544) */
-    { s: 5, t: '로고나 얼굴 사진을 넣어요', sub: '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phCover'], skip: 1 , when: bizOn },
-    { s: 5, t: '사업장 사진을 넣어요', sub: '사업장 · 상품 사진이에요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phFace'], skip: 1 , when: bizOn },
+    { s: 5, t: '로고나 얼굴 사진을 넣어요', sub: function () { return (window.MX && MX.face) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phCover'], skip: 1 , when: bizOn },
+    { s: 5, t: '사업장 사진을 넣어요', sub: function () { return (window.MX && MX.cover) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '사업장 · 상품 사진이에요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phFace'], skip: 1 , when: bizOn },
     { s: 5, t: '카드 맨 아래 단추를 확인해요', sub: '사업장 정보로 전화 · 내비게이션 · 예약 · 명함 단추를 미리 켜 두었어요. 더하거나 끌 것만 눌러 주세요.', show: ['#att', '#gWrap'], ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' , when: bizOn },
     { s: 1, t: '카드 그림을 골라요', sub: '갈래를 누르면 그림이 펼쳐져요. 마음에 드는 그림을 한 번 누르세요.', show: ['#cover', '.h3t', '#arts'], ok: function () { return ST.cover != null; }, need: '카드 그림을 먼저 한 장 골라 주세요', point: '#arts' },
     { s: 1, t: '봉투를 골라요', sub: '받는 분이 가장 먼저 보는 봉투예요.', show: ['#packBox'], row: '봉투' },
@@ -176,9 +176,10 @@
     if (w.s === 1 && !w.row) { secOf(1).querySelector('.h3t').textContent = '카드 그림'; }
     try { if (w.biz && window.LFBiz && $('lfBiz') && !$('lfBiz').__m) { $('lfBiz').__m = 1; LFBiz.mount('lfBiz', { what: '카드', on: (ST.bizOn === true || ST.bizOn === false) ? ST.bizOn : null, value: ST.bizInfo || null, onChange: function () { wzMark(); } }); } else if (w.biz && window.LFBiz && (ST.bizOn === true || ST.bizOn === false) && LFBiz.get().on === null) { LFBiz.set(ST.bizOn, ST.bizInfo || null); } } catch (eB) { }   /* 이어 만들기 · 고쳐 쓰기로 채운 값 */
     try { sumDraw(w); } catch (eS) { }
+    try { if (w.show && w.show.indexOf('.photos2') >= 0 && window.photoBoxes) { photoBoxes(); } } catch (eP) { }   /* v3.0.3 넣어 둔 사진이 보이게 */
     try { var rt = $('wzRet'); if (!rt) { rt = document.createElement('div'); rt.id = 'wzRet'; var nv = $('wzNext').parentNode; nv.parentNode.insertBefore(rt, nv); } rt.textContent = '✏️ 고친 뒤 「다음」을 누르면 확인 화면으로 돌아가요'; rt.classList.toggle('on', RET != null && !w.last); } catch (eR) { }
     var vis = 0, pos = 0; for (var q = 0; q < N; q++) { if (!WZ[q].when || WZ[q].when() || q === W) { vis++; if (q <= W) { pos = vis; } } }   /* v3.0 건너뛰는 화면은 세지 않음 */
-    $('wzN').textContent = pos + ' / ' + vis; $('wzT').textContent = w.t; $('wzS').textContent = w.sub || '';
+    $('wzN').textContent = pos + ' / ' + vis; $('wzT').textContent = w.t; $('wzS').textContent = (typeof w.sub === 'function' ? w.sub() : w.sub) || '';
     $('wzBar').style.width = Math.round(pos / vis * 100) + '%';
     $('wzPrev').style.visibility = W ? 'visible' : 'hidden'; $('wzPrev').style.display = W ? '' : 'none';   /* v2.2 첫 장은 「다음」 하나만 가운데 */
     $('wzNext').parentNode.style.display = w.last ? 'grid' : 'grid';
