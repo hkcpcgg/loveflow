@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v43 · 261203 · [총괄 · 대표 14:25 「손님이 오면 어느 곳으로 모셔야 하는지 · 일곱 아이템 수정이 모든 링크에 반영」] ① ☰ 맨 위에 「사랑흐름 일곱 서비스」(상품 원장 lf/products.js 에서 읽음 · 아이콘 lf/icons.js · 같은 창) ② 「사랑흐름 서비스 이용」 › 「서비스 고르기」(대표 OK 14:25) ③ 아래 ⌂ : 서비스 홈 표에 없으면 원장의 서비스 홈. [무손] 그 밖 v42 전부.
+   현재 버전 ▶ lf/frame.js · v44 · 261204 · [상품 공사 · 대표 17:49 「입력 창이 좁아 다 나가게 생겼다」] 글 쓰는 동안 위 · 아래 띠 숨김(칸에서 칸으로 넘어갈 때 다시 튀어나오던 것 고침) · html.lfx-typing 표시 · 그 칸을 가운데로. [무손] 그 밖 v43 전부.
+   (이전) lf/frame.js · v43 · 261203 · [총괄 · 대표 14:25 「손님이 오면 어느 곳으로 모셔야 하는지 · 일곱 아이템 수정이 모든 링크에 반영」] ① ☰ 맨 위에 「사랑흐름 일곱 서비스」(상품 원장 lf/products.js 에서 읽음 · 아이콘 lf/icons.js · 같은 창) ② 「사랑흐름 서비스 이용」 › 「서비스 고르기」(대표 OK 14:25) ③ 아래 ⌂ : 서비스 홈 표에 없으면 원장의 서비스 홈. [무손] 그 밖 v42 전부.
    (이전) lf/frame.js · v42 · 261203 · [총괄 · 대표 OK 13시 53분 「사랑흐름 아이콘을 없애면 유령회사 같다 · 대신 어디로 가는지 알려 줘라」] ① 위 띠 사랑흐름 로고는 그대로 두고 아래에 작은 글 「사랑흐름 홈」(누르면 사랑흐름 메인) ② 아래 ⌂ 아래에 그 서비스 홈 이름(카드 홈 · 전단지 홈 · 놀이 홈 · 서비스 이용 홈 · 마음 한마디 홈 · 도화지 홈 · 자서전 홈 · 그 밖 사랑흐름 홈). [무손] 그 밖 v41 전부.
    (이전) lf/frame.js · v41 · 261203 · [총괄 · 대표 13시 35분 「위 로고는 사랑흐름 메인 · 아래 ⌂ 는 그 서비스 홈 · 공유는 그 화면 · 앞으로 만들어질 때도 이 규칙」 · 소통 506번 상품 공사 부탁 포함] ① 아래 ⌂ = 그 서비스 홈(경로 표 SVC · /card/ › /card/home.html · /poster/ › /poster/make.html(전단지 입구가 생기면 바꿈) · /nori/ · /use/ · /hanmadi/ · /draw/ · 화면이 LF_SVC 를 주면 그것 · 표에 있는 서비스는 화면의 LF_WAY.home 보다 표가 먼저 — 화면마다 ⌂ 가 달라지는 것을 막음 · 표에 없는 자서전 등은 그대로) ② 공유 = 지금 화면(LF_SHARE 가 있으면 그것 · 없으면 이 주소 + og 제목 · 설명 · 그림 · 고침열쇠 · 로그인 꼬리표는 지움) ③ 위 로고는 그대로 사랑흐름 메인. [무손] 그 밖 v40 전부.
    (이전) lf/frame.js · v40 · 261203 · [총괄 · 대표 OK 12월 3일 00시 23분 · 보고서 261202_2355 해결 1번] 공통 부품 「늘 새 화면」(lf/fresh.js)을 모든 화면에서 불러 씀 — 휴대폰 · 카톡에 남은 옛 화면이면 열자마자 새 화면으로. [무손] 그 밖 v39 전부.
@@ -213,6 +214,7 @@ window.LFKakaoOut = function (u, auto) {
     + '.lfx-tab{position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--lf-navy);display:flex;justify-content:space-around;align-items:center;'
     +   'height:64px;padding:0 4px env(safe-area-inset-bottom);box-sizing:content-box;transition:transform .18s}'
     + '.lfx-tab.hide{transform:translateY(110%)}'
+    + 'html.lfx-typing .lfx-top,html.lfx-typing .lfx-back{transform:translateY(-110%);transition:transform .18s}'   /* ★v44 글 쓰는 동안 위 띠도 숨김 */
     + '.lfx-tab button{flex:1;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#DCE6F1;font:inherit;font-size:10.5px;cursor:pointer;padding:6px 0}'
     + '.lfx-tab i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-style:normal}'
     + '.lfx-tab button.on{color:#fff;font-weight:800}.lfx-tab button.on i{box-shadow:0 0 0 2px #fff}'
@@ -532,8 +534,19 @@ window.LFKakaoOut = function (u, auto) {
     }
     window.addEventListener('load', fabLift); window.addEventListener('resize', fabLift); setTimeout(fabLift, 600);
     if (b0.getAttribute('data-lf-fab') !== 'off') { document.body.appendChild(fab); }
-    document.addEventListener('focusin', function (e) { if (typing(e)) { tab.classList.add('hide'); fab.classList.add('hide'); } });
-    document.addEventListener('focusout', function (e) { if (typing(e)) { setTimeout(function () { tab.classList.remove('hide'); fab.classList.remove('hide'); }, 120); } });
+    /* ★v44 대표 12/4 17:49 「입력 창이 좁아 글씨 넣기 어렵다 · 다 나가게 생겼다」(상품 공사) — ①칸에서 칸으로 넘어갈 때 띠가 다시 튀어나오던 것 고침(떠날 때 다음 칸이 글 칸이면 그대로 숨김)
+       ②글 쓰는 동안 html.lfx-typing → 위 띠 · 뒤로 띠도 숨김 · 화면이 붙여 둔 머리 · 단추(sticky)도 이 표시로 풀 수 있음 ③자판이 다 올라온 뒤 그 칸을 화면 가운데로 */
+    var de = document.documentElement;
+    function isTyping(el) { return typing({ target: el }); }
+    document.addEventListener('focusin', function (e) {
+      if (!typing(e)) { return; }
+      tab.classList.add('hide'); fab.classList.add('hide'); de.classList.add('lfx-typing');
+      var el = e.target; setTimeout(function () { try { if (document.activeElement === el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } catch (eS) { } }, 350);
+    });
+    document.addEventListener('focusout', function (e) {
+      if (!typing(e)) { return; }
+      setTimeout(function () { if (isTyping(document.activeElement)) { return; } tab.classList.remove('hide'); fab.classList.remove('hide'); de.classList.remove('lfx-typing'); }, 150);
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); } });
     ledgerLoad();   /* ★v43 */
     way3();
