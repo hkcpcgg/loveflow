@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v2.9 · 261203 · [대표 19시 19분 「텍스트를 중간에 수시로 고칠 자리」] 인사말 고르는 화면에도 글칸(.paper)을 함께 · 갈래 단추 여러 줄로 접힘 없이 · [무손] 그 밖 v2.8 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v2.9.1 · 261204 · ★고장 고침: 「목소리를 담아요」에 녹음 단추가 안 보이던 것(.wz-on .step .go 를 모두 숨기는 규칙이 「🎙️ 녹음 또는 파일」 · 「다시 쓰기」까지 숨김) · [무손] 그 밖 v2.9 전부 */
+/* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9 · 261203 · [대표 19시 19분 「텍스트를 중간에 수시로 고칠 자리」] 인사말 고르는 화면에도 글칸(.paper)을 함께 · 갈래 단추 여러 줄로 접힘 없이 · [무손] 그 밖 v2.8 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.7 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인 화면 끝에 「✏️ 직접 써넣기」 칸 · 누르면 글자 1~4자 · 「도장 만들기」 · 미리 보기 봉투에 바로 · ST.chopTxt(pack.js v1.5 txtCode) · [무손] 그 밖 v2.6 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.6 · 261203 · [대표 18시 27분 실폰 「우표 · 직인 고르는 게 존재감이 없음 · 봉투가 주인공이라 고른 건지 모름 · 고르는 것을 위로 · 하나씩 주인공으로」] 봉투 · 우표 · 직인 · 봉인 · 소리 화면: 고르는 칸이 맨 위 · 크게 세 줄 그물(봉투는 두 줄) · 고른 것은 빨간 테두리 + ✓ · 누르면 「「○○」 우표를 골랐어요 ✓ 「다음」을 누르세요」 · 봉투는 아래 작게 「미리 보기」(봉투 화면만 크게) · 「다시 섞기」는 봉투 화면에만 · [무손] 그 밖 v2.5 전부 */
@@ -96,7 +97,7 @@
     + '.wzft{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:96px 1fr;gap:8px;padding:10px 0 12px;background:linear-gradient(rgba(251,248,242,0),var(--paper,#FBF8F2) 30%)}'
     + '.wzft button{height:52px;border-radius:14px;font:800 16px "Noto Sans KR";cursor:pointer}.wzft .pv{background:#fff;border:1.5px solid #cfc6b5;color:#1E4A76}.wzft .nx{background:#1E4A76;border:0;color:#fff;box-shadow:0 4px 0 #14365a}'
     + '.wzft .nx.dim{background:#9aa6b8;box-shadow:none}.wzft .nx.skip{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76;box-shadow:none}'
-    + '.wzx{display:none!important}.wz-on .dots,.wz-on .step .go:not(#done){display:none!important}.wz-on #done{display:block}'
+    + '.wzx{display:none!important}.wz-on .dots,.wz-on .step .go:not(#done):not(#recBtn):not(#clr){display:none!important}.wz-on #done{display:block}'
     + '.wzg{margin:8px 0;border:1.5px solid #E4DCCB;border-radius:14px;background:#fff;overflow:hidden}.wzgh{display:flex;align-items:center;gap:8px;width:100%;padding:13px 14px;border:0;background:#fff;font:800 15.5px "Noto Sans KR";color:#1E2B4A;cursor:pointer;text-align:left}'
     + '.wzgh span{flex:1}.wzgh em{font-style:normal;font-size:12px;color:#03A14B;font-weight:800}.wzgh i{font-style:normal;font-size:12.5px;color:#1E4A76;font-weight:700}.wzg.open .wzgh{background:#F3EEE4}'
     + '.wzgb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 10px}.wzgb .art .pic{height:auto;aspect-ratio:3/4}.wzgb .art b{font-size:14px;padding:8px 4px 9px}.wzgh small{font-size:12.5px;font-weight:600;color:#8a8170;margin-left:4px}.wzmore{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:800 15px "Noto Sans KR";cursor:pointer}.wzg.open .wzgb{padding:10px}.wzmine{width:100%;margin:4px 0 6px}'
