@@ -69,7 +69,7 @@
   var MAINPG = false; try { MAINPG = /(^|\.)loveflow\.ai\.kr$|^localhost$/.test(location.hostname) && /^\/((index\.html)?|use\/(index\.html)?)$/.test(location.pathname); } catch (e) {}
   var FAM = [
     { k: 'lf',   ic: '❤️', bg: '#FDEBEC', nm: '사랑흐름',          ds: '자서전 · 편지 · 여행지도',        u: 'https://www.loveflow.ai.kr/' },
-    { k: 'uri',  ic: '🍇', bg: '#F0EAF8', nm: '우리 이야기',        ds: '모임 · 가게 · 마을의 사진과 기억', u: 'https://uriyagi.kr/' },
+    { k: 'uri',  ic: '🍇', bg: '#F0EAF8', nm: '우리 이야기',        ds: '모임 · 사업장 · 마을의 사진과 기억', u: 'https://uriyagi.kr/' },
     { k: 'nc',   ic: '🪪', bg: '#E8F0F8', nm: '디지털 명함 만들기', ds: '종이 명함 사진으로 시작해요',      u: 'https://uriyagi.kr/card/new/' },
     { k: 'card', ic: '💌', bg: '#FDEEE6', nm: '마음 카드 보내기',   ds: '고마운 분께 마음 한 장',          u: 'https://www.loveflow.ai.kr/card/' },
     { k: 'nori', ic: '🪁', bg: '#E9F5EC', nm: '그때 그 놀이',       ds: '옛날 놀이를 휴대폰으로',          u: 'https://www.loveflow.ai.kr/nori/' },

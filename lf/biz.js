@@ -4,7 +4,7 @@
  *   · 사업장 홍보도 같이 할 거면 사전 준비 · 명함 · 다른 디지털 상품 정보는 불러 기본값으로 · 동명이인은 상호 · 대표자로 본인 것만 · 일곱 상품 공통」
  *
  * 차례(바꾸지 않음):
- *   ① 「사업장 홍보도 같이 하실 건가요?」 — [네, 가게 · 단체도 알릴래요] [아니요, 마음만 전할래요]
+ *   ① 「사업장 홍보도 같이 하실 건가요?」 — [네, 사업장 · 단체도 알릴래요] [아니요, 마음만 전할래요]
  *   ② 네 → 「사랑흐름 디지털 명함 · 모바일 홈이 있으면 정보를 불러 드려요」
  *        · 이 휴대폰에 기억된 가게 정보가 있으면 「그대로 쓸까요?」(다른 상품에서 넣은 것도)
  *        · o.find 가 있으면 [카카오로 내 정보 불러오기] · [상호 + 대표자로 찾기](둘 다 맞아야 · 전화 끝 4자리 확인) — 서버가 열리기 전엔 단추를 보이지 않음
@@ -27,7 +27,7 @@
     { k: 'owner', n: '대표자', ph: '예) 유형숙' },
     { k: 'tel', n: '전화', ph: '예) 031-948-2714', type: 'tel', need: 1 },
     { k: 'addr', n: '주소', ph: '예) 경기 파주시 탄현면 매봉길 17-13', hint: '내비게이션 단추가 이 주소로 길을 안내해요' },
-    { k: 'book', n: '예약 주소', ph: '있으면 붙여 넣기 · 예) 네이버 예약 주소', hint: '네이버 지도에서 내 가게 › 예약 › 공유 › 링크 복사', opt: 1 },
+    { k: 'book', n: '예약 주소', ph: '있으면 붙여 넣기 · 예) 네이버 예약 주소', hint: '네이버 지도에서 내 사업장 › 예약 › 공유 › 링크 복사', opt: 1 },
     { k: 'card', n: '디지털 명함 주소', ph: '있으면 붙여 넣기 · 예) uriyagi.kr/card/C-1001', hint: '우리 이야기 디지털 명함 화면 › 공유 › 링크 복사', opt: 1 }
   ];
   var ST = { on: null, info: {} }, O = {}, EL = null;
@@ -60,11 +60,11 @@
   function fire() { try { O.onChange && O.onChange(ST.on, ST.info); } catch (e) { } }
   function draw() {
     var i = ST.info, mem = load(), h = '<div class="lfb">';
-    h += '<div class="q"><button type="button" data-on="1" class="' + (ST.on === true ? 'on' : '') + '">네, 가게 · 단체도<br>알릴래요<small>예약 · 전화 · 내비게이션 · 명함 단추</small></button>'
+    h += '<div class="q"><button type="button" data-on="1" class="' + (ST.on === true ? 'on' : '') + '">네, 사업장 · 단체도<br>알릴래요<small>예약 · 전화 · 내비게이션 · 명함 단추</small></button>'
       + '<button type="button" data-on="0" class="' + (ST.on === false ? 'on' : '') + '">아니요,<br>마음만 전할래요<small>가족 · 친구 · 지인께</small></button></div>';
     if (ST.on === true) {
       h += '<div class="nt"><b>📇 사랑흐름 디지털 명함 · 모바일 홈이 있으면 정보를 불러 드려요</b>상호 · 전화 · 주소 · 예약 · 명함 주소가 그대로 들어와요. 없으면 아래에 한 번만 적어 주세요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</div>';
-      if (has(mem) && JSON.stringify(mem) !== JSON.stringify(i)) { h += '<div class="mem"><span>📌 기억된 가게 정보 · <b>' + esc(mem.name || mem.tel) + '</b><br>그대로 쓸까요?</span><button type="button" class="use">그대로 쓰기</button></div>'; }
+      if (has(mem) && JSON.stringify(mem) !== JSON.stringify(i)) { h += '<div class="mem"><span>📌 기억된 사업장 정보 · <b>' + esc(mem.name || mem.tel) + '</b><br>그대로 쓸까요?</span><button type="button" class="use">그대로 쓰기</button></div>'; }
       if (typeof O.find === 'function') { h += '<div class="ld"><button type="button" class="k">💬 카카오로 내 정보 불러오기</button><button type="button" class="f">🔎 상호 + 대표자로 찾기</button></div><div class="fd"></div>'; }
       F.forEach(function (f) {
         h += '<label><span>' + esc(f.n) + (f.need ? '' : '<i>' + (f.opt ? '있으면' : '선택') + '</i>') + '</span><input data-k="' + f.k + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.ph) + '" value="' + esc(i[f.k] || '') + '">' + (f.hint ? '<em>' + esc(f.hint) + '</em>' : '') + '</label>';

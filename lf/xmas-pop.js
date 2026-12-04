@@ -15,7 +15,7 @@
    아래: 「고객에게 특별한 나만의 카드를 선물하세요」 · 아이콘 넷(카드를 골라요 · 나의 마음을 담아요 · 카드 한 장으로 예약까지 · 여러 분께 보내 드려요) · 카카오톡 · 문자 · 이메일 · 링크 · 💌 카드 만들기 · 견본 보기 · 💬 공유하기. 값은 넣지 않음.
    틀(자리 · 닫기 · 띠 · 끄는 날 · 속도)은 총괄 시안 v0.1 그대로 · 휴대폰은 화면 전체 · 하루 한 번 · 12월 25일(한국 시각) 지나면 꺼짐.
    주소 꼬리 ?xpop=1 = 오늘 본 것과 날짜를 무시하고 띄움(시험) · ?xpop=0 = 띄우지 않음.
-   v0.4 고침(11시 24분 대표 OK 「브라보 · 이대로 가자 · 영상을 봤으면 바로 가기가 있어야지」): 장면이 끝나면 그 자리에 「💌 우리 가게 카드 만들기 ›」(만들기 화면 ?from=popend) + 「↻ 다시 보기」.
+   v0.4 고침(11시 24분 대표 OK 「브라보 · 이대로 가자 · 영상을 봤으면 바로 가기가 있어야지」): 장면이 끝나면 그 자리에 「💌 고객께 보내는 카드 만들기 ›」(만들기 화면 ?from=popend) + 「↻ 다시 보기」.
    (이전) v0.3 · 261202 · [대표 10시 43분 · 44분 · 50분] 봉투 열어 보기 장면 · 휴대폰 화면 전체.
    (이전) v0.2 · 261202 · [소통 377 ③ · 380] 봉투를 눌러 열면 카드 · 강점 넷 · 단추. */
 (function () {
@@ -246,7 +246,7 @@
     + '<div class="acts"><span data-k="r" class="rv"><b>📅</b>예약하기</span><span data-k="t"><b>📞</b>전화하기</span><span data-k="n"><b>🧭</b>내비게이션</span><span data-k="c"><b>📇</b>내 명함</span></div>'
     + '</div>'
     + '<div class="ov" id="ovR"><div class="hd"><i>N</i>네이버 예약으로 넘어가요</div><div class="pl"><img alt="" src="' + FOOD + '"><span><b>복요리 맛집 다복</b><small>파주시 탄현면 매봉길 17-13</small></span></div>'
-    + '<div class="days"><span>목</span><span class="sel">금</span><span>토</span><span>일</span><span>월</span></div><div class="rbtn">예약하기</div><p>가게의 네이버 예약 주소로 바로 이어져요</p><span class="ex" style="color:#e6fff0">예시</span></div>'
+    + '<div class="days"><span>목</span><span class="sel">금</span><span>토</span><span>일</span><span>월</span></div><div class="rbtn">예약하기</div><p>네이버 예약 · 신청 주소로 바로 이어져요</p><span class="ex" style="color:#e6fff0">예시</span></div>'
     + '<div class="ov" id="ovT"><span class="ex" style="color:#8b97a8">예시</span><div class="ring">📞</div><h4>다복</h4><p>031-948-2714 · 전화 거는 중…</p></div>'
     + '<div class="ov" id="ovN"><div class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V12a4 4 0 0 1 4-4h8"/><path d="M14 4l4 4-4 4"/></svg><span><b>목적지 · 다복</b><small>안내를 시작합니다</small></span></div>' + NAVI + '<div class="ft"><span>🧭 카카오내비 · 카카오맵 길찾기로 이어져요</span><span>예시</span></div></div>'
     + '<div class="ov" id="ovC"><span class="ex">예시</span><div class="nc"><img class="fc" alt="" src="' + FACE + '"><span><b>유형숙 대표</b><small>복요리 맛집 다복<br>📞 031-948-2714</small></span><img class="lg" alt="" src="' + LOGO + '"></div><p>명함도 카드와 함께 열려요</p></div>'
@@ -255,10 +255,10 @@
     + '<div class="lk">🔗 카드 링크 하나</div>'
     + '<div class="ch" style="left:21%"><i class="k">💬</i>카카오톡</div><div class="ch c2" style="left:50%"><i class="s">✉️</i>문자</div><div class="ch c3" style="left:79%"><i class="m">📧</i>이메일</div>'
     + '<div class="pp"><span>🙂</span><span>😊</span><span>🧑</span><span>👵</span><span>👨</span><span>👩</span></div>'
-    + '<div class="say">단골 손님 여러 분께 한 번에</div>'
+    + '<div class="say">고객 여러분께 한 번에</div>'
     + '</div>'
     + '<div class="tap" id="lfxpTap"></div>'
-    + '<div class="end" id="lfxpEnd"><a id="lfxpEndGo" href="' + MAKE.replace('pop', 'popend') + '">💌 우리 가게 카드 만들기 ›</a><button type="button" id="lfxpAgain">↻ 다시 보기</button></div>'
+    + '<div class="end" id="lfxpEnd"><a id="lfxpEndGo" href="' + MAKE.replace('pop', 'popend') + '">💌 고객께 보내는 카드 만들기 ›</a><button type="button" id="lfxpAgain">↻ 다시 보기</button></div>'
     + '<button class="opn" id="lfxpOpen" type="button">✉ 봉투 열어 보기<small>🔊 소리가 나요</small></button>'
     + '</div>'
     + '</div>'

@@ -68,7 +68,7 @@
   /* ── 단계 표 ── */
   function bizOn() { return ST.bizOn === true; }
   function strip(u) { return String(u || '').replace(/^https?:\/\//i, ''); }
-  function bizApply() {   /* v3.0 가게 정보 → 카드 단추 · 보내는 분 */
+  function bizApply() {   /* v3.0 사업장 정보 → 카드 단추 · 보내는 분 */
     if (!window.LFBiz) { return; }
     var b = LFBiz.get(); ST.bizOn = b.on === true; ST.bizInfo = b;
     if (!ST.bizOn) { return; }
@@ -87,8 +87,8 @@
   var WZ = [
     { s: 5, t: '사업장 홍보도 같이 하실 건가요?', sub: '고르시면 꼭 필요한 것만 차례로 나와요.', show: ['#lfBiz'], biz: 1, ok: function () { var b = window.LFBiz ? LFBiz.get() : { on: false }; return b.on === false || (b.on === true && !!b.name && !!b.tel); }, need: '「네」 또는 「아니요」를 골라 주세요 · 「네」면 상호와 전화를 적어 주세요', point: '#lfBiz' },   /* v3.0 첫 화면(대표 12월 4일 · 소통 544) */
     { s: 5, t: '로고나 얼굴 사진을 넣어요', sub: '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phCover'], skip: 1 , when: bizOn },
-    { s: 5, t: '사업장 사진을 넣어요', sub: '가게 · 매장 · 음식 사진이에요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phFace'], skip: 1 , when: bizOn },
-    { s: 5, t: '카드 맨 아래 단추를 확인해요', sub: '가게 정보로 전화 · 내비게이션 · 예약 · 명함 단추를 미리 켜 두었어요. 더하거나 끌 것만 눌러 주세요.', show: ['#att', '#gWrap'], ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' , when: bizOn },
+    { s: 5, t: '사업장 사진을 넣어요', sub: '사업장 · 상품 사진이에요. 넣지 않아도 돼요.', show: ['.photos2'], hide: ['#phFace'], skip: 1 , when: bizOn },
+    { s: 5, t: '카드 맨 아래 단추를 확인해요', sub: '사업장 정보로 전화 · 내비게이션 · 예약 · 명함 단추를 미리 켜 두었어요. 더하거나 끌 것만 눌러 주세요.', show: ['#att', '#gWrap'], ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' , when: bizOn },
     { s: 1, t: '카드 그림을 골라요', sub: '갈래를 누르면 그림이 펼쳐져요. 마음에 드는 그림을 한 번 누르세요.', show: ['#cover', '.h3t', '#arts'], ok: function () { return ST.cover != null; }, need: '카드 그림을 먼저 한 장 골라 주세요', point: '#arts' },
     { s: 1, t: '봉투를 골라요', sub: '받는 분이 가장 먼저 보는 봉투예요.', show: ['#packBox'], row: '봉투' },
     { s: 1, t: '우표를 골라요', sub: '봉투 오른쪽 위에 붙어요.', show: ['#packBox'], row: '우표' },
@@ -226,7 +226,7 @@
     box.style.display = '';
     var b = ST.bizInfo || {}, rows = [];
     function hw() { var n = 0; ['to', 'line', 'sig'].forEach(function (k) { if (ST.hw && ST.hw[k]) { n++; } }); return n ? n + '개 넣음' : '없음'; }
-    if (ST.bizOn) { rows.push(['가게 정보', (b.name || '') + (b.tel ? ' · ' + b.tel : ''), function (x) { return x.biz; }]); rows.push(['단추', (ST.att || []).length + '개', function (x) { return x.show && x.show[0] === '#att'; }]); }
+    if (ST.bizOn) { rows.push(['사업장 정보', (b.name || '') + (b.tel ? ' · ' + b.tel : ''), function (x) { return x.biz; }]); rows.push(['단추', (ST.att || []).length + '개', function (x) { return x.show && x.show[0] === '#att'; }]); }
     else { rows.push(['사업장', '알리지 않음', function (x) { return x.biz; }]); }
     rows.push(['그림 · 봉투', (ST.cover != null && ART[ST.cover]) ? ART[ST.cover].n : (ST.cover === 'photo' ? '내 사진' : ''), function (x) { return x.s === 1 && !x.row; }]);
     rows.push(['받는 분', ($('allName') && $('allName').value) || (LIST && LIST.length ? LIST.length + '분' : ''), function (x) { return x.s === 2; }]);
