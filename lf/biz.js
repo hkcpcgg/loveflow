@@ -1,5 +1,9 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.1 · 2026-12-04 · 상품 공사(④카드) 지음 · 소통 544번
+ * ★ 현재 버전 ▶ lf/biz.js · v0.2 · 2026-12-04 · 상품 공사(④카드) · 소통 544 · 549 · 550 · 553번
+ *   v0.2: 대표님 15시 33분 「내 디지털 · 모바일 상품 만든 게 있나 묻고 조회하기 단추」 → 「사랑흐름에서 만든 디지털 상품이 있으세요?」 + [🔎 내 디지털 상품 조회하기]
+ *         · 부품이 우리 이야기 서버 recBizFind · recBizPick 을 스스로 부름(각 방은 find · pick 안 넘겨도 됨) · 끝 4자리는 화면 안 칸(창 띄우기 없음)
+ *         · 총괄 549번 OK 말 · ★조회 단추는 처리방침 v3.3 · 우리 이야기 방침 올라간 뒤 LIVE=true(553번) · 그전엔 주소 뒤 ?bizlook=1 로만 보임
+ *         · 카카오 길(uriyagi.kr/card/my/?pick=1 창)은 그 창이 지어지면 KAKAO=true
  *   대표님 12월 4일 9시 37분 ~ 10시 21분 「디지털 기능이 뒤에 몰려 숙제가 산더미 · 포기하라고 안내하는 꼴 · 첫 화면에서 해소하고 가야
  *   · 사업장 홍보도 같이 할 거면 사전 준비 · 명함 · 다른 디지털 상품 정보는 불러 기본값으로 · 동명이인은 상호 · 대표자로 본인 것만 · 일곱 상품 공통」
  *
@@ -22,15 +26,32 @@
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
  */
 (function () {
+  var LIVE = false, KAKAO = false;   /* ★553번: 두 처리방침 올라간 뒤 LIVE=true · pick 창 지어지면 KAKAO=true */
+  var SRV = 'https://script.google.com/macros/s/AKfycbyxGWMrhY9Ffihk56ve-8s_S87fdkg_WEMpJO7q3FZRkdlBZWwkWo8m2Gs-fBbrhoVMOg/exec'; /* 우리 이야기 서버(card/parts.js 와 같음) */
+  try { if (/[?&]bizlook=1/.test(location.search)) { LIVE = true; } if (/[?&]bizkakao=1/.test(location.search)) { KAKAO = true; } } catch (e) { }
   var KEY = 'lfBiz', F = [
     { k: 'name', n: '상호 · 단체 이름', ph: '예) 복요리 맛집 다복', need: 1 },
     { k: 'owner', n: '대표자', ph: '예) 유형숙' },
-    { k: 'tel', n: '전화', ph: '예) 031-948-2714', type: 'tel', need: 1 },
-    { k: 'addr', n: '주소', ph: '예) 경기 파주시 탄현면 매봉길 17-13', hint: '내비게이션 단추가 이 주소로 길을 안내해요' },
-    { k: 'book', n: '예약 주소', ph: '있으면 붙여 넣기 · 예) 네이버 예약 주소', hint: '네이버 지도에서 내 사업장 › 예약 › 공유 › 링크 복사', opt: 1 },
+    { k: 'tel', n: '전화', ph: '예) 031-948-2714', type: 'tel', need: 1, hint: '전화 · 문자 단추가 저절로 생겨요' },
+    { k: 'addr', n: '주소', ph: '예) 경기 파주시 탄현면 매봉길 17-13', hint: '길 찾기 단추가 저절로 생겨요' },
+    { k: 'book', n: '예약 · 신청 주소', ph: '있으면 붙여 넣기 · 예) 네이버 예약 주소', hint: '네이버 지도에서 내 사업장 › 예약 › 공유 › 링크 복사', opt: 1 },
     { k: 'card', n: '디지털 명함 주소', ph: '있으면 붙여 넣기 · 예) uriyagi.kr/card/C-1001', hint: '우리 이야기 디지털 명함 화면 › 공유 › 링크 복사', opt: 1 }
   ];
-  var ST = { on: null, info: {} }, O = {}, EL = null;
+  var ST = { on: null, info: {}, look: 0 }, O = {}, EL = null;
+  function post(o, cb) {
+    var done = 0, t = setTimeout(function () { if (!done) { done = 1; cb({ status: 'err' }); } }, 20000);
+    fetch(SRV, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (!done) { done = 1; clearTimeout(t); cb(j || {}); } })
+      .catch(function () { if (!done) { done = 1; clearTimeout(t); cb({ status: 'err' }); } });
+  }
+  function srvFind(q, cb) { post({ action: 'recBizFind', name: q.name, owner: q.owner }, function (j) { cb(j.status === 'ok' ? (j.items || []) : null, j); }); }
+  function srvPick(no, tel4, tok, cb) {
+    var o = { action: 'recBizPick', no: no }; if (tok) { o.tok = tok; } else { o.tel4 = tel4; }
+    post(o, function (j) {
+      if (j.status !== 'ok' || !j.biz) { cb(null, j); return; }
+      var b = j.biz; cb({ name: b.name || '', owner: b.owner || '', tel: b.tel || '', addr: b.addr || '', book: b.book || '', card: b.card || '', logo: b.logo || '', photo: b.photo || '', cover: b.cover || '', no: b.id || no }, j);
+    });
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(ST.info)); } catch (e) { } }
@@ -54,18 +75,26 @@
       + '.lfb input{width:100%;box-sizing:border-box;font:600 16px inherit;padding:12px;border:1.5px solid #D9D2C5;border-radius:12px;background:#fff}.lfb input:focus{outline:0;border-color:#1E4A76}'
       + '.lfb label em{display:block;font-style:normal;font-size:12.5px;color:#6A737D;margin-top:4px}'
       + '.lfb .later{font-size:13px;color:#55606B;text-align:center;margin:6px 0 0;word-break:keep-all}'
-      + '.lfb .fd{display:none;background:#F7F4EE;border-radius:14px;padding:12px;margin:0 0 12px}.lfb .fd.on{display:block}.lfb .fd .r{display:flex;gap:8px;margin-top:8px}.lfb .fd .r button{flex:1;border:1.5px solid #D9D2C5;background:#fff;border-radius:10px;padding:10px;font:700 14px inherit;text-align:left}';
+      + ''
+      + '.lfb .lfb-lk{background:#F2F6FB;border:1.5px solid #9DB6D3;border-radius:14px;padding:14px;margin:0 0 12px;word-break:keep-all}'
+      + '.lfb .lfb-lk>b{display:block;font-size:15.5px;line-height:1.5}.lfb .lfb-lk>p{margin:4px 0 10px;font-size:13.5px;color:#4A5663;line-height:1.55}'
+      + '.lfb .lfb-lk .go3{width:100%;border:0;border-radius:12px;padding:14px;background:#1E4A76;color:#fff;font:800 16px inherit;cursor:pointer}'
+      + '.lfb .lfb-lk .kk{width:100%;border:0;border-radius:12px;padding:12px;background:#FEE500;color:#191919;font:800 15px inherit;margin-top:8px;cursor:pointer}'
+      + '.lfb .lfb-lk .r2{display:flex;gap:8px;margin-top:10px}.lfb .lfb-lk .r2 button{flex:1;border:0;border-radius:12px;padding:12px;font:800 15px inherit;cursor:pointer}.lfb .lfb-lk .r2 .y{background:#1E4A76;color:#fff}.lfb .lfb-lk .r2 .n{background:#E4E7EB;color:#3A4450}'
+      + '.lfb .lfb-lk .it{display:block;width:100%;text-align:left;border:1.5px solid #D9D2C5;background:#fff;border-radius:12px;padding:12px;margin-top:8px;font:700 15px inherit;cursor:pointer}.lfb .lfb-lk .it.on{border-color:#1E4A76;box-shadow:0 0 0 3px rgba(30,74,118,.15)}'
+      + '.lfb .lfb-lk .ms{margin-top:10px;font-size:14px;line-height:1.55;color:#8A2A1F}.lfb .lfb-lk .ok{color:#1F6B33;font-weight:800}'
+      + '.lfb .lfb-lk .sk{display:block;margin:10px auto 0;border:0;background:none;color:#6A737D;font:700 13.5px inherit;text-decoration:underline;cursor:pointer}';
     document.head.appendChild(s);
   }
   function fire() { try { O.onChange && O.onChange(ST.on, ST.info); } catch (e) { } }
   function draw() {
     var i = ST.info, mem = load(), h = '<div class="lfb">';
-    h += '<div class="q"><button type="button" data-on="1" class="' + (ST.on === true ? 'on' : '') + '">네, 사업장 · 단체도<br>알릴래요<small>예약 · 전화 · 내비게이션 · 명함 단추</small></button>'
-      + '<button type="button" data-on="0" class="' + (ST.on === false ? 'on' : '') + '">아니요,<br>마음만 전할래요<small>가족 · 친구 · 지인께</small></button></div>';
+    h += '<div class="q"><button type="button" data-on="1" class="' + (ST.on === true ? 'on' : '') + '">네, 같이 할게요<small>예약 · 전화 · 길 찾기 · 명함 단추</small></button>'
+      + '<button type="button" data-on="0" class="' + (ST.on === false ? 'on' : '') + '">아니요<small>마음만 전할래요</small></button></div>';
     if (ST.on === true) {
-      h += '<div class="nt"><b>📇 사랑흐름 디지털 명함 · 모바일 홈이 있으면 정보를 불러 드려요</b>상호 · 전화 · 주소 · 예약 · 명함 주소가 그대로 들어와요. 없으면 아래에 한 번만 적어 주세요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</div>';
-      if (has(mem) && JSON.stringify(mem) !== JSON.stringify(i)) { h += '<div class="mem"><span>📌 기억된 사업장 정보 · <b>' + esc(mem.name || mem.tel) + '</b><br>그대로 쓸까요?</span><button type="button" class="use">그대로 쓰기</button></div>'; }
-      if (typeof O.find === 'function') { h += '<div class="ld"><button type="button" class="k">💬 카카오로 내 정보 불러오기</button><button type="button" class="f">🔎 상호 + 대표자로 찾기</button></div><div class="fd"></div>'; }
+      if (LIVE) { h += '<div class="lfb-lk" id="lfbLk">' + lookHtml() + '</div>'; }
+      if (has(mem) && JSON.stringify(mem) !== JSON.stringify(i)) { h += '<div class="mem"><span>📌 이 휴대폰에 기억된 정보 · <b>' + esc(mem.name || mem.tel) + '</b><br>그대로 쓸까요?</span><button type="button" class="use">그대로 쓰기</button></div>'; }
+      h += '<div class="nt"><b>사업장 · 단체 정보</b>' + (LIVE ? '조회로 불러오거나 ' : '') + '아래에 한 번만 적어 주세요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</div>';
       F.forEach(function (f) {
         h += '<label><span>' + esc(f.n) + (f.need ? '' : '<i>' + (f.opt ? '있으면' : '선택') + '</i>') + '</span><input data-k="' + f.k + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.ph) + '" value="' + esc(i[f.k] || '') + '">' + (f.hint ? '<em>' + esc(f.hint) + '</em>' : '') + '</label>';
       });
@@ -73,25 +102,83 @@
     }
     h += '</div>';
     EL.innerHTML = h;
-    [].forEach.call(EL.querySelectorAll('.q button'), function (b) { b.onclick = function () { ST.on = b.getAttribute('data-on') === '1'; if (ST.on && !has(ST.info) && has(load())) { ST.info = load(); } draw(); fire(); }; });
+    [].forEach.call(EL.querySelectorAll('.q button'), function (b) { b.onclick = function () { ST.on = b.getAttribute('data-on') === '1'; ST.look = 0; if (ST.on && !has(ST.info) && has(load())) { ST.info = load(); } draw(); fire(); }; });
     [].forEach.call(EL.querySelectorAll('input[data-k]'), function (x) { x.oninput = function () { ST.info[x.getAttribute('data-k')] = x.value.trim(); keep(); fire(); }; });
     var u = EL.querySelector('.mem .use'); if (u) { u.onclick = function () { ST.info = load() || {}; draw(); fire(); }; }
-    var kb = EL.querySelector('.ld .k'), fb = EL.querySelector('.ld .f'), fd = EL.querySelector('.fd');
-    function list(rows) {
-      if (!rows || !rows.length) { fd.innerHTML = '맞는 정보를 찾지 못했어요. 상호와 대표자 이름을 그대로 적었는지 확인해 주세요.'; fd.classList.add('on'); return; }
-      fd.innerHTML = '<b>내 것을 골라 주세요</b><div class="r">' + rows.map(function (r, k) { return '<button type="button" data-i="' + k + '">' + esc(r.name) + ' · ' + esc(r.owner || '') + '<br><small>전화 ****-' + esc(r.tel4 || '') + '</small></button>'; }).join('') + '</div>';
-      fd.classList.add('on');
-      [].forEach.call(fd.querySelectorAll('button'), function (b) { b.onclick = function () { var r = rows[+b.getAttribute('data-i')], t4 = r.kakao ? r.tel4 : prompt('전화번호 끝 4자리를 적어 주세요(본인 확인)'); if (!t4) { return; } O.pick(r.id, t4, function (info) { if (!info) { alert('본인 확인이 맞지 않아요. 전화 끝 4자리를 다시 확인해 주세요.'); return; } ST.info = info; keep(); draw(); fire(); }); }; });
+    wireLook();
+  }
+  /* ── 조회: 0 질문 · 1 상호+대표자 · 2 고르기+끝 4자리 · 3 불러옴 ── */
+  var LK = { rows: [], sel: -1, msg: '' };
+  function lookHtml() {
+    var m = LK.msg ? '<div class="ms">' + LK.msg + '</div>' : '';
+    if (ST.look === 3) { return '<b class="ok">✓ 정보를 불러왔어요</b><p>아래 칸에 채워 두었어요. 바꿀 것만 고치시면 돼요.</p>'; }
+    if (ST.look === 1) {
+      return '<b>상호와 대표자 이름으로 찾기</b><p>둘 다 맞는 것만 보여 드려요(같은 이름 다른 분 걱정 없음).</p>'
+        + '<label><span>상호 · 단체 이름</span><input class="qn" placeholder="예) 다복" value="' + esc(LK.n || ST.info.name || '') + '"></label>'
+        + '<label><span>대표자</span><input class="qo" placeholder="예) 유형숙" value="' + esc(LK.o || ST.info.owner || '') + '"></label>'
+        + '<div class="r2"><button type="button" class="y" data-a="find">찾기</button><button type="button" class="n" data-a="back">닫기</button></div>' + m;
     }
-    if (kb) { kb.onclick = function () { O.find({ kakao: true }, list); }; }
-    if (fb) { fb.onclick = function () { fd.innerHTML = '<label><span>상호</span><input class="qn" placeholder="예) 복요리 맛집 다복"></label><label><span>대표자</span><input class="qo" placeholder="예) 유형숙"></label><div class="r"><button type="button" class="go2">찾기</button></div>'; fd.classList.add('on'); fd.querySelector('.go2').onclick = function () { var n = fd.querySelector('.qn').value.trim(), w = fd.querySelector('.qo').value.trim(); if (!n || !w) { alert('상호와 대표자 이름을 둘 다 적어 주세요'); return; } O.find({ name: n, owner: w }, list); }; }; }
+    if (ST.look === 2) {
+      return '<b>내 것을 골라 주세요</b>' + LK.rows.map(function (r, k) { return '<button type="button" class="it' + (k === LK.sel ? ' on' : '') + '" data-i="' + k + '">' + (k === LK.sel ? '✓ ' : '') + esc(r.name) + ' · ' + esc(r.owner || '') + '<br><small style="color:#6A737D">디지털 명함 ' + esc(r.id) + '</small></button>'; }).join('')
+        + (LK.sel >= 0 ? '<label style="margin-top:10px"><span>전화번호 끝 4자리를 넣어 주세요</span><input class="t4" inputmode="numeric" maxlength="4" placeholder="예) 2714"><em>명함에 적힌 전화 · 휴대폰 어느 쪽이든 돼요(본인 확인)</em></label><div class="r2"><button type="button" class="y" data-a="pick">확인</button><button type="button" class="n" data-a="b1">다시 찾기</button></div>' : '<div class="r2"><button type="button" class="n" data-a="b1">다시 찾기</button></div>') + m;
+    }
+    return '<b>사랑흐름에서 만든 디지털 상품이 있으세요?</b><p>디지털 명함(모바일 명함) · 모바일 홈페이지가 있으면 상호 · 전화 · 주소 · 예약 주소를 그대로 불러올게요.</p>'
+      + '<button type="button" class="go3" data-a="open">🔎 내 디지털 상품 조회하기</button>'
+      + (KAKAO ? '<button type="button" class="kk" data-a="kakao">💬 카카오 로그인으로 불러오기</button>' : '')
+      + '<button type="button" class="sk" data-a="skip">없어요 · 건너뛰기</button>' + m;
+  }
+  function relook() { var w = EL.querySelector('#lfbLk'); if (w) { w.innerHTML = lookHtml(); wireLook(); } }
+  function filled(info) { ST.info = info; keep(); ST.look = 3; LK.msg = ''; draw(); fire(); try { var w = EL.querySelector('#lfbLk'); w && w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }
+  function why(j) {
+    var r = j && j.reason;
+    if (r === 'LOCK') { return '여러 번 맞지 않아 잠시 막아 두었어요. 1시간 뒤에 다시 해 주세요.'; }
+    if (r === 'TOK') { return '확인 시간이 지났어요. 다시 골라 주세요.'; }
+    if (j && j.left != null) { return '끝 4자리가 맞지 않아요. ' + j.left + '번 더 해 볼 수 있어요.'; }
+    if (j && j.status === 'err') { return '지금 연결이 원활하지 않아요. 잠시 뒤 다시 해 주시거나 아래에 직접 적어 주세요.'; }
+    return '끝 4자리가 맞지 않아요. 다시 확인해 주세요.';
+  }
+  function wireLook() {
+    var w = EL && EL.querySelector('#lfbLk'); if (!w) { return; }
+    [].forEach.call(w.querySelectorAll('.it'), function (b) { b.onclick = function () { LK.sel = +b.getAttribute('data-i'); LK.msg = ''; relook(); var t = w.querySelector('.t4'); t && t.focus(); }; });
+    [].forEach.call(w.querySelectorAll('[data-a]'), function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-a');
+        if (a === 'open' || a === 'b1') { ST.look = 1; LK.msg = ''; relook(); return; }
+        if (a === 'back' || a === 'skip') { ST.look = 0; LK.msg = ''; if (a === 'skip') { w.style.display = 'none'; var f = EL.querySelector('input[data-k]'); f && f.focus(); } else { relook(); } return; }
+        if (a === 'find') {
+          LK.n = w.querySelector('.qn').value.trim(); LK.o = w.querySelector('.qo').value.trim();
+          if (LK.n.length < 2 || !LK.o) { LK.msg = '상호(두 글자 이상)와 대표자 이름을 둘 다 적어 주세요.'; relook(); return; }
+          b.disabled = true; b.textContent = '찾는 중…';
+          (O.find || srvFind)({ name: LK.n, owner: LK.o }, function (rows, j) {
+            if (!rows) { LK.msg = why(j || { status: 'err' }); relook(); return; }
+            if (!rows.length) { LK.msg = (j && j.msg) || '맞는 정보를 찾지 못했어요. 상호와 대표자 이름을 명함에 적힌 그대로 넣었는지 확인해 주세요.'; relook(); return; }
+            LK.rows = rows; LK.sel = rows.length === 1 ? 0 : -1; LK.msg = ''; ST.look = 2; relook();
+          });
+          return;
+        }
+        if (a === 'pick') {
+          var t4 = (w.querySelector('.t4').value || '').replace(/\D/g, '');
+          if (t4.length !== 4) { LK.msg = '숫자 4자리를 넣어 주세요.'; relook(); return; }
+          b.disabled = true; b.textContent = '확인 중…';
+          var r = LK.rows[LK.sel];
+          (O.pick ? function (cb) { O.pick(r.id, t4, function (x) { cb(x, x ? null : {}); }); } : function (cb) { srvPick(r.id, t4, '', cb); })(function (info, j) { if (!info) { LK.msg = why(j); relook(); return; } filled(info); });
+          return;
+        }
+        if (a === 'kakao') {
+          var win = window.open('https://uriyagi.kr/card/my/?pick=1', 'lfbPick', 'width=420,height=720');
+          if (!win) { LK.msg = '창이 막혔어요. 「내 디지털 상품 조회하기」로 찾아 주세요.'; relook(); return; }
+          var on = function (e) { var d = e.data || {}; if (d.lf !== 'biz' || !d.no) { return; } window.removeEventListener('message', on); srvPick(d.no, '', d.tok, function (info, j) { if (!info) { LK.msg = why(j); relook(); return; } filled(info); }); };
+          window.addEventListener('message', on);
+        }
+      };
+    });
   }
   function mount(id, o) {
     O = o || {}; EL = typeof id === 'string' ? document.getElementById(id) : id; if (!EL) { return; }
-    css(); ST.on = (O.on === true || O.on === false) ? O.on : null; ST.info = O.value && has(O.value) ? O.value : {};
+    css(); ST.on = (O.on === true || O.on === false) ? O.on : null; ST.look = 0; ST.info = O.value && has(O.value) ? O.value : {};
     draw();
   }
-  function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', addr: i.addr || '', book: i.book || '', card: i.card || '' }; }
+  function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.2' };
 })();
