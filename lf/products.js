@@ -7,20 +7,21 @@
  *   ③ 입구(entry)가 빈 상품은 화면에 「준비 중」으로 보이고 누르지 않게 한다(대표님 14:4x 「아직 안 된 것들은 준비 중이라고 표현」) — 견본 · 만들기로 둘러 보내지 않는다.
  *   ④ 아이콘은 lf/icons.js 열쇠(k)를 따른다.
  *
- * 칸: k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
+ * v0.2 · 2026-12-04 15:30 · 대표님 15시 26분 「병행해서 써 · 디지털 · 모바일」 · alt 칸(함께 부르는 이름) — 디지털 명함(모바일 명함) · 디지털 전단지(모바일 전단지) · 화면은 이름 옆에 작게 · 검색 글에도 둘 다
+ * 칸: alt 함께 부르는 이름 · k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
  *     hall 견본 모음 · home ⌂ 서비스 홈 · pre 이 상품 화면들의 주소 앞머리(⌂ 판단) · room 맡은 방 · repo 저장소 · who 대상(o 단체 · b 사업자 · p 개인) · kind 무료/유료/주문 · no 상품 번호
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
  */
 (function () {
   var LF = 'https://www.loveflow.ai.kr', UR = 'https://uriyagi.kr', CW = 'https://cwp-dev.pages.dev';
   var P = [
-    { no: 1, k: 'card', n: '디지털 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함 한 장에 담아요.',
+    { no: 1, k: 'card', n: '디지털 명함', alt: '모바일 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함 한 장에 담아요.',
       entry: UR + '/card/my/', make: UR + '/card/new/', mine: UR + '/card/my/?m=1', hall: UR + '/card/hall/',
       home: UR + '/card/my/', pre: [UR + '/card/'], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
     { no: 2, k: 'home', n: '모바일 홈페이지', one: '명함에서 한 걸음 더, 사업 · 단체를 소개하는 작은 홈페이지예요.',
       entry: UR + '/home/', make: UR + '/card/new/?m=pay&hm=1', mine: UR + '/card/my/?m=1', hall: UR + '/home/hall/',
       home: UR + '/home/', pre: [UR + '/home/'], room: '우리 이야기', repo: 'uriyagi', who: 'ob', kind: '유료 · 주문' },
-    { no: 3, k: 'poster', n: '디지털 전단지', one: '행사 · 할인 · 모집 소식을 한 장에 담아 링크로 나눠요.',
+    { no: 3, k: 'poster', n: '디지털 전단지', alt: '모바일 전단지', one: '행사 · 할인 · 모집 소식을 한 장에 담아 링크로 나눠요.',
       entry: null, make: LF + '/poster/make.html', mine: null, hall: LF + '/card/poster-sample.html',
       home: LF + '/poster/make.html', pre: [LF + '/poster/'], room: '상품 공사', repo: 'loveflow', who: 'ob', kind: '유료' },
     { no: 4, k: 'mcard', n: '마음 카드', one: '봉투를 열면 소리와 함께 펼쳐지는 계절 인사 카드예요.',
@@ -54,6 +55,7 @@
     { r: 'AI 협업', does: '⑦통합 솔루션', at: CW + '/#/intro' },
     { r: '운영 관리', does: '돈 · 대장 · 백업 · 리스크 · 지표', at: LF + '/hq/?hq=1' }
   ];
+  function full(p) { return p ? p.n + (p.alt ? ' (' + p.alt + ')' : '') : ''; }   /* 「디지털 명함 (모바일 명함)」 */
   function ic(p) { if (p.ic) return p.ic; var L = window.LF_ICON || {}; return L[p.k] || ''; }
   function by(k) { var a = P.concat(X); for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
   function go(p) { return p ? (p.entry || null) : null; }   /* 손님을 모실 곳 = 입구 하나 · 없으면 null → 「준비 중」 */
@@ -62,5 +64,5 @@
     P.forEach(function (p) { (p.pre || []).forEach(function (pr) { if (url.indexOf(pr) === 0 && pr.length > bl) { best = p; bl = pr.length; } }); });
     return best; }
   window.LF_PRODUCTS = P; window.LF_PRODUCTS_X = X; window.LF_ROOMS = ROOMS;
-  window.LFProd = { all: P, extra: X, rooms: ROOMS, by: by, find: find, go: go, ic: ic, svcOf: svcOf, ver: '0.1' };
+  window.LFProd = { all: P, extra: X, rooms: ROOMS, by: by, find: find, go: go, ic: ic, full: full, svcOf: svcOf, ver: '0.2' };
 })();

@@ -33,6 +33,7 @@
       + '.lfpk .gw{font-size:13.5px;color:#667085;text-align:center;margin:-6px 0 12px}'
       + '.lfpk .st{margin:14px 0 6px;font-weight:800;font-size:15.5px;color:#1E4A76}.lfpk .st i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1E4A76;color:#fff;font-size:12.5px;margin-right:6px}'
       + '.lfpk .pc.soon{display:flex;align-items:center;gap:12px;background:#F4F1EC;border:1px dashed #D8CFC0;border-radius:16px;padding:12px 14px;margin:0 0 8px;opacity:.85}.lfpk .pc.soon .ic{font-size:28px;flex:0 0 40px;text-align:center}.lfpk .pc.soon .tx{flex:1}.lfpk .pc.soon b{display:block;font-size:16.5px}.lfpk .pc.soon small{display:block;font-size:13.5px;color:#5b6470}.lfpk .pc.soon em{font-style:normal;font-size:13px;font-weight:800;color:#7d6f60;background:#ECE3D4;border-radius:999px;padding:6px 11px}'
+      + '.lfpk .al{font-style:normal;font-size:12.5px;font-weight:700;color:#7d6f60;background:#F1EBE0;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}'
       + '.lfpk a.pc{display:flex;align-items:center;gap:12px;background:#FFFCF7;border:1px solid #E6DDCF;border-radius:16px;padding:12px 14px;margin:0 0 8px;text-decoration:none;color:inherit}'
       + '.lfpk a.pc .ic{font-size:28px;flex:0 0 40px;text-align:center}.lfpk a.pc .tx{flex:1;min-width:0}.lfpk a.pc b{display:block;font-size:16.5px;color:#1E2A3A}.lfpk a.pc small{display:block;font-size:13.5px;color:#5b6470;line-height:1.5;margin-top:2px;word-break:keep-all}'
       + '.lfpk a.pc em{font-style:normal;flex:none;font-size:13.5px;font-weight:800;color:#fff;background:#1E4A76;border-radius:999px;padding:7px 12px}'
@@ -42,8 +43,8 @@
     document.head.appendChild(st);
   }
   function card(P, k) { var x = P.by(k); if (!x) return ''; var u = P.go(x);
-    if (!u) return '<div class="pc soon"><span class="ic">' + P.ic(x) + '</span><span class="tx"><b>' + esc(x.n) + '</b><small>' + esc(x.one || '') + '</small></span><em>준비 중</em></div>';
-    return '<a class="pc" href="' + esc(u) + '"><span class="ic">' + P.ic(x) + '</span><span class="tx"><b>' + esc(x.n) + '</b><small>' + esc(x.one || '') + '</small></span><em>보기 ›</em></a>'; }
+    if (!u) return '<div class="pc soon"><span class="ic">' + P.ic(x) + '</span><span class="tx"><b>' + esc(x.n) + (x.alt ? ' <i class="al">' + esc(x.alt) + '</i>' : '') + '</b><small>' + esc(x.one || '') + '</small></span><em>준비 중</em></div>';
+    return '<a class="pc" href="' + esc(u) + '"><span class="ic">' + P.ic(x) + '</span><span class="tx"><b>' + esc(x.n) + (x.alt ? ' <i class="al">' + esc(x.alt) + '</i>' : '') + '</b><small>' + esc(x.one || '') + '</small></span><em>보기 ›</em></a>'; }
   function mount(id, o) {
     o = o || {}; var el = typeof id === 'string' ? document.getElementById(id) : id, P = window.LFProd; if (!el || !P) return; css();
     var cur = (location.hash.match(/^#([obp])/) || [])[1] || o.first || '';
