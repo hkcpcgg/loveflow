@@ -26,7 +26,7 @@
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
  */
 (function () {
-  var LIVE = false, KAKAO = false;   /* ★553번: 두 처리방침 올라간 뒤 LIVE=true · pick 창 지어지면 KAKAO=true */
+  var LIVE = true, KAKAO = false;   /* ★553번: 두 처리방침 올라간 뒤 LIVE=true — 12/4 17:10 켬(총괄 · 대표 OK 「올려 · LIVE 켜도 됨」 17:01 · 사랑흐름 v3.3 · 우리 이야기 제7조의2 올림과 함께) · pick 창 지어지면 KAKAO=true */
   var SRV = 'https://script.google.com/macros/s/AKfycbyxGWMrhY9Ffihk56ve-8s_S87fdkg_WEMpJO7q3FZRkdlBZWwkWo8m2Gs-fBbrhoVMOg/exec'; /* 우리 이야기 서버(card/parts.js 와 같음) */
   try { if (/[?&]bizlook=1/.test(location.search)) { LIVE = true; } if (/[?&]bizkakao=1/.test(location.search)) { KAKAO = true; } } catch (e) { }
   var KEY = 'lfBiz', F = [
