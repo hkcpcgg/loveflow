@@ -1,3 +1,4 @@
+// v2.1 · 261204 18:30 · 총괄 · 소통 537 · 557 · 571번 ★말 사전(손님 화면 한 업종 말 · 견본은 pages.json sample:true) · ★자판(글 칸 + 붙박이 머리 · 단추인데 html.lfx-typing 규칙 없음) — 둘 다 [결정 기다림] 칸
 // 사랑흐름 · 일곱 상품 점검 (watch.mjs) · v2 · 261203 08:40 · ★결제 길: 손님이 고를 수 있는 구성마다 결제 서버 값이 있는지(값 0원 = 결제 막힘 · 대표님 명함 O-0006 「명함 + 모바일 홈 + 쇼룸」이 결제로 안 넘어감) · 결제 막힘 안내 문구가 화면에 있는지
 // (이전) v1 · 261203 · 총괄 · 대표 OK 12월 3일 02:59 (보고서 261202_2355 해결 4번)
 // 올릴 때마다 · 매일 아침 일곱 상품 화면을 휴대폰 · 카톡 화면으로 열어
@@ -28,6 +29,8 @@ const NAMES = [
   [/프로방스 복요리/, '「프로방스 복요리」 마을 빠짐 → 「프로방스 마을 복요리 맛집 다복」'],
   [/프로방스마을/, '「프로방스마을」 붙여 씀 → 「프로방스 마을」']
 ];
+/* ★v1.9 · 261204 18:30 · 총괄 · 소통 537 · 557 · 571번 — 말 사전(포괄 말) · 자판(글 쓰는 동안 붙박이 풂) */
+const WORDS = /(우리 가게|가게 이름|사장님|개인 사업자|법인 사업자|매장|영업시간|대표 메뉴)/g;
 const OURS = /^https:\/\/(www\.)?(loveflow\.ai\.kr|uriyagi\.kr)\//;
 
 const PAY = 'https://script.google.com/macros/s/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip_UurBfQ-53bxgq2T63dSre6YO9j4hxBZM1A/exec';
@@ -133,12 +136,22 @@ async function checkPage(browser, p, linkSet) {
       const items = [...e.querySelectorAll('a,button')].filter(vis); if (items.length < 4) { return; }
       dock = items.map(i => (i.innerText || i.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 10)).join(' · ');
     });
-    return { txt, links, dock, h: document.documentElement.scrollHeight, ih: innerHeight, fresh: !!window.LF_FRESH };
+    // ★v1.9 자판: 글 칸이 있고 화면이 제 머리 · 단추를 sticky · fixed 로 붙였는데 html.lfx-typing 규칙이 없으면
+    const inputs = [...document.querySelectorAll('input[type=text],input:not([type]),input[type=tel],input[type=email],textarea')].filter(vis).length;
+    let pinned = 0;
+    document.querySelectorAll('body *').forEach(e => { if (e.closest('[class^="lfx"],[id^="lfx"],.lfft,#lfFoot')) { return; } const ps = getComputedStyle(e).position; if ((ps === 'sticky' || ps === 'fixed') && vis(e)) { pinned++; } });
+    let typingRule = false;
+    try { for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch (x) { continue; } for (const r of rs) { if (/lfx-typing/.test(r.cssText) && !/^html\.lfx-typing \.lfx/.test(r.selectorText || '')) { typingRule = true; break; } } if (typingRule) { break; } } } catch (x) {}
+    return { txt, links, dock, h: document.documentElement.scrollHeight, ih: innerHeight, fresh: !!window.LF_FRESH, inputs, pinned, typingRule };
   });
 
   if (/결제를 받지 못합니다|다시 결제해 주세요/.test(d.txt)) { add('broken', p, '★결제 막힘 안내 문구가 화면에 보임'); }
   if (!p.nofresh && !d.fresh) { add('bad', p, '늘 새 화면 장치가 안 붙음'); }
   for (const [re, why] of NAMES) { if (re.test(d.txt)) { add('bad', p, `이름 · ${why}`); } }
+  // ★v1.9 말 사전(537 · 557번): 손님 화면에 한 업종 말 · 업종 견본(p.sample) 화면은 빼고
+  if (!p.sample) { const w = [...new Set(d.txt.match(WORDS) || [])]; if (w.length) { add('wait', p, `한 업종 말 ${w.slice(0, 4).join(' · ')} → 사업장 · 운영하는 분 · 사업자 · 여는 시간 · 대표 상품(말 사전 557번 · 견본 안 말이면 pages.json 에 sample:true)`); } }
+  // ★v1.9 자판(571번 가): 글 칸 + 붙박이 머리 · 단추가 있는데 lfx-typing 규칙 없음 → 자판이 올라오면 칸이 좁아짐
+  if (d.inputs && d.pinned && !d.typingRule) { add('wait', p, `글 칸 ${d.inputs}개 · 붙박이(sticky · fixed) ${d.pinned}개인데 html.lfx-typing 규칙 없음 — 글 쓰는 동안 position:static(카드 make-wiz v3.0.3 보기 · 571번)`); }
   if (p.kind === 'landing') {
     const pr = [...new Set(d.txt.match(PRICE) || [])];
     if (pr.length) { add('bad', p, `소개 화면에 값 ${pr.slice(0, 3).join(' · ')}(값은 결제 직전에만 · 12월 2일 17시 47분)`); }
