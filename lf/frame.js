@@ -351,7 +351,7 @@ window.LFKakaoOut = function (u, auto) {
     return ''
       + '<div class="lfx-mh"><span>사랑흐름</span><button data-x="1" aria-label="닫기">' + svg('x', 16) + '</button></div>'
       + prodMenu()
-      + '<button class="lfx-big lfx-b4" data-u="/use/"><i>✨</i><span><b>서비스 고르기</b><small>단체 · 기관 · 개인 사업자 · 개인 — 누가 쓰시나요</small></span></button>'   /* ★v39 */
+      + '<button class="lfx-big lfx-b4" data-u="/use/"><i>✨</i><span><b>서비스 고르기</b><small>단체 · 기관 · 사업자 · 개인 — 누가 쓰시나요</small></span></button>'   /* ★v39 */
       + '<div class="lfx-grp">우리 이야기 · 기록관</div>'
       + '<button class="lfx-big lfx-b4" data-u="https://uriyagi.kr/?plaza=1"><i>🍇</i><span><b>우리 이야기 마당</b><small>이야기방 · 기록관의 사진과 이야기</small></span></button>'
       + '<div class="lfx-two">'
