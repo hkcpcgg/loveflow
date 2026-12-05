@@ -1,5 +1,7 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.2 · 2026-12-04 · 상품 공사(④카드) · 소통 544 · 549 · 550 · 553번
+ * ★ 현재 버전 ▶ lf/biz.js · v0.3 · 2026-12-05 · 상품 공사 · 소통 567 · 572번(AI 협업 부탁 · 총괄 배정)
+ *   v0.3: mount 칸 둘 — ask:false = 「네 · 아니요」 질문 없이 on:true 로 조회 칸부터 · fields:false = 아래 여섯 칸 · 기억 줄 안 그림(조회 칸만 · 결과는 onChange(on, info)) · fields:['name','tel',…] = 그 칸만 · 둘 다 빠지면 v0.2 그대로
+ *   (이전) lf/biz.js · v0.2 · 2026-12-04 · 상품 공사(④카드) · 소통 544 · 549 · 550 · 553번
  *   v0.2: 대표님 15시 33분 「내 디지털 · 모바일 상품 만든 게 있나 묻고 조회하기 단추」 → 「사랑흐름에서 만든 디지털 상품이 있으세요?」 + [🔎 내 디지털 상품 조회하기]
  *         · 부품이 우리 이야기 서버 recBizFind · recBizPick 을 스스로 부름(각 방은 find · pick 안 넘겨도 됨) · 끝 4자리는 화면 안 칸(창 띄우기 없음)
  *         · 총괄 549번 OK 말 · ★조회 단추는 처리방침 v3.3 · 우리 이야기 방침 올라간 뒤 LIVE=true(553번) · 그전엔 주소 뒤 ?bizlook=1 로만 보임
@@ -89,13 +91,15 @@
   function fire() { try { O.onChange && O.onChange(ST.on, ST.info); } catch (e) { } }
   function draw() {
     var i = ST.info, mem = load(), h = '<div class="lfb">';
-    h += '<div class="q"><button type="button" data-on="1" class="' + (ST.on === true ? 'on' : '') + '">네, 같이 할게요<small>예약 · 전화 · 길 찾기 · 명함 단추</small></button>'
+    if (O.ask !== false) h += '<div class="q"><button type="button" data-on="1" class="' + (ST.on === true ? 'on' : '') + '">네, 같이 할게요<small>예약 · 전화 · 길 찾기 · 명함 단추</small></button>'
       + '<button type="button" data-on="0" class="' + (ST.on === false ? 'on' : '') + '">아니요<small>마음만 전할래요</small></button></div>';
     if (ST.on === true) {
       if (LIVE) { h += '<div class="lfb-lk" id="lfbLk">' + lookHtml() + '</div>'; }
+      if (O.fields === false) { h += '</div>'; EL.innerHTML = h; wireLook(); return; }   /* v0.3 fields:false — 조회 칸만(567번) */
       if (has(mem) && JSON.stringify(mem) !== JSON.stringify(i)) { h += '<div class="mem"><span>📌 이 휴대폰에 기억된 정보 · <b>' + esc(mem.name || mem.tel) + '</b><br>그대로 쓸까요?</span><button type="button" class="use">그대로 쓰기</button></div>'; }
       h += '<div class="nt"><b>사업장 · 단체 정보</b>' + (LIVE ? '조회로 불러오거나 ' : '') + '아래에 한 번만 적어 주세요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</div>';
       F.forEach(function (f) {
+        if (O.fields && O.fields.indexOf && O.fields.indexOf(f.k) < 0) { return; }   /* v0.3 fields:['name','tel'] — 보일 칸만 */
         h += '<label><span>' + esc(f.n) + (f.need ? '' : '<i>' + (f.opt ? '있으면' : '선택') + '</i>') + '</span><input data-k="' + f.k + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.ph) + '" value="' + esc(i[f.k] || '') + '">' + (f.hint ? '<em>' + esc(f.hint) + '</em>' : '') + '</label>';
       });
       h += '<p class="later">지금 없는 칸은 비워 두셔도 돼요. 나중에 「내가 만든 카드 › 고쳐 쓰기」로 채워도 주소는 그대로예요.</p>';
@@ -111,7 +115,7 @@
   var LK = { rows: [], sel: -1, msg: '' };
   function lookHtml() {
     var m = LK.msg ? '<div class="ms">' + LK.msg + '</div>' : '';
-    if (ST.look === 3) { return '<b class="ok">✓ 정보를 불러왔어요</b><p>아래 칸에 채워 두었어요. 바꿀 것만 고치시면 돼요.</p>'; }
+    if (ST.look === 3) { return '<b class="ok">✓ 정보를 불러왔어요</b><p>' + (O.fields === false ? '정보를 채워 드렸어요. 바꿀 것만 고치시면 돼요.' : '아래 칸에 채워 두었어요. 바꿀 것만 고치시면 돼요.') + '</p>'; }
     if (ST.look === 1) {
       return '<b>상호와 대표자 이름으로 찾기</b><p>둘 다 맞는 것만 보여 드려요(같은 이름 다른 분 걱정 없음).</p>'
         + '<label><span>상호 · 단체 이름</span><input class="qn" placeholder="예) 다복" value="' + esc(LK.n || ST.info.name || '') + '"></label>'
@@ -125,7 +129,7 @@
     return '<b>사랑흐름에서 만든 디지털 상품이 있으세요?</b><p>디지털 명함(모바일 명함) · 모바일 홈페이지가 있으면 상호 · 전화 · 주소 · 예약 주소를 그대로 불러올게요.</p>'
       + '<button type="button" class="go3" data-a="open">🔎 내 디지털 상품 조회하기</button>'
       + (KAKAO ? '<button type="button" class="kk" data-a="kakao">💬 카카오 로그인으로 불러오기</button>' : '')
-      + '<button type="button" class="sk" data-a="skip">없어요 · 건너뛰기</button>' + m;
+      + (O.ask === false && O.fields === false ? '' : '<button type="button" class="sk" data-a="skip">없어요 · 건너뛰기</button>') + m;
   }
   function relook() { var w = EL.querySelector('#lfbLk'); if (w) { w.innerHTML = lookHtml(); wireLook(); } }
   function filled(info) { ST.info = info; keep(); ST.look = 3; LK.msg = ''; draw(); fire(); try { var w = EL.querySelector('#lfbLk'); w && w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }
@@ -175,10 +179,10 @@
   }
   function mount(id, o) {
     O = o || {}; EL = typeof id === 'string' ? document.getElementById(id) : id; if (!EL) { return; }
-    css(); ST.on = (O.on === true || O.on === false) ? O.on : null; ST.look = 0; ST.info = O.value && has(O.value) ? O.value : {};
+    css(); ST.on = O.ask === false ? true : ((O.on === true || O.on === false) ? O.on : null); ST.look = 0; ST.info = O.value && has(O.value) ? O.value : {};
     draw();
   }
   function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.2' };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.3' };
 })();
