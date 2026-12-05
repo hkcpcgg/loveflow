@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.5.1 · 2026-12-05 12:50 · 총괄 · 대표님 12/5 12:37 「장황하지 않게 · 펼쳐지는 게 아니라 누르면 올라와 보고 닫고」 · 접힘(fold) 칸을 제자리에서 펼치지 않고 이름 한 줄씩 · 누르면 아래에서 올라오는 창(✕ · 바깥 누름 · 뒤로 가기 = 닫기 · 보던 자리 그대로) · 데이터(fold:[{t,html}]) 그대로 · 각 방 고칠 것 없음
  * v0.5 · 2026-12-05 11:10 · 상품 공사 · 대표님 11시 3분 「주소 복사만 해서 보내면 된다는 걸 알려야 · 1 · 2 · 3 다 해」 → steps 칸: 만들기 단추 위 세 칸 띠(① ② ③ · 칸마다 눌러 감) + 그림 한 장(완성되면 나오는 상자) · 없으면 그대로
  *   steps:{title, items:[{ic,t,href|open}], img, cap, imgOpen}
  * v0.4.2 · 2026-12-03 18:05 · 대표님 18시 1분 「영상이 비슷한 게 둘 · 사랑흐름 홈 팝업으로 달아 놓은 것을 걸어 달라」 · watch 칸에 href(화면) 도 — 누르면 그 화면 위 창(LFPeek)에서 그 화면이 열림 · 닫기 = 그 자리 · src(영상) 는 그대로
@@ -67,7 +68,12 @@
       + '.lfi .pr .pi{flex-wrap:nowrap;gap:6px}.lfi .pr .pi a{min-width:0;padding:10px 2px;word-break:keep-all}.lfi .pr .pi.n4 a{font-size:12px}.lfi .pr .pi.n4 a b{font-size:20px}'
       + '.lfi a.ing{opacity:.72;pointer-events:none}.lfi .go.ing,.lfi .more.ing{filter:brightness(.88)}.lfi .swr a.ing::before{content:"여는 중…";position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(20,32,48,.45);color:#fff;font-weight:800;font-size:17px}'
       + '.lfi .gn{text-align:center;font-size:13px;color:#667085;margin:8px 0 0}'
-      + '.lfi details{background:#fff;border:1px solid #E6DDCF;border-radius:14px;margin:10px 0 0;padding:0 14px}.lfi summary{padding:13px 0;font-weight:800;font-size:15px;color:#1E4A76;cursor:pointer;list-style:none}.lfi summary::after{content:" ▾";color:#999}.lfi details[open] summary::after{content:" ▴"}.lfi details .fd{padding:0 0 12px;font-size:14px;line-height:1.7}';
+      + '.lfi details{background:#fff;border:1px solid #E6DDCF;border-radius:14px;margin:10px 0 0;padding:0 14px}.lfi summary{padding:13px 0;font-weight:800;font-size:15px;color:#1E4A76;cursor:pointer;list-style:none}.lfi summary::after{content:" ▾";color:#999}.lfi details[open] summary::after{content:" ▴"}.lfi details .fd{padding:0 0 12px;font-size:14px;line-height:1.7}'
+      + '.lfi .fl{background:#fff;border:1px solid #E6DDCF;border-radius:14px;margin:12px 0 0;overflow:hidden}.lfi .flb{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid #EFE8DC;padding:13px 14px;font:inherit;font-weight:800;font-size:15px;color:#1E4A76;cursor:pointer;text-align:left}.lfi .flb:first-child{border-top:0}.lfi .flb span{color:#9aa3ad;font-size:20px}'
+      + '.lfi-sh{position:fixed;inset:0;z-index:4000;background:rgba(20,28,40,0);transition:background .2s}.lfi-sh.on{background:rgba(20,28,40,.45)}'
+      + '.lfi-shp{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:82vh;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .22s ease-out;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#2E3A46}.lfi-sh.on .lfi-shp{transform:none}'
+      + '.lfi-sht{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #EFE8DC}.lfi-sht b{font-size:16.5px;color:#1E2A3A}.lfi-sht button{flex:none;border:0;background:#F1EBE0;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}'
+      + '.lfi-shb{overflow:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));font-size:15px;line-height:1.75;word-break:keep-all}.lfi-shb img{max-width:100%;border-radius:10px}';
     document.head.appendChild(s);
   }
   function car(w) {
@@ -106,6 +112,20 @@
     function bye() { try { d.querySelector('video').pause(); } catch (e) { } d.remove(); document.documentElement.style.overflow = ov; }
     d.querySelector('button').onclick = bye; d.addEventListener('click', function (e) { if (e.target === d) bye(); });
   }
+  /* ★v0.4.3 아래에서 올라오는 창 — 보고 닫고(✕ · 바깥 · 뒤로 가기) · 보던 자리 그대로 */
+  function sheet(t, html) {
+    var ov = document.documentElement.style.overflow, d = document.createElement('div'); d.className = 'lfi-sh';
+    d.innerHTML = '<div class="lfi-shp" role="dialog" aria-label="' + esc(t) + '"><div class="lfi-sht"><b>' + esc(t) + '</b><button type="button" aria-label="닫기">✕</button></div><div class="lfi-shb">' + html + '</div></div>';
+    document.body.appendChild(d); document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { d.classList.add('on'); });
+    var done = false;
+    function bye(fromPop) { if (done) return; done = true; d.classList.remove('on'); setTimeout(function () { d.remove(); }, 220); document.documentElement.style.overflow = ov; window.removeEventListener('popstate', onPop); if (!fromPop) { try { history.back(); } catch (e) { } } }
+    function onPop() { bye(true); }
+    try { history.pushState({ lfish: 1 }, ''); } catch (e) { }
+    window.addEventListener('popstate', onPop);
+    d.querySelector('.lfi-sht button').onclick = function () { bye(false); };
+    d.addEventListener('click', function (e) { if (e.target === d) bye(false); });
+  }
   function mount(id, o) {
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
@@ -128,7 +148,7 @@
     }
     if (o.make) h += '<a class="go" href="' + esc(o.make.href) + '">' + esc(o.make.label) + '</a>' + (o.make.note ? '<p class="gn">' + esc(o.make.note) + '</p>' : '');
     if (o.mine && o.mine.href) h += '<a class="mn" id="lfiMine"' + (o.mine.check ? ' hidden' : '') + ' href="' + esc(o.mine.href) + '">' + esc(o.mine.label) + ' ›</a>';
-    (o.fold || []).forEach(function (f) { h += '<details><summary>' + esc(f.t) + '</summary><div class="fd">' + f.html + '</div></details>'; });
+    if ((o.fold || []).length) h += '<div class="fl">' + o.fold.map(function (f, k) { return '<button type="button" class="flb" data-fi="' + k + '">' + esc(f.t) + '<span>›</span></button>'; }).join('') + '</div>';   /* ★v0.4.3 누르면 올라오는 창 */
     if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi' + (o.pair.items.length >= 4 ? ' n4' : '') + '">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
     el.innerHTML = h + '</div>';
     car(el.querySelector('.sw'));
@@ -141,7 +161,8 @@
     [].forEach.call(el.querySelectorAll('.wt[data-wi]'), function (b) { b.onclick = function () { var v = o.watch[+b.getAttribute('data-wi')]; if (!v) return; if (v.href) { if (window.LFPeek) { LFPeek.open(v.href, v.label || ''); } else { location.href = v.href; } return; } if (v.src) play(v.src, v.label); }; });
     [].forEach.call(el.querySelectorAll('.st .si'), function (a) { var x = o.steps.items[+a.getAttribute('data-si')]; if (x && x.open) a.onclick = function (e) { e.preventDefault(); x.open(); }; });
     var sp = el.querySelector('.st .sp'); if (sp) sp.onclick = function () { if (o.steps.imgOpen) o.steps.imgOpen(); };
+    [].forEach.call(el.querySelectorAll('.flb[data-fi]'), function (b) { b.onclick = function () { var f = o.fold[+b.getAttribute('data-fi')]; if (f) sheet(f.t, f.html); }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, ver: '0.4.2' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.5.1' };
 })();

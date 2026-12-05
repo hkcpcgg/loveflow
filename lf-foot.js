@@ -104,7 +104,7 @@
   function makeHtml() { var NOFAM = MAINPG || SVC(); return ""
     + '<div class="lfft">'
     +   '<div class="lfft-links">'
-    +     '<a href="' + O + '/use/">서비스 이용</a>'   /* ★v14 */
+    +     '<a href="' + O + '/use/">서비스 고르기</a>'   /* ★v14 */
     +     '<a href="' + O + '/about.html">소개</a>'
     +     '<a href="' + (URI ? '/terms/' : O + '/trust.html#terms') + '">이용약관</a>'   /* ★v16 ③ */
     +     '<a class="pv" href="' + (URI ? '/privacy/' : O + '/trust.html#privacy') + '">개인정보처리방침</a>'
