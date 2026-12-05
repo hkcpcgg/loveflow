@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 완성 뒤 「보내기」 상자 (lf/done.js)
- * ★ 현재 버전 ▶ lf/done.js · v0.4 · 2026-12-05 · [대표 10:50 「카카오톡 · 문자 · 메일에 붙여 보내세요 · 주소 복사하기 있는 거지?」] 세 단추 아래 안내 한 줄 「카카오톡 · 문자 · 메일 · 밴드 어디든 붙여 넣어 보내세요」 + 주소 칸을 「주소 복사하기」 상자로(누르면 복사 · 어떤 상품이든 같음)
+ * ★ 현재 버전 ▶ lf/done.js · v0.5 · 2026-12-05 · [대표 13:47 「최대한 깔끔하게 · 치렁치렁하면 스팸으로 안다」] 복사는 주소 한 줄만 · 안내 「카카오톡은 노란 단추로 = 카드 한 장 · 문자 · 메일 · 밴드는 주소 복사 뒤 붙여 넣기」
+ * (이전) lf/done.js · v0.4 · 2026-12-05 · [대표 10:50 「카카오톡 · 문자 · 메일에 붙여 보내세요 · 주소 복사하기 있는 거지?」] 세 단추 아래 안내 한 줄 「카카오톡 · 문자 · 메일 · 밴드 어디든 붙여 넣어 보내세요」 + 주소 칸을 「주소 복사하기」 상자로(누르면 복사 · 어떤 상품이든 같음)
  * (이전) lf/done.js · v0.3 · 2026-12-03 14:05 · [대표 13시 54분 「만든 사람은 내 카드 보고 싶잖아」] mine:'주소' 를 주면 「내가 만든 ○○ 모두 보기 ›」(그 기기에서 만든 것 모음) · 그 밖 v0.2 그대로
  * (이전) lf/done.js · v0.2 · 2026-12-03 13:40 · noView:true 면 「내 ○○ 보기」를 감춤(그 카드 화면 안에 넣을 때 · 같은 곳 가는 단추 하나만) · 그 밖 v0.1 그대로
  * (이전) lf/done.js · v0.1 · 2026-12-03 · 상품 공사(④카드) 지음 · 대표님 12시 37분 · 12시 44분
@@ -52,7 +53,7 @@
       + '.lfd .ways a,.lfd .ways button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:12px 4px;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;background:#F1EDE5;color:#1E2A3A}'
       + '.lfd .ways i{font-style:normal;font-size:22px;line-height:1}'
       + '.lfd .ways .k{background:#FEE500;color:#191919}.lfd .ways .m{background:#E4F2E6;color:#1F5A2B}.lfd .ways .l{background:#E8EEF6;color:#1E4A76}'
-      + '.lfd .how{margin:12px 0 0;font-size:13.5px;line-height:1.55;color:#3A4450;word-break:keep-all}'
+      + '.lfd .how{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:#3A4450;word-break:keep-all}.lfd .how b{color:#1D2433}'
       + '.lfd .u{margin:10px 0 0;display:flex;align-items:center;gap:8px;border:1.5px dashed #C9C2B4;border-radius:12px;padding:10px 12px;background:#FBF9F4;cursor:pointer;text-align:left}.lfd .u span{flex:1;min-width:0;font-size:12px;color:#6A737D;word-break:break-all}.lfd .u b{flex:none;font-size:13px;color:#1E4A76;white-space:nowrap}'
       + '.lfd .mine{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3B0}'
       + '.lfd .mine .lb{font-size:12.5px;color:#8A8F96;margin:0 0 8px}'
@@ -65,7 +66,7 @@
   }
   function mount(id, o) {
     o = o || {}; var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el) return;
-    var what = o.what || '카드', url = o.url || '', txt = (o.msg ? o.msg + ' ' : '') + url;
+    var what = o.what || '카드', url = o.url || '', txt = url;   /* v0.5 복사는 주소 한 줄만(붙여 넣으면 카톡이 미리 보기 카드를 붙여 줌 · 글 말풍선 + 주소 + 카드 셋이 치렁치렁 → 스팸처럼 보임 · 대표 12/5 13:47) · 문자는 smsHref 가 따로 인사 + 주소 */
     css(o.color || '#C8202F');
     el.innerHTML = '<div class="lfd">'
       + '<div class="ok">🎉</div>'
@@ -76,7 +77,7 @@
       + '<a class="m" data-w="sms" href="' + esc(smsHref(txt)) + '"><i>✉️</i>문자</a>'
       + '<button type="button" class="l" data-w="copy"><i>🔗</i>링크 복사</button>'
       + '</div>'
-      + '<p class="how">💡 「링크 복사」를 누른 뒤 카카오톡 · 문자 · 메일 · 밴드 어디든 붙여 넣어 보내세요</p>'
+      + '<p class="how"><b>💬 카카오톡은 노란 단추로</b> 보내면 카드 한 장으로 깔끔하게 가요<br>문자 · 메일 · 밴드는 <b>📋 주소 복사</b> 뒤 붙여 넣기</p>'
       + '<div class="u" data-w="copy"><span>' + esc(url) + '</span><b>📋 주소 복사하기</b></div>'
       + '<div class="mine"><p class="lb">' + (o.noView ? '만드신 분께만 보여요' : '만드신 분 확인용') + '</p>'
       + (o.noView ? '' : '<a class="v" href="' + esc(url) + '" target="_blank" rel="noopener">내 ' + esc(what) + ' 보기<small>받는 분이 보는 화면 그대로예요</small></a>')
@@ -87,7 +88,7 @@
     Array.prototype.forEach.call(el.querySelectorAll('[data-w]'), function (b) {
       b.addEventListener('click', function () {
         var w = b.getAttribute('data-w');
-        if (w === 'copy') copy(txt, function () { toast('링크를 복사했어요. 원하는 곳에 붙여 넣어 보내세요'); });
+        if (w === 'copy') copy(txt, function () { toast('주소를 복사했어요. 붙여 넣으면 카드 미리 보기가 함께 나와요'); });
         if (w === 'kko') {
           if (typeof o.kakao === 'function') { try { o.kakao(url); } catch (e) { toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요'); } }
           else copy(txt, function () { toast('링크를 복사했어요. 카카오톡 대화방에 붙여 넣어 보내세요'); });
