@@ -164,7 +164,7 @@
   }
   function ledger(cb){ var O = 'https://www.loveflow.ai.kr';
     function need(src, ok, n){ if (ok()) return n(); var sc = document.createElement('script'); sc.src = O + src; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); }
-    need('/lf/icons.js?v=2', function(){ return !!window.LFIcon; }, function(){ need('/lf/products.js?v=1', function(){ return !!window.LFProd; }, function(){ famLedger(); cb(); }); }); }
+    need('/lf/icons.js?v=2', function(){ return !!window.LFIcon; }, function(){ need('/lf/products.js?v=4', function(){ return !!window.LFProd; }, function(){ famLedger(); cb(); }); }); }
   function start() { ledger(function(){ paint(true); }); paint(); setTimeout(hqBack, 400); setTimeout(fit, 300); window.addEventListener("resize", fit); window.addEventListener("load", fit); try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); } } catch (e) {} setTimeout(fit, 2500); }   /* ★v10 글꼴이 늦게 와도 다시 맞춤(실폰 3줄 · © 줄 잘림) */
 
   /* ★v16 ④ 한 페이지 안에서 화면이 바뀌는 곳(앱)은 새 화면을 그린 뒤 window.LFFoot.paint() 한 번 · 띠 유무를 다시 보고 새로 그림 */

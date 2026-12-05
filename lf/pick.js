@@ -3,7 +3,7 @@
  * v0.1 · 2026-12-03 15:05 · 총괄 · 대표님 14시 25분 OK 「그렇게 하시고」 (개선안 261203_1445 · 서비스 고르기 · 값 · 무료 표시 · 신청 단추 뺌 · 마음 카드로 통일)
  * 정체성: 「누가 쓰시나요?」 안내판 — 대상을 고르면 맞는 상품 카드 · 「보기 ›」 하나로 그 상품 입구에 모심. 견본 · 값 · 결제 · 상품 설명은 하지 않음(각 입구 · 결제 직전 몫)
  * 상품 이름 · 아이콘 · 강점 한 줄 · 주소는 상품 원장(lf/products.js)에서만 읽음 — 여기에는 「어느 대상에게 어떤 차례로」만 적음
- * 쓰는 법: <div id="lfPick"></div> <script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=1"></script><script src="/lf/pick.js?v=1"></script>
+ * 쓰는 법: <div id="lfPick"></div> <script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=4"></script><script src="/lf/pick.js?v=1"></script>
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
  */
 (function () {
@@ -55,14 +55,14 @@
       if (!g) h += '<p class="gw">위에서 하나를 눌러 주세요</p>';
       else { h += '<p class="gw">' + esc(g.s) + '</p>';
         g.steps.forEach(function (st, i) { var cs = st[1].map(function (k) { return card(P, k); }).join(''); if (cs) h += '<div class="st"><i>' + (i + 1) + '</i>' + esc(st[0]) + '</div>' + cs; }); }
-      h += '<a class="mo" href="/use/pack/">내 일에 맞는 묶음으로 고르기 ›</a>'
-        + '<details><summary>무료 · 유료 · 주문제작은 어떻게 달라요</summary><div class="fd">무료는 직접 만들어 바로 쓰는 기본이에요. 유료는 꾸밈 · 기능이 더해진 완성판이고, 값은 만들기를 마치고 결제 바로 앞에서 보여 드려요. 주문제작은 저희가 함께 만들어 드리는 길이에요 — 아래 「문의하기」로 말씀해 주세요.</div></details>'
+      h += '<details><summary>무료 · 유료 · 주문제작은 어떻게 달라요</summary><div class="fd">무료는 직접 만들어 바로 쓰는 기본이에요. 유료는 꾸밈 · 기능이 더해진 완성판이고, 값은 만들기를 마치고 결제 바로 앞에서 보여 드려요. 주문제작은 저희가 함께 만들어 드리는 길이에요 — 아래 「문의하기」로 말씀해 주세요.</div></details>'
         + '<details><summary>교육 · 단체 맞춤 문의</summary><div class="fd">회원 디지털 · AI 활용 교육(90분), 단체에 맞춘 통합 솔루션 · 홈페이지 주문제작은 카카오톡으로 말씀해 주시면 안내해 드려요.</div></details>'
-        + '<a class="ask" href="https://pf.kakao.com/_ExndxfX/chat">문의하기</a></div>';
+        + '<a class="ask" href="https://pf.kakao.com/_ExndxfX/chat">문의하기</a>'
+        + '<a class="mo" href="/use/pack/">내 일에 맞는 묶음으로 고르기 ›</a></div>';   /* ★v0.3 대표 12/5 10:42 「제안은 맨 아래 · 중간에 끼지 않게」 */
       el.innerHTML = h;
       [].forEach.call(el.querySelectorAll('.gs button'), function (b) { b.onclick = function () { cur = b.getAttribute('data-g'); try { history.replaceState(null, '', '#' + cur); } catch (e) {} draw(); var s = el.querySelector('.gw'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     }
     draw();
   }
-  window.LFPick = { mount: mount, groups: G, ver: '0.2' };
+  window.LFPick = { mount: mount, groups: G, ver: '0.3' };
 })();

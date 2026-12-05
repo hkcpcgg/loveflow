@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v44 · 261204 · [상품 공사 · 대표 17:49 「입력 창이 좁아 다 나가게 생겼다」] 글 쓰는 동안 위 · 아래 띠 숨김(칸에서 칸으로 넘어갈 때 다시 튀어나오던 것 고침) · html.lfx-typing 표시 · 그 칸을 가운데로. [무손] 그 밖 v43 전부.
+   현재 버전 ▶ lf/frame.js · v45 · 261205 · [총괄 · 대표 12/5 10:42 「아래 띠 공통 · 자리 잘 정해야」] 아래 길목 띠 다섯 칸을 상품 원장 LFProd.dock() 에서(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내) · 원장을 못 부르면 옛 띠 그대로 · 칸에 u 가 있으면 바로 감 · 항목 em(이모지) · soon(준비 중 · 누르지 못함). [무손] 그 밖 v44 전부.
+   (이전) lf/frame.js · v44 · 261204 · [상품 공사 · 대표 17:49 「입력 창이 좁아 다 나가게 생겼다」] 글 쓰는 동안 위 · 아래 띠 숨김(칸에서 칸으로 넘어갈 때 다시 튀어나오던 것 고침) · html.lfx-typing 표시 · 그 칸을 가운데로. [무손] 그 밖 v43 전부.
    (이전) lf/frame.js · v43 · 261203 · [총괄 · 대표 14:25 「손님이 오면 어느 곳으로 모셔야 하는지 · 일곱 아이템 수정이 모든 링크에 반영」] ① ☰ 맨 위에 「사랑흐름 일곱 서비스」(상품 원장 lf/products.js 에서 읽음 · 아이콘 lf/icons.js · 같은 창) ② 「사랑흐름 서비스 이용」 › 「서비스 고르기」(대표 OK 14:25) ③ 아래 ⌂ : 서비스 홈 표에 없으면 원장의 서비스 홈. [무손] 그 밖 v42 전부.
    (이전) lf/frame.js · v42 · 261203 · [총괄 · 대표 OK 13시 53분 「사랑흐름 아이콘을 없애면 유령회사 같다 · 대신 어디로 가는지 알려 줘라」] ① 위 띠 사랑흐름 로고는 그대로 두고 아래에 작은 글 「사랑흐름 홈」(누르면 사랑흐름 메인) ② 아래 ⌂ 아래에 그 서비스 홈 이름(카드 홈 · 전단지 홈 · 놀이 홈 · 서비스 이용 홈 · 마음 한마디 홈 · 도화지 홈 · 자서전 홈 · 그 밖 사랑흐름 홈). [무손] 그 밖 v41 전부.
    (이전) lf/frame.js · v41 · 261203 · [총괄 · 대표 13시 35분 「위 로고는 사랑흐름 메인 · 아래 ⌂ 는 그 서비스 홈 · 공유는 그 화면 · 앞으로 만들어질 때도 이 규칙」 · 소통 506번 상품 공사 부탁 포함] ① 아래 ⌂ = 그 서비스 홈(경로 표 SVC · /card/ › /card/home.html · /poster/ › /poster/make.html(전단지 입구가 생기면 바꿈) · /nori/ · /use/ · /hanmadi/ · /draw/ · 화면이 LF_SVC 를 주면 그것 · 표에 있는 서비스는 화면의 LF_WAY.home 보다 표가 먼저 — 화면마다 ⌂ 가 달라지는 것을 막음 · 표에 없는 자서전 등은 그대로) ② 공유 = 지금 화면(LF_SHARE 가 있으면 그것 · 없으면 이 주소 + og 제목 · 설명 · 그림 · 고침열쇠 · 로그인 꼬리표는 지움) ③ 위 로고는 그대로 사랑흐름 메인. [무손] 그 밖 v40 전부.
@@ -299,6 +300,12 @@ window.LFKakaoOut = function (u, auto) {
     STATE.open = '';
   }
 
+  /* ★v45 아래 띠 = 원장 LFProd.dock() */
+  function tabClick() { var k = this.getAttribute('data-k'); for (var i = 0; i < GROUPS.length; i++) { if (GROUPS[i].k === k && GROUPS[i].u) { location.href = GROUPS[i].u; return; } } openSheet(k); }
+  function dockPaint() { var P = window.LFProd; if (!P || !P.dock) { return; } GROUPS = P.dock(); var tab = document.getElementById('lfxTab'); if (!tab) { return; }
+    var cur = P.dockOf(location.href), th = '';
+    for (var i = 0; i < GROUPS.length; i++) { var g = GROUPS[i]; th += '<button data-k="' + g.k + '"' + (g.k === cur ? ' class="on"' : '') + '><i style="background:' + g.c + '">' + svg(g.ic, 18) + '</i>' + esc(g.t) + '</button>'; }
+    tab.innerHTML = th; var tbs = tab.querySelectorAll('button'); for (var j = 0; j < tbs.length; j++) { tbs[j].onclick = tabClick; } }
   function openSheet(k) {
     if (STATE.open === k) { closeAll(); return; }
     var g = null;
@@ -310,8 +317,8 @@ window.LFKakaoOut = function (u, auto) {
     for (var j = 0; j < g.items.length; j++) {
       var it = g.items[j];
       var now = (it.u.split('?')[0] === location.pathname) && (!/\?/.test(it.u) || here.indexOf(it.u) >= 0);
-      h += '<button class="lfx-it' + (now ? ' now' : '') + '" data-u="' + esc(it.u) + '"' + (it.ask ? ' data-ask="1"' : '') + '>'
-        + '<span class="lfx-ci" style="background:' + it.c + '">' + svg(it.ic, 17) + '</span>'
+      h += '<button class="lfx-it' + (now ? ' now' : '') + '"' + (it.soon || !it.u ? ' disabled style="opacity:.55"' : ' data-u="' + esc(it.u) + '"') + (it.ask ? ' data-ask="1"' : '') + '>'
+        + '<span class="lfx-ci" style="background:' + it.c + (it.em ? ';font-size:18px' : '') + '">' + (it.em ? it.em : svg(it.ic, 17)) + '</span>'
         + '<span class="lfx-it-m"><b>' + esc(it.t) + '</b><small>' + esc(it.s) + '</small></span><span class="lfx-it-a">&#8250;</span></button>';
     }
     var sh = document.getElementById('lfxSheet');
@@ -319,7 +326,7 @@ window.LFKakaoOut = function (u, auto) {
     var sx = sh.querySelector('.lfx-sh-x'); if (sx) { sx.onclick = closeAll; }
     var bs = sh.querySelectorAll('.lfx-it');
     for (var b = 0; b < bs.length; b++) {
-      bs[b].onclick = function () { go(this.getAttribute('data-u'), this.getAttribute('data-ask') === '1'); };
+      bs[b].onclick = function () { var u = this.getAttribute('data-u'); if (u) { go(u, this.getAttribute('data-ask') === '1'); } };
     }
     var tb = document.querySelectorAll('.lfx-tab button');
     for (var t = 0; t < tb.length; t++) { tb[t].classList.toggle('on', tb[t].getAttribute('data-k') === k); }
@@ -334,9 +341,9 @@ window.LFKakaoOut = function (u, auto) {
   /* ★v14 칸 3 435 — 새 ☰(73차) · data-lf-menu="2" 화면에서만 */
   function menu2() { return true; }   /* ★v15 모든 화면 */
   /* ★v43 상품 원장 — 일곱 서비스 칸(원장을 아직 못 불렀으면 빈 칸 · 불러지면 ☰ 를 열 때마다 그 표로) */
-  function ledgerLoad() { if (window.LFProd) return; var O = 'https://www.loveflow.ai.kr';
+  function ledgerLoad() { if (window.LFProd && window.LFProd.dock) { dockPaint(); return; } var O = 'https://www.loveflow.ai.kr';
     function need(src, ok, n) { if (ok()) return n(); var sc = document.createElement('script'); sc.src = O + src; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); }
-    need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=1', function () { return !!window.LFProd; }, function () {}); }); }
+    need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=4', function () { return !!(window.LFProd && window.LFProd.dock); }, function () { dockPaint(); }); }); }
   function prodMenu() { var P = window.LFProd; if (!P) return '';
     var h = '<div class="lfx-grp">사랑흐름 일곱 서비스</div><div class="lfx-two">';
     P.all.forEach(function (x) { var u = P.go(x); var now = P.svcOf(location.href) === x;
@@ -499,7 +506,7 @@ window.LFKakaoOut = function (u, auto) {
     }
     tab.innerHTML = th;
     var tbs = tab.querySelectorAll('button');
-    for (var j = 0; j < tbs.length; j++) { tbs[j].onclick = function () { openSheet(this.getAttribute('data-k')); }; }
+    for (var j = 0; j < tbs.length; j++) { tbs[j].onclick = tabClick; }
 
     document.body.appendChild(dim); document.body.appendChild(sh); document.body.appendChild(m); document.body.appendChild(tab);
 

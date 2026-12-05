@@ -8,6 +8,7 @@
  *   ④ 아이콘은 lf/icons.js 열쇠(k)를 따른다.
  *
  * v0.2 · 2026-12-04 15:30 · 대표님 15시 26분 「병행해서 써 · 디지털 · 모바일」 · alt 칸(함께 부르는 이름) — 디지털 명함(모바일 명함) · 디지털 전단지(모바일 전단지) · 화면은 이름 옆에 작게 · 검색 글에도 둘 다
+ * v0.3 · 2026-12-05 11:20 · 대표님 10:42 「아래 띠는 공통으로 · 자리를 잘 정해야」 · LFProd.dock() = 세 사이트 아래 길목 띠 다섯 칸(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내)의 하나뿐인 정의 — frame.js(사랑흐름) · lf/dock.js(우리 이야기 · 통합 솔루션)가 이것만 그림
  * 칸: alt 함께 부르는 이름 · k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
  *     hall 견본 모음 · home ⌂ 서비스 홈 · pre 이 상품 화면들의 주소 앞머리(⌂ 판단) · room 맡은 방 · repo 저장소 · who 대상(o 단체 · b 사업자 · p 개인) · kind 무료/유료/주문 · no 상품 번호
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
@@ -56,6 +57,31 @@
     { r: '운영 관리', does: '돈 · 대장 · 백업 · 리스크 · 지표', at: LF + '/hq/?hq=1' }
   ];
   function full(p) { return p ? p.n + (p.alt ? ' (' + p.alt + ')' : '') : ''; }   /* 「디지털 명함 (모바일 명함)」 */
+  function dock() {
+    var seven = P.map(function (p) { return { t: p.n, s: p.entry ? p.one : '준비 중', u: p.entry || '', em: ic(p), c: '#F4EEE4', soon: !p.entry }; });
+    seven.push({ t: '마음 전하기 (무료)', s: '한마디 · 도화지 · 나침반', u: LF + '/hanmadi/', em: '💬', c: '#F4EEE4' });
+    var mine = P.filter(function (p) { return p.mine; }).map(function (p) { return { t: '내가 만든 ' + p.n.replace(/^디지털 /, ''), s: p.n, u: p.mine, em: ic(p), c: '#F4EEE4' }; });
+    mine.push({ t: '구매한 여행 이어가기', s: '쓰던 곳으로 바로', u: LF + '/reenter.html', ic: 'pass', c: '#C9A96E' },
+      { t: '사랑흐름 여권 찾기', s: '번호가 기억나지 않을 때', u: LF + '/find/', ic: 'find', c: '#7F97B2' },
+      { t: '휴대폰 관리', s: '다른 휴대폰 · 대리인', u: LF + '/lf/device.html', ic: 'phone', c: '#5C7FA6' });
+    var trip = X.filter(function (x) { return x.grp === '사랑흐름 여행'; }).map(function (x) { return { t: x.n, s: x.one, u: x.entry, em: ic(x), c: '#F4EEE4' }; });
+    trip.push({ t: '선물하기', s: '소중한 분께 마음을 담아', u: LF + '/pay.html?mode=gift', ic: 'gift', c: '#4B33B0' });
+    var help = [{ t: '안내 받기', s: '전화로 차근차근 안내해 드려요', u: LF + '/guide/?ask=1', ic: 'chat', c: '#1D9E75', ask: 1 },
+      { t: '여행의 기록', s: '먼저 다녀간 분들의 이야기', u: LF + '/showroom.html', ic: 'show', c: '#C25B7C' },
+      { t: '자서전 소개', s: '한 편의 기록이 무엇인지', u: LF + '/memoir/', ic: 'mem', c: '#C0872E' },
+      { t: '안내자 · 제휴 신청', s: '안내자로 함께하기 · 사업으로 제휴하기', u: LF + '/partner.html', ic: 'hand', c: '#5C7FA6' },
+      { t: '기관 · 단체 제안', s: '복지 · 교육 · 공공 프로그램', u: LF + '/proposal.html', ic: 'build', c: '#1E4A76' }];
+    return [
+      { k: 'seven', t: '일곱 서비스', ic: 'show', c: '#C25B7C', items: seven },
+      { k: 'pick', t: '서비스 고르기', ic: 'find', c: '#1D9E75', u: LF + '/use/' },
+      { k: 'mine', t: '내가 만든 것', ic: 'pass', c: '#C9A96E', items: mine },
+      { k: 'buy', t: '사랑흐름 여행', ic: 'ticket', c: '#E58A5F', items: trip },
+      { k: 'look', t: '안내', ic: 'chat', c: '#5C7FA6', items: help }
+    ];
+  }
+  function dockOf(url) { url = url || location.href; var p = svcOf(url); if (p) { return 'seven'; }
+    if (/\/use\//.test(url)) { return 'pick'; } if (/\/card\/mine|[?&]m=1|\/(reenter|find)/.test(url)) { return 'mine'; }
+    if (/\/(item|travel)\/|\/pay\.html/.test(url)) { return 'buy'; } if (/\/(guide|showroom|memoir\/?$|partner|proposal)/.test(url)) { return 'look'; } return ''; }
   function ic(p) { if (p.ic) return p.ic; var L = window.LF_ICON || {}; return L[p.k] || ''; }
   function by(k) { var a = P.concat(X); for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
   function go(p) { return p ? (p.entry || null) : null; }   /* 손님을 모실 곳 = 입구 하나 · 없으면 null → 「준비 중」 */
@@ -64,5 +90,5 @@
     P.forEach(function (p) { (p.pre || []).forEach(function (pr) { if (url.indexOf(pr) === 0 && pr.length > bl) { best = p; bl = pr.length; } }); });
     return best; }
   window.LF_PRODUCTS = P; window.LF_PRODUCTS_X = X; window.LF_ROOMS = ROOMS;
-  window.LFProd = { all: P, extra: X, rooms: ROOMS, by: by, find: find, go: go, ic: ic, full: full, svcOf: svcOf, ver: '0.2' };
+  window.LFProd = { all: P, extra: X, rooms: ROOMS, by: by, find: find, go: go, ic: ic, full: full, dock: dock, dockOf: dockOf, svcOf: svcOf, ver: '0.3' };
 })();

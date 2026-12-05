@@ -90,7 +90,7 @@
     if(b.length) BIZ=b; }
   var LFO='https://www.loveflow.ai.kr';
   function need(src,ok,cb){ if(ok()) return cb(); var sc=document.createElement('script'); sc.src=LFO+src; sc.onload=cb; sc.onerror=cb; document.head.appendChild(sc); }
-  function run0(){ if(!document.querySelector('[data-lf-svc]')) return; need('/lf/icons.js?v=2',function(){return !!window.LFIcon},function(){ need('/lf/products.js?v=1',function(){return !!window.LFProd},function(){ fromLedger(); run(); }); }); }
+  function run0(){ if(!document.querySelector('[data-lf-svc]')) return; need('/lf/icons.js?v=2',function(){return !!window.LFIcon},function(){ need('/lf/products.js?v=4',function(){return !!window.LFProd},function(){ fromLedger(); run(); }); }); }
   function run(){
     if(!document.getElementById('lfsv-css')){var st=document.createElement('style');st.id='lfsv-css';st.textContent=css;document.head.appendChild(st)}
     var list=document.querySelectorAll('[data-lf-svc]');
