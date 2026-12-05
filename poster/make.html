@@ -9,12 +9,12 @@
 <!-- (이전) ★ 현재 버전 ▶ poster/make.html · v1 · 261124 · [디지털 포스터 1단계 · GPT 조율 회신 9장 다섯 단계 · 대표 22:22 「지어 봅시다」] 포스터 만드는 화면. ① 포스터 고르기(갈래 여덟) ② 그림 고르기(내 사진 · 사랑흐름 그림 · 그림 없이) ③ 내용 넣기(제목만 꼭 · 나머지 건너뛰어도 됨) ④ 연결 고르기(전화하기 · 문자 보내기 · 길찾기 · 신청하기 · 홈페이지 보기 — 고른 것만 포스터에 단추로) ⑤ 미리보기 › 만들기 › 주소 · QR. 단계마다 이전 · 다음 · 이 휴대폰에 저절로 저장(저장됨 · 시각). 수정: ?p=번호(이 휴대폰에 열쇠가 있을 때). 서버 = 마음 카드 서버 5 버전(a=psave). 서버가 5 버전 전이면 미리보기까지만. 가입 없음. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포스터 만들기 · 사랑흐름</title>
-<meta name="description" content="가입 없이 5분이면 만드는 사랑흐름 디지털 포스터">
+<title>전단지 만들기 · 사랑흐름</title>
+<meta name="description" content="가입 없이 5분이면 만드는 사랑흐름 디지털 전단지(모바일 전단지)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사랑흐름">
-<meta property="og:title" content="사랑흐름 디지털 포스터 만들기">
-<meta property="og:description" content="포스터 한 장 = 주소 하나 · 카톡으로 보내고 현수막 QR로도 열려요">
+<meta property="og:title" content="사랑흐름 디지털 전단지 만들기">
+<meta property="og:description" content="전단지 한 장 = 주소 하나 · 카톡으로 보내고 현수막 QR로도 열려요">
 <meta property="og:image" content="https://www.loveflow.ai.kr/card/og.jpg?v=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,9 +77,9 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 </head>
 <body data-lf-fab="off">
 <main class="stage" id="stage">
-  <p class="lead" id="lead">사업장 · 단체가 <b>5분이면 만드는 행사 포스터</b>예요.<br>카톡으로 보내고, 현수막 · 전단의 QR로도 같은 포스터가 열려요.</p>
-  <div class="note warn" id="srvNote" style="display:none;margin-bottom:12px">포스터 저장은 곧 열려요. 지금은 미리보기까지 해 볼 수 있어요.</div>
-  <div class="note soft" id="resumeNote" style="display:none;margin-bottom:12px">쓰던 포스터를 이어서 만들어요.<button class="btn sub" type="button" style="margin-top:8px;min-height:44px" onclick="restart()">처음부터 다시 하기</button></div>
+  <p class="lead" id="lead">사업장 · 단체가 <b>5분이면 만드는 행사 전단지</b>예요.<br>카톡으로 보내고, 현수막 · 전단의 QR로도 같은 전단지가 열려요.</p>
+  <div class="note warn" id="srvNote" style="display:none;margin-bottom:12px">전단지 저장은 곧 열려요. 지금은 미리보기까지 해 볼 수 있어요.</div>
+  <div class="note soft" id="resumeNote" style="display:none;margin-bottom:12px">쓰던 전단지를 이어서 만들어요.<button class="btn sub" type="button" style="margin-top:8px;min-height:44px" onclick="restart()">처음부터 다시 하기</button></div>
 
   <div id="wiz">
     <div class="stepbar"><span class="n" id="stepN"></span><span class="sv" id="saved"></span></div>
@@ -87,7 +87,7 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 
     <!-- ① 포스터 고르기 -->
     <section data-s="1">
-      <h2 class="st">포스터 고르기</h2>
+      <h2 class="st">전단지 고르기</h2>
       <div class="kinds" id="kinds"></div>
     </section>
 
@@ -245,11 +245,11 @@ function willBtns(p){
   if(p.smsOn&&p.tel){ b.push('<b>문자 보내기</b>'); }
   b.push('<b>공유하기</b> · <b>링크 복사</b>');
   if(p.home){ b.push('<b>홈페이지 보기</b>'); }
-  return b.join('<br>')+((p.tel&&!p.telOn&&!p.smsOn)?'<br><span style="color:var(--warn)">연락처는 넣었지만 단추를 고르지 않아 번호는 포스터에 나오지 않아요.</span>':'');
+  return b.join('<br>')+((p.tel&&!p.telOn&&!p.smsOn)?'<br><span style="color:var(--warn)">연락처는 넣었지만 단추를 고르지 않아 번호는 전단지에 나오지 않아요.</span>':'');
 }
 
 /* ── 단계 이동 ── */
-var TITLES=['포스터 고르기','그림 고르기','내용 넣기','연결 고르기','미리보기'];
+var TITLES=['전단지 고르기','그림 고르기','내용 넣기','연결 고르기','미리보기'];
 function show(n){
   S.step=n;
   [].forEach.call(document.querySelectorAll('#wiz section'),function(s){ s.hidden=(+s.getAttribute('data-s')!==n); });
@@ -268,7 +268,7 @@ function show(n){
 function go(d){
   if(S.step>=3){ readFields(); }
   if(d>0){
-    if(S.step===1&&!S.kind){ toast('포스터 갈래를 골라 주세요'); return; }
+    if(S.step===1&&!S.kind){ toast('전단지 갈래를 골라 주세요'); return; }
     if(S.step===2&&!S.art){ S.art='pick-'+S.kind; }
     if(S.step===3&&!S.p.title){ toast('제목을 넣어 주세요'); $('f-title').focus(); return; }
     if(S.step===3&&S.p.date&&S.p.dateEnd&&S.p.dateEnd<S.p.date){ toast('끝 날짜가 날짜보다 앞서 있어요'); return; }
@@ -299,7 +299,7 @@ function submit(){
   fetch(L.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
     .then(function(r){return r.json();}).then(function(d){
       if(!d||!d.ok){ btn.disabled=false; btn.textContent=EDIT?'저장':'만들기';
-        toast(d&&d.msg?d.msg:d&&d.code==='key'?'이 휴대폰에서 만든 포스터만 수정할 수 있어요':'저장하지 못했어요. 쓰던 내용은 그대로 있어요. 잠시 뒤 다시 해 주세요.'); return; }
+        toast(d&&d.msg?d.msg:d&&d.code==='key'?'이 휴대폰에서 만든 전단지만 수정할 수 있어요':'저장하지 못했어요. 쓰던 내용은 그대로 있어요. 잠시 뒤 다시 해 주세요.'); return; }
       keep(d.p,d.k,S.p.title); try{localStorage.removeItem(DKEY);}catch(x){}
       showDone(d.p,d.k,S.p.title);
     }).catch(function(){ btn.disabled=false; btn.textContent=EDIT?'저장':'만들기'; toast('저장하지 못했어요. 쓰던 내용은 그대로 있어요. 인터넷 연결을 확인한 뒤 다시 해 주세요.'); });
@@ -310,15 +310,15 @@ function showDone(p,k,title){
   if(title){ S.p.title=title; }
   drawMine(); window.scrollTo(0,0);
   /* 유료 결제 — 결제 서버에 값이 있을 때만 상자가 보임(/lf/pay-one.js) */
-  if(window.LFPayOne&&k){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'디지털 포스터 한 장',extra:{p:p,t:title||''}}); }
+  if(window.LFPayOne&&k){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'디지털 전단지 한 장',extra:{p:p,t:title||''}}); }
 }
 function payBack(r){
   if(!r){return;} var x=(r.pend&&r.pend.extra)||null, pk=function(){ return (keys()[x.p]||{}).k||((r.pend.items||[])[0]||{}).k||''; };
   if(x&&x.p){ showDone(x.p,pk(),x.t); }
-  if(r.state==='paid'){ toast('결제가 끝났어요. 유료 포스터가 됐어요'); }
-  else if(r.state==='linkfail'){ toast('결제는 끝났어요. 유료 포스터로 바꾸는 중이에요');
-    var n=0; (function again(){ if(++n>3){ toast('유료 포스터로 바꾸지 못했어요. 카카오톡으로 알려 주세요'); return; }
-      setTimeout(function(){ LFPayOne.relink(r.pend,function(y){ if(y.state==='paid'){ if(x&&x.p){ showDone(x.p,pk(),x.t); } toast('유료 포스터가 됐어요'); } else { again(); } }); },4000); })(); }
+  if(r.state==='paid'){ toast('결제가 끝났어요. 유료 전단지가 됐어요'); }
+  else if(r.state==='linkfail'){ toast('결제는 끝났어요. 유료 전단지로 바꾸는 중이에요');
+    var n=0; (function again(){ if(++n>3){ toast('유료 전단지로 바꾸지 못했어요. 카카오톡으로 알려 주세요'); return; }
+      setTimeout(function(){ LFPayOne.relink(r.pend,function(y){ if(y.state==='paid'){ if(x&&x.p){ showDone(x.p,pk(),x.t); } toast('유료 전단지가 됐어요'); } else { again(); } }); },4000); })(); }
   else { toast(r.msg||'결제가 끝나지 않았어요'); }
 }
 function copyLink(){
@@ -326,20 +326,20 @@ function copyLink(){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(DONE).then(ok,fail);return;} }catch(x){}
   try{var a=document.createElement('textarea');a.value=DONE;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():fail();}catch(x){fail();}
 }
-function shareIt(){ var d={title:(S.p.title||'디지털 포스터')+' · 사랑흐름',url:DONE}; if(navigator.share){navigator.share(d).catch(function(){});}else{copyLink();} }
+function shareIt(){ var d={title:(S.p.title||'디지털 전단지')+' · 사랑흐름',url:DONE}; if(navigator.share){navigator.share(d).catch(function(){});}else{copyLink();} }
 function qrDown(){
   try{ var q=qrcode(0,'M'); q.addData(DONE); q.make();
     var n=q.getModuleCount(), cell=12, pad=4*cell, c=document.createElement('canvas'); c.width=c.height=n*cell+pad*2;
     var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.fillStyle='#000';
     for(var r=0;r<n;r++){for(var k=0;k<n;k++){ if(q.isDark(r,k)){ x.fillRect(pad+k*cell,pad+r*cell,cell,cell); } }}
-    var a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='사랑흐름_포스터_QR.png'; document.body.appendChild(a); a.click(); a.remove(); toast('QR 그림을 내려받았어요');
+    var a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='사랑흐름_전단지_QR.png'; document.body.appendChild(a); a.click(); a.remove(); toast('QR 그림을 내려받았어요');
   }catch(x){ toast('QR을 내려받지 못했어요'); }
 }
 function drawMine(){
   var o=keys(), ids=Object.keys(o).sort(function(a,b){return (o[b].at||0)-(o[a].at||0);}).slice(0,10);
   if(!ids.length){ $('myBox').style.display='none'; return; }
   $('myBox').style.display='block';
-  $('myList').innerHTML=ids.map(function(id){ return '<a href="/poster/?p='+id+'">'+e(o[id].t||'포스터')+'<small>보기 ›</small></a>'; }).join('');
+  $('myList').innerHTML=ids.map(function(id){ return '<a href="/poster/?p='+id+'">'+e(o[id].t||'전단지')+'<small>보기 ›</small></a>'; }).join('');
 }
 
 /* ── 시작 ── */
@@ -349,16 +349,16 @@ function drawMine(){
     .catch(function(){ SRV=false; $('srvNote').style.display='block'; });
   var dr=null; try{ dr=JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(x){}
   if(EDIT){
-    $('lead').innerHTML='<b>포스터 수정</b> · 주소와 QR은 그대로예요.';
+    $('lead').innerHTML='<b>전단지 수정</b> · 주소와 QR은 그대로예요.';
     var k=(keys()[EDIT]||{}).k;
-    if(!k){ $('wiz').innerHTML='<div class="state"><b>이 휴대폰에서 만든 포스터가 아니에요</b>포스터는 만든 휴대폰에서 수정할 수 있어요.<br>만든 휴대폰에서 옮기기 번호를 받아 오면 여기서도 수정할 수 있어요.<a class="btn sub" href="/card/move.html#get" style="margin-top:12px">옮기기 번호 넣기</a></div>'; return; }
+    if(!k){ $('wiz').innerHTML='<div class="state"><b>이 휴대폰에서 만든 전단지가 아니에요</b>전단지는 만든 휴대폰에서 수정할 수 있어요.<br>만든 휴대폰에서 옮기기 번호를 받아 오면 여기서도 수정할 수 있어요.<a class="btn sub" href="/card/move.html#get" style="margin-top:12px">옮기기 번호 넣기</a></div>'; return; }
     if(dr){ S.kind=dr.kind;S.art=dr.art;S.p=dr.p||{};S.photo=dr.photo||'';S.photoTouched=!!dr.photoTouched; fillFields(); $('resumeNote').style.display='block'; show(3); return; }
     fetch(L.API+'?a=pget&p='+encodeURIComponent(EDIT)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json();}).then(function(d){
-      if(!d||!d.ok){ toast('포스터를 불러오지 못했어요'); show(1); return; }
+      if(!d||!d.ok){ toast('전단지를 불러오지 못했어요'); show(1); return; }
       var p=d.poster; S.kind=p.kind; S.art=p.art||'none'; S.p={}; FIELDS.forEach(function(f){ S.p[f]=p[f]||''; }); S.p.telOn=p.telOn; S.p.smsOn=p.smsOn; S.p.mapOn=p.mapOn;
       fillFields(); show(3);
       if(d.has&&d.has.photo){ fetch(L.API+'?a=pmedia&p='+encodeURIComponent(EDIT)).then(function(r){return r.json();}).then(function(m){ if(m&&m.ok){ S.photo=m.data; } }).catch(function(){}); }
-    }).catch(function(){ toast('포스터를 불러오지 못했어요'); show(1); });
+    }).catch(function(){ toast('전단지를 불러오지 못했어요'); show(1); });
     return;
   }
   if(dr&&(dr.kind||(dr.p&&dr.p.title))){ S.kind=dr.kind||'';S.art=dr.art||'';S.p=dr.p||{};S.photo=dr.photo||'';S.photoTouched=!!dr.photoTouched; fillFields(); $('resumeNote').style.display='block'; show(dr.step||1); }

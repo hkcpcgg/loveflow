@@ -26,7 +26,7 @@
   var PEND = 'lfPayPend', PAID = 'lfPaidIds', BANKQ = 'lfBankReq';
   var BANK = { name: '기업은행', no: '289-069734-01-012', who: '사랑흐름 황규찬' };   /* v5 대표 결정 422번 · 화면에 바로 */
   var WORD = { card: { n: '마음 카드', one: '장', up: '유료 카드', sample: '/card/sample.html', same: '보낸 주소는 그대로예요.' },
-               poster: { n: '디지털 포스터', one: '장', up: '유료 포스터', sample: '', same: '주소와 QR은 그대로예요.' } };
+               poster: { n: '디지털 전단지', one: '장', up: '유료 전단지', sample: '', same: '주소와 QR은 그대로예요.' } };
   var WAYS = { invite: '초대장', guide: '안내 받아보기', partner: '안내자', org: '기관', ad: '광고', direct: '직접' };
 
   function ls(k, v){ try{ if (v === undefined) { return localStorage.getItem(k) || ''; } if (v === '') { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } }catch(e){ return ''; } }

@@ -6,11 +6,11 @@
 <script>(function(){var q=new URLSearchParams(location.search);if(!q.get('p')){location.replace('/poster/make.html');}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>디지털 포스터 · 사랑흐름</title>
-<meta name="description" content="사랑흐름 디지털 포스터">
+<title>디지털 전단지 · 사랑흐름</title>
+<meta name="description" content="사랑흐름 디지털 전단지(모바일 전단지)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사랑흐름">
-<meta property="og:title" content="사랑흐름 디지털 포스터">
+<meta property="og:title" content="사랑흐름 디지털 전단지">
 <meta property="og:description" content="눌러서 행사 소식을 확인해 보세요">
 <meta property="og:image" content="https://www.loveflow.ai.kr/card/og.jpg?v=1">
 <meta name="robots" content="noindex">
@@ -27,12 +27,12 @@
 </head>
 <body data-lf-fab="off">
 <main class="stage" id="stage">
-  <div id="load" class="state">포스터를 불러오고 있어요…</div>
+  <div id="load" class="state">전단지를 불러오고 있어요…</div>
   <div id="err" class="state" style="display:none"></div>
   <div id="view" style="display:none">
     <div class="mine" id="mine" style="display:none">
-      <div class="t" id="mineT">내가 만든 포스터예요</div>
-      <div class="row2"><a class="btn sub" id="editBtn" href="#">포스터 수정</a><button class="btn sub" type="button" onclick="qrDown()">QR 내려받기</button></div>
+      <div class="t" id="mineT">내가 만든 전단지예요</div>
+      <div class="row2"><a class="btn sub" id="editBtn" href="#">전단지 수정</a><button class="btn sub" type="button" onclick="qrDown()">QR 내려받기</button></div>
     </div>
     <div id="posterBox"></div>
     <div class="note soft" id="pastNote" style="display:none;margin-top:12px">이 행사는 지났어요. 함께해 주셔서 고마워요.</div>
@@ -49,7 +49,7 @@
       <div class="row2"><button class="btn sub" type="button" onclick="closeSheet()">취소</button><button class="btn main" type="button" id="outGo"></button></div>
     </div>
     <div id="sheetRep" style="display:none">
-      <h3>이 포스터를 신고해요</h3>
+      <h3>이 전단지를 신고해요</h3>
       <p>어떤 점이 문제인지 적어 주시면 사랑흐름이 확인해요.</p>
       <textarea id="repWhy" maxlength="200" placeholder="예: 다른 사람의 사진을 허락 없이 썼어요"></textarea>
       <div class="row2"><button class="btn sub" type="button" onclick="closeSheet()">취소</button><button class="btn main" type="button" onclick="sendRep()">신고</button></div>
@@ -71,12 +71,12 @@ function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 function myKey(p){try{var o=JSON.parse(localStorage.getItem('lfPosterKeys')||'{}');return (o[p]&&o[p].k)||'';}catch(x){return '';}}
 
 function state(code){
-  var M={none:['포스터를 찾지 못했어요','주소를 한 번 더 확인해 주세요.'],hidden:['지금은 볼 수 없는 포스터예요','신고가 들어와 사랑흐름이 확인하고 있어요.'],
-    expired:['보관 기간이 지난 포스터예요','보관 기간이 지나 내용을 볼 수 없어요.'],
-    bad:['포스터 보기를 준비하고 있어요','잠시 뒤 다시 열어 주세요.'],err:['포스터를 불러오지 못했어요','인터넷 연결을 확인한 뒤 다시 열어 주세요.']};
+  var M={none:['전단지를 찾지 못했어요','주소를 한 번 더 확인해 주세요.'],hidden:['지금은 볼 수 없는 전단지예요','신고가 들어와 사랑흐름이 확인하고 있어요.'],
+    expired:['보관 기간이 지난 전단지예요','보관 기간이 지나 내용을 볼 수 없어요.'],
+    bad:['전단지 보기를 준비하고 있어요','잠시 뒤 다시 열어 주세요.'],err:['전단지를 불러오지 못했어요','인터넷 연결을 확인한 뒤 다시 열어 주세요.']};
   var m=M[code]||M.err;
   $('load').style.display='none'; var x=$('err'); x.style.display='block';
-  x.innerHTML='<b>'+m[0]+'</b>'+m[1]+'<div style="margin-top:22px"><a class="btn sub" href="/poster/make.html">포스터 만들기</a></div>';
+  x.innerHTML='<b>'+m[0]+'</b>'+m[1]+'<div style="margin-top:22px"><a class="btn sub" href="/poster/make.html">전단지 만들기</a></div>';
 }
 
 function paint(){
@@ -96,10 +96,10 @@ function paint(){
   $('acts').innerHTML=a;
   var l='';
   if(p.home){ l+='<button class="go" type="button" onclick="goOut(\'home\')"><span>홈페이지 보기<small>'+e(hostOf(p.home))+'</small></span><span class="ar">›</span></button>'; }
-  l+='<a class="go" href="/poster/make.html"><span>포스터 만들기<small>가입 없이 5분이면 만들어요</small></span><span class="ar">›</span></a>';
+  l+='<a class="go" href="/poster/make.html"><span>전단지 만들기<small>가입 없이 5분이면 만들어요</small></span><span class="ar">›</span></a>';
   $('links').innerHTML=l;
-  if(mine){ $('mine').style.display='block'; $('mineT').textContent='내가 만든 포스터예요 · 열어 본 횟수 '+(DATA.opens||0)+'번'; $('editBtn').href='/poster/make.html?p='+PID; }
-  document.title=(p.title||'디지털 포스터')+' · 사랑흐름';
+  if(mine){ $('mine').style.display='block'; $('mineT').textContent='내가 만든 전단지예요 · 열어 본 횟수 '+(DATA.opens||0)+'번'; $('editBtn').href='/poster/make.html?p='+PID; }
+  document.title=(p.title||'디지털 전단지')+' · 사랑흐름';
 }
 function hostOf(u){var m=/^https?:\/\/([^\/?#]+)/i.exec(u||'');return m?m[1].replace(/^www\./,''):'';}
 
@@ -107,9 +107,9 @@ function hostOf(u){var m=/^https?:\/\/([^\/?#]+)/i.exec(u||'');return m?m[1].rep
 var OUT=null;
 function goOut(which){
   var p=DATA.poster, url='', t='', d='';
-  if(which==='map'){ var q=p.addr||p.place; url='https://map.naver.com/p/search/'+encodeURIComponent(q); t='네이버 지도에서 열어요'; d='「'+q+'」 위치를 지도에서 보여 드려요. 지도는 새 창으로 열리고, 이 포스터는 그대로 남아 있어요.'; }
-  if(which==='apply'){ url=p.applyUrl; t='신청 페이지로 이동해요'; d='만든 분이 연결해 둔 신청 페이지('+hostOf(url)+')가 새 창으로 열려요. 이 포스터는 그대로 남아 있어요.'; }
-  if(which==='home'){ url=p.home; t='홈페이지로 이동해요'; d=hostOf(url)+' 페이지가 새 창으로 열려요. 이 포스터는 그대로 남아 있어요.'; }
+  if(which==='map'){ var q=p.addr||p.place; url='https://map.naver.com/p/search/'+encodeURIComponent(q); t='네이버 지도에서 열어요'; d='「'+q+'」 위치를 지도에서 보여 드려요. 지도는 새 창으로 열리고, 이 전단지는 그대로 남아 있어요.'; }
+  if(which==='apply'){ url=p.applyUrl; t='신청 페이지로 이동해요'; d='만든 분이 연결해 둔 신청 페이지('+hostOf(url)+')가 새 창으로 열려요. 이 전단지는 그대로 남아 있어요.'; }
+  if(which==='home'){ url=p.home; t='홈페이지로 이동해요'; d=hostOf(url)+' 페이지가 새 창으로 열려요. 이 전단지는 그대로 남아 있어요.'; }
   OUT=url; $('outT').textContent=t; $('outP').textContent=d; $('outGo').textContent=which==='map'?'지도 열기':which==='apply'?'신청 페이지 열기':'홈페이지 열기';
   $('sheetOut').style.display='block'; $('sheetRep').style.display='none'; $('sheetBg').classList.add('on');
 }
@@ -127,13 +127,13 @@ function copyLink(){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL0).then(ok,fail);return;} }catch(x){}
   try{var a=document.createElement('textarea');a.value=URL0;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():fail();}catch(x){fail();}
 }
-function shareIt(){ var d={title:(DATA&&DATA.poster.title||'디지털 포스터')+' · 사랑흐름',url:URL0}; if(navigator.share){navigator.share(d).catch(function(){});}else{copyLink();} }
+function shareIt(){ var d={title:(DATA&&DATA.poster.title||'디지털 전단지')+' · 사랑흐름',url:URL0}; if(navigator.share){navigator.share(d).catch(function(){});}else{copyLink();} }
 function qrDown(){
   try{ var q=qrcode(0,'M'); q.addData(URL0); q.make();
     var n=q.getModuleCount(), cell=12, pad=4*cell, c=document.createElement('canvas'); c.width=c.height=n*cell+pad*2;
     var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.fillStyle='#000';
     for(var r=0;r<n;r++){for(var k=0;k<n;k++){ if(q.isDark(r,k)){ x.fillRect(pad+k*cell,pad+r*cell,cell,cell); } }}
-    var a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='사랑흐름_포스터_QR_'+PID+'.png'; document.body.appendChild(a); a.click(); a.remove();
+    var a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='사랑흐름_전단지_QR_'+PID+'.png'; document.body.appendChild(a); a.click(); a.remove();
     toast('QR 그림을 내려받았어요');
   }catch(x){ toast('QR을 내려받지 못했어요'); }
 }

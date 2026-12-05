@@ -164,7 +164,7 @@
       big = '<div class="pd"><span class="d">' + L.dShort(p.date) + (p.dateEnd ? '<i>~' + L.dShort(p.dateEnd) + '</i>' : '') + '</span>'
         + '<span class="w"><b>' + (wd2 ? wd.charAt(0) + ' ~ ' + wd2.charAt(0) : wd) + '</b>' + e(p.time || '') + '</span></div>';
     }
-    return '<section class="poster t-' + e(K.k) + (art ? '' : ' no-art') + '" aria-label="포스터">'
+    return '<section class="poster t-' + e(K.k) + (art ? '' : ' no-art') + '" aria-label="전단지">'
       + '<div class="pframe"></div><div class="ribbon" aria-hidden="true">지난 행사</div>' + art
       + '<div class="pb">'
       + '<div class="pe">' + K.ic + ' ' + e(K.t) + (p.host ? ' · ' + e(p.host) : '') + '</div>'
@@ -174,8 +174,8 @@
       + (more.length ? '<div class="pm"><div class="pm-t">' + e(K.more) + '</div>' + more.map(function (x) { return '<span>' + e(x) + '</span>'; }).join('') + '</div>' : '')
       + (rows ? '<div class="pi">' + rows + '</div>' : '')
       + '<div class="pq">' + (o.qr ? '<div class="qr">' + o.qr + '</div>' : '')
-      + '<div class="qt"><b>' + e(p.host || '사랑흐름 디지털 포스터') + '</b><span>' + (o.qr ? 'QR을 스캔하면 이 포스터가 열려요' : '만들기를 마치면 이 자리에 QR이 들어가요') + '</span></div></div>'
-      + '<div class="pmark"><img src="/logo-96.png" alt="">사랑흐름 디지털 포스터' + (o.sample ? ' · 미리보기' : '') + '</div>'
+      + '<div class="qt"><b>' + e(p.host || '사랑흐름 디지털 전단지') + '</b><span>' + (o.qr ? 'QR을 스캔하면 이 전단지가 열려요' : '만들기를 마치면 이 자리에 QR이 들어가요') + '</span></div></div>'
+      + '<div class="pmark"><img src="/logo-96.png" alt="">사랑흐름 디지털 전단지' + (o.sample ? ' · 미리보기' : '') + '</div>'
       + '</div></section>';
   };
   w.LFPoster.qr = function (url, cell) {
