@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.1 · 261204 · 단추가 있던 카드는 첫 화면 「사업장 홍보 · 네」 + 가게 정보로 채움 */
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.2 · 261205 · [대표 12/5 10:30] ?edit=번호&pay=1 = 결제만 남은 카드 → 마지막 화면으로 바로(처음부터 다시 넘기지 않음). [무손] 그 밖 v1.1 전부.
+/* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1.1 · 261204 · 단추가 있던 카드는 첫 화면 「사업장 홍보 · 네」 + 가게 정보로 채움 */
 /* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1 · 261203 · [대표 13시 58분 · 13시 59분 「고쳐 쓰기 · 이어 쓰기 · 공통 부품으로」] 이미 만든 카드 고쳐 쓰기.
    주소 /card/make.html?edit=카드번호 · 이 기기의 고침열쇠(lfCardKeys)로 서버에서 카드(a=get · pv=1)와 사진 · 목소리 · 얼굴 · 사업장 사진(a=media)을 받아
    만들기 화면을 그 카드 내용으로 채움(그림 · 봉투 꾸러미 · 받는 분 · 인사말 · 보내는 분 · 날짜 · 단추 · 손글씨 셋 · 사진).
@@ -63,11 +64,12 @@
         draftApply(o);
         try { paintV(); } catch (e) { }
         SENT = [{ nm: o.all, to: to, c: C, k: K, url: LF + '/card/?c=' + C }];
-        try { var sb = $('sendBtn'); if (sb) { sb.textContent = '💌 고친 카드 저장하기 (주소 그대로)'; } } catch (e) { }
-        try { if (window.LFWiz) { LFWiz.go(0); } } catch (e) { }
-        try { var sb2 = $('sendBtn'); if (sb2 && window.MutationObserver) { new MutationObserver(function () { if (/카드 만들기/.test(sb2.textContent)) { sb2.textContent = '💌 고친 카드 저장하기 (주소 그대로)'; } }).observe(sb2, { childList: true, characterData: true, subtree: true }); } } catch (e) { }
-        try { history.replaceState(null, '', '/card/make.html?edit=' + encodeURIComponent(C)); } catch (e) { }
-        toast('카드를 불러왔어요. 고칠 곳만 고치고 끝까지 넘겨 저장하세요');
+        try { var sb = $('sendBtn'); if (sb) { sb.textContent = (/[?&]pay=1/.test(location.search) ? '💳 결제하고 보내기' : '💌 고친 카드 저장하기 (주소 그대로)'); } } catch (e) { }
+        var PAY1 = /[?&]pay=1/.test(location.search);   /* v1.2 결제만 남은 카드(대표 12/5) — 처음부터 다시 넘기지 않고 마지막 「다 됐어요」 화면으로 */
+        try { if (window.LFWiz) { if (PAY1 && LFWiz.end) { LFWiz.end(); } else { LFWiz.go(0); } } } catch (e) { }
+        try { var sb2 = $('sendBtn'); if (sb2 && window.MutationObserver) { new MutationObserver(function () { if (/카드 만들기/.test(sb2.textContent)) { sb2.textContent = (/[?&]pay=1/.test(location.search) ? '💳 결제하고 보내기' : '💌 고친 카드 저장하기 (주소 그대로)'); } }).observe(sb2, { childList: true, characterData: true, subtree: true }); } } catch (e) { }
+        try { history.replaceState(null, '', '/card/make.html?edit=' + encodeURIComponent(C) + (PAY1 ? '&pay=1' : '')); } catch (e) { }
+        toast(PAY1 ? '만들어 둔 카드예요. 아래 단추를 누르면 결제로 넘어가요' : '카드를 불러왔어요. 고칠 곳만 고치고 끝까지 넘겨 저장하세요');
       });
     }, function () { fail('카드를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'); });
   }, 500);

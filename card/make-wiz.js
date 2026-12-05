@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v3.0.3 · 261204 · [대표 17:59] 사진 화면에 들어올 때마다 넣어 둔 사진을 다시 그림 · 넣어 둔 사진이 있으면 「✓ 넣어 둔 사진이 있어요 · 그대로 다음 · 바꾸기 · 빼기」 / v3.0.2 · [대표 17:49 「입력 창이 좁아」] 글 쓰는 동안(html.lfx-typing) 단계 머리 · 「이전 · 다음」 붙박이를 풀고 설명 · 진행 막대 숨김 / v3.0.1 · [대표 15:33 · 549] 첫 화면 제목 「사업장 · 단체 홍보도 같이 하실 건가요?」 · biz.js v0.2(조회) / v3.0 · [대표 12월 4일 9시 37분 ~ 10시 21분 · 소통 544] 첫 화면 「사업장 홍보도 같이?」(lf/biz.js) · 사진 · 단추를 앞으로(아니요면 건너뜀) · 명함 번호 화면 걷음(불러오기는 첫 화면으로) · 마지막 확인 화면 항목마다 ✏️ 수정(고친 뒤 「다음」=확인 화면) · 「↶ 한 획 지우기」 · 쓰거나 넣으면 「다음」 · [무손] 그 밖 v2.9.1 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v3.0.4 · 261205 · [대표 12/5 10:30 결제 화면에 「만들던 카드가 있어요」] 카드가 저장되고 결제만 남으면 LFWiz.wait(코드) → 돌아오면 「결제 전인 카드가 있어요 · 결제하고 보내기(고쳐 쓰기 주소 · 여러 장이면 내가 만든 카드) · 새 카드 만들기」 · 같은 카드 두 번 만들기 막음 / v3.0.3 · 261204 · [대표 17:59] 사진 화면에 들어올 때마다 넣어 둔 사진을 다시 그림 · 넣어 둔 사진이 있으면 「✓ 넣어 둔 사진이 있어요 · 그대로 다음 · 바꾸기 · 빼기」 / v3.0.2 · [대표 17:49 「입력 창이 좁아」] 글 쓰는 동안(html.lfx-typing) 단계 머리 · 「이전 · 다음」 붙박이를 풀고 설명 · 진행 막대 숨김 / v3.0.1 · [대표 15:33 · 549] 첫 화면 제목 「사업장 · 단체 홍보도 같이 하실 건가요?」 · biz.js v0.2(조회) / v3.0 · [대표 12월 4일 9시 37분 ~ 10시 21분 · 소통 544] 첫 화면 「사업장 홍보도 같이?」(lf/biz.js) · 사진 · 단추를 앞으로(아니요면 건너뜀) · 명함 번호 화면 걷음(불러오기는 첫 화면으로) · 마지막 확인 화면 항목마다 ✏️ 수정(고친 뒤 「다음」=확인 화면) · 「↶ 한 획 지우기」 · 쓰거나 넣으면 「다음」 · [무손] 그 밖 v2.9.1 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9.1 · 261204 · ★고장 고침: 「목소리를 담아요」에 녹음 단추가 안 보이던 것(.wz-on .step .go 를 모두 숨기는 규칙이 「🎙️ 녹음 또는 파일」 · 「다시 쓰기」까지 숨김) · [무손] 그 밖 v2.9 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9 · 261203 · [대표 19시 19분 「텍스트를 중간에 수시로 고칠 자리」] 인사말 고르는 화면에도 글칸(.paper)을 함께 · 갈래 단추 여러 줄로 접힘 없이 · [무손] 그 밖 v2.8 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
@@ -375,14 +375,17 @@
     clearTimeout(SV); SV = setTimeout(function () {
       if (typeof idb !== 'function') { return; }
       try { if (window.cur === 4) { saveHW(); } } catch (e) { }
-      var o = { v: 1, at: Date.now(), w: W, ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: $('allName').value };
+      var o = { v: 1, at: Date.now(), w: W, wait: WAIT, ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: $('allName').value };
       idb(function (db) { if (!db) { return; } try { var t = db.transaction('d', 'readwrite'); t.objectStore('d').put(JSON.parse(JSON.stringify(o)), 'resume'); } catch (e) { } });
     }, 400);
   }
+  var WAIT = null;   /* v3.0.4 카드가 서버에 저장되고 결제만 남은 때 {c:[코드], to} — 돌아오면 「만들던 카드」 대신 「결제 전인 카드」(대표 12/5 10:30) */
   window.addEventListener('pagehide', function () { save(); });
   function clearResume() { if (typeof idb !== 'function') { return; } idb(function (db) { if (!db) { return; } try { db.transaction('d', 'readwrite').objectStore('d').delete('resume'); } catch (e) { } }); }
   if ($('allDone')) { $('allDone').addEventListener('click', clearResume); }
-  window.LFWiz = { clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
+  function waitPay(list, to) { WAIT = list && list.length ? { c: list, to: to || '' } : null; save(); }
+  function toEnd() { try { goIn(2); goIn(3); goIn(4); goIn(5); } catch (e) { } W = N - 1; apply(); }   /* v3.0.4 결제만 남은 카드 → 마지막 「다 됐어요」 화면으로 */
+  window.LFWiz = { end: toEnd, wait: waitPay, clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
   function start() { drawArts(); apply(); }
   var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId|cpay=|edit=/.test(location.search);
   if (busy || typeof idb !== 'function') { start(); return; }
@@ -393,6 +396,15 @@
       q.onsuccess = function () {
         var o = q.result;
         if (!o || !o.ST || Date.now() - (o.at || 0) > 14 * 864e5 || !o.w) { start(); return; }
+        if (o.wait && o.wait.c && o.wait.c.length) {   /* v3.0.4 결제만 남은 카드 — 다시 만들면 같은 카드가 두 장 생기므로 그 카드로 */
+          var bw = document.createElement('div'); bw.className = 'wzres';
+          var one = o.wait.c.length === 1, go = one ? '/card/make.html?edit=' + encodeURIComponent(o.wait.c[0]) + '&pay=1' : '/card/mine.html';
+          bw.innerHTML = '<div class="bx"><h3>결제 전인 카드가 있어요</h3><p>' + (o.wait.to ? '「' + esc(o.wait.to) + '」 ' : '') + '카드를 다 만들어 두셨어요.<br>결제만 하면 바로 보낼 수 있어요.</p><button type="button" class="a">💳 결제하고 보내기</button><button type="button" class="b">새 카드 만들기</button><p style="margin:10px 0 0;font-size:12.5px">만든 카드는 「내가 만든 카드」에도 그대로 있어요.</p></div>';
+          document.body.appendChild(bw);
+          bw.querySelector('.a').onclick = function () { location.href = go; };
+          bw.querySelector('.b').onclick = function () { bw.parentNode.removeChild(bw); clearResume(); start(); };
+          return;
+        }
         var bx = document.createElement('div'); bx.className = 'wzres';
         bx.innerHTML = '<div class="bx"><h3>만들던 카드가 있어요</h3><p>' + (o.w + 1) + '번째 화면 「' + esc(WZ[Math.min(o.w, N - 1)].t) + '」까지 만들어 두셨어요.<br>이어서 만들까요?</p><button type="button" class="a">이어서 만들기</button><button type="button" class="b">처음부터 새로 만들기</button></div>';
         document.body.appendChild(bx);
