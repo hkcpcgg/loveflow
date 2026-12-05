@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- ★ hq/promo.html · v0.1 · 261205 · [총괄 · 대표 12월 5일 14시 15분 「공통 틀 · 한 개의 폼 · 페이스북 · 블로그 · 밴드」 · 계획 261205_1430 5장] 본부 「📣 홍보 꾸러미」(내부용 · 검색 안 됨)
+     상품 고르기 › 채널 고르기 › 그림 내려받기 · 글 복사 · 들어온 길이 붙은 링크. 양식은 lf/promo.js · 이름 · 아이콘은 상품 원장 lf/products.js.
+     휴대폰에서 바로 열어 써도 됨(그림은 길게 눌러 저장). -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>📣 홍보 꾸러미 · 사랑흐름 본부</title>
+<style>
+body{margin:0;background:#F6F2EA;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#2E3A46}
+.w{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:21px;margin:4px 0 2px;color:#1E2A3A}.sb{font-size:13.5px;color:#667085;margin:0 0 12px;line-height:1.6}
+h2{font-size:16px;color:#1E4A76;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.chip{border:1px solid #DCCFBD;background:#fff;border-radius:999px;padding:9px 13px;font-size:14px;font-weight:700;color:#3d4652;min-height:40px}
+.chip.on{background:#1E4A76;border-color:#1E4A76;color:#fff}.chip.off{opacity:.55}
+.chip small{font-weight:600;font-size:11.5px;margin-left:4px}
+.c{background:#fff;border:1px solid #E6DDCF;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.pic{background:#fff;border:1px solid #E6DDCF;border-radius:12px;padding:8px;text-align:center}
+.pic img,.pic video{width:100%;max-height:300px;object-fit:contain;border-radius:8px;background:#f3eee6}
+.pic b{display:block;font-size:13.5px;margin:6px 0 2px}.pic span{display:block;font-size:12px;color:#7d6f60;margin-bottom:6px}
+.btn{display:inline-block;border:0;border-radius:10px;background:#C8202F;color:#fff;font-weight:800;font-size:14px;padding:10px 14px;text-decoration:none;min-height:40px}
+.btn.g{background:#1E4A76}.btn.s{background:#EFE7DA;color:#3d4652}
+textarea{width:100%;box-sizing:border-box;border:1px solid #DCCFBD;border-radius:10px;padding:10px;font-size:14.5px;line-height:1.6;font-family:inherit;min-height:90px;background:#FFFCF7}
+.tx b{display:block;font-size:14px;margin:0 0 6px;color:#1E2A3A}.row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.lk{font-size:13.5px;word-break:break-all;color:#1E4A76;font-weight:700}
+.rule{background:#FFF8E8;border:1px solid #EAD9AE;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.7}
+.ok{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1E2A3A;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;display:none}
+</style></head><body><div class="w" id="w">불러오는 중…</div><div class="ok" id="ok">복사했어요</div>
+<script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=4"></script><script src="/lf/promo.js?v=1"></script>
+<script>(function(){
+var P=window.LFProd,M=window.LFPromo,w=document.getElementById('w');
+if(!P||!M){w.textContent='양식을 못 불렀어요';return;}
+function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var q=new URLSearchParams(location.search),S={k:q.get('k')||'mcard',ch:q.get('ch')||'fb'},TX=[];
+function toast(){var o=document.getElementById('ok');o.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){o.style.display='none'},1400)}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(toast,function(){fb(t)})}else{fb(t)}}
+function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast()}catch(x){}document.body.removeChild(a)}
+function paint(){
+  var f=M.get(S.k),x=P.find?P.find(S.k):null;
+  var h='<h1>📣 홍보 꾸러미</h1><p class="sb">상품 고르기 › 채널 고르기 › 그림 내려받기 · 글 복사 · 링크 복사. 글 · 그림 틀은 일곱 상품이 같고 칸만 바뀌어요. 값 · 할인은 넣지 않아요.</p>';
+  h+='<h2>① 상품</h2><div class="chips">'+P.all.map(function(p){var has=!!M.get(p.k);return '<button type="button" class="chip'+(p.k===S.k?' on':'')+(has?'':' off')+'" data-k="'+e(p.k)+'">'+P.ic(p)+' '+e(p.n)+(has?'':'<small>준비 중</small>')+'</button>'}).join('')+'</div>';
+  if(!f){w.innerHTML=h+'<div class="c">이 상품의 홍보 양식은 준비 중이에요. 담당 방이 양식 칸(한 줄 · 강점 셋 · 완성 장면 · ①②③)을 채우면 같은 틀로 나와요.</div>';bind();return;}
+  h+='<div class="c"><b>'+e(f.one)+'</b><br><span style="font-size:13px;color:#667085">'+e(f.sub)+' · 시기 '+e(f.when)+' · '+e(f.ok)+'</span></div>';
+  h+='<h2>② 어디에 올리나요</h2><div class="chips">'+M.ch.map(function(c){return '<button type="button" class="chip'+(c.k===S.ch?' on':'')+'" data-ch="'+c.k+'">'+e(c.n)+'</button>'}).join('')+'</div>';
+  var ch=null;for(var i=0;i<M.ch.length;i++){if(M.ch[i].k===S.ch)ch=M.ch[i];}if(!ch){ch=M.ch[0];S.ch=ch.k;}
+  if(ch.pics.length){h+='<h2>③ 그림</h2><div class="pics">'+ch.pics.map(function(k){var g=f.pics[k];if(!g)return '';var src=g.f+'?v=1';
+    return '<div class="pic">'+(g.video?'<video src="'+src+'" muted loop playsinline autoplay></video>':'<img src="'+src+'" alt="'+e(g.n)+'" loading="lazy">')+'<b>'+e(g.n)+'</b><span>'+e(g.use)+'</span><a class="btn g" href="'+src+'" download>내려받기</a></div>'}).join('')+'</div>';
+    h+='<p class="sb" style="margin-top:6px">휴대폰에서는 그림을 길게 눌러 「사진에 저장」해도 돼요.</p>';}
+  TX=M.text(f,ch.k);
+  h+='<h2>'+(ch.pics.length?'④':'③')+' 글</h2>'+TX.map(function(t,i){return '<div class="c tx"><b>'+e(t.t)+'</b><textarea data-i="'+i+'" rows="'+Math.min(16,Math.max(3,t.x.split('\n').length+1))+'">'+e(t.x)+'</textarea><div class="row"><button type="button" class="btn" data-cp="'+i+'">복사</button></div></div>'}).join('');
+  var L=M.link(f,ch.k);
+  h+='<h2>링크 (들어온 길 표시)</h2><div class="c"><span class="lk">'+e(L)+'</span><div class="row"><button type="button" class="btn s" data-cl="1">링크만 복사</button><a class="btn s" href="'+e(L)+'" target="_blank" rel="noopener">열어 보기</a></div></div>';
+  if(ch.k==='kprof'){h+='<div class="rule"><b>카톡 프로필 넣는 차례</b><br>① 카톡 › 친구 탭 › 내 프로필 › 「멀티프로필」 ＋ › 이름 「사랑흐름 황규찬」<br>② 프로필 사진: 로고(또는 얼굴 사진) · 배경: 「봉투 열리는 15초 영상」 — 배경 고르기에서 동영상 선택<br>③ 상태 메시지: 위 글 복사해 붙여 넣기<br>④ 「꾸미기」에 링크 칸이 있으면 위 링크 · 없으면 총괄 창에 「링크 칸 없음」 한마디<br>⑤ 보여 줄 친구: 고객 · 사업 관계 친구 고르기</div>';}
+  if(ch.k==='fbpage'){h+='<div class="rule"><b>페이스북 페이지 만드는 차례</b><br>① 페이스북 › ☰ › 페이지 › 새 페이지 만들기 ② 이름 · 소개 한 줄 붙여 넣기 · 카테고리는 「인터넷 회사」 또는 「광고 · 마케팅」 ③ 프로필 사진 = 로고 720 · 표지 = 1640×624 ④ 웹사이트 칸 붙여 넣기 ⑤ 첫 글 ⑥ 만든 페이지 주소를 총괄 창에 붙여 주세요</div>';}
+  h+='<h2>맨 끝 제안 (함께 쓰면 좋아요)</h2><div class="c" style="font-size:13.5px">'+e(f.pair.n)+' — '+e(f.pair.t)+'</div>';
+  h+='<p class="sb">양식 v'+e(f.ver)+' · 홍보 꾸러미 v'+e(M.ver)+' · 상품 원장 v'+e(P.ver)+' · 그림 · 영상은 우리 실제 화면(다복 견본)</p>';
+  w.innerHTML=h;bind();
+}
+function bind(){
+  [].forEach.call(w.querySelectorAll('[data-k]'),function(b){b.onclick=function(){S.k=b.getAttribute('data-k');paint()}});
+  [].forEach.call(w.querySelectorAll('[data-ch]'),function(b){b.onclick=function(){S.ch=b.getAttribute('data-ch');paint()}});
+  [].forEach.call(w.querySelectorAll('[data-cp]'),function(b){b.onclick=function(){var t=w.querySelector('textarea[data-i="'+b.getAttribute('data-cp')+'"]');copy(t?t.value:'')}});
+  [].forEach.call(w.querySelectorAll('[data-cl]'),function(b){b.onclick=function(){var s=w.querySelector('.lk');copy(s?s.textContent:'')}});
+}
+paint();
+})();</script></body></html>
