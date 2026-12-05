@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 서비스 띠 (lf/svc-strip.js)
+ * v1.3 · 2026-12-05 14:45 · 상품 공사(대장에 누가 올림) · 대표님 14시 36분 「펼치기 너무 커 · 아래 아이콘 중 겹치는 것을 펼쳐 보기로 대체 · 하단 깔끔하게」 → 아래 길목 띠가 있는 화면은 이 띠를 숨김 · 길목 띠 「일곱 서비스」 칸 이름 → 「펼쳐 보기」(products.js)
  * v1.2 · 2026-12-03 14:55 · 총괄 · 대표님 14시 25분 「일곱 아이템에서 수정이 일어나면 모든 링크에 반영 · 독립된 창으로 넘어가 낭떠러지」
  *   ① 일곱 상품 칸을 상품 원장(lf/products.js · 아이콘 lf/icons.js)에서 읽음 — 이름 · 아이콘 · 주소를 여기 따로 적지 않음(아래 BIZ 는 원장을 못 불렀을 때만)
  *   ② 새 창(_blank) 걷음 — 같은 창으로 감(뒤로 가기 · 위 로고로 돌아옴)
@@ -90,13 +91,16 @@
     if(b.length) BIZ=b; }
   var LFO='https://www.loveflow.ai.kr';
   function need(src,ok,cb){ if(ok()) return cb(); var sc=document.createElement('script'); sc.src=LFO+src; sc.onload=cb; sc.onerror=cb; document.head.appendChild(sc); }
-  function run0(){ if(!document.querySelector('[data-lf-svc]')) return; need('/lf/icons.js?v=2',function(){return !!window.LFIcon},function(){ need('/lf/products.js?v=4',function(){return !!window.LFProd},function(){ fromLedger(); run(); }); }); }
+  function run0(){ if(!document.querySelector('[data-lf-svc]')) return; need('/lf/icons.js?v=2',function(){return !!window.LFIcon},function(){ need('/lf/products.js?v=5',function(){return !!window.LFProd},function(){ fromLedger(); run(); }); }); }
+  function hasDock(){ return !!document.querySelector('.lfx-tab') || !!document.querySelector('script[src*="lf/frame.js"]'); }
   function run(){
+    /* v1.3 대표 12/5 14:36 「펼치기 띠가 너무 커 · 아래 아이콘 다섯과 겹침 · 하단 치렁치렁」 → 아래 길목 띠(frame)가 있는 화면은 띠를 그리지 않음(같은 것 = 아래 「펼쳐 보기」 칸) · 길목 띠 없는 화면은 그대로 */
+    if(hasDock()){ var ls=document.querySelectorAll('[data-lf-svc]'); for(var j=0;j<ls.length;j++){ ls[j].style.display='none'; } return; }
     if(!document.getElementById('lfsv-css')){var st=document.createElement('style');st.id='lfsv-css';st.textContent=css;document.head.appendChild(st)}
     var list=document.querySelectorAll('[data-lf-svc]');
     for(var i=0;i<list.length;i++){if(!list[i].__lf){list[i].__lf=1;build(list[i])}}
   }
   /* v1.1 ② 한 페이지 안에서 화면이 바뀌는 곳(앱)은 새 화면을 그린 뒤 window.LFSvc.paint() 한 번 · 새로 생긴 자리만 그림 */
-  window.LFSvc={paint:run,ver:'1.2'};
+  window.LFSvc={paint:run,ver:'1.3'};
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run0)}else{run0()}
 })();

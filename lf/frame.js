@@ -343,7 +343,7 @@ window.LFKakaoOut = function (u, auto) {
   /* ★v43 상품 원장 — 일곱 서비스 칸(원장을 아직 못 불렀으면 빈 칸 · 불러지면 ☰ 를 열 때마다 그 표로) */
   function ledgerLoad() { if (window.LFProd && window.LFProd.dock) { dockPaint(); return; } var O = 'https://www.loveflow.ai.kr';
     function need(src, ok, n) { if (ok()) return n(); var sc = document.createElement('script'); sc.src = O + src; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); }
-    need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=4', function () { return !!(window.LFProd && window.LFProd.dock); }, function () { dockPaint(); }); }); }
+    need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=5', function () { return !!(window.LFProd && window.LFProd.dock); }, function () { dockPaint(); }); }); }
   function prodMenu() { var P = window.LFProd; if (!P) return '';
     var h = '<div class="lfx-grp">사랑흐름 일곱 서비스</div><div class="lfx-two">';
     P.all.forEach(function (x) { var u = P.go(x); var now = P.svcOf(location.href) === x;
