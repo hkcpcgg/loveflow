@@ -1,5 +1,7 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.3 · 2026-12-05 · 상품 공사 · 소통 567 · 572번(AI 협업 부탁 · 총괄 배정)
+ * ★ 현재 버전 ▶ lf/biz.js · v0.4 · 2026-12-06 · 총괄 · 소통 612 · 대표님 18시 18분 · 19시 49분 「명함 사진 찍어 정보 입력 · 부속 갖다 쓰고 여기서」
+ *   v0.4: 조회 칸 맨 위 [📷 명함 사진 찍기 · 명함 사진 한 장이면 기본 정보 입력 끝 · 확인만 눌러 주세요] › 우리 이야기 card/parts.js v2 ⑥ UriParts.scan(동의 · 찍기 · 읽기 · 고치기 · 확인) › 상호 · 대표자 · 전화 · 주소 칸에 채움(그 밖 v0.3 그대로)
+ *   (이전) lf/biz.js · v0.3 · 2026-12-05 · 상품 공사 · 소통 567 · 572번(AI 협업 부탁 · 총괄 배정)
  *   v0.3: mount 칸 둘 — ask:false = 「네 · 아니요」 질문 없이 on:true 로 조회 칸부터 · fields:false = 아래 여섯 칸 · 기억 줄 안 그림(조회 칸만 · 결과는 onChange(on, info)) · fields:['name','tel',…] = 그 칸만 · 둘 다 빠지면 v0.2 그대로
  *   (이전) lf/biz.js · v0.2 · 2026-12-04 · 상품 공사(④카드) · 소통 544 · 549 · 550 · 553번
  *   v0.2: 대표님 15시 33분 「내 디지털 · 모바일 상품 만든 게 있나 묻고 조회하기 단추」 → 「사랑흐름에서 만든 디지털 상품이 있으세요?」 + [🔎 내 디지털 상품 조회하기]
@@ -85,6 +87,7 @@
       + '.lfb .lfb-lk .r2{display:flex;gap:8px;margin-top:10px}.lfb .lfb-lk .r2 button{flex:1;border:0;border-radius:12px;padding:12px;font:800 15px inherit;cursor:pointer}.lfb .lfb-lk .r2 .y{background:#1E4A76;color:#fff}.lfb .lfb-lk .r2 .n{background:#E4E7EB;color:#3A4450}'
       + '.lfb .lfb-lk .it{display:block;width:100%;text-align:left;border:1.5px solid #D9D2C5;background:#fff;border-radius:12px;padding:12px;margin-top:8px;font:700 15px inherit;cursor:pointer}.lfb .lfb-lk .it.on{border-color:#1E4A76;box-shadow:0 0 0 3px rgba(30,74,118,.15)}'
       + '.lfb .lfb-lk .ms{margin-top:10px;font-size:14px;line-height:1.55;color:#8A2A1F}.lfb .lfb-lk .ok{color:#1F6B33;font-weight:800}'
+      + '.lfb .lfb-lk .sc{display:block;width:100%;border:0;border-radius:14px;padding:15px 10px;margin:0 0 12px;background:#C8202F;color:#fff;font:800 17px inherit;cursor:pointer;word-break:keep-all}.lfb .lfb-lk .sc small{display:block;font-weight:600;font-size:12.5px;opacity:.9;margin-top:3px}'
       + '.lfb .lfb-lk .sk{display:block;margin:10px auto 0;border:0;background:none;color:#6A737D;font:700 13.5px inherit;text-decoration:underline;cursor:pointer}';
     document.head.appendChild(s);
   }
@@ -126,7 +129,8 @@
       return '<b>내 것을 골라 주세요</b>' + LK.rows.map(function (r, k) { return '<button type="button" class="it' + (k === LK.sel ? ' on' : '') + '" data-i="' + k + '">' + (k === LK.sel ? '✓ ' : '') + esc(r.name) + ' · ' + esc(r.owner || '') + '<br><small style="color:#6A737D">디지털 명함 ' + esc(r.id) + '</small></button>'; }).join('')
         + (LK.sel >= 0 ? '<label style="margin-top:10px"><span>전화번호 끝 4자리를 넣어 주세요</span><input class="t4" inputmode="numeric" maxlength="4" placeholder="예) 2714"><em>명함에 적힌 전화 · 휴대폰 어느 쪽이든 돼요(본인 확인)</em></label><div class="r2"><button type="button" class="y" data-a="pick">확인</button><button type="button" class="n" data-a="b1">다시 찾기</button></div>' : '<div class="r2"><button type="button" class="n" data-a="b1">다시 찾기</button></div>') + m;
     }
-    return '<b>사랑흐름에서 만든 디지털 상품이 있으세요?</b><p>디지털 명함(모바일 명함) · 모바일 홈페이지가 있으면 상호 · 전화 · 주소 · 예약 주소를 그대로 불러올게요.</p>'
+    return '<button type="button" class="sc" data-a="scan">📷 명함 사진 찍기<small>명함 사진 한 장이면 기본 정보 입력 끝 · 확인만 눌러 주세요</small></button>'   /* ★v0.4 */
+      + '<b>사랑흐름에서 만든 디지털 상품이 있으세요?</b><p>디지털 명함(모바일 명함) · 모바일 홈페이지가 있으면 상호 · 전화 · 주소 · 예약 주소를 그대로 불러올게요.</p>'
       + '<button type="button" class="go3" data-a="open">🔎 내 디지털 상품 조회하기</button>'
       + (KAKAO ? '<button type="button" class="kk" data-a="kakao">💬 카카오 로그인으로 불러오기</button>' : '')
       + (O.ask === false && O.fields === false ? '' : '<button type="button" class="sk" data-a="skip">없어요 · 건너뛰기</button>') + m;
@@ -147,6 +151,7 @@
     [].forEach.call(w.querySelectorAll('[data-a]'), function (b) {
       b.onclick = function () {
         var a = b.getAttribute('data-a');
+        if (a === 'scan') { scanCard(); return; }   /* ★v0.4 명함 사진 · 우리 이야기 부속 UriParts.scan */
         if (a === 'open' || a === 'b1') { ST.look = 1; LK.msg = ''; relook(); return; }
         if (a === 'back' || a === 'skip') { ST.look = 0; LK.msg = ''; if (a === 'skip') { w.style.display = 'none'; var f = EL.querySelector('input[data-k]'); f && f.focus(); } else { relook(); } return; }
         if (a === 'find') {
@@ -177,6 +182,23 @@
       };
     });
   }
+  /* ★v0.4 명함 사진 찍기 — 우리 이야기 card/parts.js v2 ⑥ UriParts.scan 을 부르기만(동의 · 찍기 · 읽기 · 확인은 그 부속) */
+  function withParts(cb) {
+    if (window.UriParts && UriParts.scan) { cb(); return; }
+    var s = document.createElement('script'); s.src = 'https://uriyagi.kr/card/parts.js?v=2';
+    s.onload = function () { if (window.UriParts && UriParts.scan) { cb(); } else { LK.msg = '지금은 명함 사진 읽기를 열지 못했어요. 조회나 직접 입력으로 이어 주세요.'; relook(); } };
+    s.onerror = function () { LK.msg = '지금은 명함 사진 읽기를 열지 못했어요. 조회나 직접 입력으로 이어 주세요.'; relook(); };
+    document.head.appendChild(s);
+  }
+  function scanCard() {
+    withParts(function () {
+      UriParts.scan({ src: 'lfbiz', onDone: function (F) {
+        var i = {}; for (var k in ST.info) { i[k] = ST.info[k]; }
+        i.name = F.co || i.name || ''; i.owner = F.name || i.owner || ''; i.tel = F.tel || F.mobile || i.tel || ''; i.addr = F.addr || i.addr || '';
+        filled(i);
+      }, onSelf: function () { var f = EL.querySelector('input[data-k]'); f && f.focus(); } });
+    });
+  }
   function mount(id, o) {
     O = o || {}; EL = typeof id === 'string' ? document.getElementById(id) : id; if (!EL) { return; }
     css(); ST.on = O.ask === false ? true : ((O.on === true || O.on === false) ? O.on : null); ST.look = 0; ST.info = O.value && has(O.value) ? O.value : {};
@@ -184,5 +206,5 @@
   }
   function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.3' };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.4' };
 })();
