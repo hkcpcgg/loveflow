@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const SKIP = /^(\.git|\.github|backup|node_modules|r)(\/|$)/;   /* ★v2 261113 572 ⑤ r/방번호/ 미리보기 카드는 화면이 아님(tools/rooms.py 가 1시간마다 지음) */
-const TEST = /(^|\/)(pptest|share|home-new)\.html$|_old\.html$|_v\d+\.html$|(^|\/)lab\/|(^|\/)tools\/|gatecheck\.html$/;
+const TEST = /(^|\/)(pptest|share|home-new)\.html$|_old\.html$|_v\d+\.html$|-v\d+\.html$|(^|\/)v\d+\.html$|(^|\/)lab\/|(^|\/)tools\/|(^|\/)nori\/src\/|(^|\/)intro-demo\/|gatecheck\.html$/;   /* 261206 총괄: 놀이 시험판(nori/src) · 입구 시연 · 옛 판(-v2 · v1.html)도 시험 · 옛 */
 
 function walk(dir, out) {
   fs.readdirSync(path.join(ROOT, dir)).forEach(function (n) {
