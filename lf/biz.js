@@ -1,5 +1,9 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.4 · 2026-12-06 · 총괄 · 소통 612 · 대표님 18시 18분 · 19시 49분 「명함 사진 찍어 정보 입력 · 부속 갖다 쓰고 여기서」
+ * ★ 현재 버전 ▶ lf/biz.js · v0.5 · 2026-12-06 · 상품 공사 · 우리 이야기 부탁(20시 25분 「카카오 로그인으로 불러오기」 가 · 나)
+ *   v0.5: 카카오 길 받는 쪽만(KAKAO 는 그대로 false · 고를 창이 지어지면 켬) — ①작은 창 주소에 &back=지금 주소(# 뺌) · 작은 창이 보내는 글은 우리 이야기(https://uriyagi.kr)에서 온 것만 받음
+ *         ②카톡 안처럼 작은 창의 opener 가 끊기면 우리 이야기가 원래 주소로 돌려보내며 끝에 #lfbiz=번호.표 → 부품이 읽고 주소에서 지운 뒤 recBizPick(no · tok)으로 채움(사업장 홍보 「네」로) · 표가 안 맞으면 조회 칸에 까닭 한 줄
+ *         · 그 밖 v0.4(명함 사진 찍기 · 조회 · 끝 4자리) 전부 그대로
+ *   (이전) lf/biz.js · v0.4 · 2026-12-06 · 총괄 · 소통 612 · 대표님 18시 18분 · 19시 49분 「명함 사진 찍어 정보 입력 · 부속 갖다 쓰고 여기서」
  *   v0.4: 조회 칸 맨 위 [📷 명함 사진 찍기 · 명함 사진 한 장이면 기본 정보 입력 끝 · 확인만 눌러 주세요] › 우리 이야기 card/parts.js v2 ⑥ UriParts.scan(동의 · 찍기 · 읽기 · 고치기 · 확인) › 상호 · 대표자 · 전화 · 주소 칸에 채움(그 밖 v0.3 그대로)
  *   (이전) lf/biz.js · v0.3 · 2026-12-05 · 상품 공사 · 소통 567 · 572번(AI 협업 부탁 · 총괄 배정)
  *   v0.3: mount 칸 둘 — ask:false = 「네 · 아니요」 질문 없이 on:true 로 조회 칸부터 · fields:false = 아래 여섯 칸 · 기억 줄 안 그림(조회 칸만 · 결과는 onChange(on, info)) · fields:['name','tel',…] = 그 칸만 · 둘 다 빠지면 v0.2 그대로
@@ -42,6 +46,16 @@
     { k: 'card', n: '디지털 명함 주소', ph: '있으면 붙여 넣기 · 예) uriyagi.kr/card/C-1001', hint: '우리 이야기 디지털 명함 화면 › 공유 › 링크 복사', opt: 1 }
   ];
   var ST = { on: null, info: {}, look: 0 }, O = {}, EL = null;
+  var UY = 'https://uriyagi.kr';   /* v0.5 카카오 길 · 고를 창이 있는 곳 */
+  var RET = (function () {   /* v0.5 카톡 안 등 opener 가 끊겼을 때 우리 이야기가 돌려보내는 꼬리 #lfbiz=번호.표 */
+    try {
+      var m = /[#&]lfbiz=([^&]+)/.exec(location.hash || ''); if (!m) { return null; }
+      var v = decodeURIComponent(m[1]), i = v.indexOf('.'); if (i < 1 || i === v.length - 1) { return null; }
+      var h = location.hash.replace(/([#&])lfbiz=[^&]*&?/, '$1').replace(/[#&]$/, '');
+      history.replaceState(null, '', location.pathname + location.search + (h && h !== '#' ? h : ''));
+      return { no: v.slice(0, i), tok: v.slice(i + 1) };
+    } catch (e) { return null; }
+  })();
   function post(o, cb) {
     var done = 0, t = setTimeout(function () { if (!done) { done = 1; cb({ status: 'err' }); } }, 20000);
     fetch(SRV, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
@@ -174,9 +188,10 @@
           return;
         }
         if (a === 'kakao') {
-          var win = window.open('https://uriyagi.kr/card/my/?pick=1', 'lfbPick', 'width=420,height=720');
+          var back = location.href.split('#')[0];
+          var win = window.open(UY + '/card/my/?pick=1&back=' + encodeURIComponent(back), 'lfbPick', 'width=420,height=720');
           if (!win) { LK.msg = '창이 막혔어요. 「내 디지털 상품 조회하기」로 찾아 주세요.'; relook(); return; }
-          var on = function (e) { var d = e.data || {}; if (d.lf !== 'biz' || !d.no) { return; } window.removeEventListener('message', on); srvPick(d.no, '', d.tok, function (info, j) { if (!info) { LK.msg = why(j); relook(); return; } filled(info); }); };
+          var on = function (e) { if (e.origin !== UY) { return; } var d = e.data || {}; if (d.lf !== 'biz' || !d.no) { return; } window.removeEventListener('message', on); srvPick(d.no, '', d.tok, function (info, j) { if (!info) { LK.msg = why(j); relook(); return; } filled(info); }); };
           window.addEventListener('message', on);
         }
       };
@@ -203,8 +218,12 @@
     O = o || {}; EL = typeof id === 'string' ? document.getElementById(id) : id; if (!EL) { return; }
     css(); ST.on = O.ask === false ? true : ((O.on === true || O.on === false) ? O.on : null); ST.look = 0; ST.info = O.value && has(O.value) ? O.value : {};
     draw();
+    if (RET) {   /* v0.5 카카오 길로 돌아옴 · 한 번만 */
+      var r = RET; RET = null; ST.on = true; ST.look = 1; LK.msg = '카카오로 고르신 정보를 불러오는 중이에요…'; draw(); fire();
+      srvPick(r.no, '', r.tok, function (info, j) { if (!info) { ST.look = 1; LK.msg = why(j); draw(); return; } filled(info); });
+    }
   }
   function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.4' };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.5' };
 })();
