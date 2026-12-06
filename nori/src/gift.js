@@ -25,10 +25,10 @@ window.GIFT=(function(){
   function gMark(n){ save('nori-gday',{d:kday(),n:n}); }
   function devId(){ var dev=load('nori-dev',''); if(!dev){ dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); save('nori-dev',dev); } return dev; }
   function roomFix(){ var r=document.querySelector('.room'); if(!r) return; if(window.NORI_ROOM){ r.setAttribute('href',window.NORI_ROOM); r.style.removeProperty('display'); } else { r.style.setProperty('display','none','important'); } }
-  /* v3.12 · 가게 소개 ›(261129 대표 말씀): 사장님이 고른 우리 이야기 디지털 명함(무료 · 유료)을 잇기만 · 첫 화면 「함께하는 곳」 위 한 줄 · 명함이 없으면 안 보임 */
+  /* v3.12 · 사업장 소개 ›(261129 대표 말씀): 사장님이 고른 우리 이야기 디지털 명함(무료 · 유료)을 잇기만 · 첫 화면 「함께하는 곳」 위 한 줄 · 명함이 없으면 안 보임 */
   function cardFix(){ var f=document.querySelector('.fam'), a=document.getElementById('nCard'); if(!f) return; if(!window.NORI_CARD){ if(a) a.remove(); return; }
     if(!a){ a=document.createElement('a'); a.id='nCard'; a.target='_blank'; a.rel='noopener'; a.style.cssText='display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 0;font-size:15px;font-weight:800;color:#1E4A76;text-decoration:none'; f.parentNode.insertBefore(a,f); }
-    a.href=window.NORI_CARD; a.textContent=shop()+' 가게 소개 ›'; backFix(); }
+    a.href=window.NORI_CARD; a.textContent=shop()+' 사업장 소개 ›'; backFix(); }
   /* v3.14 · 명함으로 돌아가기(261202 · 총괄 444번 ④): 명함에서 연 놀이(?from=card)일 때만 첫 화면 맨 위 한 줄 · 돌아갈 곳은 들어온 명함 주소(referrer) › 없으면 이 가게 명함(info.card) · 둘 다 없으면 안 보임 · 같은 창에서 엶 */
   var BACK=(function(){ var v=''; try{ var r=document.referrer||''; if(/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/?$/.test(r.split(/[?#]/)[0])){ v=r.split(/[?#]/)[0].replace(/\/?$/,'/'); sessionStorage.setItem('nori-cardback',v); } else { v=sessionStorage.getItem('nori-cardback')||''; } }catch(e){} return v; })();
   window.noriCardBack=function(){ return FROM==='card'?(BACK||window.NORI_CARD||''):''; };
@@ -37,9 +37,9 @@ window.GIFT=(function(){
     b.href=u; b.textContent='‹ 명함으로 돌아가기'; var a=document.getElementById('nCard'); if(a) a.style.display='none'; /* 같은 명함으로 가는 줄 둘은 두지 않음 */ }
   /* 관리자 창 · 지금 무료 · 유료 한 줄 (유료 기간이 끝나면 유료 기능만 멈추고 안내 · 무료 손님 놀이는 그대로) */
   function planLine(){ var md=function(u){ return Number(u.slice(5,7))+'월 '+Number(u.slice(8,10))+'일'; };
-    if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 이용 기간이 지났어요</b> ('+md(PI.until)+'까지) · 가게 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 손님 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 상담하기 ›</a></div>';
+    if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 이용 기간이 지났어요</b> ('+md(PI.until)+'까지) · 상호 · 단체 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 찾아온 분의 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 상담하기 ›</a></div>';
     if(PI.plan==='paid') return '<div class="sum">지금 <b style="color:#1E4A76">유료</b>'+(PI.until?' · '+md(PI.until)+'까지'+(PI.left!=null&&PI.left<=30?' · <b>'+PI.left+'일 남았어요</b> <a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">이어서 쓰기 상담 ›</a>':''):'')+'</div>';
-    return '<div class="sum">지금 <b style="color:#1E4A76">무료</b> · 가게 이름 넣기 · 선물 직접 정하기 · 우리 가게 숫자는 유료로 넓어져요 <a href="https://www.loveflow.ai.kr/use/#b-nori" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">알아보기 ›</a></div>'; }
+    return '<div class="sum">지금 <b style="color:#1E4A76">무료</b> · 상호 · 단체 이름 넣기 · 선물 직접 정하기 · 우리 사업장 숫자는 유료로 넓어져요 <a href="https://www.loveflow.ai.kr/use/#b-nori" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">알아보기 ›</a></div>'; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ roomFix(); cardFix(); backFix(); }); else { roomFix(); cardFix(); backFix(); }
   window.NORI_C=C; if(C&&window.NORI_URL){ window.NORI_URL=String(window.NORI_URL).replace(/[?#].*$/,'')+'?c='+C; }
   function run(fn,args,ok,bad,lim){ if(!CL) return; bad=bad||function(){ toast('서버 연결이 잠깐 안 돼요. 다시 눌러 주세요'); };
@@ -118,7 +118,7 @@ window.GIFT=(function(){
   document.head.appendChild(css);
   var gs=document.createElement('div'); gs.className='gs'; gs.setAttribute('role','dialog'); document.body.appendChild(gs);
   var menu=document.createElement('div'); menu.className='menu';
-  menu.innerHTML='<button type="button" data-m="mine">내 선물함</button><button type="button" data-m="guide">사용법</button>'+(window.NORI_API?'<button type="button" data-m="home">홈 화면에 추가</button><button type="button" data-m="share">공유하기</button>':'')+'<button type="button" data-m="admin">관리자 창 (사장님)</button>';
+  menu.innerHTML='<button type="button" data-m="mine">내 선물함</button><button type="button" data-m="guide">사용법</button>'+(window.NORI_API?'<button type="button" data-m="home">홈 화면에 추가</button><button type="button" data-m="share">공유하기</button>':'')+'<button type="button" data-m="admin">관리자 창</button>';
   document.body.appendChild(menu);
   function open(h){ gs.innerHTML='<div class="sh">'+h+'</div>'; gs.classList.add('on'); }
   function close(){ gs.classList.remove('on'); }
@@ -157,7 +157,7 @@ window.GIFT=(function(){
       +'<h3><b>푸짐한</b> 선물을 드려요</h3>'
       +'<div class="sum">'+esc(last.gname)+' · '+esc(last.opp||'')+(LVTAG[last.lv]?' ('+LVTAG[last.lv]+')':'')+'<br>'+(last.win?'<b>이겼어요!</b> ':'수고하셨어요 · ')+esc(last.detail||'')+'<br>받을 선물: <b>'+TIER[t]+' · '+esc(prizeName(t))+'</b></div>'
       +'<div class="row2"><label>이름이나 별명<input id="gN" maxlength="10" value="'+esc(nm)+'" placeholder="예: 김다복"></label><label>자리(선택)<input id="gS" maxlength="6" placeholder="예: 3번"></label></div>'
-      +'<p class="note">사장님이 누구에게 드릴지 알 수 있게 이름(별명)만 적어요. 전화번호는 받지 않아요.</p>'
+      +'<p class="note">운영하는 분이 누구에게 드릴지 알 수 있게 이름(별명)만 적어요. 전화번호는 받지 않아요.</p>'
       +'<button class="go" type="button" data-c="ok">선물 받기</button>');
     gs.querySelector('[data-c=ok]').addEventListener('click',function(){
       var n=$('gN').value.trim(); if(!n){ $('gN').focus(); $('gN').style.borderColor='#E1262D'; return; }
@@ -227,39 +227,39 @@ window.GIFT=(function(){
 
   /* ── 관리자 창 ── */
   function adminLogin(){
-    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>관리자 창</h3><label>관리자 번호<input id="aP" inputmode="numeric" maxlength="8" placeholder="'+(CL?'관리자 번호':'처음 번호 0000')+'"></label><button class="go dark" type="button" data-c="in">들어가기</button>'+(CL?'<p class="note">가게를 열 때 받은 관리자 번호를 넣으세요.</p>':'<p class="note">시험판 처음 번호는 0000이에요. 들어가서 바꾸세요.</p>'));
+    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>관리자 창</h3><label>관리자 번호<input id="aP" inputmode="numeric" maxlength="8" placeholder="'+(CL?'관리자 번호':'처음 번호 0000')+'"></label><button class="go dark" type="button" data-c="in">들어가기</button>'+(CL?'<p class="note">놀이를 열 때 받은 관리자 번호를 넣으세요.</p>':'<p class="note">시험판 처음 번호는 0000이에요. 들어가서 바꾸세요.</p>'));
     gs.querySelector('[data-c=x]').addEventListener('click',close);
     gs.querySelector('[data-c=in]').addEventListener('click',function(){ var p=$('aP').value.trim();
       if(CL){ run('list',[p],function(r){ if(r&&r.ok){ apin=p; MASTER=null; if(!C){ run('shopsDl',[p],function(d){ if(d&&d.ok){ MASTER=d; var t=gs.querySelector('.tabs2'); if(t&&!t.querySelector('[data-t=shops]')){ admin(gs.querySelector('.tabs2 [aria-selected=true]').getAttribute('data-t')); } } },function(){}); } REC=r.recs; REC.forEach(function(x){ sent[x.id]=JSON.stringify(x); }); try{ localStorage.setItem('nori-recs',JSON.stringify(REC)); }catch(e){} admin('rec'); } else { $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } }); return; }
       if(p===String(SET.adminPin)){ admin('rec'); } else { $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } });
   }
-  /* v3.12 · 우리 가게 숫자 (261129): 서버에 있는 셈(지난 7일 · 사장님과 놀이 한 판)을 보여 주기만 */
+  /* v3.12 · 우리 사업장 숫자 (261129): 서버에 있는 셈(지난 7일 · 운영자와 놀이 한 판)을 보여 주기만 */
   var GNAME={rp:'가위바위보',hj:'구슬 홀짝',mj:'묵찌빠',br:'쌀보리',dt:'원판 다트',th:'투호',tk:'딱지치기',mb:'구슬치기',pt:'골프',bw:'활쏘기',om:'오목',ak:'알까기',rd:'동그란 딱지',sb:'사방치기',sg:'수건돌리기',aw:'팔씨름',yt:'엿치기',jg:'제기차기',gg:'공기놀이',mg:'무궁화 꽃',yn:'윷놀이',bn:'번데기 돌림판',ru:'운동회 달리기',bk:'박 터뜨리기',gm:'고무줄놀이',gr:'굴렁쇠',gl:'공 굴리기',bc:'벽돌깨기',bm:'블록 맞추기',cg:'칠교놀이'};
   function loadStats(){ var el=document.getElementById('nSt'); if(!el) return;
-    run('stats',[apin,7],function(r){ el=document.getElementById('nSt'); if(!el) return; if(!r||!r.ok){ el.textContent='우리 가게 숫자를 불러오지 못했어요'; return; }
+    run('stats',[apin,7],function(r){ el=document.getElementById('nSt'); if(!el) return; if(!r||!r.ok){ el.textContent='우리 사업장 숫자를 불러오지 못했어요'; return; }
       var g=r.games||{}, top=Object.keys(g).sort(function(a,b){ return g[b].n-g[a].n; }).slice(0,3), sm=r.sum||{n:0};
-      el.innerHTML='<b style="color:#1B1A1F">우리 가게 숫자 · 지난 7일</b><br>사장님과 놀이 한 판 <b>'+(sm.n||0)+'판</b>'+(sm.n?' · 손님이 이긴 판 <b>'+sm.rate+'%</b>':'')
+      el.innerHTML='<b style="color:#1B1A1F">우리 사업장 숫자 · 지난 7일</b><br>운영자와 놀이 한 판 <b>'+(sm.n||0)+'판</b>'+(sm.n?' · 참여자가 이긴 판 <b>'+sm.rate+'%</b>':'')
         +(top.length?'<br>많이 한 놀이: '+top.map(function(k){ return esc(GNAME[k]||k)+' '+g[k].n+'판('+g[k].rate+'%)'; }).join(' · '):'')
-        +'<br><span style="font-size:12px;color:#8A7A50">손님 승률은 45% 안팎이 알맞아요</span>'; },function(){ var e2=document.getElementById('nSt'); if(e2) e2.textContent='우리 가게 숫자를 불러오지 못했어요'; }); }
+        +'<br><span style="font-size:12px;color:#8A7A50">참여자 승률은 45% 안팎이 알맞아요</span>'; },function(){ var e2=document.getElementById('nSt'); if(e2) e2.textContent='우리 사업장 숫자를 불러오지 못했어요'; }); }
   function admin(tab){
-    var tabs='<div class="tabs2'+(MASTER?' t4':'')+'" role="tablist"><button type="button" data-t="rec" aria-selected="'+(tab==='rec')+'">손님 기록</button><button type="button" data-t="gift" aria-selected="'+(tab==='gift')+'">선물 설정</button><button type="button" data-t="shop" aria-selected="'+(tab==='shop')+'">매장</button>'+(MASTER?'<button type="button" data-t="shops" aria-selected="'+(tab==='shops')+'">가게들</button>':'')+'</div>', body='';
+    var tabs='<div class="tabs2'+(MASTER?' t4':'')+'" role="tablist"><button type="button" data-t="rec" aria-selected="'+(tab==='rec')+'">참여 기록</button><button type="button" data-t="gift" aria-selected="'+(tab==='gift')+'">선물 설정</button><button type="button" data-t="shop" aria-selected="'+(tab==='shop')+'">사업장</button>'+(MASTER?'<button type="button" data-t="shops" aria-selected="'+(tab==='shops')+'">가게들</button>':'')+'</div>', body='';
     if(tab==='rec'){
       var today=new Date(); today.setHours(0,0,0,0);
-      var head=(CL&&(PI.ended||(PI.plan==='paid'&&PI.left!=null&&PI.left<=30))?planLine():'')+(CL?'<div id="nSt" class="sum" style="font-size:13.5px">우리 가게 숫자 불러오는 중…</div>':'');
+      var head=(CL&&(PI.ended||(PI.plan==='paid'&&PI.left!=null&&PI.left<=30))?planLine():'')+(CL?'<div id="nSt" class="sum" style="font-size:13.5px">우리 사업장 숫자 불러오는 중…</div>':'');
       var td=REC.filter(function(r){ return r.t>=today.getTime(); }), wait=td.filter(function(r){ return r.status!=='given'; }).length;
       if(CL&&apin){ setTimeout(loadStats,0); }
-      body=head+'<div class="stat"><div><b>'+td.length+'</b>오늘 손님</div><div><b>'+td.filter(function(r){return r.win;}).length+'</b>이긴 손님</div><div><b>'+wait+'</b>줄 선물</div><div><b>'+td.filter(function(r){return r.status==='given';}).length+'</b>전달 완료</div></div><div class="mlist">';
-      if(!REC.length){ body+='<div class="sum">아직 기록이 없어요. 손님이 놀이를 마치고 「선물 받기」를 누르면 여기에 쌓여요.</div>'; }
+      body=head+'<div class="stat"><div><b>'+td.length+'</b>오늘 참여자</div><div><b>'+td.filter(function(r){return r.win;}).length+'</b>이긴 참여자</div><div><b>'+wait+'</b>줄 선물</div><div><b>'+td.filter(function(r){return r.status==='given';}).length+'</b>전달 완료</div></div><div class="mlist">';
+      if(!REC.length){ body+='<div class="sum">아직 기록이 없어요. 참여자가 놀이를 마치고 「선물 받기」를 누르면 여기에 쌓여요.</div>'; }
       REC.forEach(function(r){ var st=ST[r.status]; body+='<div class="mi"><b>'+esc(r.name)+(r.seat?' · '+esc(r.seat):'')+' — '+TIER[r.tier]+' '+esc(r.prize)+'</b><small>'+hm(r.t)+' · '+esc(r.gname)+' · '+esc(r.opp||'')+(LVTAG[r.lv]?'('+LVTAG[r.lv]+')':'')+' · '+(r.win?'이김':'짐')+' · '+esc(r.detail||'')+' · 번호 '+esc(r.code)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-g="'+r.id+'"'+(r.status==='given'?' disabled':'')+'>'+(r.status==='given'?'전달함':'전달하기')+'</button></div>'; });
       body+='</div>'+(REC.length?'<button class="go light" type="button" data-c="clr">이 폰 기록 삭제</button>':'');
     }
     if(tab==='gift'){
       function sel(id,v){ var inList=PRESET.indexOf(v)>=0; return '<select id="'+id+'">'+PRESET.map(function(x){ return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'; }).join('')+'<option value="__own"'+(inList?'':' selected')+'>직접 쓰기</option></select><input id="'+id+'o" placeholder="선물 이름 쓰기" value="'+(inList?'':esc(v))+'" style="'+(inList?'display:none':'')+'">'; }
-      body='<label>이기면 받는 선물'+sel('s1',SET.prizes.p1)+'</label><label>참가 선물 (진 손님 · 친구끼리)'+sel('s0',SET.prizes.p0)+'</label><label>오늘의 특별 선물 (비우면 안 보임)<input id="sS" maxlength="30" placeholder="예: 첫 손님 막걸리 한 병" value="'+esc(SET.prizes.sp||'')+'"></label>'
+      body='<label>이기면 받는 선물'+sel('s1',SET.prizes.p1)+'</label><label>참가 선물 (진 분 · 친구끼리)'+sel('s0',SET.prizes.p0)+'</label><label>오늘의 특별 선물 (비우면 안 보임)<input id="sS" maxlength="30" placeholder="예: 첫 손님 막걸리 한 병" value="'+esc(SET.prizes.sp||'')+'"></label>'
         +'<div class="rad"><b style="font-size:13px;color:#6B5A30">선물 주는 조건</b>'
         +'<label><input type="radio" name="cd" value="a"'+(SET.cond==='a'?' checked':'')+'><span>(가) 놀이만 마치면<small>쿠폰이 바로 열림 · 직원은 전달만 확인</small></span></label>'
         +'<label><input type="radio" name="cd" value="b"'+(SET.cond==='b'?' checked':'')+'><span>(나) 직원이 확인하고<small>직원 번호를 넣어야 전달</small></span></label>'
-        +'<label><input type="radio" name="cd" value="c"'+(SET.cond==='c'?' checked':'')+'><span>(다) 이야기방에 남기면<small>손님이 이야기방에 남긴 뒤 「이야기방에 남겼어요」를 누르면 쿠폰이 열림</small></span></label></div>'
+        +'<label><input type="radio" name="cd" value="c"'+(SET.cond==='c'?' checked':'')+'><span>(다) 이야기방에 남기면<small>참여자가 이야기방에 남긴 뒤 「이야기방에 남겼어요」를 누르면 쿠폰이 열림</small></span></label></div>'
         +'<div class="row2"><label>직원 번호'+(CL?' (바꿀 때만)':'')+'<input id="sP" inputmode="numeric" maxlength="6" value="'+(CL?'':esc(SET.staffPin))+'"></label><label>관리자 번호'+(CL?' (바꿀 때만)':'')+'<input id="sA" inputmode="numeric" maxlength="8" value="'+(CL?'':esc(SET.adminPin))+'"></label></div>'
         +'<button class="go dark" type="button" data-c="sv">저장</button>';
     }
@@ -268,14 +268,14 @@ window.GIFT=(function(){
       body=(CL?planLine():'')+'<label>상호<input id="hS" maxlength="8" value="'+esc(sp.s||'다복')+'"></label>'
         +'<div class="sum">놀이 상대 이름: <b>'+esc((sp.s||'다복')+' 사장님')+'</b></div>'
         +'<button class="go dark" type="button" data-c="svs">저장</button>'
-        /* 261125 우리 가게 QR — 포스터 · 현수막 · 탁자 위에 붙일 QR. 주소에 가게 번호(?c=)가 들어감 */
-        +'<h3 style="margin:14px 0 0;font-size:16px">우리 가게 QR</h3>'
-        +'<div class="sum">손님이 이 QR 로 들어오면 <b>'+esc(sp.s||'다복')+'</b> 놀이 · 선물 · 기록으로 이어져요.<br><span style="font-size:12.5px;word-break:break-all;color:#6B5A30">'+esc(qrURL())+'</span></div>'
-        +'<img id="qrP" alt="우리 가게 QR 포스터" style="display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px">'
+        /* 261125 우리 사업장 QR — 포스터 · 현수막 · 탁자 위에 붙일 QR. 주소에 가게 번호(?c=)가 들어감 */
+        +'<h3 style="margin:14px 0 0;font-size:16px">우리 사업장 QR</h3>'
+        +'<div class="sum">찾아온 분이 이 QR 로 들어오면 <b>'+esc(sp.s||'다복')+'</b> 놀이 · 선물 · 기록으로 이어져요.<br><span style="font-size:12.5px;word-break:break-all;color:#6B5A30">'+esc(qrURL())+'</span></div>'
+        +'<img id="qrP" alt="우리 사업장 QR 포스터" style="display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px">'
         +'<div class="row2"><button class="go dark" type="button" data-c="qrs">QR 사진 저장</button><button class="go light" type="button" data-c="qru">링크 복사</button></div>'
         +'<p class="note" style="margin:0">저장이 안 되면 그림을 길게 눌러 저장하세요. 인쇄는 A4 한 장에 크게 뽑으면 돼요.</p>'
         /* 261126 사랑흐름 서비스 이용 입구 (총괄 47번 · 놀이 22번 v1.1) — 「매장」 칸 맨 아래 한 줄 · 개인 사업자 칸 */
-        +'<p class="fuse" style="margin:14px 0 0;text-align:center"><a href="https://www.loveflow.ai.kr/use/#b" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 10px;font-size:14px;font-weight:800;color:#1E4A76;text-decoration:none">우리 가게를 더 알리려면 · 사랑흐름 서비스 이용 ›</a></p>';
+        +'<p class="fuse" style="margin:14px 0 0;text-align:center"><a href="https://www.loveflow.ai.kr/use/#b" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 10px;font-size:14px;font-weight:800;color:#1E4A76;text-decoration:none">우리 비즈니스를 더 알리려면 · 서비스 이용 ›</a></p>';
     }
     if(tab==='shops'&&MASTER){
       body='<div class="sum">가게 <b>'+MASTER.rows.length+'곳</b> · 가게 명단은 파일 하나로 올려요. 먼저 내려받아 빈칸을 채우고 새 줄을 더해 다시 올리세요.</div>'
@@ -296,7 +296,7 @@ window.GIFT=(function(){
     ['s1','s0'].forEach(function(id){ var e=$(id); if(e){ e.addEventListener('change',function(){ $(id+'o').style.display=e.value==='__own'?'':'none'; }); } });
     function pv(id){ var e=$(id); return e.value==='__own'?$(id+'o').value.trim():e.value; }
     var v=gs.querySelector('[data-c=sv]'); if(v){ v.addEventListener('click',function(){ SET.prizes={p1:pv('s1')||DEF.prizes.p1,p0:pv('s0')||DEF.prizes.p0,sp:$('sS').value.trim()}; var r=gs.querySelector('input[name=cd]:checked'); SET.cond=r?r.value:'a'; var sp=$('sP').value.trim(), sa=$('sA').value.trim();
-      if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:load('nori-shop',{s:'다복',h:'사장님'})},sp,sa],function(x){ if(x&&x.ok){ if(sa){ apin=sa; } save('nori-gift-set',{prizes:SET.prizes,cond:SET.cond}); marquee(); v.textContent='저장했어요 ✓ (모든 손님 폰에 적용)'; } }); return; }
+      if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:load('nori-shop',{s:'다복',h:'사장님'})},sp,sa],function(x){ if(x&&x.ok){ if(sa){ apin=sa; } save('nori-gift-set',{prizes:SET.prizes,cond:SET.cond}); marquee(); v.textContent='저장했어요 ✓ (모든 참여자 폰에 적용)'; } }); return; }
       SET.staffPin=sp||'1234'; SET.adminPin=sa||'0000'; save('nori-gift-set',SET); marquee(); v.textContent='저장했어요 ✓'; }); }
     var vs=gs.querySelector('[data-c=svs]'); if(vs){ vs.addEventListener('click',function(){ var shp={s:$('hS').value.trim()||'다복',h:'사장님'}; save('nori-shop',shp); shopText();
       if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:shp},'',''],function(){ admin('shop'); }); return; } admin('shop'); }); }
@@ -349,7 +349,7 @@ window.GIFT=(function(){
         var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=nm+'.xlsx'; document.body.appendChild(a); a.click(); a.remove(); toast('가게 명단을 엑셀로 내려받았어요'); }
         catch(e){ csv(nm,rows); toast('엑셀 도구가 없어 CSV로 내려받았어요'); } }); });
   }
-  /* ── 우리 가게 QR (261125) ── 가게 번호가 있으면 ?c=번호 · 없으면 기본 주소 */
+  /* ── 우리 사업장 QR (261125) ── 가게 번호가 있으면 ?c=번호 · 없으면 기본 주소 */
   function qrURL(){ var b=String(window.NORI_URL||'https://www.loveflow.ai.kr/nori/').replace(/[?#].*$/,''); return C?b+'?c='+C:b; }
   function qrPoster(){ if(typeof qrcode!=='function') return '';
     var q=qrcode(0,'M'); q.addData(qrURL()); q.make(); var n=q.getModuleCount();

@@ -1,6 +1,6 @@
 /* ───────── 탁구 (261206 · 대표 「탁구 만들어 줄 수 있어?」 · 시안 v0.5 「좋아 · 올려 · 엄청 재밌어」 20시 32분) ─────────
    위에서 내려다본 초록 탁구대 · 나는 아래(파랑) · 상대는 위(빨강) · 손가락을 좌우로 밀면 채가 따라옴.
-   친 공은 상대 쪽에 한 번 튀고(톡) 채로 · 서브는 내 쪽 한 번 › 상대 쪽 한 번 · 서브 두 번씩 번갈아 · 5점 먼저(4:4 부터는 2점 앞서야).
+   친 공은 상대 쪽에 한 번 튀고(톡) 채로 · 서브는 내 쪽 한 번 › 상대 쪽 한 번 · 서브 두 번씩 번갈아 · 5점 먼저 낸 쪽이 바로 이김.
    잘 맞추면 반드시 들어감(049): 내가 친 공은 탁구대 가장자리 안쪽(0.15~0.85)에 떨어짐 · 가장자리에서 곧게 받으면 가운데로 조금 휨.
    사장님: BOSS.pong.err 받으러 갈 때 어긋나는 폭(판마다 그 안에서) · 오래 주고받을수록 조금씩 커짐 · 받은 공은 여기저기로(내 채와 먼 쪽을 더 자주).
    친구와: 폰 하나로 · 위쪽 반을 누르면 위 채(친구) · 아래쪽 반은 아래 채(나). */
@@ -36,8 +36,8 @@ function pgHit(p){ var b=Pg.ball, px=p===0?Pg.me:Pg.op, off=(b.x-px)/(PG.PW/2), 
   snd('tik',p===0||two()?1:.8); if(p===0) pgErr(); }
 function pgPoint(w){ var g=S.gen, b=Pg.ball; b.live=false; S.sc[w]++; vs(null); snd(w===0?'flip':'thud',.35);
   Pg.servN++; if(Pg.servN>=2){ Pg.servN=0; Pg.serve=1-Pg.serve; }
-  var a=S.sc[0], c=S.sc[1], deuce=a>=PG.GOAL-1&&c>=PG.GOAL-1, done=deuce?Math.abs(a-c)>=2:(a>=PG.GOAL||c>=PG.GOAL);
-  fx(w===0?(two()?'아래 점수!':'내 점수!'):(two()?'위 점수!':nm(1)+' 점수'),w===0?40:30); $('say').innerHTML=(w===0?'<b>나</b>':'<em>'+esc(nm(1))+'</em>')+' 점수 · '+a+' : '+c+(deuce&&!done?' · 2점 앞서야 끝':'');
+  var a=S.sc[0], c=S.sc[1], done=a>=PG.GOAL||c>=PG.GOAL;  /* 5점 먼저 낸 쪽이 바로 이김 · 4:4 에서도 다음 1점으로 끝 (대표 261206 20:49) */
+  fx(w===0?(two()?'아래 점수!':'내 점수!'):(two()?'위 점수!':nm(1)+' 점수'),w===0?40:30); $('say').innerHTML=(w===0?'<b>나</b>':'<em>'+esc(nm(1))+'</em>')+' 점수 · '+a+' : '+c+(!done&&a===PG.GOAL-1&&c===PG.GOAL-1?' · 다음 1점이면 끝':'');
   Pg.pend=done?'end':'place'; Pg.wait=done?900:700; }
 function pgLoop(t){ if(Pg.gen!==S.gen) return; var dt=Math.min(.033,(t-(Pg.t0||t))/1000); Pg.t0=t; var b=Pg.ball, TH=PG.TH, MY=TH-.06, OY=.06;
   if(Pg.tm!=null) Pg.me+=(Pg.tm-Pg.me)*Math.min(1,dt*40);
