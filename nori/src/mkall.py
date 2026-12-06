@@ -53,6 +53,10 @@ open('그때그놀이-094_블록맞추기_261126.html','w',encoding='utf-8').wri
 subprocess.run(['python3','mk095.py'],check=True)
 t=open('t095.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)
 open('그때그놀이-095_칠교놀이_261126.html','w',encoding='utf-8').write(t)
+# 탁구 (261206 시안 · 혼자서 바로 · 대표 「엄청 재밌어」) — t096 은 mk096.py 가 t071 틀에서 만듦
+subprocess.run(['python3','mk096.py'],check=True)
+t=open('t096.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)
+open('그때그놀이-096_탁구_261206.html','w',encoding='utf-8').write(t)
 pat=re.compile(r"/\* 그때 그 놀이 · 아래 막대.*?\n\};\n",re.S)
 pat2=re.compile(r"/\* 그때 그 놀이 · 아래 막대.*?/\* 아래 막대 끝 \*/\n",re.S)
 for f in ['그때그놀이-013_동그란딱지시험판_261121.html','그때그놀이-015_오목·알까기시험판_261121.html']:
