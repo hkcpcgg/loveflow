@@ -1,5 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.0 · 261206 · 공통 부품 P30 「행사 틀」 · 총괄
+   현재 버전 ▶ lf/event.js · v1.1 · 261208 · 공통 부품 P30 「행사 틀」 · 상품 공사가 고침(총괄 창 저장소 막힘 · 소통 638)
+   [대표 12월 8일 8시 29분 「어떤 경로로 들어오든 12월 10일까지 무료 · 어차피 한 사람(휴대폰 하나)에 한 장 · 무료라 해 놓고 돈 받으면 황당」]
+   v1.1: 행사 표시(lf_event)가 없어도 NOW 행사가 열려 있는 동안(서버 evopen open=true) make 에 온 모든 분을 행사 손님으로 · 들어온 길 ch = 받는 카드에서 오면 card · 그 밖 direct(서버는 「그 밖」으로 셈) · 표시는 새로 쓰지 않음 · 그 밖 규칙 그대로(휴대폰 하나에 한 장 · 다 참 · 마감 뒤 안내 한 줄 뒤 결제 상자)
+   (이전) lf/event.js · v1.0 · 261206 · 총괄
    [대표 12월 6일 19시 49분 「이런 행사가 계속 나올 거야 · 정형화 · 바꿔 낄 것만 바꿔 끼면 하나의 틀」 · 「결제 상자 틀 맞추고 말을 고친다」]
    (이전) lf/nanum.js v0.1(크리스마스 마음 나눔 한 번용)을 틀로 바꿈 · 그 파일은 지움
 
@@ -31,6 +34,7 @@
         ['다음에도 보내고 싶으세요?', ['꼭 다시 보내고 싶어요', '특별한 날에 보내고 싶어요', '아직 잘 모르겠어요', '지금은 생각이 없어요']]]
     }
   };
+  var NOW = 'xmas26';   /* ★v1.1 지금 여는 행사 · 표시 없이 온 분도 이 행사로(서버가 열려 있다고 할 때만) · 행사가 없으면 '' */
   var API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';   /* 마음 카드 서버(19 버전부터 행사 틀) */
   var CHAN = 'https://pf.kakao.com/_ExndxfX/friend';   /* 사랑흐름 카카오톡 채널 · 「채널 추가」 */
   /* ══ 여기부터 틀 ══════════════════════════════════════════════ */
@@ -38,7 +42,12 @@
   var KEY = 'lf_event', DVK = 'lf_event_dv', NOK = 'lf_event_no', PAID = 'lfPaidIds';
   function ls(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } localStorage.setItem(k, v); } catch (e) { return null; } }
   function mine() { var o = null; try { o = JSON.parse(ls(KEY) || 'null'); } catch (e) { o = null; } if (!o || !o.t || !EV[o.ev] || Date.now() - o.t > 20 * 86400000) { return null; } return o; }
-  var N = mine(); if (!N) { return; }   /* 행사 주소로 들어온 분만 · 그 밖에는 아무것도 바꾸지 않음 */
+  var N = mine();   /* 행사 주소로 들어온 분 */
+  if (!N) {   /* ★v1.1 표시가 없어도 지금 행사가 열려 있으면 행사 손님(열려 있는지는 아래 evopen 이 정함 · 닫혀 있으면 원래 결제 상자 그대로) */
+    if (!NOW || !EV[NOW]) { return; }
+    var fromCard = /[?&]from=card\b/.test(location.search) || /\/card\/(index\.html)?\?c=|\/card\/sample\.html|\/card\/dabok\//.test(document.referrer || '');
+    N = { ev: NOW, ch: fromCard ? 'card' : 'direct', t: Date.now(), auto: true };
+  }
   var E = EV[N.ev];
   function dv() { var d = ls(DVK); if (!d) { d = 'D'; var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; for (var i = 0; i < 20; i++) { d += c.charAt(Math.floor(Math.random() * c.length)); } ls(DVK, d); } return d; }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
