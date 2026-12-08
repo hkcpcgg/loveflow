@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/make.html · v7.1 · 261208 · [소통 645 · 우리 이야기 · 대표 12/7 16:45 「얼굴 아이콘과 바탕에 같은 사진 · 거북」] 같은 사진(이름 · 크기 · 찍은 때가 같은 파일)을 「얼굴 · 로고」 · 「사업장 사진」 · 카드 그림 「내 사진」 가운데 두 곳에 넣으면 막고 안내 한 줄 · 한 사진은 한 곳에만 · [무손] 그 밖 v7.0 전부 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.2 · 261208 · [소통 650 · 대표 12/8 14:59] make-wiz.js ?v=18(v4.0 일반 6단계 · 더 꾸미기) · 애널리틱스 lf_make 단계 이름을 새 6단계에 맞춤(0 열림 › 1 그림 › 2 봉투 › 3 받는 분 › 4 인사말 › 5 보내는 분 › 6 다 됐어요 › 7 저장 › 8 보냄 · 더 꾸미기 사업장 · 목소리 · 봉투) · [무손] 그 밖 v7.1 전부 -->
+<!-- (이전) ★ card/make.html · v7.1 · 261208 · [소통 645 · 우리 이야기 · 대표 12/7 16:45 「얼굴 아이콘과 바탕에 같은 사진 · 거북」] 같은 사진(이름 · 크기 · 찍은 때가 같은 파일)을 「얼굴 · 로고」 · 「사업장 사진」 · 카드 그림 「내 사진」 가운데 두 곳에 넣으면 막고 안내 한 줄 · 한 사진은 한 곳에만 · [무손] 그 밖 v7.0 전부 -->
 <!-- (이전) ★ card/make.html · v7.0 · 261208 · [소통 648 · 총괄 · 대표 12/8 14:20 「접속 · 만든 사람 확인」] 애널리틱스(G-DWCSSE71NS) 붙임 · 단계마다 lf_make 이벤트(1 열림 › 2 그림 화면 › 3 그림 고름 › 4 인사 고름 › 5 인사 씀 › 6 보내는 분 › 7 다 됐어요 › 8 저장 › 10 보냄 · 나눔 완성은 event.js lf_event) · 한 화면에 한 번씩 · [무손] 그 밖 v6.9 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v6.9 · 261208 · lf/event.js ?v=2(v1.1 · 어느 길로 오든 행사 기간엔 나눔 · 대표 12/8 8:29 · 소통 638) 꼬리표만 · [무손] 그 밖 v6.8 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ card/make.html · v6.8 · 261206 · lf/biz.js ?v=6(v0.5 카카오 길 받는 쪽 · 우리 이야기 부탁 20:25) 꼬리표만 · [무손] 그 밖 v6.7 전부 -->
@@ -930,7 +931,7 @@ dots();
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=6"></script>
-<script src="make-wiz.js?v=17"></script>
+<script src="make-wiz.js?v=18"></script>
 <script src="make-edit.js?v=3"></script>
 <script src="/lf/event.js?v=2"></script>
 <script>
@@ -962,15 +963,15 @@ dots();
   var from=''; try{ var m=location.search.match(/[?&]from=([a-z0-9_]+)/i); if(m){from=m[1];} else { var o=JSON.parse(localStorage.getItem('lf_event')||'null'); if(o&&o.ch){from=o.ch;} } }catch(e){}
   var done={};
   function ev(k){ if(done[k]){return;} done[k]=1; try{ gtag('event','lf_make',{step:k,from:from||'direct'}); }catch(e){} }
-  ev('1 열림');
-  var MAP={'카드 그림을 골라요':'2 그림 화면','봉투를 골라요':'3 그림 고름','인사말을 고쳐 써요':'4 인사 고름','끝인사 한마디를 손으로 써요':'5 인사 씀','보내는 분 이름을 적어요':'6 보내는 분','다 됐어요! 카드를 봉투에 담아 볼까요':'7 다 됐어요'};
+  ev('0 열림');
+  var MAP={'카드 그림을 골라요':'1 그림','봉투를 골라요':'2 봉투','받는 분을 적어요':'3 받는 분','인사말을 골라 고쳐 써요':'4 인사말','보내는 분 이름과 서명':'5 보내는 분','다 됐어요! 카드를 봉투에 담아 볼까요':'6 다 됐어요','사업장 · 단체 홍보를 더해요':'더 꾸미기 사업장','목소리를 담아요':'더 꾸미기 목소리','봉투 무늬를 바꿔요':'더 꾸미기 봉투'};
   function watch(){
     var t=document.getElementById('wzT'); if(!t){return;}
     var f=function(){ var k=MAP[(t.textContent||'').trim()]; if(k){ev(k);} };
     f(); try{ new MutationObserver(f).observe(t,{childList:true,characterData:true,subtree:true}); }catch(e){}
   }
-  var pb=window.payBox; if(typeof pb==='function'){ window.payBox=function(){ ev('8 저장'); return pb.apply(this,arguments); }; }
-  document.addEventListener('click',function(e){ try{ var a=e.target.closest&&e.target.closest('#sendp a,#sendp button,#sendList a,#sendList button'); if(a){ ev('10 보냄'); } }catch(x){} },true);
+  var pb=window.payBox; if(typeof pb==='function'){ window.payBox=function(){ ev('7 저장'); return pb.apply(this,arguments); }; }
+  document.addEventListener('click',function(e){ try{ var a=e.target.closest&&e.target.closest('#sendp a,#sendp button,#sendList a,#sendList button'); if(a){ ev('8 보냄'); } }catch(x){} },true);
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',watch);}else{watch();}
 })();
 </script>   <!-- v6.6 총괄 · 공통 부품 P30 「행사 틀」(행사 주소로 들어온 분만 · 결제 상자 자리 · 의견 단추) -->

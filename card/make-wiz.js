@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v3.0.4 · 261205 · [대표 12/5 10:30 결제 화면에 「만들던 카드가 있어요」] 카드가 저장되고 결제만 남으면 LFWiz.wait(코드) → 돌아오면 「먼저 만들어 둔 카드가 있어요 · 👀 만들어 둔 카드 확인하기(마지막 화면 요약 · ✏️ 고치기 · 여러 장이면 내가 만든 카드) · 새 카드 만들기」 · 결제 말 없음(대표 10:48 「확인 · 수정 뒤 다음이 결제」) · 같은 카드 두 번 만들기 막음 / v3.0.3 · 261204 · [대표 17:59] 사진 화면에 들어올 때마다 넣어 둔 사진을 다시 그림 · 넣어 둔 사진이 있으면 「✓ 넣어 둔 사진이 있어요 · 그대로 다음 · 바꾸기 · 빼기」 / v3.0.2 · [대표 17:49 「입력 창이 좁아」] 글 쓰는 동안(html.lfx-typing) 단계 머리 · 「이전 · 다음」 붙박이를 풀고 설명 · 진행 막대 숨김 / v3.0.1 · [대표 15:33 · 549] 첫 화면 제목 「사업장 · 단체 홍보도 같이 하실 건가요?」 · biz.js v0.2(조회) / v3.0 · [대표 12월 4일 9시 37분 ~ 10시 21분 · 소통 544] 첫 화면 「사업장 홍보도 같이?」(lf/biz.js) · 사진 · 단추를 앞으로(아니요면 건너뜀) · 명함 번호 화면 걷음(불러오기는 첫 화면으로) · 마지막 확인 화면 항목마다 ✏️ 수정(고친 뒤 「다음」=확인 화면) · 「↶ 한 획 지우기」 · 쓰거나 넣으면 「다음」 · [무손] 그 밖 v2.9.1 전부 */
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.0 · 261208 · [소통 650 · 대표 12/8 14:59 「단계 줄여 · 고르는 게 너무 많아 · 손글씨는 서명만 · 사업장 홍보는 맨 뒤」 · 15:02 총괄 안 OK] 일반 길 6단계 — ①카드 그림 ②봉투 세트(봉투 · 우표 · 직인 · 봉인 · 소리 한 벌 · 그림에 맞는 세트가 골라져 있음) ③받는 분 ④인사말 고르고 고치기(한 화면) ⑤보내는 분 이름 + 손글씨 서명(한 화면) ⑥다 됐어요 · 그 아래 「✨ 더 꾸미기」(누를 때만 펼침): 🏪 사업장 · 단체 홍보 더하기(옛 1 ~ 4 화면) · 🎙 목소리 · 📷 내 사진으로 카드 그림 · ✉️ 봉투 · 우표 · 직인 · 봉인 · 소리 따로 바꾸기 · 더 꾸민 뒤 「다음」은 다 됐어요 화면으로 · ?biz=1 로 오면 사업장 더하기가 맨 앞에 펼쳐진 채(엔진 하나) · 받는 분 이름 · 끝인사 손글씨 화면 걷음(이미 만든 카드의 값은 그대로) · 이어 만들기는 화면 이름으로 찾아감 · [무손] lf/event.js · 나눔으로 완성하기 · 그 밖 v3.0.4 전부
+   (이전) ★ card/make-wiz.js · v3.0.4 · 261205 · [대표 12/5 10:30 결제 화면에 「만들던 카드가 있어요」] 카드가 저장되고 결제만 남으면 LFWiz.wait(코드) → 돌아오면 「먼저 만들어 둔 카드가 있어요 · 👀 만들어 둔 카드 확인하기(마지막 화면 요약 · ✏️ 고치기 · 여러 장이면 내가 만든 카드) · 새 카드 만들기」 · 결제 말 없음(대표 10:48 「확인 · 수정 뒤 다음이 결제」) · 같은 카드 두 번 만들기 막음 / v3.0.3 · 261204 · [대표 17:59] 사진 화면에 들어올 때마다 넣어 둔 사진을 다시 그림 · 넣어 둔 사진이 있으면 「✓ 넣어 둔 사진이 있어요 · 그대로 다음 · 바꾸기 · 빼기」 / v3.0.2 · [대표 17:49 「입력 창이 좁아」] 글 쓰는 동안(html.lfx-typing) 단계 머리 · 「이전 · 다음」 붙박이를 풀고 설명 · 진행 막대 숨김 / v3.0.1 · [대표 15:33 · 549] 첫 화면 제목 「사업장 · 단체 홍보도 같이 하실 건가요?」 · biz.js v0.2(조회) / v3.0 · [대표 12월 4일 9시 37분 ~ 10시 21분 · 소통 544] 첫 화면 「사업장 홍보도 같이?」(lf/biz.js) · 사진 · 단추를 앞으로(아니요면 건너뜀) · 명함 번호 화면 걷음(불러오기는 첫 화면으로) · 마지막 확인 화면 항목마다 ✏️ 수정(고친 뒤 「다음」=확인 화면) · 「↶ 한 획 지우기」 · 쓰거나 넣으면 「다음」 · [무손] 그 밖 v2.9.1 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9.1 · 261204 · ★고장 고침: 「목소리를 담아요」에 녹음 단추가 안 보이던 것(.wz-on .step .go 를 모두 숨기는 규칙이 「🎙️ 녹음 또는 파일」 · 「다시 쓰기」까지 숨김) · [무손] 그 밖 v2.9 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.9 · 261203 · [대표 19시 19분 「텍스트를 중간에 수시로 고칠 자리」] 인사말 고르는 화면에도 글칸(.paper)을 함께 · 갈래 단추 여러 줄로 접힘 없이 · [무손] 그 밖 v2.8 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.8 · 261203 · [대표 18시 41분] 직접 써넣기 도장 모양 고르기 「▢ 네모 · ◯ 동그라미」(pack.js v1.6) · [무손] 그 밖 v2.7 전부 */
@@ -24,6 +25,8 @@
   'use strict';
   if (!window.ST || typeof window.go !== 'function') { return; }
   var W = 0, N = 0, Q = new URLSearchParams(location.search);
+  var EX = null, BIZ1 = Q.get('biz') === '1';   /* v4.0 더 꾸미기 묶음 · 사업용 입구 */
+  if (BIZ1 && ST.bizOn == null) { ST.bizOn = true; }
   if (Q.get('wz') === '0') { return; }   /* 시험 · 예전 꼴 */
 
   /* ── 그림 갈래 ── */
@@ -84,28 +87,94 @@
   }
   function hasTo() { try { return one(); } catch (e) { return true; } }
   function packRow(n) { return { s: 1, t: n, show: ['#packBox'], row: n }; }
+  function exOn(g) { return function () { return EX === g; }; }
+  function exBiz() { return EX === 'biz' && bizOn(); }
+  function b1() { return BIZ1; }
+  function b1On() { return BIZ1 && bizOn(); }
+  function with2(o, x) { var r = {}, k; for (k in o) { r[k] = o[k]; } for (k in x) { r[k] = x[k]; } return r; }
+  var B0 = { s: 5, t: '사업장 · 단체 홍보도 같이 하실 건가요?', sub: '고르시면 꼭 필요한 것만 차례로 나와요.', show: ['#lfBiz'], biz: 1, ok: function () { var b = window.LFBiz ? LFBiz.get() : { on: false }; return b.on === false || (b.on === true && !!b.name && !!b.tel); }, need: '「네」 또는 「아니요」를 골라 주세요 · 「네」면 상호와 전화를 적어 주세요', point: '#lfBiz' };
+  var B1 = { s: 5, t: '로고나 얼굴 사진을 넣어요', sub: function () { return (window.MX && MX.face) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phCover'], skip: 1 , when: bizOn };
+  var B2 = { s: 5, t: '사업장 사진을 넣어요', sub: function () { return (window.MX && MX.cover) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '사업장 · 상품 사진이에요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phFace'], skip: 1 , when: bizOn };
+  var B3 = { s: 5, t: '카드 맨 아래 단추를 확인해요', sub: '사업장 정보로 전화 · 내비게이션 · 예약 · 명함 단추를 미리 켜 두었어요. 더하거나 끌 것만 눌러 주세요.', show: ['#att', '#gWrap'], ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' , when: bizOn };
+  var VOI = { s: 4, t: '목소리를 담아요', sub: '「🎙️ 녹음 또는 파일」을 누르고 말하면 돼요(1분까지). 넣지 않아도 돼요.', show: ['.btnrow', '#recOn', '#vHint', '#vBox'], hide: ['#clr', '#undo'], skip: 1 };
+  function exRow(n, t) { return { s: 1, t: t, show: ['#packBox'], row: n, ex: 'env', when: exOn('env') }; }
   var WZ = [
-    { s: 5, t: '사업장 · 단체 홍보도 같이 하실 건가요?', sub: '고르시면 꼭 필요한 것만 차례로 나와요.', show: ['#lfBiz'], biz: 1, ok: function () { var b = window.LFBiz ? LFBiz.get() : { on: false }; return b.on === false || (b.on === true && !!b.name && !!b.tel); }, need: '「네」 또는 「아니요」를 골라 주세요 · 「네」면 상호와 전화를 적어 주세요', point: '#lfBiz' },   /* v3.0 첫 화면(대표 12월 4일 · 소통 544) */
-    { s: 5, t: '로고나 얼굴 사진을 넣어요', sub: function () { return (window.MX && MX.face) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phCover'], skip: 1 , when: bizOn },
-    { s: 5, t: '사업장 사진을 넣어요', sub: function () { return (window.MX && MX.cover) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '사업장 · 상품 사진이에요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phFace'], skip: 1 , when: bizOn },
-    { s: 5, t: '카드 맨 아래 단추를 확인해요', sub: '사업장 정보로 전화 · 내비게이션 · 예약 · 명함 단추를 미리 켜 두었어요. 더하거나 끌 것만 눌러 주세요.', show: ['#att', '#gWrap'], ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' , when: bizOn },
+    /* ?biz=1 사업용 입구 — 사업장 더하기가 맨 앞에 펼쳐진 채 */
+    with2(B0, { when: b1 }), with2(B1, { when: b1On }), with2(B2, { when: b1On }), with2(B3, { when: b1On }),
+    /* ── 일반 길 6단계 ── */
     { s: 1, t: '카드 그림을 골라요', sub: '갈래를 누르면 그림이 펼쳐져요. 마음에 드는 그림을 한 번 누르세요.', show: ['#cover', '.h3t', '#arts'], ok: function () { return ST.cover != null; }, need: '카드 그림을 먼저 한 장 골라 주세요', point: '#arts' },
-    { s: 1, t: '봉투를 골라요', sub: '받는 분이 가장 먼저 보는 봉투예요.', show: ['#packBox'], row: '봉투' },
-    { s: 1, t: '우표를 골라요', sub: '봉투 오른쪽 위에 붙어요.', show: ['#packBox'], row: '우표' },
-    { s: 1, t: '직인을 골라요', sub: '봉투에 찍히는 도장이에요.', show: ['#packBox'], row: '직인' },
-    { s: 1, t: '봉인을 골라요', sub: '받는 분이 이 봉인을 눌러 봉투를 열어요.', show: ['#packBox'], row: '봉인' },
-    { s: 1, t: '봉투를 열 때 소리를 골라요', sub: '받는 분이 봉투를 열 때 나는 소리예요.', show: ['#packBox'], row: '소리' },
+    { s: 1, t: '봉투를 골라요', sub: '그림에 맞는 봉투 세트를 골라 두었어요. 그대로 「다음」을 눌러도 돼요.', show: ['#wzSets', '#packBox'], row: '세트', set: 1 },
     { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '#menv', '#rmode', '.pane'], ok: function () { try { return wmOk(); } catch (e) { return true; } }, need: '받는 분 이름이나 부르는 말을 적어 주세요', point: '.pane.on' },
-    { s: 3, t: '인사말을 골라요', sub: '갈래를 누르고, 마음에 드는 글을 한 번 누르세요.', show: ['#moods', '#tone', '#seg', '#more', '.h3t', '#gre', '.paper'], gre: 1 },   /* v2.9 고른 글을 바로 아래 글칸에서 고침 */
-    { s: 3, t: '인사말을 고쳐 써요', sub: '고른 글이 들어 있어요. 더 하고 싶은 말을 적어도 돼요.', show: ['.paper', '#manyNote', '.srow'] },
-    { s: 4, t: '받는 분 이름을 손으로 써요', sub: '쓰지 않아도 돼요. 「다음」을 누르면 넘어가요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'to', skip: 1, when: hasTo },
-    { s: 4, t: '끝인사 한마디를 손으로 써요', sub: '예) 사랑해요 · 고맙습니다. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'line', skip: 1 },
-    { s: 4, t: '서명을 손으로 써요', sub: '내 이름을 손가락으로 써 주세요. 쓰지 않아도 돼요.', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'sig', skip: 1 },
-    { s: 4, t: '목소리를 담아요', sub: '「🎙️ 녹음 또는 파일」을 누르고 말하면 돼요(1분까지). 넣지 않아도 돼요.', show: ['.btnrow', '#recOn', '#vHint', '#vBox'], hide: ['#clr', '#undo'], skip: 1 },
-    { s: 4, t: '보내는 분 이름을 적어요', sub: '봉투와 카톡 그림에 이 이름이 들어가요.', show: ['.meta2'], ok: function () { return !!($('from').value || '').trim(); }, need: '보내는 분 이름을 적어 주세요  예) 복요리 맛집 다복', point: '#from' },
-    { s: 5, t: '다 됐어요! 카드를 봉투에 담아 볼까요', sub: '아래 빨간 「짜잔, 카드 보기」를 누르세요.', show: ['#done'], last: 1 }
+    { s: 3, t: '인사말을 골라 고쳐 써요', sub: '갈래를 누르고 글을 고르면 아래 칸에 들어가요. 바로 고쳐 써도 돼요.', show: ['#moods', '#tone', '#seg', '#more', '.h3t', '#gre', '.paper', '#manyNote', '.srow'], gre: 1 },
+    { s: 4, t: '보내는 분 이름과 서명', sub: '이름은 꼭 적어 주세요. 서명은 손가락으로 써요 · 안 써도 돼요.', show: ['.meta2', '.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'sig', ok: function () { return !!($('from').value || '').trim(); }, need: '보내는 분 이름을 적어 주세요  예) 복요리 맛집 다복', point: '#from' },
+    /* ── 더 꾸미기(다 됐어요 화면에서 누를 때만) ── */
+    with2(B0, { t: '사업장 · 단체 홍보를 더해요', sub: '「네」를 누르고 상호와 전화를 적으면 카드 맨 아래에 전화 · 길 찾기 · 명함 단추가 생겨요.', ex: 'biz', when: exOn('biz') }),
+    with2(B1, { ex: 'biz', when: exBiz }), with2(B2, { ex: 'biz', when: exBiz }), with2(B3, { ex: 'biz', when: exBiz }),
+    with2(VOI, { ex: 'voice', when: exOn('voice') }),
+    exRow('봉투', '봉투 무늬를 바꿔요'), exRow('우표', '우표를 바꿔요'), exRow('직인', '직인을 바꿔요'), exRow('봉인', '봉인을 바꿔요'), exRow('소리', '봉투를 열 때 소리를 바꿔요'),
+    { s: 5, t: '다 됐어요! 카드를 봉투에 담아 볼까요', sub: '아래 빨간 「짜잔, 카드 보기」를 누르세요.', show: ['#done', '#wzMore'], last: 1 }
   ];
   N = WZ.length;
+  function firstVis() { for (var q = 0; q < N; q++) { if (!WZ[q].when || WZ[q].when()) { return q; } } return 0; }
+  function idxEx(g) { for (var q = 0; q < N; q++) { if (WZ[q].ex === g) { return q; } } return N - 1; }
+
+  /* ── v4.0 ② 봉투 세트 — 봉투 · 우표 · 직인 · 봉인 · 소리 한 벌 · 그림 색에 가까운 봉투부터 넷 ── */
+  function hexRgb(c) { c = String(c || '').replace('#', ''); if (c.length === 3) { c = c.charAt(0) + c.charAt(0) + c.charAt(1) + c.charAt(1) + c.charAt(2) + c.charAt(2); } var n = parseInt(c, 16); return (c.length === 6 && !isNaN(n)) ? [(n >> 16) & 255, (n >> 8) & 255, n & 255] : null; }
+  function setsMake() {
+    var P = window.LFPack; if (!P || !P.ENV || !P.ENV.length) { return []; }
+    var A = (ST.cover != null && ART[ST.cover]) ? ART[ST.cover] : null, t = A && A.e ? hexRgb(A.e[1] || A.e[0]) : null;
+    var seed = (typeof ST.cover === 'number' ? ST.cover : 7) * 9301 + 49297;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    function pick(a) { return a[Math.floor(rnd() * a.length)]; }
+    function dist(e) { var c = hexRgb(e.c && e.c[0]); if (!t || !c) { return rnd(); } return (c[0] - t[0]) * (c[0] - t[0]) + (c[1] - t[1]) * (c[1] - t[1]) + (c[2] - t[2]) * (c[2] - t[2]); }
+    var env = P.ENV.map(function (e) { return { e: e, d: dist(e) }; }).sort(function (a, b) { return a.d - b.d; });
+    var out = [], types = {}, stamps = P.STAMP.map(function (x) { return x; }), k;
+    for (k = 0; k < env.length && out.length < 4; k++) { if (!types[env[k].e.t]) { types[env[k].e.t] = 1; out.push(env[k].e); } }
+    for (k = 0; k < env.length && out.length < 4; k++) { if (out.indexOf(env[k].e) < 0) { out.push(env[k].e); } }
+    return out.map(function (e) {
+      var st = stamps.splice(Math.floor(rnd() * stamps.length), 1)[0] || P.STAMP[0];
+      return { n: e.n, sn: st.n, c: e.c, p: { env: e.k, stamp: st.k, chop: pick(['post', 'name', 'bok', 'maeum']), seal: pick(['lfh', 'lfw', 'wax', 'heart', 'star']), sound: 'ding2' } };
+    });
+  }
+  function setUse(x) { var biz = ST.pack && ST.pack.biz, p = {}; for (var k in x.p) { p[k] = x.p[k]; } if (biz) { p.biz = biz; } try { tick(); } catch (e) { } if (window.PK) { PK.set(p); } else { ST.pack = p; } }
+  function setsDraw(w) {
+    var box = $('wzSets'); if (!box) { return; }
+    box.style.display = w.set ? '' : 'none'; if (!w.set) { return; }
+    var L = setsMake(); if (!L.length) { box.innerHTML = ''; return; }
+    if (ST.setArt !== ST.cover || ST.setK == null) { ST.setArt = ST.cover; ST.setK = 0; setUse(L[0]); }
+    box.innerHTML = '<div class="wzst">' + L.map(function (x, i) { var c = x.c || []; return '<button type="button" data-i="' + i + '" class="' + (i === ST.setK ? 'on' : '') + '"><i style="background:linear-gradient(135deg,' + (c[0] || '#eee') + ' 0 60%,' + (c[1] || c[0] || '#ddd') + ' 60%)"></i><b>' + (i === 0 ? '그림에 맞춤' : '세트 ' + (i + 1)) + '</b><small>' + esc(x.n) + ' · ' + esc(x.sn) + ' 우표</small></button>'; }).join('') + '</div>';
+    each(box.querySelectorAll('button'), function (b) { b.onclick = function () { var i = +b.getAttribute('data-i'); ST.setK = i; setUse(L[i]); each(box.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); toast('봉투 세트를 골랐어요 ✓ 아래에서 봉투를 미리 볼 수 있어요'); setTimeout(packShow, 60); }; });
+  }
+  /* ── v4.0 ⑥ 아래 「✨ 더 꾸미기」 — 누를 때만 펼침 ── */
+  function moreDraw(w) {
+    var box = $('wzMore'); if (!box) { return; }
+    box.style.display = w.last ? '' : 'none'; box.classList.remove('wzx'); if (!w.last) { return; }
+    if (box.__on) { return; } box.__on = 1;
+    box.innerHTML = '<button type="button" class="wzmo">✨ 더 꾸미기 <span>▾</span></button><div class="wzml">'
+      + '<button type="button" data-g="biz"><b>🏪 사업장 · 단체 홍보 더하기</b><small>상호 · 전화 · 로고 · 사업장 사진 · 전화 · 길 찾기 · 예약 · 명함 단추</small></button>'
+      + '<button type="button" data-g="voice"><b>🎙 목소리 담기</b><small>1분까지 · 받는 분이 들어요</small></button>'
+      + '<button type="button" data-g="photo"><b>📷 내 사진으로 카드 그림</b><small>고른 그림 대신 내 사진</small></button>'
+      + '<button type="button" data-g="env"><b>✉️ 봉투 · 우표 · 직인 · 봉인 · 소리 따로 바꾸기</b><small>직인은 직접 써넣기도 돼요</small></button></div>';
+    box.querySelector('.wzmo').onclick = function () { box.classList.toggle('open'); };
+    each(box.querySelectorAll('[data-g]'), function (b) { b.onclick = function () {
+      var g = b.getAttribute('data-g');
+      if (g === 'photo') { var f = $('fileP'); if (f) { f.click(); } return; }
+      EX = g; W = idxEx(g); apply();
+    }; });
+  }
+  (function () {
+    try {
+      var pb = $('packBox'); if (pb && !$('wzSets')) { var ws = document.createElement('div'); ws.id = 'wzSets'; ws.style.display = 'none'; pb.parentNode.insertBefore(ws, pb); }
+      var m2 = document.querySelector('[data-s="4"] .meta2'), tb = $('tabs'); if (m2 && tb && tb.parentNode) { tb.parentNode.insertBefore(m2, tb); }   /* 보내는 분 이름을 서명 위로(꼭 적는 것이 먼저) */
+      var dn = $('done'); if (dn && !$('wzMore')) { var wm = document.createElement('div'); wm.id = 'wzMore'; wm.style.display = 'none'; dn.parentNode.insertBefore(wm, dn.nextSibling); }
+      var fp = $('fileP'); if (fp) { fp.addEventListener('change', function () { setTimeout(function () { if (WZ[W] && WZ[W].last) { apply(); } }, 900); }); }
+      var cs = document.createElement('style');
+      cs.textContent = '#wzSets .wzst{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}#wzSets button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:10px 6px;border:2.5px solid #E4E0D8;border-radius:14px;background:#fff;font:inherit;cursor:pointer;color:#1D2433}#wzSets button.on{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.12)}#wzSets i{display:block;width:64px;height:44px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}#wzSets b{font-size:14px}#wzSets small{font-size:12px;color:#5A6270;line-height:1.35;text-align:center}'
+        + '[data-row="세트"] .cepv{zoom:.8!important}'
+        + '#wzMore{margin:16px 0 4px}#wzMore .wzmo{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border:1.5px dashed #C9A96E;border-radius:14px;background:#FFFCF6;font:800 15px "Noto Sans KR";color:#1B2C47;cursor:pointer}#wzMore .wzmo span{transition:transform .2s}#wzMore.open .wzmo span{transform:rotate(180deg)}#wzMore .wzml{display:none;margin-top:8px;gap:8px}#wzMore.open .wzml{display:grid}#wzMore .wzml button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1px solid #E4E0D8;border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#1D2433}#wzMore .wzml b{font-size:14.5px}#wzMore .wzml small{font-size:12.5px;color:#5A6270}';
+      document.head.appendChild(cs);
+    } catch (e) { }
+  })();
 
   /* ── 틀(맨 위 · 맨 아래) ── */
   var css = '.wzn{display:flex;align-items:center;justify-content:space-between;gap:8px}.wzhow{border:1.5px solid #B3261E;background:#fff;color:#B3261E;font:800 12.5px "Noto Sans KR";border-radius:999px;padding:5px 11px;cursor:pointer;flex:none}.wz-on .arts{display:block}.wzhd{position:sticky;top:var(--wztop,52px);z-index:30;background:var(--paper,#FBF8F2);padding:10px 2px 8px;margin:0 0 6px}'
@@ -167,6 +236,7 @@
   function secOf(s) { return document.querySelector('.step[data-s="' + s + '"]'); }
   function apply() {
     var w = WZ[W], sec = secOf(w.s);
+    if (w.last) { EX = null; }
     if (window.cur !== w.s) { goIn(w.s); }
     each(sec.children, function (c) { c.classList.add('wzx'); });
     each(sec.querySelectorAll('.wzx .wzx'), function (c) { c.classList.remove('wzx'); });
@@ -179,12 +249,14 @@
     try { if (w.show && w.show.indexOf('.photos2') >= 0 && window.photoBoxes) { photoBoxes(); } } catch (eP) { }   /* v3.0.3 넣어 둔 사진이 보이게 */
     try { var rt = $('wzRet'); if (!rt) { rt = document.createElement('div'); rt.id = 'wzRet'; var nv = $('wzNext').parentNode; nv.parentNode.insertBefore(rt, nv); } rt.textContent = '✏️ 고친 뒤 「다음」을 누르면 확인 화면으로 돌아가요'; rt.classList.toggle('on', RET != null && !w.last); } catch (eR) { }
     var vis = 0, pos = 0; for (var q = 0; q < N; q++) { if (!WZ[q].when || WZ[q].when() || q === W) { vis++; if (q <= W) { pos = vis; } } }   /* v3.0 건너뛰는 화면은 세지 않음 */
-    $('wzN').textContent = pos + ' / ' + vis; $('wzT').textContent = w.t; $('wzS').textContent = (typeof w.sub === 'function' ? w.sub() : w.sub) || '';
+    $('wzN').textContent = w.ex ? '✨ 더 꾸미기' : pos + ' / ' + vis; $('wzT').textContent = w.t; $('wzS').textContent = (typeof w.sub === 'function' ? w.sub() : w.sub) || '';
     $('wzBar').style.width = Math.round(pos / vis * 100) + '%';
-    $('wzPrev').style.visibility = W ? 'visible' : 'hidden'; $('wzPrev').style.display = W ? '' : 'none';   /* v2.2 첫 장은 「다음」 하나만 가운데 */
+    var fv = W > firstVis();
+    $('wzPrev').style.visibility = fv ? 'visible' : 'hidden'; $('wzPrev').style.display = fv ? '' : 'none';   /* v2.2 첫 장은 「다음」 하나만 가운데 */
     $('wzNext').parentNode.style.display = w.last ? 'grid' : 'grid';
     $('wzNext').style.display = w.last ? 'none' : '';
-    ft.style.gridTemplateColumns = (w.last || !W) ? '1fr' : '96px 1fr';
+    ft.style.gridTemplateColumns = (w.last || !fv) ? '1fr' : '96px 1fr';
+    try { setsDraw(w); moreDraw(w); } catch (eX) { }
     if (w.row) { packShow(); } else { try { $('packBox').removeAttribute('data-row'); } catch (eR) { } }
     if (w.gre) { greTabs(); }
     if (w.tab) { var tb = $('tabs').querySelector('[data-t="' + w.tab + '"]'); if (tb) { tb.click(); } padLock(true); }
@@ -199,7 +271,7 @@
     nx.classList.toggle('skip', !!w.skip && !filled(w));
     nx.textContent = (w.skip && !filled(w)) ? '건너뛰기 →' : '다음 →';
     var m = '';
-    if (W === 0 && ST.cover != null) { m = '<span class="wzok">✓ ' + (ST.cover === 'photo' ? '내 사진' : '「' + ART[ST.cover].n + '」') + ' 골랐어요</span>'; }
+    if (w.s === 1 && !w.row && ST.cover != null) { m = '<span class="wzok">✓ ' + (ST.cover === 'photo' ? '내 사진' : '「' + ART[ST.cover].n + '」') + ' 골랐어요</span>'; }
     if (w.row && ST.pack) { m = '<span class="wzok">✓ 골랐어요 · 다른 것을 눌러 바꿀 수 있어요</span>'; }
     $('wzOk').innerHTML = m;
   }
@@ -229,10 +301,10 @@
     var b = ST.bizInfo || {}, rows = [];
     function hw() { var n = 0; ['to', 'line', 'sig'].forEach(function (k) { if (ST.hw && ST.hw[k]) { n++; } }); return n ? n + '개 넣음' : '없음'; }
     if (ST.bizOn) { rows.push(['사업장 정보', (b.name || '') + (b.tel ? ' · ' + b.tel : ''), function (x) { return x.biz; }]); rows.push(['단추', (ST.att || []).length + '개', function (x) { return x.show && x.show[0] === '#att'; }]); }
-    else { rows.push(['사업장', '알리지 않음', function (x) { return x.biz; }]); }
+    /* v4.0 사업장을 안 더했으면 줄 없음(더 꾸미기에서) */
     rows.push(['그림 · 봉투', (ST.cover != null && ART[ST.cover]) ? ART[ST.cover].n : (ST.cover === 'photo' ? '내 사진' : ''), function (x) { return x.s === 1 && !x.row; }]);
     rows.push(['받는 분', ($('allName') && $('allName').value) || (LIST && LIST.length ? LIST.length + '분' : ''), function (x) { return x.s === 2; }]);
-    rows.push(['인사말', ($('msg').value || '').replace(/\s+/g, ' ').slice(0, 40), function (x) { return x.t === '인사말을 고쳐 써요'; }]);
+    rows.push(['인사말', ($('msg').value || '').replace(/\s+/g, ' ').slice(0, 40), function (x) { return !!x.gre; }]);
     rows.push(['손글씨', hw(), function (x) { return x.tab === 'sig'; }]);
     rows.push(['목소리', MX.voice ? '넣음' : '없음', function (x) { return x.s === 4 && !x.tab && x.skip && !x.show[0].indexOf('.btnrow'); }]);
     rows.push(['보내는 분', $('from').value || '', function (x) { return x.show && x.show[0] === '.meta2'; }]);
@@ -262,9 +334,11 @@
     tick(); W = n; apply();
   }
   function prev() {
-    if (!W) { return; }
+    if (W <= firstVis()) { return; }
     if (WZ[W].tab) { try { saveHW(); } catch (e) { } }
-    var n = W - 1; while (n > 0 && WZ[n].when && !WZ[n].when()) { n--; }
+    var n = W - 1; while (n >= 0 && WZ[n].when && !WZ[n].when()) { n--; }
+    if (n < 0) { return; }
+    if (EX && WZ[n].ex !== EX) { EX = null; W = N - 1; apply(); return; }   /* v4.0 더 꾸미기 첫 화면에서 「이전」은 다 됐어요 화면으로 */
     W = n; apply();
   }
   $('wzNext').onclick = next; $('wzPrev').onclick = prev;
@@ -273,7 +347,7 @@
   tabGap(); setTimeout(tabGap, 600); setTimeout(tabGap, 2000); window.addEventListener('resize', tabGap);
   /* v2.3 ?art=그림열쇠 — 카드 입구 견본에서 누른 그림을 골라 둔 채로 시작(대표 12월 3일 12시 18분) */
   try { var qa = new URLSearchParams(location.search).get('art'); if (qa && KIDX[qa] != null && ST.cover == null) { ST.cover = KIDX[qa]; OPEN = {}; drawArts(); paintCover(); wzMark(); toast('「' + ART[ST.cover].n + '」 그림을 골라 두었어요 ✓'); } } catch (eA) { }
-  window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
+  window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W > firstVis()) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.step')) { setTimeout(wzMark, 60); } }, true);
   document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);
 
@@ -375,7 +449,7 @@
     clearTimeout(SV); SV = setTimeout(function () {
       if (typeof idb !== 'function') { return; }
       try { if (window.cur === 4) { saveHW(); } } catch (e) { }
-      var o = { v: 1, at: Date.now(), w: W, wait: WAIT, ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: $('allName').value };
+      var o = { v: 1, at: Date.now(), w: W, wt: WZ[W] && WZ[W].t, ex: EX, wait: WAIT, ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: $('allName').value };
       idb(function (db) { if (!db) { return; } try { var t = db.transaction('d', 'readwrite'); t.objectStore('d').put(JSON.parse(JSON.stringify(o)), 'resume'); } catch (e) { } });
     }, 400);
   }
@@ -386,7 +460,7 @@
   function waitPay(list, to) { WAIT = list && list.length ? { c: list, to: to || '' } : null; save(); }
   function toEnd() { try { goIn(2); goIn(3); goIn(4); goIn(5); } catch (e) { } W = N - 1; apply(); }   /* v3.0.4 결제만 남은 카드 → 마지막 「다 됐어요」 화면으로 */
   window.LFWiz = { end: toEnd, wait: waitPay, clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
-  function start() { drawArts(); apply(); }
+  function start() { drawArts(); W = firstVis(); apply(); }
   var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId|cpay=|edit=/.test(location.search);
   if (busy || typeof idb !== 'function') { start(); return; }
   idb(function (db) {
@@ -396,6 +470,7 @@
       q.onsuccess = function () {
         var o = q.result;
         if (!o || !o.ST || Date.now() - (o.at || 0) > 14 * 864e5 || !o.w) { start(); return; }
+        (function () { var t = -1; for (var q = 0; q < N; q++) { if (o.wt && WZ[q].t === o.wt) { t = q; break; } } o.w = t >= 0 ? t : firstVis(); if (t >= 0 && WZ[t].ex) { EX = o.ex || WZ[t].ex; } })();   /* v4.0 화면 차례가 바뀌어 이름으로 찾아감 · 못 찾으면 첫 화면(넣은 것은 그대로) */
         if (o.wait && o.wait.c && o.wait.c.length) {   /* v3.0.4 결제만 남은 카드 — 다시 만들면 같은 카드가 두 장 생기므로 그 카드로 */
           var bw = document.createElement('div'); bw.className = 'wzres';
           var one = o.wait.c.length === 1, go = one ? '/card/make.html?edit=' + encodeURIComponent(o.wait.c[0]) + '&pay=1' : '/card/mine.html';
