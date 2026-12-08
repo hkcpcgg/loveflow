@@ -57,6 +57,10 @@ open('그때그놀이-095_칠교놀이_261126.html','w',encoding='utf-8').write(
 subprocess.run(['python3','mk096.py'],check=True)
 t=open('t096.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)
 open('그때그놀이-096_탁구_261206.html','w',encoding='utf-8').write(t)
+# 줄넘기 (261208 시안 · 혼자서 바로 · 대표 「올려」 15:05) — t098 은 mk098.py 가 t071 틀에서 만듦
+subprocess.run(['python3','mk098.py'],check=True)
+t=open('t098.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)
+open('그때그놀이-098_줄넘기_261208.html','w',encoding='utf-8').write(t)
 # 승부차기 (261207 시안 · 혼자서 바로 · 대표 「축구도 이대로 좋아 · 오케이」) — t097 은 mk097.py 가 t071 틀에서 만듦
 subprocess.run(['python3','mk097.py'],check=True)
 t=open('t097.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)

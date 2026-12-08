@@ -45,6 +45,7 @@ var SND=(function(){
     /* 다트가 나무 원판에 꽂힘 — 툭 */
     dart:go(function(t,v){ burst(t,.04,1300,1,.6*v); tone(t,230,.11,.38*v,'sine',140); }),
     /* 퍼터로 공 치기 — 톡 */
+    beep:go(function(t,v){ tone(t,1320,.06,.12*v,'sine'); }),  /* 줄넘기 「띵」 · 지금 뛸 때 (261208) */
     whistle:go(function(t,v){ tone(t,2650,.4,.16*v,'sine'); tone(t,2720,.4,.08*v,'sine'); }),  /* 호루라기 「삑」 (승부차기 261207) */
     tak:go(function(t,v){ tone(t,620,.06,.34*v,'triangle'); }),  /* 탁구공 탁구대에 「톡」 (261206) */
     tik:go(function(t,v){ tone(t,1100,.06,.34*v,'triangle'); }),  /* 탁구채에 「딱」 */
