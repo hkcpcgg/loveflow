@@ -15,7 +15,7 @@
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
  */
 (function () {
-  var LF = 'https://www.loveflow.ai.kr', UR = 'https://uriyagi.kr', CW = 'https://cwp-dev.pages.dev';
+  var LF = 'https://www.loveflow.ai.kr', UR = 'https://uriyagi.kr', CW = 'https://work.loveflow.ai.kr', CWD = 'https://cwp-dev.pages.dev';  /* 261209 소통 681 · 684 정식 주소 work · 옛 개발 주소는 ⌂ 판단(pre)에만 남김 */
   var P = [
     { no: 1, k: 'card', n: '디지털 명함', alt: '모바일 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함 한 장에 담아요.',
       entry: UR + '/card/my/', make: UR + '/card/new/', mine: UR + '/card/my/?m=1', hall: UR + '/card/hall/',
@@ -37,7 +37,7 @@
       home: LF + '/nori/', pre: [LF + '/nori/'], room: '그때 그 놀이', repo: 'loveflow', who: 'ob', kind: '무료 · 유료' },
     { no: 7, k: 'cwp', n: '통합 솔루션', one: '회계 · 회의 · 직인 같은 단체 · 사업 사무를 한곳에서 해요.',
       entry: CW + '/#/intro', make: null, mine: null, hall: null,
-      home: CW + '/#/intro', pre: [CW + '/'], room: 'AI 협업', repo: 'cwp(별도)', who: 'ob', kind: '주문' }
+      home: CW + '/#/intro', pre: [CW + '/', CWD + '/'], room: 'AI 협업', repo: 'cwp(별도)', who: 'ob', kind: '주문' }
   ];
   /* 일곱 상품 밖 · 사랑흐름 본래 서비스(여행 · 기록 · 무료 마음 전하기) — 같은 꼴 */
   var X = [
