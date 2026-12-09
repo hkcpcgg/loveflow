@@ -2,12 +2,15 @@
    내 뒤에서 보는 족구장 · 나(남자팀 · 파랑 · 아래)와 사장님(여자팀 · 빨강 · 그물 건너 위) · 받는 건 선수가 알아서.
    공이 넘어오면 상대 땅에 「공이 떨어질 자리」를 찍음 › 그 ✕ 자리에 정확히 떨어짐 · 줄 밖을 찍으면 빨간 ✕ 「밖!」 · 공이 오는 동안 다시 찍으면 바뀜 · 안 찍으면 가운데로.
    상대가 받을지는 ✕ 와 상대 사이 거리 · 사장님도 내 땅에 빨간 ✕ 를 찍고 그리로 참(처음 세 점은 순하게) · 남자 친구는 나 · 여자 친구는 사장님 응원 · 5점 먼저.
-   사장님: BOSS.jokgu.err 실수 바탕(최소 · 최대) · 대표 「20% 더」 반영 · 12월 9일 20시 7분 「20% 향상」 한 번 더(실수 ×.64 · 차기 ×1.44).
+   내가 선수 · 내가 감독(261209 20시 47분 대표 「둘 다 올려 · 고를 수 있게」): 감독은 화면을 돌려 우리 선수(파랑)가 위 · 다복이 아래 · 감독이 아래 다복 땅을 찍으면 우리 선수가 그리로 참 · 고른 것은 기기에 기억(nori-jk-coach) · 친구와 하기는 선수 꼴 그대로.
+   사장님: BOSS.jokgu.err 실수 바탕(최소 · 최대) · 대표 「20% 더」 반영 · 12월 9일 20시 7분 「20% 향상」 한 번 더(실수 ×.64 · 차기 ×1.44) · 20시 47분 또 20%(실수 ×.512 · 차기 ×1.728 · 내 놓침 최대 .9).
    친구와: 폰 하나로 · 공이 친구 쪽이면 친구가 아래(내) 땅에 떨어질 자리를 찍음. */
 var jkStart=(function(){
-var X=null;
+var X=null, CM=(function(){ try{ return localStorage.getItem('nori-jk-coach')!=='0'; }catch(e){ return true; } })();
+function FL(){ return CM&&!two(); }   /* 감독 판 */
 function OPN(){ return two()?'친구':shopName(); }
-function SAY(t){ $('say').innerHTML=esc(String(t).replace(/다복/g,OPN())); }
+function CO(t){ t=String(t); if(!FL()) return t; return t.replace(/다복 땅에 (공이 )?떨어질 자리를 찍으세요/g,'우리 선수가 찰 자리를 다복 땅에 찍어 주세요').replace('찍은 ✕ 자리에 공이 떨어져요','우리 선수가 ✕ 자리로 차요').replace('찍은 ✕ 자리에 떨어져요','우리 선수가 ✕ 자리로 차요').replace('찍은 곳으로 날아가요','감독님 말대로 차요!').replace('내 서브','우리 서브').replace('내 점수!','우리 점수!').replace('내 공이','우리 공이').replace(/^공이 그물을/,'우리 공이 그물을').replace(/^밖으로 나갔어요/,'우리 공이 밖으로 나갔어요').replace(/^못 받았어요/,'우리 선수가 못 받았어요').replace(/^두 번 튀었어요/,'우리 쪽에서 두 번 튀었어요').replace('내가 찍은 곳','감독님이 찍은 곳'); }
+function SAY(t){ $('say').innerHTML=esc(CO(t).replace(/다복/g,OPN())); }
 var BLUE='#2F64E0', RED='#D6333F';
 const sKick=s=>snd('thud',s?.9:.7), sBounce=()=>snd('tak',.8), sNet=()=>snd('miss',.45), sPoint=()=>snd('ding',.45), sLose=()=>snd('miss',.3), sCheer=()=>snd('cheer',.8);
 function ac(){}
@@ -18,7 +21,7 @@ function fit(){ const bd=$('board'), cv=$('jkcv'); if(!cv) return; W=bd.clientWi
   cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0);
   F=Math.min(W*.86,H*.62)*D0/(CW+1.0);   /* 노트북처럼 넓고 낮은 화면에서도 코트 전체 · 머리 잘림 없음(119번) */ CAMH=(H*.66)/(F*(1/D0-1/(2*L+D0))); HOR=H*.86-CAMH*F/D0; }   // 코트가 화면 위아래를 채우게 카메라 높이를 맞춤
 const sc=z=>F/(z+L+D0);                                   // 1m 가 몇 px 인지(깊이에 따라)
-const P=(x,z,y)=>{ const k=sc(z); return [W/2+x*k, HOR+(CAMH-(y||0))*k, k]; };
+const P=(x,z,y)=>{ if(FL()){ x=-x; z=-z; } const k=sc(z); return [W/2+x*k, HOR+(CAMH-(y||0))*k, k]; };
 /* 판 */
 let G=null, fxT='', fxA=0, fxC='#1E4A76', pull=null;
 function newGame(){ const lv=(BOSS.jokgu&&BOSS.jokgu.err)||[.07,.09]; G={gen:S.gen,sc:[0,0],serve:0,st:'wait',t:0,ball:null,p:[{x:0,z:-L*.55,kick:0},{x:0,z:L*.55,kick:0}],rally:0,eb:lv[0]+Math.random()*(lv[1]-lv[0])}; paint(); place(); }
@@ -36,7 +39,7 @@ function inZone(w){ const b=G.ball; if(!b||!b.live||b.side!==w) return false; co
 /* 과녁 다섯 · 다복 땅 (가운데 · 앞 왼 · 앞 오른 · 뒤 왼 · 뒤 오른) */
 /* 찍은 곳으로: 다복 땅을 누르면 그 자리(✕)로 공이 정확히 떨어짐 */
 function canPick(){ const b=G.ball; return (G.st==='wait'&&G.serve===0)||(G.st==='play'&&b.live&&b.side===0); }
-function toCourt(sx,sy){ const k=(sy-HOR)/CAMH; if(k<=0) return null; return {x:(sx-W/2)/k, z:F/k-L-D0}; }   // 화면 › 땅 자리
+function toCourt(sx,sy){ const k=(sy-HOR)/CAMH; if(k<=0) return null; const x=(sx-W/2)/k, z=F/k-L-D0; return FL()?{x:-x,z:-z}:{x:x,z:z}; }   // 화면 › 땅 자리
 function isIn(x,z,side){ return Math.abs(x)<=CW/2&&(side?(z>0&&z<=L):(z<0&&z>=-L)); }
 function pickAt(x,z){ if(!canPick()) return;   /* 공이 오는 동안은 다시 누르면 바뀜 */ if(z<=.05) { SAY('그물 건너 다복 땅에 찍으세요'); return; } G.choice={x:x,z:Math.min(z,L+1.6)}; G.picks=(G.picks||0)+1; sBounce();
   SAY(isIn(x,z,1)?'찍은 ✕ 자리에 공이 떨어져요 · 다시 찍으면 바뀌어요':'줄 밖이에요! 그대로 차면 밖으로 나가요 · 다시 누르면 바뀌어요');
@@ -44,7 +47,7 @@ function pickAt(x,z){ if(!canPick()) return;   /* 공이 오는 동안은 다시
 function serveMe(){ const T=G.choice; G.myPick=T; launch(0,T.x,T.z,2.3,false); G.choice=null; G.st='play'; G.rally=0; G.mine=null; }
 function myKick(){ const T=G.choice||{x:0,z:L*.5}; G.myPick=T; launch(0,T.x,T.z,T.z>L*.6?2.3:2.0,false); G.choice=null; G.rally++;
   /* 다복이 받을지: ✕ 와 다복 사이가 멀수록 못 받음(가장 멀어도 열에 네 번) · 처음 세 점은 덜 놓침 */
-  const p=G.p[1], d=Math.hypot(T.x-p.x,T.z-p.z), easy=!two()&&G.sc[0]+G.sc[1]<3, miss=(Math.max(0,Math.min(.4,(d-2.0)/4.0))*(easy?.6:1)+G.eb+.02*Math.min(G.rally,6))*.64;   /* v0.10 다복 20% 세게 · 261209 20시 7분 20% 더(.8×.8) */
+  const p=G.p[1], d=Math.hypot(T.x-p.x,T.z-p.z), easy=!two()&&G.sc[0]+G.sc[1]<3, miss=(Math.max(0,Math.min(.4,(d-2.0)/4.0))*(easy?.6:1)+G.eb+.02*Math.min(G.rally,6))*.512;   /* v0.10 다복 20% 세게 · 261209 20시 7분 20% 더(.8×.8) */
   G.cpuMissed=isIn(T.x,T.z,1)&&Math.random()<miss; }
 /* 다복: 빈 곳으로(내가 앞이면 깊게 · 뒤면 짧게 · 내가 한쪽이면 반대쪽) · 가끔 헛발 · 그물 · 밖 */
 function friendKick(){ G.myPick=null; const T=G.choice1||{x:0,z:-L*.5}; G.choice1=null; launch(1,T.x,T.z,T.z<-L*.6?2.3:2.0,false); G.opPick=T; const me=G.p[0], d=Math.hypot(T.x-me.x,T.z-me.z); G.myMiss=isIn(T.x,T.z,0)&&Math.random()<Math.max(0,Math.min(.4,(d-2.0)/4.0)); G.rally++; }
@@ -52,13 +55,13 @@ function canPick1(){ const b=G.ball; return two()&&((G.st==='wait'&&G.serve===1)
 function cpuKick(){ if(two()){ friendKick(); return; } G.myPick=null; const b=G.ball, me=G.p[0], easy=G.sc[0]+G.sc[1]<3, r=Math.random();
   let tx,tz; if(easy&&r<.7){ tx=(Math.random()-.5)*.8; tz=-L*(.45+Math.random()*.2); }
   else { tx=(me.x>0?-1:1)*CW*(.25+Math.random()*.2); tz=me.z>-L*.5?-L*(.75+Math.random()*.2):-L*(.2+Math.random()*.2); }   /* 내가 없는 쪽 */
-  if(Math.random()<G.eb*.6*.64){ tx+=Math.sign(tx)*1.2; }                                                                    /* 가끔 줄 밖 */
-  if(Math.random()<G.eb*.5*.64){ launch(1,tx*.3,-.3,.9,false); G.myMiss=false; return; }                                     /* 가끔 그물 */
+  if(Math.random()<G.eb*.6*.512){ tx+=Math.sign(tx)*1.2; }                                                                    /* 가끔 줄 밖 */
+  if(Math.random()<G.eb*.5*.512){ launch(1,tx*.3,-.3,.9,false); G.myMiss=false; return; }                                     /* 가끔 그물 */
   launch(1,tx,tz,tz<-L*.6?2.3:2.0,false); G.opPick={x:tx,z:tz};
-  const d=Math.hypot(tx-me.x,tz-me.z); G.myMiss=isIn(tx,tz,0)&&Math.random()<Math.max(0,Math.min(.6,(d-1.4)/2.8))*1.44; }   /* 다복 차기 20% 더 날카롭게(1.2×1.2) */
+  const d=Math.hypot(tx-me.x,tz-me.z); G.myMiss=isIn(tx,tz,0)&&Math.random()<Math.min(.9,Math.max(0,Math.min(.6,(d-1.4)/2.8))*1.728); }   /* 다복 차기 날카롭게(1.2×1.2×1.2 · 최대 .9) */
 function cpuServe(){ launch(1,(Math.random()-.5)*CW*.6,-L*(.35+Math.random()*.4),2.3,false); G.myMiss=false; G.st='play'; G.rally=0; SAY('다복 땅에 공이 떨어질 자리를 찍으세요 · 다복이 없는 곳으로'); }
 function point(w,why){ if(G.st!=='play') return; G.st='pt'; G.t=0; G.sc[w]++; paint(); G.serve=w; sCheer(); (w?sLose:sPoint)(); (G.log=G.log||[]).push(w+':'+why);
-  fx(w?'다복 점수':'내 점수!',w?'#C0392B':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
+  fx(CO(w?'다복 점수':'내 점수!'),w?'#C0392B':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
 function landAt(){ const b=G.ball, t=(b.vy+Math.sqrt(b.vy*b.vy+2*GR*Math.max(0,b.y)))/GR; return {x:b.x+b.vx*t, z:b.z+b.vz*t}; }
 function step(dt){ G.t+=dt; const b=G.ball;
   G.p.forEach(p=>p.kick=Math.max(0,p.kick-dt*3.5));
@@ -83,8 +86,8 @@ function step(dt){ G.t+=dt; const b=G.ball;
   if(b.side===1&&!G.cpuMissed&&inZone(1)&&b.bounces===1&&(b.vy<.5||b.y<.35)) cpuKick();
   if(b.side===0&&!G.myMiss&&inZone(0)&&b.bounces===1&&(b.vy<.5||b.y<.35)){ G.opPick=null; myKick(); }
   if(b.side===0&&G.myMiss&&inZone(0)&&b.bounces===1&&b.vy<0&&G.p[0].kick===0){ G.p[0].kick=1; sKick(false); fx('헛발!','#C0392B'); }
-  const bt=$('jkinfo'); if(bt) bt.textContent=(two()&&canPick1())?'친구 차례 · 위쪽 사람이 아래 땅에 떨어질 자리를 찍어요':canPick()?(G.choice?(isIn(G.choice.x,G.choice.z,1)?'찍은 ✕ 자리에 떨어져요':'✕ 가 줄 밖이에요!'):'다복 땅에 떨어질 자리를 찍으세요'):(G.myPick?'찍은 곳으로 날아가요':'다복이 받는 중…'); bt.classList.toggle('go',canPick()&&G.choice==null); if(bt) bt.textContent=bt.textContent.replace(/다복/g,OPN()); }
-function end(){ G.st='end'; { const bt=$('jkinfo'); if(bt) bt.textContent='한 판 끝!'; } const a=G.sc[0], c=G.sc[1], det='나 '+a+'점 · '+OPN()+' '+c+'점'; SAY(a>c?'이겼다! '+a+' : '+c:OPN()+' 이겼다 · '+a+' : '+c); setTimeout(function(){ if(G&&G.gen===S.gen) finish(a>c,a,c,det); },900); }
+  const bt=$('jkinfo'); if(bt) bt.textContent=(two()&&canPick1())?'친구 차례 · 위쪽 사람이 아래 땅에 떨어질 자리를 찍어요':canPick()?(G.choice?(isIn(G.choice.x,G.choice.z,1)?'찍은 ✕ 자리에 떨어져요':'✕ 가 줄 밖이에요!'):'다복 땅에 떨어질 자리를 찍으세요'):(G.myPick?'찍은 곳으로 날아가요':'다복이 받는 중…'); bt.classList.toggle('go',canPick()&&G.choice==null); if(bt) bt.textContent=CO(bt.textContent).replace(/다복/g,OPN()); }
+function end(){ G.st='end'; { const bt=$('jkinfo'); if(bt) bt.textContent='한 판 끝!'; } const a=G.sc[0], c=G.sc[1], det=(FL()?'우리 편(감독 나) ':'나 ')+a+'점 · '+OPN()+' '+c+'점'; SAY(a>c?'이겼다! '+a+' : '+c:OPN()+' 이겼다 · '+a+' : '+c); setTimeout(function(){ if(G&&G.gen===S.gen) finish(a>c,a,c,det); },900); }
 
 /* 그림 */
 function rr(x,y,w,h,r){ X.beginPath(); if(X.roundRect) X.roundRect(x,y,w,h,r); else X.rect(x,y,w,h); }
@@ -115,6 +118,7 @@ function person(x,z,col,front,kick,back,cheer,girl,t,mv,sz){ const q=P(x,z,0), k
   else { X.beginPath(); X.arc(0,-h*.93,h*.1,0,7); X.fill(); }   // 뒷머리
   if(girl){ X.fillStyle='#2A2A2A'; X.beginPath(); X.arc(-h*.1,-h*.9,h*.035,0,7); X.arc(h*.1,-h*.9,h*.035,0,7); X.fill(); }
   X.restore(); return q; }
+function tag(q,t,sz){ const h=q[2]*(sz||1.45), y=q[1]-h*1.12, fs=Math.max(12,Math.round(q[2]*.26)); X.font='900 '+fs+'px sans-serif'; const w=X.measureText(t).width+fs*.9; X.fillStyle='rgba(30,74,118,.92)'; rr(q[0]-w/2,y-fs*1.25,w,fs*1.35,fs*.6); X.fill(); X.fillStyle='#fff'; X.textAlign='center'; X.textBaseline='middle'; X.fillText(t,q[0],y-fs*.57); X.textBaseline='alphabetic'; }
 function ballDraw(b,go){ const s=P(b.x,b.z,0), q=P(b.x,b.z,b.y+.16), r=q[2]*.16;   // 공 크게
   X.fillStyle='rgba(0,0,0,.2)'; X.beginPath(); X.ellipse(s[0],s[1],r*1.2*(1-Math.min(.6,b.y/4)),r*.4,0,0,7); X.fill();
   X.fillStyle='#fff'; X.beginPath(); X.arc(q[0],q[1],r,0,7); X.fill(); X.strokeStyle='#333'; X.lineWidth=1.2; X.stroke();
@@ -134,15 +138,15 @@ function draw(){ if(!W) return; X.clearRect(0,0,W,H); const now=performance.now(
   // 응원 친구: 남자 친구는 나(남자팀 · 파랑) · 여자 친구는 다복(여자팀 · 빨강) · 코트 옆에 옆으로 서서 코트를 봄
   const win=G.st==='pt'?G.serve:-1;
   [[-CW/2-.7,-L*.25,'#7FA6F0',0,1],[CW/2+.7,L*.05,'#F08A96',1,-1]].forEach((f,i)=>{ const happy=cheer&&win===i, sad=cheer&&win===1-i;
-    const q=fanSide(f[0],f[1],f[2],f[4],happy,sad,f[3],now+i);
+    const q=fanSide(f[0],f[1],f[2],f[4]*(FL()?-1:1),happy,sad,f[3],now+i);
     if(happy) wa(q[0],q[1]-q[2]*2.1,i?['빨강 이겨라!','와아!'][G.sc[1]%2]:['파랑 잘한다!','와아!'][G.sc[0]%2],q[2]*1.7);
     else if(sad) wa(q[0],q[1]-q[2]*2.1,'아이고',q[2]*1.5); });
   // 떨어질 자리(공이 다복 쪽에서 오면 내 땅에 그림자 미리)
   if(b.live&&b.side===0&&b.bounces===0){ const l=landAt(); if(l.z<0){ const q=P(l.x,l.z,0); X.fillStyle='rgba(30,74,118,.4)'; X.beginPath(); X.ellipse(q[0],q[1],q[2]*.34,q[2]*.12,0,0,7); X.fill(); } }
   // 먼 쪽부터: 다복 · (공이 다복 쪽이면 공) · 그물 · (공이 내 쪽이면 공) · 나
-  person(G.p[1].x,G.p[1].z,RED,true,G.p[1].kick,0,false,true,now,G.p[1],1.45);
-  const go=inZone(0);
-  if(b.z>=0) ballDraw(b,go);
+  const go=inZone(0), FLp=FL(), myTag=two()?'':(FLp?'우리 선수':'나');
+  if(FLp){ if(b.z<0&&b.z<G.p[0].z) ballDraw(b,go); const bq=person(G.p[0].x,G.p[0].z,BLUE,true,G.p[0].kick,0,false,false,now,G.p[0],1.45); if(myTag) tag(bq,myTag); if(b.z<0&&b.z>=G.p[0].z) ballDraw(b,go); if(G.st==='play'&&G.opPick&&b.live&&b.side===0) mark(G.opPick.x,G.opPick.z,'#D6333F','다복이 찍은 곳'); }
+  else { person(G.p[1].x,G.p[1].z,RED,true,G.p[1].kick,0,false,true,now,G.p[1],1.45); if(b.z>=0) ballDraw(b,go); }
   // 그물
   const n1=P(-CW/2-.15,0,0), n2=P(CW/2+.15,0,0), t1=P(-CW/2-.15,0,NETH), t2=P(CW/2+.15,0,NETH);
   X.fillStyle='rgba(255,255,255,.22)'; poly([[n1[0],n1[1]],[n2[0],n2[1]],[t2[0],t2[1]],[t1[0],t1[1]]]); X.fill();
@@ -151,23 +155,24 @@ function draw(){ if(!W) return; X.clearRect(0,0,W,H); const now=performance.now(
   X.strokeStyle='#fff'; X.lineWidth=Math.max(4,t1[2]*.08); X.beginPath(); X.moveTo(t1[0],t1[1]); X.lineTo(t2[0],t2[1]); X.stroke();
   X.lineWidth=Math.max(4,t1[2]*.07); [[n1,t1],[n2,t2]].forEach(([u,v])=>{ X.beginPath(); X.moveTo(u[0],u[1]); X.lineTo(v[0],v[1]-3); X.stroke(); });
   // ✕ 표 그리기
-  const mark=(x,z,col,label)=>{ if(label) label=label.replace(/다복/g,OPN()); const q=P(x,z,0), r=Math.max(9,q[2]*.22); X.strokeStyle=col; X.lineWidth=Math.max(4,q[2]*.07); X.lineCap='round';
+  function mark(x,z,col,label){ if(label) label=label.replace(/다복/g,OPN()); const q=P(x,z,0), r=Math.max(9,q[2]*.22); X.strokeStyle=col; X.lineWidth=Math.max(4,q[2]*.07); X.lineCap='round';
     X.beginPath(); X.moveTo(q[0]-r,q[1]-r*.45); X.lineTo(q[0]+r,q[1]+r*.45); X.moveTo(q[0]+r,q[1]-r*.45); X.lineTo(q[0]-r,q[1]+r*.45); X.stroke();
-    if(label){ X.fillStyle=col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } };
+    if(label){ X.fillStyle=col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } }
   // 고를 때: 다복 땅이 노랗게 반짝 · 맨 위 안내 · 처음 세 번은 손가락
   let back=0; if(canPick()){ const pul=(Math.sin(now*6)+1)/2, cc=(x,z)=>{ const q=P(x,z,0); return [q[0],q[1]]; };
     X.fillStyle='rgba(242,194,48,'+(.12+.14*pul)+')'; poly([cc(-CW/2,.02),cc(CW/2,.02),cc(CW/2,L),cc(-CW/2,L)]); X.fill(); X.strokeStyle='rgba(242,194,48,.9)'; X.lineWidth=3; X.stroke();
-    if(G.choice==null){ X.font='900 '+Math.round(H*.026)+'px sans-serif'; X.textAlign='center'; const t1='공이 떨어질 자리를 다복 땅에 찍으세요', t2='찍은 곳(✕)에 공이 떨어져요', w=Math.max(X.measureText(t1).width,X.measureText(t2).width)+24, y0=H*.02; X.fillStyle='rgba(30,74,118,.94)'; rr(W/2-w/2,y0,w,H*.082,12); X.fill(); X.fillStyle='#fff'; X.fillText(t1,W/2,y0+H*.033); X.fillStyle='#FFE58A'; X.fillText(t2,W/2,y0+H*.068);
+    if(G.choice==null){ X.font='900 '+Math.round(H*.026)+'px sans-serif'; X.textAlign='center'; const t1=(FL()?'나는 감독 · 다복 땅에 찰 자리를 찍어 주세요':(two()?'공이 떨어질 자리를 다복 땅에 찍으세요':'나는 파랑 선수 · 다복 땅에 찍으세요')).replace(/다복/g,OPN()), t2=FL()?'우리 선수(파랑)가 감독이 찍은 ✕ 로 차요':'찍은 곳(✕)에 공이 떨어져요', w=Math.max(X.measureText(t1).width,X.measureText(t2).width)+24, y0=H*.02; X.fillStyle='rgba(30,74,118,.94)'; rr(W/2-w/2,y0,w,H*.082,12); X.fill(); X.fillStyle='#fff'; X.fillText(t1,W/2,y0+H*.033); X.fillStyle='#FFE58A'; X.fillText(t2,W/2,y0+H*.068);
       if((G.picks||0)<3){ const o=G.p[1], fx0=(o.x>0?-1:1)*CW*.3, fz=L*.72, q=P(fx0,fz,0), bob=Math.abs(Math.sin(now*5))*q[2]*.25; X.font=Math.round(Math.max(30,q[2]*.7))+'px sans-serif'; X.fillText('👆',q[0]+q[2]*.08,q[1]+q[2]*.6+bob); mark(fx0,fz,'rgba(184,134,11,.55)',''); } } }
   // 내가 찍은 곳 (✕ · 노랑 / 줄 밖이면 빨강)
   const mp=(canPick()&&G.choice)||(G.st==='play'&&G.myPick&&b.live&&b.side===1?G.myPick:null);
-  if(mp){ const ok=isIn(mp.x,mp.z,1); mark(mp.x,mp.z,ok?'#B8860B':'#D6333F',ok?(G.choice?'여기로!':'내가 찍은 곳'):'밖!');
+  if(mp){ const ok=isIn(mp.x,mp.z,1); mark(mp.x,mp.z,ok?'#B8860B':'#D6333F',ok?(G.choice?(FL()?'여기로 차!':'여기로!'):CO('내가 찍은 곳')):'밖!');
     if(canPick()&&G.choice){ const a=P(G.p[0].x,G.p[0].z+.3,0), c2=P(mp.x,mp.z,0); X.strokeStyle='rgba(184,134,11,.8)'; X.lineWidth=3; X.setLineDash([7,7]); X.beginPath(); X.moveTo(a[0],a[1]); X.quadraticCurveTo((a[0]+c2[0])/2,Math.min(a[1],c2[1])-H*.08,c2[0],c2[1]); X.stroke(); X.setLineDash([]); } }
   // 다복이 찍은 곳 (내 땅 · 빨강 ✕)
-  if(G.st==='play'&&G.opPick&&b.live&&b.side===0) mark(G.opPick.x,G.opPick.z,'#D6333F','다복이 찍은 곳');
+  if(!FLp){ if(G.st==='play'&&G.opPick&&b.live&&b.side===0) mark(G.opPick.x,G.opPick.z,'#D6333F','다복이 찍은 곳');
   if(b.z<0&&b.z>=G.p[0].z) ballDraw(b,go);
-  const mq=person(G.p[0].x,G.p[0].z,BLUE,false,G.p[0].kick,back,false,false,now,G.p[0],1.45);
-  if(b.z<0&&b.z<G.p[0].z) ballDraw(b,go);
+  const mq=person(G.p[0].x,G.p[0].z,BLUE,false,G.p[0].kick,back,false,false,now,G.p[0],1.45); if(myTag) tag(mq,myTag);
+  if(b.z<0&&b.z<G.p[0].z) ballDraw(b,go); }
+  else { if(b.z>=0&&b.z<=G.p[1].z) ballDraw(b,go); person(G.p[1].x,G.p[1].z,RED,false,G.p[1].kick,0,false,true,now,G.p[1],1.45); if(b.z>G.p[1].z) ballDraw(b,go); }
     if(fxA>0&&fxT){ X.globalAlpha=Math.min(1,fxA*1.6); X.fillStyle=fxC; X.font='900 '+Math.round(H*.06)+'px sans-serif'; X.textAlign='center'; X.fillText(fxT.replace(/다복/g,OPN()),W/2,HOR-H*.02); X.globalAlpha=1; } }
 
 
@@ -178,8 +183,10 @@ function down(e){ e.preventDefault(); NA.unpoint(); if(!G||G.gen!==S.gen) return
   if(canPick1()&&c.z<.05){ if(c.z>-.05){ SAY('그물 건너 아래 땅에 찍으세요'); return; } G.choice1={x:c.x,z:Math.max(c.z,-L-1.6)}; snd('tak',.5);
     if(G.st==='wait'){ const T=G.choice1; G.choice1=null; launch(1,T.x,T.z,2.3,false); G.opPick=T; G.myMiss=false; G.st='play'; G.rally=0; } return; }
   if(canPick()) SAY('그물 건너 다복 땅에 찍으세요'); }
+function swPaint(){ const w=$('jksw'); if(!w) return; w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='1')===CM)); }
 return function(){ const bd=$('board'); bd.classList.add('jk'); bd.innerHTML='<canvas id="jkcv"></canvas>'; S.u='점';
-  $('act').innerHTML='<div class="jkinfo" id="jkinfo">'+esc(OPN())+' 땅에 떨어질 자리를 찍으세요</div>'; fit(); newGame();
+  $('act').innerHTML=(two()?'':'<div class="jksw" id="jksw"><button type="button" data-m="0">⚽ 내가 선수</button><button type="button" data-m="1">📋 내가 감독</button></div>')+'<div class="jkinfo" id="jkinfo">'+esc(CO(OPN()+' 땅에 떨어질 자리를 찍으세요').replace(/다복/g,OPN()))+'</div>'; swPaint(); fit(); newGame();
+  if($('jksw')) $('jksw').onclick=function(e){ const bt=e.target.closest('button'); if(!bt) return; const m=bt.dataset.m==='1'; if(m===CM) return; CM=m; try{ localStorage.setItem('nori-jk-coach',m?'1':'0'); }catch(er){} swPaint(); snd('tak',.5); newGame(); { const ji=$('jkinfo'); if(ji){ ji.textContent=CO(OPN()+' 땅에 떨어질 자리를 찍으세요').replace(/다복/g,OPN()); ji.classList.add('go'); } } SAY(m?'나는 감독 · 우리 선수(파랑)는 그물 건너 위에서 감독이 찍은 곳으로 차요':'나는 파랑 선수 · 다복 땅에 공이 떨어질 자리를 찍으세요'); };
   $('jkcv').addEventListener('pointerdown',down); cancelAnimationFrame(raf); t0=0; raf=requestAnimationFrame(loop);
   try{ new ResizeObserver(fit).observe(bd); }catch(e){}
   window.__jk={get G(){ return G; },pickAt:pickAt,canPick:canPick,isIn:isIn}; };
