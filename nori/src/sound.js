@@ -48,6 +48,8 @@ var SND=(function(){
     cheer:go(function(t,v){ burst(t,.9,1100,.7,.22*v); burst(t+.05,.7,1500,.8,.12*v); }),  /* 「와아!」 응원 (족구 261208) */
     beep:go(function(t,v){ tone(t,1320,.06,.12*v,'sine'); }),  /* 줄넘기 「띵」 · 지금 뛸 때 (261208) */
     whistle:go(function(t,v){ tone(t,2650,.4,.16*v,'sine'); tone(t,2720,.4,.08*v,'sine'); }),  /* 호루라기 「삑」 (승부차기 261207) */
+    shuttle:go(function(t,v){ tone(t,780,.06,.28*v,'triangle'); burst(t,.04,2600,1,.3*v); }),  /* 배드민턴 셔틀콕 「톡」 (261209) */
+    smash:go(function(t,v){ tone(t,520,.06,.4*v,'triangle'); burst(t,.04,1400,1,.5*v); }),  /* 스매시 「팍」 */
     tak:go(function(t,v){ tone(t,620,.06,.34*v,'triangle'); }),  /* 탁구공 탁구대에 「톡」 (261206) */
     tik:go(function(t,v){ tone(t,1100,.06,.34*v,'triangle'); }),  /* 탁구채에 「딱」 */
     putt:go(function(t,v){ tone(t,1450,.05,.3*v,'triangle'); burst(t,.03,2600,2,.3*v); tone(t,420,.06,.15*v,'sine'); }),

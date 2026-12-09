@@ -61,6 +61,10 @@ open('그때그놀이-096_탁구_261206.html','w',encoding='utf-8').write(t)
 subprocess.run(['python3','mk099.py'],check=True)
 t=open('t099.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)
 open('그때그놀이-099_족구_261208.html','w',encoding='utf-8').write(t)
+# 배드민턴 (261209 시안 v0.5 · 혼자서 바로 · 대표 「올려 ok」 19:30) — t100 은 mk100.py 가 t071 틀에서 만듦
+subprocess.run(['python3','mk100.py'],check=True)
+t=open('t100.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)
+open('그때그놀이-100_배드민턴_261209.html','w',encoding='utf-8').write(t)
 # 줄넘기 (261208 시안 · 혼자서 바로 · 대표 「올려」 15:05) — t098 은 mk098.py 가 t071 틀에서 만듦
 subprocess.run(['python3','mk098.py'],check=True)
 t=open('t098.html',encoding='utf-8').read().replace('__PRE__',pre).replace('__PEN__',pen).replace('__SND__',snd).replace('__NAV__',nav).replace('__EMIT__',emit)

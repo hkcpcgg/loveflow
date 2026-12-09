@@ -16,7 +16,7 @@ const CW=4.0, L=3.4, NETH=1.1, GR=9.8, ZLO=.2, ZHI=.85, REACH=.6, SIDE=.45, GOAL
 let W=0,H=0,DPR=1, F=1, D0=9.0, CAMH=6, HOR=0;
 function fit(){ const bd=$('board'), cv=$('jkcv'); if(!cv) return; W=bd.clientWidth; H=bd.clientHeight; DPR=Math.min(devicePixelRatio||1,2);
   cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0);
-  F=W*.86*D0/(CW+1.0); CAMH=(H*.66)/(F*(1/D0-1/(2*L+D0))); HOR=H*.86-CAMH*F/D0; }   // 코트가 화면 위아래를 채우게 카메라 높이를 맞춤
+  F=Math.min(W*.86,H*.62)*D0/(CW+1.0);   /* 노트북처럼 넓고 낮은 화면에서도 코트 전체 · 머리 잘림 없음(119번) */ CAMH=(H*.66)/(F*(1/D0-1/(2*L+D0))); HOR=H*.86-CAMH*F/D0; }   // 코트가 화면 위아래를 채우게 카메라 높이를 맞춤
 const sc=z=>F/(z+L+D0);                                   // 1m 가 몇 px 인지(깊이에 따라)
 const P=(x,z,y)=>{ const k=sc(z); return [W/2+x*k, HOR+(CAMH-(y||0))*k, k]; };
 /* 판 */
