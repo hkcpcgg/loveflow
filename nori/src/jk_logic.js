@@ -2,7 +2,7 @@
    내 뒤에서 보는 족구장 · 나(남자팀 · 파랑 · 아래)와 사장님(여자팀 · 빨강 · 그물 건너 위) · 받는 건 선수가 알아서.
    공이 넘어오면 상대 땅에 「공이 떨어질 자리」를 찍음 › 그 ✕ 자리에 정확히 떨어짐 · 줄 밖을 찍으면 빨간 ✕ 「밖!」 · 공이 오는 동안 다시 찍으면 바뀜 · 안 찍으면 가운데로.
    상대가 받을지는 ✕ 와 상대 사이 거리 · 사장님도 내 땅에 빨간 ✕ 를 찍고 그리로 참(처음 세 점은 순하게) · 남자 친구는 나 · 여자 친구는 사장님 응원 · 5점 먼저.
-   사장님: BOSS.jokgu.err 실수 바탕(최소 · 최대) · 대표 「20% 더」 반영.
+   사장님: BOSS.jokgu.err 실수 바탕(최소 · 최대) · 대표 「20% 더」 반영 · 12월 9일 20시 7분 「20% 향상」 한 번 더(실수 ×.64 · 차기 ×1.44).
    친구와: 폰 하나로 · 공이 친구 쪽이면 친구가 아래(내) 땅에 떨어질 자리를 찍음. */
 var jkStart=(function(){
 var X=null;
@@ -44,7 +44,7 @@ function pickAt(x,z){ if(!canPick()) return;   /* 공이 오는 동안은 다시
 function serveMe(){ const T=G.choice; G.myPick=T; launch(0,T.x,T.z,2.3,false); G.choice=null; G.st='play'; G.rally=0; G.mine=null; }
 function myKick(){ const T=G.choice||{x:0,z:L*.5}; G.myPick=T; launch(0,T.x,T.z,T.z>L*.6?2.3:2.0,false); G.choice=null; G.rally++;
   /* 다복이 받을지: ✕ 와 다복 사이가 멀수록 못 받음(가장 멀어도 열에 네 번) · 처음 세 점은 덜 놓침 */
-  const p=G.p[1], d=Math.hypot(T.x-p.x,T.z-p.z), easy=!two()&&G.sc[0]+G.sc[1]<3, miss=(Math.max(0,Math.min(.4,(d-2.0)/4.0))*(easy?.6:1)+G.eb+.02*Math.min(G.rally,6))*.8;   /* v0.10 다복 20% 세게 */
+  const p=G.p[1], d=Math.hypot(T.x-p.x,T.z-p.z), easy=!two()&&G.sc[0]+G.sc[1]<3, miss=(Math.max(0,Math.min(.4,(d-2.0)/4.0))*(easy?.6:1)+G.eb+.02*Math.min(G.rally,6))*.64;   /* v0.10 다복 20% 세게 · 261209 20시 7분 20% 더(.8×.8) */
   G.cpuMissed=isIn(T.x,T.z,1)&&Math.random()<miss; }
 /* 다복: 빈 곳으로(내가 앞이면 깊게 · 뒤면 짧게 · 내가 한쪽이면 반대쪽) · 가끔 헛발 · 그물 · 밖 */
 function friendKick(){ G.myPick=null; const T=G.choice1||{x:0,z:-L*.5}; G.choice1=null; launch(1,T.x,T.z,T.z<-L*.6?2.3:2.0,false); G.opPick=T; const me=G.p[0], d=Math.hypot(T.x-me.x,T.z-me.z); G.myMiss=isIn(T.x,T.z,0)&&Math.random()<Math.max(0,Math.min(.4,(d-2.0)/4.0)); G.rally++; }
@@ -52,10 +52,10 @@ function canPick1(){ const b=G.ball; return two()&&((G.st==='wait'&&G.serve===1)
 function cpuKick(){ if(two()){ friendKick(); return; } G.myPick=null; const b=G.ball, me=G.p[0], easy=G.sc[0]+G.sc[1]<3, r=Math.random();
   let tx,tz; if(easy&&r<.7){ tx=(Math.random()-.5)*.8; tz=-L*(.45+Math.random()*.2); }
   else { tx=(me.x>0?-1:1)*CW*(.25+Math.random()*.2); tz=me.z>-L*.5?-L*(.75+Math.random()*.2):-L*(.2+Math.random()*.2); }   /* 내가 없는 쪽 */
-  if(Math.random()<G.eb*.6*.8){ tx+=Math.sign(tx)*1.2; }                                                                    /* 가끔 줄 밖 */
-  if(Math.random()<G.eb*.5*.8){ launch(1,tx*.3,-.3,.9,false); G.myMiss=false; return; }                                     /* 가끔 그물 */
+  if(Math.random()<G.eb*.6*.64){ tx+=Math.sign(tx)*1.2; }                                                                    /* 가끔 줄 밖 */
+  if(Math.random()<G.eb*.5*.64){ launch(1,tx*.3,-.3,.9,false); G.myMiss=false; return; }                                     /* 가끔 그물 */
   launch(1,tx,tz,tz<-L*.6?2.3:2.0,false); G.opPick={x:tx,z:tz};
-  const d=Math.hypot(tx-me.x,tz-me.z); G.myMiss=isIn(tx,tz,0)&&Math.random()<Math.max(0,Math.min(.6,(d-1.4)/2.8))*1.2; }
+  const d=Math.hypot(tx-me.x,tz-me.z); G.myMiss=isIn(tx,tz,0)&&Math.random()<Math.max(0,Math.min(.6,(d-1.4)/2.8))*1.44; }   /* 다복 차기 20% 더 날카롭게(1.2×1.2) */
 function cpuServe(){ launch(1,(Math.random()-.5)*CW*.6,-L*(.35+Math.random()*.4),2.3,false); G.myMiss=false; G.st='play'; G.rally=0; SAY('다복 땅에 공이 떨어질 자리를 찍으세요 · 다복이 없는 곳으로'); }
 function point(w,why){ if(G.st!=='play') return; G.st='pt'; G.t=0; G.sc[w]++; paint(); G.serve=w; sCheer(); (w?sLose:sPoint)(); (G.log=G.log||[]).push(w+':'+why);
   fx(w?'다복 점수':'내 점수!',w?'#C0392B':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
