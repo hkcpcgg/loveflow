@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.2 · 261210 · [대표 19:47 「C로 갑니다 · 오케이」] 선물권 테두리 = 금 3px(#c9a24f) + 바깥 와인 가는 줄(#7d1f2a) · 안쪽 가는 줄 와인 옅게 · [무손] 그 밖 v1.1 전부
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 전단지와 같은 영상) · [무손] 그 밖 v1.2 전부
+     (이전) card/gift/index.html · v1.2 · 261210 · [대표 19:47 「C로 갑니다 · 오케이」] 선물권 테두리 = 금 3px(#c9a24f) + 바깥 와인 가는 줄(#7d1f2a) · 안쪽 가는 줄 와인 옅게 · [무손] 그 밖 v1.1 전부
      (이전) card/gift/index.html · v1.1 · 261210 · [대표 19:41 「선물권 테두리 딥네이비 · 포인트」] 선물권 바깥 테두리 딥네이비(#16395c · 사랑흐름 남색) 2.5px · 안쪽 가는 줄도 남색 옅게 · [무손] 그 밖 v1 전부
      (이전) card/gift/index.html · v1 · 261210 · 상품 공사 · 「디지털 마음카드 선물권」 받는 분 화면 · [총괄 시안 v0.14 · 대표 「ok」 12월 10일 18시 27분 · 소통 719번 · 글자 그대로]
      차례: 봉투(빨간 봉투 · 금빛 하트 봉인 · 초록 크리스마스 우표 · 「고마운 분께」 · 「봉투 열기」) › 봉투가 열림 › 선물권(Gift Voucher · 디지털 마음카드 선물권 · 사랑흐름 직인) › 아이콘 여섯 › 「12월 25일까지 언제든 보낼 수 있습니다.」 › 단추 하나 「선물권으로 내 카드 만들기」
@@ -83,7 +84,15 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 .gvin .stampv{width:27px;height:27px;border:1.8px solid #c8342b;color:#c8342b;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:8.5px;line-height:1.05;transform:rotate(-6deg);background:rgba(200,52,43,.08);margin-left:2px}
 .gvin .small{display:none}
 .ic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
-.ic div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 4px 10px;text-align:center;font-size:12.5px;line-height:1.4;color:#333;word-break:keep-all}
+.ic button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 4px 9px;text-align:center;font:inherit;font-size:12.5px;line-height:1.4;color:#333;word-break:keep-all;cursor:pointer;-webkit-appearance:none}
+.ic button em{display:block;margin-top:4px;font-style:normal;font-size:11px;font-weight:700;color:#a7683d}
+.ic .biz em{color:var(--red)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2000;display:none}.sheet-bg.on{display:block}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:2001;max-width:520px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:20px 20px 26px;transform:translateY(110%);transition:transform .25s;max-height:85vh;overflow-y:auto}.sheet.on{transform:none;visibility:visible}
+.sheet h3{margin:0 0 12px;text-align:center;font-size:18px;color:#5a3a22}.sheet ul{margin:0;padding:0 0 0 18px;font-size:15px;line-height:1.7;color:#333}
+.sheet .ex{display:block;position:relative;margin:14px auto 0;max-width:300px;border-radius:12px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:#5a3a22;background:#fbf7ef}.sheet .ex img{display:block;width:100%;height:150px;object-fit:cover}.sheet .ex b{display:block;padding:9px;text-align:center;font-size:14px}.sheet .ex .pl{position:absolute;left:50%;top:75px;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sheet .x{display:block;margin:16px auto 0;min-width:140px;min-height:46px;border:0;border-radius:12px;background:#f2ede4;font:inherit;font-size:15px;font-weight:700;color:#5a3a22;cursor:pointer}
+.vbox{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}.vbox.on{display:flex}.vbox video{max-width:92vw;max-height:76vh;border-radius:12px}.vbox button{min-width:120px;min-height:44px;border:0;border-radius:12px;background:#fff;font:inherit;font-weight:700}
 .ic svg{width:27px;height:27px;display:block;margin:0 auto 5px;stroke:#a7683d;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ic .biz{border-color:#f1b8b3;background:#fdeceb}.ic .biz svg{stroke:var(--red)}
 .use{margin:14px 2px 0;font-size:14px;color:#444;line-height:1.6;text-align:center}
@@ -146,19 +155,14 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
       </div>
     </div>
 
-<div class="ic">
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>카드 그림 고르기</div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 20c3-1 5-4 7-4s2 3 5 3 4-3 4-3"/><path d="M14 4l6 6-8 8H6v-6z"/></svg>손글씨 서명</div>
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>봉투·우표·봉인</div>
-      <div><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>카톡·문자<br>인원 제한 없음</div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>보낸 뒤 고쳐도<br>바뀐 내용으로</div>
-      <div class="biz"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>사업자<br>전화·예약<br>길찾기</div>
-    </div>
+<div class="ic"><button type="button" data-sh="0"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>카드 그림 고르기<em>자세히 ›</em></button><button type="button" data-sh="1"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 5-4 7-4s2 3 5 3 4-3 4-3"/><path d="M14 4l6 6-8 8H6v-6z"/></svg>손글씨 서명<em>자세히 ›</em></button><button type="button" data-sh="2"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>봉투·우표·봉인<em>자세히 ›</em></button><button type="button" data-sh="3"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>카톡·문자<br>인원 제한 없음<em>자세히 ›</em></button><button type="button" data-sh="4"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>보낸 뒤 고쳐도<br>바뀐 내용으로<em>자세히 ›</em></button><button type="button" data-sh="5" class="biz"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>사업자<br>전화·예약<br>길찾기<em>자세히 ›</em></button></div>
 
 <div class="use"><b>12월 25일까지</b> 언제든 보낼 수 있습니다.</div>
 <a class="cta" id="go" href="/card/make.html?ev=gift26">선물권으로 내 카드 만들기</a>
 </section>
 </main>
+<div class="sheet-bg" id="shBg"></div><div class="sheet" id="sh" role="dialog" aria-modal="true"><h3 id="shT"></h3><ul id="shL"></ul><div id="shX2"></div><button type="button" class="x" id="shX">닫기</button></div>
+<div class="vbox" id="vb"><video id="vv" controls playsinline></video><button type="button" id="vx">닫기</button></div>
 <div id="lfFoot"></div><script src="/lf-foot.js" defer></script>
 <script>
 (function(){
@@ -171,6 +175,28 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
   env.onclick=open;
   env.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
   document.getElementById('go').onclick=function(){ try{ if(window.gtag){ gtag('event','lf_gift',{step:'make',transport_type:'beacon'}); } }catch(e){} };
+})();
+
+(function(){
+  /* ★v1.3 아이콘 여섯 · 누르면 자세한 설명(아래에서 올라오는 창) · 예시는 실제 보낸 카드(다복 · 나눔 전단지와 같은 영상) */
+  var EX='<a class="ex" href="#" data-v="/promo/mcard/kbg.mp4"><img src="/card/nanum/kbg.jpg" alt=""><span class="pl">▶</span><b>실제 보낸 카드 보기 · 복요리 맛집 다복</b></a>';
+  var I=[
+    ['카드 그림 고르기','준비된 그림 가운데 마음에 드는 것을 한 번 누르면 돼요|내 사진이나 내가 만든 카드 그림을 올려 쓸 수도 있어요',1],
+    ['손글씨 서명','카드 끝 보내는 분 자리에 손가락으로 직접 서명해요|글자로만 보내는 것보다 마음이 더 잘 전해져요',1],
+    ['봉투 · 우표 · 봉인','봉투 · 우표 · 봉인을 골라 카드를 봉투에 담아 보내요|받는 분이 봉투를 열면 띵동 소리와 함께 카드가 펼쳐져요',1],
+    ['카톡 · 문자 · 인원 제한 없음','카톡 · 문자 · 단체방 · 밴드 어디든 링크 하나로 보내요|카드 한 장이면, 받는 분은 몇 분이든 보낼 수 있어요',0],
+    ['보낸 뒤 고쳐도 바뀐 내용으로','보낸 뒤에도 카드 내용을 고칠 수 있어요 · 주소는 그대로예요|이미 받은 분이 링크를 다시 열면 고친 내용으로 보여요',0],
+    ['사업자 · 전화 · 예약 · 길찾기','사업하시는 분은 카드 안에 전화 · 예약 · 길 찾기 단추를 넣을 수 있어요|받는 분이 카드를 보다가 바로 전화하고, 예약하고, 찾아올 수 있어요|사업장 이름 · 사진 · 내 디지털 명함도 함께 넣을 수 있어요',1]
+  ];
+  var bg=document.getElementById('shBg'),sh=document.getElementById('sh'),T=document.getElementById('shT'),L=document.getElementById('shL'),X2=document.getElementById('shX2');
+  function open(k){ var x=I[+k]; T.textContent=x[0]; L.innerHTML=x[1].split('|').map(function(t){return '<li>'+t+'</li>';}).join(''); X2.innerHTML=x[2]?EX:''; wireV(X2); bg.classList.add('on'); sh.classList.add('on'); try{ if(window.gtag){ gtag('event','lf_gift',{step:'sh'+k}); } }catch(e){} }
+  function close(){ bg.classList.remove('on'); sh.classList.remove('on'); }
+  [].forEach.call(document.querySelectorAll('[data-sh]'),function(b){ b.addEventListener('click',function(){ open(b.getAttribute('data-sh')); }); });
+  bg.onclick=close; document.getElementById('shX').onclick=close;
+  var vb=document.getElementById('vb'),vv=document.getElementById('vv');
+  function wireV(root){ [].forEach.call(root.querySelectorAll('[data-v]'),function(a){ a.onclick=function(e){ e.preventDefault(); vv.src=a.getAttribute('data-v'); vb.classList.add('on'); try{ vv.play(); }catch(e2){} }; }); }
+  function vclose(){ try{ vv.pause(); }catch(e){} vv.removeAttribute('src'); vb.classList.remove('on'); }
+  document.getElementById('vx').onclick=vclose; vb.addEventListener('click',function(e){ if(e.target===vb){ vclose(); } });
 })();
 </script>
 <script src="/lf/frame.js?v=46"></script></body></html>
