@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.1 · 261208 · 공통 부품 P30 「행사 틀」 · 상품 공사가 고침(총괄 창 저장소 막힘 · 소통 638)
+   현재 버전 ▶ lf/event.js · v1.2 · 261210 · 상품 공사 · [소통 719 · 대표 「ok」 12월 10일 18시 27분] 행사 gift26 「디지털 마음카드 선물권」 한 칸(선물권 주소 /card/gift/ 에서 표시 · 마감 12월 25일 밤 12시 · 서버 21) · 주소 ?ev=gift26 으로 와도 표시(카톡 › 바깥 브라우저로 넘어가도 이어지게) · 의견 단추 없는 행사(nofb)는 응모 칸을 그리지 않음 · 화면 말에 값 · 「무료」 · 「휴대폰 하나에 한 장」 없음 · [무손] xmas26 · 그 밖 v1.1 전부
+   (이전) lf/event.js · v1.1 · 261208 · 공통 부품 P30 「행사 틀」 · 상품 공사가 고침(총괄 창 저장소 막힘 · 소통 638)
    [대표 12월 8일 8시 29분 「어떤 경로로 들어오든 12월 10일까지 무료 · 어차피 한 사람(휴대폰 하나)에 한 장 · 무료라 해 놓고 돈 받으면 황당」]
    v1.1: 행사 표시(lf_event)가 없어도 NOW 행사가 열려 있는 동안(서버 evopen open=true) make 에 온 모든 분을 행사 손님으로 · 들어온 길 ch = 받는 카드에서 오면 card · 그 밖 direct(서버는 「그 밖」으로 셈) · 표시는 새로 쓰지 않음 · 그 밖 규칙 그대로(휴대폰 하나에 한 장 · 다 참 · 마감 뒤 안내 한 줄 뒤 결제 상자)
    (이전) lf/event.js · v1.0 · 261206 · 총괄
@@ -32,6 +33,14 @@
         ['카드 만들기는 어떠셨나요?', ['아주 쉬웠어요', '쉬운 편이었어요', '조금 어려웠어요', '도움이 필요했어요']],
         ['받은 분 반응은 어땠나요?', ['무척 좋아했어요', '고맙다고 했어요', '특별한 반응은 없었어요', '아직 보내지 않았어요']],
         ['다음에도 보내고 싶으세요?', ['꼭 다시 보내고 싶어요', '특별한 날에 보내고 싶어요', '아직 잘 모르겠어요', '지금은 생각이 없어요']]]
+    },
+    gift26: {   /* ★v1.2 디지털 마음카드 선물권 · 소통 719 · 선물권 주소 /card/gift/ 에서만 표시 */
+      name: '디지털 마음카드 선물권', icon: '🎁',
+      top: '다 만드시면 선물권으로 완성돼요<br>카드 한 장이면 <b>받는 분은 몇 분이든</b> 보낼 수 있어요',
+      big: '카드 한 장이면, 받는 분은 몇 분이든<br>제한 없이 보낼 수 있어요',
+      go: '선물권으로 완성하기', busy: '선물권으로 완성하는 중이에요…',
+      note: '12월 25일까지 언제든 보낼 수 있습니다.',
+      nofb: true
     }
   };
   var NOW = 'xmas26';   /* ★v1.1 지금 여는 행사 · 표시 없이 온 분도 이 행사로(서버가 열려 있다고 할 때만) · 행사가 없으면 '' */
@@ -42,6 +51,9 @@
   var KEY = 'lf_event', DVK = 'lf_event_dv', NOK = 'lf_event_no', PAID = 'lfPaidIds';
   function ls(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } localStorage.setItem(k, v); } catch (e) { return null; } }
   function mine() { var o = null; try { o = JSON.parse(ls(KEY) || 'null'); } catch (e) { o = null; } if (!o || !o.t || !EV[o.ev] || Date.now() - o.t > 20 * 86400000) { return null; } return o; }
+  (function () {   /* ★v1.2 주소 ?ev= 로 온 분도 행사 표시(카톡 안 › 바깥 브라우저로 넘어가면 기억이 없으므로) */
+    try { var q = new URLSearchParams(location.search).get('ev') || ''; if (q && EV[q]) { var o0 = null; try { o0 = JSON.parse(ls(KEY) || 'null'); } catch (e0) { o0 = null; } if (!o0 || o0.ev !== q) { ls(KEY, JSON.stringify({ ev: q, ch: q === 'gift26' ? 'gift' : 'etc', t: Date.now() })); } } } catch (e) { }
+  })();
   var N = mine();   /* 행사 주소로 들어온 분 */
   if (!N) {   /* ★v1.1 표시가 없어도 지금 행사가 열려 있으면 행사 손님(열려 있는지는 아래 evopen 이 정함 · 닫혀 있으면 원래 결제 상자 그대로) */
     if (!NOW || !EV[NOW]) { return; }
@@ -125,6 +137,7 @@
   /* ── ④ 보내기 상자 아래 의견 단추 ── */
   function isEv() { try { var o = JSON.parse(ls(PAID) || '{}'); return window.SENT && SENT.length && o[SENT[0].c] === 'ev:' + N.ev; } catch (e) { return false; } }
   function fbPanel() {
+    if (E.nofb) { return; }   /* ★v1.2 의견 · 응모가 없는 행사(선물권) */
     var L = document.getElementById('sendList'); if (!L || document.getElementById('lfevFb') || !isEv()) { return; }
     var s = SENT[0], pick = [0, 0, 0], sent = false, had = ls(NOK + '_' + s.c);
     var d = document.createElement('div'); d.className = 'lfpo'; d.id = 'lfevFb';
