@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.2 · 261210 · 상품 공사 · [소통 719 · 대표 「ok」 12월 10일 18시 27분] 행사 gift26 「디지털 마음카드 선물권」 한 칸(선물권 주소 /card/gift/ 에서 표시 · 마감 12월 25일 밤 12시 · 서버 21) · 주소 ?ev=gift26 으로 와도 표시(카톡 › 바깥 브라우저로 넘어가도 이어지게) · 의견 단추 없는 행사(nofb)는 응모 칸을 그리지 않음 · 화면 말에 값 · 「무료」 · 「휴대폰 하나에 한 장」 없음 · [무손] xmas26 · 그 밖 v1.1 전부
+   현재 버전 ▶ lf/event.js · v1.3 · 261210 · [소통 727 · 대표 「권고대로 오케이」 20:04] gift26 만들기 맨 위 한 줄 「🎁 디지털 마음카드 선물권으로 만들어요」만(line) · 결제 상자 자리 큰 줄(big) 뺌 · [무손] 그 밖 v1.2 전부
+   (이전) lf/event.js · v1.2 · 261210 · 상품 공사 · [소통 719 · 대표 「ok」 12월 10일 18시 27분] 행사 gift26 「디지털 마음카드 선물권」 한 칸(선물권 주소 /card/gift/ 에서 표시 · 마감 12월 25일 밤 12시 · 서버 21) · 주소 ?ev=gift26 으로 와도 표시(카톡 › 바깥 브라우저로 넘어가도 이어지게) · 의견 단추 없는 행사(nofb)는 응모 칸을 그리지 않음 · 화면 말에 값 · 「무료」 · 「휴대폰 하나에 한 장」 없음 · [무손] xmas26 · 그 밖 v1.1 전부
    (이전) lf/event.js · v1.1 · 261208 · 공통 부품 P30 「행사 틀」 · 상품 공사가 고침(총괄 창 저장소 막힘 · 소통 638)
    [대표 12월 8일 8시 29분 「어떤 경로로 들어오든 12월 10일까지 무료 · 어차피 한 사람(휴대폰 하나)에 한 장 · 무료라 해 놓고 돈 받으면 황당」]
    v1.1: 행사 표시(lf_event)가 없어도 NOW 행사가 열려 있는 동안(서버 evopen open=true) make 에 온 모든 분을 행사 손님으로 · 들어온 길 ch = 받는 카드에서 오면 card · 그 밖 direct(서버는 「그 밖」으로 셈) · 표시는 새로 쓰지 않음 · 그 밖 규칙 그대로(휴대폰 하나에 한 장 · 다 참 · 마감 뒤 안내 한 줄 뒤 결제 상자)
@@ -36,8 +37,8 @@
     },
     gift26: {   /* ★v1.2 디지털 마음카드 선물권 · 소통 719 · 선물권 주소 /card/gift/ 에서만 표시 */
       name: '디지털 마음카드 선물권', icon: '🎁',
-      top: '다 만드시면 선물권으로 완성돼요<br>카드 한 장이면 <b>받는 분은 몇 분이든</b> 보낼 수 있어요',
-      big: '카드 한 장이면, 받는 분은 몇 분이든<br>제한 없이 보낼 수 있어요',
+      line: '🎁 디지털 마음카드 선물권으로 만들어요',   /* ★v1.3 소통 727 대표 OK · 맨 위 한 줄은 이것만 */
+      top: '', big: '',
       go: '선물권으로 완성하기', busy: '선물권으로 완성하는 중이에요…',
       note: '12월 25일까지 언제든 보낼 수 있습니다.',
       nofb: true
@@ -97,7 +98,7 @@
     if (document.getElementById('lfevTop')) { return; }
     var w = document.querySelector('.wrap'); if (!w) { return; }
     var d = document.createElement('div'); d.className = 'lfev-top'; d.id = 'lfevTop';
-    d.innerHTML = E.icon + ' <b>' + esc(E.name) + '</b> · ' + E.top;
+    d.innerHTML = E.line ? '<b>' + esc(E.line) + '</b>' : (E.icon + ' <b>' + esc(E.name) + '</b> · ' + E.top);   /* ★v1.3 */
     w.insertBefore(d, w.firstChild);
   }
 
@@ -107,7 +108,7 @@
     var box = document.getElementById('payOne'); if (!box || !window.SENT || !SENT.length) { return; }
     try { if (window.kpv) { kpv(); var c2 = document.querySelector('#kpv .cap2'); if (c2) { c2.innerHTML = '☝️ 받는 분 화면을 보여 드리는 그림이에요.<br>아래 「' + esc(E.go) + '」를 누르면 이 모양으로 보낼 수 있어요.'; } } } catch (eK) { }
     box.innerHTML = '<div class="lfpo"><h4>' + E.icon + ' ' + esc(E.name) + '</h4>'
-      + '<div class="lfev-big">' + E.big + '</div>'
+      + (E.big ? '<div class="lfev-big">' + E.big + '</div>' : '')
       + '<div class="s">' + esc(E.note) + '</div>'
       + '<button type="button" class="go" id="lfevGo">' + E.icon + ' ' + esc(E.go) + '</button></div>';
     document.getElementById('lfevGo').onclick = function () {
