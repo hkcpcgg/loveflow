@@ -63,6 +63,7 @@
     var seven = P.map(function (p) { return { t: p.n, s: p.entry ? p.one : '준비 중', u: p.entry || '', em: ic(p), c: '#F4EEE4', soon: !p.entry }; });
     seven.push({ t: '마음 전하기 (무료)', s: '한마디 · 도화지 · 나침반', u: LF + '/hanmadi/', em: '💬', c: '#F4EEE4' });
     var mine = P.filter(function (p) { return p.mine; }).map(function (p) { return { t: '내가 만든 ' + p.n.replace(/^디지털 /, ''), s: p.n, u: p.mine, em: ic(p), c: '#F4EEE4' }; });
+    mine.unshift({ t: '나의 사랑흐름', s: '만든 것 · 산 것 모두 한곳에', u: LF + '/mine/', ic: 'pass', c: '#C9A96E' });   /* ★v0.4 맨 위 */
     mine.push({ t: '구매한 여행 이어가기', s: '쓰던 곳으로 바로', u: LF + '/reenter.html', ic: 'pass', c: '#C9A96E' },
       { t: '사랑흐름 여권 찾기', s: '번호가 기억나지 않을 때', u: LF + '/find/', ic: 'find', c: '#7F97B2' },
       { t: '휴대폰 관리', s: '다른 휴대폰 · 대리인', u: LF + '/lf/device.html', ic: 'phone', c: '#5C7FA6' });
