@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.3 · 261210 · [소통 727 · 대표 「권고대로 오케이」 20:04] gift26 만들기 맨 위 한 줄 「🎁 디지털 마음카드 선물권으로 만들어요」만(line) · 결제 상자 자리 큰 줄(big) 뺌 · [무손] 그 밖 v1.2 전부
+   현재 버전 ▶ lf/event.js · v1.3.1 · 261212 · [총괄 · 대표 06:29 「카카오 채널로 문의하라면서 링크 단추가 없다 · 전수로 다 붙여」] 당첨 안내 글 아래 「카카오톡 채널 열기 ›」 단추 · 그 밖 v1.3 그대로
+   (이전)    현재 버전 ▶ lf/event.js · v1.3 · 261210 · [소통 727 · 대표 「권고대로 오케이」 20:04] gift26 만들기 맨 위 한 줄 「🎁 디지털 마음카드 선물권으로 만들어요」만(line) · 결제 상자 자리 큰 줄(big) 뺌 · [무손] 그 밖 v1.2 전부
    (이전) lf/event.js · v1.2 · 261210 · 상품 공사 · [소통 719 · 대표 「ok」 12월 10일 18시 27분] 행사 gift26 「디지털 마음카드 선물권」 한 칸(선물권 주소 /card/gift/ 에서 표시 · 마감 12월 25일 밤 12시 · 서버 21) · 주소 ?ev=gift26 으로 와도 표시(카톡 › 바깥 브라우저로 넘어가도 이어지게) · 의견 단추 없는 행사(nofb)는 응모 칸을 그리지 않음 · 화면 말에 값 · 「무료」 · 「휴대폰 하나에 한 장」 없음 · [무손] xmas26 · 그 밖 v1.1 전부
    (이전) lf/event.js · v1.1 · 261208 · 공통 부품 P30 「행사 틀」 · 상품 공사가 고침(총괄 창 저장소 막힘 · 소통 638)
    [대표 12월 8일 8시 29분 「어떤 경로로 들어오든 12월 10일까지 무료 · 어차피 한 사람(휴대폰 하나)에 한 장 · 무료라 해 놓고 돈 받으면 황당」]
@@ -144,7 +145,7 @@
     var d = document.createElement('div'); d.className = 'lfpo'; d.id = 'lfevFb';
     function noHtml(no) {
       return '<div style="text-align:center"><h4>🎁 응모됐어요</h4><div class="lfev-no">' + esc(no) + '</div>'
-        + '<div class="msg">' + E.gift + '<br>당첨 번호는 사랑흐름 카카오톡 채널에 올려요. 당첨되시면 이 번호를 채널 채팅으로 보내 주세요.</div>'
+        + '<div class="msg">' + E.gift + '<br>당첨 번호는 사랑흐름 카카오톡 채널에 올려요. 당첨되시면 이 번호를 채널 채팅으로 보내 주세요.<br><a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:#FEE500;color:#191919;font-weight:800;text-decoration:none">카카오톡 채널 열기 ›</a></div>'
         + '<div class="lfev-r2"><button type="button" class="cp" id="lfevCp">📋 응모 번호 복사</button><a class="kk" href="' + CHAN + '" target="_blank" rel="noopener">💬 채널 추가</a></div></div>';
     }
     function wireNo(no) { var c = document.getElementById('lfevCp'); if (c) { c.onclick = function () { var ok = function () { say('응모 번호를 복사했어요'); }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(no).then(ok, function () { say(no); }); } else { say(no); } }; } }

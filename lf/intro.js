@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.7.1 · 2026-12-12 07:00 · 총괄 · 대표님 06:29 「카카오 채널로 문의하라면서 단추가 없다」 · 올라오는 설명 창(sheet) 글에 카카오(톡) 채널 · 상담 · 문의 말이 있고 채널 주소가 없으면 맨 아래 「카카오톡 채널로 문의하기 ›」 단추를 저절로 붙임(각 방 고칠 것 없음)
  * v0.7 · 2026-12-12 06:30 · 총괄 · 대표님 12/11 21:08 · 12/12 06:08 「만든 사람이 고치고 · 자주 들어가 볼 자리가 크게 있어야 로열티 · 구석에 조그맣게 두면 못 찾음 · 어제 명함처럼 단추 둘 · 전수로 한꺼번에」
  *   ① mine 칸 = 작은 밑줄 글 → 색 입힌 상자 「이미 만드신 분」 + 큰 단추 둘(「내 ○○ 보기 ›」 · 「수정 · 관리 ›」) · 만들기 바로 아래 · 늘 보임(check 무시)
  *      mine:{label:'내가 만든 카드', href, what:'카드', view:href(없으면 href), manage:href(없으면 href), sub:'만든 카드를 보고 · 보내고 · 수정해요'}
@@ -129,6 +130,7 @@
   function sheet(t, html) {
     var ov = document.documentElement.style.overflow, d = document.createElement('div'); d.className = 'lfi-sh';
     d.innerHTML = '<div class="lfi-shp" role="dialog" aria-label="' + esc(t) + '"><div class="lfi-sht"><b>' + esc(t) + '</b><button type="button" aria-label="닫기">✕</button></div><div class="lfi-shb">' + html + '</div></div>';
+    if (/카카오(톡)?\s*(채널|상담)|채널로\s*(문의|상담|신청|말씀)/.test(html) && !/pf\.kakao/.test(html)) d.querySelector('.lfi-shb').insertAdjacentHTML('beforeend', '<a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="display:block;margin:14px 0 4px;padding:14px;border-radius:12px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none">카카오톡 채널로 문의하기 ›</a>');   /* ★v0.7.1 */
     document.body.appendChild(d); document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function () { d.classList.add('on'); });
     var done = false;
@@ -188,5 +190,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.7' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.7.1' };
 })();
