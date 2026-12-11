@@ -44,11 +44,13 @@ function inZone(w){ const b=G.ball; if(!b||!b.live||b.side!==w) return false; co
   return rel>-.2&&rel<REACH&&Math.abs(b.x-f.x)<SIDE&&b.y>ZLO&&b.y<ZHI&&(b.vy<0||b.bounces===1); }
 /* 과녁 다섯 · 다복 땅 (가운데 · 앞 왼 · 앞 오른 · 뒤 왼 · 뒤 오른) */
 /* 찍은 곳으로: 다복 땅을 누르면 그 자리(✕)로 공이 정확히 떨어짐 */
-function canPick(){ const b=G.ball; return (G.st==='wait'&&G.serve===0)||(G.st==='play'&&b.live&&b.side===0); }
+function canPick(){ const b=G.ball; return (G.st==='wait'&&G.serve===0)||(G.st==='play'&&b.live&&b.side===0)||preT(); }
+/* 미리 찍기(261211 15시 9분 대표 「넣어」 · 시안 v0.11 에서): 내 공이 다복 쪽으로 날아가는 동안에도 다음에 찰 자리를 찍어 둠 · 친구와 하기는 그대로 */
+function preT(){ const b=G.ball; return !two()&&G.st==='play'&&b.live&&b.side===1; }
 function toCourt(sx,sy){ const k=(sy-HOR)/CAMH; if(k<=0) return null; const x=(sx-W/2)/k, z=F/k-L-D0; return FL()?{x:-x,z:-z}:{x:x,z:z}; }   // 화면 › 땅 자리
 function isIn(x,z,side){ return Math.abs(x)<=CW/2&&(side?(z>0&&z<=L):(z<0&&z>=-L)); }
 function pickAt(x,z){ if(!canPick()) return;   /* 공이 오는 동안은 다시 누르면 바뀜 */ if(z<=.05) { SAY('그물 건너 다복 땅에 찍으세요'); return; } G.choice={x:x,z:Math.min(z,L+1.6)}; G.picks=(G.picks||0)+1; sBounce();
-  SAY(isIn(x,z,1)?'찍은 ✕ 자리에 공이 떨어져요 · 다시 찍으면 바뀌어요':'줄 밖이에요! 그대로 차면 밖으로 나가요 · 다시 누르면 바뀌어요');
+  SAY(isIn(x,z,1)?(preT()?(FL()?'미리 찍어 뒀어요 · 공이 넘어오면 우리 선수가 그 ✕ 로 차요':'미리 찍어 뒀어요 · 공이 넘어오면 그 ✕ 로 차요'):'찍은 ✕ 자리에 공이 떨어져요 · 다시 찍으면 바뀌어요'):'줄 밖이에요! 그대로 차면 밖으로 나가요 · 다시 누르면 바뀌어요');
   if(G.st==='wait') serveMe(); }
 function serveMe(){ const T=G.choice; G.myPick=T; launch(0,T.x,T.z,2.3,false); G.choice=null; G.st='play'; G.rally=0; G.mine=null; }
 function myKick(){ const T=G.choice||{x:0,z:L*.5}; G.myPick=T; launch(0,T.x,T.z,T.z>L*.6?2.3:2.0,false); G.choice=null; G.rally++;
@@ -95,7 +97,7 @@ function step(dt){ G.t+=dt; G.clk=(G.clk||0)+dt; const b=G.ball;
   if(b.side===0&&!G.myMiss&&inZone(0)&&b.bounces===1&&(b.vy<.5||b.y<.35)){ G.opPick=null; myKick(); }
   if(b.side===0&&G.myMiss&&inZone(0)&&b.bounces===1&&b.vy<0&&G.p[0].kick===0){ G.p[0].kick=1; sKick(false); fx('헛발!','#C0392B'); }
   if(b.side===1&&G.cpuMissed&&inZone(1)&&b.bounces===1&&b.vy<0&&G.p[1].kick===0){ G.p[1].kick=1; sKick(false); fx(OPN()+' 헛발!','#2E7D46'); }
-  const bt=$('jkinfo'); if(bt) bt.textContent=(two()&&canPick1())?'친구 차례 · 위쪽 사람이 아래 땅에 떨어질 자리를 찍어요':canPick()?(G.choice?(isIn(G.choice.x,G.choice.z,1)?'찍은 ✕ 자리에 떨어져요':'✕ 가 줄 밖이에요!'):'다복 땅에 떨어질 자리를 찍으세요'):(G.myPick?'찍은 곳으로 날아가요':'다복이 받는 중…'); bt.classList.toggle('go',canPick()&&G.choice==null); if(bt) bt.textContent=CO(bt.textContent).replace(/다복/g,OPN()); }
+  const bt=$('jkinfo'); if(bt) bt.textContent=preT()?(G.choice?'미리 찍어 둔 ✕ 로 다음에 차요':'찍은 곳으로 날아가요 · 다음 자리를 미리 찍어도 돼요'):(two()&&canPick1())?'친구 차례 · 위쪽 사람이 아래 땅에 떨어질 자리를 찍어요':canPick()?(G.choice?(isIn(G.choice.x,G.choice.z,1)?'찍은 ✕ 자리에 떨어져요':'✕ 가 줄 밖이에요!'):'다복 땅에 떨어질 자리를 찍으세요'):(G.myPick?'찍은 곳으로 날아가요':'다복이 받는 중…'); bt.classList.toggle('go',canPick()&&!preT()&&G.choice==null); if(bt) bt.textContent=CO(bt.textContent).replace(/다복/g,OPN()); }
 function end(){ G.st='end'; { const bt=$('jkinfo'); if(bt) bt.textContent='한 판 끝!'; } const a=G.sc[0], c=G.sc[1], det=(FL()?'우리 편(감독 나) ':'나 ')+a+'점 · '+OPN()+' '+c+'점'; SAY(a>c?'이겼다! '+a+' : '+c:OPN()+' 이겼다 · '+a+' : '+c); setTimeout(function(){ if(G&&G.gen===S.gen) finish(a>c,a,c,det); },900); }
 
 /* 그림 */
@@ -169,8 +171,8 @@ function draw(){ if(!W) return; X.clearRect(0,0,W,H); const now=performance.now(
     if(label){ X.fillStyle=col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } }
   // 고를 때: 다복 땅이 노랗게 반짝 · 맨 위 안내 · 처음 세 번은 손가락
   let back=0; if(canPick()){ const pul=(Math.sin(now*6)+1)/2, cc=(x,z)=>{ const q=P(x,z,0); return [q[0],q[1]]; };
-    X.fillStyle='rgba(242,194,48,'+(.12+.14*pul)+')'; poly([cc(-CW/2,.02),cc(CW/2,.02),cc(CW/2,L),cc(-CW/2,L)]); X.fill(); X.strokeStyle='rgba(242,194,48,.9)'; X.lineWidth=3; X.stroke();
-    if(G.choice==null){ X.font='900 '+Math.round(H*.026)+'px sans-serif'; X.textAlign='center'; const t1=(FL()?'나는 감독 · 다복 땅에 찰 자리를 찍어 주세요':(two()?'공이 떨어질 자리를 다복 땅에 찍으세요':'나는 파랑 선수 · 다복 땅에 찍으세요')).replace(/다복/g,OPN()), t2=FL()?'우리 선수(파랑)가 감독이 찍은 ✕ 로 차요':'찍은 곳(✕)에 공이 떨어져요', w=Math.max(X.measureText(t1).width,X.measureText(t2).width)+24, y0=H*.02; X.fillStyle='rgba(30,74,118,.94)'; rr(W/2-w/2,y0,w,H*.082,12); X.fill(); X.fillStyle='#fff'; X.fillText(t1,W/2,y0+H*.033); X.fillStyle='#FFE58A'; X.fillText(t2,W/2,y0+H*.068);
+    X.fillStyle='rgba(242,194,48,'+(preT()?.06+.05*pul:.12+.14*pul)+')'; poly([cc(-CW/2,.02),cc(CW/2,.02),cc(CW/2,L),cc(-CW/2,L)]); X.fill(); X.strokeStyle='rgba(242,194,48,'+(preT()?.45:.9)+')'; X.lineWidth=3; X.stroke();
+    if(G.choice==null&&!preT()){ X.font='900 '+Math.round(H*.026)+'px sans-serif'; X.textAlign='center'; const t1=(FL()?'나는 감독 · 다복 땅에 찰 자리를 찍어 주세요':(two()?'공이 떨어질 자리를 다복 땅에 찍으세요':'나는 파랑 선수 · 다복 땅에 찍으세요')).replace(/다복/g,OPN()), t2=FL()?'우리 선수(파랑)가 감독이 찍은 ✕ 로 차요':'찍은 곳(✕)에 공이 떨어져요', w=Math.max(X.measureText(t1).width,X.measureText(t2).width)+24, y0=H*.02; X.fillStyle='rgba(30,74,118,.94)'; rr(W/2-w/2,y0,w,H*.082,12); X.fill(); X.fillStyle='#fff'; X.fillText(t1,W/2,y0+H*.033); X.fillStyle='#FFE58A'; X.fillText(t2,W/2,y0+H*.068);
       if((G.picks||0)<3){ const o=G.p[1], fx0=(o.x>0?-1:1)*CW*.3, fz=L*.72, q=P(fx0,fz,0), bob=Math.abs(Math.sin(now*5))*q[2]*.25; X.font=Math.round(Math.max(30,q[2]*.7))+'px sans-serif'; X.fillText('👆',q[0]+q[2]*.08,q[1]+q[2]*.6+bob); mark(fx0,fz,'rgba(184,134,11,.55)',''); } } }
   // 내가 찍은 곳 (✕ · 노랑 / 줄 밖이면 빨강)
   const mp=(canPick()&&G.choice)||(G.st==='play'&&G.myPick&&b.live&&b.side===1?G.myPick:null);
