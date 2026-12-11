@@ -10,6 +10,7 @@
  * v0.2 · 2026-12-04 15:30 · 대표님 15시 26분 「병행해서 써 · 디지털 · 모바일」 · alt 칸(함께 부르는 이름) — 디지털 명함(모바일 명함) · 디지털 전단지(모바일 전단지) · 화면은 이름 옆에 작게 · 검색 글에도 둘 다
  * v0.3.1 · 2026-12-05 14:45 · 상품 공사 · 대표님 14시 36분 · 길목 띠 첫 칸 「일곱 서비스」 › 「펼쳐 보기」(위 펼치기 띠를 걷고 이 칸이 대신 · svc-strip v1.3)
  * v0.3 · 2026-12-05 11:20 · 대표님 10:42 「아래 띠는 공통으로 · 자리를 잘 정해야」 · LFProd.dock() = 세 사이트 아래 길목 띠 다섯 칸(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내)의 하나뿐인 정의 — frame.js(사랑흐름) · lf/dock.js(우리 이야기 · 통합 솔루션)가 이것만 그림
+ * v0.4 · 2026-12-12 09:10 · 총괄 · 대표 08:10 「관리 자리 하나 · 어느 길로든」 · mine(관리) 빈 칸 넷 채움(③ 전단지 만들기 화면 · ⑤ 우리 이야기 첫 화면 · ⑥ /nori/ 관리자 창 · ⑦ work 로그인 — 각 방 확인 대기) · lock(열쇠 한 줄) 새 칸 → 「나의 사랑흐름」(/mine/)이 씀
  * 칸: alt 함께 부르는 이름 · k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
  *     hall 견본 모음 · home ⌂ 서비스 홈 · pre 이 상품 화면들의 주소 앞머리(⌂ 판단) · room 맡은 방 · repo 저장소 · who 대상(o 단체 · b 사업자 · p 개인) · kind 무료/유료/주문 · no 상품 번호
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
@@ -18,25 +19,25 @@
   var LF = 'https://www.loveflow.ai.kr', UR = 'https://uriyagi.kr', CW = 'https://work.loveflow.ai.kr', CWD = 'https://cwp-dev.pages.dev';  /* 261209 소통 681 · 684 정식 주소 work · 옛 개발 주소는 ⌂ 판단(pre)에만 남김 */
   var P = [
     { no: 1, k: 'card', n: '디지털 명함', alt: '모바일 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함 한 장에 담아요.',
-      entry: UR + '/card/my/', make: UR + '/card/new/', mine: UR + '/card/my/?m=1', hall: UR + '/card/hall/',
+      entry: UR + '/card/my/', make: UR + '/card/new/', mine: UR + '/card/my/?m=1', lock: '카카오 로그인', hall: UR + '/card/hall/',
       home: UR + '/card/my/', pre: [UR + '/card/'], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
     { no: 2, k: 'home', n: '모바일 홈페이지', one: '명함에서 한 걸음 더, 사업 · 단체를 소개하는 작은 홈페이지예요.',
-      entry: UR + '/home/', make: UR + '/card/new/?m=pay&hm=1', mine: UR + '/card/my/?m=1', hall: UR + '/home/hall/',
+      entry: UR + '/home/', make: UR + '/card/new/?m=pay&hm=1', mine: UR + '/card/my/?m=1', lock: '카카오 로그인 · 명함 관리 안에서', hall: UR + '/home/hall/',
       home: UR + '/home/', pre: [UR + '/home/'], room: '우리 이야기', repo: 'uriyagi', who: 'ob', kind: '유료 · 주문' },
     { no: 3, k: 'poster', n: '디지털 전단지', alt: '모바일 전단지', one: '행사 · 할인 · 모집 소식을 한 장에 담아 링크로 나눠요.',
-      entry: null, make: LF + '/poster/make.html', mine: null, hall: LF + '/card/poster-sample.html',
+      entry: null, make: LF + '/poster/make.html', mine: LF + '/poster/make.html', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: LF + '/card/poster-sample.html',
       home: LF + '/poster/make.html', pre: [LF + '/poster/'], room: '상품 공사', repo: 'loveflow', who: 'ob', kind: '유료' },
     { no: 4, k: 'mcard', n: '마음 카드', one: '봉투를 열면 소리와 함께 펼쳐지는 계절 인사 카드예요.',
-      entry: LF + '/card/home.html', make: LF + '/card/make.html', mine: LF + '/card/mine.html', hall: null,
+      entry: LF + '/card/home.html', make: LF + '/card/make.html', mine: LF + '/card/mine.html', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: null,
       home: LF + '/card/home.html', pre: [LF + '/card/'], room: '상품 공사', repo: 'loveflow', who: 'obp', kind: '유료' },
     { no: 5, k: 'room', n: '우리 이야기방', one: '모임 · 단체 · 사업의 사진과 이야기를 함께 쌓아요.',
-      entry: UR + '/?plaza=1', make: UR + '/?open=form&kind=story', mine: null, hall: UR + '/?plaza=1',
+      entry: UR + '/?plaza=1', make: UR + '/?open=form&kind=story', mine: UR + '/', lock: '카카오 로그인 · 내 방', hall: UR + '/?plaza=1',
       home: UR + '/?plaza=1', pre: [], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
     { no: 6, k: 'nori', n: '그때 그 놀이', one: '찾아온 분이 휴대폰으로 옛날 놀이를 즐기고 선물을 받아요.',
-      entry: LF + '/nori/about/', make: LF + '/nori/buy/', mine: null, hall: LF + '/nori/',
+      entry: LF + '/nori/about/', make: LF + '/nori/buy/', mine: LF + '/nori/', lock: '관리자 번호', hall: LF + '/nori/',
       home: LF + '/nori/', pre: [LF + '/nori/'], room: '그때 그 놀이', repo: 'loveflow', who: 'ob', kind: '무료 · 유료' },
     { no: 7, k: 'cwp', n: '통합 솔루션', one: '회계 · 회의 · 직인 같은 단체 · 사업 사무를 한곳에서 해요.',
-      entry: CW + '/#/intro', make: null, mine: null, hall: null,
+      entry: CW + '/#/intro', make: null, mine: CW + '/', lock: '카카오 로그인 · 단체 명부 휴대폰', hall: null,
       home: CW + '/#/intro', pre: [CW + '/', CWD + '/'], room: 'AI 협업', repo: 'cwp(별도)', who: 'ob', kind: '주문' }
   ];
   /* 일곱 상품 밖 · 사랑흐름 본래 서비스(여행 · 기록 · 무료 마음 전하기) — 같은 꼴 */

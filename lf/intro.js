@@ -1,4 +1,9 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.8 · 2026-12-12 09:00 · 총괄 · 대표 08:10 · 08:42 「체계 · 일관성 · 같은 자리 · 준비물 · 패키지 강점 · 관리 하나」 → 「사랑흐름 손님 길 표준 v1」 열한 자리를 이 부품 하나가 그림
+ *   새 칸: faq:[{q,a}] 자주 묻는 질문(자리 5 · 누르면 창) · prep:['준비물',…] 또는 {items,note} 만들기 전에 준비하세요(자리 6 · 만들기 바로 위)
+ *   pack: 자리 10 「사랑흐름 패키지 구매」 상자 — 늘 붙음(끄려면 pack:false) · 단추 → /use/pack/?from=(key)
+ *   이미 만드신 분 상자 아래 「내가 만든 것 모두 · 나의 사랑흐름 ›」(/mine/) 한 줄
+ *   key: 상품 열쇠(card · home · poster · mcard · room · nori · cwp) — 패키지 · 나의 사랑흐름이 어느 상품에서 왔는지 앎
  * v0.7.1 · 2026-12-12 07:00 · 총괄 · 대표님 06:29 「카카오 채널로 문의하라면서 단추가 없다」 · 올라오는 설명 창(sheet) 글에 카카오(톡) 채널 · 상담 · 문의 말이 있고 채널 주소가 없으면 맨 아래 「카카오톡 채널로 문의하기 ›」 단추를 저절로 붙임(각 방 고칠 것 없음)
  * v0.7 · 2026-12-12 06:30 · 총괄 · 대표님 12/11 21:08 · 12/12 06:08 「만든 사람이 고치고 · 자주 들어가 볼 자리가 크게 있어야 로열티 · 구석에 조그맣게 두면 못 찾음 · 어제 명함처럼 단추 둘 · 전수로 한꺼번에」
  *   ① mine 칸 = 작은 밑줄 글 → 색 입힌 상자 「이미 만드신 분」 + 큰 단추 둘(「내 ○○ 보기 ›」 · 「수정 · 관리 ›」) · 만들기 바로 아래 · 늘 보임(check 무시)
@@ -71,6 +76,9 @@
       + '.lfi-shb .ci{font-size:38px;line-height:1;text-align:center;margin:4px 0 8px}.lfi-shb p{margin:0 0 10px;font-size:16px;line-height:1.7}.lfi-shb .cim{display:block;width:100%;margin:6px 0 10px}.lfi-shb .cex{display:block;margin:12px 0 4px;padding:14px;border-radius:12px;background:#F1F5FA;color:#1E4A76;font-weight:800;font-size:15px;text-decoration:none;text-align:center;border:0;width:100%;font-family:inherit;cursor:pointer}'
       + '.lfi .mb{margin:18px 0 0;padding:16px 16px 14px;border-radius:16px;background:#EEF3F9;border:1px solid #D7E2EE}.lfi .mb>b{display:block;font-size:16.5px;color:#1E4A76}.lfi .mb p{margin:4px 0 12px;font-size:14.5px;line-height:1.5;color:#4A525C;word-break:keep-all}'
       + '.lfi .mb .mr{display:flex;gap:8px}.lfi .mb .mr a{flex:1;min-width:0;text-align:center;padding:14px 4px;border-radius:12px;font-weight:800;font-size:15.5px;text-decoration:none;word-break:keep-all;background:#fff;border:1.5px solid #1E4A76;color:#1E4A76}.lfi .mb .mr a.v{background:#1E4A76;color:#fff}'
+      + '.lfi .pp{background:#FFF9EC;border-color:#EAD9B0}.lfi .pp ul{margin:6px 0 0;padding-left:20px}.lfi .pp li{margin:4px 0;font-size:15px;line-height:1.55;word-break:keep-all}.lfi .pp .pn{margin:8px 0 0;font-size:13.5px;color:#6B6257}'
+      + '.lfi .fq h2,.lfi .pk h2{margin:0 0 8px}.lfi .mb .hub{display:block;margin-top:10px;text-align:center;font-size:14px;font-weight:800;color:#1E4A76}'
+      + '.lfi .pk{background:linear-gradient(180deg,#F3F0FA,#fff);border-color:#D9D0EE}.lfi .pk ol{margin:6px 0 10px;padding-left:20px}.lfi .pk li{margin:6px 0;font-size:15px;line-height:1.55;word-break:keep-all}.lfi .pk li b{color:#2A1F5C}.lfi .pk .pkx{display:block;margin:4px 0 10px;font-size:14px;font-weight:800;color:#4B33B0}.lfi .pk .pkb{display:block;text-align:center;padding:15px;border-radius:12px;background:#4B33B0;color:#fff;font-weight:800;font-size:16.5px;text-decoration:none}'
       + '.lfi .pr p{margin:0 0 10px;font-size:14.5px;line-height:1.6;word-break:keep-all}.lfi .pr .pi{display:flex;gap:8px}.lfi .pr .pi a{flex:1;text-align:center;background:#fff;border:1px solid #E6DDCF;border-radius:12px;padding:10px 4px;font-size:13.5px;font-weight:800;color:#1E4A76;text-decoration:none}.lfi .pr .pi a b{display:block;font-size:22px}'
       + '.lfi .ht{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E6DDCF;border-radius:16px;padding:12px;margin:14px 0 0;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}.lfi .ht img{width:72px;height:128px;object-fit:cover;border-radius:12px;flex:none}.lfi .ht b{display:block;font-size:16.5px;color:#1E2B4A}.lfi .ht span{display:block;font-size:13.5px;color:#5b6470;margin-top:4px;line-height:1.5}'
       + '.lfi .st{margin:18px 0 0;background:#fff;border-radius:18px;padding:14px 12px 12px;box-shadow:0 2px 10px rgba(27,44,71,.05)}.lfi .st h2{margin:0 0 10px;font-size:16px;text-align:center}'
@@ -141,6 +149,7 @@
     d.querySelector('.lfi-sht button').onclick = function () { bye(false); };
     d.addEventListener('click', function (e) { if (e.target === d) bye(false); });
   }
+  var LFB = /(^|\.)loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';
   function mount(id, o) {
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
@@ -162,10 +171,21 @@
       }).join('') + '</div>' + (o.steps.img ? '<button type="button" class="sp"><img src="' + esc(o.steps.img) + '" alt="' + esc(o.steps.cap || '') + '" loading="lazy"><small>' + esc(o.steps.cap || '') + '</small></button>' : '') + '</div>';
     }
     if ((o.fold || []).length) h += '<div class="fl">' + o.fold.map(function (f, k) { return '<button type="button" class="flb" data-fi="' + k + '">' + esc(f.t) + '<span>›</span></button>'; }).join('') + '</div>';   /* ★v0.4.3 누르면 올라오는 창 · ★v0.7 만들기 위로(설명 › 만들기) */
+    if ((o.faq || []).length) h += '<div class="fq"><h2>자주 묻는 질문</h2><div class="fl" style="margin-top:0">' + o.faq.map(function (f, k) { return '<button type="button" class="flb" data-qi="' + k + '">' + esc(f.q) + '<span>›</span></button>'; }).join('') + '</div></div>';   /* ★v0.8 자리 5 */
+    var pr = o.prep ? (o.prep.items || o.prep) : null;
+    if (pr && pr.length) h += '<div class="bx pp"><h2>만들기 전에 준비하세요</h2><ul>' + pr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (o.prep.note ? '<p class="pn">' + esc(o.prep.note) + '</p>' : '') + '</div>';   /* ★v0.8 자리 6 */
     if (o.make) h += '<a class="go" href="' + esc(o.make.href) + '">' + esc(o.make.label) + '</a>' + (o.make.note ? '<p class="gn">' + esc(o.make.note) + '</p>' : '');
     if (o.mine && o.mine.href) { var mw = o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것';   /* ★v0.7 이미 만드신 분 상자 */
-      h += '<div class="mb" id="lfiMine"><b>이미 만드신 분</b><p>' + esc(o.mine.sub || ('만든 ' + mw + '을(를) 보고 · 보내고 · 수정해요')) + '</p><div class="mr"><a class="v" href="' + esc(o.mine.view || o.mine.href) + '">내 ' + esc(mw) + ' 보기 ›</a><a href="' + esc(o.mine.manage || o.mine.href) + '">수정 · 관리 ›</a></div></div>'; }
+      h += '<div class="mb" id="lfiMine"><b>이미 만드신 분</b><p>' + esc(o.mine.sub || ('만든 ' + mw + '을(를) 보고 · 보내고 · 수정해요')) + '</p><div class="mr"><a class="v" href="' + esc(o.mine.view || o.mine.href) + '">내 ' + esc(mw) + ' 보기 ›</a><a href="' + esc(o.mine.manage || o.mine.href) + '">수정 · 관리 ›</a></div><a class="hub" href="' + LFB + '/mine/">내가 만든 것 모두 · 나의 사랑흐름 ›</a></div>'; }
     if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi' + (o.pair.items.length >= 4 ? ' n4' : '') + '">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
+    if (o.pack !== false) h += '<div class="bx pk"><h2>사랑흐름 패키지 구매</h2><p style="margin:0 0 4px;font-size:15px;color:#2A1F5C;font-weight:700">함께 쓰면 이렇게 이어져요</p><ol>'   /* ★v0.8 자리 10 · 대표 OK 08:42 */
+      + '<li><b>명함 한 장 안에 다 들어가요.</b> 명함을 받은 분이 그 안에서 내 모바일 홈페이지 · 이야기방 사진 · 마음 카드 · 놀이까지 바로 열어 봐요.</li>'
+      + '<li><b>처음 알리고, 다시 인사하고, 다시 찾아오게.</b> 명함으로 알리고, 마음 카드로 인사하고, 이야기방 · 놀이로 다시 찾게 해요.</li>'
+      + '<li><b>내 일에 맞게 담아 드려요.</b> 하시는 일을 고르면 맞는 상품이 미리 담겨요. 빼고 더할 수 있어요.</li>'
+      + '<li><b>관리는 한 곳에서.</b> 산 것은 「나의 사랑흐름」에서 모두 보고 수정해요.</li>'
+      + '<li><b>준비물은 한 장으로.</b> 고른 상품에 필요한 준비물을 한 번에 알려 드려요.</li></ol>'
+      + '<a class="pkx" href="https://uriyagi.kr/card/C-1003/">▶ 실제로 보기 · 복요리 맛집 다복 명함</a>'
+      + '<a class="pkb" href="' + LFB + '/use/pack/' + (o.key ? '?from=' + encodeURIComponent(o.key) : '') + '">사랑흐름 패키지 구매 ›</a></div>';
     el.innerHTML = h + '</div>';
     car(el.querySelector('.sw'));
     icons(el);
@@ -176,6 +196,7 @@
     [].forEach.call(el.querySelectorAll('.wt[data-wi]'), function (b) { b.onclick = function () { var v = o.watch[+b.getAttribute('data-wi')]; if (!v) return; if (v.href) { if (window.LFPeek) { LFPeek.open(v.href, v.label || ''); } else { location.href = v.href; } return; } if (v.src) play(v.src, v.label); }; });
     [].forEach.call(el.querySelectorAll('.st .si'), function (a) { var x = o.steps.items[+a.getAttribute('data-si')]; if (x && x.open) a.onclick = function (e) { e.preventDefault(); x.open(); }; });
     var sp = el.querySelector('.st .sp'); if (sp) sp.onclick = function () { if (o.steps.imgOpen) o.steps.imgOpen(); };
+    [].forEach.call(el.querySelectorAll('.flb[data-qi]'), function (b) { b.onclick = function () { var f = o.faq[+b.getAttribute('data-qi')]; if (f) sheet(f.q, f.html || ('<p>' + esc(f.a) + '</p>')); }; });
     [].forEach.call(el.querySelectorAll('.flb[data-fi]'), function (b) { b.onclick = function () { var f = o.fold[+b.getAttribute('data-fi')]; if (f) sheet(f.t, f.html); }; });
     /* ★v0.6 「이런 게 돼요」 칸 = 진짜 단추 · 누르면 설명 창 */
     [].forEach.call(el.querySelectorAll('.cnb[data-ci]'), function (b) { b.onclick = function () { var c = o.can[+b.getAttribute('data-ci')]; if (!c) return;
@@ -190,5 +211,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.7.1' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.8' };
 })();

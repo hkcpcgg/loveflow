@@ -58,7 +58,7 @@
       h += '<details><summary>무료 · 유료 · 주문제작은 어떻게 달라요</summary><div class="fd">무료는 직접 만들어 바로 쓰는 기본이에요. 유료는 꾸밈 · 기능이 더해진 완성판이고, 값은 만들기를 마치고 결제 바로 앞에서 보여 드려요. 주문제작은 저희가 함께 만들어 드리는 길이에요 — 아래 「문의하기」로 말씀해 주세요.</div></details>'
         + '<details><summary>교육 · 단체 맞춤 문의</summary><div class="fd">회원 디지털 · AI 활용 교육(90분), 단체에 맞춘 통합 솔루션 · 홈페이지 주문제작은 카카오톡으로 말씀해 주시면 안내해 드려요.</div></details>'
         + '<a class="ask" href="https://pf.kakao.com/_ExndxfX/chat">문의하기</a>'
-        + '<a class="mo" href="/use/pack/">내 일에 맞는 묶음으로 고르기 ›</a></div>';   /* ★v0.3 대표 12/5 10:42 「제안은 맨 아래 · 중간에 끼지 않게」 */
+        + '<a class="mo" href="/use/pack/">사랑흐름 패키지 구매 ›</a></div>';   /* ★v0.3 대표 12/5 10:42 「제안은 맨 아래 · 중간에 끼지 않게」 */
       el.innerHTML = h;
       [].forEach.call(el.querySelectorAll('.gs button'), function (b) { b.onclick = function () { cur = b.getAttribute('data-g'); try { history.replaceState(null, '', '#' + cur); } catch (e) {} draw(); var s = el.querySelector('.gw'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     }

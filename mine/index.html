@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ mine/index.html · v1.0 · 261212 · [총괄 · 대표 08:10 「패키지든 낱개든 관리하는 자리 하나 · 어느 경로로든 · 이리 뛰고 저리 뛰지 않게」 · 08:42 OK] 「나의 사랑흐름」 — 일곱 상품 관리 입구를 같은 꼴로 한 화면에 · 이름 · 주소 · 열쇠는 상품 원장(lf/products.js mine · lock)에서만 · 관리 길이 없으면 막지 않고 카카오 상담 단추 · 1단계(열쇠는 아직 상품마다) → 2단계 카카오 로그인 하나는 설계 중 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="/lf/frame.js?v=44"></script><script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=5"></script>
+<title>나의 사랑흐름 · 내가 만든 것 · 사랑흐름</title>
+<style>
+body{margin:0;background:#F4F2EE;color:#1D2433;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.w{max-width:560px;margin:0 auto;padding:18px 16px 30px}
+h1{font-size:24px;margin:6px 0 4px;color:#1E4A76}.lead{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:#4A525C;word-break:keep-all}
+.it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E4E0D8;border-radius:16px;padding:14px;margin:10px 0}
+.it .ic{flex:0 0 46px;height:46px;border-radius:12px;background:#F4EEE4;display:flex;align-items:center;justify-content:center;font-size:24px}
+.it .tx{flex:1;min-width:0}.it b{display:block;font-size:16.5px}.it small{display:block;margin-top:3px;font-size:13px;color:#667085;word-break:keep-all}
+.it a{flex:0 0 auto;padding:12px 12px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.it a.k{background:#FEE500;color:#191919}
+.nt{margin:16px 0 0;padding:14px;border-radius:14px;background:#EEF3F9;font-size:14px;line-height:1.6;color:#3A4A5C;word-break:keep-all}
+.pk{display:block;margin:16px 0 0;text-align:center;padding:15px;border-radius:12px;background:#4B33B0;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+</style></head>
+<body data-lf-title="나의 사랑흐름">
+<div class="w">
+<h1>나의 사랑흐름</h1>
+<p class="lead">만든 것 · 산 것을 여기서 모두 찾아요. 상품을 누르면 그 상품을 보고 · 보내고 · 수정하는 곳으로 바로 가요.</p>
+<div id="L"></div>
+<div class="nt"><b>들어가는 방법</b><br>상품마다 들어가는 방법이 조금 달라요. 각 칸 아래 작은 글씨에 적어 두었어요. 카카오 로그인 하나로 모두 열리게 준비하고 있어요.</div>
+<a class="pk" href="/use/pack/?from=mine">사랑흐름 패키지 구매 ›</a>
+</div>
+<div id="lfFoot"></div>
+<script>
+(function(){var L=window.LFProd,el=document.getElementById('L');if(!L||!el)return;
+var KK='https://pf.kakao.com/_ExndxfX/chat';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+el.innerHTML=L.all.map(function(p){var ic='';try{ic=L.ic(p)}catch(e){}if(!ic)ic='•';
+ var go=p.mine?'<a href="'+esc(p.mine)+'">보기 · 수정 ›</a>':'<a class="k" href="'+KK+'" target="_blank" rel="noopener">문의하기 ›</a>';
+ return '<div class="it"><div class="ic">'+ic+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+(p.mine?'들어가는 방법: '+esc(p.lock||''):'관리 화면을 준비하고 있어요 · 카카오로 말씀해 주세요')+'</small></div>'+go+'</div>';}).join('');
+})();
+</script>
+</body></html>
