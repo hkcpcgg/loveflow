@@ -234,7 +234,7 @@ window.GIFT=(function(){
       if(p===String(SET.adminPin)){ admin('rec'); } else { $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } });
   }
   /* v3.12 · 우리 사업장 숫자 (261129): 서버에 있는 셈(지난 7일 · 운영자와 놀이 한 판)을 보여 주기만 */
-  var GNAME={rp:'가위바위보',hj:'구슬 홀짝',mj:'묵찌빠',br:'쌀보리',dt:'원판 다트',th:'투호',tk:'딱지치기',mb:'구슬치기',pt:'골프',bw:'활쏘기',om:'오목',ak:'알까기',rd:'동그란 딱지',sb:'사방치기',sg:'수건돌리기',aw:'팔씨름',yt:'엿치기',jg:'제기차기',gg:'공기놀이',mg:'무궁화 꽃',yn:'윷놀이',bn:'번데기 돌림판',ru:'운동회 달리기',bk:'박 터뜨리기',gm:'고무줄놀이',gr:'굴렁쇠',gl:'공 굴리기',bc:'벽돌깨기',bm:'블록 맞추기',cg:'칠교놀이'};
+  var GNAME={rp:'가위바위보',hj:'구슬 홀짝',mj:'묵찌빠',br:'쌀보리',dt:'원판 다트',th:'투호',tk:'딱지치기',mb:'구슬치기',pt:'골프',bw:'활쏘기',om:'오목',ak:'알까기',rd:'동그란 딱지',sb:'사방치기',sg:'수건돌리기',aw:'팔씨름',yt:'엿치기',jg:'제기차기',gg:'공기놀이',mg:'무궁화 꽃',yn:'윷놀이',bn:'번데기 돌림판',ru:'운동회 달리기',bk:'박 터뜨리기',gm:'고무줄놀이',gr:'굴렁쇠',gl:'공 굴리기',bc:'벽돌깨기',bm:'돌담 쌓기',cg:'칠교놀이'};
   function loadStats(){ var el=document.getElementById('nSt'); if(!el) return;
     run('stats',[apin,7],function(r){ el=document.getElementById('nSt'); if(!el) return; if(!r||!r.ok){ el.textContent='우리 사업장 숫자를 불러오지 못했어요'; return; }
       var g=r.games||{}, top=Object.keys(g).sort(function(a,b){ return g[b].n-g[a].n; }).slice(0,3), sm=r.sum||{n:0};

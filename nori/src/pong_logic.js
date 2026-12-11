@@ -56,8 +56,8 @@ function pgDraw(){ var c=$('pgcv'); if(!c||!Pg.G) return; var G=Pg.G, S2=G.S, x=
   x.clearRect(0,0,G.w,G.h); x.fillStyle='#1F6B4E'; x.fillRect(X(0),Y(0),TW*S2,TH*S2);
   x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=Math.max(2,S2*.008); x.strokeRect(X(0),Y(0),TW*S2,TH*S2); x.lineWidth=Math.max(1,S2*.004); x.beginPath(); x.moveTo(X(TW/2),Y(0)); x.lineTo(X(TW/2),Y(TH)); x.stroke();
   x.fillStyle='#EDEDED'; x.fillRect(X(-.04),Y(TH/2)-S2*.008,(TW+.08)*S2,S2*.016);
-  function pad(px,py,col){ x.fillStyle=col; var w=PG.PW*S2, h=Math.max(8,PG.PR*2*S2), l=X(px)-w/2, t=Y(py)-h/2; x.beginPath(); if(x.roundRect) x.roundRect(l,t,w,h,h/2); else x.rect(l,t,w,h); x.fill(); }
-  pad(Pg.op,.06,'#D6333F'); pad(Pg.me,TH-.06,'#2F64E0');
+  function pad(px,py,col){ x.fillStyle=col; var w=PG.PW*S2, h=Math.max(10,PG.PR*2*S2), l=X(px)-w/2, t=Y(py)-h/2; x.beginPath(); if(x.roundRect) x.roundRect(l,t,w,h,h/2); else x.rect(l,t,w,h); x.fill(); x.strokeStyle='#FFFFFF'; x.lineWidth=Math.max(2.5,S2*.008); x.stroke(); }   /* 261211 대표 「채가 탁구대 색에 섞여 안 보여」 › 밝은 색 · 흰 테두리 */
+  pad(Pg.op,.06,'#FF8A1F'); pad(Pg.me,TH-.06,'#FFD23F');   /* 상대 주황 · 나 노랑 */
   Pg.marks.forEach(function(m){ x.strokeStyle='rgba(255,255,255,'+(m.t*.7)+')'; x.lineWidth=2; x.beginPath(); x.arc(X(m.x),Y(m.y),(PG.BR+(1-m.t)*.03)*S2,0,7); x.stroke(); });
   var z=b.live?b.z:0; x.fillStyle='rgba(0,0,0,'+(.3-z*1.2)+')'; x.beginPath(); x.ellipse(X(b.x),Y(b.y),PG.BR*S2*(1-z*.8),PG.BR*S2*.7*(1-z*.8),0,0,7); x.fill();
   x.fillStyle='#FFFFFF'; x.beginPath(); x.arc(X(b.x),Y(b.y)-z*S2*.8,PG.BR*S2*(1+z*2),0,7); x.fill(); }

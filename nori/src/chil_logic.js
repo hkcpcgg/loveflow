@@ -4,7 +4,7 @@
    모양은 6가지(쉬움 셋 · 어려움 셋) — 판마다 하나 · 정해 둔 풀이는 풀이기로 확인했고 · 다른 방법으로 채워도 맞음(칸 하나하나 비교).
    한 차례 = 3분. 나 먼저 · 다음 사장님(친구) 같은 모양 · 빨리 맞춘 쪽이 이김. 못 맞추면 3분+.
    사장님: BOSS.chil.t[쉬움 · 어려움] 걸리는 초(판마다 그 안에서 하나) · 조각이 하나씩 제자리로 가는 것을 6배 빨리 보여 줌. 빨간 원 · 빛살 · 테두리 · 음영 없음. */
-var CG={TIME:180, HINT:15, FAST:6, PZ:[{"n":"네모","w":4,"h":4,"p":[[[0,0],[4,0],[2,2]],[[0,4],[0,0],[2,2]],[[2,4],[0,4],[1,3]],[[1,3],[2,2],[3,3],[2,4]],[[3,1],[3,3],[2,2]],[[4,4],[4,2],[2,4]],[[3,3],[4,2],[4,0],[3,1]]],"lv":0},{"n":"큰 세모","w":8,"h":4,"p":[[[0,4],[4,4],[2,2]],[[4,4],[4,0],[2,2]],[[4,4],[4,2],[6,4]],[[4,2],[5,3],[6,2],[5,1]],[[4,0],[4,2],[5,1]],[[5,3],[6,4],[8,4],[7,3]],[[5,3],[7,3],[6,2]]],"lv":0},{"n":"기운 네모","w":8,"h":4,"p":[[[4,4],[0,4],[2,2]],[[4,0],[4,4],[2,2]],[[4,0],[4,2],[6,0]],[[4,2],[5,1],[6,2],[5,3]],[[4,4],[4,2],[5,3]],[[5,1],[6,0],[8,0],[7,1]],[[5,1],[7,1],[6,2]]],"lv":0},{"n":"돛단배","w":6,"h":5,"p":[[[3,4],[3,2],[4,3]],[[3,4],[4,3],[6,3],[5,4]],[[3,4],[5,4],[4,5]],[[3,2],[4,1],[5,2],[4,3]],[[4,5],[0,5],[2,3]],[[3,0],[3,4],[1,2]],[[0,3],[0,5],[2,3]]],"lv":1},{"n":"오리","w":7,"h":6,"p":[[[5,3],[5,5],[4,4]],[[3,3],[4,2],[5,3],[4,4]],[[7,3],[6,2],[4,2],[5,3]],[[6,2],[4,2],[5,1]],[[6,6],[2,6],[4,4]],[[0,4],[4,4],[2,6]],[[6,0],[4,0],[6,2]]],"lv":1},{"n":"나무","w":5,"h":8,"p":[[[3,1],[1,1],[2,0]],[[0,1],[4,1],[2,3]],[[3,2],[3,6],[1,4]],[[3,3],[3,5],[5,3]],[[2,5],[3,6],[3,8],[2,7]],[[0,3],[1,2],[2,3],[1,4]],[[2,0],[4,0],[3,1]]],"lv":1}],
+var CG={TIME:180, HINT:15, FAST:6, PRE:4, PZ:[{"n":"네모","w":4,"h":4,"p":[[[0,0],[4,0],[2,2]],[[0,4],[0,0],[2,2]],[[2,4],[0,4],[1,3]],[[1,3],[2,2],[3,3],[2,4]],[[3,1],[3,3],[2,2]],[[4,4],[4,2],[2,4]],[[3,3],[4,2],[4,0],[3,1]]],"lv":0},{"n":"큰 세모","w":8,"h":4,"p":[[[0,4],[4,4],[2,2]],[[4,4],[4,0],[2,2]],[[4,4],[4,2],[6,4]],[[4,2],[5,3],[6,2],[5,1]],[[4,0],[4,2],[5,1]],[[5,3],[6,4],[8,4],[7,3]],[[5,3],[7,3],[6,2]]],"lv":0},{"n":"기운 네모","w":8,"h":4,"p":[[[4,4],[0,4],[2,2]],[[4,0],[4,4],[2,2]],[[4,0],[4,2],[6,0]],[[4,2],[5,1],[6,2],[5,3]],[[4,4],[4,2],[5,3]],[[5,1],[6,0],[8,0],[7,1]],[[5,1],[7,1],[6,2]]],"lv":0},{"n":"돛단배","w":6,"h":5,"p":[[[3,4],[3,2],[4,3]],[[3,4],[4,3],[6,3],[5,4]],[[3,4],[5,4],[4,5]],[[3,2],[4,1],[5,2],[4,3]],[[4,5],[0,5],[2,3]],[[3,0],[3,4],[1,2]],[[0,3],[0,5],[2,3]]],"lv":1},{"n":"오리","w":7,"h":6,"p":[[[5,3],[5,5],[4,4]],[[3,3],[4,2],[5,3],[4,4]],[[7,3],[6,2],[4,2],[5,3]],[[6,2],[4,2],[5,1]],[[6,6],[2,6],[4,4]],[[0,4],[4,4],[2,6]],[[6,0],[4,0],[6,2]]],"lv":1},{"n":"나무","w":5,"h":8,"p":[[[3,1],[1,1],[2,0]],[[0,1],[4,1],[2,3]],[[3,2],[3,6],[1,4]],[[3,3],[3,5],[5,3]],[[2,5],[3,6],[3,8],[2,7]],[[0,3],[1,2],[2,3],[1,4]],[[2,0],[4,0],[3,1]]],"lv":1}],
   P:{B:[[0,0],[4,0],[2,2]],M:[[4,4],[4,2],[2,4]],S:[[4,0],[4,2],[3,1]],Q:[[2,2],[3,1],[4,2],[3,3]],L:[[0,4],[1,3],[3,3],[2,4]]},
   KS:['B','B','M','S','S','Q','L'], COL:['#2F64E0','#7FA7F0','#3BA370','#F2B32C','#E0A040','#8C7B5C','#5BB5C8']}, Cg={}, cgraf=0, CGO={};
 var CGQ=[[.5,.2],[.8,.5],[.5,.8],[.2,.5]];
@@ -31,8 +31,10 @@ function cgSol(){ var z=Cg.pz, G=cgGeo(); return z.p.map(function(pl){ var cs=cg
   ['B','M','S','Q','L'].forEach(function(k){ CGO[k].forEach(function(o,oi){ if(o.key===nk){ k0=k; o0=oi; } }); });
   return {k:k0,o:o0,x:mx+G.tx,y:my+G.ty}; }); }
 function cgStart(){ Cg={gen:S.gen,who:0,ph:'wait',t:[0,0],hint:[0,0],done:[false,false],tip:0,sel:-1,
-    pz:CG.PZ[Math.floor(Math.random()*CG.PZ.length)]};
-  var T=BOSS.chil?BOSS.chil.t[Cg.pz.lv]:[[45,85],[75,135]][Cg.pz.lv]; Cg.cpuT=(T[0]+Math.random()*(T[1]-T[0]))*(1+((BOSS.cur||1.5)-1.5)*-.12);
+    pz:(function(){ var e=CG.PZ.filter(function(z){ return !z.lv; }); return e[Math.floor(Math.random()*e.length)]; })()};
+  /* 쉬운 시작(261211 20시 34분 대표 「3 가」): 쉬운 모양만 · 일곱 조각 가운데 넷은 미리 제자리 · 셋만 맞춤 · 그림자 안에 조각 자리를 흐린 선으로 */
+  Cg.pre=[0,1,2,3,4,5,6].sort(function(){ return Math.random()-.5; }).slice(0,CG.PRE);
+  var T=BOSS.chil?BOSS.chil.t[Cg.pz.lv]:[[45,85],[75,135]][Cg.pz.lv]; Cg.cpuT=(T[0]+Math.random()*(T[1]-T[0]))*(1+((BOSS.cur||1.5)-1.5)*-.12)*(7-CG.PRE)/7;
   S.u='초'; S.sc=[0,0];
   var bd=$('board'); bd.classList.add('chil');
   bd.innerHTML='<div class="cgclk" id="cgclk">0:00</div><div class="cgname" id="cgname"></div><svg id="cgsvg" class="cgsvg"></svg>';
@@ -53,17 +55,17 @@ function cgTurn(p){ var g=S.gen; Cg.who=p; Cg.ph='wait'; Cg.t[p]=0; Cg.hint[p]=0
   $('cgFlip').addEventListener('click',function(){ if(Cg.sel>=0) cgFlip(Cg.sel); else $('say').innerHTML='<b>조각을 먼저 톡</b> 골라 주세요'; });
   $('cgHint').addEventListener('click',function(){ cgHint(); });
   [].forEach.call($('act').querySelectorAll('button'),function(b){ b.disabled=!mine; });
-  Cg.pc=cgLay0(); Cg.tg=cgTarget(); Cg.sol=cgSol(); cgDraw();
+  Cg.pc=cgLay0(); Cg.tg=cgTarget(); Cg.sol=cgSol(); (Cg.pre||[]).forEach(function(si){ var so=Cg.sol[si], pl=cgPlaced(); if(pl.sol[si]) return; for(var i=0;i<Cg.pc.length;i++){ if(pl.pc[i]||Cg.pc[i].k!==so.k) continue; var q=Cg.pc[i]; q.o=so.o; q.x=so.x; q.y=so.y; return; } }); cgDraw();
   if(p===1&&two()){ $('say').innerHTML='<b>친구 차례</b> · 폰을 친구에게 넘겨 주세요 · 같은 모양';
     $('act').innerHTML='<div class="sbrow"><button type="button" class="big" id="cgRdy">친구 · 준비됐어요</button></div>';
     $('cgRdy').addEventListener('click',function(){ cgTurnBtns(); cgGo(); }); return; }
-  $('say').innerHTML= p===0 ? '<b>내 차례</b> · 조각을 끌어 「'+esc(Cg.pz.n)+'」 모양을 채워요' : '<em>'+esc(nm(1))+' 차례</em> · 지켜보세요 (빨리 보기)';
+  $('say').innerHTML= p===0 ? '<b>내 차례</b> · 넷은 놓아 뒀어요 · 남은 <b>세 조각</b>을 끌어 빈 곳을 채워요' : '<em>'+esc(nm(1))+' 차례</em> · 지켜보세요 (빨리 보기)';
   setTimeout(function(){ if(g===S.gen) cgGo(); },p===0?500:900); }
 function cgTurnBtns(){ $('act').innerHTML='<div class="cgbtns b"><button type="button" id="cgRot">↻ 돌리기</button><button type="button" id="cgFlip">⇋ 뒤집기</button><button type="button" id="cgHint">도움 +15초</button></div>';
   $('cgRot').addEventListener('click',function(){ if(Cg.sel>=0) cgRotate(Cg.sel); }); $('cgFlip').addEventListener('click',function(){ if(Cg.sel>=0) cgFlip(Cg.sel); }); $('cgHint').addEventListener('click',function(){ cgHint(); }); }
 function cgGo(){ var g=S.gen, cpu=Cg.who===1&&!two(); Cg.ph='go'; Cg.last=performance.now();
-  if(Cg.who===0&&Cg.tip<1){ Cg.tip++; var e=document.querySelector('#cgsvg .cgp'); if(e) NA.point(e,'끌어서 모양 위로 · 톡 = 돌리기',.5,.5); }
-  if(cpu){ Cg.cpuPlan=[]; var n=7, order=[0,1,2,3,4,5,6].sort(function(){ return Math.random()-.5; }); order.forEach(function(si,i){ Cg.cpuPlan.push({at:Cg.cpuT*(i+1)/n*(.85+Math.random()*.15),si:si}); }); Cg.cpuPlan[n-1].at=Cg.cpuT; }
+  if(Cg.who===0&&Cg.tip<1){ Cg.tip++; var pl0=cgPlaced(), e=null; for(var i=0;i<Cg.pc.length&&!e;i++) if(!pl0.pc[i]) e=document.querySelector('#cgsvg .cgp[data-i="'+i+'"]'); if(e) NA.point(e,'끌어서 빈 곳으로 · 톡 = 돌리기',.5,.5); }
+  if(cpu){ Cg.cpuPlan=[]; var order=[0,1,2,3,4,5,6].filter(function(si){ return (Cg.pre||[]).indexOf(si)<0; }).sort(function(){ return Math.random()-.5; }), n=order.length; order.forEach(function(si,i){ Cg.cpuPlan.push({at:Cg.cpuT*(i+1)/n*(.85+Math.random()*.15),si:si}); }); Cg.cpuPlan[n-1].at=Cg.cpuT; }
   cancelAnimationFrame(cgraf); (function lp(){ if(g!==S.gen||Cg.ph!=='go') return; var now=performance.now(), k=cpu?CG.FAST:1, dt=Math.min(.05,(now-Cg.last)/1000)*k; Cg.last=now;
     Cg.t[Cg.who]+=dt; cgClock(); if(Cg.t[Cg.who]+Cg.hint[Cg.who]>=CG.TIME){ cgEnd(false); return; }
     if(cpu) while(Cg.cpuPlan.length&&Cg.t[1]>=Cg.cpuPlan[0].at){ cgCpuPut(Cg.cpuPlan.shift().si); if(Cg.ph!=='go') return; }
