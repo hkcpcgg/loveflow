@@ -1,4 +1,7 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.6 · 2026-12-12 06:20 · 총괄 · 대표님 12/11 21:03 「「이런 게 돼요」가 단추처럼 보이는데 눌러도 아무 일이 없다 · 몇 번 지적」 · 12/12 05:59 「아직도 있냐 · 총괄은 체크 안 하냐」
+ *   can 칸에 d(설명) · img(그림) · ex(실물 예시) 를 받으면 그 칸이 진짜 단추가 됨: 짧고 굵은 제목 + 「자세히 ›」 · 누르면 아래에서 올라오는 설명 창(v0.4.3 sheet 그대로 · ✕ · 바깥 · 뒤로 = 닫기 · 보던 자리)
+ *   can:[{ic,t,d:['초등학생도 아는 한 줄','둘째 줄'],img,ex:{href,name}|{src,name}}] · d 없는 칸은 예전 그대로(그림만) — 각 방은 데이터만 채움 · 꼴 = /card/gift/ v1.3 · 우리 이야기 card/can.js v1 (이 표준이 나왔으니 걷고 데이터로 옮김)
  * v0.5.1 · 2026-12-05 12:50 · 총괄 · 대표님 12/5 12:37 「장황하지 않게 · 펼쳐지는 게 아니라 누르면 올라와 보고 닫고」 · 접힘(fold) 칸을 제자리에서 펼치지 않고 이름 한 줄씩 · 누르면 아래에서 올라오는 창(✕ · 바깥 누름 · 뒤로 가기 = 닫기 · 보던 자리 그대로) · 데이터(fold:[{t,html}]) 그대로 · 각 방 고칠 것 없음
  * v0.5 · 2026-12-05 11:10 · 상품 공사 · 대표님 11시 3분 「주소 복사만 해서 보내면 된다는 걸 알려야 · 1 · 2 · 3 다 해」 → steps 칸: 만들기 단추 위 세 칸 띠(① ② ③ · 칸마다 눌러 감) + 그림 한 장(완성되면 나오는 상자) · 없으면 그대로
  *   steps:{title, items:[{ic,t,href|open}], img, cap, imgOpen}
@@ -57,6 +60,9 @@
       + '.lfi .more{display:block;text-align:center;margin:10px 0 0;padding:13px;border-radius:14px;background:#C9A96E;color:#2E3A46;font-weight:800;font-size:16px;text-decoration:none}'
       + '.lfi .bx{background:#FFFCF7;border:1px solid #E6DDCF;border-radius:16px;padding:14px 16px;margin:14px 0 0}.lfi .bx h2{margin:0 0 8px;font-size:17px;color:#1E4A76}'
       + '.lfi .cn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfi .cn div{background:#fff;border:1px solid #EEE6D9;border-radius:12px;padding:10px;font-size:14px;line-height:1.45;word-break:keep-all}.lfi .cn b{display:block;font-size:22px;margin-bottom:2px}'
+      + '.lfi .cn .cnb{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid #D9CDB8;border-radius:12px;padding:10px 10px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(30,42,58,.07);word-break:keep-all}.lfi .cn .cnb:active{transform:scale(.98);border-color:var(--lc)}'
+      + '.lfi .cn .cnb b{display:block;font-size:22px;margin-bottom:3px}.lfi .cn .cnb strong{display:block;font-size:14.5px;line-height:1.4;color:#1E2A3A}.lfi .cn .cnb em{display:block;margin-top:6px;font-style:normal;font-size:13px;font-weight:800;color:var(--lc)}'
+      + '.lfi-shb .ci{font-size:38px;line-height:1;text-align:center;margin:4px 0 8px}.lfi-shb p{margin:0 0 10px;font-size:16px;line-height:1.7}.lfi-shb .cim{display:block;width:100%;margin:6px 0 10px}.lfi-shb .cex{display:block;margin:12px 0 4px;padding:14px;border-radius:12px;background:#F1F5FA;color:#1E4A76;font-weight:800;font-size:15px;text-decoration:none;text-align:center;border:0;width:100%;font-family:inherit;cursor:pointer}'
       + '.lfi .pr p{margin:0 0 10px;font-size:14.5px;line-height:1.6;word-break:keep-all}.lfi .pr .pi{display:flex;gap:8px}.lfi .pr .pi a{flex:1;text-align:center;background:#fff;border:1px solid #E6DDCF;border-radius:12px;padding:10px 4px;font-size:13.5px;font-weight:800;color:#1E4A76;text-decoration:none}.lfi .pr .pi a b{display:block;font-size:22px}'
       + '.lfi .ht{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E6DDCF;border-radius:16px;padding:12px;margin:14px 0 0;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}.lfi .ht img{width:72px;height:128px;object-fit:cover;border-radius:12px;flex:none}.lfi .ht b{display:block;font-size:16.5px;color:#1E2B4A}.lfi .ht span{display:block;font-size:13.5px;color:#5b6470;margin-top:4px;line-height:1.5}'
       + '.lfi .st{margin:18px 0 0;background:#fff;border-radius:18px;padding:14px 12px 12px;box-shadow:0 2px 10px rgba(27,44,71,.05)}.lfi .st h2{margin:0 0 10px;font-size:16px;text-align:center}'
@@ -131,7 +137,7 @@
     css(o.color || '#1E4A76');
     var h = '<div class="lfi">';
     if (o.title) h += '<h1>' + o.title + '</h1>';
-    if (o.can && o.can.length) h += '<div class="bx bx0"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c) { return '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
+    if (o.can && o.can.length) h += '<div class="bx bx0"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c, k) { return (c.d || c.ex || c.img) ? '<button type="button" class="cnb" data-ci="' + k + '"><b>' + c.ic + '</b><strong>' + esc(c.t) + '</strong><em>자세히 ›</em></button>' : '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
     h += '<h2 class="sh">' + esc(o.sampleTitle || '이렇게 쓰여요') + '</h2>';
     h += '<div class="sw"><div class="swr">' + (o.samples || []).map(function (s) {
       return '<a' + (s.peek === false ? ' data-nopeek="1"' : '') + ' class="' + (s.fit === 'contain' ? 'ct' : '') + '" href="' + esc(s.href || '#') + '" style="background-image:url(\'' + esc(s.img) + '\')"><span>' + (s.tag ? '<i>' + esc(s.tag) + '</i>' : '') + '<b>' + esc(s.name) + '</b><em>보기 ›</em></span></a>';
@@ -162,7 +168,18 @@
     [].forEach.call(el.querySelectorAll('.st .si'), function (a) { var x = o.steps.items[+a.getAttribute('data-si')]; if (x && x.open) a.onclick = function (e) { e.preventDefault(); x.open(); }; });
     var sp = el.querySelector('.st .sp'); if (sp) sp.onclick = function () { if (o.steps.imgOpen) o.steps.imgOpen(); };
     [].forEach.call(el.querySelectorAll('.flb[data-fi]'), function (b) { b.onclick = function () { var f = o.fold[+b.getAttribute('data-fi')]; if (f) sheet(f.t, f.html); }; });
+    /* ★v0.6 「이런 게 돼요」 칸 = 진짜 단추 · 누르면 설명 창 */
+    [].forEach.call(el.querySelectorAll('.cnb[data-ci]'), function (b) { b.onclick = function () { var c = o.can[+b.getAttribute('data-ci')]; if (!c) return;
+      var d = c.d ? (typeof c.d === 'string' ? [c.d] : c.d) : [], x = c.ex;
+      var hh = '<div class="ci">' + c.ic + '</div>' + d.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + (c.img ? '<img class="cim" src="' + esc(c.img) + '" alt="" loading="lazy">' : '')
+        + (x && (x.href || x.src) ? '<button type="button" class="cex">▶ ' + esc(x.name || '실제로 보기') + '</button>' : '');
+      sheet(c.t, hh);
+      var eb = document.querySelector('.lfi-sh:last-child .cex'); if (eb) eb.onclick = function () {
+        if (x.src) { play(x.src, x.name); return; }
+        var u; try { u = new URL(x.href, location.href); } catch (e) { return; }
+        if (u.origin === location.origin && window.LFPeek && LFPeek.open) LFPeek.open(u.pathname + u.search + u.hash, x.name || ''); else location.href = u.href; };
+    }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.5.1' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.6' };
 })();
