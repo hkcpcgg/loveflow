@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v46 · 261208 · [소통 668 · 대표 12/8 21:10 OK · 표준 v0.2 6장 2 기한 있는 예외] 나눔 기간(2026-12-11 0시 한국 · 서버 마감과 같음 · 날짜 지나면 저절로 원래대로)만 /card/nanum/ · /card/make.html 두 경로에서 카톡 안 › 바깥 브라우저 넘김을 하지 않음(주소 꼬리표가 아니라 경로로 가름 · 이미 퍼진 링크도 해당) · 그 밖 화면 · 우리 이야기 화면은 그대로. [무손] 그 밖 v45 전부.
+   현재 버전 ▶ lf/frame.js · v47 · 261212 · [총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」] 공통 부품 lf/back.js(돌아가는 길) 저절로 부름. [무손] 그 밖 v46 전부.
+   (이전) lf/frame.js · v46 · 261208 · [소통 668 · 대표 12/8 21:10 OK · 표준 v0.2 6장 2 기한 있는 예외] 나눔 기간(2026-12-11 0시 한국 · 서버 마감과 같음 · 날짜 지나면 저절로 원래대로)만 /card/nanum/ · /card/make.html 두 경로에서 카톡 안 › 바깥 브라우저 넘김을 하지 않음(주소 꼬리표가 아니라 경로로 가름 · 이미 퍼진 링크도 해당) · 그 밖 화면 · 우리 이야기 화면은 그대로. [무손] 그 밖 v45 전부.
    (이전) lf/frame.js · v45 · 261205 · [총괄 · 대표 12/5 10:42 「아래 띠 공통 · 자리 잘 정해야」] 아래 길목 띠 다섯 칸을 상품 원장 LFProd.dock() 에서(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내) · 원장을 못 부르면 옛 띠 그대로 · 칸에 u 가 있으면 바로 감 · 항목 em(이모지) · soon(준비 중 · 누르지 못함). [무손] 그 밖 v44 전부.
    (이전) lf/frame.js · v44 · 261204 · [상품 공사 · 대표 17:49 「입력 창이 좁아 다 나가게 생겼다」] 글 쓰는 동안 위 · 아래 띠 숨김(칸에서 칸으로 넘어갈 때 다시 튀어나오던 것 고침) · html.lfx-typing 표시 · 그 칸을 가운데로. [무손] 그 밖 v43 전부.
    (이전) lf/frame.js · v43 · 261203 · [총괄 · 대표 14:25 「손님이 오면 어느 곳으로 모셔야 하는지 · 일곱 아이템 수정이 모든 링크에 반영」] ① ☰ 맨 위에 「사랑흐름 일곱 서비스」(상품 원장 lf/products.js 에서 읽음 · 아이콘 lf/icons.js · 같은 창) ② 「사랑흐름 서비스 이용」 › 「서비스 고르기」(대표 OK 14:25) ③ 아래 ⌂ : 서비스 홈 표에 없으면 원장의 서비스 홈. [무손] 그 밖 v42 전부.
@@ -82,6 +83,7 @@ window.LFKakaoOut = function (u, auto) {
   setTimeout(function () { try { location.replace(go); } catch (e) {} }, auto ? 1400 : 900);
 };
 /* ★v40 늘 새 화면 — 모든 화면 */
+(function () { try { if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
 (function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
 /* ★v18 533 카톡 안에서 열리면 바로 바깥 브라우저로 — 한 창에 한 번 · ?kk=0 이면 안 넘김 */
 (function () {

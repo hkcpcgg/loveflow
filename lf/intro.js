@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.8.1 · 2026-12-12 09:30 · 총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」 · 공통 부품 lf/back.js 저절로 부름
  * v0.8 · 2026-12-12 09:00 · 총괄 · 대표 08:10 · 08:42 「체계 · 일관성 · 같은 자리 · 준비물 · 패키지 강점 · 관리 하나」 → 「사랑흐름 손님 길 표준 v1」 열한 자리를 이 부품 하나가 그림
  *   새 칸: faq:[{q,a}] 자주 묻는 질문(자리 5 · 누르면 창) · prep:['준비물',…] 또는 {items,note} 만들기 전에 준비하세요(자리 6 · 만들기 바로 위)
  *   pack: 자리 10 「사랑흐름 패키지 구매」 상자 — 늘 붙음(끄려면 pack:false) · 단추 → /use/pack/?from=(key)
@@ -149,6 +150,7 @@
     d.querySelector('.lfi-sht button').onclick = function () { bye(false); };
     d.addEventListener('click', function (e) { if (e.target === d) bye(false); });
   }
+  try { if (!window.LFBack && !document.getElementById('lfBackJs')) { var bj = document.createElement('script'); bj.id = 'lfBackJs'; bj.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; bj.async = true; (document.head || document.documentElement).appendChild(bj); } } catch (e) {}   /* ★v0.8.1 돌아가는 길 */
   var LFB = /(^|\.)loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';
   function mount(id, o) {
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
@@ -211,5 +213,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.8' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.8.1' };
 })();
