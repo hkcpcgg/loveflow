@@ -163,7 +163,7 @@ html='''<!DOCTYPE html>
     if(k==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 단추)에서 「홈 화면에 추가」를 눌러 주세요'); } return; }
     var m=document.querySelector('.menu [data-m='+k+']'); if(m){ m.click(); } }); });
   /* 261212 손님 길 표준 v1 자리 8 「수정 · 관리」: /nori/#admin 으로 오면 관리자 창(번호 넣는 곳)을 바로 엶 */
-  if(location.hash==='#admin') setTimeout(function(){ var b=document.querySelector('.own [data-own=admin]'); if(b) b.click(); },700); })();
+  if(location.hash==='#admin'){ var tries=0; (function go(){ tries++; if(window.NORI_API&&window.NORI_KK===undefined&&tries<12){ setTimeout(go,300); return; } var b=document.querySelector('.own [data-own=admin]'); if(b) b.click(); })(); } })();   /* v3.28 서버 답(카카오 단추 여부)을 3초까지 기다림 */
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
