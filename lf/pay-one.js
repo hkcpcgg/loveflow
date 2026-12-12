@@ -1,5 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
+   현재 버전 ▶ lf/pay-one.js · v6.4 · 261212 · [상품-1212-02 설계 v0.2 · 787 · 대표 「1 번부터 7 번까지 쭉」 14:21] 패키지 결제를 그 자리에서 + 이용권
+       ① LFPayOne.pack(상자, { parts:['card','poster'], back:'/use/pack/' }) — 고른 것 합계(결제 서버 op=price 를 더함 · 화면 숫자 안 씀) · 카드 결제 · 계좌이체 두 칩 · 주문번호 LF-PACK-12자리
+       ② LFPayOne.resume('pack', cb) — 돌아오면 결제 서버 승인(pack=고른 것) › 마음 카드 서버 23 a=credit › cb({ state:'paid', vouchers:[{no, what, name}] }) · 이용권은 이 휴대폰에도 기억(lfVouchers)
+       ③ 마음 카드 · 전단지 결제 상자 위에 「이용권으로 완성」(이 휴대폰에 쓸 이용권이 있을 때) · 「이용권 번호가 있어요 ›」(스마트스토어 주문 코드 · 787) — a=redeem
+       ④ 값 기억(lfPayPrice)에 bcard 도 · 그 밖 v6.3 한 줄도 안 바뀜
+   (이전) lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
    (이전) lf/pay-one.js · v6.2 · 261212 · [대표 12:20 「빨강은 경계 · 부정의 색 · 결제를 빨강으로 유도하는 곳은 없음」 · 12:24 「A로 OK」] 결제 단추 빨강 #C8202F › 표준 남색 #1E4A76(깜빡임도 남색) · 고른 결제 방법 칸은 남색 테두리 · 옅은 바탕(누를 곳은 결제 단추 하나만 진하게) · [무손] 그 밖 v6.1 전부
    (이전) lf/pay-one.js · v6.1 · 261212 · [대표 12:01] 결제 상자 아래 「단체 · 법인 계좌 · 세금계산서 … 신청 상담」 · 계좌이체 안내의 「현금영수증 · 법인 계좌」 말 걷음 → 맨 아래 작은 「기타 문의 ›」(카카오 /chat) 하나 · 계좌이체 안내는 「결제 창에서 내 은행 계좌를 골라 바로 결제돼요」 한 줄 · [무손] 그 밖 v6 전부
    (이전) lf/pay-one.js · v6 · 261212 · [총괄-1212-02 ① · 대표 OK 11:35] 결제 방법 「💳 카드 결제」 · 「🏦 계좌이체」 두 단추(모든 결제 상자 · 카드 · 전단지 · 놀이 · 본부) · 계좌이체 = 토스 결제 창 안 바로 승인(method TRANSFER · 현금영수증 소득공제 기본 · 상점 계약 있음) · 사람이 입금 확인하는 무통장(이름 · 휴대폰 입금 신청)은 손님 화면에서 내림(이미 신청한 카드는 그 안내 그대로 · 남은 것만 마무리) · 단체 · 법인 계좌 · 세금계산서는 「○○ 신청 상담 ›」(카카오 /chat · 새 창) · 법인 계좌는 토스 계좌이체 안 됨 한 줄 · 고른 단추 색 #1E4A76 › 남색 #1E4A76 · 서버(결제 서버 · 마음 카드 서버)는 그대로(승인이면 결제 수단과 상관없이 「유료」) · [무손] 그 밖 v5.2 전부
@@ -69,10 +74,10 @@
 
   /* 값 묻기 — 10분 기억 · 서버가 답하지 않으면 0(상자 안 그림) */
   function price(kind, cb){
-    try{ var c = JSON.parse(sessionStorage.getItem('lfPayPrice') || 'null'); if (c && Date.now() - c.at < 600000) { return cb(Number(c[kind]) || 0); } }catch(e){}
+    try{ var c = JSON.parse(sessionStorage.getItem('lfPayPrice') || 'null'); if (c && Date.now() - c.at < 600000 && (kind !== 'bcard' || 'bcard' in c)) { return cb(Number(c[kind]) || 0); } }catch(e){}
     jsonp(PAY, { action: 'tossConfirm', op: 'price' }, function(r){
       if (!r || r.status !== 'ok') { return cb(0); }
-      try{ sessionStorage.setItem('lfPayPrice', JSON.stringify({ at: Date.now(), card: Number(r.card) || 0, poster: Number(r.poster) || 0 })); }catch(e){}
+      try{ sessionStorage.setItem('lfPayPrice', JSON.stringify({ at: Date.now(), card: Number(r.card) || 0, poster: Number(r.poster) || 0, bcard: Number(r.bcard) || 0 })); }catch(e){}   /* v6.4 bcard */
       cb(Number(r[kind]) || 0);
     });
   }
@@ -127,6 +132,11 @@
     + '.lfpo .ux{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}'
     + '.lfpo .evb{border-top:1px dashed #E4DCCB;margin-top:10px;padding-top:2px}'
     + '.lfpo .mon{font-size:13px;color:#1D2433;background:#FFF6E0;border-radius:10px;padding:8px 10px;margin:10px 0 0;line-height:1.55}'
+    + '.lfpo .vbar{border:1.5px solid #1E4A76;border-radius:14px;padding:10px 12px;margin:8px 0 10px;background:#F7F9FC}'
+    + '.lfpo .vbar .vgo{width:100%;min-height:48px;border:0;border-radius:12px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}'
+    + '.lfpo .vbar .vin{display:block;margin:6px auto 0;border:0;background:none;color:#1E4A76;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}'
+    + '.lfpo .vbar .vrow{display:flex;gap:6px;margin-top:6px}.lfpo .vbar .vrow[hidden]{display:none}.lfpo .vbar .vno{flex:1;min-width:0;min-height:44px;border:1.5px solid #D8D2C6;border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;box-sizing:border-box;text-transform:uppercase}'
+    + '.lfpo .vbar .vok{min-width:80px;border:0;border-radius:12px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;cursor:pointer}'
     + '.lfpo .shot{display:flex;gap:6px;margin-top:6px}.lfpo .shot img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #ddd}';
   function css(){ if (document.getElementById('lfpoCss')) { return; } var s = document.createElement('style'); s.id = 'lfpoCss'; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -146,7 +156,7 @@
       lv.innerHTML = '<div class="bx"><h3>결제 창으로 잠시 이동해요</h3><p id="lfpoLvP"></p><div class="row"><button type="button" class="no" id="lfpoNo">취소</button><button type="button" class="yes" id="lfpoGo">결제하러 가기</button></div></div>';
       document.body.appendChild(lv);
     }
-    document.getElementById('lfpoLvP').innerHTML = '카드 결제는 토스 결제 창에서 해요.<br>만든 ' + W.n + '는 그대로 있어요.<br>결제를 마치시면 이 자리로 돌아와요.';
+    document.getElementById('lfpoLvP').innerHTML = '결제는 토스 결제 창에서 해요.<br>' + (W.pk ? '고르신 것은 그대로 있어요.' : '만든 ' + W.n + '는 그대로 있어요.') + '<br>결제를 마치시면 이 자리로 돌아와요.';
     lv.querySelector('h3').textContent = conf ? '안전한 결제를 위해 결제 화면으로 이동해요.' : '결제 창으로 잠시 이동해요';   /* v4 */
     lv.classList.add('on');
     var g = document.getElementById('lfpoGo');
@@ -291,6 +301,7 @@
     }
     price(o.kind, function(n){
       if (!(n > 0)) { el.innerHTML = ''; return; }   /* 판매 스위치 꺼짐 — 아무것도 안 보임 */
+      setTimeout(function(){ vBar(el, o, left, W); }, 0);   /* v6.4 이용권 */
       var BQ = (o.confirm && o.kind === 'card') ? bankReq() : {};
       if (o.confirm && o.kind === 'card' && left.every(function(x){ return BQ[x.id]; })) { el.innerHTML = bankDoneHtml(BQ[left[0].id], n); copyAcct(el); return; }   /* v5 이미 입금 신청한 카드 */
       var nm = o.name || (W.n + ' ' + left.length + W.one);
@@ -350,6 +361,101 @@
     });
   }
 
+  /* ═══ v6.4 이용권 ═══ */
+  var VKEY = 'lfVouchers', VNAME = { card: '마음 카드', poster: '디지털 전단지', bcard: '디지털 명함' };
+  function vAll(){ try{ return JSON.parse(ls(VKEY) || '{}'); }catch(e){ return {}; } }
+  function vPut(list){ var o = vAll(); (list || []).forEach(function(v){ if (v && v.no) { o[v.no] = { what: v.what, used: !!v.used }; } }); ls(VKEY, JSON.stringify(o)); }
+  function vFree(kind){ var o = vAll(), out = []; for (var k in o) { if (o[k].what === kind && !o[k].used) { out.push(k); } } return out; }
+  function vUse(no){ var o = vAll(); if (o[no]) { o[no].used = true; ls(VKEY, JSON.stringify(o)); } }
+  function post(body, cb){
+    fetch(CARD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json(); }).then(function(d){ cb(d || null); })['catch'](function(){ cb(null); });
+  }
+  var VMSG = { none: '이용권 번호를 찾지 못했어요. 한 번 더 봐 주세요.', used: '이미 쓴 이용권이에요.', kind: '이 이용권은 다른 상품용이에요.', off: '쓸 수 없는 이용권이에요. 카카오톡으로 알려 주세요.', notpaid: '결제가 취소된 이용권이에요.', key: '이 휴대폰에서 만든 것만 완성할 수 있어요.', busy: '잠시 뒤 다시 눌러 주세요.' };
+  function vBar(el, o, left, W){
+    var box = el.querySelector('.lfpo'); if (!box || box.querySelector('.vbar') || (o.kind !== 'card' && o.kind !== 'poster')) { return; }
+    var free = vFree(o.kind), d = document.createElement('div'); d.className = 'vbar';
+    var has = free.length >= left.length;
+    d.innerHTML = (has ? '<button type="button" class="vgo">이용권으로 완성하기 · ' + left.length + W.one + '</button><p class="s" style="margin:6px 0 0">이 휴대폰에 ' + W.n + ' 이용권 ' + free.length + '장이 있어요</p>' : '')
+      + '<button type="button" class="vin">이용권 번호가 있어요 ›</button>'
+      + '<div class="vrow" hidden><input type="text" class="vno" maxlength="12" placeholder="예: V-AB23CD45" autocomplete="off"><button type="button" class="vok">완성</button></div>';
+    box.insertBefore(d, box.children[1] || null);
+    function run(nos){
+      var i = 0, bt = d.querySelector('.vgo') || d.querySelector('.vok');
+      function next(){
+        if (i >= left.length) { markPaid(left, 'V'); el.innerHTML = '<div class="lfpo ok"><h4>✓ ' + W.up + '예요</h4><p class="msg">이용권으로 완성했어요. ' + W.same + '</p></div>'; if (o.onVoucher) { try{ o.onVoucher(); }catch(e){} } return; }
+        post({ a: 'redeem', v: nos[i], kind: o.kind, id: left[i].id, k: left[i].k }, function(r){
+          if (r && r.ok) { vUse(nos[i]); i++; return next(); }
+          if (bt) { bt.disabled = false; }
+          if (r && (r.code === 'used' || r.code === 'notpaid' || r.code === 'off')) { vUse(nos[i]); }
+          tip(el, (r && VMSG[r.code]) || '지금은 완성하지 못했어요. 잠시 뒤 다시 해 주세요.');
+        });
+      }
+      if (bt) { bt.disabled = true; }
+      next();
+    }
+    var g = d.querySelector('.vgo'); if (g) { g.onclick = function(){ run(vFree(o.kind).slice(0, left.length)); }; }
+    d.querySelector('.vin').onclick = function(){ var r = d.querySelector('.vrow'); r.hidden = !r.hidden; if (!r.hidden) { d.querySelector('.vno').focus(); } };
+    d.querySelector('.vok').onclick = function(){
+      var v = String(d.querySelector('.vno').value || '').toUpperCase().replace(/\s/g, '');
+      if (/^V[A-Z0-9]{8}$/.test(v)) { v = 'V-' + v.slice(1); }
+      if (!/^V-[A-Z0-9]{8}$/.test(v)) { tip(el, '이용권 번호를 적어 주세요. 예) V-AB23CD45'); return; }
+      if (left.length > 1) { tip(el, '이용권 한 장은 ' + W.n + ' 한 ' + W.one + '이에요. ' + left.length + W.one + '이면 이용권도 ' + left.length + '장 필요해요.'); return; }
+      vPut([{ no: v, what: o.kind }]); run([v]);
+    };
+  }
+
+  /* 패키지 결제 상자 — parts 값은 결제 서버 op=price 를 더함 */
+  function pack(el, o){
+    if (!el) { return; }
+    css();
+    var parts = (o.parts || []).filter(function(x){ return VNAME[x]; }).slice(0, 6);
+    if (!parts.length) { el.innerHTML = ''; return; }
+    price('card', function(){ price('bcard', function(){
+      var c = {}; try{ c = JSON.parse(sessionStorage.getItem('lfPayPrice') || '{}'); }catch(e){}
+      var n = 0, cnt = {};
+      for (var i = 0; i < parts.length; i++) { var u = Number(c[parts[i]]) || 0; if (!u) { el.innerHTML = ''; return; } n += u; cnt[parts[i]] = (cnt[parts[i]] || 0) + 1; }
+      var nm = Object.keys(cnt).map(function(k){ return VNAME[k] + (cnt[k] > 1 ? ' ' + cnt[k] + '장' : ''); }).join(' · ');
+      el.innerHTML = '<div class="lfpo"><h4>사랑흐름 패키지</h4>'
+        + '<div class="sum">' + esc(nm) + ' · <b>' + won(n) + '</b></div>'
+        + '<p class="s" style="margin:0 0 6px;color:#1D2433">결제하시면 이용권이 바로 나와요. 이용권으로 하나씩 만들어 완성해요.</p>'
+        + wayHtml(VW)
+        + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
+        + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
+        + '<button type="button" class="go">결제하기</button>' + grpHtml(VW) + '</div>';
+      var ag = el.querySelector('.ag'), bt = el.querySelector('.go'), mth = 'CARD';
+      Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
+        var tr = b.getAttribute('data-p') === 'TRANSFER'; mth = tr ? 'TRANSFER' : 'CARD';
+        Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(x){ x.classList.toggle('on', x === b); });
+        var t = el.querySelector('.trn'); if (t) { t.hidden = !tr; } tip(el, '');
+      }; });
+      bt.onclick = function(){
+        if (!ag.checked) { ag.focus(); tip(el, '결제 내용을 확인하고 동의에 체크해 주세요'); return; }
+        leave(function(back){
+          var id = oid('pack');
+          ls(PEND, JSON.stringify({ kind: 'pack', ver: o.ver || '', oid: id, amount: n, parts: parts, items: [], at: Date.now() }));
+          var to = location.origin + (o.back || location.pathname); to += (to.indexOf('?') < 0 ? '?' : '&');
+          toss(function(){
+            try{
+              var rq = { method: mth, amount: { currency: 'KRW', value: n }, orderId: id, orderName: '사랑흐름 패키지', successUrl: to + 'cpay=1', failUrl: to + 'cpay=0' };
+              if (mth === 'TRANSFER') { rq.transfer = { cashReceipt: { type: '소득공제' }, useEscrow: false }; } else { rq.card = { useEscrow: false, flowMode: 'DEFAULT' }; }
+              window.TossPayments(CK).payment({ customerKey: 'LFC-' + id.slice(-12) }).requestPayment(rq)['catch'](function(){ back(); });
+            }catch(e){ back(); tip(el, '결제 창을 열지 못했어요'); }
+          }, function(){ back(); tip(el, '결제 창을 불러오지 못했어요'); });
+        }, VW, false);
+      };
+    }); });
+  }
+  var VW = { n: '패키지', one: '개', up: '패키지', sample: '', same: '', pk: true };
+
+  /* 패키지 — 승인 뒤 이용권 받기 */
+  function credit(pend, cb){
+    post({ a: 'credit', orderId: pend.oid }, function(d){
+      if (d && d.ok) { vPut(d.vouchers); ls(PEND, ''); acctOrder(pend.oid); return cb({ state: 'paid', pend: pend, vouchers: d.vouchers || [] }); }
+      cb({ state: 'linkfail', pend: pend, code: d && d.code || 'net' });
+    });
+  }
+
   function tip(el, m){
     var t = el.querySelector('.msg');
     if (!t) { t = document.createElement('p'); t.className = 'msg'; (el.querySelector('.lfpo') || el).appendChild(t); }
@@ -370,6 +476,7 @@
 
   /* 카드 서버에 「유료」 잇기 */
   function link(pend, cb){
+    if (pend.kind === 'pack') { return credit(pend, cb); }   /* v6.4 */
     var body = { a: 'pay', kind: pend.kind, orderId: pend.oid };
     if (pend.kind === 'card') { body.items = pend.items; } else { body.id = pend.items[0].id; body.k = pend.items[0].k; }
     fetch(CARD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
@@ -383,7 +490,7 @@
   /* 결제 서버 승인 — 돈이 실제로 나가는 단계. 답이 없으면 주문을 남겨 두고 다음에 이 화면을 열 때 다시 물음(같은 주문은 두 번 나가지 않음) */
   function confirm(pend, cb){
     jsonp(PAY, { action: 'tossConfirm', paymentKey: pend.pk, orderId: pend.oid, amount: pend.am,
-                 ag: (pend.kind === 'card' ? 'c' : 'p') + (pend.ver || '0-0') + '.1', way: way(), org: org() }, function(r){
+                 ag: (pend.kind === 'card' ? 'c' : (pend.kind === 'pack' ? 'k' : 'p')) + (pend.ver || '0-0') + '.1', way: way(), org: org(), pack: pend.kind === 'pack' ? (pend.parts || []).join(',') : '' }, function(r){
       if (!r) { return cb({ state: 'fail', pend: pend, wait: true, msg: '결제 확인이 늦어지고 있어요. 잠시 뒤 이 화면을 다시 열면 이어서 확인해요.' }); }
       if (r.status !== 'ok') { ls(PEND, ''); return cb({ state: 'fail', pend: pend, msg: r.msg || '결제가 끝나지 않았어요. 카드에서 돈은 나가지 않았어요.' }); }
       pend.confirmed = true; ls(PEND, JSON.stringify(pend));
@@ -411,5 +518,5 @@
     confirm(pend, cb);
   }
 
-  window.LFPayOne = { render: render, resume: resume, relink: link, price: price, paidIds: paidIds, bankReq: bankReq, bank: BANK, pending: function(){ try{ return JSON.parse(ls(PEND) || 'null'); }catch(e){ return null; } } };
+  window.LFPayOne = { render: render, pack: pack, vouchers: vAll, resume: resume, relink: link, price: price, paidIds: paidIds, bankReq: bankReq, bank: BANK, pending: function(){ try{ return JSON.parse(ls(PEND) || 'null'); }catch(e){ return null; } } };
 })();
