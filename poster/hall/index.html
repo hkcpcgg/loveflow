@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ poster/hall/index.html · v1 · 261213 · [상품 공사 · 총괄-1212-47 ① · 설계도 v3 E 꼴 · 5-2 표 전단지 ② = 견본 보기 · 만들기] 디지털 전단지 ② 전체 보기 — 맨 위 「내 전단지 ›」(이 휴대폰에 만든 전단지가 있을 때만 · lfPosterKeys) › ③ /poster/make.html#myBox · 견본 셋(누르면 이 화면 안 창에서 보기만 · lf/peek.js · /poster/sample/?t=) · 「디지털 전단지 만들기 ›」 단추 따로 · 「처음이세요? 안내 보기 ›」 → ① 입구 · 본문 안 다른 서비스 링크 없음 -->
+<html lang="ko">
+<head>
+<script src="/lf/fresh.js?v=2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디지털 전단지 전체 보기 · 사랑흐름</title>
+<meta name="description" content="사랑흐름 디지털 전단지(모바일 전단지) 견본을 모두 보고, 내 전단지를 관리하고, 새로 만들어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사랑흐름">
+<meta property="og:title" content="디지털 전단지 전체 보기 · 사랑흐름">
+<meta property="og:description" content="견본을 눌러 보고, 내 전단지는 맨 위에서 바로.">
+<meta property="og:image" content="https://www.loveflow.ai.kr/poster/img/sample-shop.jpg">
+<meta property="og:url" content="https://www.loveflow.ai.kr/poster/hall/">
+<style>
+:root{--navy:#1E4A76;--ink:#1F2733;--sub:#5A6472;--line:#E4E8EE;--bg:#F6F3EE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.pg{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding:0 0 40px}
+.hd{padding:20px 16px 6px}.hd h1{margin:0;font-size:23px;color:var(--navy)}.hd p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.me{display:flex;align-items:center;gap:12px;margin:12px 16px 4px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--navy);background:#F2F6FA;text-decoration:none;color:var(--ink)}
+.me i{font-style:normal;font-size:26px;line-height:1}.me b{display:block;font-size:16.5px;color:var(--navy)}.me span{font-size:13.5px;color:var(--sub)}.me em{margin-left:auto;font-style:normal;font-weight:800;color:var(--navy);font-size:15px;white-space:nowrap}
+.gh{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 0}.gh b{font-size:18px}.gh span{color:var(--sub);font-size:13.5px}
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 16px}
+.gr a{display:block;text-decoration:none;color:var(--ink);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.11);position:relative}
+.gr img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#F4F6FA}
+.gr em{position:absolute;left:8px;top:8px;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(30,74,118,.92);color:#fff}
+.gr b{display:block;padding:9px 10px 0;font-size:16px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr small{display:block;padding:1px 10px 11px;color:var(--sub);font-size:13.5px}
+.big{display:block;margin:18px 16px 0;padding:16px;text-align:center;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;font-size:16.5px;text-decoration:none}
+.first{display:block;margin:12px 16px 0;padding:13px;text-align:center;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:15px;text-decoration:none}
+.note{margin:14px 16px 0;color:var(--sub);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><h1>디지털 전단지 전체 보기</h1><p>견본을 눌러 실제 전단지 모습을 보세요</p></div>
+  <a class="me" id="me" href="/poster/make.html#myBox" hidden><i>📄</i><div><b>내 전단지</b><span id="meN">이 휴대폰에서 만든 전단지</span></div><em>보기 ›</em></a>
+  <div class="gh"><b>견본</b><span>누르면 보기만 해요</span></div>
+  <div class="gr" id="gr"></div>
+  <a class="big" href="/poster/make.html">디지털 전단지 만들기 ›</a>
+  <a class="first" href="/poster/home.html">처음이세요? 전단지 안내 보기 ›</a>
+  <p class="note">다른 휴대폰에서 만든 전단지는 그 휴대폰에서 「다른 기기로 옮기기」를 하면 여기에도 보여요.</p>
+</div>
+<div id="lfFoot"></div>
+<script>
+(function(){
+  function $(i){return document.getElementById(i);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  /* 견본 = /poster/sample/?t= 셋 (지금 있는 견본만 · 업종별 견본은 대표 결정 뒤 더함) */
+  var S=[
+    {t:'music',img:'/poster/img/sample-music.jpg',tag:'공연 · 발표',name:'동네 음악회',sub:'날짜 · 장소 · 신청'},
+    {t:'shop',img:'/poster/img/sample-shop.jpg',tag:'사업장 행사',name:'가게 잔치',sub:'전화 · 길 찾기'},
+    {t:'learn',img:'/poster/img/sample-learn.jpg',tag:'강좌 · 교육',name:'배움 교실',sub:'모집 · 신청하기'}
+  ];
+  $('gr').innerHTML=S.map(function(x){return '<a href="/poster/sample/?t='+x.t+'" data-peek title="'+esc(x.name)+' 견본"><img src="'+x.img+'" alt="" loading="lazy"><em>'+esc(x.tag)+'</em><b>'+esc(x.name)+'</b><small>'+esc(x.sub)+'</small></a>';}).join('');
+  /* 맨 위 「내 전단지 ›」 = 이 휴대폰에 고침열쇠가 있을 때만 (설계도 v3 5장 · 전단지 주인 = 만든 휴대폰) */
+  var n=0; try{n=Object.keys(JSON.parse(localStorage.getItem('lfPosterKeys')||'{}')||{}).length;}catch(e){}
+  if(n){$('me').hidden=false;$('meN').textContent='이 휴대폰에서 만든 전단지 '+n+'장';}
+})();
+</script>
+<script src="/lf/peek.js?v=0.1"></script><script>if(window.LFPeek){LFPeek.watch('a[data-peek]');}</script>
+<script src="/lf-foot.js" defer></script>
+<script src="/lf/frame.js?v=50"></script>
+</body>
+</html>
