@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/make.html · v3.4 · 261212 · [상품 공사 · 손님 길 표준 v1 전단지 입구 「이미 만드신 분」] #myBox 로 오면 「이 휴대폰에서 만든 포스터」로 부드럽게 내려감 · 없으면 「아직 없어요」 한 줄 · [무손] 그 밖 v3.3 전부 -->
+<!-- ★ 현재 버전 ▶ poster/make.html · v3.5 · 261212 · [운영-1212-04 ② 카카오 로그인 하나] 「이 휴대폰에서 만든 포스터」 목록 밑 「내 카카오에 잇기」 상자(lf/acct.js) · [무손] 그 밖 v3.4 전부 -->
+     <!-- (이전) poster/make.html · v3.4 · 261212 · [상품 공사 · 손님 길 표준 v1 전단지 입구 「이미 만드신 분」] #myBox 로 오면 「이 휴대폰에서 만든 포스터」로 부드럽게 내려감 · 없으면 「아직 없어요」 한 줄 · [무손] 그 밖 v3.3 전부 -->
      <!-- (이전) poster/make.html · v3.3 · 261127 · [사랑흐름 총괄 68번] lf/pay-one.js 꼬리표 ?v=2 › ?v=3 만 바꿈(결제 창 가기 전 맡기기). 그 밖 v3.2 그대로. -->
      <!-- (이전) poster/make.html · v3.2 · 261125 · [착수 차례 5-3] 「이 휴대폰에서 만든 포스터」 아래 「다른 기기로 옮기기」 · 다른 휴대폰에서 수정하려 할 때 「옮기기 번호 넣기」(/card/move.html). 그 밖 v3.1 그대로.
      (이전) poster/make.html · v3.1 · 261125 · lf/pay-one.js 꼬리표 ?v=2 만 바꿈(포스터는 잠그지 않음). 그 밖 v3 그대로.
@@ -188,7 +189,8 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 
 <script src="/my/qrcode.js?v=1"></script>
 <script src="/poster/art.js?v=1"></script>
-<script src="/lf/pay-one.js?v=9"></script>
+<script src="/lf/pay-one.js?v=10"></script>
+<script src="/lf/acct.js?v=1"></script>
 <script>
 var L=window.LFPoster, e=L.esc;
 function $(i){return document.getElementById(i);}
@@ -342,6 +344,7 @@ function drawMine(){
   if(!ids.length){ $('myBox').style.display='none'; if(go){ toast('이 휴대폰에서 만든 전단지가 아직 없어요'); } return; }
   $('myBox').style.display='block';
   $('myList').innerHTML=ids.map(function(id){ return '<a href="/poster/?p='+id+'">'+e(o[id].t||'전단지')+'<small>보기 ›</small></a>'; }).join('');
+  try{ var ab=$('myAcct'); if(!ab){ ab=document.createElement('div'); ab.id='myAcct'; $('myList').parentNode.insertBefore(ab,$('myList').nextSibling); } if(window.LFAcct){ LFAcct.box(ab,{what:'전단지',back:'/poster/make.html#myBox'}); } }catch(x){}   /* v3.5 내 카카오에 잇기(운영-1212-04) */
   if(go){ $('myBox').style.scrollMarginTop='70px'; setTimeout(function(){ $('myBox').scrollIntoView({behavior:'smooth',block:'start'}); },300); }
 }
 

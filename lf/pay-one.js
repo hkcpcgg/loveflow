@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.2 · 261212 · [대표 12:20 「빨강은 경계 · 부정의 색 · 결제를 빨강으로 유도하는 곳은 없음」 · 12:24 「A로 OK」] 결제 단추 빨강 #C8202F › 표준 남색 #1E4A76(깜빡임도 남색) · 고른 결제 방법 칸은 남색 테두리 · 옅은 바탕(누를 곳은 결제 단추 하나만 진하게) · [무손] 그 밖 v6.1 전부
+   현재 버전 ▶ lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
+   (이전) lf/pay-one.js · v6.2 · 261212 · [대표 12:20 「빨강은 경계 · 부정의 색 · 결제를 빨강으로 유도하는 곳은 없음」 · 12:24 「A로 OK」] 결제 단추 빨강 #C8202F › 표준 남색 #1E4A76(깜빡임도 남색) · 고른 결제 방법 칸은 남색 테두리 · 옅은 바탕(누를 곳은 결제 단추 하나만 진하게) · [무손] 그 밖 v6.1 전부
    (이전) lf/pay-one.js · v6.1 · 261212 · [대표 12:01] 결제 상자 아래 「단체 · 법인 계좌 · 세금계산서 … 신청 상담」 · 계좌이체 안내의 「현금영수증 · 법인 계좌」 말 걷음 → 맨 아래 작은 「기타 문의 ›」(카카오 /chat) 하나 · 계좌이체 안내는 「결제 창에서 내 은행 계좌를 골라 바로 결제돼요」 한 줄 · [무손] 그 밖 v6 전부
    (이전) lf/pay-one.js · v6 · 261212 · [총괄-1212-02 ① · 대표 OK 11:35] 결제 방법 「💳 카드 결제」 · 「🏦 계좌이체」 두 단추(모든 결제 상자 · 카드 · 전단지 · 놀이 · 본부) · 계좌이체 = 토스 결제 창 안 바로 승인(method TRANSFER · 현금영수증 소득공제 기본 · 상점 계약 있음) · 사람이 입금 확인하는 무통장(이름 · 휴대폰 입금 신청)은 손님 화면에서 내림(이미 신청한 카드는 그 안내 그대로 · 남은 것만 마무리) · 단체 · 법인 계좌 · 세금계산서는 「○○ 신청 상담 ›」(카카오 /chat · 새 창) · 법인 계좌는 토스 계좌이체 안 됨 한 줄 · 고른 단추 색 #1E4A76 › 남색 #1E4A76 · 서버(결제 서버 · 마음 카드 서버)는 그대로(승인이면 결제 수단과 상관없이 「유료」) · [무손] 그 밖 v5.2 전부
    (이전) lf/pay-one.js · v5.2 · 261205 · [운영 관리 575번] 단추 위 동의 문장 「주문 내용과 이용약관 · 환불정책 · 개인정보처리방침을 확인했고, 결제에 동의합니다」 + 세 링크 같은 자리. [무손] 그 밖 v5.1 전부.
@@ -76,6 +77,12 @@
     });
   }
 
+  /* v6.3 결제 끝 — 주문번호를 내 카카오에 잇기(lf/acct.js · 로그인 안 했으면 기억만 · 나중에 로그인하면 이음 · 운영-1212-04 ③) */
+  function acctOrder(oid){
+    function go(){ try{ window.LFAcct.order(oid); }catch(e){} }
+    if (window.LFAcct) { go(); return; }
+    var sc = document.createElement('script'); sc.src = '/lf/acct.js?v=1'; sc.onload = go; document.head.appendChild(sc);
+  }
   function paidIds(){ try{ return JSON.parse(ls(PAID) || '{}'); }catch(e){ return {}; } }
   function markPaid(items, oid){ var o = paidIds(); items.forEach(function(x){ o[x.id] = oid; }); ls(PAID, JSON.stringify(o)); }
   function oid(kind){
@@ -368,7 +375,7 @@
     fetch(CARD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then(function(r){ return r.json(); })
       .then(function(d){
-        if (d && d.ok) { markPaid(pend.items, pend.oid); ls(PEND, ''); return cb({ state: 'paid', pend: pend }); }
+        if (d && d.ok) { markPaid(pend.items, pend.oid); ls(PEND, ''); acctOrder(pend.oid); return cb({ state: 'paid', pend: pend }); }
         cb({ state: 'linkfail', pend: pend, code: d && d.code || '' });
       })['catch'](function(){ cb({ state: 'linkfail', pend: pend, code: 'net' }); });
   }

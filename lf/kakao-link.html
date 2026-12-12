@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ lf/kakao-link.html · v1 · 261212 · [운영-1212-04 · 카카오 로그인 하나 안 v1.0 · 대표 OK 12:35 · 상품 공사] 카카오에서 돌아오는 화면 — 코드 › 마음 카드 서버 22 a=kakao(계정 열쇠) › 이 휴대폰의 카드 · 전단지를 잇기(a=acctlink) › 결제 끝에 기억한 주문번호 잇기 › 처음 보던 화면으로 · 카카오 개발자 화면 「Redirect URI」에 이 주소 한 줄(대표님 손) -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>내 카카오에 잇기 · 사랑흐름</title>
+<style>
+body{margin:0;background:#F4F2EE;font-family:'Noto Sans KR',-apple-system,sans-serif;color:#1D2433}
+.w{max-width:480px;margin:0 auto;padding:60px 20px 40px;text-align:center}
+.bx{background:#fff;border:1px solid #E4E0D8;border-radius:20px;padding:28px 20px}
+h1{font-size:20px;margin:0 0 10px;color:#1E4A76}p{font-size:15px;line-height:1.7;margin:0 0 16px;color:#475467}
+a.go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#1E4A76;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.sp{width:34px;height:34px;border:3px solid #D6E0EC;border-top-color:#1E4A76;border-radius:50%;margin:0 auto 16px;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="w"><div class="bx" id="bx"><div class="sp"></div><h1>카카오에 잇고 있어요</h1><p>잠시만 기다려 주세요.</p></div></div>
+<script src="/lf/acct.js?v=1"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),code=q.get('code')||'',err=q.get('error')||'',go={};
+  try{go=JSON.parse(localStorage.getItem(LFAcct._keys.ST)||'{}')||{}}catch(e){go={}}
+  var back=(go.back&&/^\/[^\/]/.test(go.back))?go.back:'/mine/';
+  function show(t,m){document.getElementById('bx').innerHTML='<h1>'+t+'</h1><p>'+m+'</p><a class="go" href="'+back.replace(/"/g,'')+'">처음 보던 화면으로 돌아가기 ›</a>'}
+  history.replaceState(null,'','/lf/kakao-link.html');
+  if(!code){show('카카오 잇기를 멈췄어요',err?'카카오에서 잇기를 취소하셨어요. 언제든 다시 이으실 수 있어요.':'다시 한 번 눌러 주세요.');return}
+  LFAcct._post({a:'kakao',code:code,redirect:'https://'+(location.host==='loveflow.ai.kr'?'loveflow.ai.kr':'www.loveflow.ai.kr')+'/lf/kakao-link.html'},function(d){
+    if(!d||!d.ok||!d.ak){show('카카오 확인을 못 했어요','잠시 뒤 다시 눌러 주세요.');return}
+    try{localStorage.setItem('lfAcct',JSON.stringify({ak:d.ak,nick:d.nick||'',at:Date.now()}));localStorage.removeItem(LFAcct._keys.ST);localStorage.removeItem('lfAcctLater')}catch(e){}
+    LFAcct.flush();   /* 기억해 둔 결제 주문번호도 이음 */
+    LFAcct.link(go.way||'로그인',function(r){
+      var n=(r&&r.ok)?r.n:0;
+      show('내 카카오에 이었어요'+(d.nick?' · '+d.nick.replace(/[<>&"]/g,'')+' 님':''),(n?'이 휴대폰에서 만든 '+n+'장을 이었어요. ':'')+'이제 다른 휴대폰에서도 카카오로 들어오시면 볼 수 있어요.');
+      setTimeout(function(){location.replace(back)},2500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
