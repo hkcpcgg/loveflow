@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.9 · 2026-12-12 10:20 · 총괄 · 소통 813(AI 협업) work.loveflow.ai.kr 을 본 사이트로 보고 상대 주소를 만들던 것 → www · 뿌리 주소만 상대 · 소통 810(상품 공사) 「이미 만드신 분」 보기 · 관리 주소가 같으면 단추 하나 「내 ○○ 보기 · 수정 ›」 · 소통 812(판매 · 마케팅 · 대표 OK 09:41) 패키지 강점 ① ② ③ 말
  * v0.8.2 · 2026-12-12 10:20 · 총괄 · 실제 보기 이름 앞 ▶ 가 겹쳐 「▶ ▶」로 보이던 것(AI 협업 화면) — 이름에 ▶ 가 있으면 하나만
  * v0.8.1 · 2026-12-12 09:30 · 총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」 · 공통 부품 lf/back.js 저절로 부름
  * v0.8 · 2026-12-12 09:00 · 총괄 · 대표 08:10 · 08:42 「체계 · 일관성 · 같은 자리 · 준비물 · 패키지 강점 · 관리 하나」 → 「사랑흐름 손님 길 표준 v1」 열한 자리를 이 부품 하나가 그림
@@ -152,7 +153,7 @@
     d.addEventListener('click', function (e) { if (e.target === d) bye(false); });
   }
   try { if (!window.LFBack && !document.getElementById('lfBackJs')) { var bj = document.createElement('script'); bj.id = 'lfBackJs'; bj.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; bj.async = true; (document.head || document.documentElement).appendChild(bj); } } catch (e) {}   /* ★v0.8.1 돌아가는 길 */
-  var LFB = /(^|\.)loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';
+  var LFB = /^(www\.)?loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';
   function mount(id, o) {
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
@@ -179,12 +180,12 @@
     if (pr && pr.length) h += '<div class="bx pp"><h2>만들기 전에 준비하세요</h2><ul>' + pr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (o.prep.note ? '<p class="pn">' + esc(o.prep.note) + '</p>' : '') + '</div>';   /* ★v0.8 자리 6 */
     if (o.make) h += '<a class="go" href="' + esc(o.make.href) + '">' + esc(o.make.label) + '</a>' + (o.make.note ? '<p class="gn">' + esc(o.make.note) + '</p>' : '');
     if (o.mine && o.mine.href) { var mw = o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것';   /* ★v0.7 이미 만드신 분 상자 */
-      h += '<div class="mb" id="lfiMine"><b>이미 만드신 분</b><p>' + esc(o.mine.sub || ('만든 ' + mw + '을(를) 보고 · 보내고 · 수정해요')) + '</p><div class="mr"><a class="v" href="' + esc(o.mine.view || o.mine.href) + '">내 ' + esc(mw) + ' 보기 ›</a><a href="' + esc(o.mine.manage || o.mine.href) + '">수정 · 관리 ›</a></div><a class="hub" href="' + LFB + '/mine/">내가 만든 것 모두 · 나의 사랑흐름 ›</a></div>'; }
+      h += '<div class="mb" id="lfiMine"><b>이미 만드신 분</b><p>' + esc(o.mine.sub || ('만든 ' + mw + '을(를) 보고 · 보내고 · 수정해요')) + '</p><div class="mr">' + ((o.mine.view || o.mine.href) === (o.mine.manage || o.mine.href) ? '<a class="v" href="' + esc(o.mine.href) + '">내 ' + esc(mw) + ' 보기 · 수정 ›</a>' : '<a class="v" href="' + esc(o.mine.view || o.mine.href) + '">내 ' + esc(mw) + ' 보기 ›</a><a href="' + esc(o.mine.manage || o.mine.href) + '">수정 · 관리 ›</a>') + '</div><a class="hub" href="' + LFB + '/mine/">내가 만든 것 모두 · 나의 사랑흐름 ›</a></div>'; }
     if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi' + (o.pair.items.length >= 4 ? ' n4' : '') + '">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
     if (o.pack !== false) h += '<div class="bx pk"><h2>사랑흐름 패키지 구매</h2><p style="margin:0 0 4px;font-size:15px;color:#2A1F5C;font-weight:700">함께 쓰면 이렇게 이어져요</p><ol>'   /* ★v0.8 자리 10 · 대표 OK 08:42 */
-      + '<li><b>명함 한 장 안에 다 들어가요.</b> 명함을 받은 분이 그 안에서 내 모바일 홈페이지 · 이야기방 사진 · 마음 카드 · 놀이까지 바로 열어 봐요.</li>'
-      + '<li><b>처음 알리고, 다시 인사하고, 다시 찾아오게.</b> 명함으로 알리고, 마음 카드로 인사하고, 이야기방 · 놀이로 다시 찾게 해요.</li>'
-      + '<li><b>내 일에 맞게 담아 드려요.</b> 하시는 일을 고르면 맞는 상품이 미리 담겨요. 빼고 더할 수 있어요.</li>'
+      + '<li><b>명함 한 장이 내 사업 전부가 돼요.</b> 명함을 받은 분이 그 안에서 내 모바일 홈페이지 · 이야기방 사진 · 마음 카드 · 놀이까지 바로 열어 봐요.</li>'
+      + '<li><b>명함으로 처음 알리고, 마음 카드로 다시 인사하고, 놀이로 다시 찾아오게 해요.</b></li>'
+      + '<li><b>하시는 일을 고르면 맞는 구성을 차려 드려요.</b> 빼고 더할 수 있어요.</li>'
       + '<li><b>관리는 한 곳에서.</b> 산 것은 「나의 사랑흐름」에서 모두 보고 수정해요.</li>'
       + '<li><b>준비물은 한 장으로.</b> 고른 상품에 필요한 준비물을 한 번에 알려 드려요.</li></ol>'
       + '<a class="pkx" href="https://uriyagi.kr/card/C-1003/">▶ 실제로 보기 · 복요리 맛집 다복 명함</a>'
@@ -214,5 +215,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.8.2' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.9' };
 })();
