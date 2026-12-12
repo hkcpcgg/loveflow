@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v47 · 261212 · [총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」] 공통 부품 lf/back.js(돌아가는 길) 저절로 부름. [무손] 그 밖 v46 전부.
+   현재 버전 ▶ lf/frame.js · v48 · 261212 · [총괄 · 대표 11:07 「공통 틀 · 말 · 단추 · 링크 한결같이」] 전단지 홈 = /poster/home.html(입구) · 「무료로 먼저 해 보기」(깔때기 말 금지 261126) → 「내 관계를 다섯 가지로 살펴봐요」 · 우리 이야기 묶음에 「우리 이야기방」 입구(/room/about/)를 만들기 앞에. [무손] 그 밖 v47 전부.
+   (이전) lf/frame.js · v47 · 261212 · [총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」] 공통 부품 lf/back.js(돌아가는 길) 저절로 부름. [무손] 그 밖 v46 전부.
    (이전) lf/frame.js · v46 · 261208 · [소통 668 · 대표 12/8 21:10 OK · 표준 v0.2 6장 2 기한 있는 예외] 나눔 기간(2026-12-11 0시 한국 · 서버 마감과 같음 · 날짜 지나면 저절로 원래대로)만 /card/nanum/ · /card/make.html 두 경로에서 카톡 안 › 바깥 브라우저 넘김을 하지 않음(주소 꼬리표가 아니라 경로로 가름 · 이미 퍼진 링크도 해당) · 그 밖 화면 · 우리 이야기 화면은 그대로. [무손] 그 밖 v45 전부.
    (이전) lf/frame.js · v45 · 261205 · [총괄 · 대표 12/5 10:42 「아래 띠 공통 · 자리 잘 정해야」] 아래 길목 띠 다섯 칸을 상품 원장 LFProd.dock() 에서(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내) · 원장을 못 부르면 옛 띠 그대로 · 칸에 u 가 있으면 바로 감 · 항목 em(이모지) · soon(준비 중 · 누르지 못함). [무손] 그 밖 v44 전부.
    (이전) lf/frame.js · v44 · 261204 · [상품 공사 · 대표 17:49 「입력 창이 좁아 다 나가게 생겼다」] 글 쓰는 동안 위 · 아래 띠 숨김(칸에서 칸으로 넘어갈 때 다시 튀어나오던 것 고침) · html.lfx-typing 표시 · 그 칸을 가운데로. [무손] 그 밖 v43 전부.
@@ -162,7 +163,7 @@ window.LFKakaoOut = function (u, auto) {
     { k: 'taste', t: '마음 전하기', ic: 'spark', c: '#8A6FC9', sub: '무료', items: [   /* ★v15 71차 말 */
       { t: '마음 한마디', s: '오늘 마음을 한마디로', ic: 'word', c: '#E59273', u: '/hanmadi/' },
       { t: '삐뚤빼뚤 마음 도화지', s: '손가락으로 그려 보내기', ic: 'draw', c: '#8A6FC9', u: '/draw/' },
-      { t: '관계 나침반', s: '무료로 먼저 해 보기', ic: 'compass', c: '#1D9E75', u: '/compass.html' }
+      { t: '관계 나침반', s: '내 관계를 다섯 가지로 살펴봐요', ic: 'compass', c: '#1D9E75', u: '/compass.html' }
     ] },
     { k: 'buy', t: '사랑흐름 여행', ic: 'ticket', c: '#E58A5F', items: [
       { t: '마음여행', s: '여행지도와 편지', ic: 'letter', c: '#24508A', u: '/item/set/' },
@@ -181,6 +182,7 @@ window.LFKakaoOut = function (u, auto) {
     ] },
     { k: 'story', t: '우리 이야기', ic: 'group', c: '#2E7D6B', sub: '나의 일상부터 우리 모두의 이야기까지', items: [   /* ★v11 415 */
       { t: '우리 이야기 마당', s: '여러 이야기방 · 기록관의 사진', ic: 'show', c: '#2E7D6B', u: 'https://uriyagi.kr/?plaza=1' },
+      { t: '우리 이야기방', s: '사진과 이야기를 함께 모아요 · 소개 · 견본', ic: 'group', c: '#2E7D6B', u: 'https://uriyagi.kr/room/about/' },   /* ★v48 입구 먼저 */
       { t: '이야기방 만들기', s: '나 · 가족 · 친구 · 모임 · 우리 비즈니스', ic: 'spark', c: '#1E4A76', u: 'https://uriyagi.kr/?open=form&kind=story' },
       { t: '기록관 만들기', s: '학교 · 기관 · 단체 · 회사', ic: 'build', c: '#3B2F72', u: 'https://uriyagi.kr/?open=form&kind=hall' }
     ] }
@@ -569,7 +571,7 @@ window.LFKakaoOut = function (u, auto) {
      · 화면이 window.LF_WAY = { back, home, fwd } 를 주면 그 뜻으로(자서전 물음 = 앞 물음 · 자서전 홈 · 다음 물음)
      · 글 쓰는 칸을 눌러도 숨지 않음(화면 안에 놓임) */
   /* ★v41 서비스 홈 표 — 아래 ⌂ 는 그 서비스 홈으로(대표 261203 13:35 · 위 로고만 사랑흐름 메인) · 화면이 window.LF_SVC = { home, name } 를 주면 그것이 먼저 */
-  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드', '카드 홈'], ['/poster/', '/poster/make.html', '디지털 전단지', '전단지 홈'], ['/nori/', '/nori/', '그때 그 놀이', '놀이 홈'], ['/use/', '/use/', '서비스 고르기', '서비스 고르기 홈'], ['/hanmadi/', '/hanmadi/', '마음 한마디', '마음 한마디 홈'], ['/draw/', '/draw/', '마음 도화지', '도화지 홈']];
+  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드', '카드 홈'], ['/poster/', '/poster/home.html', '디지털 전단지', '전단지 홈'], ['/nori/', '/nori/', '그때 그 놀이', '놀이 홈'], ['/use/', '/use/', '서비스 고르기', '서비스 고르기 홈'], ['/hanmadi/', '/hanmadi/', '마음 한마디', '마음 한마디 홈'], ['/draw/', '/draw/', '마음 도화지', '도화지 홈']];
   function svcOf() {
     var S = window.LF_SVC; if (S && S.home) { return S; }
     var p = location.pathname || '/';

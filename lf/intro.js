@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.9.1 · 2026-12-12 11:30 · 총괄 · 말 표준(대표 11:07): 설명 창 자동 카카오 단추 말 「카카오톡으로 문의하기 ›」
  * v0.9 · 2026-12-12 10:20 · 총괄 · 소통 813(AI 협업) work.loveflow.ai.kr 을 본 사이트로 보고 상대 주소를 만들던 것 → www · 뿌리 주소만 상대 · 소통 810(상품 공사) 「이미 만드신 분」 보기 · 관리 주소가 같으면 단추 하나 「내 ○○ 보기 · 수정 ›」 · 소통 812(판매 · 마케팅 · 대표 OK 09:41) 패키지 강점 ① ② ③ 말
  * v0.8.2 · 2026-12-12 10:20 · 총괄 · 실제 보기 이름 앞 ▶ 가 겹쳐 「▶ ▶」로 보이던 것(AI 협업 화면) — 이름에 ▶ 가 있으면 하나만
  * v0.8.1 · 2026-12-12 09:30 · 총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」 · 공통 부품 lf/back.js 저절로 부름
@@ -141,7 +142,7 @@
   function sheet(t, html) {
     var ov = document.documentElement.style.overflow, d = document.createElement('div'); d.className = 'lfi-sh';
     d.innerHTML = '<div class="lfi-shp" role="dialog" aria-label="' + esc(t) + '"><div class="lfi-sht"><b>' + esc(t) + '</b><button type="button" aria-label="닫기">✕</button></div><div class="lfi-shb">' + html + '</div></div>';
-    if (/카카오(톡)?\s*(채널|상담)|채널로\s*(문의|상담|신청|말씀)/.test(html) && !/pf\.kakao/.test(html)) d.querySelector('.lfi-shb').insertAdjacentHTML('beforeend', '<a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="display:block;margin:14px 0 4px;padding:14px;border-radius:12px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none">카카오톡 채널로 문의하기 ›</a>');   /* ★v0.7.1 */
+    if (/카카오(톡)?\s*(채널|상담)|채널로\s*(문의|상담|신청|말씀)/.test(html) && !/pf\.kakao/.test(html)) d.querySelector('.lfi-shb').insertAdjacentHTML('beforeend', '<a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="display:block;margin:14px 0 4px;padding:14px;border-radius:12px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none">카카오톡으로 문의하기 ›</a>');   /* ★v0.7.1 · v0.9.1 말 표준 */
     document.body.appendChild(d); document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function () { d.classList.add('on'); });
     var done = false;
@@ -215,5 +216,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.9' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.9.1' };
 })();
