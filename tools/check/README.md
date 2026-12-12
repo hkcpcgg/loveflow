@@ -10,3 +10,5 @@
 - mine3.py — 나의 사랑흐름 카카오 흉내 시험(서버 응답을 흉내 냄)
 
 Playwright 필요: `pip install playwright --break-system-packages && playwright install chromium`
+- vert.py — 글이 세로로 눕는 곳 · 가로 넘침 전수 점검(두 저장소 html 전부 · 휴대폰 UA · `P=0 T=2 O=/tmp/cons/v0.json python3 vert.py` 두 개 나란히 · 약 10분) · 넓이 320으로 바꿔 한 번 더(작은 폰 · 큰 글자 대신)
+  한계: 로그인 · 서버 자료로 그려지는 화면(내 명함 관리 로그인 뒤 등)은 서버를 못 불러 빠짐 → 각 방이 실폰으로
