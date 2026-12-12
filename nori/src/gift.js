@@ -287,9 +287,10 @@ window.GIFT=(function(){
     }
     if(tab==='shop'){
       var sp=load('nori-shop',{s:'다복'});
-      body=(CL?planLine():'')+'<label>상호<input id="hS" maxlength="8" value="'+esc(sp.s||'다복')+'"></label>'
+      body=(CL?planLine():'')+(CL&&window.NORI_CO?'<label>상호<input id="hS" value="'+esc(window.NORI_CO)+'" readonly style="opacity:.75"></label><div class="sum">상호는 <b>우리 디지털 명함</b>에서 와요. 명함에서 수정하면 10분 안에 놀이에도 바뀌어요.<br><a href="https://uriyagi.kr/card/my/?m=1" style="font-weight:800;color:#1E4A76">명함에서 수정 ›</a></div><div class="sum">놀이 상대 이름: <b>'+esc(window.NORI_CO+' 사장님')+'</b></div>'
+        :'<label>상호<input id="hS" maxlength="8" value="'+esc(sp.s||'다복')+'"></label>'
         +'<div class="sum">놀이 상대 이름: <b>'+esc((sp.s||'다복')+' 사장님')+'</b></div>'
-        +'<button class="go dark" type="button" data-c="svs">저장</button>'
+        +'<button class="go dark" type="button" data-c="svs">저장</button>')
         +(CL&&window.NORI_KK?'<h3 style="margin:14px 0 0;font-size:16px">내 카카오에 잇기</h3><div class="sum" id="kkS">우리 사업장 놀이 관리를 내 카카오에 이으면 다른 휴대폰에서도 관리자 번호 없이 카카오로 들어와요. 「나의 사랑흐름」에도 보여요.</div><div id="kkB"></div>':'')
         /* 261125 우리 사업장 QR — 포스터 · 현수막 · 탁자 위에 붙일 QR. 주소에 가게 번호(?c=)가 들어감 */
         +'<h3 style="margin:14px 0 0;font-size:16px">우리 사업장 QR</h3>'
@@ -408,7 +409,7 @@ window.GIFT=(function(){
   menu.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; menu.classList.remove('on'); var mm=b.getAttribute('data-m'); if(mm==='mine'){ myBox(); } else if(mm==='guide'){ location.href='guide/'+(C?'?c='+C:''); } else if(mm==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { toast('크롬 · 사파리 메뉴에서 「홈 화면에 추가」를 눌러 주세요'); } } else if(mm==='share'){ var f=document.getElementById('fShare'); if(f){ f.click(); } } else { adminLogin(); } });
   marquee(); shopText();
   /* v3.12 · 서버 v9 info.room(남기는 방) · info.ask(상담하기 가는 곳) */
-  function roomSet(x){ if(!x) return; window.NORI_KK=!!x.kakao;   /* v12 서버가 카카오 잇기를 알 때만 단추 */ PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; }
+  function roomSet(x){ if(!x) return; window.NORI_KK=!!x.kakao; window.NORI_CO=x.nameFrom==='card'?((x.set&&x.set.shop&&x.set.shop.s)||''):'';   /* v12 상호는 명함에서(총괄-1212-21) */   /* v12 서버가 카카오 잇기를 알 때만 단추 */ PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; }
   /* 시험판(lab)은 기록 서버로 보내지 않음 · 남기는 방을 보려고 info 하나만 읽음(NORI_INFO_API) */
   if(!CL&&window.NORI_INFO_API){ try{ fetch(window.NORI_INFO_API,{method:'POST',body:JSON.stringify({fn:'info',args:[],c:C})}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) roomSet(j.res); }).catch(function(){}); }catch(e){} }
   run('info',[],function(x){ if(!x) return; if(x.unknown&&C){ C=''; window.NORI_C=''; try{ localStorage.removeItem('nori-c'); }catch(e){} window.NORI_URL=String(window.NORI_URL||'').replace(/[?#].*$/,''); run('info',[],function(y){ roomSet(y); },function(){}); return; } if(!window.NORI_URL){ window.NORI_URL=x.url||''; } if(x.plan){ SET.plan=x.plan; } if(x.stop){ STOP=true; } if(x.set){ if(x.set.prizes){ var xp=x.set.prizes; SET.prizes={p1:xp.p1||DEF.prizes.p1,p0:xp.p0||DEF.prizes.p0,sp:xp.sp||''}; } if(x.set.cond){ SET.cond=x.set.cond; } if(x.set.shop){ save('nori-shop',x.set.shop); } marquee(); shopText(); } roomSet(x); },function(){});
