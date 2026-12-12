@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ mine/index.html · v2 · 261212 · [총괄 · 대표 OK 12:35 카카오 로그인 하나 · 운영-1212-06] 카카오 상자(우리 이야기 lf/kakao.js 가 오면 「카카오로 들어가기」 · 동의 한 줄) · 이 휴대폰에서 만든 카드 · 전단지 수(로그인 없이) · 각 방 함수 SRC 칸(오는 대로 한 줄) → 「내 ○○」 목록 -->
+<!-- ★ 현재 버전 ▶ mine/index.html · v3 · 261212 14:15 · [총괄] 카카오 하나(lf/kakao.js) 실제로 붙임 · ①②⑤ recLfMine · ⑥ mineNori · ③④ 마음 카드 a=mine(계정 열쇠 있을 때) · ?back= 돌려보내기 -->
+<!-- (이전) v2 · 261212 · [총괄 · 대표 OK 12:35 카카오 로그인 하나 · 운영-1212-06] 카카오 상자(우리 이야기 lf/kakao.js 가 오면 「카카오로 들어가기」 · 동의 한 줄) · 이 휴대폰에서 만든 카드 · 전단지 수(로그인 없이) · 각 방 함수 SRC 칸(오는 대로 한 줄) → 「내 ○○」 목록 -->
 <!-- (이전) ★ 현재 버전 ▶ mine/index.html · v1.0 · 261212 · [총괄 · 대표 08:10 「패키지든 낱개든 관리하는 자리 하나 · 어느 경로로든 · 이리 뛰고 저리 뛰지 않게」 · 08:42 OK] 「나의 사랑흐름」 — 일곱 상품 관리 입구를 같은 꼴로 한 화면에 · 이름 · 주소 · 열쇠는 상품 원장(lf/products.js mine · lock)에서만 · 관리 길이 없으면 막지 않고 카카오 상담 단추 · 1단계(열쇠는 아직 상품마다) → 2단계 카카오 로그인 하나는 설계 중 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<script src="/lf/frame.js?v=49"></script><script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=5"></script><script src="/lf/kakao.js?v=1"></script>
+<script src="/lf/frame.js?v=49"></script><script src="/lf/icons.js?v=2"></script><script src="/lf/products.js?v=5"></script><script src="/lf/kakao.js?v=1"></script><script src="/lf/acct.js?v=1"></script>
 <title>나의 사랑흐름 · 내가 만든 것 · 사랑흐름</title>
 <style>
 body{margin:0;background:#F4F2EE;color:#1D2433;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
@@ -15,7 +16,7 @@ h1{font-size:24px;margin:6px 0 4px;color:#1E4A76}.lead{margin:0 0 14px;font-size
 .it a{flex:0 0 auto;padding:12px 12px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
 .it a.k{background:#FEE500;color:#191919}
 .nt{margin:16px 0 0;padding:14px;border-radius:14px;background:#EEF3F9;font-size:14px;line-height:1.6;color:#3A4A5C;word-break:keep-all}
-.kk{margin:0 0 6px}.kbtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#FEE500;color:#191919;font:800 16px/1 inherit;cursor:pointer}.kn{margin:8px 2px 4px;font-size:13.5px;line-height:1.55;color:#55606B;word-break:keep-all}.kin{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#FFF9D6}.kin button{border:0;background:none;color:#55606B;font:700 14px inherit;cursor:pointer}.hv{color:#1E4A76}.my{margin:6px 0 0;padding:0;list-style:none}.my li{font-size:14px;margin:3px 0}.my a{color:#1E4A76;font-weight:800;text-decoration:none}.my span{color:#667085;font-size:12.5px}
+.kk{margin:0 0 6px}.kbtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#FEE500;color:#191919;font:800 16px/1 inherit;cursor:pointer}.kn{margin:8px 2px 4px;font-size:13.5px;line-height:1.55;color:#55606B;word-break:keep-all}.kin{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#FFF9D6}.kin button{border:0;background:none;color:#55606B;font:700 14px inherit;cursor:pointer}.hv{color:#1E4A76}.my{margin:6px 0 0;padding:0;list-style:none}.my li{font-size:14px;margin:3px 0}.it .my a{display:inline;background:none;border:0;padding:0;margin:0;min-height:0;box-shadow:none;border-radius:0;color:#1E4A76;font-weight:800;font-size:14px;text-decoration:underline;white-space:normal}.it .my li{line-height:1.5}.my span{color:#667085;font-size:12.5px}
 .pk{display:block;margin:16px 0 0;text-align:center;padding:15px;border-radius:12px;background:#4B33B0;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 </style></head>
 <body data-lf-title="나의 사랑흐름">
@@ -29,41 +30,53 @@ h1{font-size:24px;margin:6px 0 4px;color:#1E4A76}.lead{margin:0 0 14px;font-size
 </div>
 <div id="lfFoot"></div>
 <script>
-/* ★v2 · 261212 · 총괄 · 대표 OK 12:35 「카카오 로그인 하나」 · 소통 대장 운영-1212-06
-   ① 로그인 없이: 이 휴대폰에서 만든 카드 · 전단지(고침열쇠 lfCardKeys · lfPosterKeys) 수
-   ② 카카오로 들어오면(우리 이야기 lf/kakao.js · LFKakao) 회원번호로 각 방 함수를 불러 「내 ○○」 목록
-      각 방 함수 꼴(총괄이 정함 · 대장 총괄-1212-20): GET 주소?op=mine&k=회원번호 → {"items":[{"t":"이름","s":"한 줄","u":"보기 주소","m":"수정 · 관리 주소"}]}
-      함수가 아직이면 그 칸은 지금 길(보기 · 수정 › · 들어가는 방법 한 줄) 그대로 · 오는 대로 SRC 에 주소 한 줄 */
+/* ★v3 · 261212 · 총괄 · 대표 OK 12:35 「카카오 로그인 하나」 · 운영-1212-06 · 우리-1212-05 · 상품-1212-07 · 그때-1212-05
+   로그인 = 우리 이야기 lf/kakao.js(LFKakao · 열쇠 lf_mine_mk 30일) 하나
+   ① 명함 · ② 모바일 홈 · ⑤ 이야기방 = recLfMine 이 주는 cards · rooms
+   ⑥ 놀이 = 놀이 서버 mineNori(mk)
+   ③ 전단지 · ④ 카드 = 마음 카드 서버 a=mine(상품 lf/acct.js 계정 열쇠 lfAcct 가 있을 때 · mk 로 받는 길은 상품께 부탁)
+   ⑦ 통합 솔루션 = AI mine-orgs(지금은 카카오 토큰만 받음 · mk 로 받는 길은 AI 께 부탁)
+   /mine/?back=같은 사이트 주소 → 들어온 뒤 그 주소로 돌려보냄(그때-1212-04 (나)) */
 (function(){var L=window.LFProd,el=document.getElementById('L'),kk=document.getElementById('KK');if(!L||!el)return;
-var KK='https://pf.kakao.com/_ExndxfX/chat';
-var SRC={ /* 상품 열쇠 : 함수 — 각 방이 대장에 주소를 올리면 총괄이 한 줄씩 넣음 */
- cwp:{u:'https://ximoslxkxyurrpkzgpzw.supabase.co/functions/v1/mine-orgs',post:1,map:function(j){return ((j&&j.orgs)||[]).map(function(o){return {t:o.name,s:(o.role==='admin'?'관리자':'함께하는 사람')+(o.plan_until?' · '+String(o.plan_until).slice(0,10)+'까지':''),u:o.url||'https://work.loveflow.ai.kr/'}})}} /* AI-1212-03 · 손님 카카오 토큰으로 물음 */
-};
+var KK='https://pf.kakao.com/_ExndxfX/chat',K=window.LFKakao,A=window.LFAcct;
+var NORI='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTaPFaeUTVo7x0_VL-Qmohq-ED6VlFDb9p8/exec';
 var LOCAL={mcard:['lfCardKeys','카드','/card/mine.html'],poster:['lfPosterKeys','전단지','/poster/make.html#myBox']};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cnt(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}')||{};return Object.keys(o).length}catch(e){return 0}}
-var me=null;try{me=JSON.parse(sessionStorage.getItem('lfKakao')||'null')}catch(e){}
-if(!me&&window.LFKakao&&LFKakao.me){try{me=LFKakao.me()}catch(e){}}
-function kbox(){
- if(me&&me.id){kk.innerHTML='<div class="kin"><b>'+esc(me.nick||'카카오')+'님 · 카카오로 들어와 있어요</b><button type="button" id="kOut">나가기</button></div>';
-  document.getElementById('kOut').onclick=function(){try{sessionStorage.removeItem('lfKakao')}catch(e){}if(window.LFKakao&&LFKakao.logout)LFKakao.logout();location.reload()};return}
- if(window.LFKakao&&LFKakao.login){kk.innerHTML='<button type="button" class="kbtn" id="kIn">카카오로 들어가기</button><p class="kn">카카오가 알려 주는 회원번호로 만드신 것을 이 한 화면에 모아 보여 드려요. 이름 · 전화 · 이메일은 받지 않아요.</p>';
-  document.getElementById('kIn').onclick=function(){LFKakao.login(location.origin+'/mine/')};return}
- kk.innerHTML='<p class="kn">카카오 하나로 모아 보기를 곧 열어요. 지금은 아래 상품마다 들어가 보실 수 있어요.</p>';
-}
-kbox();
+/* 돌아갈 주소(같은 사이트만) */
+try{var bq=new URLSearchParams(location.search).get('back');if(bq&&bq.indexOf(location.origin+'/')===0||bq&&/^\/[^\/]/.test(bq))sessionStorage.setItem('lf_mine_back',bq)}catch(e){}
 el.innerHTML=L.all.map(function(p){var ic='';try{ic=L.ic(p)}catch(e){}if(!ic)ic='•';
  var lo=LOCAL[p.k],n=lo?cnt(lo[0]):0;
  var sub=p.mine?'들어가는 방법: '+esc(p.lock||''):'관리 화면을 준비하고 있어요 · 카카오로 말씀해 주세요';
  if(lo&&n)sub='<b class="hv">이 휴대폰에서 만든 '+lo[1]+' '+n+'개</b> · '+sub;
  var go=p.mine?'<a href="'+esc(lo&&n?lo[2]:p.mine)+'">보기 · 수정 ›</a>':'<a class="k" href="'+KK+'" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a>';
  return '<div class="it" data-k="'+esc(p.k||'')+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+sub+'</small><ul class="my"></ul></div>'+go+'</div>';}).join('');
-if(me&&me.id){Object.keys(SRC).forEach(function(k){var row=el.querySelector('.it[data-k="'+k+'"] .my'),f=SRC[k];if(!row||!f)return;
- var q=f.post?(me.token?fetch(f.u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kakao_token:me.token})}):null)
-  :fetch(f.u+(f.u.indexOf('?')<0?'?':'&')+'op=mine&k='+encodeURIComponent(me.id));
- if(!q)return;
- q.then(function(r){return r.json()}).then(function(j){var it=f.map?f.map(j):((j&&j.items)||[]);if(!it.length)return;
-  row.innerHTML=it.slice(0,6).map(function(x){return '<li><a href="'+esc(x.u||x.m||'#')+'">'+esc(x.t||'')+'</a>'+(x.s?' <span>'+esc(x.s)+'</span>':'')+(x.m&&x.m!==x.u?' · <a href="'+esc(x.m)+'">수정 ›</a>':'')+'</li>'}).join('')}).catch(function(){})});}
+function put(k,it){var row=el.querySelector('.it[data-k="'+k+'"] .my');if(!row||!it||!it.length)return;
+ row.innerHTML+=it.slice(0,8).map(function(x){return '<li><a href="'+esc(x.u||x.m||'#')+'">'+esc(x.t||'')+'</a>'+(x.s?' <span>'+esc(x.s)+'</span>':'')+(x.m&&x.m!==x.u?' · <a href="'+esc(x.m)+'">수정 ›</a>':'')+'</li>'}).join('')}
+function login(){if(K)K.login({back:location.origin+'/mine/',state:'mine'})}
+function outBox(){kk.innerHTML='<button type="button" class="kbtn" id="kIn">카카오로 들어가기</button><p class="kn">카카오가 알려 주는 회원번호로 만드신 것을 이 한 화면에 모아 보여 드려요. 이름 · 전화 · 이메일은 받지 않아요.</p>';document.getElementById('kIn').onclick=login}
+if(!K){kk.innerHTML='<p class="kn">카카오 하나로 모아 보기를 곧 열어요. 지금은 아래 상품마다 들어가 보실 수 있어요.</p>';return}
+var hasCode=/[?&]code=/.test(location.search);
+if(!hasCode&&!K.key()){outBox();return}
+kk.innerHTML='<p class="kn">카카오에서 만드신 것을 찾고 있어요…</p>';
+K.mine(function(r){
+ if(!r||r.status!=='ok'){outBox();if(r&&r.msg&&r.reason!=='NO_KEY')kk.insertAdjacentHTML('beforeend','<p class="kn">'+esc(r.msg)+'</p>');return}
+ var bk='';try{bk=sessionStorage.getItem('lf_mine_back')||'';sessionStorage.removeItem('lf_mine_back')}catch(e){}
+ if(bk){location.replace(bk);return}
+ kk.innerHTML='<div class="kin"><b>'+esc(r.name||'카카오')+'님 · 카카오로 들어와 있어요</b><button type="button" id="kOut">나가기</button></div>';
+ document.getElementById('kOut').onclick=function(){K.out();location.replace('/mine/')};
+ var cs=r.cards||[];
+ put('card',cs.map(function(c){return{t:(c.co||c.name||'명함')+' · '+c.no,s:c.state||'',u:c.view,m:c.edit||c.manage}}));
+ put('home',cs.filter(function(c){return c.home}).map(function(c){return{t:(c.co||c.name||'모바일 홈')+' 홈',u:c.home,m:c.edit||c.manage}}));
+ put('room',(r.rooms||[]).map(function(x){return{t:x.name||x.com,s:x.role==='admin'||x.role==='owner'?'방장':'',u:x.view,m:x.manage}}));
+ var mk=K.key();
+ if(mk)fetch(NORI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'mineNori',args:[mk]})}).then(function(x){return x.json()}).then(function(j){var it=(j&&j.res&&j.res.items)||(j&&j.items)||[];put('nori',it)}).catch(function(){});
+ if(A&&A.get&&A.get())A.mine(function(d){if(!d||d.ok===false)return;
+  function arr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(id){var o=v[id];return typeof o==='object'?Object.assign({id:id},o):{id:id}}):[])}
+  put('mcard',arr(d.cards).map(function(c){return{t:(c.to?c.to+'께 · ':'')+'카드 '+(c.id||c.no||''),s:c.grade||'',u:c.url||c.view||('/card/mine.html')}}));
+  put('poster',arr(d.posters).map(function(c){return{t:(c.title||'전단지')+' '+(c.id||c.no||''),u:c.url||c.view||'/poster/make.html#myBox'}}))});
+ else if(A&&A.box){var bx=document.createElement('div');bx.id='acctBox';var r4=el.querySelector('.it[data-k="mcard"]');if(r4){r4.parentNode.insertBefore(bx,r4.nextSibling);try{A.box('acctBox',{what:'카드',back:'/mine/'})}catch(e){}}}
+});
 })();
 </script>
 </body></html>
