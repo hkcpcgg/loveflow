@@ -74,7 +74,7 @@ window.PEN=(function(){
     function count(){ n++; cnt.textContent=n+' / '+K.n; }
     var who=me?'':(vic==='나'?'사장님':'');
     function finish(){ col('l',{on:false,pw:0}); col('r',{on:false,pw:0}); NA.unpoint(); window.removeEventListener('resize',fit);
-      H(vic==='나'?'나 「아야야… 다음엔 이긴다!」':(/사장님/.test(vic)?'사장님 「아이고! 다음엔 안 진다」':vic+' 「아야야… 한 판 더!」'));
+      H(vic==='나'?'나 「아야야… 다음엔 이긴다!」':(/사장님/.test(vic)?'사장님 「아이고! 다음엔 안 진다」':vic+' 「아야야… 다시 붙자!」'));
       if(done) setTimeout(function(){ if(alive()){ clear(st); done(); } },1600); }
     col(side,{on:true}); col(vside,{on:false});
     if(kind!=='indian'){

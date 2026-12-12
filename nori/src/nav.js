@@ -141,7 +141,7 @@ window.noriNav=function(o){
     if(o.onHelp){ o.onHelp(); return; }
     var c=[document.getElementById('helpBtn')].concat([].slice.call(document.querySelectorAll('.hb'))).filter(Boolean);
     for(var i=0;i<c.length;i++){ var p=c[i].closest('.pane,[role=tabpanel]'); if(!p||p.offsetParent!==null){ c[i].click(); return; } }
-    var t=RULE[o.here&&o.here()]||'사장님 또는 친구와 번갈아 한 판씩 겨뤄요. 이기면 선물, 져도 참가 선물이 있어요.';
+    var t=RULE[o.here&&o.here()]||'운영하는 분 또는 친구와 번갈아 겨뤄요. 이기면 선물, 져도 참가 선물이 있어요.';
     rs.innerHTML='<div><h3>놀이 방법</h3><p>'+t+'</p><button type="button">알겠어요</button></div>'; rs.classList.add('on'); }
   rs.addEventListener('click',function(e){ if(e.target===rs||e.target.tagName==='BUTTON'){ rs.classList.remove('on'); } });
   bar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var a=b.getAttribute('data-a');
@@ -234,7 +234,7 @@ window.noriNav=function(o){
     x.fillStyle=CS; x.font='700 30px '+F; x.textAlign='right'; x.fillText(when(r.t),W-84,116); x.textAlign='left'; x.font='800 32px '+F; x.fillText(r.gname||'',84,166);
     var PX=84,PY=196,PW=W-168,PH=720; x.save(); rr(x,CP,PX,PY,PW,PH,28); x.clip();
     if(photo){ var iw=photo.naturalWidth, ih=photo.naturalHeight, s2=Math.max(PW/iw,PH/ih), dw=iw*s2, dh=ih*s2; x.drawImage(photo,PX+(PW-dw)/2,PY+(PH-dh)/2,dw,dh); }
-    else { x.fillStyle='#A8996F'; x.font='800 40px '+F; x.textAlign='center'; x.fillText('그때 그 놀이 한 판',W/2,PY+PH/2); }
+    else { x.fillStyle='#A8996F'; x.font='800 40px '+F; x.textAlign='center'; x.fillText('그때 그 놀이 겨루기',W/2,PY+PH/2); }
     x.restore(); x.textAlign='center';
     var y=PY+PH+130;
     if(r.sc&&r.sc[1]!=null){ x.font='900 128px '+F; x.fillStyle=CB; x.fillText(String(r.sc[0]),W*0.27,y); x.fillStyle=CR; x.fillText(String(r.sc[1]),W*0.73,y); x.fillStyle='#B9A67A'; x.font='900 80px '+F; x.fillText(':',W/2,y-14);
@@ -250,7 +250,7 @@ window.noriNav=function(o){
   /* 261126 · 서버 v7 퍼짐 셈: 누름을 판 기록에 한 줄 (gift.js noriEv) · 공유 주소에 ?from=share (가게 번호 ?c 는 그대로) */
   function ev(k){ try{ var f=window.noriEv||(window.parent&&window.parent!==window&&window.parent.noriEv); if(f) f(k); }catch(e){} }
   function shareURL(){ var u=HOME; try{ u=(window.parent&&window.parent.NORI_URL)||window.NORI_URL||HOME; }catch(e){ u=window.NORI_URL||HOME; } if(!/^https:\/\/www\.loveflow\.ai\.kr\/nori\//.test(u)){ u=HOME; } u=u.replace(/#.*$/,'').replace(/([?&])from=[^&]*&?/,'$1').replace(/[?&]$/,''); return u+(u.indexOf('?')<0?'?':'&')+'from=share'; }
-  function stxt(){ return shop()+'에서 그때 그 놀이 한 판! '+(R&&R.gname?R.gname+' ':'')+(R?resText(R):'')+' · 나도 해 보기 '+shareURL(); }
+  function stxt(){ return shop()+'에서 그때 그 놀이 겨루기! '+(R&&R.gname?R.gname+' ':'')+(R?resText(R):'')+' · 나도 해 보기 '+shareURL(); }
   /* 카드 저장: 카드 그림을 이 폰에 저장만 함 */
   function save(){ ev('save'); draw(function(b){ dl(b); toast2('결과 사진을 폰에 저장했어요'); }); }
   /* 공유하기: 휴대폰 공유 창(그림을 함께 보낼 수 있으면 그림까지) · 공유 창이 없으면 링크 복사 */

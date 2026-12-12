@@ -37,7 +37,7 @@ window.GIFT=(function(){
     b.href=u; b.textContent='‹ 명함으로 돌아가기'; var a=document.getElementById('nCard'); if(a) a.style.display='none'; /* 같은 명함으로 가는 줄 둘은 두지 않음 */ }
   /* 관리자 창 · 지금 무료 · 유료 한 줄 (유료 기간이 끝나면 유료 기능만 멈추고 안내 · 무료 손님 놀이는 그대로) */
   function planLine(){ var md=function(u){ return Number(u.slice(5,7))+'월 '+Number(u.slice(8,10))+'일'; };
-    if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 이용 기간이 지났어요</b> ('+md(PI.until)+'까지) · 상호 · 단체 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 찾아온 분의 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 상담하기 ›</a></div>';
+    if(PI.ended) return '<div class="sum" style="background:#FDECEC"><b style="color:#B3261E">유료 이용 기간이 지났어요</b> ('+md(PI.until)+'까지) · 상호 · 단체 이름 넣기 · 선물 직접 정하기 같은 유료 기능이 멈췄어요. 찾아온 분의 놀이는 무료로 그대로 돌아가요.<br><a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">다시 쓰시려면 그때 그 놀이 신청 상담 ›</a></div>';
     if(PI.plan==='paid') return '<div class="sum">지금 <b style="color:#1E4A76">유료</b>'+(PI.until?' · '+md(PI.until)+'까지'+(PI.left!=null&&PI.left<=30?' · <b>'+PI.left+'일 남았어요</b> <a href="'+esc(ASK)+'" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">이어서 쓰기 상담 ›</a>':''):'')+'</div>';
     return '<div class="sum">지금 <b style="color:#1E4A76">무료</b> · 상호 · 단체 이름 넣기 · 선물 직접 정하기 · 우리 사업장 숫자는 유료로 넓어져요 <a href="https://www.loveflow.ai.kr/use/#b-nori" target="_blank" rel="noopener" style="font-weight:900;color:#1E4A76">알아보기 ›</a></div>'; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ roomFix(); cardFix(); backFix(); }); else { roomFix(); cardFix(); backFix(); }
@@ -181,7 +181,7 @@ window.GIFT=(function(){
   function limitSheet(){
     open('<button class="x" type="button" data-c="x">닫기 ✕</button>'
       +'<div class="sum" style="text-align:center;font-size:15px">오늘 무료로 만들 수 있는 한 장을 다 쓰셨어요.<br>내일 다시 만들어 보실 수 있어요.</div>'
-      +'<a class="go dark" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(ASK)+'" target="_blank" rel="noopener">상담하기 ›</a>');
+      +'<a class="go dark" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(ASK)+'" target="_blank" rel="noopener">그때 그 놀이 신청 상담 ›</a>');
     gs.querySelector('[data-c=x]').addEventListener('click',close);
   }
   /* 이야기방에 남기기 전에 서버에 물음 (서버 v9 storyOk) — 서버가 없거나 연결이 안 되면 그냥 열어 줌 */
@@ -238,7 +238,7 @@ window.GIFT=(function(){
   function loadStats(){ var el=document.getElementById('nSt'); if(!el) return;
     run('stats',[apin,7],function(r){ el=document.getElementById('nSt'); if(!el) return; if(!r||!r.ok){ el.textContent='우리 사업장 숫자를 불러오지 못했어요'; return; }
       var g=r.games||{}, top=Object.keys(g).sort(function(a,b){ return g[b].n-g[a].n; }).slice(0,3), sm=r.sum||{n:0};
-      el.innerHTML='<b style="color:#1B1A1F">우리 사업장 숫자 · 지난 7일</b><br>운영자와 놀이 한 판 <b>'+(sm.n||0)+'판</b>'+(sm.n?' · 참여자가 이긴 판 <b>'+sm.rate+'%</b>':'')
+      el.innerHTML='<b style="color:#1B1A1F">우리 사업장 숫자 · 지난 7일</b><br>운영자와 겨룬 놀이 <b>'+(sm.n||0)+'번</b>'+(sm.n?' · 참여자가 이긴 판 <b>'+sm.rate+'%</b>':'')
         +(top.length?'<br>많이 한 놀이: '+top.map(function(k){ return esc(GNAME[k]||k)+' '+g[k].n+'판('+g[k].rate+'%)'; }).join(' · '):'')
         +'<br><span style="font-size:12px;color:#8A7A50">참여자 승률은 45% 안팎이 알맞아요</span>'; },function(){ var e2=document.getElementById('nSt'); if(e2) e2.textContent='우리 사업장 숫자를 불러오지 못했어요'; }); }
   function admin(tab){
@@ -359,7 +359,7 @@ window.GIFT=(function(){
     g.fillStyle='#16181D'; g.fillRect(0,0,W,190);
     g.textAlign='center'; g.textBaseline='middle';
     g.fillStyle='#FFC21A'; g.font='900 92px '+F; g.fillText('그때 그 놀이',W/2,98);
-    g.fillStyle='#16181D'; g.font='900 64px '+F; g.fillText(shop()+'에서 옛날 놀이 한 판!',W/2,292);
+    g.fillStyle='#16181D'; g.font='900 64px '+F; g.fillText(shop()+'에서 옛날 놀이 겨루기!',W/2,292);
     var sz=720, cell=Math.floor(sz/(n+8)), qs=cell*(n+8), x0=Math.round((W-qs)/2), y0=370;
     g.fillStyle='#FFFFFF'; g.fillRect(x0,y0,qs,qs); g.fillStyle='#000000';
     for(var r=0;r<n;r++){ for(var c=0;c<n;c++){ if(q.isDark(r,c)){ g.fillRect(x0+(c+4)*cell,y0+(r+4)*cell,cell,cell); } } }

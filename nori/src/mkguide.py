@@ -71,8 +71,13 @@ footer{text-align:center;color:#888;font-size:13px;padding:10px 0 30px}
 <script>{var c=(location.search.match(/[?&]c=(\\d{3,4})/)||[])[1];if(c){document.querySelectorAll('a[href="../"]').forEach(function(a){a.href='../?c='+c;});}
 var T=document.querySelectorAll('.tabs a');function on(){var h=location.hash==='#o'?'#o':'#c';T.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h);});}addEventListener('hashchange',on);on();}</script>
 </body></html>'''
-# 261212 손님 길 표준 v1.1 단추 규칙 둘째: 「카카오톡 상담」 말 옆에 단추
-_k='「문의하기」를 누르면 카카오톡 상담으로 이어져요.'
-html=html.replace(_k,_k+'<a href="https://pf.kakao.com/_ExndxfX/chat" style="display:block;margin:10px 0 2px;padding:13px;border-radius:14px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none">카카오톡으로 문의하기 ›</a>',1)
+# 말 사전(총괄 557번 · 12월 4일 일괄 교체를 src 에 들임) + 표준 사전 v1(825번 · 12월 12일): 「한 판」 · 「사장님」 · 카카오 말
+WORDS=[('가게 사장님 사용법','운영하는 분 사용법'),('관리자 창 (사장님)','관리자 창'),
+ ('「다복 사장님과 놀이 한 판」은 가게 사장님과 겨뤄요.','첫 단추 「이곳 운영자와 겨루기」는 사업장을 운영하는 분과 겨뤄요.'),
+ ('사랑흐름 서비스 이용에서 「개인 사업자 · 그때 그 놀이」의 「문의하기」를 누르면 카카오톡 상담으로 이어져요.','아래 「카카오톡으로 문의하기 ›」를 누르면 카카오톡 상담으로 이어져요.<a href="https://pf.kakao.com/_ExndxfX/chat" style="display:block;margin:10px 0 2px;padding:13px;border-radius:14px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none">카카오톡으로 문의하기 ›</a>'),
+ ('<span class="lb">문의하기</span>','<span class="lb">카카오톡 문의</span>'),
+ ('가게 QR','사업장 QR'),('가게 이야기','사업장 이야기'),('가게 주소','사업장 주소'),('우리 가게','우리 사업장'),('가게 이름','사업장 이름'),
+ ('손님 사용법','참여자 사용법'),('사장님 사용법','운영자 사용법'),('손님 한 바퀴','참여자 한 바퀴'),('사장님 한 바퀴','운영자 한 바퀴'),('손님 기록','참여 기록'),('「매장」에서','「사업장」에서')]
+for _a,_b in WORDS: html=html.replace(_a,_b)
 open(DEST + 'index.html', 'w', encoding='utf-8').write(html)
 print('guide ok', DEST, len(html))

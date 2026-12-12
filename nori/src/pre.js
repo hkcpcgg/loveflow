@@ -20,7 +20,7 @@ window.NORI_STORY={
  bk:{g:'박 터뜨리기',i:'🎊',p:'가을 운동회의 마지막 순서는 늘 <b>박 터뜨리기</b>였지요.<br>장대 끝에 매단 박을 향해 오재미를 던지고 또 던지면<br>박이 쩍 갈라지며 꽃종이와 글씨 띠가 쏟아졌어요.',s:'터져라! 터져라!',a:'박 속에서 내려오던 글씨 띠, 기억나세요?',q:'운동회 날 점심, 돗자리에 함께 앉았던 사람이 떠오르세요?',n:2},
  gr:{g:'굴렁쇠',i:'⭕',p:'쇠 테 하나와 끝을 구부린 막대 하나.<br>채로 살살 밀며 골목을 달리면 <b>또르르르</b> 소리가 따라왔지요.<br>넘어지지 않게 끝까지 굴리는 게 자랑이었어요.',s:'또르르르',a:'술통 테나 자전거 바퀴 테로 만들기도 했대요. 어떤 굴렁쇠였어요?',q:'굴렁쇠를 굴리며 달리던 골목, 지금은 어떻게 변했을까요?',n:2},
  gl:{g:'공 굴리기',i:'🔵',p:'운동회 날, 어른 키만 한 <b>청군 · 백군 큰 공</b>을 반 아이들이 함께 밀었지요.<br>공이 자꾸 옆으로 비껴 가서, 이쪽저쪽 붙어 바로잡느라 웃음이 터졌어요.<br>반환점을 돌아 다음 조에게 넘길 때 함성이 가장 컸지요.',s:'영차 영차',a:'흰 모자 · 파란 모자 뒤집어 쓰고 편을 갈랐지요. 어느 편이었어요?',q:'운동회 날 함께 공을 밀던 친구들, 지금 누가 떠오르세요?',n:2},
- bc:{g:'벽돌깨기',i:'🧱',p:'동전 하나 쥐고 들어가던 <b>오락실</b>, 문방구 앞 작은 오락기.<br>받침대를 좌우로 움직여 공을 받으면 벽돌이 하나씩 <b>톡톡</b> 깨졌지요.<br>마지막 한 개가 안 맞아서 애태우던 기억, 다들 있지요.',s:'톡! 톡! 톡!',a:'오락실 한 판에 얼마였는지 기억나세요?',q:'오락실에 같이 가던 친구, 지금 누가 떠오르세요?',n:1},
+ bc:{g:'벽돌깨기',i:'🧱',p:'동전 하나 쥐고 들어가던 <b>오락실</b>, 문방구 앞 작은 오락기.<br>받침대를 좌우로 움직여 공을 받으면 벽돌이 하나씩 <b>톡톡</b> 깨졌지요.<br>마지막 한 개가 안 맞아서 애태우던 기억, 다들 있지요.',s:'톡! 톡! 톡!',a:'오락실 놀이 한 번에 얼마였는지 기억나세요?',q:'오락실에 같이 가던 친구, 지금 누가 떠오르세요?',n:1},
  tg:{g:'탁구',i:'🏓',p:'동네 <b>탁구장</b>, 초록 탁구대 위로 하얀 공이 <b>똑딱똑딱</b>.<br>한 시간에 얼마씩 내고 친구랑 땀 흘리며 치던 그 시절.<br>공이 모서리에 살짝 맞으면 서로 웃고 말던 기억, 있지요.',s:'똑! 딱! 똑! 딱!',a:'동네 탁구장 한 시간에 얼마였는지 기억나세요?',q:'탁구장에 같이 가던 친구, 지금 누가 떠오르세요?',n:1},
  pk:{g:'승부차기',i:'⚽',p:'학교 운동장, 동네 공터에서 공 하나로 해 지는 줄 모르던 시절.<br>편을 갈라 <b>승부차기</b>를 하면 다들 숨죽이고 지켜봤지요.<br>골키퍼가 몸을 날려 막으면 <b>와아!</b> 하던 소리, 기억나세요?',s:'뻥! 와아!',a:'골키퍼 할 사람 정할 때 어떻게 정했는지 기억나세요?',q:'그때 같이 공 차던 친구, 지금 누가 떠오르세요?',n:1},
  jr:{g:'줄넘기',i:'🪢',p:'학교 운동장에서 줄 하나 들고 <b>하나, 둘, 셋…</b> 세면서 넘던 그 시절.<br>옆에서 친구들이 큰 소리로 세어 주고, <b>쌩쌩이</b> 한 번 하면 다들 박수 쳤지요.<br>발에 걸려 넘어지면 처음부터 다시, 기억나세요?',s:'휙휙! 탁탁!',a:'줄넘기 가장 많이 넘은 게 몇 개였는지 기억나세요?',q:'옆에서 숫자 세어 주던 친구, 지금 누가 떠오르세요?',n:1},
@@ -127,7 +127,7 @@ window.NA=(function(){
   function pre(o){ P=o||{}; window.__noriPlaying=false; if(!ps){ ps=sheet('<h3>무엇을 걸까요?</h3><p class="sub" id="naPreSub">진 쪽이 맞아요 · 이기면 선물도!</p><div class="na-bets" id="naBets">'
       +['ttak','kkul','indian','none'].map(function(k){ var B=BETS[k]; return '<button type="button" data-b="'+k+'"><i>'+B.i+'</i>'+B.n+'<small>'+B.s+'</small></button>'; }).join('')
       +'<button type="button" data-b="real" class="real"><i>💥</i><span>진짜 때리기</span><small>현장에서 직접!</small></button></div>'
-      +'<div class="na-who" id="naWho"><button type="button" data-w="cpu"><span class="pn"></span>과<small>이곳 운영자와 놀이 한 판</small></button><button type="button" data-w="two">친구와 폰 하나로<small>번갈아 해요</small></button></div>'
+      +'<div class="na-who" id="naWho"><button type="button" data-w="cpu"><span class="pn"></span>과<small>이곳 운영자와 겨루기</small></button><button type="button" data-w="two">친구와 폰 하나로<small>번갈아 해요</small></button></div>'
       +'<button type="button" class="na-go" id="naGo">시작!</button>');
       ps.querySelector('#naBets').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
         if(b.getAttribute('data-b')==='real'){ b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); try{ SND.thud(.7); }catch(x){} var sm=b.querySelector('small'); if(!sm._o) sm._o=sm.textContent; sm.textContent='화면에선 안 돼요 😆 운영자께 직접!'; clearTimeout(sm._t); sm._t=setTimeout(function(){ sm.textContent=sm._o; },2000); return; }

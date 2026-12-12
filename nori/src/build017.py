@@ -142,7 +142,7 @@ html='''<!DOCTYPE html>
   document.getElementById('fHome').addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
   function share(){
     var su=String(window.NORI_URL||location.href).replace(/#.*$/,'').replace(/([?&])from=[^&]*&?/,'$1').replace(/[?&]$/,''); su=su+(su.indexOf('?')<0?'?':'&')+'from=share'; if(window.noriEv){ noriEv('share'); }
-    var d={title:'그때 그 놀이',text:'옛날 놀이 한 판! '+((document.querySelector('.shopN')||{}).textContent||'다복')+'에서 준비한 푸짐한 선물 받아가세요',url:su};
+    var d={title:'그때 그 놀이',text:'옛날 놀이로 겨뤄 봐요! '+((document.querySelector('.shopN')||{}).textContent||'다복')+'에서 준비한 푸짐한 선물 받아가세요',url:su};
     if(navigator.share){ navigator.share(d).catch(function(){}); }
     else if(navigator.clipboard){ navigator.clipboard.writeText(su).then(function(){ say('링크를 복사했어요'); },function(){ say('링크를 복사하지 못했어요'); }); }
   }
