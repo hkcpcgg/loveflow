@@ -2536,6 +2536,14 @@
       if (!el) return;
       el.textContent = msg || '';
       el.style.display = msg ? 'block' : 'none';
+      if (msg && /카카오/.test(msg)) {   /* 261212 상품 공사 · 손님 길 표준 v1.1 단추 규칙 2 · 카카오 말 옆에 단추 */
+        var a = document.createElement('a'); a.href = 'https://pf.kakao.com/_ExndxfX/chat'; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = '카카오톡 채널 열기 ›';
+        a.style.cssText = 'display:block;margin-top:8px;padding:10px 14px;border-radius:10px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none';
+        var n = document.createElement('small'); n.textContent = '카카오톡으로 나가요 · 새 창으로 열려 이 화면은 그대로 있어요';
+        n.style.cssText = 'display:block;margin-top:4px;font-size:12px;opacity:.75;text-align:center';
+        el.appendChild(a); el.appendChild(n);
+      }
     }
 
     function submitInquiry(e) {

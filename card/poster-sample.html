@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/poster-sample.html · v2 · 261124 · [대표 22:07 「음악회면 콩나물 대가리라도 · 핵심이 뭐야 · 추가로 작업」] 포스터를 그림 있는 완성 꼴로 다시 그림 — 음악회(오선 · 음표 · 조명 · 건반) · 가게 잔치(가랜드 · 빵 · 김) · 배움 교실(휴대폰 · 말풍선) 견본 셋을 위 고르기 단추로 바꿔 봄(엔진 하나 · 내용만 갈아 끼움). 포스터 안에 이 주소 QR(현수막 · 전단에 찍는 자리) · 날짜 크게 · 순서(프로그램) 줄. 맨 위 한 줄로 「이 견본이 보여 주는 것」. 그 밖 v1(지난 행사 모습 · 홈페이지 · 무료 입구 · 떠 있는 단추 없음) 그대로.
+<!-- ★ 현재 버전 ▶ card/poster-sample.html · v2.1 · 261212 · [상품 공사 · 손님 길 표준 v1 전단지 입구] ?t=music · shop · learn 으로 그 견본부터 엶 · [무손] 그 밖 v2 전부 -->
+<!-- (이전) card/poster-sample.html · v2 · 261124 · [대표 22:07 「음악회면 콩나물 대가리라도 · 핵심이 뭐야 · 추가로 작업」] 포스터를 그림 있는 완성 꼴로 다시 그림 — 음악회(오선 · 음표 · 조명 · 건반) · 가게 잔치(가랜드 · 빵 · 김) · 배움 교실(휴대폰 · 말풍선) 견본 셋을 위 고르기 단추로 바꿔 봄(엔진 하나 · 내용만 갈아 끼움). 포스터 안에 이 주소 QR(현수막 · 전단에 찍는 자리) · 날짜 크게 · 순서(프로그램) 줄. 맨 위 한 줄로 「이 견본이 보여 주는 것」. 그 밖 v1(지난 행사 모습 · 홈페이지 · 무료 입구 · 떠 있는 단추 없음) 그대로.
      (이전) card/poster-sample.html · v1 · 261124 · 가상 행사 포스터 견본 첫 꼴(글 칸 위주). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -251,7 +252,8 @@ function paint(k){
 (function(){
   var bs=document.querySelectorAll('.pick button');
   for(var i=0;i<bs.length;i++){ bs[i].onclick=function(){ paint(this.getAttribute('data-t')); }; }
-  paint('music');
+  var t0=(new URLSearchParams(location.search).get('t')||'');   /* v2.1 · 261212 입구 견본 칸이 ?t=shop · learn 으로 그 견본을 바로 엶 */
+  paint(/^(music|shop|learn)$/.test(t0)?t0:'music');
   try{ var q=qrcode(0,'M'); q.addData(location.href.split('#')[0].split('?')[0]); q.make(); $('qr').innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true}); }catch(e){ $('qr').style.display='none'; }
 })();
 

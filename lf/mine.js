@@ -1,4 +1,5 @@
-/* ★ v0.2 · 261205 · 상품 공사 · 결제 전 「확인하고 보내기」(결제 말 없음 · 대표 12/5 10:48) + &pay=1(만들기 화면이 처음부터가 아니라 마지막 화면 · 결제로 · 대표 12/5 10:30)
+/* ★ v0.3 · 261212 · 상품 공사 · [총괄 공통 지침 손님 길 표준 v1.1 3-4 ③ · 말 사전] 단추 「고쳐 쓰기」 › 「수정」 · [무손] 그 밖 v0.2 전부
+   (이전) ★ v0.2 · 261205 · 상품 공사 · 결제 전 「확인하고 보내기」(결제 말 없음 · 대표 12/5 10:48) + &pay=1(만들기 화면이 처음부터가 아니라 마지막 화면 · 결제로 · 대표 12/5 10:30)
    사랑흐름 공통 부품 · 「내가 만든 ○○」 모음 (lf/mine.js)
  * ★ 현재 버전 ▶ lf/mine.js · v0.1 · 2026-12-03 · 상품 공사(④카드) 지음 · 대표님 13시 54분 · 13시 58분 · 13시 59분
  *   「만든 사람은 내 카드 보고 싶잖아 · 테스트로 여기저기 보냈을 수도」 「이어 쓰기 · 고쳐 쓰기도 있어야」
@@ -70,7 +71,7 @@
         row.innerHTML = '<div class="pic"' + (d.img ? ' style="background-image:url(\'' + esc(d.img) + '\')"' : '') + '></div><div class="tx"><div class="tt">' + esc(d.title || what) + '</div><div class="sb">' + esc(d.sub || '') + '</div><div class="st">' + badge + esc(d.note || '') + '</div>'
           + '<div class="acts"><a class="v" href="' + esc(d.url) + '">' + esc(what) + ' 보기</a>'
           + (d.state === 'unpaid' ? '<a href="' + esc(d.edit ? d.edit + (d.edit.indexOf('?') >= 0 ? '&' : '?') + 'pay=1' : d.url) + '">확인하고 보내기</a>' : '<button type="button" data-w="send">보내기</button>')
-          + (d.edit ? '<a href="' + esc(d.edit) + '">고쳐 쓰기</a>' : '') + '</div>'
+          + (d.edit ? '<a href="' + esc(d.edit) + '">수정</a>' : '') + '</div>'
           + '<div class="sh"><button type="button" class="k" data-w="kko">카카오톡</button><a class="m" href="' + esc(smsHref(msg)) + '">문자</a><button type="button" class="l" data-w="copy">링크 복사</button></div></div>';
         row.addEventListener('click', function (e) {
           var b = e.target.closest && e.target.closest('[data-w]'); if (!b) { return; } var w = b.getAttribute('data-w');
