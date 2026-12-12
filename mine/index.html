@@ -36,7 +36,9 @@ h1{font-size:24px;margin:6px 0 4px;color:#1E4A76}.lead{margin:0 0 14px;font-size
       함수가 아직이면 그 칸은 지금 길(보기 · 수정 › · 들어가는 방법 한 줄) 그대로 · 오는 대로 SRC 에 주소 한 줄 */
 (function(){var L=window.LFProd,el=document.getElementById('L'),kk=document.getElementById('KK');if(!L||!el)return;
 var KK='https://pf.kakao.com/_ExndxfX/chat';
-var SRC={ /* 상품 열쇠 : 함수 주소 — 각 방이 대장에 주소를 올리면 총괄이 한 줄씩 넣음 */ };
+var SRC={ /* 상품 열쇠 : 함수 — 각 방이 대장에 주소를 올리면 총괄이 한 줄씩 넣음 */
+ cwp:{u:'https://ximoslxkxyurrpkzgpzw.supabase.co/functions/v1/mine-orgs',post:1,map:function(j){return ((j&&j.orgs)||[]).map(function(o){return {t:o.name,s:(o.role==='admin'?'관리자':'함께하는 사람')+(o.plan_until?' · '+String(o.plan_until).slice(0,10)+'까지':''),u:o.url||'https://work.loveflow.ai.kr/'}})}} /* AI-1212-03 · 손님 카카오 토큰으로 물음 */
+};
 var LOCAL={mcard:['lfCardKeys','카드','/card/mine.html'],poster:['lfPosterKeys','전단지','/poster/make.html#myBox']};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cnt(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}')||{};return Object.keys(o).length}catch(e){return 0}}
@@ -56,8 +58,11 @@ el.innerHTML=L.all.map(function(p){var ic='';try{ic=L.ic(p)}catch(e){}if(!ic)ic=
  if(lo&&n)sub='<b class="hv">이 휴대폰에서 만든 '+lo[1]+' '+n+'개</b> · '+sub;
  var go=p.mine?'<a href="'+esc(lo&&n?lo[2]:p.mine)+'">보기 · 수정 ›</a>':'<a class="k" href="'+KK+'" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a>';
  return '<div class="it" data-k="'+esc(p.k||'')+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+sub+'</small><ul class="my"></ul></div>'+go+'</div>';}).join('');
-if(me&&me.id){Object.keys(SRC).forEach(function(k){var row=el.querySelector('.it[data-k="'+k+'"] .my');if(!row||!SRC[k])return;
- fetch(SRC[k]+(SRC[k].indexOf('?')<0?'?':'&')+'op=mine&k='+encodeURIComponent(me.id)).then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];if(!it.length)return;
+if(me&&me.id){Object.keys(SRC).forEach(function(k){var row=el.querySelector('.it[data-k="'+k+'"] .my'),f=SRC[k];if(!row||!f)return;
+ var q=f.post?(me.token?fetch(f.u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kakao_token:me.token})}):null)
+  :fetch(f.u+(f.u.indexOf('?')<0?'?':'&')+'op=mine&k='+encodeURIComponent(me.id));
+ if(!q)return;
+ q.then(function(r){return r.json()}).then(function(j){var it=f.map?f.map(j):((j&&j.items)||[]);if(!it.length)return;
   row.innerHTML=it.slice(0,6).map(function(x){return '<li><a href="'+esc(x.u||x.m||'#')+'">'+esc(x.t||'')+'</a>'+(x.s?' <span>'+esc(x.s)+'</span>':'')+(x.m&&x.m!==x.u?' · <a href="'+esc(x.m)+'">수정 ›</a>':'')+'</li>'}).join('')}).catch(function(){})});}
 })();
 </script>
