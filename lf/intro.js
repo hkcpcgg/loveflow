@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.10 · 2026-12-13 00:50 · 총괄 · 대표 23:32 「이미 쓰고 계신가요?」 말 쓰지 않음 → v1.9 미리보기 바꾸기를 끔(「이미 만드신 분」 그대로)
  * v1.9 · 2026-12-12 23:35 · 총괄 · 설계도 v3 화면 D 미리보기(?pv=1 켠 휴대폰만) · 「이미 만드신 분」 줄 · 상자 → 「이미 쓰고 계신가요? 내 서비스 ›」 한 줄 · 평소 화면은 v1.8 그대로
  * v1.8 · 2026-12-12 22:45 · 총괄 · 이사회 121차 결정 1 · 3 · 대표 22:36 「권고대로」 · 입구에서 「함께 쓰면 좋은 상품」 · 패키지 큰 상자 · 다복 명함 견본 뺌 → 만들기 화면 바닥 「여러 서비스를 함께 준비하신다면 · 사랑흐름 패키지 ›」 한 줄 · 「함께 쓰면 좋아요」 화면 없어짐(o.pair 는 받아도 안 그림)
  * v1.7 · 2026-12-12 21:05 · 총괄 · AI-1212-09 · 대표 20:54 「첫 화면에 영상 · 시간 글은 빼고」 · 새 칸 watchTop:true → watch[0] 을 ① 제목 아래(전체 보기 단추 다음) 큰 표지 + ▶ + 「영상으로 보기」 · ③ 화면에선 뺌(겹침 없음) · 재생 창에 표지(poster)
@@ -227,7 +228,6 @@
       [].forEach.call(el.querySelectorAll('a.pmn'), function (b) { b.href = u; b.textContent = '이미 쓰고 계신가요? 내 서비스 ›'; });
       var mb = el.querySelector('#lfiMine'); if (mb) { mb.innerHTML = '<a class="pmn" href="' + u + '" style="display:block;text-align:center;padding:12px;border-radius:12px;background:#EEF3F9;color:#1E4A76;font-weight:800;text-decoration:none">이미 쓰고 계신가요? 내 서비스 ›</a>'; mb.style.background = 'none'; mb.style.border = '0'; mb.style.padding = '0'; }
     }
-    pvMine();
     function put() {
       var P = window.LFProd, x = null; if (P && o.key) { P.all.forEach(function (z) { if (z.k === o.key) { x = z; } }); }
       var href = (o.enter && o.enter.href) || (x && x.hall && x.hall !== x.entry ? x.hall : ''); if (!href || el.querySelector('.ent')) { return; }   /* ★v1.5 세 칸 원칙: 입구 첫 단추 = ② 전체 보기(원장 hall) */

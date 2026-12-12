@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v51 · 261212 · [총괄 · 설계도 v3 화면 A · 이사회 121차] ?pv=1 미리보기에서만 위 띠 오른쪽 ☰ 자리에 「☰ 전체 서비스」(→ /use/all/) · 「로그인 / 👤 내 서비스」(→ /mine/) · ?pv=0 으로 끔 · 미리보기가 아닐 때는 v50 그대로 · 아래 띠 원장 products.js?v=7. [무손] 그 밖 v50 전부.
+   현재 버전 ▶ lf/frame.js · v52 · 261213 · [총괄 · 대표 OK 00:36 · 메인 시안 A v6] 새 위 띠(로고 · 「전체 서비스」 흰 글씨 · 「로그인」 금빛 알약) · 새 아래 띠(‹ 이전 · 홈 · 다음 ›) · 떠 있는 단추 · 돌아가기 알약 · 큰 이전 · 다음 숨김을 모든 화면 기본으로 · ?pv=0 이면 이 휴대폰만 옛 띠. [무손] 그 밖 v51 전부.
+   (이전) lf/frame.js · v51 · 261212 · [총괄 · 설계도 v3 화면 A · 이사회 121차] ?pv=1 미리보기에서만 위 띠 오른쪽 ☰ 자리에 「☰ 전체 서비스」(→ /use/all/) · 「로그인 / 👤 내 서비스」(→ /mine/) · ?pv=0 으로 끔 · 미리보기가 아닐 때는 v50 그대로 · 아래 띠 원장 products.js?v=7. [무손] 그 밖 v50 전부.
    (이전) lf/frame.js · v50 · 261212 · [총괄 · 대표 14:46 「텍스트가 옆으로 누운 게 있네 · 전수조사」] 홈 화면 띠가 화면 쪽 button 규칙(넓이 100% · 큰 글자)에 먹혀 글이 세로로 눕던 것 막음(#lfhBand 안은 띠 규칙이 이김) · 위 띠 부모가 가로 줄이어도 띠를 떠 있게
    (이전) lf/frame.js · v49 · 261212 · [총괄 · 대표 OK 11:35 「틀 하나」] 우리 이야기 사이트(uriyagi.kr) · 다른 사이트에서 이 틀을 불러도 됨: 메뉴 · 로고 · 부품 주소가 사랑흐름 주소로 감(LFO) · 우리 이야기 서비스 홈 표(SVCU: 명함 /card/my/ · 모바일 홈 /home/ · 이야기방 /room/about/ · 그 밖 우리 이야기 홈 /) · 다른 사이트에서는 서비스 워커를 올리지 않음. [무손] 사랑흐름 화면은 v48 과 같음.
    (이전) lf/frame.js · v48 · 261212 · [총괄 · 대표 11:07 「공통 틀 · 말 · 단추 · 링크 한결같이」] 전단지 홈 = /poster/home.html(입구) · 「무료로 먼저 해 보기」(깔때기 말 금지 261126) → 「내 관계를 다섯 가지로 살펴봐요」 · 우리 이야기 묶음에 「우리 이야기방」 입구(/room/about/)를 만들기 앞에. [무손] 그 밖 v47 전부.
@@ -87,7 +88,7 @@ window.LFKakaoOut = function (u, auto) {
   setTimeout(function () { try { location.replace(go); } catch (e) {} }, auto ? 1400 : 900);
 };
 /* ★v40 늘 새 화면 — 모든 화면 */
-(function () { try { if (localStorage.getItem('lf_pv') === '1') { return; } if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
+(function () { try { if (localStorage.getItem('lf_pv') !== '0') { return; } if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
 (function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = (/^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) || /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr') + '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
 /* ★v18 533 카톡 안에서 열리면 바로 바깥 브라우저로 — 한 창에 한 번 · ?kk=0 이면 안 넘김 */
 (function () {
@@ -475,7 +476,7 @@ window.LFKakaoOut = function (u, auto) {
   }
 
   /* ★v51 설계도 v3 화면 A 미리보기 — ?pv=1 로 켜고 ?pv=0 으로 끔(이 휴대폰 · 이 사이트) · 위 띠 = 로고 · 제목 · 「☰ 전체 서비스」 · 「로그인 / 내 서비스」 */
-  var PV = (function () { try { var m = location.search.match(/[?&]pv=([01])/); if (m) { if (m[1] === '1') { localStorage.setItem('lf_pv', '1'); } else { localStorage.removeItem('lf_pv'); } } return localStorage.getItem('lf_pv') === '1'; } catch (e) { return false; } })();
+  var PV = (function () { try { var m = location.search.match(/[?&]pv=([01])/); if (m) { if (m[1] === '1') { localStorage.removeItem('lf_pv'); } else { localStorage.setItem('lf_pv', '0'); } } return localStorage.getItem('lf_pv') !== '0'; } catch (e) { return true; } })();   /* ★v52 대표 OK 261213 00:36 · 새 위 띠 · 아래 띠가 기본 · ?pv=0 이면 옛 띠 */
   function meIn() { try { return !!localStorage.getItem('lf_mine_mk'); } catch (e) { return false; } }
   window.LF_PV = PV;
   function build() {
@@ -495,7 +496,7 @@ window.LFKakaoOut = function (u, auto) {
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
       + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
-    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-way,.way3,.lfx-fab,.lfbk,.pgw{display:none!important}.lfx-tab.pv3 button{flex:1;font:700 15px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;padding:14px 0}.lfx-tab.pv3 button i{display:none}.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap;opacity:.95}'; document.head.appendChild(pvs); }
+    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-way,.way3,.lfx-fab,.lfbk,.pgw{display:none!important}.lfx-tab.pv3 button{flex:1;font:700 15px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;padding:14px 0}.lfx-tab.pv3 button i{display:none}.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}.lfx-top.pv .lfx-me{background:#F2D58A;color:#1E2A3A;border-radius:999px;padding:7px 13px}'; document.head.appendChild(pvs); }
     /* ★v6 화면 안 「‹ 이전」 */
     var bk = document.body.getAttribute('data-lf-back');
     if (bk) {
