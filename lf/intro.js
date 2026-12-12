@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.7 · 2026-12-12 21:05 · 총괄 · AI-1212-09 · 대표 20:54 「첫 화면에 영상 · 시간 글은 빼고」 · 새 칸 watchTop:true → watch[0] 을 ① 제목 아래(전체 보기 단추 다음) 큰 표지 + ▶ + 「영상으로 보기」 · ③ 화면에선 뺌(겹침 없음) · 재생 창에 표지(poster)
  * v1.6 · 2026-12-12 20:55 · 총괄 · 대표 20:43 「이미 만드신 분」 단추(첫 화면 줄 · 만들기 상자)도 ② 전체 보기로 · 단 원장 hallMine:true(② 맨 위 「내 ○○ ›」 확인됨) 상품만 · 아니면 지금처럼 ③
  * v1.5 · 2026-12-12 20:55 · 총괄 · 대표 20:31 · 20:33 「세 칸 원칙」(① 입구 ② 전체 보기 ③ 내 것 · 내 것은 전체 보기 안에서 찾아 들어감) → 입구 첫 단추 = 제목 바로 아래 「○○ 전체 보기 ›」(원장 hall · 없으면 안 붙임 · 생기면 원장만 고침)
  * v1.4 · 2026-12-12 20:40 · 총괄 · 대표 20:14 「이야기방 입구에서 이야기방으로 바로 들어갈 길이 없다」 → 원장 home 이 입구와 다른 상품(이야기방 = 마당 · 놀이 = 놀이판)은 첫 화면 견본 아래 「○○ 들어가기 ›」 큰 단추 · o.enter 로 바꿈
@@ -141,9 +142,9 @@
     var sc = document.querySelector('script[data-lfpeek]'); if (!sc) { sc = document.createElement('script'); sc.src = 'https://www.loveflow.ai.kr/lf/peek.js?v=1'; sc.setAttribute('data-lfpeek', '1'); document.head.appendChild(sc); }
     sc.addEventListener('load', go); }
   /* v0.4 영상 창(그 화면 위 · 닫기 = 그 자리) */
-  function play(src, t) {
+  function play(src, t, img) {
     var d = document.createElement('div'); d.setAttribute('style', 'position:fixed;inset:0;z-index:99998;background:rgba(10,16,24,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px');
-    d.innerHTML = '<div style="color:#fff;font:800 15px sans-serif;margin:0 0 10px;text-align:center">' + esc(t || '') + '</div><video src="' + esc(src) + '" controls autoplay playsinline style="max-width:100%;max-height:78vh;border-radius:14px;background:#000"></video><button type="button" style="margin-top:14px;border:0;border-radius:22px;padding:11px 28px;font:800 15px sans-serif;background:#fff;color:#1E2A3A">닫기</button>';
+    d.innerHTML = '<div style="color:#fff;font:800 15px sans-serif;margin:0 0 10px;text-align:center">' + esc(t || '') + '</div><video src="' + esc(src) + '"' + (img ? ' poster="' + esc(img) + '"' : '') + ' controls autoplay playsinline style="max-width:100%;max-height:78vh;border-radius:14px;background:#000"></video><button type="button" style="margin-top:14px;border:0;border-radius:22px;padding:11px 28px;font:800 15px sans-serif;background:#fff;color:#1E2A3A">닫기</button>';
     document.body.appendChild(d); var ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     function bye() { try { d.querySelector('video').pause(); } catch (e) { } d.remove(); document.documentElement.style.overflow = ov; }
     d.querySelector('button').onclick = bye; d.addEventListener('click', function (e) { if (e.target === d) bye(); });
@@ -174,7 +175,7 @@
     var mk = o.make ? String(o.make.label).replace(/\s*›\s*$/, '') : '만들기', mw = o.mine && o.mine.href ? (o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것') : '';
     var sv = seg.vids && seg.vids.replace(/<[^>]*>/g, '').trim(), ss = seg.vid && seg.vid.replace(/<[^>]*>/g, '').trim();
     var L = [   /* ★v1.1 설득 차례 그대로 · 짧은 덩이는 한 화면에 둘(대표 15:37 「짧으면 한 화면에 2개 · 순서는 흐트러지지 않게」) */
-      ['이렇게 쓰여요', (seg.title || '') + (seg.samples || '') + (mw ? '<a class="pmn" href="' + esc(o.mine.view || o.mine.href) + '">이미 만드신 분 · 내 ' + esc(mw) + ' 보기 ›</a>' : '')],
+      ['이렇게 쓰여요', (seg.title || '') + (o.watchTop && o.watch && o.watch[0] ? '<button type="button" class="wtop wt" data-wi="0"><i style="background-image:url(\'' + esc(o.watch[0].img) + '\')"><u>▶</u></i><b>영상으로 보기</b></button>' : '') + (seg.samples || '') + (mw ? '<a class="pmn" href="' + esc(o.mine.view || o.mine.href) + '">이미 만드신 분 · 내 ' + esc(mw) + ' 보기 ›</a>' : '')],
       [o.canTitle || '이런 게 돼요', seg.can],
       [sv && ss ? '영상 · 보내는 법' : sv ? '영상으로 보기' : '보내는 법', (seg.vids || '') + (seg.vid || '')],
       ['알아 두기', seg.info],
@@ -193,6 +194,7 @@
       + '.lfp .pgj{flex:none;width:auto;white-space:nowrap;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:800;color:var(--lc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
       + '.lfp .pgb{flex:0 0 100%;display:block;height:5px;border-radius:3px;background:#E8E2D6;overflow:hidden}.lfp .pgb u{display:block;height:100%;width:0;background:#1E4A76;transition:width .25s}'
       + '.lfp .pgs{min-height:52vh;animation:lfpIn .22s ease-out}.lfp .pgs>.bx:first-child,.lfp .pgs>.st:first-child,.lfp .pgs>.fl:first-child,.lfp .pgs>.vr:first-child,.lfp .pgs>.mb:first-child{margin-top:0}@keyframes lfpIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}'
+      + '.lfp .wtop{display:block;width:100%;margin:4px 0 14px;padding:0;border:0;background:none;cursor:pointer}.lfp .wtop i{display:block;position:relative;width:100%;aspect-ratio:9/10;max-height:58vh;background:#0E1A28 center/cover no-repeat;border-radius:16px}.lfp .wtop u{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;line-height:64px;border-radius:50%;background:rgba(200,32,47,.92);color:#fff;font-size:26px;text-decoration:none;text-align:center}.lfp .wtop b{display:block;margin-top:8px;font-size:16px;color:#1E4A76}'
       + '.lfp .pmn{display:block;text-align:center;margin:14px 0 0;padding:12px;border-radius:12px;background:#EEF3F9;border:1px solid #D7E2EE;color:#1E4A76;font-weight:800;font-size:15px;text-decoration:none;word-break:keep-all}'
       + '.lfp .pgw{display:flex;gap:10px;margin:18px -16px 0;padding:14px 16px 10px;position:sticky;bottom:var(--lfpb,0px);z-index:5;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}.lfp .pgw button{flex:1;width:auto;white-space:nowrap;padding:15px 6px;border-radius:14px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76}.lfp .pgw .pgx{background:#1E4A76;color:#fff}.lfp .pgw button[disabled]{visibility:hidden}';
     document.head.appendChild(s);
@@ -248,7 +250,7 @@
     if (o.more && o.more.href) h += '<a class="more" href="' + esc(o.more.href) + '">' + esc(o.more.label || '견본 더 보기') + ' ›</a>';
     cut.push(['samples', h.length]);
     /* v0.4.1 영상 둘은 나란히(아래로 늘리지 않음 · 대표 17시 37분) · 그림 + 핵심 한 줄 · 누르면 안내 */
-    var vids = (o.watch || []).map(function (v, k) { return '<button type="button" class="vt wt" data-wi="' + k + '"><i style="background-image:url(\'' + esc(v.img) + '\')"><u>▶</u></i><b>' + esc(v.short || v.label || '영상 보기') + '</b></button>'; });
+    var vids = (o.watch || []).map(function (v, k) { if (o.watchTop && k === 0) { return ''; } return '<button type="button" class="vt wt" data-wi="' + k + '"><i style="background-image:url(\'' + esc(v.img) + '\')"><u>▶</u></i><b>' + esc(v.short || v.label || '영상 보기') + '</b></button>'; });
     if (o.howto) vids.push('<button type="button" class="vt" id="lfiHow"><i style="background-image:url(\'' + esc(o.howto.img) + '\')"><u>▶</u></i><b>' + esc(o.howto.short || o.howto.label || '1분 만드는 법') + '</b></button>');
     if (vids.length) h += '<div class="vr' + (vids.length === 1 ? ' v1' : '') + '">' + vids.join('') + '</div>';
     cut.push(['vids', h.length]);
@@ -289,7 +291,7 @@
     el.addEventListener('click', function (e) { if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; var a = e.target.closest && e.target.closest('a[href]'); if (!a || !el.contains(a) || a.getAttribute('href').charAt(0) === '#') return;
       a.classList.add('ing'); if (a.classList.contains('go') || a.classList.contains('more')) { a.setAttribute('data-t', a.textContent); a.textContent = '여는 중…'; } });
     window.addEventListener('pageshow', function () { [].forEach.call(el.querySelectorAll('a.ing'), function (a) { a.classList.remove('ing'); if (a.getAttribute('data-t')) { a.textContent = a.getAttribute('data-t'); a.removeAttribute('data-t'); } }); });
-    [].forEach.call(el.querySelectorAll('.wt[data-wi]'), function (b) { b.onclick = function () { var v = o.watch[+b.getAttribute('data-wi')]; if (!v) return; if (v.href) { if (window.LFPeek) { LFPeek.open(v.href, v.label || ''); } else { location.href = v.href; } return; } if (v.src) play(v.src, v.label); }; });
+    [].forEach.call(el.querySelectorAll('.wt[data-wi]'), function (b) { b.onclick = function () { var v = o.watch[+b.getAttribute('data-wi')]; if (!v) return; if (v.href) { if (window.LFPeek) { LFPeek.open(v.href, v.label || ''); } else { location.href = v.href; } return; } if (v.src) play(v.src, v.label, v.img); }; });
     [].forEach.call(el.querySelectorAll('.st .si'), function (a) { var x = o.steps.items[+a.getAttribute('data-si')]; if (x && x.open) a.onclick = function (e) { e.preventDefault(); x.open(); }; });
     var sp = el.querySelector('.st .sp'); if (sp) sp.onclick = function () { if (o.steps.imgOpen) o.steps.imgOpen(); };
     [].forEach.call(el.querySelectorAll('.flb[data-qi]'), function (b) { b.onclick = function () { var f = o.faq[+b.getAttribute('data-qi')]; if (f) sheet(f.q, f.html || ('<p>' + esc(f.a) + '</p>')); }; });
