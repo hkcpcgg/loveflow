@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v50 · 261212 · [총괄 · 대표 14:46 「텍스트가 옆으로 누운 게 있네 · 전수조사」] 홈 화면 띠가 화면 쪽 button 규칙(넓이 100% · 큰 글자)에 먹혀 글이 세로로 눕던 것 막음(#lfhBand 안은 띠 규칙이 이김) · 위 띠 부모가 가로 줄이어도 띠를 떠 있게
+   현재 버전 ▶ lf/frame.js · v51 · 261212 · [총괄 · 설계도 v3 화면 A · 이사회 121차] ?pv=1 미리보기에서만 위 띠 오른쪽 ☰ 자리에 「☰ 전체 서비스」(→ /use/all/) · 「로그인 / 👤 내 서비스」(→ /mine/) · ?pv=0 으로 끔 · 미리보기가 아닐 때는 v50 그대로 · 아래 띠 원장 products.js?v=7. [무손] 그 밖 v50 전부.
+   (이전) lf/frame.js · v50 · 261212 · [총괄 · 대표 14:46 「텍스트가 옆으로 누운 게 있네 · 전수조사」] 홈 화면 띠가 화면 쪽 button 규칙(넓이 100% · 큰 글자)에 먹혀 글이 세로로 눕던 것 막음(#lfhBand 안은 띠 규칙이 이김) · 위 띠 부모가 가로 줄이어도 띠를 떠 있게
    (이전) lf/frame.js · v49 · 261212 · [총괄 · 대표 OK 11:35 「틀 하나」] 우리 이야기 사이트(uriyagi.kr) · 다른 사이트에서 이 틀을 불러도 됨: 메뉴 · 로고 · 부품 주소가 사랑흐름 주소로 감(LFO) · 우리 이야기 서비스 홈 표(SVCU: 명함 /card/my/ · 모바일 홈 /home/ · 이야기방 /room/about/ · 그 밖 우리 이야기 홈 /) · 다른 사이트에서는 서비스 워커를 올리지 않음. [무손] 사랑흐름 화면은 v48 과 같음.
    (이전) lf/frame.js · v48 · 261212 · [총괄 · 대표 11:07 「공통 틀 · 말 · 단추 · 링크 한결같이」] 전단지 홈 = /poster/home.html(입구) · 「무료로 먼저 해 보기」(깔때기 말 금지 261126) → 「내 관계를 다섯 가지로 살펴봐요」 · 우리 이야기 묶음에 「우리 이야기방」 입구(/room/about/)를 만들기 앞에. [무손] 그 밖 v47 전부.
    (이전) lf/frame.js · v47 · 261212 · [총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」] 공통 부품 lf/back.js(돌아가는 길) 저절로 부름. [무손] 그 밖 v46 전부.
@@ -466,6 +467,10 @@ window.LFKakaoOut = function (u, auto) {
     }
   }
 
+  /* ★v51 설계도 v3 화면 A 미리보기 — ?pv=1 로 켜고 ?pv=0 으로 끔(이 휴대폰 · 이 사이트) · 위 띠 = 로고 · 제목 · 「☰ 전체 서비스」 · 「로그인 / 내 서비스」 */
+  var PV = (function () { try { var m = location.search.match(/[?&]pv=([01])/); if (m) { if (m[1] === '1') { localStorage.setItem('lf_pv', '1'); } else { localStorage.removeItem('lf_pv'); } } return localStorage.getItem('lf_pv') === '1'; } catch (e) { return false; } })();
+  function meIn() { try { return !!localStorage.getItem('lf_mine_mk'); } catch (e) { return false; } }
+  window.LF_PV = PV;
   function build() {
     if (menu2()) { for (var gi = 0; gi < GROUPS.length; gi++) { if (GROUPS[gi].k === 'taste') { GROUPS[gi].t = '마음 전하기'; GROUPS[gi].sub = '무료'; } } }   /* ★v14 71차 말 */
     if (document.getElementById('lfxTop')) { return; }
@@ -481,8 +486,9 @@ window.LFKakaoOut = function (u, auto) {
     top.className = 'lfx-top'; top.id = 'lfxTop';
     top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 홈으로 가기"><span class="lfx-lc"><img src="/logo-96.png" alt=""></span><span class="lfx-ll">사랑흐름 홈</span></button>'
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
-      + '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>';
+      + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">☰ 전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '👤 내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
+    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-top.pv .lfx-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:6px;padding:7px 11px;border-radius:999px;background:#fff;color:#1E4A76;font:800 13px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}.lfx-top.pv .lfx-me{background:#FFE9A8}'; document.head.appendChild(pvs); }
     /* ★v6 화면 안 「‹ 이전」 */
     var bk = document.body.getAttribute('data-lf-back');
     if (bk) {
@@ -495,7 +501,7 @@ window.LFKakaoOut = function (u, auto) {
       };
     }
     top.querySelector('.lfx-logo').onclick = function () { if (window.LF_LEAVE) { return; } window.LF_LEAVE = 1; this.style.opacity = '.5'; try { document.body.classList.add('lfgo'); } catch (e) {} location.href = LFO + '/'; };   /* ★v10 누르는 즉시 표시 · 두 번 눌림 막음 · 늦게 온 대답이 이동을 가로채지 않게 */
-    top.querySelector('.lfx-burger').onclick = openMenu;
+    if (top.querySelector('.lfx-burger')) { top.querySelector('.lfx-burger').onclick = openMenu; }
     /* ★v12 본부에서 같은 창으로 연 화면 — 로고 자리에 「⌂ 본부로」 */
     try { if (sessionStorage.getItem('lf_from_hq') === '1' && !/[?&](hq|door)=1/.test(location.search)) { var lg = top.querySelector('.lfx-logo'), hp = document.createElement('a'); hp.id = 'lfHqPill'; hp.className = 'lfx-hq'; hp.href = '/hq/?hq=1'; hp.textContent = '⌂ 본부로'; lg.parentNode.replaceChild(hp, lg); } } catch (e) {}
     /* ★v4 위 띠 오른쪽 자리 — <button data-lfx-top> 를 ☰ 왼쪽으로 옮김 */

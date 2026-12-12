@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ use/all/index.html · v0.1 · 261212 23:30 · [총괄 · 설계도 v3 화면 C · 이사회 121차 · 대표 22:36 · 22:41 「권고대로 · 진행」] 「전체 서비스」 한 장 — 사랑흐름이 가진 서비스 전부를 쓰임새로 묶어 한 줄 설명 · 맨 위 거르기(전체 · 단체 · 사업자 · 개인) · 누르면 그 서비스 ① 입구 · 목록은 상품 원장 lf/products.js 에서만 읽음(묶음 g · grp · 대상 who · 한 줄 one · 입구 entry) · 미리보기(아직 아무 곳에서도 이리 오지 않음 · 대표 「올려」 뒤 위 띠 · 아래 띠 · /use/ 가 이리로) -->
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전체 서비스 · 사랑흐름</title>
+<meta name="description" content="사랑흐름의 모든 서비스 — 명함 · 모바일 홈페이지 · 전단지 · 마음 카드 · 이야기방 · 놀이 · 통합 솔루션 · 사랑흐름 여행 · 마음 전하기.">
+<meta property="og:title" content="전체 서비스 · 사랑흐름">
+<meta property="og:image" content="https://www.loveflow.ai.kr/og-image.png">
+<style>
+body{margin:0;background:#F6F2EA;font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;color:#1E2A3A}
+#lfAll{max-width:560px;margin:0 auto;padding:14px 16px 120px}
+#lfAll h1{font-size:23px;margin:6px 0 4px}#lfAll .sub{color:#5B6675;font-size:15px;margin:0 0 14px}
+.fl{display:flex;gap:6px;margin:0 0 6px;position:sticky;top:56px;background:#F6F2EA;padding:6px 0;z-index:5}
+.fl button{flex:1;border:1px solid #D9D2C4;background:#fff;border-radius:999px;padding:9px 0;font:700 15px inherit;color:#1E2A3A;cursor:pointer}
+.fl button.on{background:#1E4A76;border-color:#1E4A76;color:#fff}
+.gp{margin:18px 0 6px;font-size:16px;font-weight:800;color:#1E4A76}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E6DFD2;border-radius:14px;padding:12px 14px;margin:0 0 8px;text-decoration:none;color:inherit}
+.it .e{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#F4EEE4;display:flex;align-items:center;justify-content:center;font-size:22px}
+.it b{display:block;font-size:16.5px}.it span{display:block;font-size:14px;color:#5B6675;line-height:1.45;word-break:keep-all}
+.it i{margin-left:auto;font-style:normal;color:#9AA3AE;font-size:20px}
+.it.pk{background:#FFF6D6;border-color:#E7C65A}
+.it.hide{display:none}.gp.hide{display:none}
+.hp{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.hp a{background:#fff;border:1px solid #E6DFD2;border-radius:999px;padding:8px 13px;font-size:14px;color:#1E2A3A;text-decoration:none}
+</style>
+<script src="/lf/frame.js?v=51"></script>
+</head>
+<body data-lf-title="전체 서비스">
+<main id="lfAll"><h1>사랑흐름 전체 서비스</h1><p class="sub">필요한 서비스를 찾아 보세요.</p>
+<div class="fl" role="tablist"><button class="on" data-w="">전체</button><button data-w="o">단체</button><button data-w="b">사업자</button><button data-w="p">개인</button></div>
+<div id="lfAllList"></div>
+<div class="gp" data-g="help">함께하기</div>
+<div class="hp"><a href="/about.html">사랑흐름 소개</a><a href="/partner.html">안내자 · 제휴</a><a href="/proposal.html">기관 · 단체 제안</a><a href="/region.html">지역 협력</a><a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오톡 문의</a></div>
+</main>
+<div id="lfFoot"></div>
+<script src="/lf/icons.js?v=2"></script>
+<script src="/lf/products.js?v=7"></script>
+<script>
+(function () {
+  var P = window.LFProd, L = document.getElementById('lfAllList'); if (!P) { return; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function em(p) { var e = (window.LF_ICON || {})[p.k] || ''; return e || (p.ic && p.ic.length <= 3 ? p.ic : '') || '✨'; }
+  function row(p, cls) { return '<a class="it' + (cls ? ' ' + cls : '') + '" data-who="' + esc(p.who || 'obp') + '" href="' + esc(p.entry || '#') + '"><span class="e">' + em(p) + '</span><span><b>' + esc(p.n) + '</b><span>' + esc(p.one || '') + '</span></span><i>›</i></a>'; }
+  var h = '';
+  (P.grp || []).forEach(function (g) {
+    var ps = P.all.filter(function (p) { return p.g === g.g && p.entry; });
+    h += '<div class="gp">' + esc(g.t) + '</div>' + ps.map(function (p) { return row(p); }).join('');
+    if (g.g === 'org') { h += row({ k: 'pack', n: '사랑흐름 패키지', one: '위 사업장 도구를 하는 일에 맞게 묶어 한 번에 갖춰요.', entry: '/use/pack/?from=all', who: 'ob', ic: '🎁' }, 'pk'); }
+  });
+  ['공동체 기록', '사랑흐름 여행', '마음 전하기 (무료)'].forEach(function (t) {
+    var ps = P.extra.filter(function (x) { return x.grp === t && x.entry; });
+    if (ps.length) { h += '<div class="gp">' + esc(t === '사랑흐름 여행' ? '사랑흐름 여행 · 기록' : t) + '</div>' + ps.map(function (p) { return row(p); }).join(''); }
+  });
+  L.innerHTML = h;
+  var bs = document.querySelectorAll('.fl button');
+  function pick(w) {
+    [].forEach.call(bs, function (b) { b.classList.toggle('on', b.getAttribute('data-w') === w); });
+    [].forEach.call(L.querySelectorAll('.it'), function (a) { a.classList.toggle('hide', !!w && (a.getAttribute('data-who') || '').indexOf(w) < 0); });
+    [].forEach.call(L.querySelectorAll('.gp'), function (g) { var n = g.nextElementSibling, any = false; while (n && n.classList.contains('it')) { if (!n.classList.contains('hide')) { any = true; } n = n.nextElementSibling; } g.classList.toggle('hide', !any); });
+    try { history.replaceState(null, '', w ? '?w=' + w : location.pathname); } catch (e) { }
+  }
+  [].forEach.call(bs, function (b) { b.onclick = function () { pick(b.getAttribute('data-w')); }; });
+  var w0 = (location.search.match(/[?&]w=([obp])/) || [])[1] || ''; if (w0) { pick(w0); }
+})();
+</script>
+<script src="/lf-foot.js?v=17" defer></script>
+</body></html>
