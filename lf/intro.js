@@ -1,4 +1,8 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.0 · 2026-12-12 15:40 · 총괄 · 대표 15:19 「입구가 길고 어수선해 손님이 나감 · 한 화면에 하나씩」(상품-1212-18) · 같은 데이터를 화면 하나씩 넘기는 꼴(pages) 더함
+ *   꼴 = 마음 카드 만들기 make-wiz(위 「2 / 6 · 이름」 + 막대 · 아래 「‹ 이전」 · 「다음 ›」) · 옆으로 밀어도 넘어감 · 위 「바로 ○○ 만들기 ›」 · 첫 화면에 「이미 만드신 분 · 내 ○○ 보기 ›」
+ *   화면: ① 이렇게 쓰여요(제목 · 견본) ② 이런 게 돼요 ③ 영상으로 보기 ④ 보내는 법 ⑤ 알아 두기(상품 설명 · 자주 묻는 질문) ⑥ 준비물 ⑦ ○○ 만들기(이미 만드신 분) ⑧ 함께 쓰면 좋아요 ⑨ 사랑흐름 패키지 구매 · 빈 덩이는 건너뜀
+ *   켜기: 주소에 ?lfi=pg (대표 미리 보기) · mount 데이터 pages:true · DEF_PG=true 면 모든 입구 · ?lfi=old 면 예전 꼴 · 각 방 고칠 것 없음
  * v0.9.1 · 2026-12-12 11:30 · 총괄 · 말 표준(대표 11:07): 설명 창 자동 카카오 단추 말 「카카오톡으로 문의하기 ›」
  * v0.9 · 2026-12-12 10:20 · 총괄 · 소통 813(AI 협업) work.loveflow.ai.kr 을 본 사이트로 보고 상대 주소를 만들던 것 → www · 뿌리 주소만 상대 · 소통 810(상품 공사) 「이미 만드신 분」 보기 · 관리 주소가 같으면 단추 하나 「내 ○○ 보기 · 수정 ›」 · 소통 812(판매 · 마케팅 · 대표 OK 09:41) 패키지 강점 ① ② ③ 말
  * v0.8.2 · 2026-12-12 10:20 · 총괄 · 실제 보기 이름 앞 ▶ 가 겹쳐 「▶ ▶」로 보이던 것(AI 협업 화면) — 이름에 ▶ 가 있으면 하나만
@@ -155,34 +159,91 @@
   }
   try { if (!window.LFBack && !document.getElementById('lfBackJs')) { var bj = document.createElement('script'); bj.id = 'lfBackJs'; bj.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; bj.async = true; (document.head || document.documentElement).appendChild(bj); } } catch (e) {}   /* ★v0.8.1 돌아가는 길 */
   var LFB = /^(www\.)?loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';
+  /* ★v1.0 한 화면에 하나씩(대표 261212 15:19 「길고 어수선해 손님이 나감」) — 데이터는 그대로 · 같은 덩이를 화면 하나씩 · 꼴 = 마음 카드 만들기(card/make-wiz.js) 위 「2 / 6 · 이름」 + 막대 · 아래 「‹ 이전」 · 「다음 ›」 · 옆으로 밀어도 넘어감 */
+  function pgOn(o) { var q = location.search; if (/[?&]lfi=old/.test(q)) return false; if (/[?&]lfi=pg/.test(q)) return true; return o.pages === true || window.LFI_PAGES === true || DEF_PG; }
+  var DEF_PG = false;   /* 대표 OK 뒤 true 로 바꾸면 일곱 입구가 한꺼번에 바뀜 */
+  function pages(h, cut, o) {
+    var seg = {}, at = '<div class="lfi">'.length;
+    cut.forEach(function (c) { seg[c[0]] = h.slice(at, c[1]); at = c[1]; });
+    var mk = o.make ? o.make.label : '만들기', mw = o.mine && o.mine.href ? (o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것') : '';
+    var L = [
+      ['이렇게 쓰여요', (seg.title || '') + (seg.samples || '') + (mw ? '<a class="pmn" href="' + esc(o.mine.view || o.mine.href) + '">이미 만드신 분 · 내 ' + esc(mw) + ' 보기 ›</a>' : '')],
+      [o.canTitle || '이런 게 돼요', seg.can],
+      ['영상으로 보기', seg.vids],
+      ['보내는 법', seg.vid],
+      ['알아 두기', seg.info],
+      ['준비물', seg.prep],
+      [mk, seg.make],
+      ['함께 쓰면 좋아요', seg.pairs],
+      ['사랑흐름 패키지 구매', seg.pair]
+    ].filter(function (x) { return x[1] && x[1].replace(/<[^>]*>/g, '').trim(); });
+    var N = L.length;
+    return '<div class="lfi lfp"><div class="pgt"><span class="pgn"></span>' + (o.make ? '<button type="button" class="pgj">바로 ' + esc(mk) + ' ›</button>' : '') + '<i class="pgb"><u></u></i></div>'
+      + L.map(function (x, k) { return '<section class="pgs" data-pg="' + k + '" data-name="' + esc(x[0]) + '"' + (x[1].indexOf('class="go"') >= 0 ? ' data-mk="1"' : '') + (k ? ' hidden' : '') + '>' + x[1] + '</section>'; }).join('')
+      + '<div class="pgw"><button type="button" class="pgp">‹ 이전</button><button type="button" class="pgx">다음 ›</button></div></div>';
+  }
+  function pgCss() {
+    if (document.getElementById('lfiPgCss')) return;
+    var s = document.createElement('style'); s.id = 'lfiPgCss';
+    s.textContent = '.lfp .pgt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 12px}.lfp .pgn{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1E4A76;word-break:keep-all}.lfp .pgn em{font-style:normal;color:#8A94A0;font-weight:700;margin-right:6px}'
+      + '.lfp .pgj{flex:none;width:auto;white-space:nowrap;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:800;color:var(--lc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
+      + '.lfp .pgb{flex:0 0 100%;display:block;height:5px;border-radius:3px;background:#E8E2D6;overflow:hidden}.lfp .pgb u{display:block;height:100%;width:0;background:#1E4A76;transition:width .25s}'
+      + '.lfp .pgs{min-height:52vh;animation:lfpIn .22s ease-out}.lfp .pgs>.bx:first-child,.lfp .pgs>.st:first-child,.lfp .pgs>.fl:first-child,.lfp .pgs>.vr:first-child,.lfp .pgs>.mb:first-child{margin-top:0}@keyframes lfpIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}'
+      + '.lfp .pmn{display:block;text-align:center;margin:14px 0 0;padding:12px;border-radius:12px;background:#EEF3F9;border:1px solid #D7E2EE;color:#1E4A76;font-weight:800;font-size:15px;text-decoration:none;word-break:keep-all}'
+      + '.lfp .pgw{display:flex;gap:10px;margin:22px 0 0}.lfp .pgw button{flex:1;width:auto;white-space:nowrap;padding:15px 6px;border-radius:14px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76}.lfp .pgw .pgx{background:#1E4A76;color:#fff}.lfp .pgw button[disabled]{visibility:hidden}';
+    document.head.appendChild(s);
+  }
+  function pgWire(el, o) {
+    pgCss();
+    var S = [].slice.call(el.querySelectorAll('.pgs')), N = S.length, n = 0, nm = el.querySelector('.pgn'), bar = el.querySelector('.pgb u'), pv = el.querySelector('.pgp'), nx = el.querySelector('.pgx'), jp = el.querySelector('.pgj');
+    var mi = -1; S.forEach(function (x, k) { if (x.getAttribute('data-mk')) mi = k; });
+    function show(k, top) { n = Math.max(0, Math.min(N - 1, k)); S.forEach(function (x, j) { x.hidden = j !== n; });
+      nm.innerHTML = '<em>' + (n + 1) + ' / ' + N + '</em>' + esc(S[n].getAttribute('data-name')); bar.style.width = ((n + 1) / N * 100) + '%';
+      pv.disabled = n === 0; nx.disabled = n === N - 1; if (jp) jp.hidden = mi < 0 || n === mi;
+      if (top) { var y = el.getBoundingClientRect().top + window.pageYOffset - 70; if (window.pageYOffset > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } }
+    pv.onclick = function () { show(n - 1, 1); }; nx.onclick = function () { show(n + 1, 1); }; if (jp) jp.onclick = function () { show(mi, 1); };
+    var x0 = null, y0 = 0;
+    el.addEventListener('touchstart', function (e) { var t = e.target; x0 = (t.closest && t.closest('.swr,.pi,.sr')) ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(n + (dx < 0 ? 1 : -1), 1); }, { passive: true });
+    show(0, 0);
+  }
   function mount(id, o) {
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
-    var h = '<div class="lfi">';
+    var h = '<div class="lfi">', cut = [];
     if (o.title) h += '<h1>' + o.title + '</h1>';
+    cut.push(['title', h.length]);
     if (o.can && o.can.length) h += '<div class="bx bx0"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c, k) { return (c.d || c.ex || c.img) ? '<button type="button" class="cnb" data-ci="' + k + '"><b>' + c.ic + '</b><strong>' + esc(c.t) + '</strong><em>자세히 ›</em></button>' : '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
+    cut.push(['can', h.length]);
     h += '<h2 class="sh">' + esc(o.sampleTitle || '이렇게 쓰여요') + '</h2>';
     h += '<div class="sw"><div class="swr">' + (o.samples || []).map(function (s) {
       return '<a' + (s.peek === false ? ' data-nopeek="1"' : '') + ' class="' + (s.fit === 'contain' ? 'ct' : '') + '" href="' + esc(s.href || '#') + '" style="background-image:url(\'' + esc(s.img) + '\')"><span>' + (s.tag ? '<i>' + esc(s.tag) + '</i>' : '') + '<b>' + esc(s.name) + '</b><em>보기 ›</em></span></a>';
     }).join('') + '</div><div class="swd"></div><button type="button" class="swb l" aria-label="앞 견본">‹</button><button type="button" class="swb r" aria-label="뒤 견본">›</button></div>';
     if (o.more && o.more.href) h += '<a class="more" href="' + esc(o.more.href) + '">' + esc(o.more.label || '견본 더 보기') + ' ›</a>';
+    cut.push(['samples', h.length]);
     /* v0.4.1 영상 둘은 나란히(아래로 늘리지 않음 · 대표 17시 37분) · 그림 + 핵심 한 줄 · 누르면 안내 */
     var vids = (o.watch || []).map(function (v, k) { return '<button type="button" class="vt wt" data-wi="' + k + '"><i style="background-image:url(\'' + esc(v.img) + '\')"><u>▶</u></i><b>' + esc(v.short || v.label || '영상 보기') + '</b></button>'; });
     if (o.howto) vids.push('<button type="button" class="vt" id="lfiHow"><i style="background-image:url(\'' + esc(o.howto.img) + '\')"><u>▶</u></i><b>' + esc(o.howto.short || o.howto.label || '1분 만드는 법') + '</b></button>');
     if (vids.length) h += '<div class="vr' + (vids.length === 1 ? ' v1' : '') + '">' + vids.join('') + '</div>';
+    cut.push(['vids', h.length]);
     if (o.steps && o.steps.items) {   /* v0.5 보내는 법 세 칸(대표 12/5 11:03) */
       h += '<div class="st"><h2>' + esc(o.steps.title || '이렇게 보내요') + '</h2><div class="sr">' + o.steps.items.map(function (x, k) {
         return (k ? '<span class="sa">›</span>' : '') + '<a class="si" data-si="' + k + '" href="' + esc(x.href || '#') + '"><em>' + (k + 1) + '</em><i>' + esc(x.ic || '') + '</i><b>' + esc(x.t) + '</b></a>';
       }).join('') + '</div>' + (o.steps.img ? '<button type="button" class="sp"><img src="' + esc(o.steps.img) + '" alt="' + esc(o.steps.cap || '') + '" loading="lazy"><small>' + esc(o.steps.cap || '') + '</small></button>' : '') + '</div>';
     }
+    cut.push(['vid', h.length]);
     if ((o.fold || []).length) h += '<div class="fl">' + o.fold.map(function (f, k) { return '<button type="button" class="flb" data-fi="' + k + '">' + esc(f.t) + '<span>›</span></button>'; }).join('') + '</div>';   /* ★v0.4.3 누르면 올라오는 창 · ★v0.7 만들기 위로(설명 › 만들기) */
     if ((o.faq || []).length) h += '<div class="fq"><h2>자주 묻는 질문</h2><div class="fl" style="margin-top:0">' + o.faq.map(function (f, k) { return '<button type="button" class="flb" data-qi="' + k + '">' + esc(f.q) + '<span>›</span></button>'; }).join('') + '</div></div>';   /* ★v0.8 자리 5 */
+    cut.push(['info', h.length]);
     var pr = o.prep ? (o.prep.items || o.prep) : null;
     if (pr && pr.length) h += '<div class="bx pp"><h2>만들기 전에 준비하세요</h2><ul>' + pr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (o.prep.note ? '<p class="pn">' + esc(o.prep.note) + '</p>' : '') + '</div>';   /* ★v0.8 자리 6 */
+    cut.push(['prep', h.length]);
     if (o.make) h += '<a class="go" href="' + esc(o.make.href) + '">' + esc(o.make.label) + '</a>' + (o.make.note ? '<p class="gn">' + esc(o.make.note) + '</p>' : '');
     if (o.mine && o.mine.href) { var mw = o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것';   /* ★v0.7 이미 만드신 분 상자 */
       h += '<div class="mb" id="lfiMine"><b>이미 만드신 분</b><p>' + esc(o.mine.sub || ('만든 ' + mw + '을(를) 보고 · 보내고 · 수정해요')) + '</p><div class="mr">' + ((o.mine.view || o.mine.href) === (o.mine.manage || o.mine.href) ? '<a class="v" href="' + esc(o.mine.href) + '">내 ' + esc(mw) + ' 보기 · 수정 ›</a>' : '<a class="v" href="' + esc(o.mine.view || o.mine.href) + '">내 ' + esc(mw) + ' 보기 ›</a><a href="' + esc(o.mine.manage || o.mine.href) + '">수정 · 관리 ›</a>') + '</div><a class="hub" href="' + LFB + '/mine/">내가 만든 것 모두 · 나의 사랑흐름 ›</a></div>'; }
+    cut.push(['make', h.length]);
     if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi' + (o.pair.items.length >= 4 ? ' n4' : '') + '">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
+    cut.push(['pairs', h.length]);
     if (o.pack !== false) h += '<div class="bx pk"><h2>사랑흐름 패키지 구매</h2><p style="margin:0 0 4px;font-size:15px;color:#2A1F5C;font-weight:700">함께 쓰면 이렇게 이어져요</p><ol>'   /* ★v0.8 자리 10 · 대표 OK 08:42 */
       + '<li><b>명함 한 장이 내 사업 전부가 돼요.</b> 명함을 받은 분이 그 안에서 내 모바일 홈페이지 · 이야기방 사진 · 마음 카드 · 놀이까지 바로 열어 봐요.</li>'
       + '<li><b>명함으로 처음 알리고, 마음 카드로 다시 인사하고, 놀이로 다시 찾아오게 해요.</b></li>'
@@ -191,8 +252,11 @@
       + '<li><b>준비물은 한 장으로.</b> 고른 상품에 필요한 준비물을 한 번에 알려 드려요.</li></ol>'
       + '<a class="pkx" href="https://uriyagi.kr/card/C-1003/">▶ 실제로 보기 · 복요리 맛집 다복 명함</a>'
       + '<a class="pkb" href="' + LFB + '/use/pack/' + (o.key ? '?from=' + encodeURIComponent(o.key) : '') + '">사랑흐름 패키지 구매 ›</a></div>';
-    el.innerHTML = h + '</div>';
+    cut.push(['pair', h.length]);
+    var PG = pgOn(o);
+    el.innerHTML = PG ? pages(h, cut, o) : h + '</div>';
     car(el.querySelector('.sw'));
+    if (PG) pgWire(el, o);
     icons(el);
     peek(el, o);
     el.addEventListener('click', function (e) { if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; var a = e.target.closest && e.target.closest('a[href]'); if (!a || !el.contains(a) || a.getAttribute('href').charAt(0) === '#') return;
@@ -216,5 +280,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.9.1' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.0' };
 })();
