@@ -486,9 +486,9 @@ window.LFKakaoOut = function (u, auto) {
     top.className = 'lfx-top'; top.id = 'lfxTop';
     top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 홈으로 가기"><span class="lfx-lc"><img src="/logo-96.png" alt=""></span><span class="lfx-ll">사랑흐름 홈</span></button>'
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
-      + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">☰ 전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '👤 내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
+      + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
-    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-top.pv .lfx-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:6px;padding:7px 11px;border-radius:999px;background:#fff;color:#1E4A76;font:800 13px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}.lfx-top.pv .lfx-me{background:#FFE9A8}'; document.head.appendChild(pvs); }
+    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap;opacity:.95}'; document.head.appendChild(pvs); }
     /* ★v6 화면 안 「‹ 이전」 */
     var bk = document.body.getAttribute('data-lf-back');
     if (bk) {
