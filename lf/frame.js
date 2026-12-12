@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v49 · 261212 · [총괄 · 대표 OK 11:35 「틀 하나」] 우리 이야기 사이트(uriyagi.kr) · 다른 사이트에서 이 틀을 불러도 됨: 메뉴 · 로고 · 부품 주소가 사랑흐름 주소로 감(LFO) · 우리 이야기 서비스 홈 표(SVCU: 명함 /card/my/ · 모바일 홈 /home/ · 이야기방 /room/about/ · 그 밖 우리 이야기 홈 /) · 다른 사이트에서는 서비스 워커를 올리지 않음. [무손] 사랑흐름 화면은 v48 과 같음.
+   현재 버전 ▶ lf/frame.js · v50 · 261212 · [총괄 · 대표 14:46 「텍스트가 옆으로 누운 게 있네 · 전수조사」] 홈 화면 띠가 화면 쪽 button 규칙(넓이 100% · 큰 글자)에 먹혀 글이 세로로 눕던 것 막음(#lfhBand 안은 띠 규칙이 이김) · 위 띠 부모가 가로 줄이어도 띠를 떠 있게
+   (이전) lf/frame.js · v49 · 261212 · [총괄 · 대표 OK 11:35 「틀 하나」] 우리 이야기 사이트(uriyagi.kr) · 다른 사이트에서 이 틀을 불러도 됨: 메뉴 · 로고 · 부품 주소가 사랑흐름 주소로 감(LFO) · 우리 이야기 서비스 홈 표(SVCU: 명함 /card/my/ · 모바일 홈 /home/ · 이야기방 /room/about/ · 그 밖 우리 이야기 홈 /) · 다른 사이트에서는 서비스 워커를 올리지 않음. [무손] 사랑흐름 화면은 v48 과 같음.
    (이전) lf/frame.js · v48 · 261212 · [총괄 · 대표 11:07 「공통 틀 · 말 · 단추 · 링크 한결같이」] 전단지 홈 = /poster/home.html(입구) · 「무료로 먼저 해 보기」(깔때기 말 금지 261126) → 「내 관계를 다섯 가지로 살펴봐요」 · 우리 이야기 묶음에 「우리 이야기방」 입구(/room/about/)를 만들기 앞에. [무손] 그 밖 v47 전부.
    (이전) lf/frame.js · v47 · 261212 · [총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」] 공통 부품 lf/back.js(돌아가는 길) 저절로 부름. [무손] 그 밖 v46 전부.
    (이전) lf/frame.js · v46 · 261208 · [소통 668 · 대표 12/8 21:10 OK · 표준 v0.2 6장 2 기한 있는 예외] 나눔 기간(2026-12-11 0시 한국 · 서버 마감과 같음 · 날짜 지나면 저절로 원래대로)만 /card/nanum/ · /card/make.html 두 경로에서 카톡 안 › 바깥 브라우저 넘김을 하지 않음(주소 꼬리표가 아니라 경로로 가름 · 이미 퍼진 링크도 해당) · 그 밖 화면 · 우리 이야기 화면은 그대로. [무손] 그 밖 v45 전부.
@@ -700,6 +701,12 @@ window.LFKakaoOut = function (u, auto) {
   function closed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   var CSS = '.lfh-band{display:flex;align-items:center;gap:10px;margin:0;padding:9px 12px;background:#F4EEE4;border-bottom:1px solid #E6DCCB;font:14px/1.35 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1E4A76}'
     + '.lfh-band img{width:30px;height:30px;border-radius:7px;flex:none}'
+    /* ★v50 화면 쪽 button{width:100%} · 큰 글자가 띠 단추에 먹어 글이 한 글자 폭으로 세로로 누웠음(uriyagi 명함 관리 · 대표 14:46) → 띠 안은 화면 규칙을 막음 */
+    + '#lfhBand{box-sizing:border-box;width:100%!important;max-width:100%!important;flex:0 0 auto!important;align-self:stretch}'
+    + '#lfhBand .tx{flex:1 1 auto!important;min-width:0!important;font-size:14px!important;line-height:1.35!important;white-space:normal;word-break:keep-all;writing-mode:horizontal-tb}'
+    + '#lfhBand .go{width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:8px 13px!important;font-size:13px!important;line-height:1!important;white-space:nowrap!important;flex:none!important;box-shadow:none!important}'
+    + '#lfhBand .x{width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:4px 2px!important;font-size:17px!important;flex:none!important;background:none!important;color:#7A8796!important;box-shadow:none!important}'
+    + '#lfhBand img{width:30px!important;height:30px!important;max-width:none!important}'
     + '.lfh-band .tx{flex:1;min-width:0;font-weight:600}'
     + '.lfh-band .go{flex:none;border:0;border-radius:18px;padding:8px 13px;background:#1E4A76;color:#fff;font:600 13px/1 inherit;font-family:inherit}'
     + '.lfh-band .x{flex:none;border:0;background:none;color:#7A8796;font-size:17px;padding:4px 2px}'
@@ -749,6 +756,8 @@ window.LFKakaoOut = function (u, auto) {
        본문 카드를 좁은 세로 줄로 짓눌렀음 → 그런 화면에서는 띠를 위 띠 바로 아래에 떠 있게(본문 줄에 끼지 않음) */
     var bs = null; try { bs = getComputedStyle(document.body); } catch (e) {}
     var rowBody = bs && /flex/.test(bs.display) && !/column/.test(bs.flexDirection || '');
+    var pr = null; try { pr = top && top.parentNode && top.parentNode !== document.body ? getComputedStyle(top.parentNode) : null; } catch (e) {}
+    if (pr && /flex/.test(pr.display) && !/column/.test(pr.flexDirection || '')) { rowBody = true; }   /* ★v50 위 띠의 부모가 가로 줄이어도 떠 있게 */
     var topIn = top && top.parentNode && !(top.parentNode === document.body && rowBody);
     if (rowBody) {
       var tb = 0; try { if (top) { var tr = top.getBoundingClientRect(); var tp = getComputedStyle(top).position; if (tp === 'fixed' || tp === 'sticky') { tb = Math.max(0, tr.bottom); } } } catch (e) {}
