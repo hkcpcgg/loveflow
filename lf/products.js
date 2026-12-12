@@ -12,6 +12,7 @@
  * v0.3 · 2026-12-05 11:20 · 대표님 10:42 「아래 띠는 공통으로 · 자리를 잘 정해야」 · LFProd.dock() = 세 사이트 아래 길목 띠 다섯 칸(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내)의 하나뿐인 정의 — frame.js(사랑흐름) · lf/dock.js(우리 이야기 · 통합 솔루션)가 이것만 그림
  * v0.4.2 · 2026-12-12 10:30 · 총괄 · ⑤ 우리 이야기방 상품 입구 /room/about/ (우리 이야기 6174f75)
  * v0.4.1 · 2026-12-12 10:00 · 총괄 · 상품 공사 끝 보고(09:40) ③ 전단지 입구 /poster/home.html · 관리 /poster/make.html#myBox · 그때 그 놀이 끝 보고(09:50) 관리 /nori/#admin
+ * v0.6 · 2026-12-12 22:40 · 총괄 · 이사회 121차 · 대표 22:36 OK · 아래 띠 넷(홈 · 전체 서비스 · 내 서비스 · 문의) · 12월 5일 다섯 칸 철회
  * v0.4 · 2026-12-12 09:10 · 총괄 · 대표 08:10 「관리 자리 하나 · 어느 길로든」 · mine(관리) 빈 칸 넷 채움(③ 전단지 만들기 화면 · ⑤ 우리 이야기 첫 화면 · ⑥ /nori/ 관리자 창 · ⑦ work 로그인 — 각 방 확인 대기) · lock(열쇠 한 줄) 새 칸 → 「나의 사랑흐름」(/mine/)이 씀
  * 칸: alt 함께 부르는 이름 · k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
  *     hallMine true = ② hall 맨 위에 「내 ○○ ›」가 있음(맡은 방 확인 뒤 총괄이 켬) → 입구 「이미 만드신 분」 단추도 ②로 감 (v0.5 · 261212 20:50)
@@ -77,17 +78,31 @@
       { t: '자서전 소개', s: '한 편의 기록이 무엇인지', u: LF + '/memoir/', ic: 'mem', c: '#C0872E' },
       { t: '안내자 · 제휴 신청', s: '안내자로 함께하기 · 사업으로 제휴하기', u: LF + '/partner.html', ic: 'hand', c: '#5C7FA6' },
       { t: '기관 · 단체 제안', s: '복지 · 교육 · 공공 프로그램', u: LF + '/proposal.html', ic: 'build', c: '#1E4A76' }];
+    /* ★v0.6 · 261212 22:40 · 이사회 121차 · 대표 22:36 「12월 5일 다섯 칸 철회 · 권고대로」 · 아래 띠 넷 = 홈 · 전체 서비스 · 내 서비스 · 문의 */
+    var all = seven.slice(0, 7).concat([{ t: '사랑흐름 패키지', s: '사업장 도구를 한 번에', u: LF + '/use/pack/', ic: 'gift', c: '#F4EEE4' }],
+      trip, [{ t: '마음 전하기 (무료)', s: '한마디 · 도화지 · 나침반', u: LF + '/hanmadi/', em: '💬', c: '#F4EEE4' },
+      { t: '우리 이야기 마당 · 기록관', s: '모임 · 마을 · 기관의 이야기', u: UR + '/?plaza=1', em: '🍇', c: '#F4EEE4' },
+      { t: '누가 쓰시나요 · 서비스 고르기', s: '단체 · 사업자 · 개인', u: LF + '/use/', ic: 'find', c: '#1D9E75' },
+      { t: '여행의 기록', s: '먼저 다녀간 분들의 이야기', u: LF + '/showroom.html', ic: 'show', c: '#C25B7C' },
+      { t: '안내자 · 제휴 · 기관 제안', s: '함께하기', u: LF + '/partner.html', ic: 'hand', c: '#5C7FA6' }]);
+    var my = [{ t: '나의 사랑흐름 · 내 서비스', s: '만든 것 · 산 것을 한곳에서', u: LF + '/mine/', ic: 'pass', c: '#C9A96E' },
+      { t: '여권으로 내 여행 이어 쓰기', s: '사랑흐름 여권 번호로', u: LF + '/reenter.html', ic: 'pass', c: '#C9A96E' },
+      { t: '사랑흐름 여권 찾기', s: '번호가 기억나지 않을 때', u: LF + '/find/', ic: 'find', c: '#7F97B2' },
+      { t: '휴대폰 관리', s: '다른 휴대폰 · 대리인', u: LF + '/lf/device.html', ic: 'phone', c: '#5C7FA6' }];
+    var ask = [{ t: '카카오톡으로 문의', s: '사랑흐름 채널 상담', u: 'https://pf.kakao.com/_ExndxfX/chat', ic: 'chat', c: '#FEE500' },
+      help[0], { t: '사랑흐름 소개', s: '하는 일 · 만든 사람', u: LF + '/about.html', ic: 'build', c: '#1E4A76' }];
     return [
-      { k: 'seven', t: '펼쳐 보기', ic: 'show', c: '#C25B7C', items: seven },
-      { k: 'pick', t: '서비스 고르기', ic: 'find', c: '#1D9E75', u: LF + '/use/' },
-      { k: 'mine', t: '내가 만든 것', ic: 'pass', c: '#C9A96E', items: mine },
-      { k: 'buy', t: '사랑흐름 여행', ic: 'ticket', c: '#E58A5F', items: trip },
-      { k: 'look', t: '안내', ic: 'chat', c: '#5C7FA6', items: help }
+      { k: 'home', t: '홈', ic: 'build', c: '#1E4A76', u: LF + '/' },
+      { k: 'all', t: '전체 서비스', ic: 'menu', c: '#C25B7C', items: all },
+      { k: 'mine', t: '내 서비스', ic: 'user', c: '#C9A96E', items: my },
+      { k: 'ask', t: '문의', ic: 'chat', c: '#5C7FA6', items: ask }
     ];
   }
-  function dockOf(url) { url = url || location.href; var p = svcOf(url); if (p) { return 'seven'; }
-    if (/\/use\//.test(url)) { return 'pick'; } if (/\/card\/mine|[?&]m=1|\/(reenter|find)/.test(url)) { return 'mine'; }
-    if (/\/(item|travel)\/|\/pay\.html/.test(url)) { return 'buy'; } if (/\/(guide|showroom|memoir\/?$|partner|proposal)/.test(url)) { return 'look'; } return ''; }
+  function dockOf(url) { url = url || location.href; var p = svcOf(url); if (p) { return 'all'; }
+    if (/\/(mine|my)\/|\/card\/mine|[?&]m=1|\/(reenter|find|enter|gate)/.test(url)) { return 'mine'; }
+    if (/\/use\/|\/(item|travel)\/|\/pay\.html|\/(hanmadi|draw|compass|showroom)/.test(url)) { return 'all'; }
+    if (/\/(guide|about|partner|proposal)/.test(url)) { return 'ask'; }
+    if (/^https?:\/\/(www\.)?loveflow\.ai\.kr\/?(\?|#|$)/.test(url)) { return 'home'; } return ''; }
   function ic(p) { if (p.ic) return p.ic; var L = window.LF_ICON || {}; return L[p.k] || ''; }
   function by(k) { var a = P.concat(X); for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
   function go(p) { return p ? (p.entry || null) : null; }   /* 손님을 모실 곳 = 입구 하나 · 없으면 null → 「준비 중」 */

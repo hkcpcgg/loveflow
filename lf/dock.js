@@ -10,6 +10,8 @@
   if (window.LFDock) { return; }
   var O = 'https://www.loveflow.ai.kr';
   var IC = {
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
     pass: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
     find: '<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
     mem: '<path d="M5 4h10a2 2 0 012 2v14H7a2 2 0 01-2-2z"/><path d="M8 8h6M8 11h6"/><path d="M19 7l2 2-6 6-2 .5.5-2z"/>',
@@ -80,7 +82,7 @@
     document.addEventListener('focusin', function (e) { if (isTxt(e.target)) { t.classList.add('hide'); } });
     document.addEventListener('focusout', function () { setTimeout(function () { if (!isTxt(document.activeElement)) { t.classList.remove('hide'); } }, 150); });
   }
-  function start() { need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=4', function () { return !!(window.LFProd && window.LFProd.dock); }, build); }); }
+  function start() { need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=7', function () { return !!(window.LFProd && window.LFProd.dock); }, build); }); }
   window.LFDock = { ver: '0.1', close: close };
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();

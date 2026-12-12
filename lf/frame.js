@@ -144,6 +144,7 @@ window.LFKakaoOut = function (u, auto) {
     chat:   '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     hand:   '<path d="M3 12l4-4 4 2 3-2 7 5-4 4-3-1-3 3-3-1-3-3z"/><path d="M11 10l3 3"/>',
     build:  '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+    user:   '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
     menu:   '<path d="M4 7h16M4 12h16M4 17h16"/>',
     phone:  '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/>',
     gift:   '<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19z"/><path d="M12 6v14"/><path d="M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1z"/>',   /* ★v24 */
@@ -355,7 +356,7 @@ window.LFKakaoOut = function (u, auto) {
   /* ★v43 상품 원장 — 일곱 서비스 칸(원장을 아직 못 불렀으면 빈 칸 · 불러지면 ☰ 를 열 때마다 그 표로) */
   function ledgerLoad() { if (window.LFProd && window.LFProd.dock) { dockPaint(); return; } var O = 'https://www.loveflow.ai.kr';
     function need(src, ok, n) { if (ok()) return n(); var sc = document.createElement('script'); sc.src = O + src; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); }
-    need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=5', function () { return !!(window.LFProd && window.LFProd.dock); }, function () { dockPaint(); }); }); }
+    need('/lf/icons.js?v=2', function () { return !!window.LFIcon; }, function () { need('/lf/products.js?v=7', function () { return !!(window.LFProd && window.LFProd.dock); }, function () { dockPaint(); }); }); }
   function prodMenu() { var P = window.LFProd; if (!P) return '';
     var h = '<div class="lfx-grp">사랑흐름 일곱 서비스</div><div class="lfx-two">';
     P.all.forEach(function (x) { var u = P.go(x); var now = P.svcOf(location.href) === x;

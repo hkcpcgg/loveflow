@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.8 · 2026-12-12 22:45 · 총괄 · 이사회 121차 결정 1 · 3 · 대표 22:36 「권고대로」 · 입구에서 「함께 쓰면 좋은 상품」 · 패키지 큰 상자 · 다복 명함 견본 뺌 → 만들기 화면 바닥 「여러 서비스를 함께 준비하신다면 · 사랑흐름 패키지 ›」 한 줄 · 「함께 쓰면 좋아요」 화면 없어짐(o.pair 는 받아도 안 그림)
  * v1.7 · 2026-12-12 21:05 · 총괄 · AI-1212-09 · 대표 20:54 「첫 화면에 영상 · 시간 글은 빼고」 · 새 칸 watchTop:true → watch[0] 을 ① 제목 아래(전체 보기 단추 다음) 큰 표지 + ▶ + 「영상으로 보기」 · ③ 화면에선 뺌(겹침 없음) · 재생 창에 표지(poster)
  * v1.6 · 2026-12-12 20:55 · 총괄 · 대표 20:43 「이미 만드신 분」 단추(첫 화면 줄 · 만들기 상자)도 ② 전체 보기로 · 단 원장 hallMine:true(② 맨 위 「내 ○○ ›」 확인됨) 상품만 · 아니면 지금처럼 ③
  * v1.5 · 2026-12-12 20:55 · 총괄 · 대표 20:31 · 20:33 「세 칸 원칙」(① 입구 ② 전체 보기 ③ 내 것 · 내 것은 전체 보기 안에서 찾아 들어감) → 입구 첫 단추 = 제목 바로 아래 「○○ 전체 보기 ›」(원장 hall · 없으면 안 붙임 · 생기면 원장만 고침)
@@ -179,8 +180,7 @@
       [o.canTitle || '이런 게 돼요', seg.can],
       [sv && ss ? '영상 · 보내는 법' : sv ? '영상으로 보기' : '보내는 법', (seg.vids || '') + (seg.vid || '')],
       ['알아 두기', seg.info],
-      [mk, (seg.prep || '') + (seg.make || '')],
-      ['함께 쓰면 좋아요', (seg.pairs || '') + (seg.pair || '')]
+      [mk, (seg.prep || '') + (seg.make || '') + (seg.pairs || '') + (seg.pair || '')]
     ].filter(function (x) { return x[1] && x[1].replace(/<[^>]*>/g, '').trim(); });
     var N = L.length;
     return '<div class="lfi lfp"><div class="pgt"><span class="pgn"></span>' + (o.make ? '<button type="button" class="pgj">바로 ' + esc(mk) + ' ›</button>' : '') + '<i class="pgb"><u></u></i></div>'
@@ -270,16 +270,9 @@
     if (o.mine && o.mine.href) { var mw = o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것';   /* ★v0.7 이미 만드신 분 상자 */
       h += '<div class="mb" id="lfiMine"><b>이미 만드신 분</b><p>' + esc(o.mine.sub || ('만든 ' + mw + '을(를) 보고 · 보내고 · 수정해요')) + '</p><div class="mr">' + ((o.mine.view || o.mine.href) === (o.mine.manage || o.mine.href) ? '<a class="v" href="' + esc(o.mine.href) + '">내 ' + esc(mw) + ' 보기 · 수정 ›</a>' : '<a class="v" href="' + esc(o.mine.view || o.mine.href) + '">내 ' + esc(mw) + ' 보기 ›</a><a href="' + esc(o.mine.manage || o.mine.href) + '">수정 · 관리 ›</a>') + '</div><a class="hub" href="' + LFB + '/mine/">내가 만든 것 모두 · 나의 사랑흐름 ›</a></div>'; }
     cut.push(['make', h.length]);
-    if (o.pair && o.pair.items && o.pair.items.length) h += '<div class="bx pr"><h2>함께 쓰면 좋은 상품</h2>' + (o.pair.text ? '<p>' + esc(o.pair.text) + '</p>' : '') + '<div class="pi' + (o.pair.items.length >= 4 ? ' n4' : '') + '">' + o.pair.items.map(function (p) { return '<a href="' + esc(p.href) + '"><b data-n="' + esc(p.key || p.name) + '">' + ic(p) + '</b>' + esc(p.name) + ' ›</a>'; }).join('') + '</div></div>';
+    /* ★v1.8 이사회 121차 결정 1 · 3 (대표 22:36 OK) · 「함께 쓰면 좋은 상품」 · 패키지 큰 상자 · 다복 명함 견본을 입구에서 뺌 → 바닥 패키지 한 줄만 */
     cut.push(['pairs', h.length]);
-    if (o.pack !== false) h += '<div class="bx pk"><h2>사랑흐름 패키지 구매</h2><p style="margin:0 0 4px;font-size:15px;color:#2A1F5C;font-weight:700">함께 쓰면 이렇게 이어져요</p><ol>'   /* ★v0.8 자리 10 · 대표 OK 08:42 */
-      + '<li><b>명함 한 장이 내 사업 전부가 돼요.</b> 명함을 받은 분이 그 안에서 내 모바일 홈페이지 · 이야기방 사진 · 마음 카드 · 놀이까지 바로 열어 봐요.</li>'
-      + '<li><b>명함으로 처음 알리고, 마음 카드로 다시 인사하고, 놀이로 다시 찾아오게 해요.</b></li>'
-      + '<li><b>하시는 일을 고르면 맞는 구성을 차려 드려요.</b> 빼고 더할 수 있어요.</li>'
-      + '<li><b>관리는 한 곳에서.</b> 산 것은 「나의 사랑흐름」에서 모두 보고 수정해요.</li>'
-      + '<li><b>준비물은 한 장으로.</b> 고른 상품에 필요한 준비물을 한 번에 알려 드려요.</li></ol>'
-      + '<a class="pkx" href="https://uriyagi.kr/card/C-1003/">▶ 실제로 보기 · 복요리 맛집 다복 명함</a>'
-      + '<a class="pkb" href="' + LFB + '/use/pack/' + (o.key ? '?from=' + encodeURIComponent(o.key) : '') + '">사랑흐름 패키지 구매 ›</a></div>';
+    if (o.pack !== false) h += '<a class="pk1" href="' + LFB + '/use/pack/' + (o.key ? '?from=' + encodeURIComponent(o.key) : '') + '" style="display:block;margin:18px 0 4px;padding:12px;border-radius:12px;background:#F4F1FA;color:#2A1F5C;font-size:14px;text-align:center;text-decoration:none;word-break:keep-all">여러 서비스를 함께 준비하신다면 · 사랑흐름 패키지 ›</a>';
     cut.push(['pair', h.length]);
     var PG = pgOn(o);
     el.innerHTML = PG ? pages(h, cut, o) : h + '</div>';
