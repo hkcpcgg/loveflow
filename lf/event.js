@@ -79,16 +79,16 @@
   }
 
   /* ── 모양: 결제 상자(pay-one .lfpo)를 그대로 쓰고 모자란 것만 ── */
-  var css = '.lfev-top{margin:10px auto 4px;max-width:560px;padding:10px 14px;border-radius:14px;background:#1B2C47;color:#fff;text-align:center;font-size:14px;line-height:1.55}.lfev-top b{color:#F3D98B}'
+  var css = '.lfev-top{margin:10px auto 4px;max-width:560px;padding:10px 14px;border-radius:14px;background:#1E4A76;color:#fff;text-align:center;font-size:14px;line-height:1.55}.lfev-top b{color:#F3D98B}'
     + '.lfpo .lfev-big{margin:6px 0 10px;font-size:16.5px;font-weight:800;color:#C8202F;line-height:1.5;text-align:center}'
     + '.lfpo .lfev-q{margin:0 0 12px}.lfpo .lfev-q p{margin:0 0 6px;font-weight:800;font-size:14.5px}'
     + '.lfpo .lfev-q .bs{display:grid;grid-template-columns:1fr 1fr;gap:6px}'
     + '.lfpo .lfev-q .bs button{min-height:44px;padding:10px 6px;border-radius:12px;border:1px solid #E4E0D8;background:#fff;font:inherit;font-size:13.5px;color:#1D2433;cursor:pointer}'
-    + '.lfpo .lfev-q .bs button.on{background:#1B2C47;border-color:#1B2C47;color:#fff;font-weight:800}'
+    + '.lfpo .lfev-q .bs button.on{background:#1E4A76;border-color:#1E4A76;color:#fff;font-weight:800}'
     + '.lfpo .lfev-no{display:inline-block;margin:6px 0 8px;padding:8px 18px;border-radius:12px;border:2px dashed #C9A96E;font-size:24px;font-weight:900;letter-spacing:3px;color:#C8202F}'
     + '.lfpo .lfev-r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}'
     + '.lfpo .lfev-r2 a,.lfpo .lfev-r2 button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:14.5px;text-decoration:none;cursor:pointer}'
-    + '.lfpo .lfev-r2 .cp{background:#1B2C47;color:#fff}.lfpo .lfev-r2 .kk{background:#FEE500;color:#191919}';
+    + '.lfpo .lfev-r2 .cp{background:#1E4A76;color:#fff}.lfpo .lfev-r2 .kk{background:#FEE500;color:#191919}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ── 행사가 열려 있나(남은 수는 묻지 않음) ── */
