@@ -10,13 +10,13 @@
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.5 · 261203 · 고쳐 쓰기(?edit=)로 열면 「만들던 카드가 있어요」 묻지 않음 · ?resume=1 이면 묻지 않고 바로 이어 감 · [무손] 그 밖 v2.4 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.4 · 261203 · 결제 돌아옴(?cpay=)도 「만들던 카드가 있어요」 묻지 않음(완성 상자를 가리던 것) · [무손] 그 밖 v2.3 전부 */
 /* (이전) 현재 버전 ▶ card/make-wiz.js · v2.3 · 261203 · [대표 12월 3일 12시 18분] 주소 꼬리 ?art=그림열쇠(예 pa01) — 카드 입구 견본에서 누른 그림을 골라 둔 채로 만들기 시작. [무손] 그 밖 v2.2 전부. */
-/* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 →」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
+/* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.2 · 261202 · [대표 22시 14분 「카드 그림이 옹색 · 두 장씩 크게 · 여섯 장씩 펼치고 · 다음 단추 가운데로」] 그림 고르기: 한 줄 두 장 · 그림 3:4 크게 · 갈래마다 여섯 장 · 「그림 ○장 더 보기 ▼」로 여섯 장씩 더 · 갈래 이름 옆 장 수 · 고른 그림이 뒤쪽이면 거기까지 펼침 / 첫 장(1/19)은 「이전」 자리를 비우지 않고 「다음 ›」 하나만 가로 가득(가운데) · 아래 메뉴 띠가 「이전 · 다음」을 덮던 것 → 띠 높이만큼 위로. [무손] 그 밖 v2.1 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2.1 · 261202 · [총괄 425 ②] 보내는 분 예시 「예) 복요리 맛집 다복」. [무손] 그 밖 v2 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v2 · 261202 · [대표 17시 11분 「만드는 법 미리 보게」] 맨 위 번호 줄 오른쪽에 작은 「▶ 만드는 법 영상」 단추(누르면 /card/howto.js 창 · 1분 · 소리 없음 큰 자막 · 처음 부를 때 불러옴). [무손] 그 밖 v1 전부. */
 /* (이전) ★ 현재 버전 ▶ card/make-wiz.js · v1 · 261202 · [대표 12월 2일 13시 48분~14시 5분 · 실폰으로 카드 만들기를 쓰며 열셋 「한 화면에 하나씩 · 번호 순서 · 고르면 체크 · 안 고르면 안내 · 옆으로 밀면 더 있다고 손가락 · 그림은 갈래로 풀고 닫고 · 고르면 맨 위로 · 인사말도 갈래로 · 손글씨는 실수로 안 그어지게 · 녹음 따로 · 얼굴 · 사업장 · 링크 따로 · 이어 쓰기 · 막연한 지시 말고 초등학생도 하게」]
    card/make.html 의 다섯 단계(겉 · 받는 분 · 인사말 · 손글씨 · 덧붙이기) 계산은 그대로 두고, 그 위에 「한 화면에 하나씩」 틀을 씌움.
    단계 표(WZ): 화면마다 보일 것(show) · 감출 것(hide) · 넘어가도 되는지(ok) · 안 될 때 말(need) · 건너뛰기(skip).
-   맨 위: 「3 / 19 · 봉투를 골라요」 + 막대 · 맨 아래: 「← 이전」 · 「다음 →」(고른 것이 없으면 흐리고 누르면 무엇을 해야 하는지 손가락으로 짚음).
+   맨 위: 「3 / 19 · 봉투를 골라요」 + 막대 · 맨 아래: 「← 이전」 · 「다음 ›」(고른 것이 없으면 흐리고 누르면 무엇을 해야 하는지 손가락으로 짚음).
    그림: 갈래(따뜻한 크리스마스 · 모던 · 우리 멋 · 귀여운 · 그린 그림 · 새해)를 누르면 펼치고 다시 누르면 닫음 · 고르면 맨 위 큰 그림으로 올라가고 목록은 접힘.
    봉투 · 우표 · 직인 · 봉인 · 소리: 우리 이야기 봉투 부품(CardEnv.picker)을 한 줄씩만 보이게 · 「👉 옆으로 밀면 더 있어요」 · ‹ › 단추 · 祝 칸은 가림(env.js v3.4 올라오기 전까지).
    인사말: 갈래 단추(가게 손님 · 가족 · 친구 · 모임 회원 …)로 그 갈래 글만 보임.
@@ -223,7 +223,7 @@
   wrap.insertBefore(hd, wrap.firstChild);
   (function () { var nv = document.querySelector('.lf-nav'); if (nv) { document.documentElement.style.setProperty('--wztop', nv.offsetHeight + 'px'); } })();
   (function () { var b = document.getElementById('wzHow'); if (!b) return; b.onclick = function () { if (window.LFHowto) { LFHowto.open('make'); return; } var sc = document.createElement('script'); sc.src = '/card/howto.js?v=1'; sc.onload = function () { if (window.LFHowto) LFHowto.open('make'); }; document.head.appendChild(sc); }; })();
-  var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">← 이전</button><button type="button" class="nx" id="wzNext">다음 →</button>';
+  var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">← 이전</button><button type="button" class="nx" id="wzNext">다음 ›</button>';
   wrap.appendChild(ft);
 
   /* ── 다른 곳(카드 보기의 「수정」 · 선물 결제에서 돌아옴)이 단계를 옮기면 틀도 따라감 ── */
@@ -273,7 +273,7 @@
     var w = WZ[W], ok = !w.ok || w.ok(), nx = $('wzNext');
     nx.classList.toggle('dim', !ok);
     nx.classList.toggle('skip', !!w.skip && !filled(w));
-    nx.textContent = (w.skip && !filled(w)) ? '건너뛰기 →' : '다음 →';
+    nx.textContent = (w.skip && !filled(w)) ? '건너뛰기 ›' : '다음 ›';
     var m = '';
     if (w.s === 1 && !w.row && ST.cover != null) { m = '<span class="wzok">✓ ' + (ST.cover === 'photo' ? '내 사진' : '「' + ART[ST.cover].n + '」') + ' 골랐어요</span>'; }
     if (w.row && ST.pack) { m = '<span class="wzok">✓ 골랐어요 · 다른 것을 눌러 바꿀 수 있어요</span>'; }
