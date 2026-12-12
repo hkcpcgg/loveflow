@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v0.8.2 · 2026-12-12 10:20 · 총괄 · 실제 보기 이름 앞 ▶ 가 겹쳐 「▶ ▶」로 보이던 것(AI 협업 화면) — 이름에 ▶ 가 있으면 하나만
  * v0.8.1 · 2026-12-12 09:30 · 총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」 · 공통 부품 lf/back.js 저절로 부름
  * v0.8 · 2026-12-12 09:00 · 총괄 · 대표 08:10 · 08:42 「체계 · 일관성 · 같은 자리 · 준비물 · 패키지 강점 · 관리 하나」 → 「사랑흐름 손님 길 표준 v1」 열한 자리를 이 부품 하나가 그림
  *   새 칸: faq:[{q,a}] 자주 묻는 질문(자리 5 · 누르면 창) · prep:['준비물',…] 또는 {items,note} 만들기 전에 준비하세요(자리 6 · 만들기 바로 위)
@@ -204,7 +205,7 @@
     [].forEach.call(el.querySelectorAll('.cnb[data-ci]'), function (b) { b.onclick = function () { var c = o.can[+b.getAttribute('data-ci')]; if (!c) return;
       var d = c.d ? (typeof c.d === 'string' ? [c.d] : c.d) : [], x = c.ex;
       var hh = '<div class="ci">' + c.ic + '</div>' + d.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + (c.img ? '<img class="cim" src="' + esc(c.img) + '" alt="" loading="lazy">' : '')
-        + (x && (x.href || x.src) ? '<button type="button" class="cex">▶ ' + esc(x.name || '실제로 보기') + '</button>' : '');
+        + (x && (x.href || x.src) ? '<button type="button" class="cex">▶ ' + esc(String(x.name || '실제로 보기').replace(/^\s*▶\s*/, '')) + '</button>' : '');
       sheet(c.t, hh);
       var eb = document.querySelector('.lfi-sh:last-child .cex'); if (eb) eb.onclick = function () {
         if (x.src) { play(x.src, x.name); return; }
@@ -213,5 +214,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.8.1' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '0.8.2' };
 })();
