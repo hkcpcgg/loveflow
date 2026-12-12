@@ -87,7 +87,7 @@ window.LFKakaoOut = function (u, auto) {
   setTimeout(function () { try { location.replace(go); } catch (e) {} }, auto ? 1400 : 900);
 };
 /* ★v40 늘 새 화면 — 모든 화면 */
-(function () { try { if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
+(function () { try { if (localStorage.getItem('lf_pv') === '1') { return; } if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
 (function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = (/^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) || /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr') + '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
 /* ★v18 533 카톡 안에서 열리면 바로 바깥 브라우저로 — 한 창에 한 번 · ?kk=0 이면 안 넘김 */
 (function () {
@@ -316,7 +316,14 @@ window.LFKakaoOut = function (u, auto) {
 
   /* ★v45 아래 띠 = 원장 LFProd.dock() */
   function tabClick() { var k = this.getAttribute('data-k'); for (var i = 0; i < GROUPS.length; i++) { if (GROUPS[i].k === k && GROUPS[i].u) { location.href = GROUPS[i].u; return; } } openSheet(k); }
-  function dockPaint() { var P = window.LFProd; if (!P || !P.dock) { return; } GROUPS = P.dock(); var tab = document.getElementById('lfxTab'); if (!tab) { return; }
+  function pvDock(tab) {   /* ★v51.2 설계도 v3 미리보기 · 아래 띠 = ‹ 이전 · 홈 · 다음 › (넘기는 화면이면 그 화면을 넘김 · 아니면 뒤로 · 앞으로) */
+    tab.className += ' pv3'; tab.innerHTML = '<button type="button" data-k="pv-p">‹ 이전</button><button type="button" data-k="pv-h">홈</button><button type="button" data-k="pv-n">다음 ›</button>';
+    var bs = tab.querySelectorAll('button');
+    bs[0].onclick = function () { var x = document.querySelector('.pgw .pgp'); if (x && !x.disabled) { x.click(); } else { history.back(); } };
+    bs[1].onclick = function () { location.href = LFO + '/'; };
+    bs[2].onclick = function () { var x = document.querySelector('.pgw .pgx'); if (x && !x.disabled) { x.click(); } else { history.forward(); } };
+  }
+  function dockPaint() { var P = window.LFProd; var tab0 = document.getElementById('lfxTab'); if (PV && tab0) { pvDock(tab0); return; } if (!P || !P.dock) { return; } GROUPS = P.dock(); var tab = document.getElementById('lfxTab'); if (!tab) { return; }
     var cur = P.dockOf(location.href), th = '';
     for (var i = 0; i < GROUPS.length; i++) { var g = GROUPS[i]; th += '<button data-k="' + g.k + '"' + (g.k === cur ? ' class="on"' : '') + '><i style="background:' + g.c + '">' + svg(g.ic, 18) + '</i>' + esc(g.t) + '</button>'; }
     tab.innerHTML = th; var tbs = tab.querySelectorAll('button'); for (var j = 0; j < tbs.length; j++) { tbs[j].onclick = tabClick; } }
@@ -488,7 +495,7 @@ window.LFKakaoOut = function (u, auto) {
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
       + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
-    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap;opacity:.95}'; document.head.appendChild(pvs); }
+    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-way,.way3,.lfx-fab,.lfbk,.pgw{display:none!important}.lfx-tab.pv3 button{flex:1;font:700 15px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;padding:14px 0}.lfx-tab.pv3 button i{display:none}.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap;opacity:.95}'; document.head.appendChild(pvs); }
     /* ★v6 화면 안 「‹ 이전」 */
     var bk = document.body.getAttribute('data-lf-back');
     if (bk) {
