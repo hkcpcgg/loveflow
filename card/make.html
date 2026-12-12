@@ -907,9 +907,9 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
  if(d.t==='lfGiftToss'){GTOSS=d;$('gLeave').classList.add('on')}});
 $('gLeaveNo').onclick=function(){$('gLeave').classList.remove('on');GTOSS=null};
 $('gLeaveGo').onclick=function(){var d=GTOSS;if(!d)return;var b=this;b.disabled=true;b.textContent='카드를 담는 중이에요…';
- draftSave(function(ok){if(!ok){b.disabled=false;b.textContent='결제하러 가기';toast('카드를 담아 두지 못했어요. 계좌이체로 해 주시겠어요?');return}
+ draftSave(function(ok){if(!ok){b.disabled=false;b.textContent='결제하러 가기';toast('카드를 담아 두지 못했어요. 잠시 뒤 다시 눌러 주세요');return}
   b.textContent='결제 창을 여는 중이에요…';
-  loadToss(function(){try{TossPayments(TOSS_CK).payment({customerKey:d.ck}).requestPayment({method:'CARD',amount:{currency:'KRW',value:d.amount},orderId:d.orderId,orderName:d.orderName,successUrl:d.success,failUrl:d.fail,card:{useEscrow:false,flowMode:'DEFAULT'}})['catch'](function(){b.disabled=false;b.textContent='결제하러 가기';$('gLeave').classList.remove('on')})}
+  loadToss(function(){try{TossPayments(TOSS_CK).payment({customerKey:d.ck}).requestPayment((function(o){if(d.m==='TRANSFER'){o.transfer={cashReceipt:{type:'소득공제'},useEscrow:false}}else{o.card={useEscrow:false,flowMode:'DEFAULT'}}return o})({method:d.m==='TRANSFER'?'TRANSFER':'CARD',amount:{currency:'KRW',value:d.amount},orderId:d.orderId,orderName:d.orderName,successUrl:d.success,failUrl:d.fail}))['catch'](function(){b.disabled=false;b.textContent='결제하러 가기';$('gLeave').classList.remove('on')})}
    catch(e){b.disabled=false;b.textContent='결제하러 가기';toast('결제 창을 열지 못했어요')}})})};
 function loadToss(cb){if(window.TossPayments)return cb();var sc=document.createElement('script');sc.src='https://js.tosspayments.com/v2/standard';sc.onload=cb;sc.onerror=function(){toast('결제 창을 불러오지 못했어요');$('gLeaveGo').disabled=false;$('gLeaveGo').textContent='결제하러 가기'};document.head.appendChild(sc)}
 /* 만들던 카드 담아 두기 — 이 기기(IndexedDB) */

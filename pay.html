@@ -1,3 +1,4 @@
+<!-- ★ 현재 버전 ▶ pay.html · v14-71 · 261212 · [상품 공사 · 오늘 결제 상자(pay-one v6.3)와 같은 말 · 모양] 고르는 칸 「카드 결제 · 계좌이체」 같은 무게(진한 파랑) · 오픈마켓은 아래 · 바로 결제 칸에 결제 방법 두 칩 · 단추 「결제하기」 · 계좌이체 = 토스 퀵계좌이체(현금영수증 소득공제 · 바로 확인 · 바로 발권) · 다른 방법 아래 「기타 문의 ›」 · 입금 후 확인(무통장) 칸 쉼 · 선물(카드 안 포함)도 같은 두 방법 · [무손] 값 · 동의 · 주문번호 · 성공 처리 · 오픈마켓 길 -->
 <!-- ★ 현재 버전 ▶ pay.html · v14-73 · 261202 · [소통 352 · 대표 12월 2일 7시 49분 「지어 둔 것은 링크만 붙이면 됨 · 메인에서 확인이 안 됨」] ⑦창 제목 「사랑흐름 · 편지 여행 · 결제」를 고른 상품 이름으로(?item=map › 「사랑흐름 · 마음 여행지도 · 결제」) · 안내 글 「성명」 › 「이름」 두 곳. [무손] 그 밖 v14-72 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ pay.html · v14-72 · 261125 · [합본 F 2묶음 결제 · 통합 표준 v0.2 3장 1] 결제 화면 손님 안내 · 상태 끝을 「~요」로(개인정보 안내 · 선물 확정 · 편 설명 · 결제 완료 / 안 됨 / 확인 중 · 연결 예정 · 이어짐). 그대로 둔 것: 동의 체크 문장 · 선물 글 기본값 · 예시 글. [무손] 그 밖 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ pay.html · v14-71 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
@@ -245,6 +246,10 @@ body{background:#E7E1D6;font-family:var(--sans);color:var(--ink);min-height:100v
 .btn:active{transform:scale(.985)}
 .btn .sub{display:block;font-size:11px;font-weight:600;margin-top:3px;opacity:.85}
 .btn-navy{background:var(--navy);color:#fff}
+.pmchips{display:flex;gap:8px;margin:4px 0 10px}
+.pmchips button{flex:1;padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#3A4250;font:inherit;font-weight:700;cursor:pointer}
+.pmchips button.on{border:2px solid #1E4A76;background:#EEF2F8;color:#1E4A76}
+.pmask{display:block;text-align:center;margin-top:12px;font-size:14px;color:#6B7280;text-decoration:none}
 .btn-navy-o{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .btn-navy-o:active{background:#F2F6FA}
 .btn-naver{background:var(--naver);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -518,11 +523,11 @@ html.incard .phone{min-height:0!important;height:auto!important;box-shadow:none!
   </div>
   <div class="choice" id="choice">
     <div class="choice-row2">
-      <button class="choice-btn" onclick="choosePath('toss')">카드 결제</button>
-      <button class="choice-btn" id="chOnline" onclick="choosePath('online')">오픈마켓</button>
+      <button class="choice-btn main" onclick="lfPm('CARD');choosePath('toss')">카드 결제</button>
+      <button class="choice-btn main" onclick="lfPm('TRANSFER');choosePath('toss')">계좌이체</button>
     </div>
-    <button class="choice-btn main" onclick="choosePath('acct')" style="margin-top:12px;margin-bottom:6px">계좌이체</button>
-    <div class="choice-cap" id="chCap">가장 쉬워요 · 입금 후 카톡 발권</div>
+    <div class="choice-cap" id="chCap" style="margin-top:10px">결제하시면 바로 사랑흐름 여권번호가 나와요</div>
+    <button class="choice-btn" id="chOnline" onclick="choosePath('online')" style="margin-top:12px">오픈마켓(네이버)</button>
   </div>
 
   <!-- 자서전·인생여행 오픈 준비 중 안내 (item=memoir/life일 때만 표시) -->
@@ -537,18 +542,18 @@ html.incard .phone{min-height:0!important;height:auto!important;box-shadow:none!
   <div class="paid hidden" id="pathToss">
     <span class="pathback" onclick="resetPath()">‹ 다시 고르기</span>
     <div class="sec-t">바로 결제하기</div>
-    <p class="g" id="tossLead">카드·간편결제로 지금 바로 결제하실 수 있어요.</p>
+    <div class="pmchips" id="pmChips"><button type="button" data-m="CARD" class="on" onclick="lfPm('CARD')">카드 결제</button><button type="button" data-m="TRANSFER" onclick="lfPm('TRANSFER')">계좌이체</button></div>
+    <p class="g" id="tossLead">카드 · 간편결제로 지금 바로 결제하실 수 있어요.</p>
     <div class="gsure hidden" id="giftSure">아래 결제하기를 누르시면 선물이 확정돼요.</div>
-    <button class="btn btn-navy" id="tossPayBtn" onclick="payWithToss()">카드로 결제하기</button>
-    <p class="g" style="margin-top:10px" id="tossAfter">카드 결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 사랑흐름 여권번호를 받으실 수 있어요.</p>
+    <button class="btn btn-navy" id="tossPayBtn" onclick="payWithToss()">결제하기</button>
+    <p class="g" style="margin-top:10px" id="tossAfter">결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 사랑흐름 여권번호를 받으실 수 있어요.</p>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-      <p class="g">다른 방법으로 결제하시려면</p>
       <button class="btn btn-naver" id="tossNaver" onclick="choosePath('online')"><span class="n">N</span> 오픈마켓(네이버)으로 결제하기</button>
-      <button class="btn btn-navy-o" onclick="choosePath('acct')">계좌이체로 결제하기</button>
+      <a class="pmask" href="https://pf.kakao.com/_ExndxfX/chat" id="pmAsk" target="_blank" rel="noopener">기타 문의 ›</a>
     </div>
   </div>
 
-  <!-- 계좌이체 경로 -->
+  <!-- ★[v14-71] 쉼 — 입금 후 확인(무통장) 칸 · 계좌이체는 토스 퀵계좌이체로 바로 확인 · 가는 길 없음(코드만 둠) -->
   <div class="acct hidden" id="pathAcct">
     <span class="pathback" onclick="resetPath()">‹ 다시 고르기</span>
     <div class="sec-t">계좌이체로 결제하기</div>
@@ -592,11 +597,11 @@ html.incard .phone{min-height:0!important;height:auto!important;box-shadow:none!
     <div id="faqBody" class="hidden">
     <div class="faq-item" onclick="toggleFaq(this)">
       <div class="faq-q"><span>계좌이체도 되나요?</span><span class="faq-ar">▾</span></div>
-      <div class="faq-a">네. 입금이 확인되면 카톡으로 사랑흐름 여권번호를 보내드려요.</div>
+      <div class="faq-a">네. 결제 창에서 내 은행 계좌를 골라 바로 결제돼요. 결제하시면 바로 사랑흐름 여권번호가 나와요.</div>
     </div>
     <div class="faq-item" onclick="toggleFaq(this)">
       <div class="faq-q"><span>카드 결제는 어떻게 되나요?</span><span class="faq-ar">▾</span></div>
-      <div class="faq-a">여기서 결제하시면 사랑흐름 여권번호가 바로 나와요. (지금 준비 중이에요)</div>
+      <div class="faq-a">여기서 결제하시면 사랑흐름 여권번호가 바로 나와요.</div>
     </div>
     <div class="faq-item" onclick="toggleFaq(this)">
       <div class="faq-q"><span>오픈마켓은 뭐가 다른가요?</span><span class="faq-ar">▾</span></div>
@@ -906,6 +911,22 @@ function lfAgreeMark(){
   var a = document.getElementById('agreeChk'), b = document.getElementById('privChk');
   return 'v14-56.' + (a && a.checked ? 1 : 0) + '.' + (b && b.checked ? 1 : 0);
 }
+/* ★[v14-71] 결제 방법 두 가지(카드 결제 · 계좌이체 = 토스 퀵계좌이체 · 바로 확인) — pay-one v6.3 과 같은 말 · 모양 */
+var LF_PM = 'CARD';
+function lfPmLead(){
+  if (LF_PM === 'TRANSFER') { return '결제 창에서 내 은행 계좌를 골라 바로 결제돼요.'; }
+  return GIFT ? '카드 · 간편결제로 선물을 결제하실 수 있어요.' : '카드 · 간편결제로 지금 바로 결제하실 수 있어요.';
+}
+function lfPm(m){
+  LF_PM = (m === 'TRANSFER') ? 'TRANSFER' : 'CARD';
+  Array.prototype.forEach.call(document.querySelectorAll('#pmChips button'), function(b){ b.classList.toggle('on', b.getAttribute('data-m') === LF_PM); });
+  var tl = document.getElementById('tossLead'); if (tl) { tl.textContent = lfPmLead(); }
+}
+function lfRq(o, m){
+  if (m === 'TRANSFER') { o.transfer = { cashReceipt: { type: '소득공제' }, useEscrow: false }; }
+  else { o.card = { useEscrow: false, flowMode: 'DEFAULT' }; }
+  return o;
+}
 function payWithToss(){
   if (GIFT) { giftCard(); return; }   /* ★[v14-56] 칸 ⑤ 선물 — 주문을 먼저 적어 둠 */
   if (!P.now) { showToast('금액을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요'); return; }
@@ -916,21 +937,20 @@ function payWithToss(){
   try {
     var tp = TossPayments(TOSS_CLIENT_KEY);
     var pmt = tp.payment({ customerKey: 'LFC-' + makeOrderId().slice(3) });
-    pmt.requestPayment({
-      method: 'CARD',
+    pmt.requestPayment(lfRq({
+      method: LF_PM,
       amount: { currency: 'KRW', value: lfAmount() },                       /* ★[v14-43] 값 × 편 수 */
       orderId: makeOrderId(),
       orderName: P.name + (lfPieces() > 1 ? ' ' + lfPieces() + '편' : ''),
       successUrl: location.origin + '/pay.html?item=' + encodeURIComponent(ITEM) + '&paid=1&ag=' + lfAgreeMark(),   /* ★[v14-55] 472 */
-      failUrl:    location.origin + '/pay.html?item=' + encodeURIComponent(ITEM) + '&paid=0',
-      card: { useEscrow: false, flowMode: 'DEFAULT' }
-    })['catch'](function(){
+      failUrl:    location.origin + '/pay.html?item=' + encodeURIComponent(ITEM) + '&paid=0'
+    }, LF_PM))['catch'](function(){
       if (lfw) { lfw.remove(); }
-      if (btn) { btn.disabled = false; btn.textContent = '카드로 결제하기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '결제하기'; }
     });
   } catch(e) {
     if (lfw) { lfw.remove(); }
-    if (btn) { btn.disabled = false; btn.textContent = '카드로 결제하기'; }
+    if (btn) { btn.disabled = false; btn.textContent = '결제하기'; }
     showToast('결제창을 열지 못했어요');
   }
 }
@@ -1576,11 +1596,11 @@ function lfGiftPaint(){
   }
   var m = lfGiftEl('gMsg'); if (m && !m.placeholder) { m.placeholder = LF_GIFT_EX[Math.floor(Math.random() * LF_GIFT_EX.length)]; }   /* ★[v14-65] 미리 채우지 않고 예문만 */
   var on = lfGiftEl('chOnline'); if (on) { on.style.display = GIFT ? 'none' : ''; }
-  var cap = lfGiftEl('chCap'); if (cap) { cap.textContent = GIFT ? '입금이 확인되면 선물함에서 받는 분께 보내실 수 있어요' : '가장 쉬워요 · 입금 후 카톡 발권'; }
+  var cap = lfGiftEl('chCap'); if (cap) { cap.textContent = GIFT ? '결제하시면 바로 선물함이 열려요' : '결제하시면 바로 사랑흐름 여권번호가 나와요'; }
   var sure = lfGiftEl('giftSure'); if (sure) { sure.classList.toggle('hidden', !GIFT); }
-  var tb = lfGiftEl('tossPayBtn'); if (tb && !tb.disabled) { tb.textContent = GIFT ? '결제하기' : '카드로 결제하기'; }
-  var tl = lfGiftEl('tossLead'); if (tl) { tl.textContent = GIFT ? '카드 · 간편결제로 선물을 결제하실 수 있어요.' : '카드·간편결제로 지금 바로 결제하실 수 있어요.'; }
-  var ta = lfGiftEl('tossAfter'); if (ta) { ta.textContent = GIFT ? '카드 결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 선물함이 열리고, 받는 분께 카카오톡으로 보내실 수 있어요.' : '카드 결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 사랑흐름 여권번호를 받으실 수 있어요.'; }
+  var tb = lfGiftEl('tossPayBtn'); if (tb && !tb.disabled) { tb.textContent = '결제하기'; }
+  var tl = lfGiftEl('tossLead'); if (tl) { tl.textContent = lfPmLead(); }
+  var ta = lfGiftEl('tossAfter'); if (ta) { ta.textContent = GIFT ? '결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 선물함이 열리고, 받는 분께 카카오톡으로 보내실 수 있어요.' : '결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 사랑흐름 여권번호를 받으실 수 있어요.'; }
   var tn = lfGiftEl('tossNaver'); if (tn) { tn.style.display = GIFT ? 'none' : ''; }
   var ab = lfGiftEl('acctBuy'); if (ab) { ab.style.display = GIFT ? 'none' : ''; }
   var ag = lfGiftEl('acctGift'); if (ag) { ag.classList.toggle('hidden', !GIFT); }
@@ -1592,7 +1612,7 @@ function lfCardPaint(){
   ['gSeg', 'gTo', 'gMsg', 'gEra', 'chOnline', 'tossNaver'].forEach(function(id){ var e = lfGiftEl(id); if (!e) return; e.style.display = 'none'; var q = e.previousElementSibling; if (q && q.className === 'gq') { q.style.display = 'none'; } });
   var c = lfGiftEl('gCount'); if (c) { c.className = 'gfix'; c.innerHTML = '<b>받는 분 ' + GCOUNT + '명</b> · 카드 받는 분 수대로'; var cq = c.previousElementSibling; if (cq && cq.className === 'gq') { cq.style.display = 'none'; } }
   var g = lfGiftEl('gGiver'); if (g && !g.value && _q.get('giver')) { g.value = _q.get('giver').slice(0, 20); }
-  var cap = lfGiftEl('chCap'); if (cap) { cap.textContent = '입금이 확인되면 받는 분이 선물을 열어 보실 수 있어요'; }
+  var cap = lfGiftEl('chCap'); if (cap) { cap.textContent = '결제하시면 받는 분이 바로 선물을 열어 보실 수 있어요'; }
   var ta = lfGiftEl('tossAfter'); if (ta) { ta.textContent = '결제 창에서 결제를 마치시면 카드 만들기로 돌아와요. 만들던 카드는 그대로 있어요.'; }
   var sb = document.querySelector('.steps'); if (sb) { sb.style.display = 'none'; }
   Array.prototype.forEach.call(document.querySelectorAll('button,summary,a,div'), function(e){ if (e.childElementCount <= 1 && /궁금한 점/.test(e.textContent || '')) { (e.closest('details') || e).style.display = 'none'; } });
@@ -1687,22 +1707,21 @@ function giftCard(){
     if (!r) { back(err); return; }
     if (IN_CARD) {   /* ★[v14-70] 결제 창은 카드 화면(맨 위 창)이 양해를 구한 뒤 엶 */
       back('');
-      lfCardPost({ t: 'lfGiftToss', no: r.no, k: r.k, amount: Number(r.amount), orderId: r.orderId, orderName: r.orderName, ck: 'LFC-' + makeOrderId().slice(3),
+      lfCardPost({ t: 'lfGiftToss', m: LF_PM, no: r.no, k: r.k, amount: Number(r.amount), orderId: r.orderId, orderName: r.orderName, ck: 'LFC-' + makeOrderId().slice(3),
                    success: location.origin + lfUrl() + '&paid=1&ag=' + lfAgreeMark() + '&gno=' + encodeURIComponent(r.no) + '&gk=' + encodeURIComponent(r.k) + '&back=card',
                    fail: location.origin + '/card/make.html?gfail=1' });
       return;
     }
     try {
       var pmt = TossPayments(TOSS_CLIENT_KEY).payment({ customerKey: 'LFC-' + makeOrderId().slice(3) });
-      pmt.requestPayment({
-        method: 'CARD',
+      pmt.requestPayment(lfRq({
+        method: LF_PM,
         amount: { currency: 'KRW', value: Number(r.amount) },
         orderId: r.orderId,
         orderName: r.orderName,
         successUrl: location.origin + lfUrl() + '&paid=1&ag=' + lfAgreeMark() + '&gno=' + encodeURIComponent(r.no) + '&gk=' + encodeURIComponent(r.k),
-        failUrl:    location.origin + lfUrl() + '&paid=0',
-        card: { useEscrow: false, flowMode: 'DEFAULT' }
-      })['catch'](function(){ back(''); });
+        failUrl:    location.origin + lfUrl() + '&paid=0'
+      }, LF_PM))['catch'](function(){ back(''); });
     } catch (e) { back('결제창을 열지 못했어요'); }
   });
 }
