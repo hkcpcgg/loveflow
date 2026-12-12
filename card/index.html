@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.24 · 261205 · [대표 14시 36분 「똑같은 것 둘 · 치렁치렁」] 「나도 이렇게 보내 보기」 상자 걷고 「💌 나도 카드 만들기」 단추 하나(작은 줄 「그림 고르고 인사 쓰고, 카톡 단추 한 번이면 끝」) · svc-strip v1.3(아래 길목 띠 있으면 펼치기 띠 숨김). [무손] 그 밖 v3.23 전부. -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.25 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤ 「상품은 값을 따로 두지 않고 명함 번호로 열 때 읽기」] 보내는 분 명함(꾸러미 biz)을 열 때 읽으면 전화하기 · 내비게이션 단추도 명함의 전화 · 주소로(명함 한 곳에서 수정 › 이미 보낸 카드도 바뀜) · 못 읽으면 만들 때 값 그대로 · [무손] 그 밖 v3.24 전부 -->
+<!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.24 · 261205 · [대표 14시 36분 「똑같은 것 둘 · 치렁치렁」] 「나도 이렇게 보내 보기」 상자 걷고 「💌 나도 카드 만들기」 단추 하나(작은 줄 「그림 고르고 인사 쓰고, 카톡 단추 한 번이면 끝」) · svc-strip v1.3(아래 길목 띠 있으면 펼치기 띠 숨김). [무손] 그 밖 v3.23 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.23 · 261205 · [상품 공사 · 대표 11시 3분] 「카드 만들기」 위 「나도 이렇게 보내 보기 · 그림 고르고 인사 쓰고 주소만 복사해 보내면 끝」 · 카드 그림 귀퉁이 「사랑흐름 · loveflow.ai.kr」 · 그림 길게 눌러 저장 막음. [무손] 그 밖 v3.22 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.22 · 261203 · [대표 15시 15분 「봉투를 누르는 게 아니고 글자(단추)를 누름 · 아무 데나 눌러도 열리게 · 면적을 넓게」] 봉투 화면 어디를 눌러도 열림(「바로 보기」만 빼고) · 안내 글 「👆 아무 데나 누르면 봉투가 열려요」. [무손] 그 밖 v3.21 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ card/index.html · v3.21 · 261203 · [대표 15시 8분 「봉투가 처음 한 번만 열림 · 다시 열 때도 봉투가 열려야 · 그게 우리 상품의 재미」] 휴대폰이 열어 둔 화면을 꺼내 보여 줄 때(pageshow persisted)도 봉투부터 · 카드 아래 「✉️ 봉투 다시 열어 보기」. [무손] 그 밖 v3.20 전부. -->
@@ -420,6 +421,12 @@ function bizPaint(d, no){
   if (no) { L.push({u:'https://uriyagi.kr/card/'+no+'/', label:'제 명함 보기', safe:true}); }
   ICOX = L.map(function(x){ var u=/^https?:\/\//i.test(x.u)?x.u:'https://'+x.u;
     return {u:u, label:x.label, go: (!x.safe && !/^https:\/\/([^\/]+\.)?(uriyagi\.kr|loveflow\.ai\.kr)(\/|$)/i.test(u)) ? function(e){ e.preventDefault(); askLeave(u); } : null}; });
+  /* v3.25 열 때 읽기(총괄-1212-21 기본 정보 한 벌 ⑤) — 명함이 원천 · 명함에서 전화 · 주소를 수정하면 이미 보낸 카드의 전화하기 · 내비게이션도 그 값으로 */
+  var tel=String(d.st||d.tel||'').replace(/[^0-9+]/g,''), adr=String(d.addr||'').trim();
+  ICO.forEach(function(x){
+    if (x.type==='tel' && tel.length>=8) { x.u='tel:'+tel; }
+    if (x.type==='map' && adr) { x.u=(window.UriParts&&UriParts.naviUrl)?UriParts.naviUrl(adr):'https://map.kakao.com/link/search/'+encodeURIComponent(adr); x.go=function(e){ e.preventDefault(); askLeave(x.u); }; }
+  });
   icoPaint(); box.classList.add('on');   /* v3.9 링크는 아래 아이콘 줄로 */
 }
 
