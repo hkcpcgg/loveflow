@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ mine/index.html · v3 · 261212 14:15 · [총괄] 카카오 하나(lf/kakao.js) 실제로 붙임 · ①②⑤ recLfMine · ⑥ mineNori · ③④ 마음 카드 a=mine(계정 열쇠 있을 때) · ?back= 돌려보내기 -->
+<!-- ★ 현재 버전 ▶ mine/index.html · v3.1 · 261212 14:25 · [대표 14:17 「이건 아닌 것 같은데」] 내 목록을 칸 아래 넓게 · 한 줄에 이름 · 「수정 ›」 · 셋까지 보이고 「모두 보기 (n개) ›」 · 견본은 뒤로 -->
+<!-- (이전) v3 · 261212 14:15 · [총괄] 카카오 하나(lf/kakao.js) 실제로 붙임 · ①②⑤ recLfMine · ⑥ mineNori · ③④ 마음 카드 a=mine(계정 열쇠 있을 때) · ?back= 돌려보내기 -->
 <!-- (이전) v2 · 261212 · [총괄 · 대표 OK 12:35 카카오 로그인 하나 · 운영-1212-06] 카카오 상자(우리 이야기 lf/kakao.js 가 오면 「카카오로 들어가기」 · 동의 한 줄) · 이 휴대폰에서 만든 카드 · 전단지 수(로그인 없이) · 각 방 함수 SRC 칸(오는 대로 한 줄) → 「내 ○○」 목록 -->
 <!-- (이전) ★ 현재 버전 ▶ mine/index.html · v1.0 · 261212 · [총괄 · 대표 08:10 「패키지든 낱개든 관리하는 자리 하나 · 어느 경로로든 · 이리 뛰고 저리 뛰지 않게」 · 08:42 OK] 「나의 사랑흐름」 — 일곱 상품 관리 입구를 같은 꼴로 한 화면에 · 이름 · 주소 · 열쇠는 상품 원장(lf/products.js mine · lock)에서만 · 관리 길이 없으면 막지 않고 카카오 상담 단추 · 1단계(열쇠는 아직 상품마다) → 2단계 카카오 로그인 하나는 설계 중 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,13 +11,13 @@
 body{margin:0;background:#F4F2EE;color:#1D2433;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 .w{max-width:560px;margin:0 auto;padding:18px 16px 30px}
 h1{font-size:24px;margin:6px 0 4px;color:#1E4A76}.lead{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:#4A525C;word-break:keep-all}
-.it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E4E0D8;border-radius:16px;padding:14px;margin:10px 0}
+.it{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid #E4E0D8;border-radius:16px;padding:14px;margin:10px 0}
 .it .ic{flex:0 0 46px;height:46px;border-radius:12px;background:#F4EEE4;display:flex;align-items:center;justify-content:center;font-size:24px}
 .it .tx{flex:1;min-width:0}.it b{display:block;font-size:16.5px}.it small{display:block;margin-top:3px;font-size:13px;color:#667085;word-break:keep-all}
 .it a{flex:0 0 auto;padding:12px 12px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
 .it a.k{background:#FEE500;color:#191919}
 .nt{margin:16px 0 0;padding:14px;border-radius:14px;background:#EEF3F9;font-size:14px;line-height:1.6;color:#3A4A5C;word-break:keep-all}
-.kk{margin:0 0 6px}.kbtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#FEE500;color:#191919;font:800 16px/1 inherit;cursor:pointer}.kn{margin:8px 2px 4px;font-size:13.5px;line-height:1.55;color:#55606B;word-break:keep-all}.kin{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#FFF9D6}.kin button{border:0;background:none;color:#55606B;font:700 14px inherit;cursor:pointer}.hv{color:#1E4A76}.my{margin:6px 0 0;padding:0;list-style:none}.my li{font-size:14px;margin:3px 0}.it .my a{display:inline;background:none;border:0;padding:0;margin:0;min-height:0;box-shadow:none;border-radius:0;color:#1E4A76;font-weight:800;font-size:14px;text-decoration:underline;white-space:normal}.it .my li{line-height:1.5}.my span{color:#667085;font-size:12.5px}
+.kk{margin:0 0 6px}.kbtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#FEE500;color:#191919;font:800 16px/1 inherit;cursor:pointer}.kn{margin:8px 2px 4px;font-size:13.5px;line-height:1.55;color:#55606B;word-break:keep-all}.kin{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#FFF9D6}.kin button{border:0;background:none;color:#55606B;font:700 14px inherit;cursor:pointer}.hv{color:#1E4A76}.my{flex:0 0 100%;margin:2px 0 0;padding:0;list-style:none;border-top:1px solid #EEE9DF}.my:empty{display:none}.my li{display:flex;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #F3EFE7}.my li:last-child{border-bottom:0}.it .my a.nm{flex:1;min-width:0;background:none;padding:0;border-radius:0;color:#1E2A3A;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.my .sb{flex:0 0 auto;font-size:12px;color:#667085}.it .my a.ed{flex:0 0 auto;background:#fff;border:1.5px solid #1E4A76;color:#1E4A76;padding:6px 10px;border-radius:10px;font-size:13px}.my li.hid{display:none}.my.open li.hid{display:flex}.my .mo{display:block!important;justify-content:center}.my .mo button{width:100%;border:0;background:#F4F1EA;border-radius:10px;padding:10px;color:#1E4A76;font:800 14px inherit;cursor:pointer}.my span{color:#667085;font-size:12.5px}
 .pk{display:block;margin:16px 0 0;text-align:center;padding:15px;border-radius:12px;background:#4B33B0;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 </style></head>
 <body data-lf-title="나의 사랑흐름">
@@ -50,9 +51,14 @@ el.innerHTML=L.all.map(function(p){var ic='';try{ic=L.ic(p)}catch(e){}if(!ic)ic=
  var sub=p.mine?'들어가는 방법: '+esc(p.lock||''):'관리 화면을 준비하고 있어요 · 카카오로 말씀해 주세요';
  if(lo&&n)sub='<b class="hv">이 휴대폰에서 만든 '+lo[1]+' '+n+'개</b> · '+sub;
  var go=p.mine?'<a href="'+esc(lo&&n?lo[2]:p.mine)+'">보기 · 수정 ›</a>':'<a class="k" href="'+KK+'" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a>';
- return '<div class="it" data-k="'+esc(p.k||'')+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+sub+'</small><ul class="my"></ul></div>'+go+'</div>';}).join('');
+ return '<div class="it" data-k="'+esc(p.k||'')+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+sub+'</small></div>'+go+'<ul class="my"></ul></div>';}).join('');
 function put(k,it){var row=el.querySelector('.it[data-k="'+k+'"] .my');if(!row||!it||!it.length)return;
- row.innerHTML+=it.slice(0,8).map(function(x){return '<li><a href="'+esc(x.u||x.m||'#')+'">'+esc(x.t||'')+'</a>'+(x.s?' <span>'+esc(x.s)+'</span>':'')+(x.m&&x.m!==x.u?' · <a href="'+esc(x.m)+'">수정 ›</a>':'')+'</li>'}).join('')}
+ var cur=row._it||[];it=cur.concat(it);row._it=it;
+ it=it.slice().sort(function(a,b){return (/견본/.test(a.t)?1:0)-(/견본/.test(b.t)?1:0)});
+ var N=3;row.className='my';
+ row.innerHTML=it.map(function(x,i){return '<li'+(i>=N?' class="hid"':'')+'><a class="nm" href="'+esc(x.u||x.m||'#')+'">'+esc(x.t||'')+'</a>'+(x.s?'<span class="sb">'+esc(x.s)+'</span>':'')+(x.m&&x.m!==x.u?'<a class="ed" href="'+esc(x.m)+'">수정 ›</a>':'')+'</li>'}).join('')
+  +(it.length>N?'<li class="mo"><button type="button">모두 보기 ('+it.length+'개) ›</button></li>':'');
+ var mb=row.querySelector('.mo button');if(mb)mb.onclick=function(){var o=row.classList.toggle('open');mb.textContent=o?'접기':'모두 보기 ('+it.length+'개) ›'};}
 function login(){if(K)K.login({back:location.origin+'/mine/',state:'mine'})}
 function outBox(){kk.innerHTML='<button type="button" class="kbtn" id="kIn">카카오로 들어가기</button><p class="kn">카카오가 알려 주는 회원번호로 만드신 것을 이 한 화면에 모아 보여 드려요. 이름 · 전화 · 이메일은 받지 않아요.</p>';document.getElementById('kIn').onclick=login}
 if(!K){kk.innerHTML='<p class="kn">카카오 하나로 모아 보기를 곧 열어요. 지금은 아래 상품마다 들어가 보실 수 있어요.</p>';return}
