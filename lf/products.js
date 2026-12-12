@@ -10,6 +10,7 @@
  * v0.2 · 2026-12-04 15:30 · 대표님 15시 26분 「병행해서 써 · 디지털 · 모바일」 · alt 칸(함께 부르는 이름) — 디지털 명함(모바일 명함) · 디지털 전단지(모바일 전단지) · 화면은 이름 옆에 작게 · 검색 글에도 둘 다
  * v0.3.1 · 2026-12-05 14:45 · 상품 공사 · 대표님 14시 36분 · 길목 띠 첫 칸 「일곱 서비스」 › 「펼쳐 보기」(위 펼치기 띠를 걷고 이 칸이 대신 · svc-strip v1.3)
  * v0.3 · 2026-12-05 11:20 · 대표님 10:42 「아래 띠는 공통으로 · 자리를 잘 정해야」 · LFProd.dock() = 세 사이트 아래 길목 띠 다섯 칸(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내)의 하나뿐인 정의 — frame.js(사랑흐름) · lf/dock.js(우리 이야기 · 통합 솔루션)가 이것만 그림
+ * v0.4.2 · 2026-12-12 10:30 · 총괄 · ⑤ 우리 이야기방 상품 입구 /room/about/ (우리 이야기 6174f75)
  * v0.4.1 · 2026-12-12 10:00 · 총괄 · 상품 공사 끝 보고(09:40) ③ 전단지 입구 /poster/home.html · 관리 /poster/make.html#myBox · 그때 그 놀이 끝 보고(09:50) 관리 /nori/#admin
  * v0.4 · 2026-12-12 09:10 · 총괄 · 대표 08:10 「관리 자리 하나 · 어느 길로든」 · mine(관리) 빈 칸 넷 채움(③ 전단지 만들기 화면 · ⑤ 우리 이야기 첫 화면 · ⑥ /nori/ 관리자 창 · ⑦ work 로그인 — 각 방 확인 대기) · lock(열쇠 한 줄) 새 칸 → 「나의 사랑흐름」(/mine/)이 씀
  * 칸: alt 함께 부르는 이름 · k 열쇠 · n 이름(말 사전) · one 강점 한 줄 · entry 입구(손님이 처음 오는 곳 · 표준 입구 틀) · make 만들기 · mine 내가 만든 것(관리)
@@ -32,7 +33,7 @@
       entry: LF + '/card/home.html', make: LF + '/card/make.html', mine: LF + '/card/mine.html', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: null,
       home: LF + '/card/home.html', pre: [LF + '/card/'], room: '상품 공사', repo: 'loveflow', who: 'obp', kind: '유료' },
     { no: 5, k: 'room', n: '우리 이야기방', one: '모임 · 단체 · 사업의 사진과 이야기를 함께 쌓아요.',
-      entry: UR + '/?plaza=1', make: UR + '/?open=form&kind=story', mine: UR + '/', lock: '카카오 로그인 · 내 방', hall: UR + '/?plaza=1',
+      entry: UR + '/room/about/', make: UR + '/?open=form&kind=story', mine: UR + '/', lock: '카카오 로그인 · 내 방', hall: UR + '/?plaza=1',
       home: UR + '/?plaza=1', pre: [], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
     { no: 6, k: 'nori', n: '그때 그 놀이', one: '찾아온 분이 휴대폰으로 옛날 놀이를 즐기고 선물을 받아요.',
       entry: LF + '/nori/about/', make: LF + '/nori/buy/', mine: LF + '/nori/#admin', lock: '관리자 번호', hall: LF + '/nori/',
