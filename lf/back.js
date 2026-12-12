@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/back.js · v1 · 261212 · [총괄 · 대표 08:59 「자세히 보기 · 결제 · 다른 곳으로 튕겨 나가면 어디서 왔는지 · 어디로 가야 하는지 모른다 · 나가면 나간다고 알리고 · 돌아갈 거냐 묻고 · 그 위치로 복원」]
+   현재 버전 ▶ lf/back.js · v1.1 · 261212 20:50 · [총괄 · 대표 20:21 사진 둘] 알약이 견본 창(LFPeek) 「닫기」와 ☰ 메뉴 위를 덮어 위가 죽은 것 → 알약 층을 위 띠 · 메뉴 · 견본 창 아래(z 1400)로 · 6초 뒤 왼쪽 끝 작은 「‹」로 접힘
+   (이전) lf/back.js · v1 · 261212 · [총괄 · 대표 08:59 「자세히 보기 · 결제 · 다른 곳으로 튕겨 나가면 어디서 왔는지 · 어디로 가야 하는지 모른다 · 나가면 나간다고 알리고 · 돌아갈 거냐 묻고 · 그 위치로 복원」]
    사랑흐름 공통 부품 · 「돌아가는 길」 — 손님 길 표준 v1 단추 규칙 넷째
    하는 일:
      ① 다른 상품 · 다른 사이트(loveflow ↔ uriyagi ↔ work)로 넘어가면, 넘어간 화면 위에 「‹ ○○로 돌아가기」 알약이 뜸
@@ -35,7 +36,8 @@
   function css() {
     if (document.getElementById('lfBackCss')) return;
     var s = document.createElement('style'); s.id = 'lfBackCss';
-    s.textContent = '.lfbk{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 80px);z-index:2147483000;display:flex;align-items:center;gap:2px;max-width:92vw;background:#1E4A76;color:#fff;border-radius:999px;box-shadow:0 6px 18px rgba(20,30,50,.28);font:800 14.5px/1.2 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
+    s.textContent = '.lfbk{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 80px);z-index:1400;display:flex;align-items:center;gap:2px;max-width:92vw;background:#1E4A76;color:#fff;border-radius:999px;box-shadow:0 6px 18px rgba(20,30,50,.28);font:800 14.5px/1.2 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
+      + '.lfbk.mn{left:0;transform:none;border-radius:0 999px 999px 0}.lfbk.mn a{font-size:0;padding:10px 16px 10px 12px}.lfbk.mn a::before{content:"‹";font-size:22px;line-height:1}.lfbk.mn button{display:none}'
       + '.lfbk a{color:#fff;text-decoration:none;padding:11px 6px 11px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lfbk button{background:none;border:0;color:#cfe0f2;font:700 16px/1 inherit;padding:10px 14px 10px 8px;cursor:pointer}'
       + '.lfbt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:2147483001;max-width:88vw;background:rgba(29,36,51,.94);color:#fff;border-radius:14px;padding:13px 16px;font:700 15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;word-break:keep-all;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:opacity .3s}';
     (document.head || document.documentElement).appendChild(s);
@@ -52,6 +54,7 @@
     if (!o || !o.u || document.getElementById('lfBk')) return;
     css(); var d = document.createElement('div'); d.className = 'lfbk'; d.id = 'lfBk';
     d.innerHTML = '<a href="#" aria-label="처음 보던 화면으로 돌아가기"></a><button type="button" aria-label="돌아가기 알림 닫기">✕</button>';
+    setTimeout(function () { d.classList.add('mn'); }, 6000);   /* ★v1.1 6초 뒤 왼쪽 끝 작은 「‹」로 접힘 — 화면 글을 가리지 않게(대표 20:21 놀이판 사진) */
     d.firstChild.textContent = '‹ ' + ro(o.t) + ' 돌아가기';
     d.firstChild.onclick = function (e) { e.preventDefault(); goTo(o); };
     d.lastChild.onclick = function () { ss(K, null); d.parentNode.removeChild(d); };
