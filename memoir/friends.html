@@ -320,7 +320,7 @@ function madeBox(m){
   var txt=kakaoText(m.to, m.from, inviteUrl(m.key), TONE, m.relG);
   return '<div class="made"><b style="color:#163a5e">'+esc(m.to)+(/님$/.test(m.to)?'께':' 님께')+' 보낼 초대장'+(m.again?' (전에 만든 링크 그대로)':'')+'</b>'
    +(Y()?'':'<div class="tabs"><button class="'+(TONE==='높임'?'on':'')+'" onclick="tone(\'높임\')">높임말</button><button class="'+(TONE==='친구'?'on':'')+'" onclick="tone(\'친구\')">친구 사이</button></div>')
-   +'<textarea class="msgbox" id="kt">'+esc(txt)+'</textarea><div class="note" style="margin-top:2px">글은 고쳐서 보내셔도 돼요. 링크 줄만 그대로 두세요.</div>'
+   +'<textarea class="msgbox" id="kt">'+esc(txt)+'</textarea><div class="note" style="margin-top:2px">글은 수정해서 보내셔도 돼요. 링크 줄만 그대로 두세요.</div>'
    +(navigator.share?'<button class="btn line" onclick="shareMsg()">카카오톡 · 문자로 보내기</button>':'')
    +'<button class="btn gold" onclick="copyMsg()">글과 링크 함께 복사</button>'
    +'<div class="okm" id="cpOk"></div>'
@@ -493,12 +493,12 @@ function groupBox(){
   }
   h+='<div style="margin:8px 0 4px;font-weight:700;color:#163a5e">'+esc(g.name)+' · '+(g.closed?'<span class="tag t-drop">닫힘</span>':'<span class="tag t-got">받는 중</span>')+' · 들어오신 분 '+(g.joined||0)+'</div>';
   if(!g.closed){
-    h+='<textarea class="msgbox" id="gkt">'+esc(groupText(g))+'</textarea><div class="note" style="margin-top:2px">글은 고쳐서 보내셔도 돼요. 링크 줄만 그대로 두세요.</div>'
+    h+='<textarea class="msgbox" id="gkt">'+esc(groupText(g))+'</textarea><div class="note" style="margin-top:2px">글은 수정해서 보내셔도 돼요. 링크 줄만 그대로 두세요.</div>'
      +(navigator.share?'<button class="btn line" onclick="groupShare()">카카오톡 · 문자로 보내기</button>':'')
      +'<button class="btn gold" onclick="groupCopy()">글과 링크 함께 복사</button>'
      +'<div class="okm" id="gOk"></div>';
   }
-  if(!signed()){ h+='<button class="sbtn" style="margin-top:8px" onclick="groupClose('+(g.closed?'1':'0')+')">'+(g.closed?'단톡방 초대장 다시 열기':'단톡방 초대장 닫기')+'</button><div class="note">닫으면 그 링크로 새 분이 들어오지 못해요. 이미 쓰신 분은 자기 링크로 계속 고칠 수 있어요.</div>'; }
+  if(!signed()){ h+='<button class="sbtn" style="margin-top:8px" onclick="groupClose('+(g.closed?'1':'0')+')">'+(g.closed?'단톡방 초대장 다시 열기':'단톡방 초대장 닫기')+'</button><div class="note">닫으면 그 링크로 새 분이 들어오지 못해요. 이미 쓰신 분은 자기 링크로 계속 수정할 수 있어요.</div>'; }
   return h+'</div>';
 }
 function groupMake(){

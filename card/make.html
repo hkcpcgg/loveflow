@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.loveflow.ai.kr/card/og.jpg?v=1">
 <meta property="og:url" content="https://www.loveflow.ai.kr/card/">
 <style>
-:root{--ink:#1D2433;--sub:#667085;--bg:#F4F2EE;--line:#E4E0D8;--navy:#1B2C47;--red:#C8202F}
+:root{--ink:#1D2433;--sub:#667085;--bg:#F4F2EE;--line:#E4E0D8;--navy:#1E4A76;--red:#C8202F}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
 img{max-width:100%}
 .lf-nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;background:#1E4A76;border-bottom:1px solid #163A5C;padding:10px 14px}
@@ -94,7 +94,7 @@ textarea{min-height:190px;line-height:1.8;resize:vertical;font-size:16px}
 .tone button.on,.seg button.on{border-color:var(--navy);color:var(--navy);background:#EEF2F8}
 
 /* 여는 화면 */
-.hero{position:relative;height:170px;margin:10px auto 8px;max-width:320px;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#1B2C47,#3C5A8F)}
+.hero{position:relative;height:170px;margin:10px auto 8px;max-width:320px;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#1E4A76,#3C5A8F)}
 .heroic{position:absolute;left:50%;top:50%;font-size:64px;transform:translate(-50%,-50%);animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translate(-50%,-58%) rotate(-4deg)}}
 .snowfx i{position:absolute;top:-8px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.85;animation:fall2 linear infinite}@keyframes fall2{to{transform:translateY(190px)}}
@@ -258,7 +258,7 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 .attc.on{border-color:var(--navy)}.attc.on .h .ck{background:var(--navy);border-color:var(--navy)}
 .attc .in{display:none;margin-top:8px}.attc.on .in{display:grid;gap:6px}
 .attc .d{font-size:12.5px;color:var(--sub);margin-top:3px;font-weight:500}
-.gift{margin-top:16px;border-radius:18px;padding:16px;background:linear-gradient(150deg,#1B2C47,#2E4A78);color:#fff}
+.gift{margin-top:16px;border-radius:18px;padding:16px;background:linear-gradient(150deg,#1E4A76,#2E4A78);color:#fff}
 .gift .h{font-size:16px;font-weight:800}
 .gift .d{font-size:13px;opacity:.85;margin:4px 0 10px;line-height:1.6}
 .gift .gp{display:grid;gap:8px}
@@ -266,12 +266,12 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 .gift .gp button b{display:block;font-size:14.5px}.gift .gp button small{display:block;font-size:12px;opacity:.8;margin-top:2px}
 .gift .gp button i{font-style:normal;font-size:22px}
 .gift .gp button.on{border-color:#E6C17A;background:rgba(230,193,122,.18)}
-.ticket{margin:14px 0 4px;border-radius:14px;padding:14px;background:linear-gradient(135deg,#1B2C47,#3C5A8F);color:#fff;position:relative;overflow:hidden}
+.ticket{margin:14px 0 4px;border-radius:14px;padding:14px;background:linear-gradient(135deg,#1E4A76,#3C5A8F);color:#fff;position:relative;overflow:hidden}
 .ticket:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(230,193,122,.18)}
 .ticket .k{font-size:11px;letter-spacing:.14em;color:#E6C17A;font-weight:800}
 .ticket .n{font-size:17px;font-weight:800;margin:4px 0 2px}
 .ticket .s{font-size:12.5px;opacity:.85}
-.ticket a{display:inline-block;margin-top:10px;background:#E6C17A;color:#1B2C47;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px;text-decoration:none}
+.ticket a{display:inline-block;margin-top:10px;background:#E6C17A;color:#1E4A76;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px;text-decoration:none}
 /* 카드 모양 */
 .full.f-gold{border:6px solid transparent;background:linear-gradient(#FFFDF8,#FFFDF8) padding-box,linear-gradient(135deg,#f6dc8e,#b8862b 40%,#f3d27a 60%,#a97721) border-box}
 .full.f-polar{background:linear-gradient(#fdf6ea,#f3e6d2)}
@@ -574,7 +574,7 @@ function merge(rows){LUNDO=JSON.stringify(LIST);var cur=LIST.filter(function(r){
   var x=c[0];['org','title'].forEach(function(k){if(!r[k]||r[k]===x[k])return;if(!x[k]){x[k]=r[k];st.fill++}else st.diff++})});
  LIST=cur;if(LIST.length<3)blankRows(3-LIST.length);return st}
 function mergeSay(st){var h='빈칸 채움 '+st.fill+' · 새로 더함 '+st.add+' · 다른 값 '+st.diff+'곳 · 못 맞춘 줄 '+st.miss.length+'개';
- var el=$('listRes');el.innerHTML='<b>'+h+'</b>'+(st.diff?'<br>다른 값은 표에 있던 대로 두었어요. 표에서 고쳐 주세요.':'')+(st.miss.length?'<br>'+st.miss.slice(0,5).map(esc).join('<br>')+(st.miss.length>5?'<br>외 '+(st.miss.length-5)+'줄':''):'')+' <button type="button" id="listUndo">되돌리기</button>';el.classList.add('on');
+ var el=$('listRes');el.innerHTML='<b>'+h+'</b>'+(st.diff?'<br>다른 값은 표에 있던 대로 두었어요. 표에서 수정해 주세요.':'')+(st.miss.length?'<br>'+st.miss.slice(0,5).map(esc).join('<br>')+(st.miss.length>5?'<br>외 '+(st.miss.length-5)+'줄':''):'')+' <button type="button" id="listUndo">되돌리기</button>';el.classList.add('on');
  $('listUndo').onclick=function(){if(!LUNDO)return;try{LIST=JSON.parse(LUNDO)}catch(e){}LUNDO=null;drawTable();tick();el.classList.remove('on');toast('올리기 전으로 되돌렸어요')}}
 $('pasteGo').onclick=function(){var rows=parseRows($('pasteBox').value);if(!rows.length){toast('붙여 넣은 명단이 비어 있어요');return}var st=merge(rows);drawTable();tick();$('pasteWrap').classList.remove('on');$('pasteBox').value='';mergeSay(st)};
 $('rowAdd').onclick=function(){blankRows(1);drawTable();var ins=$('tbody').querySelectorAll('input[data-c="name"]');if(ins.length)ins[ins.length-1].focus()};
@@ -707,7 +707,7 @@ var GRE=[['고객께 · 짧게','올 한 해 저희를 찾아 주셔서 고맙�
  ['후원자 · 봉사자 · 새해까지','성탄을 축하드리며, 새해에도 함께 더 좋은 세상을 만들어 가길 바랍니다.']];
 $('gre').innerHTML=GRE.map(function(g,i){return '<button type="button" data-i="'+i+'"><small>'+g[0]+'</small>'+g[1]+'</button>'}).join('');
 each($('gre').children,function(b){b.onclick=function(){var g=GRE[+b.dataset.i];tick();ST.mode='own';each($('seg').children,function(x){x.classList.toggle('on',x.dataset.m==='own')});$('more').classList.remove('on');
- $('msg').value=((recipients()[0]||{}).op||RCP().call+',')+'\n'+g[1];ST.greInit=1;each($('gre').children,function(x){x.classList.toggle('on',x===b)});try{toast('아래 칸에 들어갔어요 ✍️ 바로 고쳐 쓸 수 있어요');var pp=document.querySelector('.paper');if(pp&&pp.offsetParent)pp.scrollIntoView({behavior:'smooth',block:'center'})}catch(eG){}}});
+ $('msg').value=((recipients()[0]||{}).op||RCP().call+',')+'\n'+g[1];ST.greInit=1;each($('gre').children,function(x){x.classList.toggle('on',x===b)});try{toast('아래 칸에 들어갔어요 ✍️ 바로 수정할 수 있어요');var pp=document.querySelector('.paper');if(pp&&pp.offsetParent)pp.scrollIntoView({behavior:'smooth',block:'center'})}catch(eG){}}});
 /* v4.5 얼굴 · 로고 · 사업장 사진(우리 이야기 card/parts.js · UriParts.photo) */
 function photoBoxes(){if(!window.UriParts)return;   /* v6.3 들어올 때마다 지금 사진으로 다시 그림(이어 만들기 · 고쳐 쓰기에서 넣어 둔 사진이 안 보이던 것 · 대표 17:59) */
  UriParts.photo($('phFace'),{kind:'face',label:'얼굴 · 로고',value:MX.face||'',onChange:function(d){MX.face=d||'';try{window.LFWiz&&LFWiz.mark&&LFWiz.mark()}catch(eM){}}});
@@ -931,8 +931,8 @@ dots();
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=6"></script>
-<script src="make-wiz.js?v=19"></script>
-<script src="make-edit.js?v=3"></script>
+<script src="make-wiz.js?v=20"></script>
+<script src="make-edit.js?v=4"></script>
 <script src="/lf/event.js?v=4"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */
@@ -964,7 +964,7 @@ dots();
   var done={};
   function ev(k){ if(done[k]){return;} done[k]=1; try{ gtag('event','lf_make',{step:k,from:from||'direct'}); }catch(e){} }
   ev('0 열림');
-  var MAP={'카드 그림을 골라요':'1 그림','봉투를 골라요':'2 봉투','받는 분을 적어요':'3 받는 분','인사말을 골라 고쳐 써요':'4 인사말','보내는 분 이름과 서명':'5 보내는 분','다 됐어요! 카드를 봉투에 담아 볼까요':'6 다 됐어요','사업장 · 단체 홍보를 더해요':'더 꾸미기 사업장','목소리를 담아요':'더 꾸미기 목소리','봉투 무늬를 바꿔요':'더 꾸미기 봉투'};
+  var MAP={'카드 그림을 골라요':'1 그림','봉투를 골라요':'2 봉투','받는 분을 적어요':'3 받는 분','인사말을 골라 수정해요':'4 인사말','보내는 분 이름과 서명':'5 보내는 분','다 됐어요! 카드를 봉투에 담아 볼까요':'6 다 됐어요','사업장 · 단체 홍보를 더해요':'더 꾸미기 사업장','목소리를 담아요':'더 꾸미기 목소리','봉투 무늬를 바꿔요':'더 꾸미기 봉투'};
   function watch(){
     var t=document.getElementById('wzT'); if(!t){return;}
     var f=function(){ var k=MAP[(t.textContent||'').trim()]; if(k){ev(k);} };
