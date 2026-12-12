@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v48 · 261212 · [총괄 · 대표 11:07 「공통 틀 · 말 · 단추 · 링크 한결같이」] 전단지 홈 = /poster/home.html(입구) · 「무료로 먼저 해 보기」(깔때기 말 금지 261126) → 「내 관계를 다섯 가지로 살펴봐요」 · 우리 이야기 묶음에 「우리 이야기방」 입구(/room/about/)를 만들기 앞에. [무손] 그 밖 v47 전부.
+   현재 버전 ▶ lf/frame.js · v49 · 261212 · [총괄 · 대표 OK 11:35 「틀 하나」] 우리 이야기 사이트(uriyagi.kr) · 다른 사이트에서 이 틀을 불러도 됨: 메뉴 · 로고 · 부품 주소가 사랑흐름 주소로 감(LFO) · 우리 이야기 서비스 홈 표(SVCU: 명함 /card/my/ · 모바일 홈 /home/ · 이야기방 /room/about/ · 그 밖 우리 이야기 홈 /) · 다른 사이트에서는 서비스 워커를 올리지 않음. [무손] 사랑흐름 화면은 v48 과 같음.
+   (이전) lf/frame.js · v48 · 261212 · [총괄 · 대표 11:07 「공통 틀 · 말 · 단추 · 링크 한결같이」] 전단지 홈 = /poster/home.html(입구) · 「무료로 먼저 해 보기」(깔때기 말 금지 261126) → 「내 관계를 다섯 가지로 살펴봐요」 · 우리 이야기 묶음에 「우리 이야기방」 입구(/room/about/)를 만들기 앞에. [무손] 그 밖 v47 전부.
    (이전) lf/frame.js · v47 · 261212 · [총괄 · 대표 08:59 「튕겨 나가면 돌아올 길」] 공통 부품 lf/back.js(돌아가는 길) 저절로 부름. [무손] 그 밖 v46 전부.
    (이전) lf/frame.js · v46 · 261208 · [소통 668 · 대표 12/8 21:10 OK · 표준 v0.2 6장 2 기한 있는 예외] 나눔 기간(2026-12-11 0시 한국 · 서버 마감과 같음 · 날짜 지나면 저절로 원래대로)만 /card/nanum/ · /card/make.html 두 경로에서 카톡 안 › 바깥 브라우저 넘김을 하지 않음(주소 꼬리표가 아니라 경로로 가름 · 이미 퍼진 링크도 해당) · 그 밖 화면 · 우리 이야기 화면은 그대로. [무손] 그 밖 v45 전부.
    (이전) lf/frame.js · v45 · 261205 · [총괄 · 대표 12/5 10:42 「아래 띠 공통 · 자리 잘 정해야」] 아래 길목 띠 다섯 칸을 상품 원장 LFProd.dock() 에서(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내) · 원장을 못 부르면 옛 띠 그대로 · 칸에 u 가 있으면 바로 감 · 항목 em(이모지) · soon(준비 중 · 누르지 못함). [무손] 그 밖 v44 전부.
@@ -85,7 +86,7 @@ window.LFKakaoOut = function (u, auto) {
 };
 /* ★v40 늘 새 화면 — 모든 화면 */
 (function () { try { if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
-(function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
+(function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = (/^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) || /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr') + '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
 /* ★v18 533 카톡 안에서 열리면 바로 바깥 브라우저로 — 한 창에 한 번 · ?kk=0 이면 안 넘김 */
 (function () {
   try {
@@ -293,8 +294,11 @@ window.LFKakaoOut = function (u, auto) {
 
   var STATE = { open: '' };
 
+  var LFO = /^(www\.)?loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';   /* ★v49 다른 사이트(우리 이야기 · work)에서도 이 틀 하나 · 사랑흐름 주소는 사랑흐름으로 */
+  var ONUR = /(^|\.)uriyagi\.kr$/.test(location.hostname) || window.LF_SITE === 'uriyagi';
   function go(u, ask) {
     if (ask && window.LFG && typeof window.LFG.open === 'function') { closeAll(); window.LFG.open('아래 띠'); return; }
+    if (LFO && u && u.charAt(0) === '/' && u.charAt(1) !== '/') { u = LFO + u; }
     location.href = u;
   }
 
@@ -488,7 +492,7 @@ window.LFKakaoOut = function (u, auto) {
         if (r.indexOf(location.origin) === 0 && history.length > 1) { history.back(); } else { location.href = bk; }
       };
     }
-    top.querySelector('.lfx-logo').onclick = function () { if (window.LF_LEAVE) { return; } window.LF_LEAVE = 1; this.style.opacity = '.5'; try { document.body.classList.add('lfgo'); } catch (e) {} location.href = '/'; };   /* ★v10 누르는 즉시 표시 · 두 번 눌림 막음 · 늦게 온 대답이 이동을 가로채지 않게 */
+    top.querySelector('.lfx-logo').onclick = function () { if (window.LF_LEAVE) { return; } window.LF_LEAVE = 1; this.style.opacity = '.5'; try { document.body.classList.add('lfgo'); } catch (e) {} location.href = LFO + '/'; };   /* ★v10 누르는 즉시 표시 · 두 번 눌림 막음 · 늦게 온 대답이 이동을 가로채지 않게 */
     top.querySelector('.lfx-burger').onclick = openMenu;
     /* ★v12 본부에서 같은 창으로 연 화면 — 로고 자리에 「⌂ 본부로」 */
     try { if (sessionStorage.getItem('lf_from_hq') === '1' && !/[?&](hq|door)=1/.test(location.search)) { var lg = top.querySelector('.lfx-logo'), hp = document.createElement('a'); hp.id = 'lfHqPill'; hp.className = 'lfx-hq'; hp.href = '/hq/?hq=1'; hp.textContent = '⌂ 본부로'; lg.parentNode.replaceChild(hp, lg); } } catch (e) {}
@@ -572,9 +576,11 @@ window.LFKakaoOut = function (u, auto) {
      · 글 쓰는 칸을 눌러도 숨지 않음(화면 안에 놓임) */
   /* ★v41 서비스 홈 표 — 아래 ⌂ 는 그 서비스 홈으로(대표 261203 13:35 · 위 로고만 사랑흐름 메인) · 화면이 window.LF_SVC = { home, name } 를 주면 그것이 먼저 */
   var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드', '카드 홈'], ['/poster/', '/poster/home.html', '디지털 전단지', '전단지 홈'], ['/nori/', '/nori/', '그때 그 놀이', '놀이 홈'], ['/use/', '/use/', '서비스 고르기', '서비스 고르기 홈'], ['/hanmadi/', '/hanmadi/', '마음 한마디', '마음 한마디 홈'], ['/draw/', '/draw/', '마음 도화지', '도화지 홈']];
+  var SVCU = [['/card/', '/card/my/', '디지털 명함', '명함 홈'], ['/home/', '/home/', '모바일 홈페이지', '모바일 홈페이지 홈'], ['/room/', '/room/about/', '우리 이야기방', '이야기방 홈']];   /* ★v49 우리 이야기 사이트 서비스 홈 */
   function svcOf() {
     var S = window.LF_SVC; if (S && S.home) { return S; }
     var p = location.pathname || '/';
+    if (ONUR) { for (var k = 0; k < SVCU.length; k++) { if (p.indexOf(SVCU[k][0]) === 0) { return { home: SVCU[k][1], name: SVCU[k][2], label: SVCU[k][3] }; } } return { home: '/', name: '우리 이야기', label: '우리 이야기 홈' }; }
     for (var i = 0; i < SVC.length; i++) { if (p.indexOf(SVC[i][0]) === 0) { return { home: SVC[i][1], name: SVC[i][2], label: SVC[i][3] }; } }
     var P = window.LFProd, x = P && P.svcOf(location.href); if (x && x.home) { return { home: x.home, name: x.n, label: x.n + ' 홈' }; }   /* ★v43 */
     return null;
@@ -665,7 +671,7 @@ window.LFKakaoOut = function (u, auto) {
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { leave(); } });
   function start() { add('방문', FIRST); }
   if (gas()) { start(); return; }
-  var s = document.createElement('script'); s.src = '/lf/config.js?v=5'; s.onload = start; s.onerror = function () { }; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = LFO + '/lf/config.js?v=5'; s.onload = start; s.onerror = function () { }; document.head.appendChild(s);
 })();
 
 /* ★v18 533 바탕화면 바로가기 — 휴대폰 첫 화면 위 띠 + 홈 화면에 추가(송암 가계도 방식) */
@@ -686,7 +692,7 @@ window.LFKakaoOut = function (u, auto) {
       if (!document.querySelector('link[rel="manifest"]')) { var m = document.createElement('link'); m.rel = 'manifest'; m.href = '/manifest.webmanifest'; hd.appendChild(m); }
       if (!document.querySelector('link[rel="apple-touch-icon"]')) { var a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = '/apple-touch-icon.png'; hd.appendChild(a); }
       if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) { var t = document.createElement('meta'); t.name = 'apple-mobile-web-app-title'; t.content = '사랑흐름'; hd.appendChild(t); }
-      if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js', { scope: '/' })['catch'](function () {}); }
+      if (!LFO && 'serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js', { scope: '/' })['catch'](function () {}); }
     } catch (e) {}
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); EV = e; });
   }
