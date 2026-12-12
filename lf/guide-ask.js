@@ -87,7 +87,7 @@
   function done(em){
     box('<div class="big">🌱</div><h3>고맙습니다</h3>'
       + '<div class="s">가이드북을 <b>' + esc(em) + '</b>로 보내 드릴게요.' + (ST.need ? '<br>그 지역 사랑흐름 안내자가 전화를 드려요.' : '') + '</div>'
-      + '<a class="lk" href="/guide/" target="_blank" rel="noopener">지금 바로 안내 보기 →</a>'
+      + '<a class="lk" href="/guide/" target="_blank" rel="noopener">지금 바로 안내 보기 ›</a>'
       + '<button class="x" onclick="LFG.close()">닫기</button>');
   }
   function open(from){ css(); if (from) { FROM = String(from); } ST.need = false; form(); }

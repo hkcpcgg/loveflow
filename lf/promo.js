@@ -101,7 +101,7 @@
       var sm = []; for (var i = 0; i < f.samples.length; i++) { sm.push('· ' + f.samples[i].n + '\n  ' + f.samples[i].u); }
       s.push('\n3. 실제 카드 보기\n' + sm.join('\n'));
       s.push('\n4. 만드는 법\n' + steps(f) + '\n1분 영상: ' + f.howto + ' (「1분 만드는 법」)');
-      s.push('\n5. 나도 만들기\n👉 ' + f.act + '\n' + L);
+      s.push('\n5. 만들어 보기\n👉 ' + f.act + '\n' + L);
       s.push('\n함께 쓰면 좋아요\n' + f.pair.n + ' — ' + f.pair.t + '\n' + f.pair.u);
       s.push('\n' + tags(f));
       return [{ t: '블로그 긴 글 (제안 순서 다섯 마디)', x: s.join('\n') }];

@@ -47,7 +47,7 @@
   };
   var NOW = 'xmas26';   /* ★v1.1 지금 여는 행사 · 표시 없이 온 분도 이 행사로(서버가 열려 있다고 할 때만) · 행사가 없으면 '' */
   var API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';   /* 마음 카드 서버(19 버전부터 행사 틀) */
-  var CHAN = 'https://pf.kakao.com/_ExndxfX/friend';   /* 사랑흐름 카카오톡 채널 · 「채널 추가」 */
+  var CHAN = 'https://pf.kakao.com/_ExndxfX/chat';   /* 말 · 주소 표준 261212 */   /* 사랑흐름 카카오톡 채널 · 「채널 추가」 */
   /* ══ 여기부터 틀 ══════════════════════════════════════════════ */
 
   var KEY = 'lf_event', DVK = 'lf_event_dv', NOK = 'lf_event_no', PAID = 'lfPaidIds';
@@ -145,7 +145,7 @@
     var d = document.createElement('div'); d.className = 'lfpo'; d.id = 'lfevFb';
     function noHtml(no) {
       return '<div style="text-align:center"><h4>🎁 응모됐어요</h4><div class="lfev-no">' + esc(no) + '</div>'
-        + '<div class="msg">' + E.gift + '<br>당첨 번호는 사랑흐름 카카오톡 채널에 올려요. 당첨되시면 이 번호를 채널 채팅으로 보내 주세요.<br><a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:#FEE500;color:#191919;font-weight:800;text-decoration:none">카카오톡 채널 열기 ›</a></div>'
+        + '<div class="msg">' + E.gift + '<br>당첨 번호는 사랑흐름 카카오톡 채널에 올려요. 당첨되시면 이 번호를 채널 채팅으로 보내 주세요.<br><a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:#FEE500;color:#191919;font-weight:800;text-decoration:none">카카오톡으로 문의하기 ›</a></div>'
         + '<div class="lfev-r2"><button type="button" class="cp" id="lfevCp">📋 응모 번호 복사</button><a class="kk" href="' + CHAN + '" target="_blank" rel="noopener">💬 채널 추가</a></div></div>';
     }
     function wireNo(no) { var c = document.getElementById('lfevCp'); if (c) { c.onclick = function () { var ok = function () { say('응모 번호를 복사했어요'); }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(no).then(ok, function () { say(no); }); } else { say(no); } }; } }
