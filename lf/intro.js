@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.4 · 2026-12-12 20:40 · 총괄 · 대표 20:14 「이야기방 입구에서 이야기방으로 바로 들어갈 길이 없다」 → 원장 home 이 입구와 다른 상품(이야기방 = 마당 · 놀이 = 놀이판)은 첫 화면 견본 아래 「○○ 들어가기 ›」 큰 단추 · o.enter 로 바꿈
  * v1.3 · 2026-12-12 20:25 · 총괄 · 대표 20:14 사진(이야기방 입구) — 「‹ 사랑흐름으로 돌아가기」 알약이 위 「1 / 5」 줄을 가림 → 알약이 있으면 화면을 그만큼 내림 · 위 이름과 같은 제목(「이렇게 쓰여요」 두 번) 숨김
  * v1.2 · 2026-12-12 16:40 · 총괄 · 대표 16:36 「이대로 진행」 → 한 화면씩을 기본으로 켬(일곱 입구 · 각 방 고칠 것 없음 · 예전 꼴은 ?lfi=old)
  * v1.1 · 2026-12-12 16:10 · 총괄 · 대표 15:37 「짧은 건 한 화면에 둘 · 설득 순서는 그대로」 → 아홉 덩이를 여섯 화면으로: ① 이렇게 쓰여요 ② 이런 게 돼요 ③ 영상 · 보내는 법 ④ 알아 두기 ⑤ 준비물 + ○○ 만들기 ⑥ 함께 쓰면 좋아요 + 패키지
@@ -213,6 +214,19 @@
     bk(); try { new MutationObserver(bk).observe(document.body, { childList: true }); } catch (e) { }
     show(0, 0);
   }
+  /* ★v1.4 「○○ 들어가기 ›」 — 대표 20:14 「이야기방 입구에서 우리 이야기방으로 바로 들어갈 수가 없다」 · 상품 원장(lf/products.js)의 home 이 입구와 다르면 첫 화면 견본 아래에 큰 단추 하나 · o.enter 로 바꿀 수 있음 */
+  function enterBtn(el, o) {
+    function put() {
+      var P = window.LFProd, x = null; if (P && o.key) { P.all.forEach(function (z) { if (z.k === o.key) { x = z; } }); }
+      var href = (o.enter && o.enter.href) || (x && x.home && x.home !== x.entry ? x.home : ''); if (!href || el.querySelector('.ent')) { return; }
+      var a = document.createElement('a'); a.className = 'ent'; a.href = href; a.textContent = (o.enter && o.enter.label) || ((x ? x.n : '') + ' 들어가기') + ' ›';
+      if (!document.getElementById('lfiEntCss')) { var st = document.createElement('style'); st.id = 'lfiEntCss'; st.textContent = '.lfi a.ent{display:block;text-align:center;margin:12px 0 0;padding:15px 12px;border-radius:14px;background:#1E4A76;color:#fff;font-weight:800;font-size:17px;text-decoration:none;word-break:keep-all}'; document.head.appendChild(st); }
+      var s0 = el.querySelector('.pgs[data-pg="0"]') || el.querySelector('.lfi'), m = s0 && s0.querySelector('a.more');
+      if (m && m.parentNode) { m.parentNode.insertBefore(a, m.nextSibling); } else if (s0) { s0.appendChild(a); }
+    }
+    if (window.LFProd || (o.enter && o.enter.href)) { put(); return; }
+    var sc = document.createElement('script'); sc.src = 'https://www.loveflow.ai.kr/lf/products.js?v=5'; sc.onload = put; document.head.appendChild(sc);
+  }
   function mount(id, o) {
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
@@ -263,6 +277,7 @@
     el.innerHTML = PG ? pages(h, cut, o) : h + '</div>';
     car(el.querySelector('.sw'));
     if (PG) pgWire(el, o);
+    enterBtn(el, o);
     icons(el);
     peek(el, o);
     el.addEventListener('click', function (e) { if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; var a = e.target.closest && e.target.closest('a[href]'); if (!a || !el.contains(a) || a.getAttribute('href').charAt(0) === '#') return;
@@ -286,5 +301,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.3' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.4' };
 })();
