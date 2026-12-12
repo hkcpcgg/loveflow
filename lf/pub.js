@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/pub.js · v1 · 261113 · [572 보기는 서버에 묻지 않게] 우리 이야기 공개 목록 시트(사랑흐름 계정 · 링크가 있는 모든 사용자 읽기만)를 구글 시트 공개 읽기(gviz)로 받음 — 서버(3~5초) 대신 0.3초
+/* ★loveflow lf/pub.js · 261212 · 총괄이 uriyagi lf/pub.js v2(마당 견본 방 30% 섞기 · 대표 261210)를 글자 그대로 옮김 · 원본 하나 규칙(대표 11:07 · 11:35): 이 파일이 원본 · uriyagi 는 https://www.loveflow.ai.kr/lf/pub.js 를 부름 */
+/* ★ 현재 버전 ▶ lf/pub.js · v2 · 261210 · 마당 견본 방 30% 섞기(대표) · (v1 · 261113) · [572 보기는 서버에 묻지 않게] 우리 이야기 공개 목록 시트(사랑흐름 계정 · 링크가 있는 모든 사용자 읽기만)를 구글 시트 공개 읽기(gviz)로 받음 — 서버(3~5초) 대신 0.3초
  *  LFPub.get(열쇠, cb)      — 'plaza' · 'g:초대열쇠' · 'c:공동체번호' → 서버가 써 둔 그대로(없거나 늦으면 null → 부르는 쪽이 서버로)
  *  LFPub.plaza(p, cb)        — 서버 recPlaza 와 같은 꼴로(n · from · rnd · tier) · 섞기 규칙은 서버 recPlazaTier_ · recShuffle_ 를 그대로 옮김(①Code v63~)
  *  시트 번호는 서버 recPing 의 pub · 바뀌면 여기만 고침
@@ -51,7 +52,12 @@
       }
       return out;
     }
-    if (real.length >= 3) { return robin(real, 1, rnd).concat(robin(sm, 3, rnd + 's')); }
+    /* ★v2 · 261210 · 대표 「견본 방도 30% 정도 섞어 · 다양성 있게」: 열 칸마다 세 칸(3 · 6 · 9번째)은 견본 방 · 견본이 다 떨어지면 진짜 방만 · 진짜가 떨어지면 견본만 (전에는 진짜 방을 다 보인 뒤 맨 끝에 견본) */
+    if (real.length >= 3) {
+      var A = robin(real, 1, rnd), B = robin(sm, 3, rnd + 's'), out = [], i = 0, j = 0, slot = 0;
+      while (i < A.length || j < B.length) { var wantS = (slot % 10) === 2 || (slot % 10) === 5 || (slot % 10) === 8; if ((wantS && j < B.length) || i >= A.length) { out.push(B[j++]); } else { out.push(A[i++]); } slot++; }
+      return out;
+    }
     return robin(real.concat(sm), 1, rnd);
   }
   var TIERED = {};
@@ -64,7 +70,7 @@
       var page = all.slice(from, from + n);
       var res = { status: 'ok', items: page, total: all.length, more: from + n < all.length ? 1 : 0, next: from + page.length, pub: 1 };
       if (rnd) { res.rnd = rnd; } if (rnd && String(p.tier) === '1') { res.tier = 1; }
-      if (!from) { res.rooms = o.rooms; }
+      if (!from) { res.rooms = o.rooms; res.locks = o.locks || []; }   /* ★[우리이야기 v181] 닫힌 방 이름 */
       cb(JSON.parse(JSON.stringify(res)));
     });
   }
