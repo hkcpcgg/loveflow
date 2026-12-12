@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.3 · 2026-12-12 20:25 · 총괄 · 대표 20:14 사진(이야기방 입구) — 「‹ 사랑흐름으로 돌아가기」 알약이 위 「1 / 5」 줄을 가림 → 알약이 있으면 화면을 그만큼 내림 · 위 이름과 같은 제목(「이렇게 쓰여요」 두 번) 숨김
  * v1.2 · 2026-12-12 16:40 · 총괄 · 대표 16:36 「이대로 진행」 → 한 화면씩을 기본으로 켬(일곱 입구 · 각 방 고칠 것 없음 · 예전 꼴은 ?lfi=old)
  * v1.1 · 2026-12-12 16:10 · 총괄 · 대표 15:37 「짧은 건 한 화면에 둘 · 설득 순서는 그대로」 → 아홉 덩이를 여섯 화면으로: ① 이렇게 쓰여요 ② 이런 게 돼요 ③ 영상 · 보내는 법 ④ 알아 두기 ⑤ 준비물 + ○○ 만들기 ⑥ 함께 쓰면 좋아요 + 패키지
  * v1.0 · 2026-12-12 15:40 · 총괄 · 대표 15:19 「입구가 길고 어수선해 손님이 나감 · 한 화면에 하나씩」(상품-1212-18) · 같은 데이터를 화면 하나씩 넘기는 꼴(pages) 더함
@@ -207,6 +208,9 @@
     el.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(n + (dx < 0 ? 1 : -1), 1); }, { passive: true });
     function low() { var m = 0; [].forEach.call(document.body.querySelectorAll('*'), function (x) { if (x.closest('.lfi,.lfi-sh')) return; var cs = getComputedStyle(x); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return; var r = x.getBoundingClientRect(); if (r.height > 0 && r.height < innerHeight * .3 && r.width > innerWidth * .6 && Math.abs(r.bottom - innerHeight) < 4) m = Math.max(m, r.height); }); el.querySelector('.lfp').style.setProperty('--lfpb', m + 'px'); }   /* 아래 고정 띠 위에 「이전 · 다음」이 늘 보이게 */
     low(); setTimeout(low, 800); setTimeout(low, 2500); addEventListener('resize', low);
+    S.forEach(function (x) { [].forEach.call(x.querySelectorAll('h2'), function (h) { if (h.textContent.replace(/\s+/g, ' ').trim() === x.getAttribute('data-name')) { h.style.display = 'none'; } }); });   /* ★v1.3 위 「n / N · 이름」과 같은 제목이 또 나오던 것 숨김 */
+    var box = el.querySelector('.lfp'); function bk() { box.style.marginTop = document.getElementById('lfBk') ? '52px' : ''; }   /* ★v1.3 「‹ ○○로 돌아가기」 알약이 위 「n / N」 줄을 가리던 것 → 알약이 있을 때 그만큼 내림 */
+    bk(); try { new MutationObserver(bk).observe(document.body, { childList: true }); } catch (e) { }
     show(0, 0);
   }
   function mount(id, o) {
@@ -282,5 +286,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.2' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.3' };
 })();
