@@ -1,4 +1,5 @@
 <!-- ★ 현재 버전 ▶ gate.html · v53 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 번호 설명 · 「여권이 나왔어요」 · 확인 중 · 보내는 중 · 홈 화면 안내 「~요」. [무손] 그 밖 v52 전부. -->
+<!-- ★ 현재 버전 ▶ gate.html · v53 · 261212 · [운영-1212-11 · 대표 15:32 「게이트 청약철회 시안 지어」] 발권 신청하기 바로 위 [필수] 「사랑흐름 여권을 받아 여행을 열면 청약철회가 제한될 수 있어요. 확인했어요.」 체크 · 안 하면 발권 안 됨 · [무손] 그 밖 v52 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ gate.html · v52 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) gate.html · v51 · 261122 · [대표 261122 16:06 「소리 중저음 · 볼륨 중하」] 공용 소리 lf/fx.js ?v=1 → ?v=3(솔 바탕 중저음 · 크기 중하). [무손] 그 밖 전부. -->
 <!-- (이전) gate.html · v50 · 261121 · [883 · 이사회 110차 GPT 6-5] 방문 통계(GA4)에 주소 뒤 꼬리(?id=사랑흐름 여권번호 · ?no=주문번호 · paymentKey · ?t=선물 열쇠 · ?k= 등)가 함께 가던 것 — 주소는 앞부분(경로)만 보내게. gtag config. [무손] 그 밖 전부. -->
@@ -401,6 +402,11 @@ body{margin:0;background:#E7E1D6;font-family:'Noto Sans KR',-apple-system,BlinkM
           <input id="existingPp" class="code-input" placeholder="예: LF-AB12C" maxlength="12" autocomplete="off" style="text-transform:uppercase">
           <div class="item-note">전에 받으신 사랑흐름 여권번호가 있으면 적어 주세요. 새 번호 대신 그 번호에 이어서 담겨요.</div>
 
+          <!-- ★[v53] 운영-1212-11 · 청약철회 제한 확인(전자상거래법 17조 2항 5호 · 디지털 콘텐츠) -->
+          <label class="wd-chk" style="display:flex;gap:8px;align-items:flex-start;margin:0 0 14px;padding:12px;border:1px solid #E6E0D2;border-radius:12px;background:#FBF9F4;font-size:14px;line-height:1.55;text-align:left;cursor:pointer">
+            <input type="checkbox" id="wdChk" style="width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#1E4A76">
+            <span><b style="color:#B0412E">[필수]</b> 사랑흐름 여권을 받아 여행을 열면 청약철회가 제한될 수 있어요. 확인했어요.</span>
+          </label>
           <button class="enter-btn" id="btnIssue" onclick="issue()">발권 신청하기</button>
           <div class="msg" id="msg"></div>
         </div>
@@ -638,6 +644,7 @@ body{margin:0;background:#E7E1D6;font-family:'Noto Sans KR',-apple-system,BlinkM
     if(!okFmt){ setMsg('결제번호 형식이 맞지 않아요. 구입하신 곳과 번호를 다시 확인해 주세요.', true); return; }
     if(!/^[A-Za-z0-9\-]{4,30}$/.test(no)){ setMsg('결제번호를 다시 확인해 주세요. (구입하신 곳 주문내역 참고)', true); return; }
     if(!who.ok){ setMsg(who.msg, true); try{ LFIdent.focus(who.field); }catch(e){} return; }
+    var wd=document.getElementById('wdChk'); if(wd && !wd.checked){ setMsg('청약철회 안내를 확인하고 체크해 주세요.', true); try{ wd.focus(); }catch(e){} return; }   /* ★[v53] */
     if(exPp && !/^LF[ML]?-[A-Z0-9]{4,8}$/.test(exPp)){ setMsg('사랑흐름 여권번호를 다시 확인해 주세요. (예: LF-AB12C)', true); return; }
     var phone4 = who.phone4;
 
@@ -812,7 +819,7 @@ body{margin:0;background:#E7E1D6;font-family:'Noto Sans KR',-apple-system,BlinkM
   /* ★[v33] 성명·연락처 칸을 그립니다 — 뒷번호 칸에서 Enter 면 발급 */
   try{ LFIdent.mount('lfIdent', { labelClass:'field-label', inputClass:'code-input', selectClass:'sel', consent:true, checked:/[?&]agree=1(&|$)/.test(location.search), onEnter:issue }); }catch(e){}
   /* 동의 상자는 맨 끝(발급 버튼 바로 위)으로 — 성명 · 연락처 · 가진 번호 · 동의 · 버튼 차례 */
-  try{ var _ag=document.querySelector('#lfIdent .lfi-agree'), _bt=document.getElementById('btnIssue'); if(_ag&&_bt){ _ag.style.margin='4px 0 14px'; _ag.style.textAlign='left'; _bt.parentNode.insertBefore(_ag,_bt); } }catch(e){}
+  try{ var _ag=document.querySelector('#lfIdent .lfi-agree'), _bt=document.getElementById('btnIssue'); if(_ag&&_bt){ _ag.style.margin='4px 0 14px'; _ag.style.textAlign='left'; _bt.parentNode.insertBefore(_ag,_bt); var _wd=document.querySelector('label.wd-chk'); if(_wd){ _bt.parentNode.insertBefore(_wd,_bt); } } }catch(e){}
   </script>
 <script>
 function lfMenuOpen(){document.getElementById("lfMenu").classList.add("open");document.getElementById("lfBackdrop").classList.add("open");}
