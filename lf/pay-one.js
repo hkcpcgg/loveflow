@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.1 · 261212 · [대표 12:01] 결제 상자 아래 「단체 · 법인 계좌 · 세금계산서 … 신청 상담」 · 계좌이체 안내의 「현금영수증 · 법인 계좌」 말 걷음 → 맨 아래 작은 「기타 문의 ›」(카카오 /chat) 하나 · 계좌이체 안내는 「결제 창에서 내 은행 계좌를 골라 바로 결제돼요」 한 줄 · [무손] 그 밖 v6 전부
+   현재 버전 ▶ lf/pay-one.js · v6.2 · 261212 · [대표 12:20 「빨강은 경계 · 부정의 색 · 결제를 빨강으로 유도하는 곳은 없음」 · 12:24 「A로 OK」] 결제 단추 빨강 #C8202F › 표준 남색 #1E4A76(깜빡임도 남색) · 고른 결제 방법 칸은 남색 테두리 · 옅은 바탕(누를 곳은 결제 단추 하나만 진하게) · [무손] 그 밖 v6.1 전부
+   (이전) lf/pay-one.js · v6.1 · 261212 · [대표 12:01] 결제 상자 아래 「단체 · 법인 계좌 · 세금계산서 … 신청 상담」 · 계좌이체 안내의 「현금영수증 · 법인 계좌」 말 걷음 → 맨 아래 작은 「기타 문의 ›」(카카오 /chat) 하나 · 계좌이체 안내는 「결제 창에서 내 은행 계좌를 골라 바로 결제돼요」 한 줄 · [무손] 그 밖 v6 전부
    (이전) lf/pay-one.js · v6 · 261212 · [총괄-1212-02 ① · 대표 OK 11:35] 결제 방법 「💳 카드 결제」 · 「🏦 계좌이체」 두 단추(모든 결제 상자 · 카드 · 전단지 · 놀이 · 본부) · 계좌이체 = 토스 결제 창 안 바로 승인(method TRANSFER · 현금영수증 소득공제 기본 · 상점 계약 있음) · 사람이 입금 확인하는 무통장(이름 · 휴대폰 입금 신청)은 손님 화면에서 내림(이미 신청한 카드는 그 안내 그대로 · 남은 것만 마무리) · 단체 · 법인 계좌 · 세금계산서는 「○○ 신청 상담 ›」(카카오 /chat · 새 창) · 법인 계좌는 토스 계좌이체 안 됨 한 줄 · 고른 단추 색 #1E4A76 › 남색 #1E4A76 · 서버(결제 서버 · 마음 카드 서버)는 그대로(승인이면 결제 수단과 상관없이 「유료」) · [무손] 그 밖 v5.2 전부
    (이전) lf/pay-one.js · v5.2 · 261205 · [운영 관리 575번] 단추 위 동의 문장 「주문 내용과 이용약관 · 환불정책 · 개인정보처리방침을 확인했고, 결제에 동의합니다」 + 세 링크 같은 자리. [무손] 그 밖 v5.1 전부.
    (이전) lf/pay-one.js · v5.1 · 261204 · [상품 공사 · 대표 17:59 「카드 결제를 계속 눌렀는데 아래 확인이 또 있었다 · 헛손질」] 확인 상자(confirm · card): 「결제 방법을 골라 주세요」 · 동의 체크 + 구매하기 두 번 → 「동의하고 카드로 결제하기 · 값」 한 번 · 이미 고른 방법을 또 누르면 다음 할 일로 데려가고 깜빡임. [무손] 그 밖 v5 전부.
@@ -101,10 +102,10 @@
     + '.lfpo-lv .row{display:flex;gap:8px}.lfpo-lv .row button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}'
     + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1E4A76;color:#fff}'
     + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}'
-    + '.lfpo .pwq{margin:12px 0 0;font-weight:800;font-size:14.5px;color:#1D2433}.lfpo .agt{margin:8px 0 0}.lfpo .wcard .go{background:#C8202F!important;color:#fff!important}@keyframes lfpoB{0%,100%{box-shadow:0 0 0 0 rgba(200,32,47,0)}50%{box-shadow:0 0 0 6px rgba(200,32,47,.35)}}.lfpo-blink{animation:lfpoB .5s ease 3}'
+    + '.lfpo .pwq{margin:12px 0 0;font-weight:800;font-size:14.5px;color:#1D2433}.lfpo .agt{margin:8px 0 0}.lfpo .wcard .go{background:#1E4A76!important;color:#fff!important}@keyframes lfpoB{0%,100%{box-shadow:0 0 0 0 rgba(30,74,118,0)}50%{box-shadow:0 0 0 6px rgba(30,74,118,.35)}}.lfpo-blink{animation:lfpoB .5s ease 3}'
     + '.lfpo .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}'
     + '.lfpo .pw button{min-height:52px;border:1.5px solid #D8D2C6;background:#fff;border-radius:14px;font:inherit;font-weight:800;font-size:15.5px;color:#1D2433;cursor:pointer}'
-    + '.lfpo .pw button.on{border-color:#1E4A76;background:#1E4A76;color:#fff}'
+    + '.lfpo .pw button.on{border:2px solid #1E4A76;background:#EEF2F8;color:#1E4A76}'
     + '.lfpo .acct{background:#F6F2EA;border:1px solid #E4DCCB;border-radius:14px;padding:12px 14px;margin:8px 0 10px}'
     + '.lfpo .acct .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.9}.lfpo .acct .r span{color:#667085}.lfpo .acct .r b{font-size:15.5px;text-align:right}'
     + '.lfpo .acct .no{font-size:18px;letter-spacing:.3px}'
