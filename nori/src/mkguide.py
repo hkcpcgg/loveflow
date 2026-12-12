@@ -67,9 +67,12 @@ footer{text-align:center;color:#888;font-size:13px;padding:10px 0 30px}
 </main>
 <div data-lf-svc="nori"></div>
 <div id="lfFoot"></div>
-<script src="/lf/svc-strip.js" defer></script><script src="/lf-foot.js?v=15" defer></script><script src="/lf/frame.js?v=39"></script>
+<script src="/lf/svc-strip.js" defer></script><script src="/lf-foot.js?v=15" defer></script><script src="/lf/frame.js?v=47"></script>
 <script>{var c=(location.search.match(/[?&]c=(\\d{3,4})/)||[])[1];if(c){document.querySelectorAll('a[href="../"]').forEach(function(a){a.href='../?c='+c;});}
 var T=document.querySelectorAll('.tabs a');function on(){var h=location.hash==='#o'?'#o':'#c';T.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h);});}addEventListener('hashchange',on);on();}</script>
 </body></html>'''
+# 261212 손님 길 표준 v1.1 단추 규칙 둘째: 「카카오톡 상담」 말 옆에 단추
+_k='「문의하기」를 누르면 카카오톡 상담으로 이어져요.'
+html=html.replace(_k,_k+'<a href="https://pf.kakao.com/_ExndxfX/chat" style="display:block;margin:10px 0 2px;padding:13px;border-radius:14px;background:#FEE500;color:#191919;font-weight:800;text-align:center;text-decoration:none">카카오톡으로 문의하기 ›</a>',1)
 open(DEST + 'index.html', 'w', encoding='utf-8').write(html)
 print('guide ok', DEST, len(html))

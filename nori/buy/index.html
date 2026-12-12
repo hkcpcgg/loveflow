@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>그때 그 놀이 · 구매하기</title>
-<!-- ★ 현재 버전 ▶ nori/buy/index.html · v1.2 · 261203 · 아래 ⌂ = /nori/(총괄 462번) · frame.js v40 · 이전 v1.1 · 261201 · 대표 20:04 「준비 중은 구매하기 옆 한 줄 · 쓸데없는 말 없앰」 · (이전 v1) · 그때 그 놀이 구매 창 · 대표 지시 19:36 「값은 보여 주지 말고 구매하기 단추만 · 준비 중이라고 달아 놓고 금액 확정되면 풀면 됨」 · 판매 스위치: 사랑흐름 공통 결제 부품 lf/pay-one.js 의 LFPayOne.price('nori') 가 0 이면 「준비 중」 · 값이 들어오면(결제 서버 NORI_PRICE · 상품 공사 몫) 결제 잇기만 더함 · 글은 GPT 이사 회신(2차 · 최종안 v3.0)과 대표 말씀 「준비 중」 그대로 -->
+<!-- ★ 현재 버전 ▶ nori/buy/index.html · v1.3 · 261212 · 총괄 손님 길 표준 v1.1 · 「구매하기 · 준비 중」 막다른 단추를 「그때 그 놀이 신청 상담 ›」(카카오)으로 · 값이 정해지면 구매하기 · frame.js v47(돌아가는 길) · 이전 v1.2 · 261203 · 아래 ⌂ = /nori/(총괄 462번) · frame.js v40 · 이전 v1.1 · 261201 · 대표 20:04 「준비 중은 구매하기 옆 한 줄 · 쓸데없는 말 없앰」 · (이전 v1) · 그때 그 놀이 구매 창 · 대표 지시 19:36 「값은 보여 주지 말고 구매하기 단추만 · 준비 중이라고 달아 놓고 금액 확정되면 풀면 됨」 · 판매 스위치: 사랑흐름 공통 결제 부품 lf/pay-one.js 의 LFPayOne.price('nori') 가 0 이면 「준비 중」 · 값이 들어오면(결제 서버 NORI_PRICE · 상품 공사 몫) 결제 잇기만 더함 · 글은 GPT 이사 회신(2차 · 최종안 v3.0)과 대표 말씀 「준비 중」 그대로 -->
 <link rel="stylesheet" href="/lf/look.css?v=1">
 <style>
 :root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--paper:#F7F2E8;--ink:#1F2933;--sub:#4A525C;--line:#E7E0D3}
@@ -40,7 +40,9 @@ h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 10px}
   <label><input type="radio" name="k" value="mine" checked> 우리 사업장 이용권</label>
   <label><input type="radio" name="k" value="gift"> 이용권 선물</label>
  </div>
- <button type="button" class="lf-btn buy" id="buy">구매하기<span class="tag" id="st">준비 중</span></button>
+ <a class="lf-btn buy" id="ask" href="https://pf.kakao.com/_ExndxfX/chat" style="display:block;text-align:center;text-decoration:none">그때 그 놀이 신청 상담 ›</a>
+ <p class="ds" id="askn" style="margin:8px 0 0;font-size:13.5px">값을 정하는 중이에요. 누르면 카카오톡 상담으로 이어지고, 휴대폰 「뒤로」를 누르면 이 자리로 돌아와요.</p>
+ <button type="button" class="lf-btn buy" id="buy" hidden>구매하기</button>
  <a class="lf-btn-o back" href="/nori/">놀이 체험하기</a>
 </div>
 <div data-lf-svc="nori"></div>
@@ -50,7 +52,8 @@ h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 10px}
 (function(){
   /* 판매 스위치: 결제 서버가 nori 값을 주면(0 보다 크면) 열림 · 지금은 「준비 중」 */
   var OPEN = false;
-  try{ if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('nori', function(n){ OPEN = n > 0; if (OPEN) { document.getElementById('st').style.display = 'none'; } }); } }catch(e){}
+  /* 261212 손님 길 표준 v1.1 단추 규칙 셋째: 「준비 중」 막다른 단추 대신 「신청 상담 ›」(카카오) · 값이 정해지면 구매하기가 대신 나옴 */
+  try{ if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('nori', function(n){ OPEN = n > 0; if (OPEN) { document.getElementById('buy').hidden = false; document.getElementById('ask').style.display = 'none'; document.getElementById('askn').style.display = 'none'; } }); } }catch(e){}
   document.getElementById('buy').onclick = function(){
     if (!OPEN) { return; }   /* 준비 중 */
     /* 값이 정해지면 여기에 결제 잇기(LFPayOne · kind:'nori')를 더함 */
@@ -60,6 +63,6 @@ h1{color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 10px}
 <script src="/lf/svc-strip.js" defer></script>
 <script src="/lf-foot.js?v=16" defer></script>
 <script>window.LF_WAY={home:function(){location.href='/nori/';return true}};</script>
-<script src="/lf/frame.js?v=40"></script>
+<script src="/lf/frame.js?v=47"></script>
 </body>
 </html>

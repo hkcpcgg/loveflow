@@ -161,8 +161,11 @@ html='''<!DOCTYPE html>
 (function(){ var r=document.querySelector('.top .topr'); if(r){ NA.sndBtn(r); }
   [].forEach.call(document.querySelectorAll('.own [data-own]'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var k=b.getAttribute('data-own');
     if(k==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 단추)에서 「홈 화면에 추가」를 눌러 주세요'); } return; }
-    var m=document.querySelector('.menu [data-m='+k+']'); if(m){ m.click(); } }); }); })();
+    var m=document.querySelector('.menu [data-m='+k+']'); if(m){ m.click(); } }); });
+  /* 261212 손님 길 표준 v1 자리 8 「수정 · 관리」: /nori/#admin 으로 오면 관리자 창(번호 넣는 곳)을 바로 엶 */
+  if(location.hash==='#admin') setTimeout(function(){ var b=document.querySelector('.own [data-own=admin]'); if(b) b.click(); },700); })();
 </script>
+<script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </body>
