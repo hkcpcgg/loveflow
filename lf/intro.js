@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.2 · 2026-12-12 16:40 · 총괄 · 대표 16:36 「이대로 진행」 → 한 화면씩을 기본으로 켬(일곱 입구 · 각 방 고칠 것 없음 · 예전 꼴은 ?lfi=old)
  * v1.1 · 2026-12-12 16:10 · 총괄 · 대표 15:37 「짧은 건 한 화면에 둘 · 설득 순서는 그대로」 → 아홉 덩이를 여섯 화면으로: ① 이렇게 쓰여요 ② 이런 게 돼요 ③ 영상 · 보내는 법 ④ 알아 두기 ⑤ 준비물 + ○○ 만들기 ⑥ 함께 쓰면 좋아요 + 패키지
  * v1.0 · 2026-12-12 15:40 · 총괄 · 대표 15:19 「입구가 길고 어수선해 손님이 나감 · 한 화면에 하나씩」(상품-1212-18) · 같은 데이터를 화면 하나씩 넘기는 꼴(pages) 더함
  *   꼴 = 마음 카드 만들기 make-wiz(위 「2 / 6 · 이름」 + 막대 · 아래 「‹ 이전」 · 「다음 ›」) · 옆으로 밀어도 넘어감 · 위 「바로 ○○ 만들기 ›」 · 첫 화면에 「이미 만드신 분 · 내 ○○ 보기 ›」
@@ -162,7 +163,7 @@
   var LFB = /^(www\.)?loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';
   /* ★v1.0 한 화면에 하나씩(대표 261212 15:19 「길고 어수선해 손님이 나감」) — 데이터는 그대로 · 같은 덩이를 화면 하나씩 · 꼴 = 마음 카드 만들기(card/make-wiz.js) 위 「2 / 6 · 이름」 + 막대 · 아래 「‹ 이전」 · 「다음 ›」 · 옆으로 밀어도 넘어감 */
   function pgOn(o) { var q = location.search; if (/[?&]lfi=old/.test(q)) return false; if (/[?&]lfi=pg/.test(q)) return true; return o.pages === true || window.LFI_PAGES === true || DEF_PG; }
-  var DEF_PG = false;   /* 대표 OK 뒤 true 로 바꾸면 일곱 입구가 한꺼번에 바뀜 */
+  var DEF_PG = true;   /* ★v1.2 대표 16:36 OK — 일곱 입구 모두 한 화면씩(예전 꼴은 ?lfi=old) */
   function pages(h, cut, o) {
     var seg = {}, at = '<div class="lfi">'.length;
     cut.forEach(function (c) { seg[c[0]] = h.slice(at, c[1]); at = c[1]; });
@@ -281,5 +282,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.1' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.2' };
 })();
