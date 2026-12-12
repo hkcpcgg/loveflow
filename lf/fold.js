@@ -1,5 +1,5 @@
-/* ★loveflow lf/fold.js · 261203 16:05 · 총괄이 uriyagi lf/fold.js v0.1(e5fe650 · 우리 이야기 지음 · 대표님 「올려」 15:48 · 「올릴 건 올리세요」 15:57)을 글자 하나 바꾸지 않고 옮김 · 공통 부품 대장 P23(fold) · P26(peek) · 맡은 방 우리 이야기 · 고칠 때는 우리 이야기가 이 파일을 고치고 총괄에 한 줄 · 모든 상품은 https://www.loveflow.ai.kr/lf/fold.js 를 부름(두 벌 막음) */
-/* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.1 · 261203
+/* ★loveflow lf/fold.js · 261212 11:40 · 총괄이 uriyagi lf/fold.js v0.3(우리 이야기 · 펼치면 그 칸이 화면 안으로 · 하나씩 펼침)을 글자 그대로 옮김 · 지금까지 loveflow 는 v0.1 에 멈춰 두 사이트가 달랐음(대표 11:07 「어디는 옛판 · 어디는 새판」) · 원본 하나 규칙: 앞으로 이 파일이 원본 · uriyagi 는 https://www.loveflow.ai.kr/lf/fold.js 를 부름 */
+/* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.3 · 261212 (펼치면 그 칸이 화면 안으로 부드럽게 · 손님 길 표준 v1 단추 규칙 1 · 총괄 지침 3-1 ④) · v0.2 · 261210 (하나씩 펼침 · 펼치면 재생) · v0.1 · 261203
  * 받는 분 화면 「대표 창 하나 + 나머지는 누르면 펼침」 (대표님 12월 3일 13시 46분 · 소통 대장 510 · 512번)
  *   명함 · 모바일 홈 · 받는 카드 · 놀이 · 전단지 어디서나 같은 꼴로 쓰게 지음 · 각 방은 표시만 붙임(부품 안은 고치지 않음)
  *
@@ -24,7 +24,7 @@
       + '.lff>button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:14px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
       + '.lff>button b{flex:1;font-size:15.5px}.lff>button small{display:block;font-weight:400;font-size:12.5px;opacity:.75;margin-top:2px}'
       + '.lff>button i{font-style:normal;font-size:12.5px;font-weight:700;opacity:.8;white-space:nowrap}'
-      + '.lff>div{display:none;padding:0 0 12px}.lff.on>div{display:block}'
+      + '.lff{scroll-margin-top:70px}.lff>div{display:none;padding:0 0 12px}.lff.on>div{display:block}'
       + '.lff>div>.sec:first-child,.lff>div>*:first-child{margin-top:0}';
     document.head.appendChild(s);
   }
@@ -32,6 +32,9 @@
     [].forEach.call(box.querySelectorAll('[data-src]'), function (e) { e.setAttribute('src', e.getAttribute('data-src')); e.removeAttribute('data-src'); });
     try { window.dispatchEvent(new Event('resize')); } catch (x) {}
   }
+  /* v0.2 · 261210 · 대표 「하나씩 펼치고 닫고」: body 에 data-fold-one 이 있으면 하나를 펼칠 때 나머지는 닫힘 · data-fold-play 칸은 펼치는 순간 영상 재생 · 닫히면 영상 멈춤 */
+  function stop(box) { [].forEach.call(box.querySelectorAll('video'), function (v) { try { v.pause(); } catch (x) {} }); }
+  function shut(o) { o.classList.remove('on'); var bb = o.firstChild; bb.setAttribute('aria-expanded', 'false'); bb.lastChild.textContent = '펼치기 ▾'; stop(o); }
   function fold(el) {
     if (el.getAttribute('data-fold-done')) return;
     el.setAttribute('data-fold-done', '1');
@@ -40,10 +43,13 @@
     w.innerHTML = '<button type="button" aria-expanded="' + (open ? 'true' : 'false') + '"><b>' + esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</b><i>' + (open ? '접기 ▴' : '펼치기 ▾') + '</i></button><div></div>';
     el.parentNode.insertBefore(w, el); w.lastChild.appendChild(el);
     var b = w.firstChild;
-    b.onclick = function () { var on = !w.classList.contains('on'); w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = on ? '접기 ▴' : '펼치기 ▾'; if (on) wake(w); };
+    b.onclick = function () { var on = !w.classList.contains('on');
+      if (on && document.body.hasAttribute('data-fold-one')) { [].forEach.call(document.querySelectorAll('.lff.on'), function (o) { if (o !== w) shut(o); }); }
+      w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = on ? '접기 ▴' : '펼치기 ▾';
+      if (on) { wake(w); setTimeout(function () { var r = w.getBoundingClientRect(), H = window.innerHeight || 700; if (r.top < 60 || r.bottom > H) { try { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { w.scrollIntoView(); } } }, 60); if (el.hasAttribute('data-fold-play')) { var p = w.querySelector('.play'); if (p) { try { p.click(); } catch (x) {} } } } else { stop(w); } };
     if (open) wake(w);
   }
   function run() { css(); [].forEach.call(document.querySelectorAll('[data-fold]'), fold); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  window.LFFold = { run: run, ver: '0.1' };
+  window.LFFold = { run: run, ver: '0.3' };
 })();
