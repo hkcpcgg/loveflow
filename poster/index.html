@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/index.html · v3 · 261212 · [상품 공사 · 손님 길 표준 v1] 번호 없이 열면 만들기가 아니라 상품 입구(/poster/home.html)로 · [무손] 그 밖 v2 전부 -->
+<!-- ★ 현재 버전 ▶ poster/index.html · v3.1 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤] 「내 명함」이 이어진 전단지는 열 때 명함의 전화번호로 전화하기 · 문자 보내기(우리 이야기 서버 recCardGet) · 못 읽으면 만들 때 번호 · [무손] 그 밖 v3 전부 -->
+<!-- (이전) poster/index.html · v3 · 261212 · [상품 공사 · 손님 길 표준 v1] 번호 없이 열면 만들기가 아니라 상품 입구(/poster/home.html)로 · [무손] 그 밖 v2 전부 -->
 <!-- (이전) poster/index.html · v2 · 261125 · [대표 261124 22:49 「홈 단추는 그 행위를 하던 홈으로」] 홈(⌂)은 사랑흐름 메인이 아니라 포스터 만들기로. -->
 <html lang="ko">
 <head>
@@ -80,6 +81,14 @@ function state(code){
   x.innerHTML='<b>'+m[0]+'</b>'+m[1]+'<div style="margin-top:22px"><a class="btn sub" href="/poster/make.html">전단지 만들기</a></div>';
 }
 
+function bizLive(p){   /* v3.1 총괄-1212-21 ⑤ — 전단지에 이은 명함(내 명함)이 있으면 열 때 명함의 전화번호로 전화하기 · 문자 보내기(명함 한 곳에서 수정 › 이미 나눈 전단지도 바뀜) · 못 읽으면 만들 때 번호 */
+  var m=/uriyagi\.kr\/card\/(C-\d{4,6})/i.exec(String(p.bcard||'')); if(!m){ return; }
+  function put(t){ if(!t){ return; } Array.prototype.forEach.call(document.querySelectorAll('#acts a[href^="tel:"],#acts a[href^="sms:"]'),function(x){ x.setAttribute('href',(/^tel:/.test(x.getAttribute('href'))?'tel:':'sms:')+t); }); }
+  if(window.__bzTel!==undefined){ put(window.__bzTel); return; }
+  var n='lfpbz'+Date.now(),sc=document.createElement('script'),tm=setTimeout(function(){ window[n]=function(){}; },12000);
+  window[n]=function(d){ clearTimeout(tm); try{ delete window[n]; }catch(x){} sc.remove(); var t=d&&d.status==='ok'?String(d.st||d.tel||'').replace(/[^0-9+\-]/g,''):''; window.__bzTel=t.length>=8?t:''; put(window.__bzTel); };
+  sc.src='https://script.google.com/macros/s/AKfycbyxGWMrhY9Ffihk56ve-8s_S87fdkg_WEMpJO7q3FZRkdlBZWwkWo8m2Gs-fBbrhoVMOg/exec?action=recCardGet&no='+encodeURIComponent(m[1].toUpperCase())+'&callback='+n; document.head.appendChild(sc);
+}
 function paint(){
   var p=DATA.poster, mine=!!DATA.mine;
   $('posterBox').innerHTML=L.render(p,{photo:PHOTO,qr:L.qr(URL0,3)});
@@ -95,6 +104,7 @@ function paint(){
   for(var i=0;i<two.length;i+=2){ a+='<div class="row2">'+two[i]+(two[i+1]||'')+'</div>'; }
   a+='<div class="row2"><button class="btn sub" type="button" onclick="shareIt()">공유하기</button><button class="btn sub" type="button" onclick="copyLink()">링크 복사</button></div>';
   $('acts').innerHTML=a;
+  bizLive(p);   /* v3.1 열 때 읽기 — 명함이 원천 */
   var l='';
   if(p.home){ l+='<button class="go" type="button" onclick="goOut(\'home\')"><span>홈페이지 보기<small>'+e(hostOf(p.home))+'</small></span><span class="ar">›</span></button>'; }
   l+='<a class="go" href="/poster/make.html"><span>전단지 만들기<small>가입 없이 5분이면 만들어요</small></span><span class="ar">›</span></a>';
