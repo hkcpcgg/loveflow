@@ -253,12 +253,12 @@ var RP={key:'rp',name:'가위바위보',goal:3,
 
 /* ───────── 2. 묵찌빠 — 1 공격 정하기 → 2 묵찌빠 ───────── */
 var MJ={key:'mj',name:'묵찌빠',goal:2,
-  rule:['<b>1단계 공격 정하기</b> — 먼저 가위바위보를 해요. 이긴 사람이 <b>공격</b>해요.','<b>2단계 묵찌빠</b> — 공격하는 사람이 가만히 있다가 <b>갑자기</b> 「묵!」 「찌!」 「빠!」 중 하나를 외치며 내요. 상대는 그 기합에 끌려가지 않게 다른 걸 내야 해요. 묵 = 주먹, 찌 = 가위, 빠 = 보.','둘이 <b>같은 걸 내면 공격한 사람이 한 판</b>을 이겨요. 다르면 그 판을 이긴 쪽이 공격을 이어 가요.','<b>두 판 먼저 이기는 사람</b>이 이겨요.'],
+  rule:['<b>1단계 공격 정하기</b> — 먼저 가위바위보를 해요. 이긴 사람이 <b>공격</b>해요.','<b>2단계 묵찌빠</b> — 공격하는 사람이 가만히 있다가 <b>갑자기</b> 「묵!」 「찌!」 「빠!」 중 하나를 외치며 내요. 상대는 그 기합에 끌려가지 않게 다른 걸 내야 해요. 묵 = 주먹, 찌 = 가위, 빠 = 보.','둘이 <b>같은 걸 내면 공격한 사람이 점수</b>를 얻어요. 다르면 그 판을 이긴 쪽이 공격을 이어 가요.','<b>두 판 먼저 이기는 사람</b>이 이겨요.'],
   mid:function(){ return '2판 먼저 이기면 이김'; },
   start:function(){ HIST=[]; this.att=null; this.turn(); },
   steps:function(){ return '<div class="steps"><span'+(this.att==null?' class="on"':'')+'>1 공격 정하기</span><span'+(this.att!=null?' class="on"':'')+'>2 묵찌빠</span></div>'; },
   turn:function(){ var self=this; S.busy=false; S.who=0;
-    var t,c; if(this.att==null){ t='가위바위보로 공격할 사람을 정해요'; c='n'; } else if(this.att===0){ t=(two()?esc(nm(0))+' 공격':'내가 공격')+' · 같은 걸 내게 하면 한 판'; c='a'; } else { t=esc(nm(1))+' 공격 · 다른 걸 내야 살아요'; c='b'; }
+    var t,c; if(this.att==null){ t='가위바위보로 공격할 사람을 정해요'; c='n'; } else if(this.att===0){ t=(two()?esc(nm(0))+' 공격':'내가 공격')+' · 같은 걸 내게 하면 내 점수'; c='a'; } else { t=esc(nm(1))+' 공격 · 다른 걸 내야 살아요'; c='b'; }
     duel(t,c); $('board').insertAdjacentHTML('afterbegin',this.steps()); vs();
     S.micRe=this.att==null?MIC_RPS:MIC_MJ;
     if(this.att==null){ pickBoth('가위 · 바위 · 보',['scissors','rock','paper'],NM,null,function(a,b){ self.go(a,b==null?cpuPick():b); }); }
@@ -267,7 +267,7 @@ var MJ={key:'mj',name:'묵찌빠',goal:2,
   go:async function(a,b){ HIST.push(a); var mj=this.att!=null; if(mj){ await shout(a,b,this.att); } else { await chant(a,b,['가위','바위','보!']); }
     if(!mj){ if(a===b){ word('비겼다! 다시','draw'); await wait(800); return this.turn(); }
       this.att=beats(a,b)?0:1; word(this.att===0?(two()?esc(nm(0))+' 공격!':'내가 공격!'):esc(nm(1))+' 공격!', this.att===0?'win':'lose'); SND.stone(.6); await wait(1000); return this.turn(); }
-    if(a===b){ var w=this.att; S.sc[w]++; bump(w); vs(); word(w===0?'묵찌빠! 한 판':'잡혔다! 한 판 내줌', w===0?'win':'lose'); SND[w===0?'ding':'thud'](.7);
+    if(a===b){ var w=this.att; S.sc[w]++; bump(w); vs(); word(w===0?'묵찌빠! 내 점수':'잡혔다! 점수 내줌', w===0?'win':'lose'); SND[w===0?'ding':'thud'](.7);
       await wait(1200); this.att=null; if(S.sc[w]>=this.goal){ return finish(w===0,S.sc[0]+' 대 '+S.sc[1]); } return this.turn(); }
     var nw=beats(a,b)?0:1; word(nw!==this.att?'공격 뺏음!':'계속 공격!', nw===0?'win':'lose'); SND.clack(.6); this.att=nw; await wait(1000); this.turn(); }};
 

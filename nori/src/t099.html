@@ -194,7 +194,7 @@ function step(dt){ G.t+=dt; const b=G.ball;
   if(b.side===0&&!G.myMiss&&inZone(0)&&b.bounces===1&&(b.vy<.5||b.y<.35)){ G.opPick=null; myKick(); }
   if(b.side===0&&G.myMiss&&inZone(0)&&b.bounces===1&&b.vy<0&&G.p[0].kick===0){ G.p[0].kick=1; sKick(false); fx('헛발!','#C0392B'); }
   const bt=$('jkinfo'); if(bt) bt.textContent=(two()&&canPick1())?'친구 차례 · 위쪽 사람이 아래 땅에 떨어질 자리를 찍어요':canPick()?(G.choice?(isIn(G.choice.x,G.choice.z,1)?'찍은 ✕ 자리에 떨어져요':'✕ 가 줄 밖이에요!'):'다복 땅에 떨어질 자리를 찍으세요'):(G.myPick?'찍은 곳으로 날아가요':'다복이 받는 중…'); bt.classList.toggle('go',canPick()&&G.choice==null); if(bt) bt.textContent=bt.textContent.replace(/다복/g,OPN()); }
-function end(){ G.st='end'; { const bt=$('jkinfo'); if(bt) bt.textContent='한 판 끝!'; } const a=G.sc[0], c=G.sc[1], det='나 '+a+'점 · '+OPN()+' '+c+'점'; SAY(a>c?'이겼다! '+a+' : '+c:OPN()+' 이겼다 · '+a+' : '+c); setTimeout(function(){ if(G&&G.gen===S.gen) finish(a>c,a,c,det); },900); }
+function end(){ G.st='end'; { const bt=$('jkinfo'); if(bt) bt.textContent='겨루기 끝!'; } const a=G.sc[0], c=G.sc[1], det='나 '+a+'점 · '+OPN()+' '+c+'점'; SAY(a>c?'이겼다! '+a+' : '+c:OPN()+' 이겼다 · '+a+' : '+c); setTimeout(function(){ if(G&&G.gen===S.gen) finish(a>c,a,c,det); },900); }
 
 /* 그림 */
 function rr(x,y,w,h,r){ X.beginPath(); if(X.roundRect) X.roundRect(x,y,w,h,r); else X.rect(x,y,w,h); }

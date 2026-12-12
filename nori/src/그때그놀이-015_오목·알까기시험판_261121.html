@@ -284,7 +284,7 @@ window.noriNav=function(o){
     if(o.onHelp){ o.onHelp(); return; }
     var c=[document.getElementById('helpBtn')].concat([].slice.call(document.querySelectorAll('.hb'))).filter(Boolean);
     for(var i=0;i<c.length;i++){ var p=c[i].closest('.pane,[role=tabpanel]'); if(!p||p.offsetParent!==null){ c[i].click(); return; } }
-    var t=RULE[o.here&&o.here()]||'사장님 또는 친구와 번갈아 한 판씩 겨뤄요. 이기면 선물, 져도 참가 선물이 있어요.';
+    var t=RULE[o.here&&o.here()]||'운영하는 분 또는 친구와 번갈아 겨뤄요. 이기면 선물, 져도 참가 선물이 있어요.';
     rs.innerHTML='<div><h3>놀이 방법</h3><p>'+t+'</p><button type="button">알겠어요</button></div>'; rs.classList.add('on'); }
   rs.addEventListener('click',function(e){ if(e.target===rs||e.target.tagName==='BUTTON'){ rs.classList.remove('on'); } });
   bar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var a=b.getAttribute('data-a');
@@ -360,7 +360,7 @@ window.noriNav=function(o){
     x.fillStyle=CS; x.font='700 30px '+F; x.textAlign='right'; x.fillText(when(r.t),W-84,116); x.textAlign='left'; x.font='800 32px '+F; x.fillText(r.gname||'',84,166);
     var PX=84,PY=196,PW=W-168,PH=720; x.save(); rr(x,CP,PX,PY,PW,PH,28); x.clip();
     if(photo){ var iw=photo.naturalWidth, ih=photo.naturalHeight, s2=Math.max(PW/iw,PH/ih), dw=iw*s2, dh=ih*s2; x.drawImage(photo,PX+(PW-dw)/2,PY+(PH-dh)/2,dw,dh); }
-    else { x.fillStyle='#A8996F'; x.font='800 40px '+F; x.textAlign='center'; x.fillText('그때 그 놀이 한 판',W/2,PY+PH/2); }
+    else { x.fillStyle='#A8996F'; x.font='800 40px '+F; x.textAlign='center'; x.fillText('그때 그 놀이 겨루기',W/2,PY+PH/2); }
     x.restore(); x.textAlign='center';
     var y=PY+PH+130;
     if(r.sc&&r.sc[1]!=null){ x.font='900 128px '+F; x.fillStyle=CB; x.fillText(String(r.sc[0]),W*0.27,y); x.fillStyle=CR; x.fillText(String(r.sc[1]),W*0.73,y); x.fillStyle='#B9A67A'; x.font='900 80px '+F; x.fillText(':',W/2,y-14);
@@ -372,7 +372,7 @@ window.noriNav=function(o){
     c.toBlob(function(b){ cb(b,m); },'image/png'); }
   function fname(){ return 'geuttae-nori-'+(R&&R.card||Date.now())+'.png'; }
   function dl(b){ var u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=fname(); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },4000); }
-  function save(){ var txt=shop()+'에서 그때 그 놀이 한 판! '+(R&&R.gname?R.gname+' ':'')+(R?resText(R):'')+' · 나도 해 보기 → '+HOME;
+  function save(){ var txt=shop()+'에서 그때 그 놀이 겨루기! '+(R&&R.gname?R.gname+' ':'')+(R?resText(R):'')+' · 나도 해 보기 → '+HOME;
     draw(function(b){ var f=null; try{ f=new File([b],fname(),{type:'image/png'}); }catch(e){}
       if(f&&navigator.canShare&&navigator.canShare({files:[f],text:txt})){ navigator.share({files:[f],title:'그때 그 놀이 결과 카드',text:txt}).catch(function(){}); return; }
       dl(b); /* 그림을 바로 못 보내는 곳: 그림은 폰에 저장, 글과 링크는 복사 */
@@ -618,7 +618,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&am
   }
   function end(c){
     var two=mode()==='two', h;
-    if(c===0){ h='판이 꽉 찼어요 · <em>한 판 더!</em>'; }
+    if(c===0){ h='판이 꽉 찼어요 · <em>다시 겨루기!</em>'; }
     else if(two){ h=(c===1?'검은 돌':'흰 돌')+' <em>오목!</em>'; }
     else { h= c===1 ? '<em>오목!</em> 이겼어요' : '아이고, <em>졌어요</em>'; }
     noriResult({game:'om',gname:'오목',opp:two?'친구':oppOf(mode()),lv:two?'':mode(),win:!two&&c===1,detail:c===0?'무승부':(two?'친구와 대국':(c===1?'오목 완성':'오목 내줌')),sc:null,out:c===0?'draw':(c===1?'win':'lose')});
@@ -731,7 +731,7 @@ window.ALK=(function(){
     var a=cnt(1), b=cnt(2);
     if(a===0||b===0){ over=true; who();
       var two=mode()==='two', h;
-      if(a===0&&b===0){ h='둘 다 떨어졌어요 · <em>한 판 더!</em>'; }
+      if(a===0&&b===0){ h='둘 다 떨어졌어요 · <em>다시 겨루기!</em>'; }
       else if(two){ h=(b===0?'검은 알':'흰 알')+' <em>이겼어요!</em>'; }
       else { h= b===0 ? '<em>다 까냈다!</em> 이겼어요' : '아이고, <em>졌어요</em>'; }
       noriResult({game:'ak',gname:'알까기',opp:two?'친구':oppOf(mode()),lv:two?'':mode(),win:!two&&b===0&&a>0,detail:'내 알 '+a+'개 남음',sc:[a,b],u:'알',out:(a===0&&b===0)?'draw':((b===0&&a>0)?'win':'lose')});
