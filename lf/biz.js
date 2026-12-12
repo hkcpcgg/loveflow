@@ -132,7 +132,7 @@
   var LK = { rows: [], sel: -1, msg: '' };
   function lookHtml() {
     var m = LK.msg ? '<div class="ms">' + LK.msg + '</div>' : '';
-    if (ST.look === 3) { return '<b class="ok">✓ 정보를 불러왔어요</b><p>' + (O.fields === false ? '정보를 채워 드렸어요. 바꿀 것만 고치시면 돼요.' : '아래 칸에 채워 두었어요. 바꿀 것만 고치시면 돼요.') + '</p>'; }
+    if (ST.look === 3) { return '<b class="ok">✓ 정보를 불러왔어요</b><p>' + (O.fields === false ? '정보를 채워 드렸어요. 바꿀 것만 수정하시면 돼요.' : '아래 칸에 채워 두었어요. 바꿀 것만 수정하시면 돼요.') + '</p>'; }
     if (ST.look === 1) {
       return '<b>상호와 대표자 이름으로 찾기</b><p>둘 다 맞는 것만 보여 드려요(같은 이름 다른 분 걱정 없음).</p>'
         + '<label><span>상호 · 단체 이름</span><input class="qn" placeholder="예) 다복" value="' + esc(LK.n || ST.info.name || '') + '"></label>'

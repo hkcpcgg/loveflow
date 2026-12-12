@@ -50,7 +50,7 @@
           (pp ? '<div class="pp">' + esc(pp) + '</div>' : '') +
           '<div class="s">궁금하신 점은 연락 주세요.</div>' +
           '<a class="tel" href="tel:' + TEL.replace(/-/g, '') + '">' + TEL + '</a>' +
-          '<button type="button" class="b home" id="lfcxHome">⌂ 홈으로</button>' +
+          '<button type="button" class="b home" id="lfcxHome">⌂ 사랑흐름 홈</button>' +
           (opts.closable ? '<button type="button" class="b close" id="lfcxClose">닫기</button>' : '') +
         '</div>';
       document.body.appendChild(d);
