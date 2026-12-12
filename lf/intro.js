@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.1 · 2026-12-12 16:10 · 총괄 · 대표 15:37 「짧은 건 한 화면에 둘 · 설득 순서는 그대로」 → 아홉 덩이를 여섯 화면으로: ① 이렇게 쓰여요 ② 이런 게 돼요 ③ 영상 · 보내는 법 ④ 알아 두기 ⑤ 준비물 + ○○ 만들기 ⑥ 함께 쓰면 좋아요 + 패키지
  * v1.0 · 2026-12-12 15:40 · 총괄 · 대표 15:19 「입구가 길고 어수선해 손님이 나감 · 한 화면에 하나씩」(상품-1212-18) · 같은 데이터를 화면 하나씩 넘기는 꼴(pages) 더함
  *   꼴 = 마음 카드 만들기 make-wiz(위 「2 / 6 · 이름」 + 막대 · 아래 「‹ 이전」 · 「다음 ›」) · 옆으로 밀어도 넘어감 · 위 「바로 ○○ 만들기 ›」 · 첫 화면에 「이미 만드신 분 · 내 ○○ 보기 ›」
  *   화면: ① 이렇게 쓰여요(제목 · 견본) ② 이런 게 돼요 ③ 영상으로 보기 ④ 보내는 법 ⑤ 알아 두기(상품 설명 · 자주 묻는 질문) ⑥ 준비물 ⑦ ○○ 만들기(이미 만드신 분) ⑧ 함께 쓰면 좋아요 ⑨ 사랑흐름 패키지 구매 · 빈 덩이는 건너뜀
@@ -165,17 +166,15 @@
   function pages(h, cut, o) {
     var seg = {}, at = '<div class="lfi">'.length;
     cut.forEach(function (c) { seg[c[0]] = h.slice(at, c[1]); at = c[1]; });
-    var mk = o.make ? o.make.label : '만들기', mw = o.mine && o.mine.href ? (o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것') : '';
-    var L = [
+    var mk = o.make ? String(o.make.label).replace(/\s*›\s*$/, '') : '만들기', mw = o.mine && o.mine.href ? (o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것') : '';
+    var sv = seg.vids && seg.vids.replace(/<[^>]*>/g, '').trim(), ss = seg.vid && seg.vid.replace(/<[^>]*>/g, '').trim();
+    var L = [   /* ★v1.1 설득 차례 그대로 · 짧은 덩이는 한 화면에 둘(대표 15:37 「짧으면 한 화면에 2개 · 순서는 흐트러지지 않게」) */
       ['이렇게 쓰여요', (seg.title || '') + (seg.samples || '') + (mw ? '<a class="pmn" href="' + esc(o.mine.view || o.mine.href) + '">이미 만드신 분 · 내 ' + esc(mw) + ' 보기 ›</a>' : '')],
       [o.canTitle || '이런 게 돼요', seg.can],
-      ['영상으로 보기', seg.vids],
-      ['보내는 법', seg.vid],
+      [sv && ss ? '영상 · 보내는 법' : sv ? '영상으로 보기' : '보내는 법', (seg.vids || '') + (seg.vid || '')],
       ['알아 두기', seg.info],
-      ['준비물', seg.prep],
-      [mk, seg.make],
-      ['함께 쓰면 좋아요', seg.pairs],
-      ['사랑흐름 패키지 구매', seg.pair]
+      [mk, (seg.prep || '') + (seg.make || '')],
+      ['함께 쓰면 좋아요', (seg.pairs || '') + (seg.pair || '')]
     ].filter(function (x) { return x[1] && x[1].replace(/<[^>]*>/g, '').trim(); });
     var N = L.length;
     return '<div class="lfi lfp"><div class="pgt"><span class="pgn"></span>' + (o.make ? '<button type="button" class="pgj">바로 ' + esc(mk) + ' ›</button>' : '') + '<i class="pgb"><u></u></i></div>'
@@ -190,7 +189,7 @@
       + '.lfp .pgb{flex:0 0 100%;display:block;height:5px;border-radius:3px;background:#E8E2D6;overflow:hidden}.lfp .pgb u{display:block;height:100%;width:0;background:#1E4A76;transition:width .25s}'
       + '.lfp .pgs{min-height:52vh;animation:lfpIn .22s ease-out}.lfp .pgs>.bx:first-child,.lfp .pgs>.st:first-child,.lfp .pgs>.fl:first-child,.lfp .pgs>.vr:first-child,.lfp .pgs>.mb:first-child{margin-top:0}@keyframes lfpIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}'
       + '.lfp .pmn{display:block;text-align:center;margin:14px 0 0;padding:12px;border-radius:12px;background:#EEF3F9;border:1px solid #D7E2EE;color:#1E4A76;font-weight:800;font-size:15px;text-decoration:none;word-break:keep-all}'
-      + '.lfp .pgw{display:flex;gap:10px;margin:22px 0 0}.lfp .pgw button{flex:1;width:auto;white-space:nowrap;padding:15px 6px;border-radius:14px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76}.lfp .pgw .pgx{background:#1E4A76;color:#fff}.lfp .pgw button[disabled]{visibility:hidden}';
+      + '.lfp .pgw{display:flex;gap:10px;margin:18px -16px 0;padding:14px 16px 10px;position:sticky;bottom:var(--lfpb,0px);z-index:5;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}.lfp .pgw button{flex:1;width:auto;white-space:nowrap;padding:15px 6px;border-radius:14px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76}.lfp .pgw .pgx{background:#1E4A76;color:#fff}.lfp .pgw button[disabled]{visibility:hidden}';
     document.head.appendChild(s);
   }
   function pgWire(el, o) {
@@ -205,6 +204,8 @@
     var x0 = null, y0 = 0;
     el.addEventListener('touchstart', function (e) { var t = e.target; x0 = (t.closest && t.closest('.swr,.pi,.sr')) ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     el.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(n + (dx < 0 ? 1 : -1), 1); }, { passive: true });
+    function low() { var m = 0; [].forEach.call(document.body.querySelectorAll('*'), function (x) { if (x.closest('.lfi,.lfi-sh')) return; var cs = getComputedStyle(x); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return; var r = x.getBoundingClientRect(); if (r.height > 0 && r.height < innerHeight * .3 && r.width > innerWidth * .6 && Math.abs(r.bottom - innerHeight) < 4) m = Math.max(m, r.height); }); el.querySelector('.lfp').style.setProperty('--lfpb', m + 'px'); }   /* 아래 고정 띠 위에 「이전 · 다음」이 늘 보이게 */
+    low(); setTimeout(low, 800); setTimeout(low, 2500); addEventListener('resize', low);
     show(0, 0);
   }
   function mount(id, o) {
@@ -280,5 +281,5 @@
     }; });
     var hb = el.querySelector('#lfiHow'); if (hb && o.howto.open) hb.onclick = o.howto.open;
   }
-  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.0' };
+  window.LFIntro = { mount: mount, sheet: sheet, ver: '1.1' };
 })();
