@@ -1,3 +1,4 @@
+<!-- ★ 현재 버전 ▶ showroom.html · v14 · 261213 · [상품 공사 · 총괄-1212-47 ③ · 설계도 v3 E 꼴 · 5-2 표 여행 ② = 여행의 기록(견본) · 사기 · 선물하기] 기록 상품 넷의 ② 전체 보기 — 맨 위 「내 여행 ›」(이 휴대폰에 여권을 저장했으면 LF-•••12 · 아니면 「사랑흐름 여권이 있으신가요?」) › L 내 여행 /my/trip/ · 그 아래 「사기 ›」(/travel/ 여행 고르기) · 「선물하기 ›」(/pay.html?mode=gift) / 맨 아래 흩어진 문 셋(여권으로 입장 · 여권 찾기 · 지난여행 이어가기) → 「내 여행 ›」 하나(여권 찾기는 내 여행 화면 안) · [무손] 견본 · 덱 · 편지 · 자서전 · 그 밖 v13-38 전부 -->
 <!-- ★ 현재 버전 ▶ showroom.html · v13-38 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 견본 안내 「채워져요」 · 이어가기 안내 · 기기 안내 「~요」. 견본 속 감정 글 · 증명서 글은 그대로. [무손] 그 밖 v13-37 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ showroom.html · v13-37 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) showroom.html · v13-36 · 261121 · [883 · 이사회 110차 GPT 6-5] 방문 통계(GA4)에 주소 뒤 꼬리(?id=사랑흐름 여권번호 · ?no=주문번호 · paymentKey · ?t=선물 열쇠 · ?k= 등)가 함께 가던 것 — 주소는 앞부분(경로)만 보내게. gtag config. [무손] 그 밖 전부. -->
@@ -357,7 +358,15 @@ body{background:#E7E1D6;font-family:var(--sans);color:var(--ink);min-height:100v
     </div>
   </div>
 
-  <div id="lfVine" style="margin:14px 14px 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 6px 4px"></div>
+  <div class="trtop" style="margin:12px 14px 0">
+    <a id="trMe" href="/my/trip/" style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;border:1.5px solid #1E4A76;background:#F2F6FA;text-decoration:none;color:#1F2733"><span style="font-size:24px">🛂</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px;color:#1E4A76">내 여행</b><span id="trMeS" style="font-size:13px;color:#5A6472">사랑흐름 여권이 있으신가요?</span></span><b style="color:#1E4A76;font-size:15px;white-space:nowrap">보기 ›</b></a>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+      <a href="/travel/" style="display:block;text-align:center;padding:13px;border-radius:14px;background:#1E4A76;color:#fff;font-weight:800;font-size:15.5px;text-decoration:none">사기 ›</a>
+      <a href="/pay.html?mode=gift" style="display:block;text-align:center;padding:13px;border-radius:14px;background:#fff;border:1.5px solid #1E4A76;color:#1E4A76;font-weight:800;font-size:15.5px;text-decoration:none">선물하기 ›</a>
+    </div>
+  </div>
+  <script>(function(){try{var p=(localStorage.getItem('lf_passport')||'').trim().toUpperCase();if(/^LF[ML]?-[A-Z0-9]{4,}$/.test(p)){document.getElementById('trMeS').textContent=p.replace(/^(LF[ML]?-)(.*)(..)$/,function(_,a,m,z){return a+m.replace(/./g,'•')+z;})+' · 이어서 쓰기';}}catch(e){}})();</script>
+  <div id="lfVine" hidden style="margin:14px 14px 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 6px 4px"></div>
   <!-- ① 여권 히어로 -->
   <div class="hero">
     <div class="eye">여행의 기록 · 첫 번째</div>
@@ -549,9 +558,7 @@ body{background:#E7E1D6;font-family:var(--sans);color:var(--ink);min-height:100v
              처음 온 사람이 "여행이란 게 이어지는 거구나" 하고 봅니다.
            [흡수] 옛 vip-b 통버튼 → 이 묶음 안으로. 규격이 달라 형제가 아니었습니다. -->
       <div class="wayrow">
-        <button class="vip-b" onclick="lgo('reenter')">사랑흐름 여권으로 입장</button>
-        <a class="hi" onclick="lgo('find')"><span class="ic">&#128269;</span>사랑흐름 여권 찾기</a>
-        <button class="rsm" id="rsmBtn" onclick="rsOpen()"><span class="rsm-dot"></span><span id="rsmTxt">나의 지난여행 이어가기</span></button>
+        <button class="vip-b" onclick="location.href='/my/trip/'">내 여행 ›</button>
       </div>
     </div>
   </div>
@@ -1066,5 +1073,5 @@ function openMzViewer(){
 </style>
 <script src="/lf/frame.js?v=32"></script>
 <script src="/lf/flow.js?v=6"></script>
-<script>try{LFFlow.vine(document.getElementById('lfVine'));}catch(e){}</script>
+<!-- v14 · 설계도 v3 ① 본문 안 다른 서비스 링크 없음 → 덩굴(한마디 · 도화지 · 나침반 … 누르면 그 서비스로 감) 안 그림 -->
 </body></html>
