@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v5.2 · 261205 · [운영 관리 575번] 단추 위 동의 문장 「주문 내용과 이용약관 · 환불정책 · 개인정보처리방침을 확인했고, 결제에 동의합니다」 + 세 링크 같은 자리. [무손] 그 밖 v5.1 전부.
+   현재 버전 ▶ lf/pay-one.js · v6 · 261212 · [총괄-1212-02 ① · 대표 OK 11:35] 결제 방법 「💳 카드 결제」 · 「🏦 계좌이체」 두 단추(모든 결제 상자 · 카드 · 전단지 · 놀이 · 본부) · 계좌이체 = 토스 결제 창 안 바로 승인(method TRANSFER · 현금영수증 소득공제 기본 · 상점 계약 있음) · 사람이 입금 확인하는 무통장(이름 · 휴대폰 입금 신청)은 손님 화면에서 내림(이미 신청한 카드는 그 안내 그대로 · 남은 것만 마무리) · 단체 · 법인 계좌 · 세금계산서는 「○○ 신청 상담 ›」(카카오 /chat · 새 창) · 법인 계좌는 토스 계좌이체 안 됨 한 줄 · 고른 단추 색 #1E4A76 › 남색 #1E4A76 · 서버(결제 서버 · 마음 카드 서버)는 그대로(승인이면 결제 수단과 상관없이 「유료」) · [무손] 그 밖 v5.2 전부
+   (이전) lf/pay-one.js · v5.2 · 261205 · [운영 관리 575번] 단추 위 동의 문장 「주문 내용과 이용약관 · 환불정책 · 개인정보처리방침을 확인했고, 결제에 동의합니다」 + 세 링크 같은 자리. [무손] 그 밖 v5.1 전부.
    (이전) lf/pay-one.js · v5.1 · 261204 · [상품 공사 · 대표 17:59 「카드 결제를 계속 눌렀는데 아래 확인이 또 있었다 · 헛손질」] 확인 상자(confirm · card): 「결제 방법을 골라 주세요」 · 동의 체크 + 구매하기 두 번 → 「동의하고 카드로 결제하기 · 값」 한 번 · 이미 고른 방법을 또 누르면 다음 할 일로 데려가고 깜빡임. [무손] 그 밖 v5 전부.
    (이전) lf/pay-one.js · v5 · 261202 · [소통 403 · 419 · 422 · 대표 12월 2일 14시 5분 「결제 창에 계좌이체 · 현금영수증 · 세금계산서」 · 18시 36분 결정 셋 · 18시 44분 「결정 세 가지대로 결제 창 지어서 보여 줘」] 카드 결제 전 확인 상자(confirm · kind card)에 「💳 카드 결제 / 🏦 계좌이체」 두 길. 계좌이체: 입금 계좌(기업은행 289-069734-01-012 · 예금주 사랑흐름 황규찬 · 계좌번호 복사) · 「입금이 확인되면 카드 링크를 보내 드려요」 · 입금하실 분 · 링크 받을 휴대폰 · 증빙(필요 없음 / 현금영수증: 용도 · 번호 / 세금계산서: 상호 · 사업자등록번호 · 담당자 · 연락처 · 받을 이메일 · 사업자등록증 사진 · 명함 사진(골라서)) · 「매달 모아 월말에 한 번 발행」 안내 · 동의 · 「입금 신청하기」 → 마음 카드 서버 15 a=bank(「계좌이체 접수」 탭 · 사진은 비공개 폴더) → 「입금 신청을 받았어요」(이 기기에 기억 · 다시 열어도 그 상자). 포스터 · confirm 없는 것은 v4 그대로.
    (이전) lf/pay-one.js · v4 · 261201 · [④크리스마스 카드 · 작업 지시서 225번 v1.2 1장 4 · 2장 1 · 2 · 8 · 대표 OK 13시 11분] render 에 confirm:true 를 주면 「결제 전에 확인해 주세요」 상자(상품 · 값(부가세 포함) · 링크 하나를 몇 분께나 · 1년 같은 주소 · 환불 한 줄) + 동의 + 「구매하기」 단추 · 결제 창으로 갈 때 「안전한 결제를 위해 결제 화면으로 이동해요.」 · 결제가 안 끝나면 「결제가 완료되지 않았어요. 만든 카드는 그대로 있어요. 결제 내역을 확인한 뒤 다시 해 주세요.」(표준 v0.2 3장 2). confirm 을 안 주면(포스터) v3 그대로.
@@ -24,6 +25,7 @@
   var CARD = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
   var CK = 'live_ck_nRQoOaPz8LEovWPx0WGN3y47BMw6';
   var PEND = 'lfPayPend', PAID = 'lfPaidIds', BANKQ = 'lfBankReq';
+  var KAKAO = 'https://pf.kakao.com/_ExndxfX/chat';   /* v6 단체 · 법인 · 세금계산서 상담 */
   var BANK = { name: '기업은행', no: '289-069734-01-012', who: '사랑흐름 황규찬' };   /* v5 대표 결정 422번 · 화면에 바로 */
   var WORD = { card: { n: '마음 카드', one: '장', up: '유료 카드', sample: '/card/sample.html', same: '보낸 주소는 그대로예요.' },
                poster: { n: '디지털 전단지', one: '장', up: '유료 전단지', sample: '', same: '주소와 QR은 그대로예요.' } };
@@ -84,35 +86,35 @@
   var CSS = '.lfpo{background:#fff;border:1px solid #E4E0D8;border-radius:16px;padding:16px 16px 14px;margin:14px 0;text-align:left;color:#1D2433}'
     + '.lfpo h4{margin:0 0 4px;font-size:16px;font-weight:800}'
     + '.lfpo .sum{font-size:15px;margin:2px 0 6px}.lfpo .sum b{font-size:18px}'
-    + '.lfpo .cmp{display:inline-block;font-size:13px;color:#1B2C47;text-decoration:underline;margin-bottom:8px}'
+    + '.lfpo .cmp{display:inline-block;font-size:13px;color:#1E4A76;text-decoration:underline;margin-bottom:8px}'
     + '.lfpo label{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer;min-height:44px;padding-top:6px}'
-    + '.lfpo label input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#1B2C47}'
+    + '.lfpo label input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#1E4A76}'
     + '.lfpo .s{font-size:12.5px;color:#667085;line-height:1.6;margin:2px 0 10px}.lfpo .s a{color:#667085}'
-    + '.lfpo button.go{width:100%;min-height:50px;border:0;border-radius:14px;background:#1B2C47;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}'
+    + '.lfpo button.go{width:100%;min-height:50px;border:0;border-radius:14px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}'
     + '.lfpo button.go:disabled{opacity:.5;cursor:default}'
-    + '.lfpo.ok{text-align:center}.lfpo.ok h4{color:#1B2C47}.lfpo .msg{font-size:14px;color:#667085;line-height:1.6;margin:4px 0 0}'
+    + '.lfpo.ok{text-align:center}.lfpo.ok h4{color:#1E4A76}.lfpo .msg{font-size:14px;color:#667085;line-height:1.6;margin:4px 0 0}'
     + '.lfpo-lv{position:fixed;inset:0;z-index:3000;background:rgba(15,20,30,.55);display:none;align-items:flex-end;justify-content:center}'
     + '.lfpo-lv.on{display:flex}'
     + '.lfpo-lv .bx{width:100%;max-width:480px;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center;color:#1D2433}'
     + '.lfpo-lv h3{font-size:17px;margin:0 0 8px}.lfpo-lv p{font-size:14px;color:#667085;line-height:1.7;margin:0 0 16px}'
     + '.lfpo-lv .row{display:flex;gap:8px}.lfpo-lv .row button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}'
-    + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1B2C47;color:#fff}'
+    + '.lfpo-lv .no{background:#F1EEE8;color:#1D2433}.lfpo-lv .yes{background:#1E4A76;color:#fff}'
     + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}'
     + '.lfpo .pwq{margin:12px 0 0;font-weight:800;font-size:14.5px;color:#1D2433}.lfpo .agt{margin:8px 0 0}.lfpo .wcard .go{background:#C8202F!important;color:#fff!important}@keyframes lfpoB{0%,100%{box-shadow:0 0 0 0 rgba(200,32,47,0)}50%{box-shadow:0 0 0 6px rgba(200,32,47,.35)}}.lfpo-blink{animation:lfpoB .5s ease 3}'
     + '.lfpo .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}'
     + '.lfpo .pw button{min-height:52px;border:1.5px solid #D8D2C6;background:#fff;border-radius:14px;font:inherit;font-weight:800;font-size:15.5px;color:#1D2433;cursor:pointer}'
-    + '.lfpo .pw button.on{border-color:#1B2C47;background:#1B2C47;color:#fff}'
+    + '.lfpo .pw button.on{border-color:#1E4A76;background:#1E4A76;color:#fff}'
     + '.lfpo .acct{background:#F6F2EA;border:1px solid #E4DCCB;border-radius:14px;padding:12px 14px;margin:8px 0 10px}'
     + '.lfpo .acct .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.9}.lfpo .acct .r span{color:#667085}.lfpo .acct .r b{font-size:15.5px;text-align:right}'
     + '.lfpo .acct .no{font-size:18px;letter-spacing:.3px}'
-    + '.lfpo .acct button{margin-top:8px;width:100%;min-height:42px;border:0;border-radius:12px;background:#fff;border:1.5px solid #1B2C47;color:#1B2C47;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}'
+    + '.lfpo .acct button{margin-top:8px;width:100%;min-height:42px;border:0;border-radius:12px;background:#fff;border:1.5px solid #1E4A76;color:#1E4A76;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}'
     + '.lfpo .bk1{font-size:15px;font-weight:800;color:#B3261E;line-height:1.6;margin:0 0 10px}'
     + '.lfpo .fl{display:block;margin:10px 0 0;font-size:14px;font-weight:700}.lfpo .fl small{font-weight:500;color:#667085}'
     + '.lfpo .fl input[type=text],.lfpo .fl input[type=tel],.lfpo .fl input[type=email]{display:block;width:100%;margin-top:5px;min-height:46px;border:1.5px solid #D8D2C6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box}'
-    + '.lfpo .fbtn{display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:46px;border:1.5px dashed #1B2C47;border-radius:12px;color:#1B2C47;font-weight:800;font-size:14.5px;cursor:pointer;background:#fff}'
+    + '.lfpo .fbtn{display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:46px;border:1.5px dashed #1E4A76;border-radius:12px;color:#1E4A76;font-weight:800;font-size:14.5px;cursor:pointer;background:#fff}'
     + '.lfpo .ev{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}'
     + '.lfpo .ev button,.lfpo .ux button{min-height:44px;border:1.5px solid #D8D2C6;background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:14px;color:#1D2433;cursor:pointer;padding:4px}'
-    + '.lfpo .ev button.on,.lfpo .ux button.on{border-color:#1B2C47;background:#EEF2F8;color:#1B2C47}'
+    + '.lfpo .ev button.on,.lfpo .ux button.on{border-color:#1E4A76;background:#EEF2F8;color:#1E4A76}'
     + '.lfpo .ux{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}'
     + '.lfpo .evb{border-top:1px dashed #E4DCCB;margin-top:10px;padding-top:2px}'
     + '.lfpo .mon{font-size:13px;color:#1D2433;background:#FFF6E0;border-radius:10px;padding:8px 10px;margin:10px 0 0;line-height:1.55}'
@@ -177,6 +179,14 @@
     };
     fr.onerror = function(){ cb(''); };
     fr.readAsDataURL(file);
+  }
+  /* v6 결제 방법 두 단추 · 계좌이체 안내 · 단체 상담 줄 */
+  function wayHtml(W){
+    return '<p class="pwq">결제 방법을 골라 주세요</p><div class="pw"><button type="button" data-p="CARD" class="on">💳 카드 결제</button><button type="button" data-p="TRANSFER">🏦 계좌이체</button></div>'
+      + '<p class="s trn" hidden style="margin:2px 0 0;color:#1D2433">토스 결제 창에서 내 은행 계좌를 골라 바로 결제돼요 · 현금영수증도 그 창에서 · 법인 계좌는 계좌이체가 안 돼요</p>';
+  }
+  function grpHtml(W){
+    return '<p class="s grp" style="margin:10px 0 0;text-align:center">단체 · 법인 계좌 · 세금계산서가 필요하시면<br><a href="' + KAKAO + '" target="_blank" rel="noopener" style="font-weight:800;color:#1E4A76">' + W.n + ' 신청 상담 ›</a><br><small>카카오톡으로 나가요 · 새 창으로 열려 이 화면은 그대로 있어요</small></p>';
   }
   function bankHtml(n){
     return '<div class="wbank" hidden>'
@@ -277,30 +287,32 @@
       var nm = o.name || (W.n + ' ' + left.length + W.one);
       if (o.confirm) {   /* v4 결제 전 확인 상자 */
         el.innerHTML = '<div class="lfpo"><h4>결제 전에 확인해 주세요</h4>'
-          + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 고쳐도 주소는 그대로예요</li></ul>'
+          + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 수정해도 주소는 그대로예요</li></ul>'
           + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
-          + (o.kind === 'card' ? '<p class="pwq">결제 방법을 골라 주세요</p><div class="pw"><button type="button" data-p="card" class="on">💳 카드 결제</button><button type="button" data-p="bank">🏦 계좌이체</button></div>' : '')
+          + wayHtml(W)
           + '<div class="wcard">' + (o.kind === 'card' ? '<input type="checkbox" class="ag" checked hidden><p class="s agt">주문 내용과 <a href="/trust.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a> · <a href="/trust.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했고, 결제에 동의합니다</p><button type="button" class="go" style="margin-top:6px">동의하고 카드로 결제하기 · ' + won(n) + '</button>'
           : '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label><button type="button" class="go" style="margin-top:8px">구매하기</button>') + '</div>'
-          + (o.kind === 'card' ? bankHtml(n) : '') + '</div>';
+          + grpHtml(W) + '</div>';
       } else
       el.innerHTML = '<div class="lfpo"><h4>' + W.up + '로 보내기</h4>'
         + '<div class="sum">' + esc(nm) + ' · <b>' + won(n) + '</b></div>'
         + (o.note ? '<p class="s" style="margin:0 0 6px;color:#1D2433">' + esc(o.note) + '</p>' : '')
         + (W.sample ? '<a class="cmp" href="' + W.sample + '" target="_blank" rel="noopener">무료 · 유료 비교 보기 ›</a>' : '')
+        + wayHtml(W)
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
         + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
-        + '<button type="button" class="go">결제하기</button></div>';
+        + '<button type="button" class="go">결제하기</button>' + grpHtml(W) + '</div>';
       var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
-      if (o.confirm && o.kind === 'card') {   /* v5 두 길 */
-        bankWire(el, o, left, n);
-        Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
-          var bk = b.getAttribute('data-p') === 'bank';
-          if (b.classList.contains('on')) { var tg = el.querySelector(bk ? '.wbank' : '.wcard .go'); if (tg) { try { tg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (eS) { } tg.classList.remove('lfpo-blink'); void tg.offsetWidth; tg.classList.add('lfpo-blink'); } tip(el, bk ? '아래에 입금하실 분 · 휴대폰을 적고 「입금 신청하기」를 눌러 주세요' : '빨간 「동의하고 카드로 결제하기」를 누르면 결제 창이 열려요'); return; }   /* v5.1 이미 고른 단추를 또 누르면 다음 할 일로(대표 12/4 17:59 「헛손질」) */
-          Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(x){ x.classList.toggle('on', x === b); });
-          el.querySelector('.wcard').hidden = bk; el.querySelector('.wbank').hidden = !bk; tip(el, '');
-        }; });
-      }
+      var mth = 'CARD';   /* v6 고른 결제 방법 */
+      Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
+        var tr = b.getAttribute('data-p') === 'TRANSFER';
+        if (b.classList.contains('on')) { var tg = el.querySelector('.go'); if (tg) { try { tg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (eS) { } tg.classList.remove('lfpo-blink'); void tg.offsetWidth; tg.classList.add('lfpo-blink'); } tip(el, (o.confirm ? '「동의하고 ' : '동의에 체크하고 「') + (tr ? '계좌이체로 결제하기」' : (o.confirm ? '카드로 결제하기」' : '결제하기」')) + '를 누르면 결제 창이 열려요'); return; }   /* v5.1 꼴 · 이미 고른 단추를 또 누르면 다음 할 일로 */
+        mth = tr ? 'TRANSFER' : 'CARD';
+        Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(x){ x.classList.toggle('on', x === b); });
+        var t = el.querySelector('.trn'); if (t) { t.hidden = !tr; }
+        if (o.confirm) { var g = el.querySelector('.go'); if (g) { g.textContent = '동의하고 ' + (tr ? '계좌이체로' : '카드로') + ' 결제하기 · ' + won(n); } }
+        tip(el, '');
+      }; });
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
       bt.onclick = function(){
         if (!ag.checked) { ag.focus(); tip(el, '결제 내용을 확인하고 동의에 체크해 주세요'); return; }
@@ -315,12 +327,12 @@
             to += (to.indexOf('?') < 0 ? '?' : '&');
             pendAhead(pend, function(){ toss(function(){
               try{
-                window.TossPayments(CK).payment({ customerKey: 'LFC-' + id.slice(-12) }).requestPayment({
-                  method: 'CARD', amount: { currency: 'KRW', value: n }, orderId: id,
+                var rq = { method: mth, amount: { currency: 'KRW', value: n }, orderId: id,
                   orderName: '사랑흐름 ' + W.n + (o.kind === 'card' && left.length > 1 ? ' ' + left.length + '장' : ''),
-                  successUrl: to + 'cpay=1', failUrl: to + 'cpay=0',
-                  card: { useEscrow: false, flowMode: 'DEFAULT' }
-                })['catch'](function(){ back(); });
+                  successUrl: to + 'cpay=1', failUrl: to + 'cpay=0' };
+                if (mth === 'TRANSFER') { rq.transfer = { cashReceipt: { type: '소득공제' }, useEscrow: false }; }   /* v6 계좌이체 */
+                else { rq.card = { useEscrow: false, flowMode: 'DEFAULT' }; }
+                window.TossPayments(CK).payment({ customerKey: 'LFC-' + id.slice(-12) }).requestPayment(rq)['catch'](function(){ back(); });
               }catch(e){ back(); tip(el, '결제 창을 열지 못했어요'); }
             }, function(){ back(); tip(el, '결제 창을 불러오지 못했어요'); }); });
           });
