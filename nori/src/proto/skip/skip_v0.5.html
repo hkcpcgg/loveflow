@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>물수제비 뜨기 · 시안 v0.5</title>
+<meta name="claude:search" content="옛날 냇가 물수제비 뜨기를 휴대폰 놀이로 만든 시안입니다. 돌을 고르고 뒤로 젖혔다 놓아 물 위로 던지면 통통 튀는 횟수를 셉니다. 다복 사장님과 세 번씩 번갈아 던져 가장 많이 튄 횟수로 이깁니다.">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--yel:#F2B632;--grn:#2E9E5B;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .on{border-color:currentColor}
+.score b{font-size:20px}
+.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block}
+.panel{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px 18px;max-height:92%;overflow:auto}
+.panel h3{margin:0 0 2px;font-size:19px;text-align:center}
+.panel .hint{margin:0 0 10px;text-align:center;font-size:13.5px;color:var(--sub)}
+.row{margin:10px 0 0}
+.row p{margin:0 0 6px;font-size:14.5px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts button{border:2px solid #E4E0D8;background:#FAF8F3;border-radius:14px;padding:6px 4px 8px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:#E9F0FF;color:var(--blue)}
+.opts svg{width:72px;height:44px}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+.story{background:#FFF6E4;border-radius:14px;padding:12px 14px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tip{background:#EEF4FF;border:1.5px solid #C9D8F5;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 2px}
+.tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.tip em{font-style:normal;font-weight:800;color:#C2410C}
+.hidden{display:none}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .25s;white-space:pre-line}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fl 1.6s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(-90px,0);opacity:1}80%{transform:translate(-90px,0);opacity:1}100%{transform:translate(-90px,0);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">물수제비 뜨기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span id="chW">물결 잔잔</span><span>세 번씩 · 가장 많이 튄 것</span></div>
+  <div class="score"><div class="me" id="scMe">나 <b id="bMe">0</b><i>번</i><i id="tMe">· 0/3</i></div><div class="op" id="scOp"><i id="tOp">0/3 ·</i>다복 사장님 <b id="bOp">0</b><i>번</i></div></div>
+  <div id="say">납작한 돌을 골라요</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="finger hidden" id="finger">👆</div>
+
+    <div class="panel" id="pIntro">
+      <div class="story">🪨 <b>그때는</b><br>냇가에 가면 누구나 납작한 돌부터 찾았지요.<br>허리를 낮추고 물 위로 휙 던지면<br>「통, 통, 통」 물 위를 뛰어 건너갔어요.<br>잘못 던지면 첫 번에 「퐁당」.<br><b>몇 번까지 떠 보셨어요?</b></div>
+      <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
+    </div>
+
+    <div class="panel hidden" id="pFold">
+      <h3 id="foldTitle">돌 고르기</h3>
+      <p class="hint">납작한 돌 · 낮은 자세 · 물에 비스듬히</p>
+      <div class="tip hidden" id="tip"></div>
+      <div class="row"><p>① 돌</p><div class="opts" id="oS"></div></div>
+      <div class="row"><p>② 자세</p><div class="opts two" id="oP"></div></div>
+      <button class="go" id="btnFold" type="button">이 돌로 던지러 가기</button>
+    </div>
+
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">끝</h3>
+      <p class="hint" id="endSub"></p>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ── 소리: 「통」(물 위에서 튐 · 낮게) · 「퐁당」 · 「풍덩」 · 휙 ── */
+let AC=null, SON=true;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function noise(dur,f0,f1,vol,q){ const a=ac(); if(!a||!SON) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=q||1.2; f.frequency.setValueAtTime(f0,a.currentTime); f.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+  const g=a.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+function tone(f,d,v,at,f2){ const a=ac(); if(!a||!SON) return; const t0=a.currentTime+(at||0), o=a.createOscillator(), g=a.createGain(); o.type='sine'; o.frequency.setValueAtTime(f,t0); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t0+d); g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+.01); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+.05); }
+const sTong=k=>{ tone(260-Math.min(80,k*6),.16,.35,0,180-Math.min(60,k*4)); noise(.06,1800,900,.12,1.5); };   // 통 · 튈수록 조금씩 낮게
+const sPong=()=>{ tone(420,.25,.35,0,140); noise(.3,900,250,.3,1); };     // 퐁당
+const sPung=()=>{ tone(120,.35,.45,0,60); noise(.45,600,150,.55,.8); };   // 풍덩
+const sWhoosh=v=>noise(.35,600,2400,.2+.2*v,1.5);
+const sPick=()=>{ tone(196,.12,.25); tone(147,.14,.2,.07); };
+const sDing=()=>{ [880,1320].forEach((f,i)=>tone(f,.5,.22,i*.12)); };
+$('snd').onclick=()=>{ SON=!SON; $('snd').textContent=SON?'소리 켬':'소리 끔'; };
+
+/* ── 돌 셋 ── */
+const ST=[{k:'flat',t:'납작 둥근 돌',best:1,top:16},{k:'long',t:'길쭉한 돌',best:1.05,top:12},{k:'thick',t:'뭉툭한 돌',best:.9,top:4}];
+function pic(k){ const c={flat:['#8C8C86',34,10],long:['#7D7A70',44,9],thick:['#6F6B63',28,18]}[k];
+  return '<svg viewBox="0 0 64 40"><ellipse cx="32" cy="22" rx="'+c[1]/1.4+'" ry="'+c[2]/1.4+'" fill="'+c[0]+'"/><ellipse cx="28" cy="'+(22-c[2]/4)+'" rx="'+c[1]/3.2+'" ry="'+c[2]/4+'" fill="rgba(255,255,255,.25)"/></svg>'; }
+let my=0;
+function drawPose(){ $('oP').innerHTML=['허리 낮게 · 옆 팔로','서서 던지기'].map((t,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(pose===i)+'">'+t+'</button>').join(''); $('oP').querySelectorAll('button').forEach(b=>b.onclick=()=>{ pose=+b.dataset.i; sPick(); drawPose(); draw(); }); }
+function drawOpts(){ drawPose(); $('oS').innerHTML=ST.map((o,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(my===i)+'">'+pic(o.k)+o.t+'</button>').join('');
+  $('oS').querySelectorAll('button').forEach(b=>b.onclick=()=>{ my=+b.dataset.i; sPick(); drawOpts(); }); }
+
+/* ── 결과 표(종이비행기와 같은 꼴 · 손님 · 다복 사장님 같은 규칙 · 주사위 실수 없음)
+   세기 s = 젖힌 힘 ÷ 그 돌에 알맞은 힘 · 각도 = 젖힌 방향(물에 닿는 각도) · 경계는 판마다 ±0.03 흔들림
+   ┌ 각도 35° 넘음            → 높이 떴다가 첫 번에 「퐁당」(0번)
+   ├ 각도 -8° 아래            → 바로 앞 물에 「풍덩」(0번)
+   ├ s < .45                  → 힘없이 「퐁」(0~1번)
+   ├ s ≥ 1.4                  → 첫 튐에서 하늘 높이 튀어 올랐다 「풍덩」(1~2번)
+   ├ 길쭉한 돌 · s ≥ 1.15     → 빙글빙글 옆으로 돌다가 「퐁당」(2~4번)
+   ├ 1.15 ≤ s < 1.4 · 각도 20° 넘음 → 통 통 하다 크게 한 번 솟았다 「퐁당」(3~5번)
+   ├ 뭉툭한 돌                → 잘 던져도 「통 · 통 · 퐁당」(1~3번)
+   └ 나머지                   → 쭈욱 「통통통통…」 (각도 10° 쯤 · 세기 1 쯤일수록 많이 · 납작 둥근 돌 최대 14번) */
+const RULE={high:35,low:-8,weak:.45,big:1.4,mid:1.15,midAng:20};
+function flight(si,spd,ang,cpu){
+  const S=ST[si], s=spd/S.best, j=()=>(Math.random()-.5)*.06;
+  const aq=Math.exp(-Math.pow((ang-10)/12,2)), sq=Math.exp(-Math.pow((s-1)/.28,2));
+  let kind='good', n=0;
+  if(ang>RULE.high){ kind='high'; n=0; }
+  else if(ang<RULE.low){ kind='dunk'; n=0; }
+  else if(s<RULE.weak){ kind='weak'; n=s>.35?1:0; }
+  else if(s>=RULE.big+j()){ kind='sky'; n=1+(Math.random()<.5?1:0); }
+  else if(S.k==='long'&&s>=RULE.mid+j()){ kind='spin'; n=2+Math.floor(Math.random()*3); }
+  else if(s>=RULE.mid+j()&&ang>RULE.midAng){ kind='hop'; n=3+Math.floor(Math.random()*3); }
+  else if(S.k==='thick'){ kind='thick'; n=1+Math.floor(aq*sq*2.9); }
+  else { n=Math.max(1,Math.round(1+(S.top-1)*aq*sq*(cpu?1:1.12)*(.9+Math.random()*.2))); n=Math.min(S.top,n); }
+  return {kind,n,s,ang,si};
+}
+function why(f){ return {high:'너무 위로 던졌어요 · 높이 떴다 「퐁당」!',dunk:'아래로 던졌어요 · 바로 「풍덩」!',weak:'힘이 없어 「퐁」',sky:'너무 세게 던져 하늘로 튀어 「풍덩」!',spin:'길쭉한 돌이 빙글빙글 돌다 「퐁당」',hop:'통 통 하다 크게 솟구쳐 「퐁당」',thick:'뭉툭한 돌이라 금방 「퐁당」',good:f.n>=10?'와! 물 위를 쭉 건너갔어요':'통통통 잘 떴어요'}[f.kind]; }
+function tipOf(f){ if(!f) return null; const L=[];
+  if(f.kind==='high') L.push('<em>낮게</em> 젖혀 물에 비스듬히 닿게 · 서서 던지면 <em>허리를 낮춰</em> 보세요');
+  else if(f.kind==='dunk') L.push('아래로 던졌어요 · <em>살짝 위로</em> 젖혀 보세요');
+  else if(f.kind==='weak') L.push('<em>더 많이</em> 뒤로 젖혔다 놓아 보세요');
+  else if(f.kind==='sky') L.push('힘이 넘쳤어요 · 힘 막대가 <em>빨개지기 전에</em> 놓아 보세요');
+  else if(f.kind==='spin') L.push('길쭉한 돌은 세게 던지면 돌아요 · <em>살짝 덜</em> 젖히거나 <em>납작 둥근 돌</em>로');
+  else if(f.kind==='hop') L.push('조금 세고 위로 던졌어요 · <em>살짝 덜</em> 젖히고 <em>조금 낮게</em>');
+  else if(f.kind==='thick') L.push('뭉툭한 돌은 잘 안 떠요 · <em>납작 둥근 돌</em>을 골라 보세요');
+  else if(f.n<8){ if(f.ang>18) L.push('<em>허리를 낮추고</em> 조금 더 낮게 던지면 더 떠요'); else if(f.s<.85) L.push('<em>조금 더</em> 젖혀 보세요'); else L.push('물 위로 <em>낮고 납작하게</em> · 바람(물결)도 보세요'); }
+  else L.push('이대로 다시 던져 봐도 좋아요');
+  const head=f.n?f.n+'번 떴어요':'한 번도 못 떴어요';
+  return '<b>지난번 '+head+' · '+why(f)+'</b>'+L.join('<br>'); }
+
+/* ── 그림 ── */
+const cv=$('cv'); let X,W=0,H=0,DPR=1;
+function fit(){ const b=$('board'); W=b.clientWidth; H=b.clientHeight; DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0); draw(); }
+addEventListener('resize',fit);
+let cam=0, SX=0, SY=0, SR=0, trail=[], rip=[], spl=[], who=0, flagT=0, cnt=0, pops=[], wave=0, landed=null, pose=0;
+/* 대표 261213 13:19: 내가 선 곳은 왼쪽 앞 · 강은 오른쪽 저 멀리로 펼쳐짐 · 오른쪽으로 옆 팔 스윙 · 친구들은 내 옆에서 응원
+   원근: 물 위 거리 d(m) · 높이 h(m) → 화면 · d 가 멀수록 작아지고 오른쪽 위(소실점)로 */
+const D0=12; let CAMX=0;   /* 강을 오른쪽으로 30° 틀어 소실점이 화면 밖 오른쪽 · 돌을 따라 화면이 오른쪽으로 흐름 */
+function P2(d,h){ const z=D0/(D0+Math.max(-1,d)), Xs=W*.46-CAMX, Ys=H*.86, Xv=W*1.12-CAMX, Yv=H*.19,   /* 대표 13:46 그림: 강가 선을 왼쪽 화면 끝으로 밀고 강이 위로 길게 열림 */   /* 대표 13:28 「강을 오른쪽으로 30도 틀어 앞이 시원하게」 */ m=Math.min(W,H)*.11;
+  return [Xv+(Xs-Xv)*z, Yv+(Ys-Yv)*z-h*m*z, z, m*z]; }
+const M=()=>Math.min(W,H)*.11;
+const FR=[{x:.05,y:.25,c:'#3E9AC2',h:'#2b2b2b',g:0,k:.36},{x:.07,y:.31,c:'#E2A62B',h:'#3b2a1a',g:2,k:.42,sk:1},{x:.08,y:.38,c:'#8E5BC2',h:'#5a3a22',g:1,k:.48},{x:.09,y:.46,c:'#E27A9A',h:'#3b2a1a',g:2,k:.56,sk:1},{x:.1,y:.55,c:'#2E9E5B',h:'#5a3a22',g:0,k:.64},{x:.11,y:.65,c:'#C2577A',h:'#2b2b2b',g:2,k:.72,sk:1}];
+function person(x,y,c,h,g,up,k,mm,sk){ const m=mm||M(); X.save(); X.translate(x,y); X.scale(k||1,k||1); X.lineCap='round'; X.strokeStyle=sk?'#F0C9A8':c; X.lineWidth=m*(sk?.1:.15);
+  X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.16,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.16,m*.75); X.stroke(); X.strokeStyle=c;
+  if(sk){ X.fillStyle=c; X.beginPath(); X.moveTo(-m*.14,-m*.5); X.lineTo(m*.14,-m*.5); X.lineTo(m*.34,m*.3); X.lineTo(-m*.34,m*.3); X.closePath(); X.fill(); }   /* 여자 친구: 치마 · 양 갈래 */
+  X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(0,-m*.85); X.stroke();
+  X.lineWidth=m*.12; X.beginPath(); X.moveTo(0,-m*.75); X.lineTo(-m*.32,-m*(up?1.35:.4)); X.moveTo(0,-m*.75); X.lineTo(m*.32,-m*(up?1.35:.4)); X.stroke();
+  X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(0,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle=h; X.beginPath(); X.arc(0,-m*1.17,m*.2,Math.PI,0); X.fill();
+  if(g===2){ X.beginPath(); X.arc(-m*.2,-m*1.05,m*.08,0,7); X.arc(m*.2,-m*1.05,m*.08,0,7); X.fill(); } X.restore(); }
+function thrower(){ return who===0?'나':(two?'친구':'다복 사장님'); }
+function draw(){ if(!X) return; const m=M(), hz=H*.16;
+  const sk=X.createLinearGradient(0,0,0,hz); sk.addColorStop(0,'#FFD9A8'); sk.addColorStop(1,'#FFF0DA'); X.fillStyle=sk; X.fillRect(0,0,W,hz);
+  X.fillStyle='rgba(255,196,110,.5)'; X.beginPath(); X.arc(W*.8,H*.07,m*.7,0,7); X.fill(); X.fillStyle='#FFB85C'; X.beginPath(); X.arc(W*.8,H*.07,m*.55,0,7); X.fill();
+  // 먼 산(왼쪽만) · 오른쪽은 강이 하늘 끝까지 트임(대표 13:39 「양쪽 끄트머리를 더 열어」)
+  X.fillStyle='#D3C59A'; X.beginPath(); X.moveTo(0,hz); X.quadraticCurveTo(W*.08,hz-H*.06,W*.2,hz-H*.015); X.lineTo(W*.24,hz); X.fill();
+  for(let i=0;i<3;i++){ const tx=W*(.03+i*.07), th=H*(.04+(i%2)*.01); X.strokeStyle='#8A7B4A'; X.lineWidth=2.5; X.beginPath(); X.moveTo(tx,hz); X.lineTo(tx,hz-th); X.stroke(); X.strokeStyle='#9FAE6A'; X.lineWidth=1.4; for(let k=-3;k<=3;k++){ X.beginPath(); X.moveTo(tx,hz-th); X.quadraticCurveTo(tx+k*4,hz-th+3,tx+k*5,hz-th*.25); X.stroke(); } }
+  // 강물(앞 왼쪽 아래에서 오른쪽 위 소실점으로)
+  const wg=X.createLinearGradient(0,hz,0,H); wg.addColorStop(0,'#B7D8E0'); wg.addColorStop(1,'#6FA6B8'); X.fillStyle=wg; X.fillRect(0,hz,W,H-hz);
+  X.strokeStyle='rgba(255,255,255,.35)'; X.lineWidth=1.4; for(let r=0;r<9;r++){ const dd=r*r*.55+.4, p=P2(dd,0), w=p[3]*9; X.beginPath(); for(let k=-10;k<=10;k++){ const xx=p[0]+k*w/10, v=Math.sin(k*.9+flagT*(1.2+wave*1.6)+r)*p[3]*(.05+wave*.06); k>-10?X.lineTo(xx,p[1]+v):X.moveTo(xx,p[1]+v); } X.stroke(); }
+  X.save(); /* 강가 · 친구 · 나는 화면에 그대로(대표 「친구들이 응원」) · 강 위 것만 돌을 따라 흐름 */
+  // 이쪽 자갈 둑(왼쪽 앞)
+  /* 왼쪽 강가: 먼 쪽(위)에서 내 앞(아래)까지 이어진 자갈밭 · 친구들은 이 강가에 나란히(대표 13:39 「물에 빠질 것 같아 · 다 구해 주세요」) */
+  X.fillStyle='#D9B27A'; X.beginPath(); X.moveTo(0,hz); X.lineTo(W*.1,hz); X.quadraticCurveTo(W*.16,H*.62,W*.42,H*.86); X.lineTo(W*.5,H); X.lineTo(0,H); X.fill();
+  X.strokeStyle='rgba(255,255,255,.55)'; X.lineWidth=2; X.beginPath(); X.moveTo(W*.1,hz); X.quadraticCurveTo(W*.16,H*.62,W*.42,H*.86); X.lineTo(W*.5,H); X.stroke();
+  X.fillStyle='#BF965E'; [[.05,.95],[.2,.93],[.36,.97],[.04,.75],[.2,.8],[.03,.5],[.06,.36],[.03,.24]].forEach(p=>{ X.beginPath(); X.ellipse(W*p[0],H*p[1],m*.22*(p[1]*1.1),m*.09*(p[1]*1.1),0,0,7); X.fill(); });
+  X.restore();
+  // 물결 고리 · 물방울 · 지난 길
+  rip.forEach(r=>{ const p=P2(r.x,0); X.strokeStyle='rgba(255,255,255,'+Math.max(0,r.a)+')'; X.lineWidth=2*p[2]+.5; X.beginPath(); X.ellipse(p[0],p[1],r.r*p[3]*1.6,r.r*p[3]*.45,-.35,0,7); X.stroke(); });
+  spl.forEach(q=>{ const p=P2(q.x,q.y); X.fillStyle='rgba(235,248,252,'+Math.max(0,q.a)+')'; X.beginPath(); X.arc(p[0],p[1],Math.max(1,p[3]*.09),0,7); X.fill(); });
+  X.strokeStyle='rgba(90,80,60,.35)'; X.setLineDash([3,5]); X.lineWidth=1.4; X.beginPath(); trail.forEach((t,i)=>{ const p=P2(t[0],t[1]); i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]); }); X.stroke(); X.setLineDash([]);
+  X.save(); /* 강가 · 친구 · 나는 화면에 그대로(대표 「친구들이 응원」) · 강 위 것만 돌을 따라 흐름 */
+  // 친구들(내 옆 · 뒤)
+  const ch=state==='fly'||state==='wait'||state==='sunk';
+  FR.forEach((f,i)=>person(W*f.x+m*.4,H*f.y-(ch?Math.abs(Math.sin(flagT*7+i*1.3))*m*.25:0),f.c,f.h,f.g,ch,f.k,m*1.05,f.sk));
+
+  // 던지는 아이(왼쪽 앞 · 옆 팔 스윙 · 자세)
+  { const c=who?'#D6333F':'#2F64E0', low=pose===0, bx=W*.3, by=H*.93, s=m*1.5, lean=low?.42:.12;
+    X.save(); X.translate(bx,by); X.lineCap='round'; X.strokeStyle=c;
+    X.lineWidth=s*.17; X.beginPath(); X.moveTo(0,-s*(low?.62:.78)); X.lineTo(-s*.32,0); X.moveTo(0,-s*(low?.62:.78)); X.lineTo(s*.34,-s*.02); X.stroke();
+    const hx=Math.sin(lean)*s*.75, hy=-s*(low?.62:.78)-Math.cos(lean)*s*.75; X.lineWidth=s*.32; X.beginPath(); X.moveTo(0,-s*(low?.62:.78)); X.lineTo(hx,hy); X.stroke();
+    const sh=[hx*.85,hy+s*.12]; let ax, ay; if(drag&&drag.max){ ax=sh[0]-s*.75; ay=sh[1]+s*.15; } else if(state==='fly'){ ax=sh[0]+s*.8; ay=sh[1]+s*.18; } else { ax=sh[0]+s*.35; ay=sh[1]+s*.45; }
+    X.lineWidth=s*.13; X.beginPath(); X.moveTo(sh[0],sh[1]); X.lineTo(ax,ay); X.stroke();
+    X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(hx+s*.08,hy-s*.22,s*.22,0,7); X.fill(); X.fillStyle='#2b2b2b'; X.beginPath(); X.arc(hx+s*.08,hy-s*.29,s*.2,Math.PI,0); X.fill();
+    if(state==='aim'||state==='cpu'||(drag&&drag.max)){ X.fillStyle='#7E7B73'; X.beginPath(); X.ellipse(ax,ay,s*.16,s*.06,-.2,0,7); X.fill(); }
+    X.restore();
+    const t=thrower(); X.font='800 '+Math.round(Math.max(12,m*.4))+'px sans-serif'; const tw=X.measureText(t).width+m*.45, nx=bx+hx, ny=by+hy-s*.72;
+    X.fillStyle=c; X.beginPath(); X.roundRect(nx-tw/2,ny-m*.34,tw,m*.6,m*.3); X.fill(); X.fillStyle='#fff'; X.textAlign='center'; X.fillText(t,nx,ny+m*.12); }
+  X.restore();
+  if(ch){ X.fillStyle='#7A3E1D'; X.font='800 '+Math.round(Math.max(14,m*.4))+'px sans-serif'; X.textAlign='center'; X.fillText(['우와~ 뜬다!','하나 둘 셋!','더 더!','잘한다!','멀리 멀리!'][Math.floor(flagT*1.1)%5],W*.6,hz+m*1.1); }
+  // 돌(날아가는 중)
+  if(state==='fly'){ const p=P2(SX,SY); X.save(); X.translate(p[0],p[1]); X.rotate(SR); const sz={flat:[.32,.1],long:[.42,.09],thick:[.26,.17]}[ST[curS].k]; X.fillStyle='#6F6C64'; X.beginPath(); X.ellipse(0,0,Math.max(2,sz[0]*p[3]),Math.max(1,sz[1]*p[3]),0,0,7); X.fill(); X.restore(); }
+  pops.forEach(q=>{ const p=P2(q.x,0); X.globalAlpha=Math.max(0,q.a); X.fillStyle=who?'#D6333F':'#2F64E0'; X.font="900 "+Math.round(Math.max(17,p[3]*(.7+.3*(1-q.a))))+'px sans-serif'; X.textAlign='center'; X.fillText(q.t,p[0],p[1]-p[3]*(1.1+(1-q.a)*.8)); X.globalAlpha=1; });
+  if(landed!=null){ X.fillStyle=who?'#D6333F':'#2F64E0'; X.font='900 '+Math.round(m*.75)+'px sans-serif'; X.textAlign='center'; X.fillText(landed+'번!',W*.5,H*.3); }
+  // 힘 막대: 화면 왼쪽 가장자리에 붙임 · 「← 뒤로」 화살표(대표 13:39)
+  if(state==='aim'||(drag&&drag.max)){ const q=drag&&drag.max?drag.max:{pw:0,ang:10}, gx=W*.025, gy=H*.985, bh=H*.28, bw=Math.max(14,m*.42), f=Math.min(1,q.pw/1.6), r=q.pw/ST[my].best;
+    X.fillStyle='rgba(255,255,255,.75)'; X.fillRect(gx,gy-bh,bw,bh); X.strokeStyle='#7A3E1D'; X.lineWidth=1.5; X.strokeRect(gx,gy-bh,bw,bh);
+    X.fillStyle=r>=RULE.big?'#D6333F':r>=RULE.mid?'#E28A2B':'#2E9E5B'; X.fillRect(gx,gy-bh*f,bw,bh*f);
+    X.fillStyle='#7A3E1D'; X.font='800 '+Math.round(Math.max(12,m*.3))+'px sans-serif'; X.textAlign='center'; X.fillText('힘',gx+bw/2,gy-bh-m*.15);
+    const ax=W*.78, ay=H*.6, al=W*.24, pul=drag&&drag.max?Math.min(1,q.pw/1.2):0;
+    X.strokeStyle='rgba(122,62,29,'+(.35+.5*pul)+')'; X.fillStyle=X.strokeStyle; X.lineWidth=Math.max(4,m*.14); X.lineCap='round'; X.beginPath(); X.moveTo(ax,ay); X.lineTo(ax-al,ay); X.stroke();
+    X.beginPath(); X.moveTo(ax-al-m*.35,ay); X.lineTo(ax-al+m*.05,ay-m*.28); X.lineTo(ax-al+m*.05,ay+m*.28); X.closePath(); X.fill();
+    X.font='800 '+Math.round(Math.max(13,m*.36))+'px sans-serif'; X.fillText('뒤로 당겼다 놓기',ax-al/2,ay-m*.45);
+    if(drag&&drag.max){ const ea=q.ang+(pose?8:0); X.fillText('물에 닿는 각도 '+Math.round(ea)+'°',ax-al/2,ay-m*1.2); } }
+}
+/* ── 판 ── */
+let state='intro', two=false, turn=0, res=[[],[]], last=[null,null], curS=0, raf=0, drag=null;
+const say=t=>$('say').textContent=t;
+function toast(t,ms){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),ms||2200); }
+function show(id){ ['pIntro','pFold','pEnd'].forEach(p=>$(p).classList.toggle('hidden',p!==id)); }
+const opName=()=>two?'친구':'다복 사장님';
+function best(a){ return a.length?Math.max(...a):0; }
+function score(){ $('bMe').textContent=best(res[0]); $('bOp').textContent=best(res[1]); $('tMe').textContent='· '+res[0].length+'/3'; $('tOp').textContent=res[1].length+'/3 ·'; $('scOp').firstChild.nextSibling.textContent=opName()+' ';
+  $('scMe').classList.toggle('on',who===0&&state!=='end'); $('scOp').classList.toggle('on',who===1&&state!=='end'); }
+function newWave(){ wave=[0,0,.5,1][Math.floor(Math.random()*4)]; $('chW').textContent=wave?(wave>.7?'물결 출렁 · 한두 번 덜 떠요':'물결 살랑'):'물결 잔잔'; }
+function start(t){ two=t; res=[[],[]]; last=[null,null]; turn=0; who=0; my=0; ac(); newWave(); nextTurn(); }
+function reset(){ trail=[]; rip=[]; spl=[]; pops=[]; landed=null; cnt=0; SX=-.6; SY=1.0; SR=0; cam=0; CAMX=0; }
+function nextTurn(){ who=turn%2; reset(); score();
+  if(res[0].length>=3&&res[1].length>=3) return end();
+  if(who===1&&!two) return cpuTurn();
+  state='fold'; $('foldTitle').textContent=(two&&who===1?'친구 ':'')+'돌 · 자세 고르기 · '+(res[who].length+1)+'번째'; curS=my; drawOpts();
+  const t=tipOf(last[who]), e=$('tip'); e.classList.toggle('hidden',!t); e.innerHTML=t||''; show('pFold'); say('납작한 돌을 골라요'); draw(); }
+$('btnFold').onclick=()=>{ sPick(); curS=my; show(''); state='aim'; say(thrower()+' 차례 · 돌을 뒤로 쭉 당겼다가 놓아요'); hint(); draw(); };
+function hint(){ const f=$('finger'); f.style.left=(W*.62)+'px'; f.style.top=(H*.68)+'px'; f.classList.remove('hidden'); }
+const bd=$('board');
+/* 대표 13:28 「뒤로 당겨야지 · 아래로 잡아당기는 게 아니라」: 힘 = 뒤(왼쪽)로 당긴 길이만 · 각도 = 똑바로 뒤로면 10° · 아래로 기울여 당기면 높게 · 위로 기울이면 낮게(기울기의 반만) */
+function pullOf(o,p){ const dx=Math.min(0,p.x-o.x), dy=p.y-o.y, back=-dx; return {pw:Math.min(1.6,back/(M()*2.4)), ang:Math.max(-25,Math.min(70,10+Math.atan2(dy,Math.max(1,back))*180/Math.PI*.5))}; }
+bd.addEventListener('pointerdown',e=>{ if(state!=='aim') return; const r=bd.getBoundingClientRect(), p={x:e.clientX-r.left,y:e.clientY-r.top}; drag={o:p,max:null}; $('finger').classList.add('hidden'); try{ bd.setPointerCapture(e.pointerId); }catch(_){} });
+bd.addEventListener('pointermove',e=>{ if(!drag) return; const r=bd.getBoundingClientRect(), p={x:e.clientX-r.left,y:e.clientY-r.top}, q=pullOf(drag.o,p);
+  if(p.x<drag.o.x-4){ if(!drag.max||q.pw>=drag.max.pw-.02) drag.max=q; draw(); } });
+bd.addEventListener('pointerup',()=>{ if(!drag) return; const m=drag.max; drag=null; if(m&&m.pw>.05) return throwIt(curS,m.pw,m.ang); draw(); toast('돌을 뒤(왼쪽)로 당겼다가 놓아요',1600); hint(); });
+/* 날아가는 길: 튐 n 번 · 튐 사이는 점점 짧고 낮게 · 실수마다 모양 */
+function plan(f){ const H0=1.0, legs=[]; let x=.3, v=Math.max(.5,f.s)*1.0, h=Math.max(.15,Math.tan(f.ang*Math.PI/180)*1.2+.3);
+  const first={x0:x,y0:H0,x1:x+3.2+v*3.4,peak:H0+Math.max(.2,h)}; legs.push(first); x=first.x1;
+  if(f.kind==='high'){ first.peak=H0+3.2; first.x1=first.x0+1.6; return {legs:[first],end:'pong'}; }
+  if(f.kind==='dunk'){ first.x1=-.6+1.4; first.peak=H0+.1; return {legs:[first],end:'pung'}; }
+  if(f.kind==='weak'){ first.x1=-.6+1.6+f.s*2; first.peak=H0+.4; if(!f.n) return {legs:[first],end:'pong'}; }
+  let len=2.6+v*2.2, ht=.7+v*.3;   /* 대표 13:28 「조금 더 멀리 시원하게」 */ const wav=1-wave*.08;
+  for(let i=0;i<f.n;i++){
+    if(f.kind==='sky'&&i===0){ legs.push({x0:x,y0:0,x1:x+3.2,peak:3.6}); x+=3.2; continue; }
+    if(f.kind==='hop'&&i===f.n-1){ legs.push({x0:x,y0:0,x1:x+2.6,peak:2.2}); x+=2.6; continue; }
+    legs.push({x0:x,y0:0,x1:x+len,peak:ht,spin:f.kind==='spin'}); x+=len; len*=(.9*wav); ht*=.86; }
+  return {legs,end:f.kind==='sky'||f.kind==='hop'?'pung':'pong'}; }
+function x0p(l){ return l.x0; }
+let P=null, li=0, lt=0;
+function throwIt(si,spd,ang,ps){ curS=si; ang=ang+((ps==null?pose:ps)?8:0); $('finger').classList.add('hidden'); state='fly'; const f=flight(si,spd,ang,who===1&&!two); f.n=Math.max(0,f.n-(f.kind==='good'&&wave>.7?1:0)); last[who]=f; P=plan(f); P.f=f; li=0; lt=0; cnt=0; trail=[]; sWhoosh(Math.min(1,spd)); say('휙!');
+  let tl=performance.now(); cancelAnimationFrame(raf);
+  const step=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; flagT+=dt; fx(dt);
+    const L=P.legs[li], dur=.2+(L.x1-L.x0)*.05+L.peak*.07; lt+=dt/dur; const u=Math.min(1,lt);
+    SX=L.x0+(L.x1-L.x0)*u; SY=(L.y0*(1-u))+4*L.peak*u*(1-u)*(L.y0?1:1)+(L.y0?(-L.y0*u*u*0):0); if(L.y0) SY=L.y0*(1-u)+(L.peak-L.y0*.5)*4*u*(1-u)*.9;
+    SR=L.spin?SR+dt*14:(P.f.kind==='sky'?SR+dt*10:-.12+Math.sin(flagT*20)*.06);
+    trail.push([SX,SY]); if(trail.length>500) trail.shift(); { const c0=CAMX; CAMX=0; const rx=P2(SX,SY)[0]; CAMX=c0; CAMX+=(Math.min(W*.3,Math.max(0,rx-W*.72))-CAMX)*.14;   /* 친구들이 화면에 남도록 조금만 따라감 */ } draw();
+    if(u>=1){ li++; lt=0;
+      if(li<P.legs.length){ cnt++; sTong(cnt); rip.push({x:SX,r:.15,a:.9}); for(let k=0;k<6;k++) spl.push({x:SX,y:0,vx:(Math.random()-.3)*1.2,vy:1+Math.random()*1.6,a:.9}); pops.push({t:String(cnt),x:SX,a:1}); }
+      else return sink(); }
+    raf=requestAnimationFrame(step); };
+  raf=requestAnimationFrame(step); }
+function fx(dt){ rip.forEach(r=>{ r.r+=dt*1.4; r.a-=dt*.6; }); rip=rip.filter(r=>r.a>0); spl.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy-=7*dt; p.a-=dt*.9; if(p.y<0){ p.y=0; p.a=0; } }); spl=spl.filter(p=>p.a>0); pops.forEach(p=>p.a-=dt*.7); pops=pops.filter(p=>p.a>0); }
+function sink(){ const f=P.f, big=P.end==='pung'; big?sPung():sPong(); rip.push({x:SX,r:.2,a:1},{x:SX,r:.05,a:.8}); for(let k=0;k<(big?18:10);k++) spl.push({x:SX,y:0,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*(big?3.5:2),a:1});
+  state='sunk'; landed=cnt; res[who].push(cnt); score(); const nm=two?(who?'친구 · ':'나 · '):'';
+  const b=res[who].length>1&&best(res[who])===cnt&&cnt>0; if(b) sDing();
+  toast(who===1&&!two?'다복 사장님 '+cnt+'번 · '+why(f):nm+cnt+'번 '+(b?'· 가장 많이! ':'')+'\n'+why(f)+(f.kind!=='good'?'\n다음 고르기에서 요령을 알려 드려요':''),3200);
+  let tl=performance.now(); const after=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; flagT+=dt; fx(dt); draw(); if(state==='sunk'||state==='wait') raf=requestAnimationFrame(after); }; raf=requestAnimationFrame(after);
+  setTimeout(()=>{ state='wait'; },300); setTimeout(()=>{ cancelAnimationFrame(raf); turn++; newWave(); nextTurn(); },who===0||two?3400:2600); }
+/* 다복 사장님: 같은 결과 표 · 돌은 주로 납작 둥근 돌 · 손이 들쭉날쭉 */
+function cpuTurn(){ state='cpu'; show(''); const g=()=>Math.random()+Math.random()+Math.random()-1.5;
+  curS=Math.random()<.7?0:(Math.random()<.6?1:2); say('다복 사장님이 돌을 골라요…'); sPick(); draw();
+  setTimeout(()=>{ say('다복 사장님이 던져요'); const ps=Math.random()<.3?1:0; setTimeout(()=>throwIt(curS,ST[curS].best*(1+g()*.5),11+g()*24,ps),500); },900); }
+function end(){ state='end'; score(); const b0=best(res[0]), b1=best(res[1]), nm=opName();
+  $('endTitle').textContent=b0>b1?'🎉 내가 이겼어요!':b0<b1?nm+' 승!':'비겼어요'; $('endSub').textContent='가장 많이 · 나 '+b0+'번 · '+nm+' '+b1+'번'; if(b0>b1) sDing(); show('pEnd'); say(b0>b1?'물 위를 쭉 건넜네요!':'다시 던져 볼까요?'); }
+$('btnStart').onclick=()=>start(false); $('btnTwo').onclick=()=>start(true); $('btnAgain').onclick=()=>{ show('pIntro'); state='intro'; };
+function idle(t){ flagT=t/1000; if(state!=='fly'&&state!=='sunk'&&state!=='wait') draw(); requestAnimationFrame(idle); }
+fit(); requestAnimationFrame(idle);
+window.__sk={flight,plan,get f(){return P&&P.f},get s(){return {state,res,who}},throwIt:(s,a,p)=>throwIt(my,s,a,p)};
+}
+</script>
+</body>
+</html>
