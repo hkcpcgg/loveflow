@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>땅따먹기 · 시안 v0.4</title>
+<meta name="claude:search" content="옛날 마당 놀이 땅따먹기를 휴대폰 놀이로 만든 시안입니다. 내 땅 끝에서 돌을 세 번 튕겨 한 바퀴 돌아 내 땅으로 돌아오면 그 길 안이 내 땅이 됩니다. 다복 사장님과 다섯 차례씩 땅 넓이로 겨룹니다.">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--yel:#F2B632;--grn:#2E9E5B;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .on{border-color:currentColor}
+.score b{font-size:20px}
+.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block}
+.panel{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px 18px;max-height:92%;overflow:auto}
+.panel h3{margin:0 0 2px;font-size:19px;text-align:center}
+.panel .hint{margin:0 0 10px;text-align:center;font-size:13.5px;color:var(--sub)}
+.row{margin:10px 0 0}
+.row p{margin:0 0 6px;font-size:14.5px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts button{border:2px solid #E4E0D8;background:#FAF8F3;border-radius:14px;padding:6px 4px 8px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:#E9F0FF;color:var(--blue)}
+.opts svg{width:64px;height:40px}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+.story{background:#FFF6E4;border-radius:14px;padding:12px 14px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.how div{background:#FAF8F3;border:1.5px solid #E4E0D8;border-radius:12px;padding:6px;text-align:center}
+.how svg{width:100%;height:44px}
+.how b{display:block;font-size:13.5px;color:var(--navy)}
+.how span{display:block;font-size:12.5px;color:var(--sub);line-height:1.35}
+.tip{background:#EEF4FF;border:1.5px solid #C9D8F5;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 2px}
+.tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.tip em{font-style:normal;font-weight:800;color:#C2410C}
+.hidden{display:none}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .25s;white-space:pre-line}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fl 1.6s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(-56px,36px);opacity:1}80%{transform:translate(-56px,36px);opacity:1}100%{transform:translate(-56px,36px);opacity:0}}
+/* 휴대폰에서 아래가 잘리지 않게(대표 16:55): 화면 높이는 실제 보이는 높이로 · 안내판은 꽉 차면 위까지 · 아래 안전 여백 */
+#app{height:100vh;height:100dvh}
+.panel{max-height:100%;padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
+.story{padding:9px 12px;font-size:14px;line-height:1.5}
+.how svg{height:36px}
+.go{min-height:48px;margin-top:10px}
+.go.sub{min-height:42px}
+.finger.down{animation:fd 1.6s ease-in-out infinite}
+@keyframes fd{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(0,70px);opacity:1}80%{transform:translate(0,70px);opacity:1}100%{transform:translate(0,70px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">땅따먹기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span>세 번 튕겨 내 땅으로 · 다섯 차례 · 땅 넓은 쪽 승</span></div>
+  <div class="score"><div class="me" id="scMe">나 <b id="bMe">0</b><i>%</i><i id="tMe">· 0/5번째</i></div><div class="op" id="scOp"><i id="tOp">0/5번째 ·</i><span id="nOp">다복 사장님</span> <b id="bOp">0</b><i>%</i></div></div>
+  <div id="say">세 번 튕겨 한 바퀴 돌아 내 땅으로</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="finger hidden" id="finger">👆</div>
+
+    <div class="panel" id="pIntro">
+      <div class="story">🪨 <b>그때는</b><br>마당에 큰 네모를 긋고 귀퉁이에 손뼘으로 반달 집을 그린 뒤,<br>작은 돌을 손가락으로 「딱」 세 번 튕겨<br>한 바퀴 돌아 집으로 오면 그 길만큼 내 땅이 되었지요.<br><b>땅 많이 따 보셨어요?</b></div>
+      <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
+    </div>
+    <div class="panel hidden" id="pReady">
+      <h3 id="rdTitle">내 차례</h3>
+      <p class="hint"><b>돌을 누르지 않아도 돼요 · 화면 아무 곳이나</b></p>
+      <div class="how">
+        <div><svg viewBox="0 0 90 50"><line x1="62" y1="38" x2="30" y2="12" stroke="#1E4A76" stroke-width="3" stroke-dasharray="4 3"/><circle cx="62" cy="40" r="6" fill="#6E747A"/><path d="M66 44 L80 48" stroke="#E28A2B" stroke-width="3" stroke-linecap="round"/></svg><b>① 누른 채 반대쪽으로 당기기</b><span>당긴 만큼 멀리 · 반대쪽으로 튕겨요</span></div>
+        <div><svg viewBox="0 0 90 50"><path d="M12 44 L40 12 L70 26 Z" fill="rgba(47,100,224,.25)" stroke="#1E4A76" stroke-width="2" stroke-dasharray="4 3"/><circle cx="12" cy="44" r="4" fill="#1E4A76"/><circle cx="40" cy="12" r="4" fill="#1E4A76"/><circle cx="70" cy="26" r="4" fill="#1E4A76"/></svg><b>② 세 번 만에 돌아오기</b><span>나갔다 돌아온 길 안이 내 땅</span></div>
+        <div><svg viewBox="0 0 90 50"><rect x="8" y="6" width="74" height="40" fill="#E2CFA6" stroke="#8A6E45"/><path d="M60 26 l8 8 m0 -8 l-8 8" stroke="#D6333F" stroke-width="3"/></svg><b>③ 밖으로 나가면 실패</b><span>남의 땅에 멈춰도 실패</span></div>
+      </div>
+      <button class="go" id="btnReady" type="button">튕기러 가기</button>
+    </div>
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">끝</h3>
+      <p class="hint" id="endSub"></p>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let AC=null, SON=true;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function noise(dur,f0,f1,vol,q){ const a=ac(); if(!a||!SON) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=q||1.2; f.frequency.setValueAtTime(f0,a.currentTime); f.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+  const g=a.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+function tone(f,d,v,at,f2){ const a=ac(); if(!a||!SON) return; const t0=a.currentTime+(at||0), o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.setValueAtTime(f,t0); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t0+d); g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+.008); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+.05); }
+
+function person(x,y,c,h,g,up,k,sk){ const m=M(); X.save(); X.translate(x,y); X.scale(k||1,k||1); X.lineCap='round'; X.strokeStyle=sk?'#F0C9A8':c; X.lineWidth=m*(sk?.1:.15);
+  X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.16,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.16,m*.75); X.stroke(); X.strokeStyle=c;
+  if(sk){ X.fillStyle=c; X.beginPath(); X.moveTo(-m*.14,-m*.5); X.lineTo(m*.14,-m*.5); X.lineTo(m*.34,m*.3); X.lineTo(-m*.34,m*.3); X.closePath(); X.fill(); }
+  X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(0,-m*.85); X.stroke();
+  X.lineWidth=m*.12; X.beginPath(); X.moveTo(0,-m*.75); X.lineTo(-m*.32,-m*(up?1.35:.4)); X.moveTo(0,-m*.75); X.lineTo(m*.32,-m*(up?1.35:.4)); X.stroke();
+  X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(0,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle=h; X.beginPath(); X.arc(0,-m*1.17,m*.2,Math.PI,0); X.fill();
+  if(g===2){ X.beginPath(); X.arc(-m*.2,-m*1.05,m*.08,0,7); X.arc(m*.2,-m*1.05,m*.08,0,7); X.fill(); } X.restore(); }
+
+function dog(x,y,c,k,f,i){ const D=DOGS[i], m=M()*k, run=D.play||D.jump, ph=flagT*(run?14:3)+i; X.save(); X.translate(x,y-(D.jump?Math.abs(Math.sin(flagT*9))*m*.35:0)); X.scale(f||1,1); X.fillStyle=c;
+  const lg=run?Math.sin(ph)*m*.12:0; X.lineWidth=m*.07; X.strokeStyle=c; X.lineCap='round';
+  [[-.25,lg],[-.12,-lg],[.15,lg],[.28,-lg]].forEach(p=>{ X.beginPath(); X.moveTo(p[0]*m,-m*.28); X.lineTo(p[0]*m+p[1],0); X.stroke(); });
+  X.strokeStyle='rgba(70,50,30,.55)'; X.lineWidth=1.3; X.beginPath(); X.ellipse(0,-m*.36,m*.36,m*.16,0,0,7); X.fill(); X.stroke(); if(D.belly){ X.fillStyle=D.belly; X.beginPath(); X.ellipse(m*.04,-m*.29,m*.22,m*.07,0,0,7); X.fill(); X.fillStyle=c; }
+  X.beginPath(); X.arc(m*.38,-m*.5,m*.15,0,7); X.fill(); X.stroke();
+  X.fillStyle=D.ear; X.beginPath(); X.ellipse(m*.33,-m*.6,m*.06,m*.11,.5,0,7); X.fill(); X.fillStyle='rgba(40,28,18,.85)'; X.beginPath(); X.arc(m*.46,-m*.52,m*.025,0,7); X.fill(); X.beginPath(); X.arc(m*.53,-m*.47,m*.03,0,7); X.fill();
+  X.strokeStyle=c; X.lineWidth=m*.06; X.beginPath(); X.moveTo(-m*.34,-m*.42); X.lineTo(-m*.5,-m*(.62+Math.sin(flagT*14+i)*.08)); X.stroke(); X.restore(); }
+
+const sFlick=()=>{ tone(1200,.03,.25); noise(.05,3000,1500,.15,2); };          // 딱(손톱으로 튕김)
+const sSlide=d=>noise(Math.min(.7,.12+d*.06),1300,500,.1,.8);                   // 스르륵
+const sOk=()=>{ [523,659,784,1046].forEach((f,i)=>tone(f,.3,.18,i*.08)); };
+const sFail=()=>{ tone(300,.15,.2,0,180); };
+const sBark=()=>{ tone(520,.09,.3,0,380); tone(560,.1,.28,.16,400); };
+const sDing=()=>{ [880,1320].forEach((f,i)=>tone(f,.5,.22,i*.12)); };
+const sPull=()=>tone(300,.05,.05);
+$('snd').onclick=()=>{ SON=!SON; $('snd').textContent=SON?'소리 켬':'소리 끔'; };
+
+/* ── 결과 표(손님 · 다복 같은 규칙) ──
+   내 땅 끝에서 돌을 세 번 튕겨 한 바퀴 돌아 내 땅으로 돌아오면 → 돌이 지나간 자리로 둘러싼 땅이 내 것
+   튕길 때: 누른 채 뒤로 당긴 길이 = 얼마나 멀리 · 당긴 반대쪽으로 감(새총) · 손이 조금 떨림(길이 ±8% · 방향 ±4°)
+   실패: 판 밖으로 나감 · 남의 땅에 멈춤 · 세 번 안에 못 돌아옴 → 차례 넘김(그 판 땅 없음)
+   한 사람 다섯 차례 · 땅 넓은 쪽 이김 · 반 넘게 먼저 차지하면 바로 이김 */
+const BW=8, BH=12, GR=4, GW=BW*GR, GH=BH*GR, HOME=2.0, TURNS=5;
+let grid=new Int8Array(GW*GH);   // 0 빈 땅 · 1 나 · 2 다복
+function cellAt(x,y){ const i=Math.floor(x*GR), j=Math.floor(y*GR); if(i<0||j<0||i>=GW||j>=GH) return -1; return grid[j*GW+i]; }
+function resetGrid(){ grid=new Int8Array(GW*GH); for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){ const x=(i+.5)/GR, y=(j+.5)/GR; if(Math.hypot(x,y)<HOME) grid[j*GW+i]=1; if(Math.hypot(BW-x,BH-y)<HOME) grid[j*GW+i]=2; } }
+function share(o){ let n=0; for(let k=0;k<grid.length;k++) if(grid[k]===o) n++; return n/grid.length; }
+function inPoly(x,y,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const a=P[i], b=P[j]; if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])) c=!c; } return c; }
+function claim(P,o){ let n=0; for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){ const k=j*GW+i; if(grid[k]) continue; if(inPoly((i+.5)/GR,(j+.5)/GR,P)){ grid[k]=o; n++; } } return n; }
+/* 시작 자리: 내 땅 가운데 가장 앞쪽(남의 집 쪽) 끝 칸 */
+function startOf(o){ let best=null, bd=-1; const cx=o===1?BW:0, cy=o===1?BH:0; for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){ if(grid[j*GW+i]!==o) continue; const x=(i+.5)/GR, y=(j+.5)/GR, d=-Math.hypot(cx-x,cy-y)+Math.random()*.6; if(d>bd||best==null){ bd=d; best=[x,y]; } }
+  const a=Math.atan2((o===1?BH:0)-best[1],(o===1?BW:0)-best[0]); return [best[0]-Math.cos(a)*.35,best[1]-Math.sin(a)*.35]; }
+const MAXD=7;
+
+const cv=$('cv'); let X,W=0,H=0,DPR=1;
+function fit(){ const b=$('board'); W=b.clientWidth; H=b.clientHeight; DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0); draw(); }
+addEventListener('resize',fit);
+let S=1, OX=0, OY=0;
+function geo(){ S=Math.min((W-28)/BW,(H-70)/BH); OX=(W-S*BW)/2; OY=(H-S*BH)/2+8; }
+const px=x=>OX+x*S, py=y=>OY+(BH-y)*S;   // 판 아래쪽이 내 집
+let flagT=0, who=0, st=null, path=[], stone=null, pull=null, say2='', flick=0, failAt=null;
+const DOGS=[{c:'#E3A532',ear:'#A86F17',belly:'#F3CB7A',k:.7,f:1},{c:'#FFFFFF',ear:'#E3CFAF',k:.6,f:-1,play:1}];
+const M=()=>S*1.2;
+function thrower(){ return who===0?'나':(two?'친구':'다복 사장님'); }
+function draw(){ if(!X) return; geo(); const m=S;
+  X.fillStyle='#F3E7CF'; X.fillRect(0,0,W,H);
+  // 흙바닥 판
+  X.fillStyle='#E2CFA6'; X.fillRect(px(0),py(BH),S*BW,S*BH);
+  for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){ const o=grid[j*GW+i]; if(!o) continue; X.fillStyle=o===1?'rgba(47,100,224,.38)':'rgba(214,51,63,.36)'; X.fillRect(px(i/GR)-.3,py((j+1)/GR)-.3,S/GR+.6,S/GR+.6); }
+  X.strokeStyle='#8A6E45'; X.lineWidth=3; X.strokeRect(px(0),py(BH),S*BW,S*BH);
+  // 집(반달) 테두리
+  X.strokeStyle='rgba(30,74,118,.8)'; X.lineWidth=2; X.beginPath(); X.arc(px(0),py(0),HOME*S,-Math.PI/2,0); X.stroke();
+  X.strokeStyle='rgba(160,30,40,.8)'; X.beginPath(); X.arc(px(BW),py(BH),HOME*S,Math.PI/2,Math.PI); X.stroke();
+  X.font='900 '+Math.round(Math.max(12,S*.45))+'px sans-serif'; X.textAlign='center'; X.fillStyle='#1E4A76'; X.fillText(two?'나':'내 땅',px(.9),py(.55)); X.fillStyle='#8E1F28'; X.fillText(two?'친구':'다복',px(BW-.9),py(BH-.95));
+  // 강아지(판 밖 오른쪽 아래 · 왼쪽 위)
+  { const w=DOGS[1]; const ox=w.xx||0; w.xx=Math.sin(flagT*1.1)*S*.8; if(Math.abs(w.xx-ox)>.05) w.f=w.xx>ox?1:-1; }
+  dog(px(BW)-S*1.2,py(0)+S*.9,DOGS[0].c,.7*S/M(),DOGS[0].f,0); dog(px(0)+S*1.6+(DOGS[1].xx||0),py(BH)-S*.35,DOGS[1].c,.6*S/M(),DOGS[1].f,1);
+  // 지나간 길
+  if(path.length){ X.strokeStyle=who?'rgba(160,30,40,.85)':'rgba(30,74,118,.85)'; X.lineWidth=2.5; X.setLineDash([6,5]); X.beginPath(); path.forEach((p,i)=>{ i?X.lineTo(px(p[0]),py(p[1])):X.moveTo(px(p[0]),py(p[1])); }); if(stone) X.lineTo(px(stone.x),py(stone.y)); X.stroke(); X.setLineDash([]);
+    path.forEach((p,i)=>{ X.fillStyle=who?'#A01E28':'#1E4A76'; X.beginPath(); X.arc(px(p[0]),py(p[1]),3.5,0,7); X.fill(); }); }
+  // 겨냥(당긴 반대쪽 화살 · 길이는 대충)
+  if(pull&&stone&&pull.d>.05&&(who===0||two)){ const L=pull.d*MAXD, a=pull.a, x2=stone.x+Math.cos(a)*L, y2=stone.y+Math.sin(a)*L; X.strokeStyle='rgba(30,74,118,.55)'; X.lineWidth=3; X.beginPath(); X.moveTo(px(stone.x),py(stone.y)); X.lineTo(px(x2),py(y2)); X.stroke();
+    X.fillStyle='rgba(30,74,118,.2)'; X.beginPath(); X.arc(px(x2),py(y2),S*(.35+L*.08),0,7); X.fill(); }
+  // 돌
+  if(stone){ X.fillStyle='rgba(60,40,20,.25)'; X.beginPath(); X.ellipse(px(stone.x)+2,py(stone.y)+3,S*.24,S*.16,0,0,7); X.fill(); X.fillStyle='#6E747A'; X.strokeStyle='#3f4448'; X.lineWidth=1.3; X.beginPath(); X.ellipse(px(stone.x),py(stone.y),S*.24,S*.18,stone.r||0,0,7); X.fill(); X.stroke(); X.fillStyle='rgba(255,255,255,.35)'; X.beginPath(); X.ellipse(px(stone.x)-S*.06,py(stone.y)-S*.05,S*.08,S*.04,0,0,7); X.fill(); }
+  if(failAt){ X.strokeStyle='#D6333F'; X.lineWidth=4; const x=px(failAt[0]), y=py(failAt[1]), r=S*.35; X.beginPath(); X.moveTo(x-r,y-r); X.lineTo(x+r,y+r); X.moveTo(x+r,y-r); X.lineTo(x-r,y+r); X.stroke(); }
+  // 몇 번째 튕김
+  if(state==='aim'||state==='move'||state==='cpu'){ X.fillStyle='rgba(255,255,255,.9)'; X.beginPath(); X.roundRect(W-8-S*3.2,6,S*3.2,S*.9,10); X.fill(); X.textAlign='center'; X.fillStyle='#1E4A76'; X.font='800 '+Math.round(Math.max(12,S*.38))+'px sans-serif'; X.fillText(thrower()+' · 튕김 '+Math.min(3,flick+1)+' / 3',W-8-S*1.6,6+S*.6); }
+  if(say2){ X.font='900 '+Math.round(Math.max(16,S*.6))+'px sans-serif'; X.textAlign='center'; X.lineWidth=4; X.strokeStyle='rgba(255,255,255,.85)'; X.strokeText(say2,W/2,py(BH*.52)); X.fillStyle='#7A3E1D'; X.fillText(say2,W/2,py(BH*.52)); }
+}
+
+/* ── 판 · 흐름은 앞 놀이처럼(안내판은 처음 한 번만) ── */
+let state='intro', two=false, turn=0, tries=[0,0], raf=0, drag=null, NT=0, thrown=false, last=[null,null];
+const say=t=>$('say').textContent=t;
+function toast(t,ms){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),ms||2200); }
+function show(id){ ['pIntro','pReady','pEnd'].forEach(p=>$(p).classList.toggle('hidden',p!==id)); }
+const opName=()=>two?'친구':'다복 사장님';
+const nmOf=w=>two?(w?'친구':'나'):(w?'다복 사장님':'나');
+const pct=o=>Math.round(share(o)*100);
+function gq(){ return who===0||two?1:0; }
+function score(){ $('bMe').textContent=pct(1); $('bOp').textContent=pct(2); $('tMe').textContent='· '+tries[0]+'/'+TURNS+'번째'; $('tOp').textContent=tries[1]+'/'+TURNS+'번째 ·'; $('nOp').textContent=opName();
+  $('scMe').classList.toggle('on',who===0&&state!=='end'); $('scOp').classList.toggle('on',who===1&&state!=='end'); }
+function start(t){ two=t; resetGrid(); tries=[0,0]; turn=0; who=0; NT=0; ac(); nextTurn(); }
+function nextTurn(){ who=turn%2; if(tries[0]>=TURNS&&tries[1]>=TURNS) return end(); if(pct(1)>50||pct(2)>50) return end(); tries[who]++; const o=who+1; st=startOf(o); stone={x:st[0],y:st[1],r:0}; path=[[st[0],st[1]]]; flick=0; failAt=null; say2=''; pull=null; score();
+  if(who===1&&!two){ state='cpu'; say('다복 사장님 차례'); draw(); cpuPlan(); setTimeout(cpuFlick,900); return; }
+  if(NT++){ show(''); toast(nmOf(who)+' 차례 · '+tries[who]+'번째',1200); return aim(); }
+  state='readyP'; $('rdTitle').textContent='내 차례 · 돌을 세 번 튕겨 집으로'; show('pReady'); say('세 번 튕겨 한 바퀴 돌아 내 땅으로'); draw(); }
+$('btnReady').onclick=()=>{ show(''); aim(); };
+function aim(){ state='aim'; pull=null; say(thrower()+' · '+(flick+1)+'번째 튕김 · '+(flick<2?'밖으로 쭉':'내 땅으로 돌아와요')); if(!thrown&&(who===0||two)){ const f=$('finger'); f.style.left=(px(stone.x)+S*.4)+'px'; f.style.top=(py(stone.y)-S*2.2)+'px'; f.classList.add('down'); f.classList.remove('hidden'); } draw(); }
+const bd=$('board');
+/* 새총처럼: 누른 자리에서 당긴 반대쪽으로 · 당긴 길이 = 멀리 */
+function pullOf(dx,dy){ const L=Math.hypot(dx,dy); return {d:Math.min(1,L/(Math.min(W,H)*.55)), a:Math.atan2(dy,-dx)}; }   // 화면 y 는 아래로 커짐 → 판 y 는 위로
+bd.addEventListener('pointerdown',e=>{ if(state!=='aim') return; const r=bd.getBoundingClientRect(); drag={x:e.clientX-r.left,y:e.clientY-r.top,last:0}; $('finger').classList.add('hidden'); try{ bd.setPointerCapture(e.pointerId); }catch(_){} });
+bd.addEventListener('pointermove',e=>{ if(!drag) return; const r=bd.getBoundingClientRect(); pull=pullOf(e.clientX-r.left-drag.x,e.clientY-r.top-drag.y); if(Math.abs(pull.d-drag.last)>.1){ drag.last=pull.d; sPull(); } draw(); });
+bd.addEventListener('pointerup',()=>{ if(!drag) return; drag=null; if(pull&&pull.d>.04){ thrown=true; return go(pull.d*MAXD,pull.a); } pull=null; draw(); toast('화면을 누른 채 가고 싶은 반대쪽으로 당겼다 놓아요',1600); });
+const jit=()=>Math.random()+Math.random()-1;
+function go(L,a){ L*=1+jit()*.08; a+=jit()*.07; state='move'; pull=null; sFlick(); sSlide(L); const x0=stone.x, y0=stone.y, dur=.35+Math.sqrt(L)*.32; let u=0, tl=performance.now();
+  const step=ts=>{ const dt=Math.max(0,Math.min(.05,(ts-tl)/1000)); tl=ts; flagT+=dt; u=Math.min(1,u+dt/dur); const e=1-(1-u)*(1-u); stone.x=x0+Math.cos(a)*L*e; stone.y=y0+Math.sin(a)*L*e; stone.r+=dt*(1-u)*8;
+    if(stone.x<0||stone.y<0||stone.x>BW||stone.y>BH){ return fail('판 밖으로 나갔어요'); }
+    draw(); if(u<1) raf=requestAnimationFrame(step); else stop(); };
+  raf=requestAnimationFrame(step); }
+function stop(){ const o=who+1, here=cellAt(stone.x,stone.y); flick++;
+  if(here===3-o) return fail((two?(who?'나':'친구'):(who?'내':'다복'))+' 땅에 멈췄어요');
+  if(here===o&&flick>=2){ path.push([stone.x,stone.y]); return win(); }
+  if(here===o&&flick===1){ toast('아직 내 땅이에요 · 밖으로 더 멀리',1300); }
+  path.push([stone.x,stone.y]);
+  if(flick>=3) return fail('세 번 안에 못 돌아왔어요');
+  if(who===1&&!two){ state='cpu'; draw(); setTimeout(cpuFlick,650); } else aim(); }
+function win(){ const o=who+1, n=claim(path,o); state='wait'; sOk(); say2='+'+Math.round(n/grid.length*100)+'% 땅 차지!'; if(n/grid.length>.06){ sDing(); setTimeout(sBark,400); } score();
+  toast(nmOf(who)+' · 땅 넓혔어요 · 지금 '+pct(o)+'%',1500); draw(); setTimeout(()=>{ turn++; nextTurn(); },1700); }
+function fail(t){ cancelAnimationFrame(raf); state='wait'; failAt=[Math.max(0,Math.min(BW,stone.x)),Math.max(0,Math.min(BH,stone.y))]; sFail(); say2=t; draw(); toast(nmOf(who)+' · '+t+'\n'+nmOf(1-who)+' 차례로',1600); setTimeout(()=>{ turn++; nextTurn(); },1800); }
+
+/* 다복 사장님: 같은 규칙 · 내 땅 끝에서 세모를 그리듯 두 번 나갔다 한 번에 돌아옴 · 길이 · 방향을 조금 틀리게 잼(손님 덤 없음 · 손 떨림은 같음) */
+/* 대표 21:01 「다복이 너무 소극적 · 더 공격적으로」: 크게 나갔다 오는 세모 · 가끔 아주 크게(모험) · 손님 쪽으로도 파고듦 */
+/* 대표 21:29 「내가 53% 대 15% · 긴장감 없어 · 더 올려」: 크게 · 가끔 아주 크게 · 손님 집 쪽으로 파고듦 · 길이 · 방향 더 정확
+   세모 꼭짓점이 판 밖이나 손님 땅이면 다시 그림(열 번까지) · 크게 그릴수록 땅이 넓음 */
+let plan=null, CE=.06, CL=[4.6,2.2], CS=[.9,.5];
+function cpuPlan(){ const s=st; let best=null, bs=-1;
+  for(let k=0;k<12;k++){ const bold=Math.random()<.5, tx=Math.random()<.5?BW*.3:BW/2, ty=Math.random()<.5?BH*.35:BH/2;
+    const ang=Math.atan2(ty-s[1],tx-s[0])+(Math.random()-.5)*.6, L=CL[0]+Math.random()*CL[1]+(bold?1.2:0), sp=CS[0]+Math.random()*CS[1], sg=Math.random()<.5?-1:1;
+    const p=[[s[0]+Math.cos(ang-sg*sp/2)*L,s[1]+Math.sin(ang-sg*sp/2)*L],[s[0]+Math.cos(ang+sg*sp/2)*L,s[1]+Math.sin(ang+sg*sp/2)*L],[s[0],s[1]]];
+    const okp=p.slice(0,2).every(q=>q[0]>.4&&q[1]>.4&&q[0]<BW-.4&&q[1]<BH-.4&&cellAt(q[0],q[1])!==1);
+    const area=Math.abs((p[0][0]-s[0])*(p[1][1]-s[1])-(p[1][0]-s[0])*(p[0][1]-s[1]))/2;
+    if(okp&&area>bs){ bs=area; best=p; } }
+  plan=best||[[s[0]+1.5,s[1]-1],[s[0]-1,s[1]-1.5],[s[0],s[1]]]; }
+function cpuFlick(){ const tg=plan[Math.min(2,flick)], dx=tg[0]-stone.x, dy=tg[1]-stone.y, L=Math.hypot(dx,dy)*(1+jit()*CE), a=Math.atan2(dy,dx)+jit()*CE*.6;
+  const d=Math.min(1,L/MAXD); let tl=performance.now(), u=0; state='cpu';
+  const step=ts=>{ const dt=Math.max(0,Math.min(.05,(ts-tl)/1000)); tl=ts; flagT+=dt; u=Math.min(1,u+dt*2); pull={d:d*u,a}; draw(); if(u<1) raf=requestAnimationFrame(step); else setTimeout(()=>go(L,a),150); };
+  raf=requestAnimationFrame(step); }
+
+function end(){ state='end'; const b0=pct(1), b1=pct(2), nm=opName(); score();
+  $('endTitle').textContent=b0>b1?'🎉 내가 이겼어요!':b0<b1?nm+' 승!':'비겼어요'; $('endSub').textContent='차지한 땅 · 나 '+b0+'% · '+nm+' '+b1+'%'; if(b0>b1) sDing(); show('pEnd'); say(b0>b1?'땅 부자!':'다시 해 볼까요?'); draw(); }
+$('btnStart').onclick=()=>start(false); $('btnTwo').onclick=()=>start(true); $('btnAgain').onclick=()=>{ show('pIntro'); state='intro'; resetGrid(); path=[]; stone=null; draw(); };
+function idle(t){ const nt=t/1000; if(state!=='move'){ flagT=nt; draw(); } requestAnimationFrame(idle); }
+resetGrid(); fit(); requestAnimationFrame(idle);
+function simCpu(){ const g0=grid.slice(); let o=2; st=startOf(o); let x=st[0], y=st[1]; const P=[[x,y]]; cpuPlan(); let ok=false;
+  for(let f=0;f<3;f++){ const tg=plan[f], dx=tg[0]-x, dy=tg[1]-y; let L=Math.hypot(dx,dy)*(1+jit()*CE), a=Math.atan2(dy,dx)+jit()*CE*.6; L*=1+jit()*.08; a+=jit()*.07; x+=Math.cos(a)*L; y+=Math.sin(a)*L;
+    if(x<0||y<0||x>BW||y>BH) break; const h=cellAt(x,y); if(h===1) break; P.push([x,y]); if(h===2&&f>=1){ ok=true; break; } }
+  const n=ok?claim(P,2):0; grid=g0; return ok?n/grid.length:-1; }
+window.__td={simCpu,setC(ce,cl,cs){CE=ce;CL=cl;CS=cs},get s(){return {state,who,flick,tries,me:pct(1),op:pct(2),stone,path,st}},setCE(v){CE=v},MAXD,BW,BH,get geo(){return {S,OX,OY}}};
+
+}
+</script>
+</body>
+</html>
