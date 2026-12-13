@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ pay.html · v14-71 · 261212 · [상품 공사 · 오늘 결제 상자(pay-one v6.3)와 같은 말 · 모양] 고르는 칸 「카드 결제 · 계좌이체」 같은 무게(진한 파랑) · 오픈마켓은 아래 · 바로 결제 칸에 결제 방법 두 칩 · 단추 「결제하기」 · 계좌이체 = 토스 퀵계좌이체(현금영수증 소득공제 · 바로 확인 · 바로 발권) · 다른 방법 아래 「기타 문의 ›」 · 입금 후 확인(무통장) 칸 쉼 · 선물(카드 안 포함)도 같은 두 방법 · [무손] 값 · 동의 · 주문번호 · 성공 처리 · 오픈마켓 길 -->
+<!-- ★ 현재 버전 ▶ pay.html · v14-72 · 261213 · [상품 공사 · 총괄-1213-12 ⑤ (다) 대표 결정] 「바로 결제하기」 결제 단추 위 「결제 · 환불 안내를 보내 드릴 이메일」 한 칸(lf/email.js v1 · 주소 고르기 도움 넷 · 틀리면 그 자리) · 결제하기 누를 때 확인 · 이번 탭에만 두었다가 돌아와 tossConfirm 요청에 &email= (서버 tossConfirm v10 이 받아 주문 줄에 적고 여권 발급 때 개인정보 이메일로) · 선물도 같음 · [무손] 그 밖 v14-71 전부 -->
+<!-- (이전) pay.html · v14-71 · 261212 · [상품 공사 · 오늘 결제 상자(pay-one v6.3)와 같은 말 · 모양] 고르는 칸 「카드 결제 · 계좌이체」 같은 무게(진한 파랑) · 오픈마켓은 아래 · 바로 결제 칸에 결제 방법 두 칩 · 단추 「결제하기」 · 계좌이체 = 토스 퀵계좌이체(현금영수증 소득공제 · 바로 확인 · 바로 발권) · 다른 방법 아래 「기타 문의 ›」 · 입금 후 확인(무통장) 칸 쉼 · 선물(카드 안 포함)도 같은 두 방법 · [무손] 값 · 동의 · 주문번호 · 성공 처리 · 오픈마켓 길 -->
 <!-- ★ 현재 버전 ▶ pay.html · v14-73 · 261202 · [소통 352 · 대표 12월 2일 7시 49분 「지어 둔 것은 링크만 붙이면 됨 · 메인에서 확인이 안 됨」] ⑦창 제목 「사랑흐름 · 편지 여행 · 결제」를 고른 상품 이름으로(?item=map › 「사랑흐름 · 마음 여행지도 · 결제」) · 안내 글 「성명」 › 「이름」 두 곳. [무손] 그 밖 v14-72 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ pay.html · v14-72 · 261125 · [합본 F 2묶음 결제 · 통합 표준 v0.2 3장 1] 결제 화면 손님 안내 · 상태 끝을 「~요」로(개인정보 안내 · 선물 확정 · 편 설명 · 결제 완료 / 안 됨 / 확인 중 · 연결 예정 · 이어짐). 그대로 둔 것: 동의 체크 문장 · 선물 글 기본값 · 예시 글. [무손] 그 밖 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ pay.html · v14-71 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
@@ -548,6 +549,7 @@ html.incard .phone{min-height:0!important;height:auto!important;box-shadow:none!
     <div class="sec-t">바로 결제하기</div>
     <div class="pmchips" id="pmChips"><button type="button" data-m="CARD" class="on" onclick="lfPm('CARD')">카드 결제</button><button type="button" data-m="TRANSFER" onclick="lfPm('TRANSFER')">계좌이체</button></div>
     <p class="g" id="tossLead">카드 · 간편결제로 지금 바로 결제하실 수 있어요.</p>
+    <div id="lfEmail"></div>   <!-- ★[v14-72] 결제 · 환불 안내 이메일 한 칸(lf/email.js) -->
     <div class="gsure hidden" id="giftSure">아래 결제하기를 누르시면 선물이 확정돼요.</div>
     <button class="btn btn-navy" id="tossPayBtn" onclick="payWithToss()">결제하기</button>
     <p class="g" style="margin-top:10px" id="tossAfter">결제 창에서 결제를 마치시면 이 화면으로 돌아와 바로 사랑흐름 여권번호를 받으실 수 있어요.</p>
@@ -931,7 +933,18 @@ function lfRq(o, m){
   else { o.card = { useEscrow: false, flowMode: 'DEFAULT' }; }
   return o;
 }
+/* ★[v14-72] 결제 · 환불 안내 이메일 — 결제창 가기 전 이 휴대폰 이번 탭에만 두었다가(sessionStorage) 돌아와 승인 요청에 실어 보냄 · 주소창 · 토스로는 안 보냄 */
+var LF_EM = null;
+function lfEmailOk(){
+  if (!LF_EM && window.LFEmail) { LF_EM = LFEmail.mount('lfEmail', { need: true }); }
+  if (!LF_EM) { return true; }
+  if (!LF_EM.check()) { return false; }
+  try { sessionStorage.setItem('lf_pay_em', LF_EM.get()); } catch (e) { }
+  return true;
+}
+function lfEmailSaved(){ try { var v = sessionStorage.getItem('lf_pay_em') || ''; return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v) ? v : ''; } catch (e) { return ''; } }
 function payWithToss(){
+  if (!lfEmailOk()) { return; }
   if (GIFT) { giftCard(); return; }   /* ★[v14-56] 칸 ⑤ 선물 — 주문을 먼저 적어 둠 */
   if (!P.now) { showToast('금액을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요'); return; }
   if (typeof TossPayments !== 'function') { showToast('결제 모듈을 불러오지 못했어요'); return; }
@@ -1032,6 +1045,7 @@ function lfPayDone(res){
         + '&orderId=' + encodeURIComponent(oid)
         + '&amount=' + encodeURIComponent(amt)
         + '&ag=' + encodeURIComponent(_q.get('ag') || '')   /* ★[v14-55] 472 */
+        + (lfEmailSaved() ? '&email=' + encodeURIComponent(lfEmailSaved()) : '')   /* ★[v14-72] tossConfirm v10 이 주문 줄 「이메일」 칸에 적음 */
         + '&callback=' + cb;
       s.onerror = function(){
         if (done) return; done = true; clearTimeout(timer);
@@ -1754,6 +1768,7 @@ function giftBank(){
 try { if (GIFT && PIECES < 1) { PIECES = 1; } lfGiftPaint(); paintPieces(); } catch (e) { }
 </script>
 <script src="/lf/frame.js?v=17"></script><!-- ★[칸 27-2] 화면 틀 공용 부품 -->
+<script src="/lf/email.js?v=1"></script><script>try{ LF_EM = LFEmail.mount('lfEmail', { need: true }); }catch(e){}</script>
 <script src="/lf/flow.js?v=2"></script>
 <script src="/lf/fx.js?v=3"></script>
 <script src="/lf/thumb.js?v=1"></script>
