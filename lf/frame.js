@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v55.3 · 261213 20:10 · [그때-1213-04 ①] 골목 놀이 /nori/play/{이름}/ = 꽉 찬 놀이 화면이라 띠 없음(가게 번호 있든 없든) · 두 줄은 화면이 준 [data-lf-cr] 자리 안에(없으면 예전처럼 맨 끝) · 숨은 링크는 /nori/ 규칙 그대로(/nori/about/). [무손] v55.2 전부.
+   현재 버전 ▶ lf/frame.js · v55.4 · 261214 08:50 · [상품-1213-07 크로스 점검] look.css 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰. [무손] v55.3 전부.
+   (이전) lf/frame.js · v55.3 · 261213 20:10 · [그때-1213-04 ①] 골목 놀이 /nori/play/{이름}/ = 꽉 찬 놀이 화면이라 띠 없음(가게 번호 있든 없든) · 두 줄은 화면이 준 [data-lf-cr] 자리 안에(없으면 예전처럼 맨 끝) · 숨은 링크는 /nori/ 규칙 그대로(/nori/about/). [무손] v55.2 전부.
    (이전) lf/frame.js · v55.2 · 261213 18:50 · [총괄-1213-20 ⑤] 놀이판 /nori/ 는 가게 번호(?c=)가 있을 때만 고객 결과물(띠 없음 · 두 줄) · 번호 없는 다복 견본은 우리 안내 화면(띠 있음) — 놀이판 body 에 data-lf-own 을 고정으로 달지 않음. [무손] v55.1 전부.
    (이전) lf/frame.js · v55.1 · 261213 13:30 · [그때-1213-02 · 우리-1213-02 · 상품-1213-02] 두 줄 글색은 두 줄이 놓인 자리 바탕만 보고 정함(맨 아래 고정 줄 · 다른 카드 색을 안 따름) · 숨은 링크는 body data-lf-go 가 있으면 그것 · /nori/ → /nori/about/ · /poster/ → /poster/home.html · /g/ → /travel/. [무손] v55 전부.
    (이전) lf/frame.js · v55 · 261213 12:20 · [대표 12:15 「C-3 권고대로」] 고객 결과물 · 받는 화면 맨 아래 두 줄 「© 2026 · Unauthorized use prohibited · 무단 복제 금지 / 사랑흐름 LoveFlow(그 상품 입구 링크)」 8.5 · 바탕 글자색 옅게 · 바닥 줄(lfft)은 감춤. [무손] v54 전부.
@@ -502,7 +503,7 @@ window.LFKakaoOut = function (u, auto) {
     if (document.getElementById('lfxTop')) { return; }
     document.documentElement.classList.add('lfx');
     if (!document.getElementById('lfLookCss')) {
-      var lk = document.createElement('link'); lk.id = 'lfLookCss'; lk.rel = 'stylesheet'; lk.href = '/lf/look.css?v=1';
+      var lk = document.createElement('link'); lk.id = 'lfLookCss'; lk.rel = 'stylesheet'; lk.href = 'https://www.loveflow.ai.kr/lf/look.css?v=1';   /* ★v55.4 uriyagi.kr · work 에서도 찾게 사랑흐름 주소로(상품-1213-07 404) */
       (document.head || document.documentElement).appendChild(lk);
     }
     var st = document.createElement('style'); st.id = 'lfxCss'; st.appendChild(document.createTextNode(CSS));

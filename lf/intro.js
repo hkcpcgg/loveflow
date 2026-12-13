@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.12 · 2026-12-14 08:50 · 총괄 · 상품-1213-07 크로스 점검 · icons.js 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰 · [무손] v1.11 전부
  * v1.11 · 2026-12-13 19:35 · 총괄 · AI-1213-05 ① · 총괄-1213-20 ② 입구 첫 장 영상 위 한 줄: watchTop 영상 표지 글 = watch[0].title(있으면 그 글 · 빈 글 '' 이면 글 없음 · 없으면 예전처럼 「영상으로 보기」) · 글은 <b class="wtt"> · [무손] v1.10 전부
  * v1.10 · 2026-12-13 00:50 · 총괄 · 대표 23:32 「이미 쓰고 계신가요?」 말 쓰지 않음 → v1.9 미리보기 바꾸기를 끔(「이미 만드신 분」 그대로)
  * v1.9 · 2026-12-12 23:35 · 총괄 · 설계도 v3 화면 D 미리보기(?pv=1 켠 휴대폰만) · 「이미 만드신 분」 줄 · 상자 → 「이미 쓰고 계신가요? 내 서비스 ›」 한 줄 · 평소 화면은 v1.8 그대로
@@ -132,7 +133,7 @@
   function icons(el) {
     function fix() { [].forEach.call(el.querySelectorAll('.pr b[data-n]'), function (b) { var t = window.LFIcon && LFIcon.of(b.getAttribute('data-n')); if (t) b.textContent = t; }); }
     if (window.LFIcon) return fix();
-    var sc = document.querySelector('script[data-lficons]'); if (!sc) { sc = document.createElement('script'); sc.src = '/lf/icons.js?v=2'; sc.setAttribute('data-lficons', '1'); document.head.appendChild(sc); }
+    var sc = document.querySelector('script[data-lficons]'); if (!sc) { sc = document.createElement('script'); sc.src = 'https://www.loveflow.ai.kr/lf/icons.js?v=2'; sc.setAttribute('data-lficons', '1'); document.head.appendChild(sc); }
     sc.addEventListener('load', fix);
   }
   function isMake(u) { return /\/(make|new|order|buy|pay)(\.html|\/|$)|[?&]m=pay/.test(u || ''); }
