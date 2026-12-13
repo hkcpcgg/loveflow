@@ -1,0 +1,52 @@
+# ★ 현재 버전 ▶ .github/workflows/nightly-check.yml · v1 · 261213 · [총괄-1213-37 ④] 매일 밤 자동 전수 점검
+# 새벽 3시 41분(한국 시각)에 loveflow · uriyagi main 을 받아 tools/check/std21.py(표준 v2.1 전수)를 돌림
+# 결과: 실행 화면 「Summary」에 숫자 · 걸린 곳 · std21.json 은 내려받기(7일 보관) · 화면 오류가 있으면 빨간 표시(실패)
+name: 매일 밤 전수 점검
+on:
+  schedule:
+    - cron: '41 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightly-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: loveflow
+      - uses: actions/checkout@v4
+        with:
+          repository: hkcpcgg/uriyagi
+          path: uriyagi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: 전수 점검
+        run: |
+          python loveflow/tools/check/std21.py loveflow uriyagi std21.json | tee out.txt
+          {
+            echo '## 매일 밤 전수 점검'
+            echo '```'
+            cat out.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: std21
+          path: std21.json
+          retention-days: 7
+      - name: 화면 오류가 있으면 실패
+        run: |
+          n=$(grep -m1 '^오류 ' out.txt | awk '{print $2}')
+          echo "화면 오류 $n"
+          test "${n:-1}" = "0"
