@@ -51,7 +51,8 @@ JS = r"""() => {
   const hits = [];
   const re = /(.{0,8})여권/g; let m;
   while ((m = re.exec(t))) { const pre = m[1]; if (!/사랑흐름\s*$/.test(pre)) hits.push((pre + '여권' + t.substr(m.index + m[0].length, 6)).replace(/\s+/g, ' ')); }
-  return { own: document.documentElement.classList.contains('lfx-own'), cr: !!document.getElementById('lfOwnCr'), passport: hits.slice(0, 5), n: hits.length };
+  const leak = /-->|<!--/.test(t.slice(0, 600));
+  return { leak: leak, own: document.documentElement.classList.contains('lfx-own'), cr: !!document.getElementById('lfOwnCr'), passport: hits.slice(0, 5), n: hits.length };
 }"""
 
 async def worker(b, q, res):
@@ -87,6 +88,9 @@ async def main():
     print('「여권」 단독', sum(1 for r in res.values() if r.get('n')))
     for u, r in res.items():
         if r.get('n'): print('  여권', u, r['n'], r['passport'][:3])
+    print('화면에 코드 글자(-->) 보임', sum(1 for r in res.values() if r.get('leak')))
+    for u, r in res.items():
+        if r.get('leak'): print('  코드', u)
     print('고객 결과물인데 두 줄 없음', sum(1 for u in own if not res[u].get('cr')))
     for u in own:
         if not res[u].get('cr'): print('  두줄', u)
