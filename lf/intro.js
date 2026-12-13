@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.11 · 2026-12-13 19:35 · 총괄 · AI-1213-05 ① · 총괄-1213-20 ② 입구 첫 장 영상 위 한 줄: watchTop 영상 표지 글 = watch[0].title(있으면 그 글 · 빈 글 '' 이면 글 없음 · 없으면 예전처럼 「영상으로 보기」) · 글은 <b class="wtt"> · [무손] v1.10 전부
  * v1.10 · 2026-12-13 00:50 · 총괄 · 대표 23:32 「이미 쓰고 계신가요?」 말 쓰지 않음 → v1.9 미리보기 바꾸기를 끔(「이미 만드신 분」 그대로)
  * v1.9 · 2026-12-12 23:35 · 총괄 · 설계도 v3 화면 D 미리보기(?pv=1 켠 휴대폰만) · 「이미 만드신 분」 줄 · 상자 → 「이미 쓰고 계신가요? 내 서비스 ›」 한 줄 · 평소 화면은 v1.8 그대로
  * v1.8 · 2026-12-12 22:45 · 총괄 · 이사회 121차 결정 1 · 3 · 대표 22:36 「권고대로」 · 입구에서 「함께 쓰면 좋은 상품」 · 패키지 큰 상자 · 다복 명함 견본 뺌 → 만들기 화면 바닥 「여러 서비스를 함께 준비하신다면 · 사랑흐름 패키지 ›」 한 줄 · 「함께 쓰면 좋아요」 화면 없어짐(o.pair 는 받아도 안 그림)
@@ -178,7 +179,7 @@
     var mk = o.make ? String(o.make.label).replace(/\s*›\s*$/, '') : '만들기', mw = o.mine && o.mine.href ? (o.mine.what || (o.mine.label || '').replace(/^내가 만든\s*/, '') || '것') : '';
     var sv = seg.vids && seg.vids.replace(/<[^>]*>/g, '').trim(), ss = seg.vid && seg.vid.replace(/<[^>]*>/g, '').trim();
     var L = [   /* ★v1.1 설득 차례 그대로 · 짧은 덩이는 한 화면에 둘(대표 15:37 「짧으면 한 화면에 2개 · 순서는 흐트러지지 않게」) */
-      ['이렇게 쓰여요', (seg.title || '') + (o.watchTop && o.watch && o.watch[0] ? '<button type="button" class="wtop wt" data-wi="0"><i style="background-image:url(\'' + esc(o.watch[0].img) + '\')"><u>▶</u></i><b>영상으로 보기</b></button>' : '') + (seg.samples || '') + (mw ? '<a class="pmn" href="' + esc(o.mine.view || o.mine.href) + '">이미 만드신 분 · 내 ' + esc(mw) + ' 보기 ›</a>' : '')],
+      ['이렇게 쓰여요', (seg.title || '') + (o.watchTop && o.watch && o.watch[0] ? '<button type="button" class="wtop wt" data-wi="0"><i style="background-image:url(\'' + esc(o.watch[0].img) + '\')"><u>▶</u></i>' + (o.watch[0].title === '' ? '' : '<b class="wtt">' + esc(o.watch[0].title || '영상으로 보기') + '</b>') + '</button>' : '') + (seg.samples || '') + (mw ? '<a class="pmn" href="' + esc(o.mine.view || o.mine.href) + '">이미 만드신 분 · 내 ' + esc(mw) + ' 보기 ›</a>' : '')],
       [o.canTitle || '이런 게 돼요', seg.can],
       [sv && ss ? '영상 · 보내는 법' : sv ? '영상으로 보기' : '보내는 법', (seg.vids || '') + (seg.vid || '')],
       ['알아 두기', seg.info],
