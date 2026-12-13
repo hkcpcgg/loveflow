@@ -1,4 +1,5 @@
-/* /poster/art.js · v1 · 261124 — 디지털 포스터 갈래 여덟(이름 · 갈래 칸 이름 · 바탕 색 · 준비 그림)
+/* /poster/art.js · v2 · 261213 · [상품 공사 · 총괄-1213-12 ② 고객 결과물] QR 칸 이름이 비면 「사랑흐름 디지털 전단지」 대신 전단지 제목 · 맨 아래 사랑흐름 표시(.pmark)는 보는 화면이 감춤 · [무손] 그 밖 v1 전부
+   (이전) /poster/art.js · v1 · 261124 — 디지털 포스터 갈래 여덟(이름 · 갈래 칸 이름 · 바탕 색 · 준비 그림)
    갈래 이름 · 칸 이름 = GPT 사전 조율 회신(261124) 2장 · 6장. 그림은 사랑흐름이 그린 SVG(사진 아님).
    쓰는 곳: /poster/index.html(보는 화면) · /poster/make.html(만드는 화면). */
 (function (w) {
@@ -174,7 +175,7 @@
       + (more.length ? '<div class="pm"><div class="pm-t">' + e(K.more) + '</div>' + more.map(function (x) { return '<span>' + e(x) + '</span>'; }).join('') + '</div>' : '')
       + (rows ? '<div class="pi">' + rows + '</div>' : '')
       + '<div class="pq">' + (o.qr ? '<div class="qr">' + o.qr + '</div>' : '')
-      + '<div class="qt"><b>' + e(p.host || '사랑흐름 디지털 전단지') + '</b><span>' + (o.qr ? 'QR을 스캔하면 이 전단지가 열려요' : '만들기를 마치면 이 자리에 QR이 들어가요') + '</span></div></div>'
+      + '<div class="qt"><b>' + e(p.host || p.title || '') + '</b><span>' + (o.qr ? 'QR을 스캔하면 이 전단지가 열려요' : '만들기를 마치면 이 자리에 QR이 들어가요') + '</span></div></div>'
       + '<div class="pmark"><img src="/logo-96.png" alt="">사랑흐름 디지털 전단지' + (o.sample ? ' · 미리보기' : '') + '</div>'
       + '</div></section>';
   };

@@ -100,7 +100,7 @@ html='''<!DOCTYPE html>
 <script>window.NORI_EDU=/[?&]edu=1(&|$)/.test(location.search);if(window.NORI_EDU){document.documentElement.classList.add('edu');}</script>
 <style>'''+css.replace('/* 그때그놀이-016 · 메인 화면 7차','/* 그때그놀이-017 · 다복 손님용 놀이 입구(링크 하나로 바로 놂) — 016 메인 7차 바탕')+'''</style>
 </head>
-<body data-lf-own>
+<body>
 <div class="app">
 '''+scr+'''
 </div>
