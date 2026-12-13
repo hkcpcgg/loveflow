@@ -73,8 +73,7 @@ def restructure(scr):
       + '@@ROOM@@'
       + '<div class="fam"></div>'  # v3.30 설계도 v3 K 꼴(총괄-1212-46 · 49 ③): 「함께하는 곳」 · 「사랑흐름 서비스 고르기」 걷음(서비스 사이 이동은 위 · 아래 띠만 · 총괄-1212-45 ①) · 빈 칸은 사업장 소개(cardFix) 자리로만 남김
       + '<p class="own"><button type="button" data-own="admin">관리자 창</button><span>·</span><button type="button" data-own="home">홈 화면에 추가</button></p>'
-      + '<a class="kopen" href="/nori/about/">우리 가게에도 놀이 열기 ›</a>'  # v3.30 K 꼴 맨 아래 단추 하나(총괄-1212-49 ③)
-      + '</div><div data-lf-svc="nori"></div><div id="lfFoot" data-refund="0"></div>'
+      + '</div><div id="lfFoot" data-refund="0"></div>'  # v3.31 고객 결과물(총괄-1213-13 · 17): 서비스 띠 자리 걷음 · 맨 아래 두 줄은 공통 틀(frame v55)이 붙임
       + '<nav class="fbar" aria-label="아래 막대"><div>'
         '<button type="button" id="fGift"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19V6h-19zM12 6v14"/></svg>내 선물함</button>'
         '<button type="button" id="fHome" class="home" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg></button>'
@@ -197,7 +196,7 @@ html,body,.app,.body{background:#FFFCF7!important}
 .fam a,.own button{min-height:48px!important;display:inline-flex!important;align-items:center;justify-content:center}
 /* 261126 사랑흐름 서비스 이용 입구 한 줄 (총괄 47번) — 글자 링크 · 누르는 곳 48 · 교육용에서는 감춤 */
 .fuse{margin:6px 0 0;text-align:center}.fuse a{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;font-size:13.5px;font-weight:800;color:#1E4A76;text-decoration:none}.edu .fuse{display:none!important}
-.kopen{display:flex;align-items:center;justify-content:center;min-height:52px;margin:18px 0 6px;border:1.5px solid #1E4A76;border-radius:999px;color:#1E4A76!important;background:#fff;font-size:16px;font-weight:800;text-decoration:none}
+#lfOwnCr{color:#5b6470!important;opacity:.75!important}  /* v3.31 공통 두 줄: 틀이 화면 맨 아래(남색 바닥 단추 줄)를 보고 흰 글로 칠해 크림 바탕에 안 보임 → 놀이판 글색으로 */
 /* 교육용 주소 /nori/?edu=1 (사랑흐름-총괄-019 · 놀이-총괄-007 · 대표 261125 15:43 진행): 선물 띠 · 선물 문구 · 내 선물함 감춤(아래 띠 가운데 맞춤은 그대로) · 판 기록 안 남김 */
 .eduN{display:none}.edu .eduN{display:block;margin:12px 0 4px;text-align:center;font-size:15px;font-weight:700;color:#2E3A46}.edu .mq,.edu .lure{display:none!important}.edu #fGift{visibility:hidden}
 /* 흐르는 「푸짐한 선물」 띠: 띠는 그대로 · 색만 v0.2 (대표 결정 261125 14:47 · 사랑흐름-놀이-004) */

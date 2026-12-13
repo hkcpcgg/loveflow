@@ -100,7 +100,7 @@ html='''<!DOCTYPE html>
 <script>window.NORI_EDU=/[?&]edu=1(&|$)/.test(location.search);if(window.NORI_EDU){document.documentElement.classList.add('edu');}</script>
 <style>'''+css.replace('/* 그때그놀이-016 · 메인 화면 7차','/* 그때그놀이-017 · 다복 손님용 놀이 입구(링크 하나로 바로 놂) — 016 메인 7차 바탕')+'''</style>
 </head>
-<body>
+<body data-lf-own>
 <div class="app">
 '''+scr+'''
 </div>
@@ -168,7 +168,6 @@ html='''<!DOCTYPE html>
   if(location.hash==='#admin'){ var tries=0; (function go(){ tries++; if(window.NORI_API&&window.NORI_KK===undefined&&tries<12){ setTimeout(go,300); return; } var b=document.querySelector('.own [data-own=admin]'); if(b) b.click(); })(); } })();   /* v3.28 서버 답(카카오 단추 여부)을 3초까지 기다림 */
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
-<script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </body>
 </html>
