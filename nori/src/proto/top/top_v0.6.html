@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>팽이치기 · 시안 v0.6</title>
+<meta name="claude:search" content="옛날 겨울 얼음판 놀이 팽이치기를 휴대폰 놀이로 만든 시안입니다. 화면을 한 번 눌러 끈을 당겨 팽이를 돌리고, 팽이 둘레 고리가 초록일 때 다시 눌러 팽이채로 쳐서 오래 버팁니다. 20초 버티면 만점, 다복 사장님과 두 차례 합계로 겨룹니다.">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--yel:#F2B632;--grn:#2E9E5B;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .on{border-color:currentColor}
+.score b{font-size:20px}
+.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block}
+.panel{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px 18px;max-height:92%;overflow:auto}
+.panel h3{margin:0 0 2px;font-size:19px;text-align:center}
+.panel .hint{margin:0 0 10px;text-align:center;font-size:13.5px;color:var(--sub)}
+.row{margin:10px 0 0}
+.row p{margin:0 0 6px;font-size:14.5px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts button{border:2px solid #E4E0D8;background:#FAF8F3;border-radius:14px;padding:6px 4px 8px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:#E9F0FF;color:var(--blue)}
+.opts svg{width:64px;height:40px}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+.story{background:#FFF6E4;border-radius:14px;padding:12px 14px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.how div{background:#FAF8F3;border:1.5px solid #E4E0D8;border-radius:12px;padding:6px;text-align:center}
+.how svg{width:100%;height:44px}
+.how b{display:block;font-size:13.5px;color:var(--navy)}
+.how span{display:block;font-size:12.5px;color:var(--sub);line-height:1.35}
+.tip{background:#EEF4FF;border:1.5px solid #C9D8F5;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 2px}
+.tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.tip em{font-style:normal;font-weight:800;color:#C2410C}
+.hidden{display:none}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .25s;white-space:pre-line}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fl 1.6s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(-56px,36px);opacity:1}80%{transform:translate(-56px,36px);opacity:1}100%{transform:translate(-56px,36px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">팽이치기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span>한 차례 20초 버티면 만점 · 두 차례 · 합계</span></div>
+  <div class="score"><div class="me" id="scMe">나 <b id="bMe">0.0</b><i>초</i><i id="tMe">· 0/2</i></div><div class="op" id="scOp"><i id="tOp">0/2 ·</i><span id="nOp">다복 사장님</span> <b id="bOp">0.0</b><i>초</i></div></div>
+  <div id="say">팽이를 돌려 오래 버텨요</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="finger hidden" id="finger">👆</div>
+
+    <div class="panel" id="pIntro">
+      <div class="story">🌀 <b>그때는</b><br>겨울이면 꽁꽁 언 논이나 개울 얼음판에서<br>나무 팽이에 끈을 감아 「휙」 돌리고,<br>팽이채로 「탁, 탁」 쳐서 오래오래 돌렸지요.<br>누구 팽이가 오래 도나 겨루었어요.<br><b>얼음판에서 팽이 쳐 보셨어요?</b></div>
+      <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
+    </div>
+    <div class="panel hidden" id="pReady">
+      <h3 id="rdTitle">내 차례</h3>
+      <p class="hint"><b>팽이나 채를 누르지 않아도 돼요 · 화면 아무 곳이나 톡</b></p>
+      <div class="how">
+        <div><svg viewBox="0 0 90 50"><line x1="5" y1="44" x2="85" y2="44" stroke="#9CC7DA" stroke-width="3"/><path d="M45 43 L40 36 L30 22 L30 16 L60 16 L60 22 L50 36 Z" fill="#D9A15B" stroke="#7A4E25" stroke-width="1.5"/><path d="M33 26 L57 22 M35 31 L55 27" stroke="#EDE3CF" stroke-width="2"/><path d="M30 28 Q15 34 6 26" stroke="#B9A98A" stroke-width="2" fill="none"/><text x="2" y="14" font-size="11" font-weight="900" fill="#1E4A76">휙!</text></svg><b>① 화면 아무 곳이나 톡</b><span>감긴 끈을 당겨 팽이를 돌려요</span></div>
+        <div><svg viewBox="0 0 90 50"><ellipse cx="50" cy="43" rx="26" ry="6" fill="rgba(46,158,91,.18)" stroke="#2E9E5B" stroke-width="3"/><path d="M50 43 L45 36 L36 22 L36 16 L64 16 L64 22 L55 36 Z" fill="#D9A15B" stroke="#7A4E25" stroke-width="1.5"/><line x1="6" y1="8" x2="22" y2="22" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round"/><path d="M22 22 Q30 30 38 24" stroke="#B9A98A" stroke-width="2" fill="none"/><text x="68" y="14" font-size="11" font-weight="900" fill="#2E9E5B">탁!</text></svg><b>② 고리가 초록일 때 톡</b><span>팽이채로 탁 · 다시 쌩쌩 돌아요</span></div>
+        <div><svg viewBox="0 0 90 50"><text x="45" y="24" text-anchor="middle" font-size="16" font-weight="900" fill="#2F64E0">20초</text><text x="45" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#5b6470">만점</text></svg><b>③ 오래 버티기</b><span>쓰러지기 전까지 초를 세요</span></div>
+      </div>
+      <div class="tip hidden" id="tip"></div>
+      <button class="go" id="btnReady" type="button">돌리러 가기</button>
+    </div>
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">끝</h3>
+      <p class="hint" id="endSub"></p>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let AC=null, SON=true;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function noise(dur,f0,f1,vol,q){ const a=ac(); if(!a||!SON) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=q||1.2; f.frequency.setValueAtTime(f0,a.currentTime); f.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+  const g=a.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+function tone(f,d,v,at,f2){ const a=ac(); if(!a||!SON) return; const t0=a.currentTime+(at||0), o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.setValueAtTime(f,t0); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t0+d); g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+.008); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+.05); }
+
+function person(x,y,c,h,g,up,k,sk){ const m=M(); X.save(); X.translate(x,y); X.scale(k||1,k||1); X.lineCap='round'; X.strokeStyle=sk?'#F0C9A8':c; X.lineWidth=m*(sk?.1:.15);
+  X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.16,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.16,m*.75); X.stroke(); X.strokeStyle=c;
+  if(sk){ X.fillStyle=c; X.beginPath(); X.moveTo(-m*.14,-m*.5); X.lineTo(m*.14,-m*.5); X.lineTo(m*.34,m*.3); X.lineTo(-m*.34,m*.3); X.closePath(); X.fill(); }
+  X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(0,-m*.85); X.stroke();
+  X.lineWidth=m*.12; X.beginPath(); X.moveTo(0,-m*.75); X.lineTo(-m*.32,-m*(up?1.35:.4)); X.moveTo(0,-m*.75); X.lineTo(m*.32,-m*(up?1.35:.4)); X.stroke();
+  X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(0,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle=h; X.beginPath(); X.arc(0,-m*1.17,m*.2,Math.PI,0); X.fill();
+  if(g===2){ X.beginPath(); X.arc(-m*.2,-m*1.05,m*.08,0,7); X.arc(m*.2,-m*1.05,m*.08,0,7); X.fill(); } X.restore(); }
+
+const sPull=()=>{ noise(.28,500,2200,.3,1.1); tone(180,.15,.25,.18,110); };     // 끈 휙 · 얼음에 툭
+const sWhip=v=>{ noise(.1,900,3200,.28,1.3); tone(1500,.04,.25*v+.08,.08); tone(700,.06,.2*v,.09); };   // 휙 탁!
+const sMiss=()=>{ noise(.12,700,2400,.2,1.2); tone(420,.08,.15,.08,300); };      // 헛채 · 팽이 휘청
+const sFall=()=>{ tone(260,.18,.3,0,90); [0,.12,.22,.3].forEach((t,i)=>tone(500-i*60,.05,.15,t)); };   // 탁 · 데구르르
+const sBark=()=>{ tone(520,.09,.3,0,380); tone(560,.1,.28,.16,400); };
+const sDing=()=>{ [880,1320].forEach((f,i)=>tone(f,.5,.22,i*.12)); };
+let hum=null;   // 도는 소리(빠를수록 높게)
+function humOn(){ const a=ac(); if(!a||!SON||hum) return; const o=a.createOscillator(), g=a.createGain(), f=a.createBiquadFilter(); o.type='sawtooth'; f.type='lowpass'; f.frequency.value=500; g.gain.value=.0001; o.connect(f); f.connect(g); g.connect(a.destination); o.start(); hum={o,g}; }
+function humSet(s){ if(!hum||!AC) return; const t=AC.currentTime; hum.o.frequency.setTargetAtTime(70+170*s,t,.05); hum.g.gain.setTargetAtTime(SON?.035*Math.min(1,s*1.4):.0001,t,.05); }
+function humOff(){ if(!hum) return; try{ hum.g.gain.setTargetAtTime(.0001,AC.currentTime,.03); hum.o.stop(AC.currentTime+.2); }catch(e){} hum=null; }
+$('snd').onclick=()=>{ SON=!SON; $('snd').textContent=SON?'소리 켬':'소리 끔'; if(!SON) humOff(); };
+
+/* ── 결과 표(손님 · 다복 사장님 같은 규칙) ──
+   팽이 힘(s) 1 에서 시작해 점점 느려짐 · 뒤로 갈수록 더 빨리 느려짐
+   칠 때 힘이 .25~.6(초록) = 딱! 힘 +.5 · .6 넘게(아직 빠름) = 헛채 힘 -.05 휘청
+   .12~.25(주황) = 아슬아슬 +.28 · .08 아래 = 쓰러짐 · 20초 버티면 만점 */
+const CAP=20, G1=.22, G2=.6, O1=.07, FALL=.05;
+const rate=t=>.1*(1+t/5);
+/* 팽이는 늘 조금씩 기우뚱 돎(느려질수록 · 휘청일수록 크게) · 오른쪽(바깥)으로 기울 때 치면 채가 더 밀어 넘어짐 */
+const LEAN=.22;
+const amp=(s,w)=>.06+Math.max(0,.55-s)*.9+w;
+const precRate=s=>3.0+2.0*(1-Math.max(0,s));
+function whipOut(s,tl,w){ if(s<O1) return {k:'none',s,w};
+  if(tl>LEAN) return {k:'topple',s,w};                              // 바깥으로 기운 팽이를 침 = 넘어짐
+  if(s>G2) return w>.3?{k:'topple',s,w}:{k:'early',s:s-.05,w:w+.45}; // 아직 빠른데 세게 = 휘청 · 휘청일 때 또 치면 넘어짐
+  if(s>=G1) return {k:'good',s:Math.min(1,s+.5),w:.08};              // 딱 좋게 = 다시 쌩쌩 · 조금 띠뚱
+  return {k:'late',s:s+.3,w:Math.min(.3,w+.12)}; }                    // 늦게 = 살아나되 더 띠뚱
+function zone(s,tl){ return s<O1?'r':tl>LEAN?'lean':s>G2?'w':s>=G1?'g':'o'; }
+
+const cv=$('cv'); let X,W=0,H=0,DPR=1;
+function fit(){ const b=$('board'); W=b.clientWidth; H=b.clientHeight; DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0); draw(); }
+addEventListener('resize',fit);
+const M=()=>Math.min(W/7,H/5.2);
+const GY=()=>H*.6, FY=()=>H*.6+M()*.9, sx=x=>W*.27+(x-cam)*M(), GAP=1.1;   /* 팽이는 내 발 앞 가까이(대표 15:23 그림) */
+let rope=null, hopY=0, hopV=0, jolt=0, flagT=0, S=0, A=0, T=0, wob=0, prec=0, tx=0, plX=0, topX=1.1, topV=0, cam=0, walk=0, swingT=-1, pullT=-1, fallT=-1, tilt=0, say2='', who=0, cd=0;
+const FR=[{x:-.6,c:'#E27A9A',h:'#3b2a1a',g:2,sk:1},{x:-1.15,c:'#2E9E5B',h:'#5a3a22',g:0},{x:-1.7,c:'#E2A62B',h:'#2b2b2b',g:2,sk:1}];
+/* 강아지: 채 휘두르는 곳(사람과 팽이 사이)에는 오지 않음 · 팽이 오른쪽 눈둑 위에서만 */
+const DOGS=[{x:.86,c:'#E3A532',ear:'#A86F17',belly:'#F3CB7A',k:.95,f:-1},{x:.93,c:'#FFFFFF',ear:'#E3CFAF',k:.78,f:-1,play:1}];
+function dog(x,y,c,k,f,i){ const D=DOGS[i], m=M()*k, run=D.play||D.jump, ph=flagT*(run?14:3)+i; X.save(); X.translate(x,y-(D.jump?Math.abs(Math.sin(flagT*9))*m*.35:0)); X.scale(f||1,1); X.fillStyle=c;
+  const lg=run?Math.sin(ph)*m*.12:0; X.lineWidth=m*.07; X.strokeStyle=c; X.lineCap='round';
+  [[-.25,lg],[-.12,-lg],[.15,lg],[.28,-lg]].forEach(p=>{ X.beginPath(); X.moveTo(p[0]*m,-m*.28); X.lineTo(p[0]*m+p[1],0); X.stroke(); });
+  X.strokeStyle='rgba(70,50,30,.55)'; X.lineWidth=1.3; X.beginPath(); X.ellipse(0,-m*.36,m*.36,m*.16,0,0,7); X.fill(); X.stroke(); if(D.belly){ X.fillStyle=D.belly; X.beginPath(); X.ellipse(m*.04,-m*.29,m*.22,m*.07,0,0,7); X.fill(); X.fillStyle=c; }
+  X.beginPath(); X.arc(m*.38,-m*.5,m*.15,0,7); X.fill(); X.stroke();
+  X.fillStyle=D.ear; X.beginPath(); X.ellipse(m*.33,-m*.6,m*.06,m*.11,.5,0,7); X.fill(); X.fillStyle='rgba(40,28,18,.85)'; X.beginPath(); X.arc(m*.46,-m*.52,m*.025,0,7); X.fill(); X.beginPath(); X.arc(m*.53,-m*.47,m*.03,0,7); X.fill();
+  X.strokeStyle=c; X.lineWidth=m*.06; X.beginPath(); X.moveTo(-m*.34,-m*.42); X.lineTo(-m*.5,-m*(.62+Math.sin(flagT*14+i)*.08)); X.stroke(); X.restore(); }
+function thrower(){ return who===0?'나':(two?'친구':'다복 사장님'); }
+
+/* 팽이: 나무 몸통 · 윗면 빨강 노랑 무늬가 돎 · 힘이 빠지면 기우뚱 */
+function drawTop(x,y,m,wound){ const r=m*.5, h=m*1.0; X.save(); X.translate(x,y);
+  if(fallT<0){ X.fillStyle='rgba(60,90,110,.22)'; X.beginPath(); X.ellipse(Math.sin(tilt)*h*.3,hopY*m,r*1.1*(1-hopY*.6),r*.22*(1-hopY*.6),0,0,7); X.fill(); }
+  X.rotate(tilt+jolt*Math.cos(flagT*22));
+  X.fillStyle='#D9A15B'; X.strokeStyle='#7A4E25'; X.lineWidth=1.5; X.beginPath(); X.moveTo(0,0); X.lineTo(-r*.25,-h*.18); X.lineTo(-r,-h*.62); X.lineTo(-r,-h*.78); X.lineTo(r,-h*.78); X.lineTo(r,-h*.62); X.lineTo(r*.25,-h*.18); X.closePath(); X.fill(); X.stroke();
+  X.fillStyle='#555'; X.beginPath(); X.arc(0,-1,m*.04,0,7); X.fill();   // 쇠 심
+  X.fillStyle='#2F64E0'; X.fillRect(-r*.62,-h*.42,r*1.24,h*.05);        // 몸통 띠
+  const fast=S*(1-fallT*0);
+  for(let k=0;k<8;k++){ const g=A+k*Math.PI/4, c=Math.cos(g); if(Math.sin(g)<0) continue; X.strokeStyle=k%2?'rgba(214,51,63,'+(.9-fast*.6)+')':'rgba(242,182,50,'+(.9-fast*.6)+')'; X.lineWidth=m*.05; X.beginPath(); X.moveTo(c*r*.96,-h*.62); X.lineTo(c*r*.96,-h*.78); X.moveTo(c*r*.58,-h*.4); X.lineTo(c*r*.2,-h*.18); X.stroke(); }
+  if(fast>.3){ X.fillStyle='rgba(230,120,70,'+(fast*.35)+')'; X.fillRect(-r,-h*.78,r*2,h*.16); }
+  const cy=-h*.78; for(let k=0;k<6;k++){ X.fillStyle=k%2?'#D6333F':'#F2B632'; X.beginPath(); X.moveTo(0,cy); X.ellipse(0,cy,r,r*.3,0,A+k*Math.PI/3,A+(k+1)*Math.PI/3); X.closePath(); X.fill(); }
+  if(fast>.3){ X.fillStyle='rgba(240,140,60,'+(fast*.55)+')'; X.beginPath(); X.ellipse(0,cy,r,r*.3,0,0,7); X.fill(); }
+  X.strokeStyle='#7A4E25'; X.lineWidth=1.2; X.beginPath(); X.ellipse(0,cy,r,r*.3,0,0,7); X.stroke(); X.fillStyle='#7A4E25'; X.beginPath(); X.ellipse(0,cy,r*.12,r*.04,0,0,7); X.fill();
+  if(wound){ X.strokeStyle='#EDE3CF'; X.lineWidth=m*.035; for(let i=0;i<4;i++){ const yy=-h*(.24+i*.09), ww=r*(.33+i*.2); X.beginPath(); X.moveTo(-ww,yy+h*.03); X.lineTo(ww,yy-h*.03); X.stroke(); } }
+  X.restore(); }
+
+function draw(){ if(!X) return; const m=M(), gy=GY(), fy=FY();
+  const sk=X.createLinearGradient(0,0,0,gy); sk.addColorStop(0,'#FFD9B0'); sk.addColorStop(.6,'#FFEBD2'); sk.addColorStop(1,'#FFF6EA'); X.fillStyle=sk; X.fillRect(0,0,W,gy);
+  X.fillStyle='rgba(255,196,110,.5)'; X.beginPath(); X.arc(W*.8,H*.13,m*.95,0,7); X.fill(); X.fillStyle='#FFB85C'; X.beginPath(); X.arc(W*.8,H*.13,m*.6,0,7); X.fill();
+  // 먼 산(눈 덮임 · 천천히 지나감)
+  const po=-(cam*m*.15)%(W*.62);
+  for(let i=-1;i<3;i++){ const bx=po+i*W*.62; X.fillStyle='#AFC3B2'; X.beginPath(); X.moveTo(bx,gy); X.quadraticCurveTo(bx+W*.31,gy-H*.3,bx+W*.62,gy); X.fill(); X.fillStyle='rgba(255,255,255,.85)'; X.beginPath(); X.moveTo(bx+W*.2,gy-H*.12); X.quadraticCurveTo(bx+W*.31,gy-H*.21,bx+W*.42,gy-H*.12); X.quadraticCurveTo(bx+W*.31,gy-H*.15,bx+W*.2,gy-H*.12); X.fill(); }
+  // 눈둑 · 얼음판(길게 언 개울 · 팽이 따라 지나감)
+  X.fillStyle='#F6F3EC'; X.fillRect(0,gy-m*.08,W,H-gy); X.fillStyle='#E4E0D6'; X.fillRect(0,gy-m*.08,W,2);
+  const ig=X.createLinearGradient(0,gy+m*.2,0,H); ig.addColorStop(0,'#BFDCEA'); ig.addColorStop(1,'#D9ECF4'); X.fillStyle=ig; X.fillRect(0,gy+m*.3,W,H-gy-m*.3);
+  X.fillStyle='#F6F3EC'; for(let k=Math.floor(cam/1.6)-3;k<Math.floor(cam/1.6)+8;k++){ const x=sx(k*1.6); X.beginPath(); X.ellipse(x,gy+m*.3,m*(.5+(((k*7)%3+3)%3)*.15),m*.14,0,0,7); X.fill(); }
+  X.strokeStyle='rgba(255,255,255,.8)'; X.lineWidth=2; for(let k=Math.floor(cam/2.3)-3;k<Math.floor(cam/2.3)+8;k++){ const x=sx(k*2.3), yy=gy+(H-gy)*(.5+((((k*37)%5)+5)%5)*.09); X.beginPath(); X.moveTo(x,yy); X.lineTo(x+m*.8,yy-m*.12); X.stroke(); }
+  // 강아지(오른쪽 눈둑 위 · 채에서 멀리 · 팽이가 가면 따라 뜀)
+  { const w=DOGS[1], ox=w.x; w.x=.945+Math.sin(flagT*1.2)*.025; const vx=w.x-ox; if(Math.abs(vx)>.0003) w.f=vx>0?1:-1; DOGS[0].play=walk>0; }
+  DOGS.forEach((d,i)=>dog(W*d.x,gy+m*.05,d.c,d.k,d.f,i));
+  // 친구들(내 뒤 · 따라 걸음)
+  const ch=state==='spin';
+  FR.forEach((f,i)=>person(sx(plX+f.x),gy+m*.05-m*.75-(ch?Math.abs(Math.sin(flagT*6+i*1.3))*m*.2:0),f.c,f.h,f.g,ch,.85,f.sk));
+  // 팽이 자리 고리(때를 보여 줌)
+  const tX=sx(topX), ty0=fy+m*.4, ty=ty0-hopY*m, sp=state==='spin';
+  if(sp){ const z=zone(S,tilt), col=z==='g'?'46,158,91':z==='w'?'120,130,145':z==='o'?'226,138,43':'214,51,63';
+    X.strokeStyle='rgba('+col+',.95)'; X.lineWidth=Math.max(3,m*.08); X.beginPath(); X.ellipse(tX,ty0,m*.9,m*.24,0,0,7); X.stroke(); X.fillStyle='rgba('+col+',.15)'; X.fill(); }
+  // 치는 사람 · 팽이채(막대 + 끈)
+  { const c=who?'#D6333F':'#2F64E0', bx=sx(plX), by=fy-m*.75, lg=walk>0?Math.sin(flagT*12)*m*.18:0; X.save(); X.translate(bx,by); X.lineCap='round'; X.strokeStyle=c; X.lineWidth=m*.16;
+    X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.22+lg,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.22-lg,m*.75); X.stroke(); X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(m*.05,-m*.85); X.stroke();
+    X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(m*.06,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle='#2b2b2b'; X.beginPath(); X.arc(m*.06,-m*1.17,m*.2,Math.PI,0); X.fill();
+    X.restore();
+    /* 채는 오른손에 낮게 쥐고 몸 앞을 비스듬히 · 칠 때는 뒤로 젖혔다 오른쪽 바깥에서 안쪽으로 내려 쳐 팽이 몸통을 감음(대표 15:38 그림) */
+    /* 대표 15:42 그림: 채는 몸 옆으로 내려 끝이 얼음 조금 위(팽이 왼쪽 아래) · 끈은 얼음에서 조금 떠 팽이 아랫몸을 옆으로 감아 침
+       끈이 팽이 앞쪽을 감았다 내 쪽으로 당겨지니 팽이 앞면은 내 쪽(왼쪽)으로 돎 = 그림의 무늬 도는 쪽과 같음 */
+    const HX=bx-m*.08, HY=by-m*.45, WX=tX-m*.32, WY=ty-m*.28, RX=tX-m*.55, RY=ty-m*.18;
+    const aR=Math.atan2(RY-HY,RX-HX), L=Math.min(m*1.35,Math.hypot(RX-HX,RY-HY)), BACK=aR+1.05, HIT=aR-.2;
+    const rd=state==='ready'||state==='readyP', ez=v=>1-(1-v)*(1-v);
+    let ang=aR, sw=0;
+    if(pullT>=0){ const u=Math.min(1,pullT); ang=u<.45?aR+(BACK-aR)*ez(u/.45):BACK+(aR-BACK)*((u-.45)/.55); }
+    else if(swingT>=0){ const u=Math.min(1,swingT); if(u<.35) ang=aR+(BACK-aR)*ez(u/.35); else { const v=(u-.35)/.65; ang=BACK+(HIT-BACK)*ez(v); sw=v>.55?1:0; } }
+    X.strokeStyle=c; X.lineWidth=m*.12; X.lineCap='round'; X.beginPath(); X.moveTo(bx,by-m*.7); X.lineTo(HX,HY); X.stroke();
+    const EX=HX+Math.cos(ang)*L, EY=HY+Math.sin(ang)*L;
+    X.strokeStyle='#8B5A2B'; X.lineWidth=m*.08; X.beginPath(); X.moveTo(HX-Math.cos(ang)*m*.15,HY-Math.sin(ang)*m*.15); X.lineTo(EX,EY); X.stroke();
+    X.strokeStyle='#EDE3CF'; X.lineWidth=Math.max(1.5,m*.04); X.beginPath(); X.moveTo(EX,EY);
+    rope=null;
+    if(rd){ X.lineTo(WX,WY); rope={y:WY,n:3}; }                                         // 처음: 몸통 아래에 감긴 끈
+    else if(pullT>=0&&pullT<.5){ const u=pullT/.5; X.lineTo(WX+(EX-WX)*u*.6,WY+(EY-WY)*u*.6); if(u<.6) rope={y:WY,n:Math.ceil(3*(1-u/.6))}; }
+    else if(sw>0){ X.quadraticCurveTo((EX+WX)/2,Math.max(EY,WY)+m*.06,WX,WY); rope={y:WY,n:1}; }   // 칠 때: 옆으로 날아가 아랫몸을 착 감음
+    else X.quadraticCurveTo(EX+m*.15,EY+m*.05,EX+m*.32,EY+m*.08);                      // 평소: 짧은 끈이 얼음 조금 위에
+    X.stroke();
+    const t=thrower(); X.font='800 '+Math.round(Math.max(12,m*.36))+'px sans-serif'; const tw=X.measureText(t).width+m*.4, ny=by-m*1.75;
+    X.fillStyle=c; X.beginPath(); X.roundRect(bx-tw/2,ny-m*.32,tw,m*.56,m*.28); X.fill(); X.fillStyle='#fff'; X.textAlign='center'; X.fillText(t,bx,ny+m*.1); }
+  // 팽이
+  if(fallT>=0){ X.save(); X.translate(tX,ty); X.rotate(Math.min(1.35,fallT*3)*(tilt<0&&!cur.topple?-1:1)); X.translate(-tX,-ty); drawTop(tX,ty,m,false); X.restore(); } else drawTop(tX,ty,m,false);
+  if(rope&&fallT<0){ X.strokeStyle='#EDE3CF'; X.lineWidth=Math.max(1.5,m*.04); for(let k=0;k<rope.n;k++){ const yy=rope.y-k*m*.07, rr=m*(.2+k*.07); X.beginPath(); X.ellipse(tX,yy,rr,rr*.28,0,Math.PI*.05,Math.PI*.95); X.stroke(); } }
+  // 시간
+  if(state==='spin'||state==='done'){ X.textAlign='center'; X.fillStyle=who?'#D6333F':'#2F64E0'; X.font='900 '+Math.round(m*.62)+'px sans-serif'; X.fillText(T.toFixed(1)+'초',tX+m*.9,ty-m*1.5);
+     }
+  // 크게 알려 주기(화면 아무 곳이나 · 대표 자치기 때 말씀)
+  if((state==='ready'||state==='spin')&&(who===0||two)){ const st=state==='ready', z=zone(S,tilt), bx=W*.5, by=H*.17, bw=W*.88, bh=m*1.5;
+    const col=st?'#1E4A76':z==='g'?'#2E9E5B':z==='w'?'#5b6470':z==='o'?'#C2410C':'#D6333F';
+    X.fillStyle='rgba(255,255,255,.9)'; X.beginPath(); X.roundRect(bx-bw/2,by-bh/2,bw,bh,m*.3); X.fill(); X.strokeStyle=col; X.lineWidth=2.5; X.stroke();
+    X.textAlign='center'; X.fillStyle=col; X.font='900 '+Math.round(Math.max(16,m*.42))+'px sans-serif';
+    X.fillText(st?'① 화면 아무 곳이나 톡!':z==='g'?'② 지금 톡! 팽이채로 탁':z==='w'?'아직 빨라요 · 기다려요':z==='o'?'어서 톡! 느려져요':z==='lean'?'바깥으로 기울었어요 · 참아요!':'쓰러지려 해요!',bx,by-m*.08);
+    X.font='700 '+Math.round(Math.max(12,m*.28))+'px sans-serif'; X.fillStyle='#5b6470'; X.fillText(st?'감긴 끈을 휙 당겨 팽이를 돌려요':z==='lean'?'기운 쪽으로 치면 꽈당 넘어져요':'고리가 초록일 때 치면 팽이가 다시 쌩쌩',bx,by+m*.42); }
+  if(say2){ X.fillStyle='#7A3E1D'; X.font='800 '+Math.round(Math.max(14,m*.42))+'px sans-serif'; X.textAlign='center'; X.fillText(say2,tX+m*.6,ty-m*2.3); }
+}
+
+/* ── 판 ── */
+let state='intro', two=false, turn=0, res=[[],[]], last=[null,null], raf=0, cur=null, cpuT=null;
+const ROUNDS=2;
+const say=t=>$('say').textContent=t;
+function toast(t,ms){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),ms||2200); }
+function show(id){ ['pIntro','pReady','pEnd'].forEach(p=>$(p).classList.toggle('hidden',p!==id)); }
+const opName=()=>two?'친구':'다복 사장님';
+const f1=v=>Math.round(v*10)/10;
+function tot(w){ return f1(res[w].reduce((a,b)=>a+b,0)+(w===who&&state==='spin'?T:0)); }
+function score(){ $('bMe').textContent=tot(0).toFixed(1); $('bOp').textContent=tot(1).toFixed(1); $('tMe').textContent='· '+Math.min(ROUNDS,res[0].length+(who===0&&state!=='end'?1:0))+'/'+ROUNDS; $('tOp').textContent=Math.min(ROUNDS,res[1].length+(who===1&&state!=='end'?1:0))+'/'+ROUNDS+' ·'; $('nOp').textContent=opName();
+  $('scMe').classList.toggle('on',who===0&&state!=='end'); $('scOp').classList.toggle('on',who===1&&state!=='end'); }
+function reset(){ S=0; A=0; T=0; wob=0; tilt=0; tx=0; plX=0; topX=GAP; topV=0; cam=0; walk=0; hopY=0; hopV=0; jolt=0; swingT=-1; pullT=-1; fallT=-1; say2=''; cd=0; DOGS[0].jump=0; }
+function start(t){ two=t; res=[[],[]]; last=[null,null]; turn=0; who=0; ac(); nextTurn(); }
+function nextTurn(){ who=turn%2; reset(); score();
+  if(res[0].length>=ROUNDS&&res[1].length>=ROUNDS) return end();
+  if(who===1&&!two){ state='ready'; score(); say('다복 사장님 차례 · '+(res[1].length+1)+'번째'); draw(); cpuT=setTimeout(launch,900); return; }
+  state='readyP'; $('rdTitle').textContent=(two&&who===1?'친구 ':'내 ')+'차례 · '+(res[who].length+1)+'번째'; const t=tipOf(last[who]), e=$('tip'); e.classList.toggle('hidden',!t); e.innerHTML=t||''; show('pReady'); say('팽이를 돌려 오래 버텨요'); draw(); }
+$('btnReady').onclick=()=>{ show(''); state='ready'; say(thrower()+' · 화면 아무 곳이나 톡'); const f=$('finger'); f.style.left=(W*.62)+'px'; f.style.top=(H*.5)+'px'; f.classList.remove('hidden'); draw(); };
+$('board').addEventListener('pointerdown',()=>{ $('finger').classList.add('hidden'); if(who===1&&!two) return;
+  if(state==='ready') launch(); else if(state==='spin') whip(); });
+
+function launch(){ state='spin'; cur={early:0,late:0,good:0,fell:false,topple:0,sec:0}; cpuW=-1; cpuAim=null; prec=-Math.PI/2; S=1; pullT=0; sPull(); humOn(); say2='휙!'; say(who===1&&!two?'다복 사장님이 돌려요':'고리가 초록이면 톡!');
+  let tl=performance.now(); cancelAnimationFrame(raf);
+  const step=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; tick(dt); draw(); if(state==='spin') raf=requestAnimationFrame(step); };
+  raf=requestAnimationFrame(step); }
+function tick(dt){ flagT+=dt; if(pullT>=0){ pullT+=dt*2.6; if(pullT>=1) pullT=-1; } if(swingT>=0){ swingT+=dt*3.6; if(swingT>=1) swingT=-1; }
+  cd=Math.max(0,cd-dt); T+=dt; S-=rate(T)*dt; A+=dt*(5+38*Math.max(0,S)); prec+=dt*precRate(S); wob=Math.max(0,wob-dt*.35);
+  topV*=Math.exp(-6*dt); topX+=topV*dt+Math.sin(prec)*amp(S,wob)*.08*dt;   /* 맞으면 옆으로 살짝 밀림 · 기운 쪽으로 아주 조금 흘러감 */
+  if(hopY>0||hopV>0){ hopV-=9.8*dt; hopY+=hopV*dt; if(hopY<=0){ hopY=0; if(hopV<-.6){ hopV=-hopV*.42; tone(700+Math.random()*200,.04,.12); } else hopV=0; } }   /* 맞으면 통통 튐(대표 15:46) */
+  jolt*=Math.exp(-4.5*dt);
+  { const d=topX-GAP-plX; walk=Math.abs(d)>.08?1:0; plX+=Math.sign(d)*Math.min(Math.abs(d),1.6*dt); }   /* 나도 살짝 따라 움직임 */
+  tilt=amp(S,wob)*Math.sin(prec); humSet(Math.max(0,S));
+  if(T>.6&&say2==='휙!') say2='';
+  if(who===1&&!two){ cpuDt=dt; cpuThink(); }
+  if(T>=CAP){ T=CAP; return finish(false); }
+  if(S<=FALL) return finish(true);
+  score(); }
+function bump(push,hop){ const c=1.7-topX, dir=(Math.random()<.68?Math.sign(c):-Math.sign(c))||1; topV=dir*push*6; hopV=hop; hopY=Math.max(hopY,.001); jolt=dir*.22*(hop/1.6); }
+function whip(){ if(cd>0) return; cd=.28; swingT=0; const o=whipOut(S,tilt,wob); S=o.s; wob=o.w;
+  if(o.k==='good'){ cur.good++; sWhip(1); bump(.28+Math.random()*.22,1.5); say2=['탁!','쌩쌩!','좋아요!'][cur.good%3]; }
+  else if(o.k==='early'){ cur.early++; sMiss(); bump(.6,2.3); say2='휘청!'; }
+  else if(o.k==='topple'){ cur.topple=1; sWhip(.8); bump(.4,1.8); return finish(true,1); }
+  else if(o.k==='late'){ cur.late++; sWhip(.5); bump(.22,1.1); say2='아슬아슬!'; }
+  else { sMiss(); } }
+function finish(fell,tp){ state='done'; cancelAnimationFrame(raf); humOff(); cur.fell=fell; cur.sec=f1(T); last[who]=cur; res[who].push(cur.sec);
+  const nm=two?(who?'친구 · ':'나 · '):(who?'다복 사장님 · ':'');
+  if(fell){ setTimeout(sFall,tp?80:0); say2=tp?'삐뚤게 맞아 꽈당!':'데구르르…'; fallT=0; } else { sDing(); say2='만점! '+CAP+'초'; DOGS[0].jump=1; setTimeout(sBark,250); }
+  toast(nm+cur.sec.toFixed(1)+'초 버텼어요'+(tp?'\n기운 팽이를 쳐서 넘어졌어요':fell?'':' · 만점!'),2400); score();
+  let tl=performance.now(); const after=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; flagT+=dt; if(fallT>=0) fallT+=dt; A+=dt*(fell?2:30); draw(); if(state==='done') raf=requestAnimationFrame(after); }; raf=requestAnimationFrame(after);
+  setTimeout(()=>{ cancelAnimationFrame(raf); state='x'; turn++; nextTurn(); },2700); }
+
+/* 다복 사장님: 같은 규칙 · 칠 때를 고르는 손이 들쭉날쭉(대개 초록 · 가끔 너무 일찍 · 가끔 늦게) */
+let cpuAim=null, cpuLook=1;
+function cpuPick(){ const r=Math.random(); cpuLook=Math.random()<.85; return r<.15?.62+Math.random()*.13:.33+Math.random()*.2; }
+let cpuW=-1;
+function cpuThink(){ if(cpuAim==null) cpuAim=cpuPick(); if(cpuW>=0){ cpuW-=cpuDt; if(cpuW<0){ whip(); cpuAim=cpuPick(); } return; }
+  if(S<=cpuAim&&cd<=0&&(!cpuLook||tilt<=0)) cpuW=.14+Math.random()*.18; }   /* 다복도 사람처럼 손이 조금 늦게 나감 */
+let cpuDt=0;
+
+function tipOf(r){ if(!r) return null; if(!r.fell) return '<b>만점이었어요!</b>그대로 <em>초록 고리</em>일 때 톡 하시면 돼요.';
+  if(r.topple) return '<b>팽이가 바깥(오른쪽)으로 기울 땐 참아요</b>기운 쪽으로 치면 <em>꽈당</em> 넘어져요. 팽이가 <em>내 쪽으로 기울거나 똑바로 설 때</em>, 고리가 초록이면 톡!';
+  if(r.early>=2) return '<b>조금 기다렸다 치세요</b>아직 빠를 때(회색 고리) 치면 <em>휘청</em>하고, 휘청일 때 또 치면 넘어져요. <em>초록</em>으로 바뀌면 톡!';
+  if(r.late>=1||r.good<3) return '<b>빨강이 되기 전에</b>뒤로 갈수록 팽이가 <em>더 빨리 느려져요</em>. 초록이 되자마자 톡 치세요.';
+  return '<b>한 번만 더 버티면</b>초록일 때 톡, 또 초록일 때 톡. <em>박자</em>를 맞춰 보세요.'; }
+function end(){ state='end'; const b0=tot(0), b1=tot(1), nm=opName(); score();
+  $('endTitle').textContent=b0>b1?'🎉 내가 이겼어요!':b0<b1?nm+' 승!':'비겼어요'; $('endSub').textContent='두 번 버틴 합계 · 나 '+b0.toFixed(1)+'초 · '+nm+' '+b1.toFixed(1)+'초'; if(b0>b1) sDing(); show('pEnd'); say(b0>b1?'얼음판 팽이 왕!':'다시 돌려 볼까요?'); }
+$('btnStart').onclick=()=>start(false); $('btnTwo').onclick=()=>start(true); $('btnAgain').onclick=()=>{ show('pIntro'); state='intro'; reset(); };
+function idle(t){ const nt=t/1000; if(state!=='spin'&&state!=='done'){ flagT=nt; draw(); } requestAnimationFrame(idle); }
+fit(); requestAnimationFrame(idle);
+/* 시험용: 같은 규칙으로 한 차례 돌려 보기(aim=칠 때 고르는 함수) */
+function simTurn(pick,dl,look){ let s=1,t=0,c=0,aim=pick(),w=-1,wb=0,pr=-Math.PI/2,tl=0; const dt=1/60; while(t<CAP){ t+=dt; s-=rate(t)*dt; c=Math.max(0,c-dt); pr+=dt*precRate(s); wb=Math.max(0,wb-dt*.35); tl=amp(s,wb)*Math.sin(pr);
+  if(w<0&&s<=aim&&c<=0&&(!look||look(tl,Math.cos(pr)))) w=dl?dl():0; if(w>=0){ w-=dt; if(w<0){ const o=whipOut(s,tl,wb); if(o.k==='topple') return f1(t); s=o.s; wb=o.w; c=.28; aim=pick(); } } if(s<=FALL) return f1(t); } return CAP; }
+window.__pg={get x(){return [+topX.toFixed(2),+plX.toFixed(2)]},get look(){return cpuLook},amp,precRate,rate,whipOut,FALL,CAP,zone,simTurn,cpuPick,get t(){return tilt}, get s(){return {state,S,T,who,res,tilt}}};
+
+}
+</script>
+</body>
+</html>
