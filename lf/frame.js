@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v53 · 261213 11:30 · [대표 11:12 「두 분 권고대로 · 모두 승인」 · GPT 회신 · 총괄 대조 결정 1] 아래 띠 「홈 · 전체 서비스 · 내 서비스」(지금 자리 금빛 표시 · 앞으로 없앰) · 위 띠 왼쪽 ‹ 뒤로(홈 화면 빼고) · 넘기는 화면 안 이전 · 다음 장을 다시 보이게(.pgw 숨김 풀음). [무손] v52.1 전부.
+   현재 버전 ▶ lf/frame.js · v54 · 261213 12:10 · [대표 11:35 · 11:53 · 12:02 「다음 단계 진행」] 고객 결과물(산 분의 이야기방 ?c=C- · 명함 · 홈 · 기록관 C-) · 받는 화면(마음 카드 ?c= · 마음 한마디 /m/ · 마음 도화지 /d/ · 선물권 /card/gift/) = 위 · 아래 띠를 그리지 않음 · 화면이 body data-lf-own 을 달아도 같음. [무손] v53 전부.
+   (이전) lf/frame.js · v53 · 261213 11:30 · [대표 11:12 「두 분 권고대로 · 모두 승인」 · GPT 회신 · 총괄 대조 결정 1] 아래 띠 「홈 · 전체 서비스 · 내 서비스」(지금 자리 금빛 표시 · 앞으로 없앰) · 위 띠 왼쪽 ‹ 뒤로(홈 화면 빼고) · 넘기는 화면 안 이전 · 다음 장을 다시 보이게(.pgw 숨김 풀음). [무손] v52.1 전부.
    (이전) lf/frame.js · v52.1 · 261213 09:30 · [총괄 · 고장 바로잡음] 방문 기록 덩이 · 첫 화면 띠 덩이에 LFO 가 없어 「LFO is not defined」(v49 부터 · 여행 · 상품 화면에서 방문 기록 · config.js 못 불림) → 두 덩이에 LFO 줄 더함. [무손] v52 전부.
    (이전) lf/frame.js · v52 · 261213 · [총괄 · 대표 OK 00:36 · 메인 시안 A v6] 새 위 띠(로고 · 「전체 서비스」 흰 글씨 · 「로그인」 금빛 알약) · 새 아래 띠(‹ 이전 · 홈 · 다음 ›) · 떠 있는 단추 · 돌아가기 알약 · 큰 이전 · 다음 숨김을 모든 화면 기본으로 · ?pv=0 이면 이 휴대폰만 옛 띠. [무손] 그 밖 v51 전부.
    (이전) lf/frame.js · v51 · 261212 · [총괄 · 설계도 v3 화면 A · 이사회 121차] ?pv=1 미리보기에서만 위 띠 오른쪽 ☰ 자리에 「☰ 전체 서비스」(→ /use/all/) · 「로그인 / 👤 내 서비스」(→ /mine/) · ?pv=0 으로 끔 · 미리보기가 아닐 때는 v50 그대로 · 아래 띠 원장 products.js?v=7. [무손] 그 밖 v50 전부.
@@ -481,6 +482,12 @@ window.LFKakaoOut = function (u, auto) {
   function meIn() { try { return !!localStorage.getItem('lf_mine_mk'); } catch (e) { return false; } }
   window.LF_PV = PV;
   function build() {
+    /* ★v54 261213 대표 11:35 · 11:53 「고객에게 보여지는 화면은 우리 사설을 다 걷어냄」 · 고객 결과물 · 받는 화면 = 사랑흐름 위 · 아래 띠 없음 */
+    var H = location.hostname, PP = location.pathname, Q = location.search;
+    var OWN = /uriyagi\.kr$/.test(H) && /[?&]c=C-\d+/i.test(Q) && !/[?&](plaza|open|admin)=/.test(Q)
+      || /uriyagi\.kr$/.test(H) && /^\/(card|home|hall)\/C-\d+/i.test(PP)
+      || /loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(H) && (/^\/card\/(index\.html)?$/.test(PP) && /[?&]c=/.test(Q) || /^\/(m|d)\/(index\.html)?$/.test(PP) || /^\/card\/gift\/(index\.html)?$/.test(PP));
+    if (OWN || document.body && document.body.hasAttribute('data-lf-own')) { window.LF_OWN = 1; document.documentElement.classList.add('lfx-own'); var os = document.createElement('style'); os.textContent = 'html.lfx-own .gnav,html.lfx-own .topbar,html.lfx-own .gdrawer,html.lfx-own .drawer,html.lfx-own #lfMenu,html.lfx-own .lf-backdrop,html.lfx-own .lfway,html.lfx-own #lfway,html.lfx-own .lf-nav,html.lfx-own #lfBackdrop,html.lfx-own .way3,html.lfx-own .lfbk,html.lfx-own .lfx-fab,html.lfx-own .lfft-links,html.lfx-own .lfft-fam,html.lfx-own .lfft-biz,html.lfx-own #lfgBub,html.lfx-own .lff-share,html.lfx-own .lffsw,html.lfx-own .lff-sb{display:none!important}html.lfx-own body{padding-top:0!important}html.lfx-own .lfft{padding:10px 0 14px!important;border:0!important;background:none!important}html.lfx-own .lfft-c{font-size:10.5px!important;opacity:.75;white-space:normal!important;word-break:keep-all;padding:0 14px;text-align:center}'; (document.head || document.documentElement).appendChild(os); return; }   /* 우리 머리 · 메뉴 · 뒤로 알약 · 바닥 메뉴 · 사업자 줄 감춤 · © 한 줄만 */
     if (menu2()) { for (var gi = 0; gi < GROUPS.length; gi++) { if (GROUPS[gi].k === 'taste') { GROUPS[gi].t = '마음 전하기'; GROUPS[gi].sub = '무료'; } } }   /* ★v14 71차 말 */
     if (document.getElementById('lfxTop')) { return; }
     document.documentElement.classList.add('lfx');
