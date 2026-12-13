@@ -71,10 +71,9 @@ def restructure(scr):
       + sec('여럿이 함께', '폰 하나로 돌려 가며', [newt('sb'), newt('sg'), newt('bk')])
       + '<script>/* 261123 대표 지적: 손 그림 칸이 한데 몰림 → 열 때마다 칸 섞기 · 닮은 그림 칸끼리 옆·위아래로 붙지 않게 · 「준비 중」은 맨 끝 */(function(){var L={rp:\'h\',hj:\'h\',mj:\'h\',br:\'h\',aw:\'h\',dt:\'t\',bw:\'t\',bn:\'t\',om:\'s\',ak:\'s\',tk:\'d\',rd:\'d\',ru:\'u\',gm:\'u\',gr:\'u\',gl:\'u\'},C=3;function lk(b){return L[b.getAttribute(\'data-go\')]||b.getAttribute(\'data-go\')||\'x\';}function ok(a){for(var i=0;i<a.length;i++){var k=lk(a[i]);if(i%C<C-1&&i+1<a.length&&lk(a[i+1])===k)return false;if(i+C<a.length&&lk(a[i+C])===k)return false;}return true;}function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}var gs=document.querySelectorAll(\'.grp .games\');for(var g=0;g<gs.length;g++){var box=gs[g],all=[].slice.call(box.children),on=[],off=[];for(var i=0;i<all.length;i++){(all[i].classList.contains(\'soon\')?off:on).push(all[i]);}var a=on.slice();for(var n=0;n<3000;n++){mix(a);if(ok(a))break;}if(!ok(a))a=on;a=a.concat(off);for(var i=0;i<a.length;i++)box.appendChild(a[i]);}})();</script>'
       + '@@ROOM@@'
-      + '<div class="fam-h">함께하는 곳</div>@@FAM@@'
-      + '<p class="fuse"><a href="https://www.loveflow.ai.kr/use/#p" target="_blank" rel="noopener">사랑흐름 서비스 고르기 ›</a></p>'  # 261126 사랑흐름 총괄 47번 · 놀이 22번 v1.1
+      + '<div class="fam"></div>'  # v3.30 설계도 v3 K 꼴(총괄-1212-46 · 49 ③): 「함께하는 곳」 · 「사랑흐름 서비스 고르기」 걷음(서비스 사이 이동은 위 · 아래 띠만 · 총괄-1212-45 ①) · 빈 칸은 사업장 소개(cardFix) 자리로만 남김
       + '<p class="own"><button type="button" data-own="admin">관리자 창</button><span>·</span><button type="button" data-own="home">홈 화면에 추가</button></p>'
-      + '</div><div data-lf-svc="nori"></div><div id="lfFoot" data-refund="0"></div>'
+      + '</div><div id="lfFoot" data-refund="0"></div>'  # v3.31 고객 결과물(총괄-1213-13 · 17): 서비스 띠 자리 걷음 · 맨 아래 두 줄은 공통 틀(frame v55)이 붙임
       + '<nav class="fbar" aria-label="아래 막대"><div>'
         '<button type="button" id="fGift"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19V6h-19zM12 6v14"/></svg>내 선물함</button>'
         '<button type="button" id="fHome" class="home" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg></button>'
@@ -197,6 +196,7 @@ html,body,.app,.body{background:#FFFCF7!important}
 .fam a,.own button{min-height:48px!important;display:inline-flex!important;align-items:center;justify-content:center}
 /* 261126 사랑흐름 서비스 이용 입구 한 줄 (총괄 47번) — 글자 링크 · 누르는 곳 48 · 교육용에서는 감춤 */
 .fuse{margin:6px 0 0;text-align:center}.fuse a{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;font-size:13.5px;font-weight:800;color:#1E4A76;text-decoration:none}.edu .fuse{display:none!important}
+#lfOwnCr{color:#5b6470!important;opacity:.75!important}  /* v3.31 공통 두 줄: 틀이 화면 맨 아래(남색 바닥 단추 줄)를 보고 흰 글로 칠해 크림 바탕에 안 보임 → 놀이판 글색으로 */
 /* 교육용 주소 /nori/?edu=1 (사랑흐름-총괄-019 · 놀이-총괄-007 · 대표 261125 15:43 진행): 선물 띠 · 선물 문구 · 내 선물함 감춤(아래 띠 가운데 맞춤은 그대로) · 판 기록 안 남김 */
 .eduN{display:none}.edu .eduN{display:block;margin:12px 0 4px;text-align:center;font-size:15px;font-weight:700;color:#2E3A46}.edu .mq,.edu .lure{display:none!important}.edu #fGift{visibility:hidden}
 /* 흐르는 「푸짐한 선물」 띠: 띠는 그대로 · 색만 v0.2 (대표 결정 261125 14:47 · 사랑흐름-놀이-004) */
