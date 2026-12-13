@@ -185,20 +185,21 @@
       [mk, (seg.prep || '') + (seg.make || '') + (seg.pairs || '') + (seg.pair || '')]
     ].filter(function (x) { return x[1] && x[1].replace(/<[^>]*>/g, '').trim(); });
     var N = L.length;
-    return '<div class="lfi lfp"><div class="pgt"><span class="pgn"></span>' + (o.make ? '<button type="button" class="pgj">바로 ' + esc(mk) + ' ›</button>' : '') + '<i class="pgb"><u></u></i></div>'
+    var nm0 = (document.title || '').split(' · ')[0];
+    return '<div class="lfi lfp"><div class="pgc"><a href="' + LFB + '/?from=biz">비즈니스</a> › <b>' + esc(nm0) + '</b></div><div class="pgt"><span class="pgn"></span>' + (o.make ? '<button type="button" class="pgj">바로 ' + esc(mk) + ' ›</button>' : '') + '<i class="pgb"><u></u></i></div>'
       + L.map(function (x, k) { return '<section class="pgs" data-pg="' + k + '" data-name="' + esc(x[0]) + '"' + (x[1].indexOf('class="go"') >= 0 ? ' data-mk="1"' : '') + (k ? ' hidden' : '') + '>' + x[1] + '</section>'; }).join('')
-      + '<div class="pgw"><button type="button" class="pgp">‹ 이전</button><button type="button" class="pgx">다음 ›</button></div></div>';
+      + '<div class="pgw"><button type="button" class="pgp">‹ 이전 장</button><span class="pgd"></span><button type="button" class="pgx">다음 장 ›</button></div></div>';
   }
   function pgCss() {
     if (document.getElementById('lfiPgCss')) return;
     var s = document.createElement('style'); s.id = 'lfiPgCss';
-    s.textContent = '.lfp .pgt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 12px}.lfp .pgn{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1E4A76;word-break:keep-all}.lfp .pgn em{font-style:normal;color:#8A94A0;font-weight:700;margin-right:6px}'
+    s.textContent = '.lfp .pgc{margin:0 0 6px;font-size:13px;color:#6B7580;word-break:keep-all}.lfp .pgc a{color:#6B7580;text-decoration:none}.lfp .pgc b{color:#1E4A76;font-weight:800}.lfp .pgt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 12px}.lfp .pgn{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1E4A76;word-break:keep-all}.lfp .pgn em{font-style:normal;color:#8A94A0;font-weight:700;margin-right:6px}'
       + '.lfp .pgj{flex:none;width:auto;white-space:nowrap;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:800;color:var(--lc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
       + '.lfp .pgb{flex:0 0 100%;display:block;height:5px;border-radius:3px;background:#E8E2D6;overflow:hidden}.lfp .pgb u{display:block;height:100%;width:0;background:#1E4A76;transition:width .25s}'
       + '.lfp .pgs{min-height:52vh;animation:lfpIn .22s ease-out}.lfp .pgs>.bx:first-child,.lfp .pgs>.st:first-child,.lfp .pgs>.fl:first-child,.lfp .pgs>.vr:first-child,.lfp .pgs>.mb:first-child{margin-top:0}@keyframes lfpIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}'
       + '.lfp .wtop{display:block;width:100%;margin:4px 0 14px;padding:0;border:0;background:none;cursor:pointer}.lfp .wtop i{display:block;position:relative;width:100%;aspect-ratio:9/10;max-height:58vh;background:#0E1A28 center/cover no-repeat;border-radius:16px}.lfp .wtop u{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;line-height:64px;border-radius:50%;background:rgba(200,32,47,.92);color:#fff;font-size:26px;text-decoration:none;text-align:center}.lfp .wtop b{display:block;margin-top:8px;font-size:16px;color:#1E4A76}'
       + '.lfp .pmn{display:block;text-align:center;margin:14px 0 0;padding:12px;border-radius:12px;background:#EEF3F9;border:1px solid #D7E2EE;color:#1E4A76;font-weight:800;font-size:15px;text-decoration:none;word-break:keep-all}'
-      + '.lfp .pgw{display:flex;gap:10px;margin:18px -16px 0;padding:14px 16px 10px;position:sticky;bottom:var(--lfpb,0px);z-index:5;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}.lfp .pgw button{flex:1;width:auto;white-space:nowrap;padding:15px 6px;border-radius:14px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76}.lfp .pgw .pgx{background:#1E4A76;color:#fff}.lfp .pgw button[disabled]{visibility:hidden}';
+      + '.lfp .pgw{display:flex;align-items:center;gap:8px;margin:16px -16px 0;padding:8px 16px;position:sticky;bottom:var(--lfpb,0px);z-index:5;background:rgba(255,255,255,.97);border-top:1px solid #EEE7DA}.lfp .pgw button{flex:0 0 auto;width:auto;white-space:nowrap;padding:9px 14px;border-radius:20px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;border:1.5px solid #1E4A76;background:#fff;color:#1E4A76}.lfp .pgw .pgx{background:#1E4A76;color:#fff}.lfp .pgw button[disabled]{visibility:hidden}.lfp .pgd{flex:1;display:flex;justify-content:center;align-items:center;gap:6px}.lfp .pgd i{display:block;width:7px;height:7px;border-radius:50%;background:#D8D0C2}.lfp .pgd i.on{width:18px;border-radius:4px;background:#1E4A76}';
     document.head.appendChild(s);
   }
   function pgWire(el, o) {
@@ -207,14 +208,14 @@
     var mi = -1; S.forEach(function (x, k) { if (x.getAttribute('data-mk')) mi = k; });
     function show(k, top) { n = Math.max(0, Math.min(N - 1, k)); S.forEach(function (x, j) { x.hidden = j !== n; });
       nm.innerHTML = '<em>' + (n + 1) + ' / ' + N + '</em>' + esc(S[n].getAttribute('data-name')); bar.style.width = ((n + 1) / N * 100) + '%';
-      pv.disabled = n === 0; nx.disabled = n === N - 1; if (jp) jp.hidden = mi < 0 || n === mi;
+      pv.disabled = n === 0; nx.disabled = n === N - 1; var dd = el.querySelector('.pgd'); if (dd) { dd.innerHTML = S.map(function (x, j) { return '<i' + (j === n ? ' class="on"' : '') + '></i>'; }).join(''); } if (jp) jp.hidden = mi < 0 || n === mi;
       if (top) { var y = el.getBoundingClientRect().top + window.pageYOffset - 70; if (window.pageYOffset > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } }
     pv.onclick = function () { show(n - 1, 1); }; nx.onclick = function () { show(n + 1, 1); }; if (jp) jp.onclick = function () { show(mi, 1); };
     var x0 = null, y0 = 0;
     el.addEventListener('touchstart', function (e) { var t = e.target; x0 = (t.closest && t.closest('.swr,.pi,.sr')) ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     el.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(n + (dx < 0 ? 1 : -1), 1); }, { passive: true });
     function low() { var m = 0; [].forEach.call(document.body.querySelectorAll('*'), function (x) { if (x.closest('.lfi,.lfi-sh')) return; var cs = getComputedStyle(x); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return; var r = x.getBoundingClientRect(); if (r.height > 0 && r.height < innerHeight * .3 && r.width > innerWidth * .6 && Math.abs(r.bottom - innerHeight) < 4) m = Math.max(m, r.height); }); el.querySelector('.lfp').style.setProperty('--lfpb', m + 'px'); }   /* 아래 고정 띠 위에 「이전 · 다음」이 늘 보이게 */
-    low(); setTimeout(low, 800); setTimeout(low, 2500); addEventListener('resize', low);
+    low(); setTimeout(low, 800); setTimeout(low, 2500); setTimeout(low, 5000); setTimeout(low, 9000); addEventListener('resize', low);
     S.forEach(function (x) { [].forEach.call(x.querySelectorAll('h2'), function (h) { if (h.textContent.replace(/\s+/g, ' ').trim() === x.getAttribute('data-name')) { h.style.display = 'none'; } }); });   /* ★v1.3 위 「n / N · 이름」과 같은 제목이 또 나오던 것 숨김 */
     var box = el.querySelector('.lfp'); function bk() { box.style.marginTop = document.getElementById('lfBk') ? '52px' : ''; }   /* ★v1.3 「‹ ○○로 돌아가기」 알약이 위 「n / N」 줄을 가리던 것 → 알약이 있을 때 그만큼 내림 */
     bk(); try { new MutationObserver(bk).observe(document.body, { childList: true }); } catch (e) { }
@@ -222,7 +223,8 @@
   }
   /* ★v1.4 「○○ 들어가기 ›」 — 대표 20:14 「이야기방 입구에서 우리 이야기방으로 바로 들어갈 수가 없다」 · 상품 원장(lf/products.js)의 home 이 입구와 다르면 첫 화면 견본 아래에 큰 단추 하나 · o.enter 로 바꿀 수 있음 */
   function enterBtn(el, o) {
-    function pvMine() {   /* ★v1.9 설계도 v3 화면 D 미리보기(?pv=1) · 「이미 만드신 분」 줄 · 상자 → 「이미 쓰고 계신가요? 내 서비스 ›」 한 줄(→ 나의 사랑흐름) */
+    function pvMine() {   /* ★v1.11 261213 대표 11:12 OK · 넘기는 화면 아래 「‹ 이전 장 · 점 · 다음 장 ›」 작게(공통 아래 띠와 따로) · 끝 장은 다음 장 감춤(그 장 실행 단추가 끝) */
+    /* ★v1.9 설계도 v3 화면 D 미리보기(?pv=1) · 「이미 만드신 분」 줄 · 상자 → 「이미 쓰고 계신가요? 내 서비스 ›」 한 줄(→ 나의 사랑흐름) */
       var on = false; try { on = localStorage.getItem('lf_pv') === '1'; } catch (e) { } if (!on) { return; }
       var u = 'https://www.loveflow.ai.kr/mine/';
       [].forEach.call(el.querySelectorAll('a.pmn'), function (b) { b.href = u; b.textContent = '이미 쓰고 계신가요? 내 서비스 ›'; });

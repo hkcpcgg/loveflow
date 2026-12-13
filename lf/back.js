@@ -13,6 +13,8 @@
    [원칙] 백틱 금지 · 문자열 연결(+)만 · 다른 부품 없이 혼자 돎 · 견본 창(iframe) 안에서는 돌지 않음
    © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
    ═══════════════════════════════════════════════════════════════ */
+/* ★261213 새 띠(frame.js v53)가 위 띠 ‹ 뒤로를 맡음 · 이 알약은 옛 띠(lf_pv=0)일 때만 */
+(function(){try{if(localStorage.getItem('lf_pv')!=='0'){window.LFBack=window.LFBack||{off:1};}}catch(e){}})();
 (function () {
   if (window.LFBack) return;
   try { if (window.top !== window.self) return; } catch (e) { return; }

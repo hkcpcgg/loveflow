@@ -90,7 +90,7 @@
       { t: '여행의 기록', s: '먼저 다녀간 분들의 이야기', u: LF + '/showroom.html', ic: 'show', c: '#C25B7C' },
       { t: '안내자 · 제휴 · 기관 제안', s: '함께하기', u: LF + '/partner.html', ic: 'hand', c: '#5C7FA6' }]);
     var my = [{ t: '나의 사랑흐름 · 내 서비스', s: '만든 것 · 산 것을 한곳에서', u: LF + '/mine/', ic: 'pass', c: '#C9A96E' },
-      { t: '여권으로 내 여행 이어 쓰기', s: '사랑흐름 여권 번호로', u: LF + '/reenter.html', ic: 'pass', c: '#C9A96E' },
+      { t: '사랑흐름 여권으로 이어 쓰기', s: '사랑흐름 여권 번호로', u: LF + '/reenter.html', ic: 'pass', c: '#C9A96E' },
       { t: '사랑흐름 여권 찾기', s: '번호가 기억나지 않을 때', u: LF + '/find/', ic: 'find', c: '#7F97B2' },
       { t: '휴대폰 관리', s: '다른 휴대폰 · 대리인', u: LF + '/lf/device.html', ic: 'phone', c: '#5C7FA6' }];
     var ask = [{ t: '카카오톡으로 문의', s: '사랑흐름 채널 상담', u: 'https://pf.kakao.com/_ExndxfX/chat', ic: 'chat', c: '#FEE500' },

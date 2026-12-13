@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 아래 길목 띠 (lf/dock.js) — 사랑흐름 frame.js 를 쓰지 않는 사이트(우리 이야기 uriyagi.kr · 통합 솔루션)용
- * v0.1 · 2026-12-05 11:40 · 총괄 · 대표님 12/5 10:42 「아래 띠는 공통으로 작업 · 자리를 잘 정해야 · 있는 데 있고 없는 데 있으면 안 됨」
+ * v0.2 · 2026-12-13 11:45 · 총괄 · 새 위 · 아래 띠(frame.js v53)를 불러 맡기고 이 파일은 그리지 않음(옛 띠는 lf_pv=0 일 때만)
+ * (이전) v0.1 · 2026-12-05 11:40 · 총괄 · 대표님 12/5 10:42 「아래 띠는 공통으로 작업 · 자리를 잘 정해야 · 있는 데 있고 없는 데 있으면 안 됨」
  * 다섯 칸(일곱 서비스 · 서비스 고르기 · 내가 만든 것 · 사랑흐름 여행 · 안내)과 그 안 목록은 상품 원장 LFProd.dock() 하나만 씀 — frame.js(사랑흐름)와 같은 정의 · 같은 모양
  * 자리: 화면 맨 아래 붙박이(높이 64px + 안전 여백) · 글 쓰는 동안(html.lfx-typing 또는 글 칸에 들어가 있을 때) 숨김 · 몸 아래 여백을 띠 높이만큼 줌
  * 쓰는 법: <script src="https://www.loveflow.ai.kr/lf/dock.js?v=1" defer></script> 한 줄(아이콘 · 원장은 스스로 부름) · frame.js 가 있는 화면에서는 아무것도 안 함(두 벌 막음)
@@ -8,6 +9,7 @@
  */
 (function () {
   if (window.LFDock) { return; }
+  try { if (localStorage.getItem('lf_pv') !== '0') { if (!document.getElementById('lfxCss') && !document.querySelector('script[src*="/lf/frame.js"]')) { var fj = document.createElement('script'); fj.src = 'https://www.loveflow.ai.kr/lf/frame.js?v=53'; (document.head || document.documentElement).appendChild(fj); } window.LFDock = 1; return; } } catch (e0) { }   /* ★v0.2 261213 대표 OK · 통합 솔루션 · 우리 이야기도 새 위 띠 · 아래 띠(frame.js)를 그대로 받음 · 옛 띠는 ?pv=0 휴대폰만 */
   var O = 'https://www.loveflow.ai.kr';
   var IC = {
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',

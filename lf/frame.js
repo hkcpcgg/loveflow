@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v52 · 261213 · [총괄 · 대표 OK 00:36 · 메인 시안 A v6] 새 위 띠(로고 · 「전체 서비스」 흰 글씨 · 「로그인」 금빛 알약) · 새 아래 띠(‹ 이전 · 홈 · 다음 ›) · 떠 있는 단추 · 돌아가기 알약 · 큰 이전 · 다음 숨김을 모든 화면 기본으로 · ?pv=0 이면 이 휴대폰만 옛 띠. [무손] 그 밖 v51 전부.
+   현재 버전 ▶ lf/frame.js · v53 · 261213 11:30 · [대표 11:12 「두 분 권고대로 · 모두 승인」 · GPT 회신 · 총괄 대조 결정 1] 아래 띠 「홈 · 전체 서비스 · 내 서비스」(지금 자리 금빛 표시 · 앞으로 없앰) · 위 띠 왼쪽 ‹ 뒤로(홈 화면 빼고) · 넘기는 화면 안 이전 · 다음 장을 다시 보이게(.pgw 숨김 풀음). [무손] v52.1 전부.
+   (이전) lf/frame.js · v52.1 · 261213 09:30 · [총괄 · 고장 바로잡음] 방문 기록 덩이 · 첫 화면 띠 덩이에 LFO 가 없어 「LFO is not defined」(v49 부터 · 여행 · 상품 화면에서 방문 기록 · config.js 못 불림) → 두 덩이에 LFO 줄 더함. [무손] v52 전부.
+   (이전) lf/frame.js · v52 · 261213 · [총괄 · 대표 OK 00:36 · 메인 시안 A v6] 새 위 띠(로고 · 「전체 서비스」 흰 글씨 · 「로그인」 금빛 알약) · 새 아래 띠(‹ 이전 · 홈 · 다음 ›) · 떠 있는 단추 · 돌아가기 알약 · 큰 이전 · 다음 숨김을 모든 화면 기본으로 · ?pv=0 이면 이 휴대폰만 옛 띠. [무손] 그 밖 v51 전부.
    (이전) lf/frame.js · v51 · 261212 · [총괄 · 설계도 v3 화면 A · 이사회 121차] ?pv=1 미리보기에서만 위 띠 오른쪽 ☰ 자리에 「☰ 전체 서비스」(→ /use/all/) · 「로그인 / 👤 내 서비스」(→ /mine/) · ?pv=0 으로 끔 · 미리보기가 아닐 때는 v50 그대로 · 아래 띠 원장 products.js?v=7. [무손] 그 밖 v50 전부.
    (이전) lf/frame.js · v50 · 261212 · [총괄 · 대표 14:46 「텍스트가 옆으로 누운 게 있네 · 전수조사」] 홈 화면 띠가 화면 쪽 button 규칙(넓이 100% · 큰 글자)에 먹혀 글이 세로로 눕던 것 막음(#lfhBand 안은 띠 규칙이 이김) · 위 띠 부모가 가로 줄이어도 띠를 떠 있게
    (이전) lf/frame.js · v49 · 261212 · [총괄 · 대표 OK 11:35 「틀 하나」] 우리 이야기 사이트(uriyagi.kr) · 다른 사이트에서 이 틀을 불러도 됨: 메뉴 · 로고 · 부품 주소가 사랑흐름 주소로 감(LFO) · 우리 이야기 서비스 홈 표(SVCU: 명함 /card/my/ · 모바일 홈 /home/ · 이야기방 /room/about/ · 그 밖 우리 이야기 홈 /) · 다른 사이트에서는 서비스 워커를 올리지 않음. [무손] 사랑흐름 화면은 v48 과 같음.
@@ -317,12 +319,11 @@ window.LFKakaoOut = function (u, auto) {
 
   /* ★v45 아래 띠 = 원장 LFProd.dock() */
   function tabClick() { var k = this.getAttribute('data-k'); for (var i = 0; i < GROUPS.length; i++) { if (GROUPS[i].k === k && GROUPS[i].u) { location.href = GROUPS[i].u; return; } } openSheet(k); }
-  function pvDock(tab) {   /* ★v51.2 설계도 v3 미리보기 · 아래 띠 = ‹ 이전 · 홈 · 다음 › (넘기는 화면이면 그 화면을 넘김 · 아니면 뒤로 · 앞으로) */
-    tab.className += ' pv3'; tab.innerHTML = '<button type="button" data-k="pv-p">‹ 이전</button><button type="button" data-k="pv-h">홈</button><button type="button" data-k="pv-n">다음 ›</button>';
-    var bs = tab.querySelectorAll('button');
-    bs[0].onclick = function () { var x = document.querySelector('.pgw .pgp'); if (x && !x.disabled) { x.click(); } else { history.back(); } };
-    bs[1].onclick = function () { location.href = LFO + '/'; };
-    bs[2].onclick = function () { var x = document.querySelector('.pgw .pgx'); if (x && !x.disabled) { x.click(); } else { history.forward(); } };
+  function pvDock(tab) {   /* ★v53 대표 261213 11:12 「권고대로」 · GPT 회신 1 · 아래 띠 = 홈 · 전체 서비스 · 내 서비스(앞으로 없앰 · 넘기는 화면은 그 화면 안 「이전 장 · 다음 장」) */
+    tab.className += ' pv3'; var P = location.pathname, on = LFO ? -1 : P === '/' || P === '/index.html' ? 0 : /^\/use\/all\//.test(P) ? 1 : /^\/mine\//.test(P) ? 2 : -1;
+    var L = [['홈', LFO + '/'], ['전체 서비스', LFO + '/use/all/'], ['내 서비스', LFO + '/mine/']];
+    tab.innerHTML = L.map(function (x, i) { return '<button type="button"' + (i === on ? ' class="on" aria-current="page"' : '') + '>' + x[0] + '</button>'; }).join('');
+    [].forEach.call(tab.querySelectorAll('button'), function (b, i) { b.onclick = function () { location.href = L[i][1]; }; });
   }
   function dockPaint() { var P = window.LFProd; var tab0 = document.getElementById('lfxTab'); if (PV && tab0) { pvDock(tab0); return; } if (!P || !P.dock) { return; } GROUPS = P.dock(); var tab = document.getElementById('lfxTab'); if (!tab) { return; }
     var cur = P.dockOf(location.href), th = '';
@@ -492,11 +493,13 @@ window.LFKakaoOut = function (u, auto) {
 
     var top = document.createElement('div');
     top.className = 'lfx-top'; top.id = 'lfxTop';
-    top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 홈으로 가기"><span class="lfx-lc"><img src="/logo-96.png" alt=""></span><span class="lfx-ll">사랑흐름 홈</span></button>'
+    top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 홈으로 가기"><span class="lfx-lc"><img src="' + LFO + '/logo-96.png" alt=""></span><span class="lfx-ll">사랑흐름 홈</span></button>'
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
       + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
-    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-way,.way3,.lfx-fab,.lfbk,.pgw{display:none!important}.lfx-tab.pv3 button{flex:1;font:700 15px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;padding:14px 0}.lfx-tab.pv3 button i{display:none}.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}.lfx-top.pv .lfx-me{background:#F2D58A;color:#1E2A3A;border-radius:999px;padding:7px 13px}'; document.head.appendChild(pvs); }
+    if (/^work\./.test(location.hostname)) { top.style.display = 'none'; document.documentElement.classList.add('lfx-notop'); var nt = document.createElement('style'); nt.textContent = 'html.lfx-notop body{padding-top:0!important}'; document.head.appendChild(nt); }   /* ★v53 통합 솔루션은 앱 자기 위 띠(로고 · 화면 이름 · ☰)가 있어 두 벌 막음 · 아래 띠만 같게 */
+    if (PV && !/^\/(index\.html)?$/.test(location.pathname)) { var kb = document.createElement('button'); kb.type = 'button'; kb.className = 'lfx-bk'; kb.setAttribute('aria-label', '뒤로'); kb.textContent = '‹'; kb.onclick = function () { var r = document.referrer || ''; if (history.length > 1 && r) { history.back(); } else { location.href = LFO + '/'; } }; top.insertBefore(kb, top.firstChild); }   /* ★v53 위 띠 왼쪽 ‹ 뒤로(GPT 회신 1 · 일반 앱처럼) */
+    if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-way,.way3,.lfx-fab,.lfbk{display:none!important}.lfx-tab.pv3 button.on{color:#F2D58A;box-shadow:inset 0 3px 0 #F2D58A}.lfx-top.pv .lfx-bk{flex:0 0 auto;width:30px;height:36px;margin:0 2px 0 -6px;border:0;background:none;color:#fff;font:400 30px/1 sans-serif;cursor:pointer}.lfx-tab.pv3 button{flex:1;font:700 15px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;padding:14px 0}.lfx-tab.pv3 button i{display:none}.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}.lfx-top.pv .lfx-me{background:#F2D58A;color:#1E2A3A;border-radius:999px;padding:7px 13px}'; document.head.appendChild(pvs); }
     /* ★v6 화면 안 「‹ 이전」 */
     var bk = document.body.getAttribute('data-lf-back');
     if (bk) {
@@ -650,6 +653,7 @@ window.LFKakaoOut = function (u, auto) {
 
 /* ★v13 칸 2 434 방문 통계 — 개인정보 없이 · 서버 주소는 lf/config.js 한 곳에서 읽음 */
 (function () {
+  var LFO = /^(www\.)?loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';   /* ★v52.1 이 덩이에도 (방문 기록 · config.js 가 못 불리던 고장) */
   var P = location.pathname, SCR = { '/': '첫 화면', '/index.html': '첫 화면', '/travel/': '사랑흐름 여행', '/travel/index.html': '사랑흐름 여행', '/showcase.html': '상품 진열', '/item/': '상품 진열', '/item/index.html': '상품 진열', '/item/map/': '상품 진열', '/item/set/': '상품 진열', '/item/memoir/': '상품 진열', '/item/life/': '상품 진열', '/pay.html': '결제 화면' }[P];   /* ★v17 458 — 상품 설명 화면은 서버 표의 「상품 진열」 칸으로 셈(서버 VIS_SCREENS 그대로) */
   if (!SCR) { return; }
   try { if (sessionStorage.getItem('lf_from_hq')) { return; } } catch (e0) { }
@@ -693,6 +697,7 @@ window.LFKakaoOut = function (u, auto) {
 /* ★v18 533 바탕화면 바로가기 — 휴대폰 첫 화면 위 띠 + 홈 화면에 추가(송암 가계도 방식) */
 (function () {
   if (window.LF_HOME_BAND) { return; } window.LF_HOME_BAND = 1;
+  var LFO = /^(www\.)?loveflow\.ai\.kr$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr';   /* ★v52.1 이 덩이에도 (방문 기록 · config.js 가 못 불리던 고장) */
   var ua = navigator.userAgent || '';
   var inKakao = /KAKAOTALK/i.test(ua);
   var inApp = inKakao || /NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
