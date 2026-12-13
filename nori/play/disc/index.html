@@ -133,8 +133,8 @@ $('snd').onclick=()=>{ SON=!SON; $('snd').textContent=SON?'소리 켬':'소리 �
    원반은 돌면서 날아 늘 오른쪽으로 조금 휘고 · 바람이 옆으로 조금 밂
    떨어진 자리의 과녁 고리: 가운데 10 · 7 · 5 · 3 · 1 · 밖 0
    한 차례 세 번 · 두 차례 합계 */
-const TY=13, RINGS=[.55,1.1,1.75,2.45,3.2], PTS=[10,7,5,3,1], CURVE=.075, THROWS=3, ROUNDS=2;
-const rangeOf=pw=>2+pw*17, WK=.3;   /* 바람 세기(대표 18:14 「실제로 세게」) */
+const TY=17, RINGS=[.55,1.1,1.75,2.45,3.2], PTS=[10,7,5,3,1], CURVE=.075, THROWS=3, ROUNDS=2;
+const rangeOf=pw=>2+pw*22, WK=.24;   /* 바람 세기(대표 18:14 「실제로 세게」) */
 function landOf(pw,dir,wind){ const R=rangeOf(pw); return {x:Math.tan(dir)*R+CURVE*R*R*.08+wind*R*WK, y:R}; }
 function ptsOf(p,g){ const d=Math.hypot(p.x,p.y-TY), k=g?1.1:1; for(let i=0;i<RINGS.length;i++) if(d<=RINGS[i]*k) return PTS[i]; return 0; }
 
@@ -142,8 +142,8 @@ const cv=$('cv'); let X,W=0,H=0,DPR=1;
 function fit(){ const b=$('board'); W=b.clientWidth; H=b.clientHeight; DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0); draw(); }
 addEventListener('resize',fit);
 /* 위에서 비스듬히 내려다본 마당: 멀수록 조금 작게 */
-const PY0=()=>H*.86, FAR=()=>H*.1, YMAX=17;
-function dep(y){ return 1-.3*Math.min(1,Math.max(0,y/YMAX)); }
+const PY0=()=>H*.86, FAR=()=>H*.1, YMAX=21.5;
+function dep(y){ return 1-.5*Math.min(1,Math.max(0,y/YMAX)); }   /* 과녁이 멀어 보이게(대표 18:43) */
 function sy(y){ const u=Math.min(1.08,Math.max(-.1,y/YMAX)); return PY0()-(PY0()-FAR())*(u*(1.35-.35*u)); }
 function sx(x,y){ return W*.5+x*(W/9)*dep(y); }
 const M=()=>W/9;
@@ -220,8 +220,9 @@ function dots(w){ if(w!==who||!cur||state==='end') return ''; let t=''; for(let 
 function score(){ $('bMe').textContent=tot(0); $('bOp').textContent=tot(1); $('tMe').textContent='· '+Math.min(ROUNDS,res[0].length+(who===0&&state!=='end'?1:0))+'/'+ROUNDS+dots(0); $('tOp').textContent=Math.min(ROUNDS,res[1].length+(who===1&&state!=='end'?1:0))+'/'+ROUNDS+dots(1)+' ·'; $('nOp').textContent=opName();
   $('scMe').classList.toggle('on',who===0&&state!=='end'); $('scOp').classList.toggle('on',who===1&&state!=='end'); }
 function start(t){ two=t; res=[[],[]]; last=[null,null]; turn=0; who=0; marks=[]; ac(); nextTurn(); }
-function resetThrow(){ disc=null; trail=[]; pullV={x:0,y:0}; armT=0; say2=''; landed=null; const d=DOGS[0]; d.x=3.6; d.y=TY+1.2; d.f=-1; d.mv=0; d.carry=0; }
-function nextTurn(){ who=turn%2; if(res[0].length>=ROUNDS&&res[1].length>=ROUNDS) return end(); cur={sum:0,list:[],dx:[],dy:[]}; { const r=Math.random(), sg=Math.random()<.5?-1:1; wind=r<.15?0:r<.5?sg*(.3+Math.random()*.15):sg*(.7+Math.random()*.2); }   /* 바람 없음 · 살살 · 세게 */ resetThrow(); score();
+function newWind(){ const r=Math.random(), sg=Math.random()<.5?-1:1; wind=r<.15?0:r<.5?sg*(.3+Math.random()*.15):sg*(.7+Math.random()*.2); }   /* 바람 없음 · 살살 · 세게 · 던질 때마다 바뀜(대표 18:43) */
+function resetThrow(){ newWind(); disc=null; trail=[]; pullV={x:0,y:0}; armT=0; say2=''; landed=null; const d=DOGS[0]; d.x=3.6; d.y=TY+1.2; d.f=-1; d.mv=0; d.carry=0; }
+function nextTurn(){ who=turn%2; if(res[0].length>=ROUNDS&&res[1].length>=ROUNDS) return end(); cur={sum:0,list:[],dx:[],dy:[]}; newWind(); resetThrow(); score();
   if(who===1&&!two){ state='cpu'; say('다복 사장님 차례 · 세 번 던져요'); draw(); setTimeout(cpuThrow,900); return; }
   if(turn>0){ show(''); toast((two&&who===1?'친구':'내')+' 차례 · '+(res[who].length+1)+'번째',1300); return aim(); }
   state='readyP'; $('rdTitle').textContent='내 차례 · 세 번 던져요'; show('pReady'); say('원반을 과녁 가운데로'); draw(); }
@@ -258,7 +259,7 @@ function land(){ sLand(); DH=0; const p=ptsOf({x:DX,y:DY},gq()); landed=p; cur.l
 
 /* 다복 사장님: 같은 규칙 · 휘는 것과 바람을 셈해 겨누되 손이 흔들림(손님 덤 없음) */
 let CS=.08, CD=.065;
-function cpuThrow(){ const R=TY, pw0=(R-2)/17, dir0=Math.atan(-(CURVE*R*R*.08+wind*.58*R*WK)/R), pw=Math.max(.1,Math.min(1,pw0*(1+jit()*CS*1.6))), dir=dir0+jit()*CD*1.6;
+function cpuThrow(){ const R=TY, pw0=(R-2)/22, dir0=Math.atan(-(CURVE*R*R*.08+wind*.58*R*WK)/R), pw=Math.max(.1,Math.min(1,pw0*(1+jit()*CS*1.6))), dir=dir0+jit()*CD*1.6;
   const tv={x:-Math.tan(dir/.7)*H*.42*pw, y:pw*H*.42}; let tl=performance.now(), u=0;
   const step=ts=>{ const dt=Math.max(0,Math.min(.05,(ts-tl)/1000)); tl=ts; flagT+=dt; u=Math.min(1,u+dt*1.5); pullV={x:tv.x*u,y:tv.y*u}; draw(); if(u<1) raf=requestAnimationFrame(step); else setTimeout(()=>throwIt(pw,dir),180); };
   raf=requestAnimationFrame(step); }
