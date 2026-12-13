@@ -67,7 +67,7 @@ canvas{display:block}
       <div class="story">🌀 <b>그때는</b><br>겨울이면 꽁꽁 언 논이나 개울 얼음판에서<br>나무 팽이에 끈을 감아 「휙」 돌리고,<br>팽이채로 「탁, 탁」 쳐서 오래오래 돌렸지요.<br>누구 팽이가 오래 도나 겨루었어요.<br><b>얼음판에서 팽이 쳐 보셨어요?</b></div>
       <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
       <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
-    </div>
+    <div data-lf-cr></div></div>
     <div class="panel hidden" id="pReady">
       <h3 id="rdTitle">내 차례</h3>
       <p class="hint"><b>팽이나 채를 누르지 않아도 돼요 · 화면 아무 곳이나 톡</b></p>
@@ -316,5 +316,10 @@ window.__pg={simCpu,setC(e,l,a){CE=e;CLATE=l;AIM=a},get x(){return [+topX.toFixe
 }
 </script>
 <script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄(총괄-1213-35 ①): 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 · 다시 하기면 제자리 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=55.3"></script>
 </body>
 </html>

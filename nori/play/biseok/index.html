@@ -74,7 +74,7 @@ canvas{display:block}
       <div class="story">🪨 <b>그때는</b><br>골목 흙마당에 손바닥만 한 납작한 돌 「비석」을 세워 두고,<br>금 밖에서 내 돌을 던져 「딱!」 맞혀 쓰러뜨렸지요.<br>맞히면 한 걸음 더 멀리서, 또 한 걸음 더 멀리서.<br><b>몇 단까지 가 보셨어요?</b></div>
       <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
       <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
-    </div>
+    <div data-lf-cr></div></div>
     <div class="panel hidden" id="pReady">
       <h3 id="rdTitle">내 차례</h3>
       <p class="hint"><b>돌을 누르지 않아도 돼요 · 화면 아무 곳이나 누른 채 뒤로</b></p>
@@ -285,5 +285,10 @@ window.__bs={judge,windowOf,fly,pHit,guide,setCSD(v){CSD=v},get s(){return {stat
 }
 </script>
 <script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄(총괄-1213-35 ①): 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 · 다시 하기면 제자리 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=55.3"></script>
 </body>
 </html>

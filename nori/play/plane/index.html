@@ -62,7 +62,7 @@ canvas{display:block}
       <div class="story">✈️ <b>그때는</b><br>공책 한 장 뜯어 꾹꾹 눌러 접고,<br>팔을 뒤로 젖혔다가 「휙」 던졌지요.<br>잘 접은 비행기는 운동장 끝까지 가고<br>잘못 접은 비행기는 바로 코를 박았어요.<br><b>누구 비행기가 제일 멀리 갔었나요?</b></div>
       <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
       <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
-    </div>
+    <div data-lf-cr></div></div>
 
     <div class="panel hidden" id="pFold">
       <h3 id="foldTitle">비행기 접기</h3>
@@ -351,5 +351,10 @@ window.__pl={flight,path,get f(){return flyF},get s(){return {state,res,who,wind
 }
 </script>
 <script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄(총괄-1213-35 ①): 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 · 다시 하기면 제자리 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=55.3"></script>
 </body>
 </html>
