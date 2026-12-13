@@ -16,6 +16,9 @@ python3 mkall.py && python3 mknori.py && python3 mklab.py   # → loveflow/nori/
 cp loveflow/nori/lab/index.html ../nori/lab/index.html
 ```
 
+## 골목 놀이 여섯 (261213 · 대표 「다 올리세요」 18:35)
+따로 쪽 `nori/play/{plane,skip,jachi,top,biseok,disc}/index.html` (시안 원본은 가지 try/nori-plane 의 nori/src/proto/ · 문서 127~131) · 첫 화면 칸은 `home_layout.py` 「던지고 치는 골목 놀이」 · 놀이 전체 보기 `nori/all/` 에도 한 줄 · 가게 번호 ?c= 이어 줌 · 아직 선물 · 판 기록 · 결과 카드와는 안 이어짐(다음 일).
+
 ## 색 c2 (261202 · 대표 OK)
 ```
 python3 mkc2.py loveflow/nori/index.html in && python3 mkc2.py loveflow/nori/lab/index.html in   # mknori · mklab 뒤 늘

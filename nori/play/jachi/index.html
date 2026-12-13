@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>자치기 · 그때 그 놀이</title>
+<meta name="claude:search" content="옛날 골목 놀이 자치기를 휴대폰 놀이로 만든 시안입니다. 화면을 한 번 눌러 알을 튀기고, 알이 초록 고리일 때 다시 눌러 채로 쳐서 몇 자 날아갔는지 셉니다. 다복 사장님과 번갈아 세 번씩 두 차례 쳐서 합계로 겨룹니다.">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--yel:#F2B632;--grn:#2E9E5B;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .on{border-color:currentColor}
+.score b{font-size:20px}
+.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block}
+.panel{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px 18px;max-height:92%;overflow:auto}
+.panel h3{margin:0 0 2px;font-size:19px;text-align:center}
+.panel .hint{margin:0 0 10px;text-align:center;font-size:13.5px;color:var(--sub)}
+.row{margin:10px 0 0}
+.row p{margin:0 0 6px;font-size:14.5px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts button{border:2px solid #E4E0D8;background:#FAF8F3;border-radius:14px;padding:6px 4px 8px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:#E9F0FF;color:var(--blue)}
+.opts svg{width:64px;height:40px}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+.story{background:#FFF6E4;border-radius:14px;padding:12px 14px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.how div{background:#FAF8F3;border:1.5px solid #E4E0D8;border-radius:12px;padding:6px;text-align:center}
+.how svg{width:100%;height:44px}
+.how b{display:block;font-size:13.5px;color:var(--navy)}
+.how span{display:block;font-size:12.5px;color:var(--sub);line-height:1.35}
+.tip{background:#EEF4FF;border:1.5px solid #C9D8F5;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 2px}
+.tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.tip em{font-style:normal;font-weight:800;color:#C2410C}
+.hidden{display:none}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .25s;white-space:pre-line}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fl 1.6s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(-56px,36px);opacity:1}80%{transform:translate(-56px,36px);opacity:1}100%{transform:translate(-56px,36px);opacity:0}}
+#app{height:100vh;height:100dvh}
+.panel{max-height:100%;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.top a.back{position:absolute;left:8px;top:8px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:2px;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a class="back" id="bk" href="/nori/">‹ 놀이판</a>자치기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span>한 차례 세 번 치기 · 두 차례 · 합계</span></div>
+  <div class="score"><div class="me" id="scMe">나 <b id="bMe">0</b><i>자</i><i id="tMe">· 0/2</i></div><div class="op" id="scOp"><i id="tOp">0/2 ·</i>다복 사장님 <b id="bOp">0</b><i>자</i></div></div>
+  <div id="say">알을 톡 튀겨 딱 쳐요</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="finger hidden" id="finger">👆</div>
+
+    <div class="panel" id="pIntro">
+      <div class="story">🥢 <b>그때는</b><br>골목 땅바닥에 한쪽 끝을 비스듬히 깎은 짧은 「알」을 놓고,<br>긴 「채」로 깎인 끝을 「탕」 치면 알이 빙글 떠올랐지요.<br>떠오른 알을 그 자리에서 「딱!」 때려 멀리 보냈어요.<br>날아간 거리는 채로 「한 자, 두 자」 재었지요.<br><b>몇 자까지 보내 보셨어요?</b></div>
+      <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
+    </div>
+    <div class="panel hidden" id="pReady">
+      <h3 id="rdTitle">내 차례</h3>
+      <p class="hint"><b>채나 알을 누르지 않아도 돼요 · 화면 아무 곳이나 톡 두 번</b></p>
+      <div class="how">
+        <div><svg viewBox="0 0 90 50"><line x1="5" y1="40" x2="85" y2="40" stroke="#C8A272" stroke-width="3"/><path d="M24 30 L64 34 L64 39 L34 39 Z" fill="#C8894A" stroke="#7A4E25" stroke-width="1.5"/><path d="M22 36 L30 33" stroke="#D6333F" stroke-width="2" stroke-dasharray="3 2"/></svg><b>① 알은 땅에 뉘어</b><span>내 쪽 끝 아래가 깎여 들려 있어요</span></div>
+        <div><svg viewBox="0 0 90 50"><line x1="5" y1="44" x2="85" y2="44" stroke="#C8A272" stroke-width="3"/><line x1="40" y1="6" x2="62" y2="36" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><text x="66" y="30" font-size="11" font-weight="900" fill="#D6333F">탕!</text><path d="M58 18 L74 14 L76 18 L58 22 Z" fill="#C8894A" stroke="#7A4E25" stroke-width="1.2" transform="rotate(-25 66 18)"/></svg><b>② 화면 아무 곳이나 톡</b><span>채가 들린 끝을 「탕」 · 알이 떠올라요</span></div>
+        <div><svg viewBox="0 0 90 50"><line x1="5" y1="44" x2="85" y2="44" stroke="#C8A272" stroke-width="3"/><circle cx="58" cy="14" r="10" fill="rgba(46,158,91,.2)" stroke="#2E9E5B" stroke-width="3"/><path d="M52 12 L64 12 L66 15 L52 16 Z" fill="#C8894A" stroke="#7A4E25" stroke-width="1"/><line x1="20" y1="36" x2="46" y2="18" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><text x="68" y="34" font-size="11" font-weight="900" fill="#2E9E5B">딱!</text></svg><b>③ 한 번 더 톡</b><span>알이 높이 떠 고리가 초록일 때 「딱!」</span></div>
+      </div>
+      <div class="tip hidden" id="tip"></div>
+      <button class="go" id="btnReady" type="button">치러 가기</button>
+    </div>
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">끝</h3>
+      <p class="hint" id="endSub"></p>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let AC=null, SON=true;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function noise(dur,f0,f1,vol,q){ const a=ac(); if(!a||!SON) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=q||1.2; f.frequency.setValueAtTime(f0,a.currentTime); f.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+  const g=a.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+function tone(f,d,v,at,f2){ const a=ac(); if(!a||!SON) return; const t0=a.currentTime+(at||0), o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.setValueAtTime(f,t0); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t0+d); g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+.008); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+.05); }
+const sTok=()=>{ tone(620,.07,.3); noise(.04,2500,1800,.15,2); };          // 톡(알 튀기기)
+const sDdak=v=>{ tone(900,.09,.45*v+.1); tone(420,.12,.3*v,.01); noise(.06,3500,2000,.35*v,2); };   // 딱!
+const sTik=()=>{ tone(1300,.04,.18); };                                  // 틱(빗맞음)
+const sHeot=()=>noise(.3,400,1600,.25,1.2);                              // 헛방 바람
+const sThud=()=>{ tone(150,.12,.3,0,90); noise(.08,600,250,.2,1.5); };   // 땅에 툭
+const sCatch=()=>{ tone(330,.1,.3); tone(494,.14,.3,.1); };              // 잡았다
+const sBark=()=>{ tone(520,.09,.3,0,380); tone(560,.1,.28,.16,400); };
+const sDing=()=>{ [880,1320].forEach((f,i)=>tone(f,.5,.22,i*.12)); };
+$('snd').onclick=()=>{ SON=!SON; $('snd').textContent=SON?'소리 켬':'소리 끔'; };
+
+/* 결과 표(손님 · 다복 같은 규칙 · 대표 14:28: 알은 땅에 · 깎인 끝을 탕 치면 떠오름 · 떠오른 알을 딱 · 잡기 없음)
+   두 번째 톡 때 알 높이(h · m)와 오르는 중인지 내리는 중인지로 정해짐 · 알은 1.2m 쯤 솟음
+   ┌ 알이 높이(.8m 넘게) 떴을 때 = 초록 고리 → 「딱!」 멀리(꼭대기에 가까울수록 · 18~38자)
+   ├ 아직 오르는 중 · .5~.8m = 주황          → 땅볼 데굴데굴(8~14자)
+   ├ 내려오는 중 · .5~.8m = 주황              → 높이 뜬공 짧게(6~11자)
+   ├ 오르는 중 · .5m 아래 = 빨강             → 「틱」 빗맞아 2~4자 · 가끔 뒤로 「어이쿠!」
+   └ 내려와 .5m 아래 · 안 침 = 빨강           → 헛방! 0자 */
+const G=9.8, V0=4.75, H0=.06, TOP=1.2;
+function judge(h,up){ if(h>=.8) return 'far'; if(up) return h>=.5?'ground':'tip'; return h>=.5?'pop':'miss'; }
+function zone(h,up){ const k=judge(h,up); return k==='far'?'g':(k==='ground'||k==='pop'?'o':'r'); }
+function result(h,up){ const k=judge(h,up); let D=0, back=false;
+  if(k==='far'){ const c=Math.min(1,(h-.8)/(TOP-.8)); D=18+20*Math.max(0,c)+(Math.random()-.5)*3; }
+  else if(k==='ground') D=8+Math.random()*6;
+  else if(k==='pop') D=6+Math.random()*5;
+  else if(k==='tip'){ D=2+Math.random()*2; back=Math.random()<.35; }
+  D=Math.max(0,Math.round(D)); return {k,D,raw:D,caught:false,back,h,up}; }
+function why(r){ return {far:r.D>=30?'딱! 쭈욱 날아갔어요':'딱! 잘 맞았어요',ground:'조금 일찍 쳐서 땅볼 데굴데굴',pop:'조금 늦어 높이 뜬공',tip:r.back?'틱! 뒤로 튀었어요 어이쿠!':'틱! 빗맞았어요',miss:'헛방! 채만 휙'}[r.k]; }
+function tipOf(r){ if(!r) return null; const L=[];
+  if(r.k==='far') L.push('그 때를 그대로 · 알이 <em>가장 높이 떴을 때</em> 치면 더 멀리');
+  else if(r.k==='ground'||r.k==='tip') L.push('조금 일찍 쳤어요 · 알이 <em>더 높이 떠서</em> 고리가 초록일 때 쳐요');
+  else L.push('조금 늦었어요 · 알이 <em>꼭대기에 있을 때</em> 쳐요 · 내려오기 전에');
+  return '<b>지난번 '+r.D+'자 · '+why(r)+'</b>'+L.join('<br>'); }
+
+/* ── 그림 ── */
+const cv=$('cv'); let X,W=0,H=0,DPR=1;
+function fit(){ const b=$('board'); W=b.clientWidth; H=b.clientHeight; DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0); draw(); }
+addEventListener('resize',fit);
+const JA=.6;                                  // 한 자 = 채 길이 .6m
+const M=()=>Math.min(W/7,H/5.2);           // 1m 몇 px
+const GY=()=>H*.8, LX=()=>W*.3;
+let cam=0, AX=0, AY=H0, AR=0, trail=[], marks=[], who=0, flagT=0, landed=null, swing=0, popT=-1, fld=null, dust=[];
+function sx(x){ return LX()+(x-cam)*M(); } function sy(y){ return GY()-y*M(); }
+function person(x,y,c,h,g,up,k,sk){ const m=M(); X.save(); X.translate(x,y); X.scale(k||1,k||1); X.lineCap='round'; X.strokeStyle=sk?'#F0C9A8':c; X.lineWidth=m*(sk?.1:.15);
+  X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.16,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.16,m*.75); X.stroke(); X.strokeStyle=c;
+  if(sk){ X.fillStyle=c; X.beginPath(); X.moveTo(-m*.14,-m*.5); X.lineTo(m*.14,-m*.5); X.lineTo(m*.34,m*.3); X.lineTo(-m*.34,m*.3); X.closePath(); X.fill(); }
+  X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(0,-m*.85); X.stroke();
+  X.lineWidth=m*.12; X.beginPath(); X.moveTo(0,-m*.75); X.lineTo(-m*.32,-m*(up?1.35:.4)); X.moveTo(0,-m*.75); X.lineTo(m*.32,-m*(up?1.35:.4)); X.stroke();
+  X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(0,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle=h; X.beginPath(); X.arc(0,-m*1.17,m*.2,Math.PI,0); X.fill();
+  if(g===2){ X.beginPath(); X.arc(-m*.2,-m*1.05,m*.08,0,7); X.arc(m*.2,-m*1.05,m*.08,0,7); X.fill(); } X.restore(); }
+const FR=[{x:-1.4,c:'#E27A9A',h:'#3b2a1a',g:2,sk:1},{x:-2.1,c:'#2E9E5B',h:'#5a3a22',g:0},{x:-2.8,c:'#E2A62B',h:'#2b2b2b',g:2,sk:1}];
+/* 강아지(대표 14:37 「강아지도 몇 마리」) · 꼬리 흔듦 · 하나는 알을 쫓아 달려감 */
+/* 대표 14:58: 누렁이(금빛)가 주인공 · 흰둥이는 앞으로 꺼내 뛰어다니게 · 검둥이는 뒤에 */
+const DOGS=[{x:-3.3,c:'#4E3D30',ear:'#2E241C',k:.85,f:1},{x:.9,c:'#FFFFFF',ear:'#E3CFAF',k:.78,f:1,front:1,play:1},{x:2.0,c:'#E3A532',ear:'#A86F17',belly:'#F3CB7A',k:.98,f:1,run:1,front:1}];
+function dog(x,y,c,k,f,i){ const D=DOGS[i], m=M()*k, run=D.mv||D.play, ph=flagT*(run?14:3)+i; X.save(); X.translate(x,y); X.scale(f||1,1); X.fillStyle=c; X.strokeStyle='rgba(60,40,20,.55)'; X.lineWidth=1;
+  const lg=run?Math.sin(ph)*m*.12:0; X.lineWidth=m*.07; X.strokeStyle=c; X.lineCap='round';
+  [[-.25,lg],[-.12,-lg],[.15,lg],[.28,-lg]].forEach(p=>{ X.beginPath(); X.moveTo(p[0]*m,-m*.28); X.lineTo(p[0]*m+p[1],0); X.stroke(); });
+  X.strokeStyle='rgba(70,50,30,.55)'; X.lineWidth=1.3; X.beginPath(); X.ellipse(0,-m*.36,m*.36,m*.16,0,0,7); X.fill(); X.stroke(); if(D.belly){ X.fillStyle=D.belly; X.beginPath(); X.ellipse(m*.04,-m*.29,m*.22,m*.07,0,0,7); X.fill(); X.fillStyle=c; }
+  X.beginPath(); X.arc(m*.38,-m*.5,m*.15,0,7); X.fill(); X.stroke();
+  X.fillStyle=D.ear||'rgba(60,40,20,.75)'; X.beginPath(); X.ellipse(m*.33,-m*.6,m*.06,m*.11,.5,0,7); X.fill(); X.fillStyle='rgba(40,28,18,.85)'; X.beginPath(); X.arc(m*.46,-m*.52,m*.025,0,7); X.fill(); X.beginPath(); X.arc(m*.53,-m*.47,m*.03,0,7); X.fill();
+  X.strokeStyle=c; X.lineWidth=m*.06; X.beginPath(); X.moveTo(-m*.34,-m*.42); X.lineTo(-m*.5,-m*(.62+Math.sin(flagT*14+i)*.08)); X.stroke(); X.restore(); }
+/* 화면: 알이 떨어지는 곳을 가운데에 두고, 달려오는 강아지가 보이면 둘 다 담기 */
+function camTo(dt){ const m=M(), d=DOGS[2], lx=LX()/m; let t=AX-(W*.5-LX())/m; if(d.mv&&d.x<AX) t=Math.min(t,Math.max(d.x+lx-.6, AX-(W*.9-LX())/m)); t=Math.max(0,t); cam+=(t-cam)*Math.min(1,dt*4); }
+function dogGo(x){ const d=DOGS[2]; d.to=x+.45; d.mv=1; d.f=1; }
+function dogStep(dt){ const d=DOGS[2]; if(d.mv){ const dx=d.to-d.x, sp=9*dt; if(Math.abs(dx)<=sp){ d.x=d.to; d.mv=0; sBark(); d.barked=1; } else { d.x+=Math.sign(dx)*sp; d.f=dx<0?-1:1; } } }
+function thrower(){ return who===0?'나':(two?'친구':'다복 사장님'); }
+function draw(){ if(!X) return; const m=M(), gy=GY();
+  const sk=X.createLinearGradient(0,0,0,gy); sk.addColorStop(0,'#FFD9A8'); sk.addColorStop(.55,'#FFE9C8'); sk.addColorStop(1,'#FFF5E4'); X.fillStyle=sk; X.fillRect(0,0,W,gy);
+  X.fillStyle='rgba(255,196,110,.55)'; X.beginPath(); X.arc(W*.82,H*.14,m*1,0,7); X.fill(); X.fillStyle='#FFB85C'; X.beginPath(); X.arc(W*.82,H*.14,m*.62,0,7); X.fill();
+  X.fillStyle='#A9BFA0'; for(let i=-1;i<7;i++){ const bx=(i*W*.7)-((cam*m*.15)%(W*.7)); X.beginPath(); X.moveTo(bx,gy); X.quadraticCurveTo(bx+W*.35,gy-H*.3,bx+W*.7,gy); X.fill(); }
+  // 골목 흙바닥 · 자 눈금(5자마다)
+  X.fillStyle='#D6D0C4'; X.fillRect(0,gy,W,H-gy); X.fillStyle='#B9B09E'; X.fillRect(0,gy,W,3);
+  X.font='700 '+Math.round(Math.max(11,m*.3))+'px sans-serif'; X.textAlign='center';
+  for(let j=0;j<=70;j+=5){ const x=sx(j*JA); if(x<-40||x>W+40) continue; X.fillStyle=j%10?'#C8A272':'#A88A5C'; X.fillRect(x-1,gy,2,j%10?m*.2:m*.38); if(j%10===0&&j){ X.fillStyle='#7A6340'; X.fillText(j+'자',x,gy+m*.75); } }
+  // 알 밑 작은 구멍(옛날엔 땅을 조금 파고 했음 · 대표 14:45)
+  X.fillStyle='#8A6A44'; X.beginPath(); X.ellipse(sx(.2-.13),gy+m*.02,m*.16,m*.05,0,0,7); X.fill(); X.fillStyle='#6E5234'; X.beginPath(); X.ellipse(sx(.2-.13),gy+m*.035,m*.12,m*.03,0,0,7); X.fill();
+  // 앞서 떨어진 자리 깃발
+  marks.forEach(k=>{ const x=sx(k.d*JA); if(x<-30||x>W+30) return; X.strokeStyle='#666'; X.lineWidth=1.5; X.beginPath(); X.moveTo(x,gy); X.lineTo(x,gy-m*.7); X.stroke(); X.fillStyle=k.w?'#D6333F':'#2F64E0'; X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x+m*.45,gy-m*.58); X.lineTo(x,gy-m*.46); X.fill(); });
+  // 우리 편 친구(뒤) · 앞마당 수비는 없음(대표 14:28 「잡지 마 · 위험해」)
+  const ch=state==='fly'||state==='wait';
+  { const w=DOGS[1], ox=w.x; w.x=Math.max(2.2,2.5+Math.sin(flagT*1.1)*.7)+cam; const vx=w.x-ox; if(Math.abs(vx)>.002) w.f=vx>0?1:-1; }   /* 흰둥이: 실제로 가는 쪽을 보고 뜀(뒷걸음 없음 · 대표 15:04) */   /* 흰둥이: 치는 사람 앞을 왔다 갔다 */
+  DOGS.forEach((d,i)=>{ if(!d.front) dog(sx(d.x),gy,d.c,d.k,d.f,i); });
+  FR.forEach((f,i)=>person(sx(f.x),gy-m*.75-(ch?Math.abs(Math.sin(flagT*7+i*1.3))*m*.22:0),f.c,f.h,f.g,ch||state==='pop',.85,f.sk));
+  // 치는 사람 · 채
+  { const c=who?'#D6333F':'#2F64E0', bx=sx(-.75), by=gy-m*.75; X.save(); X.translate(bx,by); X.lineCap='round'; X.strokeStyle=c; X.lineWidth=m*.16;
+    X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.22,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.22,m*.75); X.stroke(); X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(m*.05,-m*.85); X.stroke();
+    X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(m*.06,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle='#2b2b2b'; X.beginPath(); X.arc(m*.06,-m*1.17,m*.2,Math.PI,0); X.fill();
+    const hx=m*.25, hy=-m*.55, ang=state==='ready'||state==='readyP'||state==='cpu'?1.12:state==='pop'?(popT<.12?1.2:-1.2):(-1.2+swing*1.9); const len=m*1.32;   /* 채 끝이 알의 들린 끝에 닿아 있음 */
+    X.lineWidth=m*.12; X.beginPath(); X.moveTo(0,-m*.7); X.lineTo(hx,hy); X.stroke();
+    X.strokeStyle='#8B5A2B'; X.lineWidth=m*.1; X.beginPath(); X.moveTo(hx,hy); X.lineTo(hx+Math.cos(ang)*len,hy+Math.sin(ang)*len); X.stroke(); X.restore();
+    const t=thrower(); X.font='800 '+Math.round(Math.max(12,m*.36))+'px sans-serif'; const tw=X.measureText(t).width+m*.4, ny=by-m*1.75;
+    X.fillStyle=c; X.beginPath(); X.roundRect(bx-tw/2,ny-m*.32,tw,m*.56,m*.28); X.fill(); X.fillStyle='#fff'; X.textAlign='center'; X.fillText(t,bx,ny+m*.1); }
+  DOGS.forEach((d,i)=>{ if(d.front) dog(sx(d.x),gy,d.c,d.k,d.f,i); });   /* 모두 같은 땅 높이(알이 떠 보이지 않게 · 대표 15:00) */   /* 누렁이 · 흰둥이는 사람보다 앞에 */
+  // 지난 길 · 알
+  X.strokeStyle='rgba(122,62,29,.4)'; X.setLineDash([3,5]); X.lineWidth=1.5; X.beginPath(); trail.forEach((p,i)=>{ const a=sx(p[0]),b=sy(p[1]); i?X.lineTo(a,b):X.moveTo(a,b); }); X.stroke(); X.setLineDash([]);
+  { /* 알: 길이 .44m · 왼쪽(내 쪽) 끝 아래가 비스듬히 깎여 땅에서 들림 · 그 들린 끝을 채로 「탕」 치면 떠오름(대표 14:37 그림) */
+    const L2=m*.22, T=m*.05; X.save(); X.translate(sx(AX),sy(AY)); X.rotate(AR); X.fillStyle='#C8894A'; X.strokeStyle='#7A4E25'; X.lineWidth=1.5; X.beginPath();
+    X.moveTo(-L2,-T); X.lineTo(L2*.92,-T); X.lineTo(L2,T); X.lineTo(-L2*.62,T); X.closePath(); X.fill(); X.stroke();   /* 위는 길고 아래는 짧은 꼴 · 왼쪽 끝이 비스듬히 들려 나옴 */
+    X.strokeStyle='rgba(122,78,37,.5)'; X.lineWidth=1; X.beginPath(); X.moveTo(-L2*.7,-T*.2); X.lineTo(L2*.8,-T*.2); X.stroke(); X.restore();
+    if(state==='ready'||state==='readyP'){ X.fillStyle='rgba(90,60,30,.25)'; X.beginPath(); X.ellipse(sx(AX)+m*.03,gy+1,m*.22,m*.03,0,0,7); X.fill(); } }
+  // 고리(때를 보여 줌)
+  if(state==='pop'){ const z=zone(AY,popV>0), col=z==='g'?'46,158,91':z==='o'?'226,138,43':'214,51,63'; X.strokeStyle='rgba('+col+',.95)'; X.lineWidth=Math.max(3,m*.09); X.beginPath(); X.arc(sx(AX),sy(AY),m*.42,0,7); X.stroke();
+    X.fillStyle='rgba('+col+',.18)'; X.beginPath(); X.arc(sx(AX),sy(AY),m*.42,0,7); X.fill();
+    X.strokeStyle='rgba(46,158,91,.4)'; X.lineWidth=m*.14; X.beginPath(); X.moveTo(sx(AX)+m*.6,sy(.8)); X.lineTo(sx(AX)+m*.6,sy(TOP+.08)); X.stroke();
+    if(z==='g'){ X.fillStyle='#2E9E5B'; X.font='900 '+Math.round(m*.5)+'px sans-serif'; X.textAlign='left'; X.fillText('지금!',sx(AX)+m*.8,sy(AY)+m*.15); } }
+  dust.forEach(d=>{ X.fillStyle='rgba(176,140,92,'+Math.max(0,d.a)*.8+')'; X.beginPath(); X.arc(sx(d.x),sy(d.y),m*.12*(1.6-d.a),0,7); X.fill(); });
+  if(landed!=null){ X.fillStyle=who?'#D6333F':'#2F64E0'; X.font='900 '+Math.round(m*.62)+'px sans-serif'; X.textAlign='center'; X.fillText(landed+'자',sx(AX),sy(AY)-m*.8); }
+  /* 대표 14:38 「화면 아무 곳이나 두 번 · 스틱 있는 데로 안 가도 됨」을 화면에 크게 */
+  if((state==='ready'||state==='pop')&&(who===0||two)){ const st=state==='ready', bx=W*.5, by=H*.2, bw=W*.86, bh=m*1.5;
+    X.fillStyle='rgba(255,255,255,.88)'; X.beginPath(); X.roundRect(bx-bw/2,by-bh/2,bw,bh,m*.3); X.fill(); X.strokeStyle=st?'#1E4A76':'#2E9E5B'; X.lineWidth=2.5; X.stroke();
+    X.textAlign='center'; X.fillStyle=st?'#1E4A76':'#2E9E5B'; X.font='900 '+Math.round(Math.max(16,m*.42))+'px sans-serif';
+    X.fillText(st?'① 화면 아무 곳이나 톡!':(zone(AY,popV>0)==='g'?'② 지금 한 번 더 톡!':'② 알이 높이 뜨면 한 번 더 톡!'),bx,by-m*.08);
+    X.font='700 '+Math.round(Math.max(12,m*.28))+'px sans-serif'; X.fillStyle='#5b6470'; X.fillText(st?'채가 알 끝을 「탕」 쳐서 알이 떠올라요':'채가 떠오른 알을 「딱!」 쳐요',bx,by+m*.42); }
+  if(say2){ X.fillStyle='#7A3E1D'; X.font='800 '+Math.round(Math.max(14,m*.4))+'px sans-serif'; X.textAlign='center'; X.fillText(say2,W*.5,H*.36); }
+}
+
+/* ── 판 ── */
+let state='intro', two=false, turn=0, res=[[],[]], last=[null,null], raf=0, popV=0, say2='';
+const ROUNDS=2, HITS=3; let cur={sum:0,list:[]};
+const say=t=>$('say').textContent=t;
+function toast(t,ms){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),ms||2200); }
+function show(id){ ['pIntro','pReady','pEnd'].forEach(p=>$(p).classList.toggle('hidden',p!==id)); }
+const opName=()=>two?'친구':'다복 사장님';
+function tot(w){ return res[w].reduce((a,b)=>a+b,0)+(w===who&&state!=='end'?cur.sum:0); }
+function dots(w){ if(w!==who||state==='end') return ''; let t=''; for(let i=0;i<HITS;i++) t+=i<cur.list.length?'●':'○'; return ' '+t; }
+function score(){ $('bMe').textContent=tot(0); $('bOp').textContent=tot(1); $('tMe').textContent='· '+Math.min(ROUNDS,res[0].length+(who===0?1:0))+'/'+ROUNDS+dots(0); $('tOp').textContent=Math.min(ROUNDS,res[1].length+(who===1?1:0))+'/'+ROUNDS+dots(1)+' ·'; $('scOp').firstChild.nextSibling.textContent=opName()+' ';
+  $('scMe').classList.toggle('on',who===0&&state!=='end'); $('scOp').classList.toggle('on',who===1&&state!=='end'); }
+let NT=0;
+function start(t){ NT=0; two=t; res=[[],[]]; last=[null,null]; marks=[]; turn=0; who=0; ac(); nextTurn(); }
+function reset(){ const d=DOGS[2]; d.mv=0; d.x=2.0; d.f=1; trail=[]; landed=null; AX=.2; AY=.05; AR=0; cam=0; swing=0; fld=null; dust=[]; say2=''; }
+function nextTurn(){ who=turn%2; reset(); cur={sum:0,list:[]}; score();
+  if(res[0].length>=ROUNDS&&res[1].length>=ROUNDS) return end();
+  if(who===1&&!two) return cpuNext();
+  state='readyP'; $('rdTitle').textContent=(two&&who===1?'친구 ':'내 ')+'차례 · '+(res[who].length+1)+'번째 · 세 번 치기'; const t=tipOf(last[who]), e=$('tip'); e.classList.toggle('hidden',!t); e.innerHTML=t||''; show('pReady'); if(NT++){ $('btnReady').click(); }   /* 두 번째 차례부터 안내판 없이 바로(대표 17:14) */ say('알을 톡 튀겨 딱 쳐요'); draw(); }
+$('btnReady').onclick=()=>{ show(''); readyHit(); };
+function readyHit(){ reset(); state='ready'; score(); say(thrower()+' · '+(cur.list.length+1)+' / '+HITS+' · 화면 아무 곳이나 톡'); if(!cur.list.length&&(who===0||two)){ const f=$('finger'); f.style.left=(W*.62)+'px'; f.style.top=(H*.42)+'px'; f.classList.remove('hidden'); } draw(); }
+/* 두 번 누르기: 첫 톡 = 알 튀기기 · 둘째 톡 = 딱 */
+$('board').addEventListener('pointerdown',()=>{ $('finger').classList.add('hidden');
+  if(state==='ready'&&(who===0||two)) pop(); else if(state==='pop'&&(who===0||two)) hit(); });
+function pop(){ state='pop'; sTok(); sThud(); popT=0; popV=V0; say2='탕!'; let tl=performance.now(); say('알이 높이 떠 고리가 초록일 때 한 번 더 톡!'); cancelAnimationFrame(raf);
+  const step=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; flagT+=dt; if(state!=='pop') return;
+    popT+=dt; if(popT>.35) say2=''; popV-=G*dt; AY+=popV*dt; AR+=dt*9; AX=.12+Math.max(0,(V0-popV))*.015;
+    if(AY<=H0*.5&&popV<0){ AY=H0*.5; return hit(true); }   // 안 치면 헛방
+    draw(); raf=requestAnimationFrame(step); };
+  raf=requestAnimationFrame(step); }
+function hit(late){ cancelAnimationFrame(raf); const r=result(late?0:AY,!late&&popV>0); if(late) r.k='miss';
+  if(r.k!=='miss'&&r.raw>0) setTimeout(()=>dogGo(r.back?AX:(AX+r.raw*JA*(r.k==='tip'&&r.back?-1:1))),120);   /* 치자마자 강아지가 알 떨어질 곳으로 달림 */
+  if(r.k==='miss'){ sHeot(); } else if(r.k==='tip'){ sTik(); } else sDdak(r.k==='far'?1:.6);
+  swing=0; let sw=0; state='fly'; const P=fpath(r); r.P=P; last[who]=r; say(r.k==='far'?'딱!':r.k==='miss'?'헛!':'…'); let tl=performance.now(), u=0;
+  const dur=r.k==='miss'?.5:.5+r.raw*.045+(r.k==='pop'?.5:0);
+  const step=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; flagT+=dt; sw=Math.min(1,sw+dt*7); swing=sw; u=Math.min(1,u+dt/dur);
+    if(r.k!=='miss'){ const k=u*(P.length-1), i=Math.floor(k), f=k-i, a=P[i], b=P[Math.min(i+1,P.length-1)]; AX=a[0]+(b[0]-a[0])*f; AY=a[1]+(b[1]-a[1])*f; AR+=dt*(r.k==='far'?16:9); trail.push([AX,AY]); }
+    else { AY=Math.max(0,AY-dt*2); }
+    dogStep(dt); camTo(dt); draw();
+    if(u<1) raf=requestAnimationFrame(step); else land(r); };
+  raf=requestAnimationFrame(step); }
+function fpath(r){ const P=[], n=90, D=r.raw*JA, x0=AX, y0=AY, back=r.back?-1:1;
+  for(let i=0;i<=n;i++){ const u=i/n; let x, y;
+    if(r.k==='ground'){ x=x0+D*u; y=u<.25?y0*(1-u/.25)+.3*Math.sin(u/.25*Math.PI):Math.abs(Math.sin((u-.25)*14))*.12*(1-u); }
+    else if(r.k==='pop'){ x=x0+D*u; y=y0+(1-y0)*0+5.2*u*(1-u)*1.0+y0*(1-u)-0; }
+    else if(r.k==='tip'){ x=x0+back*D*JA*1.6*u; y=y0+.8*u*(1-u)*4*(1-u*.3)-y0*u; }
+    else { x=x0+D*u; y=y0*(1-u)+(2.2+D*.06)*4*u*(1-u)*.5; }
+    P.push([x,Math.max(0,y)]); } P[n][1]=0; return P; }
+function land(r){ const D=r.D; AR=r.k==='miss'?.2:0; AY=r.k==='miss'?AY:.05;   /* 떨어진 알은 땅에 뉘어 있음(세워지지 않게 · 대표 14:37) */
+ if(r.k!=='miss'){ sThud(); for(let k=0;k<8;k++) dust.push({x:AX,y:0,vx:(Math.random()-.5)*2,vy:Math.random()*1.5+.4,a:1}); }
+  landed=D; cur.sum+=D; cur.list.push(D); if(D>0&&r.k!=='tip') marks.push({d:r.raw,w:who}); if(D>=30) sDing(); score();
+  say2=r.k==='miss'?'헛방이다 하하!':r.back?'어이쿠, 뒤로!':D>=30?'우와 멀리 간다!':'';
+  const nm=two?(who?'친구 · ':'나 · '):(who?'다복 사장님 · ':'');
+  const done=cur.list.length>=HITS;
+  if(!done) toast(nm+cur.list.length+'번째 · '+D+'자\n'+why(r),1500); else toast(nm+'세 번 '+cur.list.join(' + ')+' = '+cur.sum+'자',2600);
+  state='wait'; let tl=performance.now(); const after=t=>{ const dt=Math.max(0,Math.min(.05,(t-tl)/1000)); tl=t; flagT+=dt; dogStep(dt); camTo(dt); dust.forEach(d=>{ d.x+=d.vx*dt; d.y=Math.max(0,d.y+d.vy*dt); d.vy-=6*dt; d.a-=dt*1.1; }); dust=dust.filter(d=>d.a>0); draw(); if(state==='wait') raf=requestAnimationFrame(after); }; raf=requestAnimationFrame(after);
+  if(!done){ setTimeout(()=>{ cancelAnimationFrame(raf); if(who===1&&!two) cpuNext(); else readyHit(); },1700); return; }
+  setTimeout(()=>{ cancelAnimationFrame(raf); res[who].push(cur.sum); turn++; nextTurn(); },2800); }
+/* 다복 사장님: 같은 규칙 · 치는 때가 들쭉날쭉(내려올 때 높이 목표 .7m ± 흔들림 · 가끔 너무 일찍) */
+function cpuNext(){ reset(); state='ready'; score(); say('다복 사장님 · '+(cur.list.length+1)+' / '+HITS); draw();
+  setTimeout(()=>{ pop(); const early=Math.random()<.18, g=()=>Math.random()+Math.random()+Math.random()-1.5, target=early?.35+Math.random()*.4:1.0+g()*.36;
+    const iv=setInterval(()=>{ if(state!=='pop'){ clearInterval(iv); return; } if((early&&popV>0&&AY>=target)||(!early&&target>=TOP-.02&&popV<=0)||(!early&&popV<0&&AY<=target)){ clearInterval(iv); hit(); } },8); },700); }
+function end(){ state='end'; const b0=res[0].reduce((a,b)=>a+b,0), b1=res[1].reduce((a,b)=>a+b,0), nm=opName(); score();
+  $('endTitle').textContent=b0>b1?'🎉 내가 이겼어요!':b0<b1?nm+' 승!':'비겼어요'; $('endSub').textContent='여섯 번 친 합계 · 나 '+b0+'자 · '+nm+' '+b1+'자'; if(b0>b1) sDing(); show('pEnd'); say(b0>b1?'골목 끝까지 보냈네요!':'다시 쳐 볼까요?'); }
+$('btnStart').onclick=()=>start(false); $('btnTwo').onclick=()=>start(true); $('btnAgain').onclick=()=>{ show('pIntro'); state='intro'; };
+function idle(t){ flagT=t/1000; if(state!=='fly'&&state!=='pop'&&state!=='wait') draw(); requestAnimationFrame(idle); }
+fit(); requestAnimationFrame(idle);
+window.__jc={result,judge,get s(){return {state,res,who,AY,popV}},pop,hit};
+}
+</script>
+<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+</body>
+</html>
