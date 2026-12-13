@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>종이비행기 날리기 · 시안 v0.7</title>
+<meta name="claude:search" content="옛날 종이비행기 날리기를 휴대폰 놀이로 만든 시안입니다. 날개 크기, 앞머리 접기, 날개 끝 꺾기를 골라 비행기를 접고 손가락으로 밀어 날려 운동장에서 날아간 거리를 겨룹니다. 다복 사장님과 세 번씩 번갈아 날려 가장 멀리 간 거리로 이깁니다.">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--yel:#F2B632;--grn:#2E9E5B;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .on{border-color:currentColor}
+.score b{font-size:20px}
+.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block}
+.panel{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px 18px;max-height:92%;overflow:auto}
+.panel h3{margin:0 0 2px;font-size:19px;text-align:center}
+.panel .hint{margin:0 0 10px;text-align:center;font-size:13.5px;color:var(--sub)}
+.row{margin:10px 0 0}
+.row p{margin:0 0 6px;font-size:14.5px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts button{border:2px solid #E4E0D8;background:#FAF8F3;border-radius:14px;padding:6px 4px 8px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:#E9F0FF;color:var(--blue)}
+.opts svg{width:64px;height:40px}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+.story{background:#FFF6E4;border-radius:14px;padding:12px 14px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.tip{background:#EEF4FF;border:1.5px solid #C9D8F5;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 2px}
+.tip b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.tip em{font-style:normal;font-weight:800;color:#C2410C}
+.hidden{display:none}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .25s;white-space:pre-line}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fl 1.6s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(-56px,36px);opacity:1}80%{transform:translate(-56px,36px);opacity:1}100%{transform:translate(-56px,36px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">종이비행기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span id="chW">바람 없음</span><span>세 번씩 · 가장 멀리 간 거리</span></div>
+  <div class="score"><div class="me" id="scMe">나 <b id="bMe">0</b><i>m</i><i id="tMe">· 0/3</i></div><div class="op" id="scOp"><i id="tOp">0/3 ·</i>다복 사장님 <b id="bOp">0</b><i>m</i></div></div>
+  <div id="say">비행기를 접어 날려요</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="finger hidden" id="finger">👆</div>
+
+    <div class="panel" id="pIntro">
+      <div class="story">✈️ <b>그때는</b><br>공책 한 장 뜯어 꾹꾹 눌러 접고,<br>팔을 뒤로 젖혔다가 「휙」 던졌지요.<br>잘 접은 비행기는 운동장 끝까지 가고<br>잘못 접은 비행기는 바로 코를 박았어요.<br><b>누구 비행기가 제일 멀리 갔었나요?</b></div>
+      <button class="go" id="btnStart" type="button">👆 다복 사장님과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
+    </div>
+
+    <div class="panel hidden" id="pFold">
+      <h3 id="foldTitle">비행기 접기</h3>
+      <p class="hint">잘 접으면 멀리 가고 잘못 접으면 쪼끔 가요</p>
+      <div class="tip hidden" id="tip"></div>
+      <div class="row"><p>① 날개</p><div class="opts" id="oA"></div></div>
+      <div class="row"><p>② 앞머리 접기</p><div class="opts" id="oN"></div></div>
+      <div class="row"><p>③ 날개 끝</p><div class="opts" id="oT"></div></div>
+      <button class="go" id="btnFold" type="button">다 접었어요 · 날리러 가기</button>
+    </div>
+
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">끝</h3>
+      <p class="hint" id="endSub"></p>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ── 소리 (효과음만 · 종이 바스락 · 휙 · 툭) ── */
+let AC=null, SON=true;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+function noise(dur,f0,f1,vol,q){ const a=ac(); if(!a||!SON) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=q||1.2; f.frequency.setValueAtTime(f0,a.currentTime); f.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+  const g=a.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+function tone(f,d,v,at){ const a=ac(); if(!a||!SON) return; const t0=a.currentTime+(at||0), o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+.015); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+.05); }
+/* 종이 접는 소리: 낮은 레(147Hz) · 도(131Hz) 「톡 · 톡」 + 아주 낮게 거른 종이 결 */
+const sFold=()=>{ tone(146.8,.22,.35); tone(130.8,.26,.3,.09); noise(.08,420,260,.18,.7); };
+const sWhoosh=v=>noise(.45,500,2200,.25+.25*v,1.5);
+const sTuk=()=>noise(.12,900,300,.5,2);
+const sPuk=()=>{ noise(.16,500,140,.8,1.4); tone(98,.18,.35); };
+const sDing=()=>{ const a=ac(); if(!a||!SON) return; [880,1320].forEach((f,i)=>{ const o=a.createOscillator(),g=a.createGain(); o.frequency.value=f; g.gain.setValueAtTime(.0001,a.currentTime+i*.12); g.gain.exponentialRampToValueAtTime(.25,a.currentTime+i*.12+.02); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+i*.12+.5); o.connect(g); g.connect(a.destination); o.start(a.currentTime+i*.12); o.stop(a.currentTime+i*.12+.6); }); };
+$('snd').onclick=()=>{ SON=!SON; $('snd').textContent=SON?'소리 켬':'소리 끔'; };
+
+/* ── 접기: 날개(A) · 앞머리(N) · 날개 끝(T) ── */
+const OA=[{v:.8,t:'좁게'},{v:1,t:'보통'},{v:1.25,t:'넓게'}], ON=[{v:0,t:'안 접음'},{v:1,t:'한 번'},{v:2,t:'두 번'}], OT=[{v:-1,t:'아래로'},{v:0,t:'평평'},{v:1,t:'위로'}];
+function pic(kind,v){ /* 위에서 본 비행기 · 고른 것만 달라짐 */
+  const w=kind==='A'?v:1, n=kind==='N'?v:1, t=kind==='T'?v:0;
+  const L=58, wing=13*w, nose=6+n*5;
+  let s='<svg viewBox="0 0 64 40"><g transform="translate(3,20)">';
+  s+='<path d="M0 0 L'+L+' 0 L12 '+(-wing-4)+' Z" fill="#fff" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round"/>';
+  s+='<path d="M0 0 L'+L+' 0 L12 '+(wing+4)+' Z" fill="#fff" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round"/>';
+  s+='<path d="M'+(L-nose)+' -3 L'+L+' 0 L'+(L-nose)+' 3 Z" fill="'+(n?'#C9D4E8':'none')+'" stroke="'+(n?'#5872A6':'none')+'" stroke-width="1"/>';
+  if(n===2) s+='<path d="M'+(L-nose*.55)+' -2 L'+(L-nose*.55)+' 2" stroke="#5872A6" stroke-width="1"/>';
+  if(t) s+='<path d="M12 '+(-wing-4)+' L7 '+(-wing-1)+' M12 '+(wing+4)+' L7 '+(wing+1)+'" stroke="'+(t>0?'#2E9E5B':'#D6333F')+'" stroke-width="2.4" stroke-linecap="round"/>'+'<text x="2" y="'+(-wing-3)+'" font-size="8" fill="'+(t>0?'#2E9E5B':'#D6333F')+'">'+(t>0?'▲':'▼')+'</text>';
+  return s+'</g></svg>'; }
+let my={A:1,N:1,T:0};
+function opts(id,key,list){ $(id).innerHTML=list.map((o,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(my[key]===o.v)+'">'+pic(key,o.v)+o.t+'</button>').join('');
+  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ my[key]=list[+b.dataset.i].v; sFold(); opts(id,key,list); }); }
+function drawOpts(){ opts('oA','A',OA); opts('oN','N',ON); opts('oT','T',OT); }
+
+/* ── 날아가는 셈 ──
+   접기 맞춤: 무게 = 앞머리 + 0.7×날개 끝 · 날개마다 알맞은 무게(좁게 1.0 · 보통 1.4 · 넓게 1.8) · 어긋날수록 덜 감
+   가벼우면 솟구쳤다 툭 · 무거우면 곤두박질 · 던지기: 날개마다 알맞은 세기(좁게 셈 · 넓게 살살) · 너무 세면 빙글 돌다 떨어짐 · 각도는 살짝 위(10~20도) */
+const IDEAL={0.8:1.0,1:1.4,1.25:1.8}, BEST={0.8:1.2,1:1.0,1.25:.82}, TOP={0.8:34,1:38,1.25:41}, WIN={0.8:.42,1:.34,1.25:.27};
+/* 손님(나 · 친구)은 너그럽게(대표 261213 11:46 「30% 더」): 접기 어긋남 · 세기 · 각도 폭을 넓히고 거리 ×1.15 · 다복 사장님은 ×.9 */
+function flight(d,spd,ang,wind,cpu){
+  const E=cpu?1:1.2, err=d.N+.7*d.T-IDEAL[d.A], q=Math.exp(-err*err/(.5*E)), lim=.45*(cpu?1:1.35), win=WIN[d.A]*(cpu?1:1.3);
+  const s=spd/BEST[d.A], tq=Math.exp(-Math.pow((s-1)/win,2)), loop=cpu?s>1+win*1.7:spd>1.25;   /* 손님: 힘 막대가 빨개지면(1.25 넘게) 공중에서 돎 */
+  const aq=Math.exp(-Math.pow((ang-15)/(cpu?22:30),2)), steep=ang>(cpu?48:55);
+  let D=(3+TOP[d.A]*(.15+.85*q)*(.25+.75*tq)*(.45+.55*aq))*(cpu?1.04:1)+wind*1.6*(.5+q*.5);
+  let kind='good'; if(err<-lim) kind='stall'; else if(err>lim) kind='dive';
+  if(steep&&kind==='good') kind='stall';
+  let nL=0; if(loop){ kind='loop'; nL=(cpu?s>1+win*2.6:spd>1.45)?2:1; D=1.5+.15*Math.PI*2*nL+1.6+Math.random()*3; }   /* 세게 던지면 한 바퀴 · 아주 세면 두 바퀴 돌고 내리꽂힘(대표 261213 12:11) */
+  if(spd<.2){ kind='drop'; D=1.5+spd*8; }
+  /* 옛날처럼 다 잘 날지는 않음(대표 261213 11:57): 잘 접고 잘 던져도 가끔 날아가다 꼬꾸라지거나 옆으로 휨 · 다복 사장님은 더 자주(열에 셋 반) · 손님은 열에 하나 */
+  /* 대표 261213 12:17 「꼬꾸라지는 실수가 더 재밌다」: 실수를 늘리고 공중에서 빙그르르 도는 실수도 넣음 */
+  let u0=0; if(kind==='good'&&Math.random()<(cpu?.32:.22)){ const r=Math.random(); if(r<.4){ kind='nose'; u0=.35+Math.random()*.35; D=D*(u0*.9+.08); } else if(r<.75){ kind='loop'; nL=Math.random()<.3?2:1; D=1.5+.15*Math.PI*2*nL+1.6+Math.random()*4; } else { kind='side'; D=D*(.5+Math.random()*.25); } }
+  else if(cpu&&kind==='good'&&Math.random()<.12){ kind='stall'; D=D*.55; }
+  D=Math.max(1.2,D*(.95+Math.random()*.1));
+  return {D:+D.toFixed(1),kind,err,s,ang,lim,win,u0,nL};
+}
+function why(f){
+  const a=[];
+  if(f.kind==='loop') return (f.s>1.2?'너무 세게 던졌어요 · ':'바람을 탔어요 · ')+(f.nL>1?'두 바퀴':'한 바퀴')+' 빙그르르 돌다 떨어졌어요';
+  if(f.kind==='drop') return '살짝 놓쳤어요 · 더 많이 뒤로 젖혔다 놓아요';
+  if(f.kind==='nose') return '잘 가다가 꼬꾸라졌어요 · 아이고!';
+  if(f.kind==='side') return '옆으로 휘어 날아갔어요';
+  if(f.err<-f.lim) a.push('앞머리가 가벼워 솟구쳤다 툭');
+  else if(f.err>f.lim) a.push('앞머리가 무거워 곤두박질');
+  else if(Math.abs(f.err)<.2) a.push('잘 접었어요');
+  if(f.ang>48) a.push('너무 위로 던졌어요');
+  else if(f.ang<-5) a.push('너무 아래로 던졌어요');
+  if(f.s<.72) a.push('조금 더 세게');
+  else if(f.s>1.3) a.push('조금 살살');
+  else if(Math.abs(f.err)<f.lim) a.push('세기도 알맞았어요');
+  return a.join(' · ');
+}
+/* 날아가는 길: 셈한 거리 D 에 닿도록 모양만 만듦 (솟구침 · 곤두박질 · 빙글 · 쭈욱) */
+function path(f){
+  const D=f.D, H0=1.6, P=[], n=160;
+  const up=Math.max(-.3,Math.min(.9,Math.tan(f.ang*Math.PI/180)));
+  for(let i=0;i<=n;i++){ const u=i/n; let x=u*D, y;
+    if(f.kind==='loop'){ /* 세게 던짐: 솟구쳐 오르다(앞 .2) · 한 바퀴(또는 두 바퀴) 빙그르르 · 고개 떨궈 내리꽂힘 */
+      const N=f.nL||1, R=1.3, y1=H0+1.1, x1=1.5, dr=.15, a0=.2, a1=.2+.22*N;
+      if(u<a0){ const v=u/a0; x=x1*v; y=H0+(y1-H0)*Math.sin(v*Math.PI/2); }
+      else if(u<a1){ const a=(u-a0)/(a1-a0)*Math.PI*2*N; x=x1+R*Math.sin(a)+dr*a; y=y1+R-R*Math.cos(a); }
+      else { const v=(u-a1)/(1-a1), ex=x1+dr*Math.PI*2*N; x=ex+(D-ex)*v; y=y1*(1-v)*(1-v*.3); } }
+    else if(f.kind==='stall'){ const pk=.35; y=u<pk? H0+(2.2+up*2)*Math.sin(u/pk*Math.PI/2) : (H0+2.2+up*2)*Math.pow(1-(u-pk)/(1-pk),1.6); if(u>pk) y+=Math.sin((u-pk)*20)*.25*(1-u); }
+    else if(f.kind==='dive'){ y=(H0+up*.8*Math.sin(u*Math.PI))*Math.pow(1-u,1.25)+up*.6*(1-u)*u; }
+    else if(f.kind==='drop'){ y=H0*(1-u*u); }
+    else { const g=v=>H0*(1-v)+(1.6+up*4.2)*Math.sin(Math.PI*Math.pow(v,.75))+Math.sin(v*Math.PI*3)*.3*(1-v)*v*2;   /* 대표 261213 「조금 더 높게」 */
+      if(f.kind==='nose'){ const k=.62; y=u<k?g(u*.75):g(k*.75)*Math.pow(1-(u-k)/(1-k),.55); } else y=g(u);
+      y=Math.max(y,H0*(1-u)*.6); }
+    P.push([x,Math.max(0,y),f.kind==='side'?1-.55*u:1]); }
+  P[n][1]=0; P[n][2]=P[n][2]||1; return P;
+}
+
+/* ── 그림 ── */
+const cv=$('cv'); let X,W=0,H=0,DPR=1;
+function fit(){ const b=$('board'); W=b.clientWidth; H=b.clientHeight; DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; X=cv.getContext('2d'); X.setTransform(DPR,0,0,DPR,0,0); draw(); }
+addEventListener('resize',fit);
+let cam=0, PX=0, PY=0, PA=0, trail=[], marks=[], who=0, wind=0, flagT=0, landed=null;
+const M=()=>Math.min(W/11,H/7);           // 1m 가 몇 px
+const GY=()=>H*.8;                          // 땅 높이
+const LX=()=>W*.42;                         // 던지는 자리
+function sx(x){ return LX()+(x-cam)*M(); } function sy(y){ return GY()-y*M(); }
+let PS=1, PR=0;
+function plane(x,y,a,col,sc){ X.save(); X.translate(x,y); X.rotate(-a); const k=(sc||1)*PS*M()/38*1.7;
+  X.scale(k,k*(1-PR*.6)); X.fillStyle='#fff'; X.strokeStyle='#7D879A'; X.lineWidth=1.4/k; X.lineJoin='round';
+  X.beginPath(); X.moveTo(22,0); X.lineTo(-20,-9); X.lineTo(-14,0); X.closePath(); X.fill(); X.stroke();
+  X.fillStyle='#EEF1F7'; X.beginPath(); X.moveTo(22,0); X.lineTo(-20,6); X.lineTo(-14,0); X.closePath(); X.fill(); X.stroke();
+  X.strokeStyle=col; X.lineWidth=2.4/k; X.beginPath(); X.moveTo(-18,-7); X.lineTo(-8,-4); X.stroke(); X.restore(); }
+function kid(x,y,col,throwing){ const m=M(); X.save(); X.translate(x,y); X.strokeStyle=col; X.fillStyle=col; X.lineWidth=m*.16; X.lineCap='round';
+  X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.18,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.18,m*.75); X.stroke();
+  X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(0,-m*.85); X.stroke();
+  X.lineWidth=m*.13; X.beginPath(); X.moveTo(0,-m*.75); if(throwing<0) X.lineTo(-m*.45,-m*1.0); else X.lineTo(m*(throwing?.55:.35),-m*(throwing?1.05:.55)); X.stroke();
+  X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(0,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle='#2b2b2b'; X.beginPath(); X.arc(0,-m*1.17,m*.2,Math.PI,0); X.fill(); X.restore(); }
+function sun(){ const m=M(); X.fillStyle='rgba(255,196,110,.55)'; X.beginPath(); X.arc(W*.82,H*.16,m*1.1,0,7); X.fill(); X.fillStyle='#FFB85C'; X.beginPath(); X.arc(W*.82,H*.16,m*.7,0,7); X.fill(); }
+/* 응원하는 친구 셋 · 던지는 아이 뒤에 · 날아가는 동안 두 팔 들고 폴짝 */
+/* 친구들(대표 261213 11:46): 던지는 자리 둘 + 운동장 곳곳(10 · 18 · 26 · 34m) · 비행기가 가까이 오면 두 팔 들고 폴짝 · 떨어진 자리 옆 친구가 한마디 */
+const FR=[{x:-1.5,c:'#E28A2B',h:'#3b2a1a',g:0},{x:-2.4,c:'#2E9E5B',h:'#5a3a22',g:1},
+  {x:10.5,c:'#C2577A',h:'#2b2b2b',g:2},{x:18.5,c:'#8E5BC2',h:'#3b2a1a',g:0},{x:26.5,c:'#E2A62B',h:'#2b2b2b',g:2},{x:34.5,c:'#3E9AC2',h:'#5a3a22',g:1},{x:41.5,c:'#D9663A',h:'#3b2a1a',g:0},{x:44,c:'#5BA35B',h:'#2b2b2b',g:2},{x:49,c:'#B0569B',h:'#5a3a22',g:1}];
+/* 떨어진 자리(깃발)마다 그 편 친구 둘이 붙어 같이 좋아함 */
+function crowd(){ const L=FR.slice(); marks.forEach((k,i)=>{ const c=k.w?'#D6333F':'#2F64E0'; L.push({x:k.d+1.1,c:c,h:'#2b2b2b',g:i%3,flag:1},{x:k.d-1.3,c:c,h:'#5a3a22',g:(i+1)%3,flag:1}); }); return L; }
+const CH=['날아라!','멀리 멀리!','우와~','여기까지 와라!','잘한다!'];
+function friends(){ const m=M(), gy=GY(), flying=state==='fly', after=state==='wait';
+  let say=-1, best=1e9;
+  const CR=crowd(); CR.forEach((f,i)=>{ const x=sx(f.x); if(x<-60||x>W+60) return;
+    const near=flying&&Math.abs(PX-f.x)<7, home=f.x<0&&(flying||after), landNear=after&&landed!=null&&Math.abs(landed-f.x)<5, cheer=near||home||landNear||(f.flag&&(flying||after)&&Math.sin(flagT*2+i)>0);
+    if(cheer&&f.x>0){ const d=Math.abs((flying?PX:landed||0)-f.x); if(d<best){ best=d; say=i; } }
+    const j=cheer?Math.abs(Math.sin(flagT*7+i*1.3))*m*.25:0, y=gy-m*.62-j, k=.82;
+    X.save(); X.translate(x,y); X.scale(k,k); X.lineCap='round'; X.strokeStyle=f.c; X.lineWidth=m*.15;
+    X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(-m*.16,m*.75); X.moveTo(0,-m*.1); X.lineTo(m*.16,m*.75); X.stroke();
+    X.lineWidth=m*.3; X.beginPath(); X.moveTo(0,-m*.1); X.lineTo(0,-m*.85); X.stroke();
+    X.lineWidth=m*.12; X.beginPath(); X.moveTo(0,-m*.75); X.lineTo(-m*.32,-m*(cheer?1.35:.4)); X.moveTo(0,-m*.75); X.lineTo(m*.32,-m*(cheer?1.35:.4)); X.stroke();
+    X.fillStyle='#F3C9A1'; X.beginPath(); X.arc(0,-m*1.1,m*.22,0,7); X.fill(); X.fillStyle=f.h; X.beginPath(); X.arc(0,-m*1.17,m*.2,Math.PI,0); X.fill();
+    if(f.g===2){ X.fillStyle=f.h; X.beginPath(); X.arc(-m*.2,-m*1.05,m*.08,0,7); X.arc(m*.2,-m*1.05,m*.08,0,7); X.fill(); }
+    X.restore(); });
+  X.fillStyle='#7A3E1D'; X.font='800 '+Math.round(Math.max(12,m*.34))+'px sans-serif'; X.textAlign='center';
+  if(say>=0) X.fillText(CH[(say+Math.floor(flagT*1.1))%CH.length],sx(CR[say].x),gy-m*2.1);
+  else if(flying&&PX<6) X.fillText('날아라!',sx(-2),gy-m*2.1); }
+function dustDraw(dt){ if(!dust.length) return; const m=M(); dust.forEach(d=>{ d.x+=d.vx*dt; d.y+=d.vy*dt; d.vy-=6*dt; d.a-=dt*1.1; if(d.y<0) d.y=0; X.fillStyle='rgba(176,140,92,'+Math.max(0,d.a)*.8+')'; X.beginPath(); X.arc(sx(d.x),sy(d.y),m*.16*(1.6-d.a),0,7); X.fill(); }); dust=dust.filter(d=>d.a>0); }
+function draw(){ if(!X) return; X.save(); if(shake>0){ X.translate((Math.random()-.5)*8*shake,(Math.random()-.5)*6*shake); shake=Math.max(0,shake-.06); } const m=M(), gy=GY();
+  const sk=X.createLinearGradient(0,0,0,gy); sk.addColorStop(0,'#FFD9A8'); sk.addColorStop(.55,'#FFE9C8'); sk.addColorStop(1,'#FFF5E4'); X.fillStyle=sk; X.fillRect(0,0,W,gy);
+  // 먼 산 · 학교
+  X.fillStyle='#C7C08A'; for(let i=-1;i<6;i++){ const bx=(i*W*.7)-((cam*m*.15)%(W*.7)); X.beginPath(); X.moveTo(bx,gy); X.quadraticCurveTo(bx+W*.35,gy-H*.34,bx+W*.7,gy); X.fill(); }
+  sun(); friends();
+  // 운동장
+  X.fillStyle='#E9C48A'; X.fillRect(0,gy,W,H-gy); X.fillStyle='#D8AE70'; X.fillRect(0,gy,W,3);
+  X.font='700 '+Math.round(Math.max(11,m*.32))+'px sans-serif'; X.textAlign='center';
+  for(let d=0;d<=80;d+=5){ const x=sx(d); if(x<-40||x>W+40) continue; X.fillStyle=d%10?'#C8AD7E':'#A88A5C'; X.fillRect(x-1,gy,2,d%10?m*.25:m*.45); if(d%10===0){ X.fillStyle='#7A6340'; X.fillText(d+'m',x,gy+m*.85); } }
+  // 바람 깃발
+  const fx=sx(cam+7), fy=gy; X.strokeStyle='#666'; X.lineWidth=2; X.beginPath(); X.moveTo(fx,fy); X.lineTo(fx,fy-m*2.4); X.stroke();
+  const wv=Math.sin(flagT*6)*.15, len=m*(.4+Math.abs(wind)*.35), dir=wind>=0?1:-1; X.fillStyle=wind?'#D6333F':'#bbb';
+  X.beginPath(); X.moveTo(fx,fy-m*2.4); X.lineTo(fx+dir*len,fy-m*(2.15+wv)); X.lineTo(fx,fy-m*1.9); X.fill();
+  // 앞서 떨어진 자리
+  marks.forEach(k=>{ const x=sx(k.d); if(x<-30||x>W+30) return; X.fillStyle=k.w?'#D6333F':'#2F64E0'; X.globalAlpha=.85; X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x,gy); X.stroke(); X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x+m*.5*(k.w?-1:1)*-1,gy-m*.55); X.lineTo(x,gy-m*.4); X.fill(); X.globalAlpha=1; });
+  // 던지는 아이
+  kid(sx(0)-m*.35,gy-m*.75,who?'#D6333F':'#2F64E0',state==='fly'?1:(drag&&drag.max?-1:0));
+  { const nx=sx(0)-m*.35, ny=gy-m*2.35, t=thrower(); X.font='800 '+Math.round(Math.max(12,m*.36))+'px sans-serif'; const tw=X.measureText(t).width+m*.4;
+    X.fillStyle=who?'#D6333F':'#2F64E0'; X.beginPath(); X.roundRect(nx-tw/2,ny-m*.32,tw,m*.56,m*.28); X.fill(); X.beginPath(); X.moveTo(nx-m*.12,ny+m*.24); X.lineTo(nx+m*.12,ny+m*.24); X.lineTo(nx,ny+m*.4); X.fill();
+    X.fillStyle='#fff'; X.textAlign='center'; X.fillText(t,nx,ny+m*.1); }
+  // 자국
+  X.strokeStyle='rgba(122,62,29,.4)'; X.setLineDash([3,5]); X.lineWidth=1.5; X.beginPath(); trail.forEach((p,i)=>{ const a=sx(p[0]),b=sy(p[1]); i?X.lineTo(a,b):X.moveTo(a,b); }); X.stroke(); X.setLineDash([]);
+  plane(sx(PX),sy(PY),PA,who?'#D6333F':'#2F64E0');
+  if(landed){ X.fillStyle=who?'#D6333F':'#2F64E0'; X.font='800 '+Math.round(m*.6)+'px sans-serif'; X.fillText(landed.toFixed(1)+'m',sx(PX),sy(PY)-m*.9); }
+  // 던지기 끌기
+  if(drag&&drag.max){ const q=drag.max, bx=sx(1.1), by=gy-m*.3, bh=m*2.6, f=Math.min(1,q.pw/1.6);
+    X.fillStyle='rgba(122,62,29,.15)'; X.fillRect(bx,by-bh,m*.45,bh); X.strokeStyle='#7A3E1D'; X.lineWidth=1.5; X.strokeRect(bx,by-bh,m*.45,bh); X.fillStyle=q.pw>1.3?'#D6333F':'#E28A2B'; X.fillRect(bx,by-bh*f,m*.45,bh*f);
+    X.fillStyle='#7A3E1D'; X.font='800 '+Math.round(m*.32)+'px sans-serif'; X.fillText('힘',bx+m*.22,by-bh-m*.15);
+    const a=q.ang*Math.PI/180, ox=sx(PX), oy=sy(PY); X.strokeStyle='rgba(122,62,29,.55)'; X.lineWidth=3; X.setLineDash([6,6]); X.beginPath(); X.moveTo(ox,oy); X.lineTo(ox+Math.cos(a)*m*2.2,oy-Math.sin(a)*m*2.2); X.stroke(); X.setLineDash([]); }
+  dustDraw(1/60); X.restore();
+}
+
+/* ── 판 ── */
+let state='intro', two=false, turn=0, res=[[],[]], opD={A:1,N:2,T:-1}, flyP=null, flyT=0, flyF=null, raf=0;
+const say=t=>$('say').textContent=t;
+function toast(t,ms){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),ms||2200); }
+function show(id){ ['pIntro','pFold','pEnd'].forEach(p=>$(p).classList.toggle('hidden',p!==id)); }
+const opName=()=>two?'친구':'다복 사장님';
+function score(){ const b0=res[0].length?Math.max(...res[0]):0, b1=res[1].length?Math.max(...res[1]):0;
+  $('bMe').textContent=b0.toFixed(1).replace('.0',''); $('bOp').textContent=b1.toFixed(1).replace('.0','');
+  $('tMe').textContent='· '+res[0].length+'/3'; $('tOp').textContent=res[1].length+'/3 ·'; $('scOp').firstChild.nextSibling.textContent=opName()+' ';
+  $('scMe').classList.toggle('on',who===0&&state!=='end'); $('scOp').classList.toggle('on',who===1&&state!=='end'); }
+function newWind(){ wind=[-1.5,-1,-.5,0,0,.5,1,1.5][Math.floor(Math.random()*8)]; $('chW').textContent=wind===0?'바람 없음':(wind>0?'뒷바람 ':'맞바람 ')+Math.abs(wind)+' · 깃발을 보세요'; }
+function start(t){ two=t; res=[[],[]]; lastF=[null,null]; lastD=[null,null]; marks=[]; turn=0; who=0; my={A:1,N:1,T:0}; ac(); newWind(); nextTurn(); }
+/* 접기 요령(대표 261213 11:46): 지난번에 어떻게 떨어졌는지 보고 무엇을 바꿔 볼지 알려 줌 */
+let lastF=[null,null], lastD=[null,null];
+function tipOf(f,d){ if(!f) return null; const L=[];
+  const head={loop:'빙그르르 돌다 떨어졌어요',stall:'솟구쳤다가 툭 떨어졌어요',dive:'앞으로 곤두박질쳤어요',drop:'손에서 툭 떨어졌어요',good:'쭈욱 잘 날았어요',nose:'잘 가다가 꼬꾸라졌어요',side:'옆으로 휘어 날아갔어요'}[f.kind];
+  if(f.kind==='nose') L.push('그럴 때도 있지요 · 접기는 잘 됐어요','바람 탓일 수 있어요 · <em>그대로 한 번 더</em> 날려 보세요');
+  if(f.kind==='side') L.push('날개 양쪽이 조금 달랐나 봐요 · <em>날개를 고르게 펴서</em> 다시 날려 보세요');
+  if(f.kind==='loop'){ if(f.s>1.2) L.push('너무 세게 젖혔어요 · 힘 막대가 <em>빨개지기 전에</em> 놓아 보세요','날개가 넓을수록 살살 던져야 해요'); else L.push('바람을 타고 돌았어요 · 그럴 때도 있지요','날개 끝을 <em>평평하게</em> 하면 덜 돌아요'); }
+  else if(f.kind==='drop') L.push('<em>더 많이 뒤로 젖혔다가</em> 놓아 보세요');
+  else if(f.err<-f.lim){ L.push('앞머리가 가벼워요 · 앞머리를 <em>한 번 더 접어</em> 보세요'); if(d&&d.T>0) L.push('또는 날개 끝을 <em>평평하게</em>'); }
+  else if(f.err>f.lim){ L.push('앞머리가 무거워요 · 앞머리를 <em>덜 접어</em> 보세요'); if(d&&d.T<1) L.push('또는 날개 끝을 <em>위로</em> 살짝 꺾어 보세요'); }
+  else if(f.ang>50) L.push('너무 위로 던졌어요 · <em>조금 낮게</em> 젖혀 보세요');
+  if(f.kind!=='loop'&&f.kind!=='drop'){ if(f.s<.7) L.push('힘이 모자랐어요 · <em>조금 더</em> 젖혀 보세요'); else if(f.s>1.35) L.push('조금 셌어요 · <em>살짝 덜</em> 젖혀 보세요'); }
+  if(f.kind==='good'&&!L.length) L.push('이대로 다시 날려 봐도 좋아요 · 바람도 보세요');
+  return '<b>지난번 '+f.D.toFixed(1)+'m · '+head+'</b>'+L.join('<br>'); }
+function tipShow(){ const t=tipOf(lastF[who],lastD[who]), e=$('tip'); e.classList.toggle('hidden',!t); e.innerHTML=t||''; }
+function nextTurn(){ who=turn%2; trail=[]; landed=null; PX=0; PY=1.6; PA=.15; cam=0; score();
+  if(res[0].length>=3&&res[1].length>=3) return end();
+  if(who===1&&!two) return cpuTurn();
+  state='fold'; $('foldTitle').textContent=(two&&who===1?'친구 ':'')+'비행기 접기 · '+(res[who].length+1)+'번째'; drawOpts(); tipShow(); show('pFold');
+  say(res[who].length?'접기를 바꿔도 되고 그대로 날려도 돼요':'세 가지를 골라 비행기를 접어요'); draw(); }
+$('btnFold').onclick=()=>{ sFold(); show(''); state='aim'; say(thrower()+' 차례 · 뒤로 젖혔다가 손을 놓으면 날아가요'); fingerHint(); draw(); };
+function fingerHint(){ const f=$('finger'); f.style.left=(sx(0)-10)+'px'; f.style.top=(sy(1.6)+6)+'px'; f.classList.remove('hidden'); }
+/* 던지기(대표 261213 11:38): 손가락을 대고 뒤로 젖혔다가(당김 = 힘) 앞으로 휙 던짐
+   뒤(왼쪽 · 아래)로 끈 거리 = 힘 · 끈 방향의 반대 = 던지는 각도 · 다시 앞으로 넘어가거나 손을 떼면 날아감 */
+let drag=null; const bd=$('board');
+const thrower=()=>who===0?'나':(two?'친구':'다복 사장님');
+function pullOf(o,p){ const dx=p.x-o.x, dy=p.y-o.y, len=Math.hypot(dx,dy), full=M()*2.6;
+  return {pw:Math.min(1.6,len/full), ang:Math.max(-15,Math.min(70,Math.atan2(dy,-dx)*180/Math.PI)), back:dx<-4||len>12&&dx<0}; }
+bd.addEventListener('pointerdown',e=>{ if(state!=='aim') return; const r=bd.getBoundingClientRect(); const p={x:e.clientX-r.left,y:e.clientY-r.top}; drag={o:p,p:p,max:null}; $('finger').classList.add('hidden'); try{ bd.setPointerCapture(e.pointerId); }catch(_){} });
+bd.addEventListener('pointermove',e=>{ if(!drag) return; const r=bd.getBoundingClientRect(); const p={x:e.clientX-r.left,y:e.clientY-r.top}; drag.p=p;
+  const q=pullOf(drag.o,p);
+  if(p.x<drag.o.x-4){ if(!drag.max||q.pw>=drag.max.pw-.02) drag.max=q; PX=-Math.min(.9,q.pw*.6); PY=1.6+Math.max(-.5,Math.min(.4,-(p.y-drag.o.y)/M()*.3)); draw(); }
+ });
+bd.addEventListener('pointerup',e=>{ if(!drag) return; const m=drag.max; drag=null;
+  if(m&&m.pw>.05){ throwIt(my,m.pw,m.ang); return; }
+  PX=0; PY=1.6; draw(); toast('뒤로 젖혔다가 손을 놓아요',1600); fingerHint(); });
+function throwIt(d,spd,ang){ $('finger').classList.add('hidden'); PS=1; PR=0; state='fly'; flyF=flight(d,spd,ang,wind,who===1&&!two); lastF[who]=flyF; lastD[who]=Object.assign({},d); flyP=path(flyF); flyT=0; trail=[]; sWhoosh(Math.min(1,spd)); say('날아간다!');
+  /* 길이 따라 셈: 처음 빠르기는 던진 힘 · 오르면 느려지고 내려가면 빨라짐(곤두박질 · 꼬꾸라짐은 그대로 빨라져 팍) · 잘 나는 비행기는 알맞은 빠르기로 돌아옴 */
+  const crash=flyF.kind!=='good'&&flyF.kind!=='side', L=[0]; for(let n=1;n<flyP.length;n++) L.push(L[n-1]+Math.hypot(flyP[n][0]-flyP[n-1][0],flyP[n][1]-flyP[n-1][1]));
+  const glide=7.5*(.8+.35*Math.min(1.6,flyF.s)); let v=glide*(.7+.6*Math.min(1.8,flyF.s)), at=0, pos=0, last=performance.now(); flyF.vEnd=v;
+  cancelAnimationFrame(raf); const step=t=>{ const dts=Math.max(0,Math.min(.05,(t-last)/1000)); last=t; flagT+=dts;
+    let k=0; while(k<L.length-2&&L[k+1]<pos) k++; const fk=(pos-L[k])/Math.max(1e-6,L[k+1]-L[k]), p=flyP[k], q=flyP[k+1];
+    const dy=(q[1]-p[1])/Math.max(1e-6,L[k+1]-L[k]);           // 오르면 + · 내리면 -
+    v=Math.sqrt(Math.max(1.5,v*v-2*9.8*.55*dy*v*dts)); if(!crash) v+=(glide-v)*Math.min(1,dts*1.2); else if(dy<-.3) v+=6*dts;
+    v=Math.min(v,26); pos+=v*dts; flyF.vEnd=v; const u=Math.min(1,pos/L[L.length-1]);
+    PX=p[0]+(q[0]-p[0])*fk; PY=p[1]+(q[1]-p[1])*fk; PS=p[2]+(q[2]-p[2])*fk; PR=flyF.kind==='side'?Math.min(1,u*2):0; const r=flyP[Math.min(k+3,flyP.length-1)], o=flyP[Math.max(0,k-2)]; PA=Math.atan2(r[1]-o[1],(r[0]-o[0])||.001);
+    trail.push([PX,PY]); if(trail.length>400) trail.shift(); const target=Math.max(0,PX-W/M()*.2); cam+=(target-cam)*.12;
+    draw(); if(u<1) raf=requestAnimationFrame(step); else land(); };
+  raf=requestAnimationFrame(step); }
+let dust=[], shake=0;
+function land(){ const hard=flyF.kind!=='good'&&flyF.kind!=='side'&&(flyF.vEnd||0)>9; if(hard){ sPuk(); shake=1; PA=-.75; for(let n=0;n<14;n++) dust.push({x:PX,y:0,vx:(Math.random()-.5)*3.2,vy:Math.random()*2.6+.6,a:1}); } else { sTuk(); PA=-.05; }
+  const D=flyF.D; landed=D; res[who].push(D); marks.push({d:D,w:who}); draw(); score();
+  const best=Math.max(...res[who])===D&&res[who].length>1;
+  if(who===0||two){ const nm=two?(who?'친구':'나'):''; toast((nm?nm+' · ':'')+D.toFixed(1)+'m'+(best?' · 가장 멀리!':'')+'\n'+why(flyF)+(flyF.kind!=='good'?'\n다음 접기에서 요령을 알려 드려요':''),3400); }
+  else toast('다복 사장님 '+D.toFixed(1)+'m'+(best?' · 가장 멀리!':''),2200);
+  if(best) sDing();
+  state='wait'; setTimeout(()=>{ turn++; newWind(); nextTurn(); },who===0||two?3300:2400); }
+/* 다복 사장님: 접는 솜씨는 해마다 다름(가끔 어긋나게 접음) · 던지기 세기는 알맞은 세기 둘레에서 흔들림 */
+function cpuTurn(){ state='cpu'; show('');
+  const pool=[{A:1,N:2,T:-1},{A:1,N:1,T:1},{A:1.25,N:2,T:0},{A:.8,N:1,T:0},{A:1.25,N:1,T:1},{A:1,N:1,T:0},{A:.8,N:0,T:1},{A:1.25,N:2,T:-1}];
+  if(!res[1].length||Math.random()<.45) opD=pool[Math.floor(Math.random()*pool.length)];
+  say('다복 사장님이 접어요…'); sFold(); draw();
+  setTimeout(()=>{ sFold(); say('다복 사장님이 날려요'); const g=()=>(Math.random()+Math.random()+Math.random()-1.5)*.55;
+    setTimeout(()=>throwIt(opD,BEST[opD.A]*(1+g()*.6),15+g()*30),500); },900); }
+function end(){ state='end'; score(); const b0=Math.max(...res[0]), b1=Math.max(...res[1]), nm=opName();
+  $('endTitle').textContent=b0>b1?'🎉 내가 이겼어요!':b0<b1?nm+' 승!':'비겼어요';
+  $('endSub').textContent='가장 멀리 · 나 '+b0.toFixed(1)+'m · '+nm+' '+b1.toFixed(1)+'m';
+  if(b0>b1) sDing(); show('pEnd'); say(b0>b1?'운동장 끝까지 갔네요!':'다시 접어 볼까요?'); }
+$('btnStart').onclick=()=>start(false); $('btnTwo').onclick=()=>start(true); $('btnAgain').onclick=()=>{ show('pIntro'); state='intro'; };
+function idle(t){ flagT=t/1000; if(state!=='fly') draw(); requestAnimationFrame(idle); }
+fit(); requestAnimationFrame(idle);
+window.__pl={flight,path,get f(){return flyF},get s(){return {state,res,who,wind}},throwIt:(s,a)=>throwIt(my,s,a)};
+}
+</script>
+</body>
+</html>
