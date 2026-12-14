@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/index.html · v3.3 · 261214 · [상품 공사 · 대표 15:46 · 16:39 OK] ?p=loveflow = 사랑흐름 소개 전단지(손님 전단지와 같은 보는 화면 · 같은 칸 · 글은 /poster/loveflow.json · 서버 안 부름) · [무손] 그 밖 v3.2 전부 -->
+<!-- ★ 현재 버전 ▶ poster/index.html · v3.4 · 261214 · [대표 17:00 · 총괄-1214-36] 한 화면 안에 끝: 갈래 내용 · 장소 등 · QR 은 접힌 줄(lf/fold.js) · 사진 높이 줄임(poster.css v4) · [무손] 그 밖 v3.3 전부 -->
+<!-- (이전) poster/index.html · v3.3 · 261214 · [상품 공사 · 대표 15:46 · 16:39 OK] ?p=loveflow = 사랑흐름 소개 전단지(손님 전단지와 같은 보는 화면 · 같은 칸 · 글은 /poster/loveflow.json · 서버 안 부름) · [무손] 그 밖 v3.2 전부 -->
 <!-- (이전) poster/index.html · v3.2 · 261213 · [상품 공사 · 총괄-1213-12 ② · 1213-17 · 표준 v2.1 고객 결과물] body data-lf-own(사랑흐름 띠 · 메뉴 걷고 맨 아래 두 줄은 공통 틀 v55) · data-lf-go="/poster/home.html"(두 줄 「사랑흐름 LoveFlow」 링크 자리 · 총괄 틀이 읽게 부탁) · 「전단지 만들기 ›」 걷음 · 「공유하기 · 링크 복사」 → 「공유하기」 하나 · 틀 ?v=55 · 전단지 안 「사랑흐름 디지털 전단지」 표시(.pmark) 감춤 · QR 칸 이름 비면 제목(art.js v2). [무손] 그 밖 v3.1 전부 -->
 <!-- ★ 현재 버전 ▶ poster/index.html · v3.1 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤] 「내 명함」이 이어진 전단지는 열 때 명함의 전화번호로 전화하기 · 문자 보내기(우리 이야기 서버 recCardGet) · 못 읽으면 만들 때 번호 · [무손] 그 밖 v3 전부 -->
 <!-- (이전) poster/index.html · v3 · 261212 · [상품 공사 · 손님 길 표준 v1] 번호 없이 열면 만들기가 아니라 상품 입구(/poster/home.html)로 · [무손] 그 밖 v2 전부 -->
@@ -21,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/poster/poster.css?v=3">
+<link rel="stylesheet" href="/poster/poster.css?v=4">
 <style>
 .acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .mine{margin-bottom:14px;background:var(--card);border:1px solid #D9E2EC;border-radius:14px;padding:12px 14px}
@@ -65,7 +66,8 @@
 <div id="lfFoot"></div>
 
 <script src="/my/qrcode.js?v=1"></script>
-<script src="/poster/art.js?v=2.2"></script>
+<script src="/poster/art.js?v=2.3"></script>
+<script src="/lf/fold.js?v=0.3"></script>
 <script>
 var L=window.LFPoster, e=L.esc;
 function $(i){return document.getElementById(i);}
@@ -95,6 +97,7 @@ function bizLive(p){   /* v3.1 총괄-1212-21 ⑤ — 전단지에 이은 명함
 function paint(){
   var p=DATA.poster, mine=!!DATA.mine;
   $('posterBox').innerHTML=L.render(p,{photo:PHOTO,qr:L.qr(URL0,3)});
+  if(window.LFFold){ LFFold.run(); }   /* v3.4 접힌 줄(갈래 내용 · 장소 · QR) */
   var past=L.past(p);
   $('stage').classList.toggle('is-past',past); $('pastNote').style.display=past?'block':'none';
   /* 주 행동 · 보조: 만든 분이 고른 것만 */

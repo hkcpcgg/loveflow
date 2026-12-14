@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/poster/poster.css?v=3">
+<link rel="stylesheet" href="/poster/poster.css?v=4">
 <style>
 .lead{text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink2);word-break:keep-all;margin-bottom:14px}
 .lead b{color:var(--navy)}
@@ -200,7 +200,8 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 <div id="lfFoot"></div>
 
 <script src="/my/qrcode.js?v=1"></script>
-<script src="/poster/art.js?v=2.2"></script>
+<script src="/poster/art.js?v=2.3"></script>
+<script src="/lf/fold.js?v=0.3"></script>
 <script src="/lf/kakao.js?v=1"></script>
 <script src="/lf/pay-one.js?v=11"></script>
 <script src="/lf/acct.js?v=1"></script>
@@ -323,7 +324,7 @@ function show(n){
   if(n===2){ drawArts(); }
   if(n===3){ $('moreLb').textContent=L.kind(S.kind).more; $('f-more').placeholder=L.kind(S.kind).ph; }
   if(n===4){ gate(); }
-  if(n===5){ readFields(); var p=poster(); $('prev').innerHTML=L.render(p,{photo:S.photo,sample:true}); $('willBtns').innerHTML=willBtns(p); }
+  if(n===5){ readFields(); var p=poster(); $('prev').innerHTML=L.render(p,{photo:S.photo,sample:true}); if(window.LFFold){ LFFold.run(); } $('willBtns').innerHTML=willBtns(p); }
   window.scrollTo(0,0);
 }
 function go(d){
