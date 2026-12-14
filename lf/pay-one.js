@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
+   현재 버전 ▶ lf/pay-one.js · v6.4 · 261214 · [총괄-1214-03 ⑫ · AI-1213-07 크로스 점검] 마음 카드 · 전단지 결제 상자에도 「결제 · 환불 안내를 보내 드릴 이메일」 한 칸(lf/email.js v1.1 · 결제 화면 pay.html 과 같은 부품) · 결제하기 누를 때 확인 · 주문(pend.em)에 담았다가 돌아와 결제 서버 tossConfirm 요청에 &email=(서버 v10 이 주문 줄 이메일 칸에 적음). [무손] 그 밖 v6.3 전부.
+   (이전) lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
    (이전) lf/pay-one.js · v6.2 · 261212 · [대표 12:20 「빨강은 경계 · 부정의 색 · 결제를 빨강으로 유도하는 곳은 없음」 · 12:24 「A로 OK」] 결제 단추 빨강 #C8202F › 표준 남색 #1E4A76(깜빡임도 남색) · 고른 결제 방법 칸은 남색 테두리 · 옅은 바탕(누를 곳은 결제 단추 하나만 진하게) · [무손] 그 밖 v6.1 전부
    (이전) lf/pay-one.js · v6.1 · 261212 · [대표 12:01] 결제 상자 아래 「단체 · 법인 계좌 · 세금계산서 … 신청 상담」 · 계좌이체 안내의 「현금영수증 · 법인 계좌」 말 걷음 → 맨 아래 작은 「기타 문의 ›」(카카오 /chat) 하나 · 계좌이체 안내는 「결제 창에서 내 은행 계좌를 골라 바로 결제돼요」 한 줄 · [무손] 그 밖 v6 전부
    (이전) lf/pay-one.js · v6 · 261212 · [총괄-1212-02 ① · 대표 OK 11:35] 결제 방법 「💳 카드 결제」 · 「🏦 계좌이체」 두 단추(모든 결제 상자 · 카드 · 전단지 · 놀이 · 본부) · 계좌이체 = 토스 결제 창 안 바로 승인(method TRANSFER · 현금영수증 소득공제 기본 · 상점 계약 있음) · 사람이 입금 확인하는 무통장(이름 · 휴대폰 입금 신청)은 손님 화면에서 내림(이미 신청한 카드는 그 안내 그대로 · 남은 것만 마무리) · 단체 · 법인 계좌 · 세금계산서는 「○○ 신청 상담 ›」(카카오 /chat · 새 창) · 법인 계좌는 토스 계좌이체 안 됨 한 줄 · 고른 단추 색 #1E4A76 › 남색 #1E4A76 · 서버(결제 서버 · 마음 카드 서버)는 그대로(승인이면 결제 수단과 상관없이 「유료」) · [무손] 그 밖 v5.2 전부
@@ -299,6 +300,7 @@
           + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 수정해도 주소는 그대로예요</li></ul>'
           + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
           + wayHtml(W)
+          + '<div class="lfpoEm"></div>'
           + '<div class="wcard">' + (o.kind === 'card' ? '<input type="checkbox" class="ag" checked hidden><p class="s agt">주문 내용과 <a href="/trust.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a> · <a href="/trust.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했고, 결제에 동의합니다</p><button type="button" class="go" style="margin-top:6px">동의하고 카드로 결제하기 · ' + won(n) + '</button>'
           : '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label><button type="button" class="go" style="margin-top:8px">구매하기</button>') + '</div>'
           + grpHtml(W) + '</div>';
@@ -308,10 +310,13 @@
         + (o.note ? '<p class="s" style="margin:0 0 6px;color:#1D2433">' + esc(o.note) + '</p>' : '')
         + (W.sample ? '<a class="cmp" href="' + W.sample + '" target="_blank" rel="noopener">무료 · 유료 비교 보기 ›</a>' : '')
         + wayHtml(W)
+        + '<div class="lfpoEm"></div>'
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
         + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
         + '<button type="button" class="go">결제하기</button>' + grpHtml(W) + '</div>';
       var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
+      var EM = null, emBox = el.querySelector('.lfpoEm');   /* v6.4 이메일 한 칸 */
+      (function emMount(){ if (!emBox) { return; } if (window.LFEmail) { EM = LFEmail.mount(emBox, { need: true }); return; } var sc = document.createElement('script'); sc.src = '/lf/email.js?v=1.1'; sc.onload = function(){ if (window.LFEmail) { EM = LFEmail.mount(emBox, { need: true }); } }; document.head.appendChild(sc); })();
       var mth = 'CARD';   /* v6 고른 결제 방법 */
       Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
         var tr = b.getAttribute('data-p') === 'TRANSFER';
@@ -325,12 +330,14 @@
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
       bt.onclick = function(){
         if (!ag.checked) { ag.focus(); tip(el, '결제 내용을 확인하고 동의에 체크해 주세요'); return; }
+        if (EM && !EM.check()) { return; }   /* v6.4 이메일이 틀리면 그 자리 한 줄 */
+        var em = EM ? EM.get() : '';
         leave(function(back){
           var before = o.beforeLeave || function(d){ d(true); };
           before(function(ok){
             if (!ok) { back(); tip(el, '만든 내용을 담아 두지 못했어요. 잠시 뒤 다시 해 주세요'); return; }
             var id = oid(o.kind);
-            var pend = { kind: o.kind, ver: o.ver || '', oid: id, amount: n, items: left, extra: o.extra || null, at: Date.now() };
+            var pend = { kind: o.kind, ver: o.ver || '', oid: id, amount: n, items: left, extra: o.extra || null, at: Date.now(), em: em || '' };
             ls(PEND, JSON.stringify(pend));
             var to = location.origin + (o.back || location.pathname);
             to += (to.indexOf('?') < 0 ? '?' : '&');
@@ -383,7 +390,7 @@
   /* 결제 서버 승인 — 돈이 실제로 나가는 단계. 답이 없으면 주문을 남겨 두고 다음에 이 화면을 열 때 다시 물음(같은 주문은 두 번 나가지 않음) */
   function confirm(pend, cb){
     jsonp(PAY, { action: 'tossConfirm', paymentKey: pend.pk, orderId: pend.oid, amount: pend.am,
-                 ag: (pend.kind === 'card' ? 'c' : 'p') + (pend.ver || '0-0') + '.1', way: way(), org: org() }, function(r){
+                 ag: (pend.kind === 'card' ? 'c' : 'p') + (pend.ver || '0-0') + '.1', way: way(), org: org(), email: pend.em || '' }, function(r){
       if (!r) { return cb({ state: 'fail', pend: pend, wait: true, msg: '결제 확인이 늦어지고 있어요. 잠시 뒤 이 화면을 다시 열면 이어서 확인해요.' }); }
       if (r.status !== 'ok') { ls(PEND, ''); return cb({ state: 'fail', pend: pend, msg: r.msg || '결제가 끝나지 않았어요. 카드에서 돈은 나가지 않았어요.' }); }
       pend.confirmed = true; ls(PEND, JSON.stringify(pend));

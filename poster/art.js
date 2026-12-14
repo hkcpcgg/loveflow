@@ -1,4 +1,5 @@
-/* /poster/art.js · v2 · 261213 · [상품 공사 · 총괄-1213-12 ② 고객 결과물] QR 칸 이름이 비면 「사랑흐름 디지털 전단지」 대신 전단지 제목 · 맨 아래 사랑흐름 표시(.pmark)는 보는 화면이 감춤 · [무손] 그 밖 v1 전부
+/* /poster/art.js · v2.1 · 261214 · [총괄-1214-03 ⑩] 시작 · 끝 날짜가 같으면 하루로(「12.20~12.20 · 일 ~ 일」 → 「12.20 · 일요일」). [무손] 그 밖 v2 전부.
+   (이전) /poster/art.js · v2 · 261213 · [상품 공사 · 총괄-1213-12 ② 고객 결과물] QR 칸 이름이 비면 「사랑흐름 디지털 전단지」 대신 전단지 제목 · 맨 아래 사랑흐름 표시(.pmark)는 보는 화면이 감춤 · [무손] 그 밖 v1 전부
    (이전) /poster/art.js · v1 · 261124 — 디지털 포스터 갈래 여덟(이름 · 갈래 칸 이름 · 바탕 색 · 준비 그림)
    갈래 이름 · 칸 이름 = GPT 사전 조율 회신(261124) 2장 · 6장. 그림은 사랑흐름이 그린 SVG(사진 아님).
    쓰는 곳: /poster/index.html(보는 화면) · /poster/make.html(만드는 화면). */
@@ -161,8 +162,9 @@
     var more = (p.more || '').split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
     var big = '';
     if (p.date) {
-      var wd = L.dLong(p.date).replace(/^.*일 /, ''), wd2 = p.dateEnd ? L.dLong(p.dateEnd).replace(/^.*일 /, '') : '';
-      big = '<div class="pd"><span class="d">' + L.dShort(p.date) + (p.dateEnd ? '<i>~' + L.dShort(p.dateEnd) + '</i>' : '') + '</span>'
+      var dE = (p.dateEnd && p.dateEnd !== p.date) ? p.dateEnd : '';   /* v2.1 시작 · 끝이 같은 날이면 하루(「12.20~12.20 · 일 ~ 일」 막음) */
+      var wd = L.dLong(p.date).replace(/^.*일 /, ''), wd2 = dE ? L.dLong(dE).replace(/^.*일 /, '') : '';
+      big = '<div class="pd"><span class="d">' + L.dShort(p.date) + (dE ? '<i>~' + L.dShort(dE) + '</i>' : '') + '</span>'
         + '<span class="w"><b>' + (wd2 ? wd.charAt(0) + ' ~ ' + wd2.charAt(0) : wd) + '</b>' + e(p.time || '') + '</span></div>';
     }
     return '<section class="poster t-' + e(K.k) + (art ? '' : ' no-art') + '" aria-label="전단지">'

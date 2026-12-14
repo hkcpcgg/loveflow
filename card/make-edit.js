@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.2 · 261205 · [대표 12/5 10:30] ?edit=번호&pay=1 = 결제만 남은 카드 → 마지막 화면으로 바로(처음부터 다시 넘기지 않음). [무손] 그 밖 v1.1 전부.
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.3 · 261214 · [총괄-1214-03 ① · 그때-1213-06 크로스 점검] ?edit=번호&pay=1(「확인하고 보내기」) = 6/6 만들기 화면이 아니라 카드 미리보기(봉투 열림) + 바로 아래 결제 상자로. 결제가 끝난 카드면 보내기 상자. [무손] 그 밖 v1.2 전부.
+/* (이전) ★ card/make-edit.js · v1.2 · 261205 · [대표 12/5 10:30] ?edit=번호&pay=1 = 결제만 남은 카드 → 마지막 화면으로 바로(처음부터 다시 넘기지 않음). [무손] 그 밖 v1.1 전부.
 /* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1.1 · 261204 · 단추가 있던 카드는 첫 화면 「사업장 홍보 · 네」 + 가게 정보로 채움 */
 /* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1 · 261203 · [대표 13시 58분 · 13시 59분 「고쳐 쓰기 · 이어 쓰기 · 공통 부품으로」] 이미 만든 카드 고쳐 쓰기.
    주소 /card/make.html?edit=카드번호 · 이 기기의 고침열쇠(lfCardKeys)로 서버에서 카드(a=get · pv=1)와 사진 · 목소리 · 얼굴 · 사업장 사진(a=media)을 받아
@@ -69,7 +70,11 @@
         try { if (window.LFWiz) { if (PAY1 && LFWiz.end) { LFWiz.end(); } else { LFWiz.go(0); } } } catch (e) { }
         try { var sb2 = $('sendBtn'); if (sb2 && window.MutationObserver) { new MutationObserver(function () { if (/카드 만들기/.test(sb2.textContent)) { sb2.textContent = (/[?&]pay=1/.test(location.search) ? '💌 이 카드 보내기' : '💌 수정한 카드 저장하기 (주소 그대로)'); } }).observe(sb2, { childList: true, characterData: true, subtree: true }); } } catch (e) { }
         try { history.replaceState(null, '', '/card/make.html?edit=' + encodeURIComponent(C) + (PAY1 ? '&pay=1' : '')); } catch (e) { }
-        toast(PAY1 ? '만들어 둔 카드예요. 확인하고 바꿀 곳은 ✏️ 수정을 눌러 주세요' : '카드를 불러왔어요. 바꿀 곳만 수정하고 끝까지 넘겨 저장하세요');
+        if (PAY1) {   /* v1.3 카드 미리보기 + 결제 상자(전에는 6/6 만들기 화면에서 짜잔 · 봉투 · 만들기를 세 번 더 눌러야 했음) */
+          var shown = false, toPay = function () { if (shown) { return; } shown = true; try { show(); } catch (e) { } setTimeout(function () { try { drawSent(); } catch (e) { } }, 1800); };
+          try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { try { PAYON = n > 0; } catch (e) { } toPay(); }); setTimeout(toPay, 4000); } else { toPay(); } } catch (e) { toPay(); }
+          toast('만들어 둔 카드예요. 바꿀 곳이 있으면 「수정」을 눌러 주세요');
+        } else { toast('카드를 불러왔어요. 바꿀 곳만 수정하고 끝까지 넘겨 저장하세요'); }
       });
     }, function () { fail('카드를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'); });
   }, 500);

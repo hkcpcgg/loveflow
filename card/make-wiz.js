@@ -1,3 +1,4 @@
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.3 · 261214 · [총괄-1214-03 ⑥ · 그때-1213-06 크로스 점검] 마지막 6/6 화면에서 아래 「← 이전」 바를 붙박이에서 풀어 내용 아래로 · 알림(토스트)은 화면 위로 — 「👇 여기를 누르세요」 · 「짜잔, 카드 보기」를 덮지 않음 · 「짜잔」 아래 값 한 줄 · 「만들던 카드가 있어요」 말에서 번호(「5번째 화면」 — 건너뛰는 화면까지 세어 틀림) 걷고 화면 이름만(⑧)(만들기 · 미리 보기는 무료 · 보낼 때 한 장 ○○원 — 결제 서버 값 그대로 · ⑦). [무손] 그 밖 전부. */
 /* v4.2 · 261212 · [총괄-1212-02 ⑤ 말 사전] 손님 말 「고쳐 · 고친 · 고칠」 › 「수정」 · [무손] 그 밖 전부
    (이전)  ★ 현재 버전 ▶ card/make-wiz.js · v4.1 · 261209 · [대표 12/9 9:31 실폰 「카드 고르기를 열면 준비해 놓은 화려한 카드가 먼저 · 내 사진 · 내가 만든 카드 고르기는 맨 아래 · 처음 화면이 뭘 만들어야 되는 걸로 착각」] ①그림 화면: 그림을 고르기 전에는 위 빈 큰 칸(「준비된 카드나 사진을 넣어 주세요」)을 감춤 · 준비된 그림 갈래가 맨 위 · 「📷 내 사진 · 내가 만든 카드 올리기」는 맨 아래 작은 줄로 · 고르면 위에 큰 그림 · 설명 「준비된 그림 가운데 마음에 드는 것을 한 번 누르세요」 · [무손] 그 밖 v4.0 전부
    (이전) ★ card/make-wiz.js · v4.0 · 261208 · [소통 650 · 대표 12/8 14:59 「단계 줄여 · 고르는 게 너무 많아 · 손글씨는 서명만 · 사업장 홍보는 맨 뒤」 · 15:02 총괄 안 OK] 일반 길 6단계 — ①카드 그림 ②봉투 세트(봉투 · 우표 · 직인 · 봉인 · 소리 한 벌 · 그림에 맞는 세트가 골라져 있음) ③받는 분 ④인사말 고르고 고치기(한 화면) ⑤보내는 분 이름 + 손글씨 서명(한 화면) ⑥다 됐어요 · 그 아래 「✨ 더 꾸미기」(누를 때만 펼침): 🏪 사업장 · 단체 홍보 더하기(옛 1 ~ 4 화면) · 🎙 목소리 · 📷 내 사진으로 카드 그림 · ✉️ 봉투 · 우표 · 직인 · 봉인 · 소리 따로 바꾸기 · 더 꾸민 뒤 「다음」은 다 됐어요 화면으로 · ?biz=1 로 오면 사업장 더하기가 맨 앞에 펼쳐진 채(엔진 하나) · 받는 분 이름 · 끝인사 손글씨 화면 걷음(이미 만든 카드의 값은 그대로) · 이어 만들기는 화면 이름으로 찾아감 · [무손] lf/event.js · 나눔으로 완성하기 · 그 밖 v3.0.4 전부
@@ -185,6 +186,7 @@
     + '.wzhd .n{font:800 13px "Noto Sans KR";color:#B3261E}.wzhd h2{margin:2px 0 2px;font:800 20px/1.35 "Noto Sans KR";color:#1E2B4A;text-align:left}.wzhd p{margin:0;font-size:14px;color:#5b6470;line-height:1.5;text-align:left;word-break:keep-all}'
     + 'html.lfx-typing .wzhd,html.lfx-typing .wzft{position:static}html.lfx-typing .wzhd p,html.lfx-typing .wzhd .bar,html.lfx-typing .wzhd .wzhow{display:none}html.lfx-typing .wzhd h2{font-size:16px}'   /* v3.0.2 글 쓰는 동안 머리 · 단추를 풀어 칸이 넓게(대표 17:49) */
     + '.wzhd .bar{height:6px;border-radius:3px;background:#ECE5D8;margin-top:8px;overflow:hidden}.wzhd .bar i{display:block;height:100%;background:#1E4A76;transition:width .3s}'
+    + '.wzprice{margin:10px 0 0;font-size:13.5px;color:#5b5346;text-align:center;word-break:keep-all}html.wz-last .wzft{position:static;background:none}html.wz-last .toast{top:64px;bottom:auto}'   /* v4.3 */
     + '.wzft{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:96px 1fr;gap:8px;padding:10px 0 12px;background:linear-gradient(rgba(251,248,242,0),var(--paper,#FBF8F2) 30%)}'
     + '.wzft button{height:52px;border-radius:14px;font:800 16px "Noto Sans KR";cursor:pointer}.wzft .pv{background:#fff;border:1.5px solid #cfc6b5;color:#1E4A76}.wzft .nx{background:#1E4A76;border:0;color:#fff;box-shadow:0 4px 0 #14365a}'
     + '.wzft .nx.dim{background:#9aa6b8;box-shadow:none}.wzft .nx.skip{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76;box-shadow:none}'
@@ -265,6 +267,7 @@
     if (w.gre) { greTabs(); }
     if (w.tab) { var tb = $('tabs').querySelector('[data-t="' + w.tab + '"]'); if (tb) { tb.click(); } padLock(true); }
     if (w.last) { lastHint(); }
+    try { document.documentElement.classList.toggle('wz-last', !!w.last); } catch (eL) { }   /* v4.3 마지막 화면: 이전 바 · 토스트가 단추를 덮지 않게 */
     wzMark();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     save();
@@ -441,6 +444,8 @@
   function lastHint() {
     var d = $('done'); if (!d || $('wzHere')) { return; }
     var h = document.createElement('span'); h.id = 'wzHere'; h.className = 'wzhere'; h.textContent = '👇 여기를 누르세요'; d.parentNode.insertBefore(h, d);
+    /* v4.3 값 앞에 한 줄(총괄-1214-03 ⑦) — 만들기 · 미리 보기는 무료 · 보낼 때 값 */
+    try { if (window.LFPayOne && LFPayOne.price && !/[?&]demo=1/.test(location.search)) { LFPayOne.price('card', function (n) { if (!(n > 0) || $('wzPrice')) { return; } var p = document.createElement('p'); p.id = 'wzPrice'; p.className = 'wzprice'; p.textContent = '만들기 · 미리 보기는 무료예요. 카드를 보낼 때 한 장 ' + Number(n).toLocaleString('ko-KR') + '원이에요.'; d.parentNode.insertBefore(p, d.nextSibling); }); } } catch (eP) { }
   }
   (function () {
     var sb = $('sendBtn'); if (!sb) { return; }
@@ -485,7 +490,7 @@
           return;
         }
         var bx = document.createElement('div'); bx.className = 'wzres';
-        bx.innerHTML = '<div class="bx"><h3>만들던 카드가 있어요</h3><p>' + (o.w + 1) + '번째 화면 「' + esc(WZ[Math.min(o.w, N - 1)].t) + '」까지 만들어 두셨어요.<br>이어서 만들까요?</p><button type="button" class="a">이어서 만들기</button><button type="button" class="b">처음부터 새로 만들기</button></div>';
+        bx.innerHTML = '<div class="bx"><h3>만들던 카드가 있어요</h3><p>「' + esc(WZ[Math.min(o.w, N - 1)].t) + '」 화면까지 만들어 두셨어요.<br>이어서 만들까요?</p><button type="button" class="a">이어서 만들기</button><button type="button" class="b">처음부터 새로 만들기</button></div>';
         document.body.appendChild(bx);
         bx.querySelector('.a').onclick = function () {
           bx.parentNode.removeChild(bx);
