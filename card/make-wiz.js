@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.10 · 261215 · 상품 공사 · [대표 12/15 01:17 · 01:30 OK] 수정(?edit=)이 0번 ?biz=1 화면(홍보 물음)부터 열던 것 — LFWiz.go 가 안 보일 화면은 건너뜀 · 고른 카드 그림 170 → 300(아래 작은 그림보다 크게) · [무손] 그 밖 v4.9 전부
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.11 · 261215 · 상품 공사 · [대표 01:44 「같은 설명 두세 번 · 두엇 장 줄이자」 · 총괄-1215-08 찬성] 서명 뒤 열 화면 → 여섯: 목소리 › 단추 왜 › 채우는 법(이 휴대폰에 기본 정보가 있으면 건너뜀) › 사업장 정보(상호 · 대표자 · 전화 · 주소 + 「예약 · 명함 · 카톡 · 내 링크 더 넣기 ›」 접힌 한 줄) › 사진 두 칸 › 다 됐어요(카드 맨 아래 단추 줄) · 단추 확인 화면 걷음 · [무손] 그 밖 v4.10 전부
+   (이전) card/make-wiz.js · v4.10 · 261215 · 상품 공사 · [대표 12/15 01:17 · 01:30 OK] 수정(?edit=)이 0번 ?biz=1 화면(홍보 물음)부터 열던 것 — LFWiz.go 가 안 보일 화면은 건너뜀 · 고른 카드 그림 170 → 300(아래 작은 그림보다 크게) · [무손] 그 밖 v4.9 전부
    (이전) card/make-wiz.js · v4.9 · 261215 · 상품 공사 · [대표 12/15 00:34 「카드 만들다가 웬 명함 · 설명 없이 · 세 화면을 한꺼번에」 · 00:50 시안 OK] 카드 맨 아래 단추를 한 화면에 하나씩 — ⓐ 왜(단추 그림 · 누르면 되는 일 · ATT 말) › ⓑ 채우는 법 셋(lf/biz.js · 건너뛰기면 단추 없이 다 됐어요로) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인(카드 단추 그림 · ✏️ 수정) · ⓔ 에서 켠 예약 · 명함이 bizApply 로 지워지던 것 고침 · [무손] 그 밖 v4.8 전부
    (이전) card/make-wiz.js · v4.8 · 261214 · 상품 공사 · [대표 23:39 「모바일 기본 기능 어디 갔냐」] 서명 뒤 · 다 됐어요 앞에 「카드 맨 아래 단추를 확인해요」(lf/biz.js 물음 없이 채우기 셋 + 전화 · 내비 · 예약 · 명함 단추) 기본 길로
    (이전) card/make-wiz.js · v4.7 · 261214 · 상품 공사 · [대표 23:29 · 12/8 결정 지킴] 사업장 홍보 물음은 ?biz=1 로 온 때만 맨 앞 · 일반 길 = 카드 그림 › 받는 분(칸 하나 · 누르는 말 · ✏️ 직접 쓰기) › 인사말 › 보내는 분 이름과 서명(손글씨 칸 하나 · 안 쓰면 「다음」 안 됨 · 이름 칸 걷음) › 다 됐어요 · 만들 때 봉투의 「○○ 드림」 · 직인 감춤 · 옛 알림 「바로 수정할 수 있어요」 걷음(make.html)
@@ -105,6 +106,7 @@
   function b1() { return BIZ1; }
   function b1On() { return BIZ1 && bizOn(); }
   function with2(o, x) { var r = {}, k; for (k in o) { r[k] = o[k]; } for (k in x) { r[k] = x[k]; } return r; }
+  function memBiz() { try { var m = window.LFBiz && LFBiz.remembered && LFBiz.remembered(); return !!(m && (m.name || m.tel)); } catch (e) { return false; } }
   function MB(k, sub, show, x) { return with2({ s: 5, t: '카드 맨 아래 단추를 확인해요', sub: sub, show: show, mob: 1, mb: k, when: function () { return !BIZ1 && (k === 'why' || k === 'way' || !ST.mbNo); } }, x); }   /* v4.9 한 화면에 하나씩 · ⓑ 에서 건너뛰면 ⓒ ~ ⓕ 건너뜀 */
   var B0 = { s: 5, t: '사업장 · 단체 홍보도 같이 하실 건가요?', sub: '고르시면 꼭 필요한 것만 차례로 나와요.', show: ['#lfBiz'], biz: 1, ok: function () { var b = window.LFBiz ? LFBiz.get() : { on: false }; return b.on === false || (b.on === true && !!b.name && !!b.tel); }, need: '「네」 또는 「아니요」를 골라 주세요 · 「네」면 상호와 전화를 적어 주세요', point: '#lfBiz' };
   var B1 = { s: 5, t: '로고나 얼굴 사진을 넣어요', sub: function () { return (window.MX && MX.face) ? '✓ 넣어 둔 사진이 있어요. 그대로 두려면 「다음」 · 바꾸려면 「바꾸기」 · 빼려면 「빼기」' : '카드 안 명함 칸에 동그랗게 나와요. 넣지 않아도 돼요.'; }, show: ['.photos2'], hide: ['#phCover'], skip: 1 , when: bizOn };
@@ -124,12 +126,9 @@
     with2(VOI, { t: '목소리를 담아요', when: function () { return !BIZ1; } }),   /* v4.10 영상 다복 카드처럼 목소리 인사를 기본 길에(넣지 않아도 돼요 · 건너뛰기) */
     /* v4.9 대표 12/15 00:34 · 00:50 시안 OK — 카드 맨 아래 단추를 한 화면에 하나씩: ⓐ 왜(단추 그림 · 누르면 되는 일) › ⓑ 채우는 법 셋(건너뛰기) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인 */
     MB('why', '', ['#wzMob'], {}),
-    MB('way', '이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.', ['#lfBiz'], { biz: 1, skip: 1 }),
-    MB('nt', '', ['#lfBiz'], { biz: 1 }),
-    MB('addr', '', ['#wzMob', '#lfBiz'], { biz: 1 }),
-    MB('more', '', ['#att'], { ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' }),
-    with2(B1, { mob: 1, when: function () { return !BIZ1 && !ST.mbNo; } }), with2(B2, { mob: 1, when: function () { return !BIZ1 && !ST.mbNo; } }),   /* v4.10 영상처럼 명함 칸 사진(얼굴 · 로고 · 사업장) · 넣지 않아도 돼요 */
-    MB('chk', '', ['#wzMob'], {}),
+    MB('way', '이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.', ['#lfBiz'], { biz: 1, skip: 1, when: function () { return !BIZ1 && !memBiz(); } }),   /* v4.11 총괄-1215-08 ③ 이 휴대폰에 기본 정보가 있으면 건너뛰고 사업장 정보에 채워진 채로 */
+    MB('nt', '', ['#lfBiz', '#wzMore2', '#att'], { biz: 1, ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' }),   /* v4.11 대표 01:44 — 상호 · 대표자 · 전화 · 주소 한 화면 + 예약 · 명함 · 카톡 · 내 링크는 접힌 한 줄 */
+    { s: 5, t: '로고나 얼굴 사진 · 사업장 사진을 넣어요', sub: '카드 안 명함 칸에 나와요. 넣지 않아도 돼요.', show: ['.photos2'], skip: 1, ph2: 1, mob: 1, when: function () { return !BIZ1 && !ST.mbNo; } },   /* v4.11 대표 01:44 두 화면 → 한 화면 두 칸 */
     /* ── 더 꾸미기(다 됐어요 화면에서 누를 때만) ── */
     with2(B0, { t: '사업장 · 단체 홍보를 더해요', sub: '「네」를 누르고 상호와 전화를 적으면 카드 맨 아래에 전화 · 길 찾기 · 명함 단추가 생겨요.', ex: 'biz', when: exOn('biz') }),
     with2(B1, { ex: 'biz', when: exBiz }), with2(B2, { ex: 'biz', when: exBiz }), with2(B3, { ex: 'biz', when: exBiz }),
@@ -241,9 +240,10 @@
     + '.wzres .a{background:#1E4A76;color:#fff;border:0}.wzres .b{background:#fff;color:#1E4A76;border:1.5px solid #cfc6b5}'
     + '.wzhere{display:block;text-align:center;margin:10px 0 4px;font:800 16px "Noto Sans KR";color:#B3261E;animation:wzTap 1s ease-in-out infinite}';
   css += '#lfBiz[data-mb=way] .lfb>*:not(#lfbLk):not(.mem){display:none}'
-    + '#lfBiz[data-mb=nt] .lfb>*:not(label:has(input[data-k=name])):not(label:has(input[data-k=owner])):not(label:has(input[data-k=tel])){display:none}'
     + '#lfBiz[data-mb=addr] .lfb>*:not(label:has(input[data-k=addr])){display:none}'
-    + '#att[data-mb=more] .attc[data-k=tel],#att[data-mb=more] .attc[data-k=map]{display:none}'
+    + '#att[data-mb=nt] .attc[data-k=tel],#att[data-mb=nt] .attc[data-k=map]{display:none}#att[data-mb=nt]:not(.wzopen){display:none}'
+    + '#lfBiz[data-mb=nt] .lfb>*:not(label:has(input[data-k=name])):not(label:has(input[data-k=owner])):not(label:has(input[data-k=tel])):not(label:has(input[data-k=addr])){display:none}#lfBiz[data-mb=nt] label{margin:0 0 4px}#lfBiz[data-mb=nt] label em{display:none}#lfBiz[data-mb=nt] input{padding-top:9px;padding-bottom:9px}'
+    + '#wzMore2{display:block;width:100%;margin:10px 0 8px;padding:12px 14px;border:1px solid #D9D4CB;border-radius:14px;background:#fff;color:#1E4A76;font:700 14.5px inherit;text-align:left;cursor:pointer}#wzMore2.on{background:#F3F6FA}'
     + '#wzMob .wzmi{margin:2px 0 10px;padding:8px 8px;border:1px solid #E4E0D8;border-radius:16px;background:#fff}'
     + '#wzMob .wzmr{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid #E4E0D8;border-radius:14px;background:#fff;margin:0 0 8px}'
     + '#wzMob .wzmr>i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#EEF2F7;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}'
@@ -281,7 +281,7 @@
     (w.show || []).forEach(function (q) { each(sec.querySelectorAll(q), function (e) { var x = e; while (x && x !== sec) { x.classList.remove('wzx'); x = x.parentNode; } }); });
     (w.hide || []).forEach(function (q) { each(sec.querySelectorAll(q), function (e) { e.classList.add('wzx'); }); });
     if (w.s === 1 && !w.row) { secOf(1).querySelector('.h3t').textContent = '카드 그림'; }
-    try { if (w.biz && window.LFBiz && $('lfBiz') && !$('lfBiz').__m) { $('lfBiz').__m = 1; LFBiz.mount('lfBiz', { what: '카드', ask: w.mob ? false : undefined, on: (ST.bizOn === true || ST.bizOn === false) ? ST.bizOn : null, value: ST.bizInfo || null, onChange: function () { if (w.mob) { try { bizApply(); } catch (eA) { } } wzMark(); } }); } else if (w.biz && window.LFBiz && (ST.bizOn === true || ST.bizOn === false) && LFBiz.get().on === null) { LFBiz.set(ST.bizOn, ST.bizInfo || null); } } catch (eB) { }   /* 이어 만들기 · 고쳐 쓰기로 채운 값 */
+    try { if (w.biz && window.LFBiz && $('lfBiz') && !$('lfBiz').__m) { $('lfBiz').__m = 1; LFBiz.mount('lfBiz', { what: '카드', ask: w.mob ? false : undefined, on: (ST.bizOn === true || ST.bizOn === false) ? ST.bizOn : null, value: ST.bizInfo || (w.mob && memBiz() ? LFBiz.remembered() : null), onChange: function () { if (w.mob) { try { bizApply(); } catch (eA) { } } wzMark(); } }); } else if (w.biz && window.LFBiz && (ST.bizOn === true || ST.bizOn === false) && LFBiz.get().on === null) { LFBiz.set(ST.bizOn, ST.bizInfo || null); } } catch (eB) { }   /* 이어 만들기 · 고쳐 쓰기로 채운 값 */
     try { mobDraw(w); } catch (eM) { }
     try { sumDraw(w); } catch (eS) { }
     try { if (w.show && w.show.indexOf('.photos2') >= 0 && window.photoBoxes) { photoBoxes(); } } catch (eP) { }   /* v3.0.3 넣어 둔 사진이 보이게 */
@@ -318,6 +318,7 @@
     $('wzOk').innerHTML = m;
   }
   function filled(w) {
+    if (w.ph2) { return !!(MX.face || MX.cover); }
     if (w.mb === 'way') { try { var bw = LFBiz.get(); return !!(bw.name || bw.tel || bw.addr); } catch (eW) { return false; } }   /* v4.9 */
     if (w.tab) { return !!(ST.hw && ST.hw[w.tab]); }
     if (w.s === 4 && !w.tab) { return !!MX.voice; }
@@ -359,6 +360,11 @@
         + '<div class="wzmr r"><b>단추</b><span>' + esc(L.map(function (x) { return x.label; }).join(' · ') || '—') + '</span><button type="button" data-j="more">✏️ 수정</button></div>');
       each(box.querySelectorAll('[data-j]'), function (bt) { bt.onclick = function () { var j = bt.getAttribute('data-j'); W = idxOf(function (x) { return x.mb === j; }); apply(); }; });
     }
+    var m2 = $('wzMore2');
+    if (w.mb === 'nt') {
+      if (!m2) { m2 = document.createElement('button'); m2.type = 'button'; m2.id = 'wzMore2'; m2.textContent = '예약 · 명함 · 카톡 · 내 링크 더 넣기 ›'; at.parentNode.insertBefore(m2, at); m2.onclick = function () { at.classList.toggle('wzopen'); m2.classList.toggle('on'); }; }
+      if ((ST.att || []).some(function (k) { return k === 'book' || k === 'card' || k === 'talk' || k === 'link'; })) { at.classList.add('wzopen'); m2.classList.add('on'); }
+    }
     if (w.mb === 'way' && lb) {
       var lk = lb.querySelector('#lfbLk'); if (lk) { lk.style.display = ''; }
       if (!lb.__wz) { lb.__wz = 1; lb.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('[data-a="skip"],.mem .use') : null; if (t && WZ[W].mb === 'way') { setTimeout(function () { if (t.getAttribute('data-a') === 'skip') { ST.mbNo = false; W = idxOf(function (x) { return x.mb === 'nt'; }); apply(); } else { next(); } }, 60); } }); }   /* 직접 적기 › ⓒ · 기억된 정보 그대로 쓰기 › 다음 */
@@ -381,6 +387,7 @@
     rows.push(['서명', (ST.hw && ST.hw.sig) ? '넣음' : '없음', function (x) { return x.tab === 'sig'; }]);
     rows.push(['목소리', MX.voice ? '넣음' : '없음', function (x) { return x.s === 4 && !x.tab && x.skip && !x.show[0].indexOf('.btnrow'); }]);
     box.innerHTML = '<div style="padding:12px 14px 4px;font:800 15px \'Noto Sans KR\'">한눈에 확인하고, 바꿀 것만 ✏️ 수정</div>' + rows.map(function (r, k) { return '<div class="r"><b>' + r[0] + '</b><span>' + (String(r[1] || '—').replace(/[<>&]/g, '')) + '</span><button type="button" data-k="' + k + '">✏️ 수정</button></div>'; }).join('');
+    try { if (!BIZ1) { var L0 = buttonsOut({}).map(function (x) { return { u: x.type === 'tel' ? 'tel:' + x.value : x.value, label: x.label, type: x.type }; }); if (L0.length) { var ir = iconsRow(L0); ir.style.margin = '4px 12px 10px'; box.insertBefore(ir, box.children[1] || null); } } } catch (eI) { }   /* v4.11 총괄-1215-08 ② 확인은 다 됐어요 한 곳 · 카드 맨 아래 단추 줄 */
     each(box.querySelectorAll('button'), function (bt) { bt.onclick = function () { var r = rows[+bt.getAttribute('data-k')]; RET = 1; W = idxOf(r[2]); apply(); try { window.scrollTo({ top: 0 }); } catch (e) { } }; });
   }
   var RET = null;
