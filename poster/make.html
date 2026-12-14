@@ -145,17 +145,17 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
       <div class="grp">
         <h4>전화 · 문자</h4>
         <div class="fld"><label for="f-tel">연락처</label><input type="tel" id="f-tel" maxlength="20" placeholder="예: 031-000-0000"><div class="hint">개인 휴대폰 번호보다 가게 · 단체 번호를 권해요. 아래에서 고르지 않으면 번호는 전단지에 나오지 않아요.</div></div>
-        <label class="chk" id="c-telL"><input type="checkbox" id="c-tel">전화하기 단추 넣기</label>
-        <label class="chk" id="c-smsL"><input type="checkbox" id="c-sms">문자 보내기 단추 넣기</label>
+        <label class="chk" id="c-telL"><input type="checkbox" id="c-tel">전화 단추 넣기</label>
+        <label class="chk" id="c-smsL"><input type="checkbox" id="c-sms">문자 단추 넣기</label>
       </div>
       <div class="grp">
         <h4>길찾기</h4>
-        <label class="chk" id="c-mapL"><input type="checkbox" id="c-map">길찾기 단추 넣기 (네이버 지도)</label>
+        <label class="chk" id="c-mapL"><input type="checkbox" id="c-map">내비 단추 넣기 (누르면 길 안내)</label>
         <div class="fld" style="margin:0 0 8px"><div class="hint" id="mapHint">③ 내용 넣기에서 장소나 주소를 넣으면 고를 수 있어요.</div></div>
       </div>
       <div class="grp">
         <h4>신청하기</h4>
-        <div class="fld"><label for="f-applyUrl">신청 페이지 링크</label><input type="url" id="f-applyUrl" maxlength="300" placeholder="예: 네이버 폼 · 구글 설문 링크"><div class="hint">링크를 넣으면 「신청하기」 단추가 생겨요. 신청은 그 페이지에서 받아요.</div></div>
+        <div class="fld"><label for="f-applyUrl">예약 · 예매 · 신청 페이지 링크</label><input type="url" id="f-applyUrl" maxlength="300" placeholder="예: 네이버 폼 · 구글 설문 링크"><div class="hint">링크를 넣으면 아래에 예약 단추가 생겨요. 예약 · 예매 · 신청은 그 페이지에서 받아요.</div></div>
       </div>
       <div class="grp">
         <h4>홈페이지 보기</h4>
@@ -300,10 +300,10 @@ function bizLoad(no){ var v=String(no||'').toUpperCase();
   sc.src='https://script.google.com/macros/s/AKfycbyxGWMrhY9Ffihk56ve-8s_S87fdkg_WEMpJO7q3FZRkdlBZWwkWo8m2Gs-fBbrhoVMOg/exec?action=recCardGet&no='+encodeURIComponent(v)+'&callback='+n; document.head.appendChild(sc); }
 function willBtns(p){
   var b=[];
-  if(p.applyUrl){ b.push('<b>신청하기</b> (주 단추)'); }
-  if(p.mapOn){ b.push('<b>길찾기</b>'); }
-  if(p.telOn&&p.tel){ b.push('<b>전화하기</b>'); }
-  if(p.smsOn&&p.tel){ b.push('<b>문자 보내기</b>'); }
+  if(p.applyUrl){ b.push('<b>예약</b> (금색 단추)'); }
+  if(p.mapOn){ b.push('<b>내비</b>'); }
+  if(p.telOn&&p.tel){ b.push('<b>전화</b>'); }
+  if(p.smsOn&&p.tel){ b.push('<b>문자</b>'); }
   b.push('<b>공유하기</b> · <b>링크 복사</b>');
   if(p.home){ b.push('<b>홈페이지 보기</b>'); }
   return b.join('<br>')+((p.tel&&!p.telOn&&!p.smsOn)?'<br><span style="color:var(--warn)">연락처는 넣었지만 단추를 고르지 않아 번호는 전단지에 나오지 않아요.</span>':'');

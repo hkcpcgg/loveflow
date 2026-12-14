@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 현재 버전 ▶ poster/index.html · v3.4 · 261214 · [대표 17:00 · 총괄-1214-36] 한 화면 안에 끝: 갈래 내용 · 장소 등 · QR 은 접힌 줄(lf/fold.js) · 사진 높이 줄임(poster.css v4) · [무손] 그 밖 v3.3 전부 -->
-<!-- ★ poster/index.html · v3.5 · 261214 · [대표 17:33] ?p=ex갈래(experform … exnotice) = 갈래별 견본 전단지 여덟(같은 보는 화면 · /poster/ex/*.json · 위에 「견본 전단지예요」 한 줄) · [무손] 그 밖 v3.4 전부 -->
+<!-- ★ poster/index.html · v3.6 · 261214 · [총괄-1214-46 · 47 · 48 · 대표 19:18] 글자 단추(신청하기 · 길찾기 · 전화하기 · 문자 보내기) 걷고 아래 단추 줄 = card/pkg.js v2.8 dock · IC2 아이콘 그대로(전화 · 카톡/문자 · 홈 · 내비 · 예약) · 견본은 여섯 · 공유하기만 남김 · [무손] 그 밖 v3.5 -->
+<!-- (이전) poster/index.html · v3.5 · 261214 · [대표 17:33] ?p=ex갈래(experform … exnotice) = 갈래별 견본 전단지 여덟(같은 보는 화면 · /poster/ex/*.json · 위에 「견본 전단지예요」 한 줄) · [무손] 그 밖 v3.4 전부 -->
 <!-- (이전) poster/index.html · v3.3 · 261214 · [상품 공사 · 대표 15:46 · 16:39 OK] ?p=loveflow = 사랑흐름 소개 전단지(손님 전단지와 같은 보는 화면 · 같은 칸 · 글은 /poster/loveflow.json · 서버 안 부름) · [무손] 그 밖 v3.2 전부 -->
 <!-- (이전) poster/index.html · v3.2 · 261213 · [상품 공사 · 총괄-1213-12 ② · 1213-17 · 표준 v2.1 고객 결과물] body data-lf-own(사랑흐름 띠 · 메뉴 걷고 맨 아래 두 줄은 공통 틀 v55) · data-lf-go="/poster/home.html"(두 줄 「사랑흐름 LoveFlow」 링크 자리 · 총괄 틀이 읽게 부탁) · 「전단지 만들기 ›」 걷음 · 「공유하기 · 링크 복사」 → 「공유하기」 하나 · 틀 ?v=55 · 전단지 안 「사랑흐름 모바일 전단지」 표시(.pmark) 감춤 · QR 칸 이름 비면 제목(art.js v2). [무손] 그 밖 v3.1 전부 -->
 <!-- ★ 현재 버전 ▶ poster/index.html · v3.1 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤] 「내 명함」이 이어진 전단지는 열 때 명함의 전화번호로 전화하기 · 문자 보내기(우리 이야기 서버 recCardGet) · 못 읽으면 만들 때 번호 · [무손] 그 밖 v3 전부 -->
@@ -30,6 +31,7 @@
 .mine .t{font-size:14px;color:var(--ink2);margin-bottom:10px;text-align:center}
 .rep{display:block;margin:14px auto 0;min-height:44px;background:none;border:0;color:#8A8F96;font:13px 'Noto Sans KR',sans-serif;cursor:pointer;padding:0 12px}
 .exnote{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#EEF3F8;color:#1E4A76;font-size:13.5px;font-weight:700;text-align:center}.exnote a{color:#1E4A76;margin-left:6px}
+/* v3.6 아래 단추 줄 = card/pkg.js v2.8 .h2x .dock 그대로 */.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:560px;margin:0 auto;display:grid;background:#fff;border-top:1px solid #E6DCCB;padding:4px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(30,40,60,.08)}.dock a{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px}.dock a svg{width:27px;height:27px;fill:none;stroke:#6B7684;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:#6B7684}.dock a.bk svg{stroke:#A8854A;color:#A8854A}body.has-dock{padding-bottom:72px}
 </style>
 </head>
 <style>/* v3.2 고객 결과물: 전단지 안 사랑흐름 표시 감춤 */#posterBox .pmark{display:none!important}</style>
@@ -46,6 +48,7 @@
     <div id="posterBox"></div>
     <div class="note soft" id="pastNote" style="display:none;margin-top:12px">이 행사는 지났어요. 함께해 주셔서 고마워요.</div>
     <div class="acts" id="acts"></div>
+    <nav class="dock" id="dock" style="display:none" aria-label="바로 연결"></nav>
     <section class="box" id="links"></section>
     <button class="rep" type="button" onclick="openSheet('rep')">신고</button>
   </div>
@@ -73,6 +76,15 @@
 <script src="/lf/fold.js?v=0.3"></script>
 <script>
 var L=window.LFPoster, e=L.esc;
+var IC2={   /* 우리 이야기 card/pkg.js v2.8 IC2 그대로 옮김(가지 home5-1214 · 우리-1214-18) — UriParts.bar 나오면 그것을 부름 */
+  call:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  sms:'<svg viewBox="0 0 24 24"><path d="M8 9h8M8 13h6M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg>',
+  talk:'<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.4 20.5l4-2.7c.5.1 1 .1 1.6.1 5 0 9-3.1 9-6.9S17 4 12 4z"/><text x="12" y="12.9" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial,sans-serif" stroke="none" fill="currentColor">TALK</text></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>',
+  navi:'<svg viewBox="0 0 24 24"><path d="M12 18.5l7.3 2.5c.4.1.8-.3.7-.7L12 3 4 20.3c-.1.4.3.8.7.7z"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M11.5 21H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M16 3v4M8 3v4M4 11h16M15 19l2 2 4-4"/></svg>'
+};
+
 function $(i){return document.getElementById(i);}
 var Q=new URLSearchParams(location.search), PID=Q.get('p')||'', PV=Q.get('pv')==='1', DATA=null, PHOTO='';
 var URL0=L.SITE+'?p='+PID;
@@ -103,15 +115,19 @@ function paint(){
   if(window.LFFold){ LFFold.run(); }   /* v3.4 접힌 줄(갈래 내용 · 장소 · QR) */
   var past=L.past(p);
   $('stage').classList.toggle('is-past',past); $('pastNote').style.display=past?'block':'none';
-  /* 주 행동 · 보조: 만든 분이 고른 것만 */
-  var a='';
-  if(p.applyUrl && !past){ a+='<button class="btn main" type="button" onclick="goOut(\'apply\')">신청하기</button>'; }
-  var two=[];
-  if(p.mapOn){ two.push('<button class="btn sub" type="button" onclick="goOut(\'map\')">길찾기</button>'); }
-  if(p.telOn && p.tel){ two.push('<a class="btn sub" href="tel:'+e(p.tel)+'">전화하기</a>'); }
-  if(p.smsOn && p.tel){ two.push('<a class="btn sub" href="sms:'+e(p.tel)+'">문자 보내기</a>'); }
-  for(var i=0;i<two.length;i+=2){ a+='<div class="row2">'+two[i]+(two[i+1]||'')+'</div>'; }
-  a+='<button class="btn sub" type="button" onclick="shareIt()" style="width:100%">공유하기</button>';   /* v3.2 같은 일 단추 하나(표준 v2 ⑥) · 공유 창이 없으면 shareIt 이 링크 복사 */
+  /* v3.6 아래 단추 줄 = 우리 이야기 card/pkg.js v2.8 dock 그대로(아이콘 IC2 · 얇은 선 · 예약만 금색 · 홈 가운데 · 총괄-1214-46 · 47 · 48) — 따로 그리지 않음
+     실제 전단지: 전화 · (카톡 주소 있으면 카톡 · 없으면 문자) · 홈 · 내비 · 예약 / 견본: 전화 · 문자 · 카톡 · 홈 · 내비 · 예약 여섯(총괄-1214-47 ③) */
+  var d=[], T=(p.telOn||p.smsOn)?String(p.tel||'').replace(/[^0-9+]/g,''):'', Q=p.addr||p.place||'';
+  if(p.telOn&&T){ d.push('<a href="tel:'+T+'" aria-label="전화">'+IC2.call+'</a>'); }
+  if(DATA.sample){ if(T){ d.push('<a href="sms:'+T+'" aria-label="문자">'+IC2.sms+'</a>'); } if(p.kakao){ d.push('<a href="'+e(p.kakao)+'" target="_blank" rel="noopener" aria-label="카톡 문의">'+IC2.talk+'</a>'); } }
+  else if(p.kakao){ d.push('<a href="'+e(p.kakao)+'" target="_blank" rel="noopener" aria-label="카톡 문의">'+IC2.talk+'</a>'); }
+  else if(p.smsOn&&T){ d.push('<a href="sms:'+T+'" aria-label="문자">'+IC2.sms+'</a>'); }
+  var nL=d.length;   /* 홈은 전화 · 문자 · 카톡 다음(총괄-1214-47 ③ 차례) */
+  if(p.mapOn&&Q){ d.push('<a href="https://map.kakao.com/link/search/'+encodeURIComponent(Q)+'" target="_blank" rel="noopener" aria-label="내비">'+IC2.navi+'</a>'); }   /* card/parts.js naviUrl 과 같음 · 내비가 있으면 지도 단추 없음 */
+  if(p.applyUrl&&!past){ d.push('<a class="bk" href="#" onclick="goOut(\'apply\');return false" aria-label="예약 · 신청">'+IC2.book+'</a>'); }
+  if(d.length){ d.splice(nL,0,'<a href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false" aria-label="맨 위로">'+IC2.home+'</a>'); }
+  $('dock').innerHTML=d.join(''); $('dock').style.gridTemplateColumns='repeat('+d.length+',1fr)'; $('dock').style.display=d.length?'grid':'none'; document.body.classList.toggle('has-dock',!!d.length);
+  var a='<button class="btn sub" type="button" onclick="shareIt()" style="width:100%">공유하기</button>';
   $('acts').innerHTML=a;
   bizLive(p);   /* v3.1 열 때 읽기 — 명함이 원천 */
   var l='';
