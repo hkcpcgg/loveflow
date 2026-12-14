@@ -1,125 +1,171 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/loveflow.html · v0.1 시안 · 261214 · [상품 공사 · 대표 12:58 「사랑흐름 전단지 — 디지털 전단지는 이런 것 · 이런 장점」]
-     사랑흐름 자기 전단지(우리 안내 화면 · 틀 frame.js 띠 있음 · 전단지 규정 v0.2 1장 1) · 전단지 꼴 그대로(규정 2장 · 3장): 주제 그림 › 갈래 · 제목 · 한 줄 › 강점 › 대상 상자 + QR › 공유하기 › 큰 단추 둘
-     강점은 지금 되는 것만(poster/home.html v1 · poster/make.html v3.7 · poster/index.html v3.2): 링크 · QR / 인쇄 뒤에도 수정(주소 · QR 그대로) / 전화 · 문자 · 길 찾기 · 신청 · 홈페이지 단추 / 디지털 명함 불러오기(명함 연락처 바꾸면 함께) / 지난 행사 저절로 / 열어 본 횟수(만든 분만) / 앱 안 깔아도
-     색 셋 ?c=a 사랑흐름 남색 · 금색(추천) · ?c=b 초록 · ?c=c 주황 — 시안 비교용 · 대표 고르시면 하나만 남김 · 값 · 「무료」 말 없음 · 숫자 지어내지 않음 -->
+<!-- ★ 현재 버전 ▶ poster/loveflow.html · v0.2 시안 · 261214 · [상품 공사 · 대표 13:18 「질 떨어지는 말 걷고 말 사전대로 · 한 장에 들어가게 끊어서 · 스크롤 여러 번 안 되게」]
+     네 장으로 나눔(한 장 = 휴대폰 한 화면 · 가로로 넘김 · 스크롤 없음): ① 표지(제목 · 그림 · 종이와 디지털) ② 강점 셋 ③ 강점 넷 ④ 누구에게 · QR · 공유하기 · 만들기
+     말: 말 사전(10/6) · 표준 v0.2 제2장 — 일반 설명에 종교 · 특정 기관 이름 넣지 않음 · 「누구에게」 = 사업자 · 단체 · 공공기관 · 교육기관 · 복지기관 · 개인 · 「고치기」 → 「수정」
+     색: 표준 v0.2 제5장 — 브랜드 #1E4A76 · 골드 #C9A96E 하나만(서비스별 색 더하지 않음 → v0.1 의 초록 · 주황 걷음)
+     같은 곳 가는 단추 하나: 「디지털 전단지 만들기 ›」 · 「견본 전단지 보기 ›」는 넷째 장에만 · 앞 세 장은 「다음 ›」
+     (이전) v0.1 · 261214 13:10 · 한 장 길게 · 색 셋 -->
 <html lang="ko">
 <head>
 <script src="/lf/fresh.js?v=2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사랑흐름 디지털 전단지 · 나눠 준 뒤에도 고치는 전단지</title>
-<meta name="description" content="링크 하나 · QR 하나로 카톡 · 문자 · 현수막 어디서나 열리고, 인쇄한 뒤에도 고칠 수 있는 사랑흐름 디지털 전단지.">
+<title>사랑흐름 디지털 전단지 · 나눠 준 뒤에도 수정할 수 있는 전단지</title>
+<meta name="description" content="링크 하나 · QR 하나로 카톡 · 문자 · 현수막 어디서나 열리고, 인쇄한 뒤에도 수정할 수 있는 사랑흐름 디지털 전단지.">
 <meta property="og:title" content="사랑흐름 디지털 전단지">
-<meta property="og:description" content="나눠 준 뒤에도 고칠 수 있는 전단지 · 링크 하나 · QR 하나">
+<meta property="og:description" content="나눠 준 뒤에도 수정할 수 있는 전단지 · 링크 하나 · QR 하나">
 <style>
-:root{--m:#1E4A76;--m2:#0F2742;--acc:#C9A96E;--soft:#F3EEE4;--ink:#1F2733;--sub:#5A6472;--line:#E4E8EE;--btn:#1E4A76;--btn2:#fff;--btn2t:#1E4A76}
-html[data-c=b]{--m:#03A94E;--m2:#0B3B22;--acc:#FFD54A;--soft:#EAF7EF;--btn:#03A94E;--btn2t:#037A39}
-html[data-c=c]{--m:#E0673C;--m2:#5A2412;--acc:#FFE2A8;--soft:#FFF1E8;--btn:#D9572B;--btn2t:#B8461F}
+:root{--m:#1E4A76;--m2:#0F2742;--g:#C9A96E;--soft:#F4EEE4;--bg:#FFFCF7;--ink:#2E3A46;--sub:#4A525C;--line:#E7E1D6}
 *{box-sizing:border-box}
-body{margin:0;background:#EDEFF2;color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
-.pg{max-width:480px;margin:0 auto;padding:14px 12px 30px}
-.fl{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(20,30,50,.12)}
-.top{position:relative;background:linear-gradient(160deg,var(--m),var(--m2));color:#fff;padding:22px 20px 0;text-align:center}
-.kind{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--m2);background:var(--acc);border-radius:999px;padding:4px 12px}
-.top h1{margin:12px 0 6px;font-size:27px;line-height:1.3;font-weight:900}
-.top h1 em{font-style:normal;color:var(--acc)}
-.top p{margin:0;font-size:15px;opacity:.92}
-.art{display:block;width:250px;max-width:80%;margin:16px auto 0}
-.body{padding:18px 18px 4px}
-.vs{display:flex;gap:8px;margin:0 0 16px}
-.vs div{flex:1;border-radius:14px;padding:11px 10px;font-size:13.5px;line-height:1.45;text-align:center}
-.vs .p{background:#F2F3F5;color:#6B7280}.vs .d{background:var(--soft);color:var(--m2);font-weight:700}
-.vs b{display:block;font-size:12px;margin-bottom:3px;letter-spacing:.04em}
-.h2{margin:4px 0 10px;font-size:17px;font-weight:900;color:var(--m2);text-align:center}
-.pts{list-style:none;margin:0;padding:0}
-.pts li{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid var(--line)}
-.pts li:first-child{border-top:0}
-.pts i{flex:none;font-style:normal;font-size:24px;width:34px;text-align:center;line-height:1.2}
-.pts b{display:block;font-size:16px}
-.pts span{display:block;font-size:14px;color:var(--sub)}
-.box{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:14px;border-radius:16px;background:var(--soft)}
-.box .t{flex:1;min-width:0;font-size:14px;color:var(--ink)}
-.box .t b{display:block;font-size:15px;color:var(--m2);margin-bottom:2px}
-.qr{flex:none;width:96px;text-align:center}
-.qr svg{display:block;width:96px;height:96px;background:#fff;border-radius:8px;padding:5px}
-.qr small{display:block;margin-top:4px;font-size:10.5px;color:var(--sub);line-height:1.3}
-.mark{margin:14px 0 0;text-align:center;font-size:12px;color:var(--sub);letter-spacing:.04em}
-.acts{padding:16px 18px 20px}
-.ico{display:flex;justify-content:center;margin:0 0 12px}
-.ico button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--m2);font:700 12.5px inherit;cursor:pointer;padding:4px 14px}
-.ico button i{font-style:normal;font-size:22px;width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
-.big{display:block;text-decoration:none;border-radius:16px;padding:15px 18px;margin-top:10px;text-align:center}
-.big b{display:block;font-size:18px;font-weight:900}
-.big span{display:block;font-size:13px;margin-top:2px;opacity:.9}
-.big.a{background:var(--btn);color:#fff}
-.big.s{background:var(--btn2);color:var(--btn2t);border:2px solid var(--btn)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:440px;margin:0 auto;padding:10px 0 14px}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.sheet{flex:0 0 100%;scroll-snap-align:center;padding:0 14px}
+.card{position:relative;height:min(540px,calc(100svh - 262px));min-height:440px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(15,39,66,.12);display:flex;flex-direction:column}
+.no{position:absolute;right:14px;top:12px;font-size:12px;font-weight:800;color:var(--g);letter-spacing:.06em;z-index:2}
+.cover{flex:1;background:linear-gradient(160deg,var(--m),var(--m2));color:#fff;text-align:center;padding:24px 18px 16px;display:flex;flex-direction:column}
+.kind{align-self:center;font-size:12.5px;font-weight:800;color:var(--m2);background:var(--g);border-radius:999px;padding:4px 12px}
+.cover h1{margin:14px 0 6px;font-size:28px;line-height:1.3;font-weight:900}
+.cover h1 em{font-style:normal;color:var(--g)}
+.cover p{margin:0;font-size:15px;opacity:.92}
+.art{width:230px;max-width:78%;margin:auto auto 0}
+.vs{display:flex;gap:8px;padding:12px}
+.vs div{flex:1;border-radius:14px;padding:10px 8px;font-size:13.5px;line-height:1.45;text-align:center}
+.vs .p{background:#F1F2F4;color:#6B7280}.vs .d{background:var(--soft);color:var(--m2);font-weight:700}
+.vs b{display:block;font-size:12px;margin-bottom:2px}
+.pane{flex:1;padding:22px 18px 14px;display:flex;flex-direction:column}
+.pane h2{margin:0 0 4px;font-size:21px;line-height:1.35;color:var(--m2);font-weight:900}
+.pane .lead{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.pts{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.pts li{display:flex;gap:12px;align-items:flex-start}
+.pts i{flex:none;font-style:normal;font-size:26px;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.pts b{display:block;font-size:16.5px;color:var(--ink)}
+.pts span{display:block;font-size:14px;color:var(--sub);line-height:1.45}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.who span{font-size:14px;font-weight:700;color:var(--m2);background:var(--soft);border-radius:10px;padding:6px 10px}
+.qrbox{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--soft)}
+.qrbox svg{flex:none;display:block;width:92px;height:92px;background:#fff;border-radius:8px;padding:5px}
+.qrbox p{margin:0;font-size:13.5px;color:var(--sub)}
+.qrbox p b{display:block;font-size:15px;color:var(--m2)}
+.end{margin-top:auto}
+.share{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 8px;border:0;background:none;color:var(--m2);font:800 14px inherit;cursor:pointer;padding:6px 10px}
+.big{display:block;text-decoration:none;border-radius:14px;padding:13px 16px;margin-top:8px;text-align:center;font-size:17px;font-weight:900}
+.big.a{background:var(--m);color:#fff}
+.big.s{background:#fff;color:var(--m);border:2px solid var(--m)}
+.mark{padding:8px 0 10px;text-align:center;font-size:11.5px;color:var(--sub);letter-spacing:.04em}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:440px;margin:12px auto 0;padding:0 18px}
+.nav button{min-width:88px;min-height:48px;border:1.5px solid var(--m);border-radius:12px;background:#fff;color:var(--m);font:800 15px inherit;cursor:pointer}
+.nav button.next{background:var(--m);color:#fff}
+.nav button[disabled]{visibility:hidden}
+.dots{display:flex;gap:7px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#D5D9DF}
+.dots i.on{background:var(--m);width:20px;border-radius:4px}
 </style>
-<script>(function(){var c=(location.search.match(/[?&]c=([abc])/)||[])[1]||'a';document.documentElement.setAttribute('data-c',c);})();</script>
 </head>
 <body>
-<div class="pg">
-<article class="fl">
-  <header class="top">
-    <span class="kind">사랑흐름 디지털 전단지</span>
-    <h1>나눠 준 뒤에도<br><em>고칠 수 있는</em> 전단지</h1>
-    <p>링크 하나 · QR 하나로 카톡 · 문자 · 현수막 어디서나</p>
-    <svg class="art" viewBox="0 0 250 170" aria-hidden="true">
-      <rect x="18" y="38" width="86" height="118" rx="6" fill="#fff" opacity=".18" transform="rotate(-8 61 97)"/>
-      <rect x="26" y="44" width="74" height="104" rx="5" fill="#fff" opacity=".92" transform="rotate(-8 63 96)"/>
-      <g transform="rotate(-8 63 96)" fill="#C7CCD4"><rect x="34" y="54" width="58" height="26" rx="3"/><rect x="34" y="86" width="44" height="6" rx="3"/><rect x="34" y="97" width="52" height="5" rx="2.5"/><rect x="34" y="107" width="38" height="5" rx="2.5"/></g>
-      <path d="M108 96 q14 -14 30 -2" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 88 l6 6 -8 3" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="146" y="8" width="88" height="162" rx="16" fill="#0E1520"/>
-      <rect x="152" y="18" width="76" height="140" rx="10" fill="#fff"/>
-      <rect x="152" y="18" width="76" height="40" rx="10" fill="var(--m)"/><rect x="152" y="46" width="76" height="12" fill="var(--m)"/>
-      <rect x="160" y="28" width="42" height="7" rx="3.5" fill="#fff" opacity=".9"/><rect x="160" y="39" width="30" height="5" rx="2.5" fill="var(--acc)"/>
-      <rect x="160" y="66" width="60" height="5" rx="2.5" fill="#C7CCD4"/><rect x="160" y="76" width="48" height="5" rx="2.5" fill="#C7CCD4"/>
-      <g fill="var(--m2)"><rect x="160" y="90" width="22" height="22" rx="2" fill="none" stroke="var(--m2)" stroke-width="3"/><rect x="166" y="96" width="10" height="10"/><rect x="190" y="92" width="6" height="6"/><rect x="200" y="98" width="6" height="6"/><rect x="190" y="104" width="6" height="6"/><rect x="210" y="92" width="8" height="8"/></g>
-      <rect x="160" y="122" width="60" height="12" rx="6" fill="var(--m)"/><rect x="160" y="139" width="60" height="12" rx="6" fill="none" stroke="var(--m)" stroke-width="2"/>
-      <circle cx="232" cy="22" r="13" fill="var(--acc)"/><path d="M226 22 l4 4 8 -8" stroke="var(--m2)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </header>
+<div class="wrap">
+  <div class="deck" id="deck">
 
-  <section class="body">
-    <div class="vs">
-      <div class="p"><b>종이 전단지</b>나눠 준 뒤에는<br>고칠 수 없어요</div>
-      <div class="d"><b>디지털 전단지</b>고치면 이미 받은 분<br>휴대폰에도 새 내용</div>
-    </div>
+    <!-- ① 표지 -->
+    <section class="sheet"><div class="card">
+      <span class="no">1 / 4</span>
+      <div class="cover">
+        <span class="kind">사랑흐름 디지털 전단지</span>
+        <h1>나눠 준 뒤에도<br><em>수정할 수 있는</em><br>전단지</h1>
+        <p>링크 하나 · QR 하나로 카톡 · 문자 · 현수막 어디서나</p>
+        <svg class="art" viewBox="0 0 250 160" aria-hidden="true">
+          <rect x="26" y="40" width="74" height="104" rx="5" fill="#fff" opacity=".92" transform="rotate(-8 63 92)"/>
+          <g transform="rotate(-8 63 92)" fill="#C7CCD4"><rect x="34" y="50" width="58" height="26" rx="3"/><rect x="34" y="82" width="44" height="6" rx="3"/><rect x="34" y="93" width="52" height="5" rx="2.5"/><rect x="34" y="103" width="38" height="5" rx="2.5"/></g>
+          <path d="M108 92 q14 -14 30 -2" stroke="#C9A96E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 84 l6 6 -8 3" stroke="#C9A96E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="146" y="4" width="88" height="154" rx="16" fill="#0A1626"/>
+          <rect x="152" y="14" width="76" height="134" rx="10" fill="#fff"/>
+          <rect x="152" y="14" width="76" height="40" rx="10" fill="#1E4A76"/><rect x="152" y="42" width="76" height="12" fill="#1E4A76"/>
+          <rect x="160" y="24" width="42" height="7" rx="3.5" fill="#fff" opacity=".9"/><rect x="160" y="35" width="30" height="5" rx="2.5" fill="#C9A96E"/>
+          <rect x="160" y="62" width="60" height="5" rx="2.5" fill="#C7CCD4"/><rect x="160" y="72" width="48" height="5" rx="2.5" fill="#C7CCD4"/>
+          <g fill="#0F2742"><rect x="160" y="86" width="22" height="22" rx="2" fill="none" stroke="#0F2742" stroke-width="3"/><rect x="166" y="92" width="10" height="10"/><rect x="190" y="88" width="6" height="6"/><rect x="200" y="94" width="6" height="6"/><rect x="190" y="100" width="6" height="6"/><rect x="210" y="88" width="8" height="8"/></g>
+          <rect x="160" y="116" width="60" height="11" rx="5.5" fill="#1E4A76"/><rect x="160" y="131" width="60" height="11" rx="5.5" fill="none" stroke="#1E4A76" stroke-width="2"/>
+          <circle cx="232" cy="18" r="13" fill="#C9A96E"/><path d="M226 18 l4 4 8 -8" stroke="#0F2742" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="vs">
+        <div class="p"><b>종이 전단지</b>나눠 준 뒤에는<br>수정할 수 없어요</div>
+        <div class="d"><b>디지털 전단지</b>수정하면 받은 분<br>휴대폰에도 새 내용</div>
+      </div>
+    </div></section>
 
-    <div class="h2">디지털 전단지는 이런 것이에요</div>
-    <ul class="pts">
-      <li><i>🔗</i><div><b>링크 하나 · QR 하나</b><span>링크는 카톡 · 문자로 보내고, QR은 현수막 · 종이 전단에 찍어요. 휴대폰 카메라로 비추면 같은 전단지가 열려요.</span></div></li>
-      <li><i>🛠️</i><div><b>인쇄한 뒤에도 고쳐요</b><span>날짜 · 장소가 바뀌어도 주소와 QR은 그대로라, 이미 인쇄한 현수막 · 전단을 그대로 써요.</span></div></li>
-      <li><i>📞</i><div><b>보다가 바로 전화 · 길 찾기 · 신청</b><span>전화하기 · 문자 보내기 · 길 찾기 · 신청하기 · 홈페이지 보기 단추를 고른 만큼 달아요.</span></div></li>
-      <li><i>📇</i><div><b>명함 한 장이면 시작</b><span>사랑흐름 디지털 명함을 불러오면 상호 · 연락처 · 홈페이지가 채워지고, 명함에서 연락처를 바꾸면 전단지도 함께 바뀌어요.</span></div></li>
-      <li><i>⏰</i><div><b>지난 행사는 저절로</b><span>날짜가 지나면 「지난 행사」가 붙고 신청하기 단추가 내려가, 늦게 본 분이 헛걸음하지 않아요.</span></div></li>
-      <li><i>👀</i><div><b>몇 번 열렸는지 보여요</b><span>만든 분께만 「열어 본 횟수」가 보여요. 받는 분 화면에는 보이지 않아요.</span></div></li>
-      <li><i>📲</i><div><b>앱을 깔지 않아도 열려요</b><span>받는 분은 링크를 누르거나 QR을 비추기만 하면 돼요.</span></div></li>
-    </ul>
+    <!-- ② 강점 셋 -->
+    <section class="sheet"><div class="card">
+      <span class="no">2 / 4</span>
+      <div class="pane">
+        <h2>한 번 만들면<br>어디로든 나눠요</h2>
+        <p class="lead">사랑흐름 디지털 전단지는 이런 것이에요</p>
+        <ul class="pts">
+          <li><i>🔗</i><div><b>링크 하나 · QR 하나</b><span>링크는 카톡 · 문자로 보내고, QR은 현수막 · 종이 전단에 넣어요. 휴대폰 카메라로 비추면 같은 전단지가 열려요.</span></div></li>
+          <li><i>🛠️</i><div><b>인쇄한 뒤에도 수정</b><span>날짜 · 장소가 바뀌어도 주소와 QR은 그대로라, 이미 인쇄한 현수막 · 전단을 그대로 써요.</span></div></li>
+          <li><i>📞</i><div><b>보다가 바로 전화 · 길 찾기 · 신청</b><span>전화하기 · 문자 보내기 · 길 찾기 · 신청하기 · 홈페이지 보기 단추를 고른 만큼 달아요.</span></div></li>
+        </ul>
+      </div>
+      <div class="mark">사랑흐름 · LOVE FLOW</div>
+    </div></section>
 
-    <div class="box">
-      <div class="t"><b>이런 분께 좋아요</b>가게 사장님 · 단체 총무 · 학원 · 교회 · 성당 · 절 · 동네 모임 · 행사 준비하시는 분</div>
-      <div class="qr"><span id="qr"></span><small>QR을 스캔하면<br>이 전단지가 열려요</small></div>
-    </div>
-    <div class="mark">사랑흐름 디지털 전단지</div>
-  </section>
+    <!-- ③ 강점 넷 -->
+    <section class="sheet"><div class="card">
+      <span class="no">3 / 4</span>
+      <div class="pane">
+        <h2>명함 한 장으로 시작해<br>알아서 챙겨요</h2>
+        <p class="lead">손이 덜 가는 전단지</p>
+        <ul class="pts">
+          <li><i>📇</i><div><b>명함 한 장이면 시작</b><span>사랑흐름 디지털 명함을 불러오면 상호 · 연락처 · 홈페이지가 채워지고, 명함에서 연락처를 수정하면 전단지도 함께 바뀌어요.</span></div></li>
+          <li><i>⏰</i><div><b>지난 행사는 저절로</b><span>날짜가 지나면 「지난 행사」가 붙고 신청하기 단추가 내려가요.</span></div></li>
+          <li><i>📲</i><div><b>앱을 깔지 않아도 열려요</b><span>받는 분은 링크를 누르거나 QR을 비추기만 하면 돼요.</span></div></li>
+          <li><i>👀</i><div><b>몇 번 열렸는지 보여요</b><span>만든 분께만 「열어 본 횟수」가 보여요.</span></div></li>
+        </ul>
+      </div>
+      <div class="mark">사랑흐름 · LOVE FLOW</div>
+    </div></section>
 
-  <footer class="acts">
-    <div class="ico"><button type="button" id="share"><i>📤</i>공유하기</button></div>
-    <a class="big a" href="/poster/make.html"><b>디지털 전단지 만들기 ›</b><span>제목만 꼭 적으면 나머지는 비워도 돼요</span></a>
-    <a class="big s" href="/card/poster-sample.html"><b>견본 전단지 보기 ›</b><span>음악회 · 가게 잔치 · 배움 교실</span></a>
-  </footer>
-</article>
+    <!-- ④ 누구에게 · 만들기 -->
+    <section class="sheet"><div class="card">
+      <span class="no">4 / 4</span>
+      <div class="pane">
+        <h2>알릴 일이 있는 곳이면<br>어디든</h2>
+        <div class="who"><span>사업자</span><span>단체</span><span>공공기관</span><span>교육기관</span><span>복지기관</span><span>개인</span></div>
+        <div class="qrbox"><span id="qr"></span><p><b>QR을 스캔하면</b>이 전단지가 열려요</p></div>
+        <div class="end">
+          <button type="button" class="share" id="share">📤 공유하기</button>
+          <a class="big a" href="/poster/make.html">디지털 전단지 만들기 ›</a>
+          <a class="big s" href="/card/poster-sample.html">견본 전단지 보기 ›</a>
+        </div>
+      </div>
+      <div class="mark">사랑흐름 · LOVE FLOW</div>
+    </div></section>
+
+  </div>
+  <div class="nav">
+    <button type="button" id="prev">‹ 이전</button>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <button type="button" class="next" id="next">다음 ›</button>
+  </div>
 </div>
 <script src="/my/qrcode.js"></script>
 <script>
 (function(){
-  var U='https://www.loveflow.ai.kr/poster/loveflow.html';
+  var U='https://www.loveflow.ai.kr/poster/loveflow.html', D=document.getElementById('deck'), N=4;
   try{var q=qrcode(0,'M');q.addData(U);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true});}catch(e){}
+  function at(){return Math.round(D.scrollLeft/D.clientWidth);}
+  function go(i){i=Math.max(0,Math.min(N-1,i));D.scrollTo({left:i*D.clientWidth,behavior:'smooth'});}
+  function paint(){var i=at(),ds=document.querySelectorAll('#dots i');for(var k=0;k<ds.length;k++){ds[k].className=k===i?'on':'';}
+    document.getElementById('prev').disabled=i===0;var n=document.getElementById('next');n.disabled=i===N-1;}
+  D.addEventListener('scroll',function(){clearTimeout(D._t);D._t=setTimeout(paint,80);});
+  document.getElementById('prev').onclick=function(){go(at()-1);};
+  document.getElementById('next').onclick=function(){go(at()+1);};
+  var m=(location.search.match(/[?&]p=([1-4])/)||[])[1]; if(m){setTimeout(function(){D.scrollLeft=(m-1)*D.clientWidth;paint();},0);}
+  paint();
   document.getElementById('share').onclick=function(){
-    var d={title:'사랑흐름 디지털 전단지',text:'나눠 준 뒤에도 고칠 수 있는 전단지',url:U};
+    var d={title:'사랑흐름 디지털 전단지',text:'나눠 준 뒤에도 수정할 수 있는 전단지',url:U};
     if(navigator.share){navigator.share(d).catch(function(){});return;}
-    try{navigator.clipboard.writeText(U);alert('전단지 주소를 복사했어요');}catch(e){prompt('전단지 주소',U);}
+    try{navigator.clipboard.writeText(U);this.textContent='링크를 복사했어요';}catch(e){}
   };
 })();
 </script>
