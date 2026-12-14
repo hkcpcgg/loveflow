@@ -1,5 +1,7 @@
-/* /poster/art.js · v2.1 · 261214 · [총괄-1214-03 ⑩] 시작 · 끝 날짜가 같으면 하루로(「12.20~12.20 · 일 ~ 일」 → 「12.20 · 일요일」). [무손] 그 밖 v2 전부.
-   (이전) /poster/art.js · v2 · 261213 · [상품 공사 · 총괄-1213-12 ② 고객 결과물] QR 칸 이름이 비면 「사랑흐름 디지털 전단지」 대신 전단지 제목 · 맨 아래 사랑흐름 표시(.pmark)는 보는 화면이 감춤 · [무손] 그 밖 v1 전부
+/* /poster/art.js · v2.3 · 261214 · [대표 17:00 · 총괄-1214-36 「한 화면 안에 끝 · 나머지는 이름 한 줄로 접고 하나씩 펼침(lf/fold.js)」] 갈래 내용 · 장소 등 · QR 을 접힌 줄로(data-fold) · 처음 화면 = 그림 · 제목 · 날짜. [무손] 그 밖 v2.2 전부.
+   (이전) /poster/art.js · v2.2 · 261214 · [대표 16:58] 갈래 내용 줄 앞에 그림 문자(📱 · 📞 …)가 있으면 그 줄의 아이콘으로 · 없으면 ✓. [무손] 그 밖 v2.1 전부.
+   (이전) /poster/art.js · v2.1 · 261214 · [총괄-1214-03 ⑩] 시작 · 끝 날짜가 같으면 하루로(「12.20~12.20 · 일 ~ 일」 → 「12.20 · 일요일」). [무손] 그 밖 v2 전부.
+   (이전) /poster/art.js · v2 · 261213 · [상품 공사 · 총괄-1213-12 ② 고객 결과물] QR 칸 이름이 비면 「사랑흐름 모바일 전단지」 대신 전단지 제목 · 맨 아래 사랑흐름 표시(.pmark)는 보는 화면이 감춤 · [무손] 그 밖 v1 전부
    (이전) /poster/art.js · v1 · 261124 — 디지털 포스터 갈래 여덟(이름 · 갈래 칸 이름 · 바탕 색 · 준비 그림)
    갈래 이름 · 칸 이름 = GPT 사전 조율 회신(261124) 2장 · 6장. 그림은 사랑흐름이 그린 SVG(사진 아님).
    쓰는 곳: /poster/index.html(보는 화면) · /poster/make.html(만드는 화면). */
@@ -114,14 +116,14 @@
   };
 
   var KINDS = [
-    { k: 'perform', t: '공연·발표', ic: '🎻', ex: '음악회 · 발표회 · 학교 공연', more: '공연 순서', ph: '한 줄에 하나씩 · 예: 주민 합창단' },
-    { k: 'shop', t: '사업장 행사·소식', ic: '🛍️', ex: '개업 · 기념일 · 할인 · 새 상품', more: '행사 혜택', ph: '한 줄에 하나씩 · 예: 시식 빵 나눔' },
-    { k: 'class', t: '강좌·교육', ic: '📚', ex: '강좌 · 교실 · 특강 · 체험 수업', more: '교육 내용', ph: '한 줄에 하나씩 · 예: 사진 보내기' },
-    { k: 'meet', t: '모임·초대', ic: '☕', ex: '동창회 · 종친회 · 향우회 · 주민 모임', more: '준비 사항', ph: '한 줄에 하나씩 · 예: 회비 2만 원' },
-    { k: 'market', t: '장터·판매', ic: '🧺', ex: '바자회 · 플리마켓 · 농산물 판매', more: '판매 품목', ph: '한 줄에 하나씩 · 예: 햅쌀 · 김장 배추' },
-    { k: 'exhibit', t: '전시·체험', ic: '🖼️', ex: '작품 전시 · 체험 행사', more: '전시 · 체험 내용', ph: '한 줄에 하나씩 · 예: 회원 사진 40점' },
-    { k: 'recruit', t: '참여자 모집', ic: '🙋', ex: '회원 · 봉사자 · 수강생 모집', more: '모집 내용', ph: '한 줄에 하나씩 · 예: 모집 인원 20명' },
-    { k: 'notice', t: '소식·안내', ic: '📢', ex: '이용 안내 · 운영 변경 · 설명회', more: '안내 내용', ph: '한 줄에 하나씩 · 예: 12월부터 토요일 휴관' }
+    { k: 'perform', t: '공연·발표', ic: '🎻', ex: '음악회 · 발표회 · 학교 공연', more: '공연 순서', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 🎤 주민 합창단' },
+    { k: 'shop', t: '사업장 행사·소식', ic: '🛍️', ex: '개업 · 기념일 · 할인 · 새 상품', more: '행사 혜택', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 🍞 시식 빵 나눔' },
+    { k: 'class', t: '강좌·교육', ic: '📚', ex: '강좌 · 교실 · 특강 · 체험 수업', more: '교육 내용', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 📷 사진 보내기' },
+    { k: 'meet', t: '모임·초대', ic: '☕', ex: '동창회 · 종친회 · 향우회 · 주민 모임', more: '준비 사항', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 💰 회비 2만 원' },
+    { k: 'market', t: '장터·판매', ic: '🧺', ex: '바자회 · 플리마켓 · 농산물 판매', more: '판매 품목', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 🌾 햅쌀 · 김장 배추' },
+    { k: 'exhibit', t: '전시·체험', ic: '🖼️', ex: '작품 전시 · 체험 행사', more: '전시 · 체험 내용', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 🖼️ 회원 사진 40점' },
+    { k: 'recruit', t: '참여자 모집', ic: '🙋', ex: '회원 · 봉사자 · 수강생 모집', more: '모집 내용', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 🙋 모집 인원 20명' },
+    { k: 'notice', t: '소식·안내', ic: '📢', ex: '이용 안내 · 운영 변경 · 설명회', more: '안내 내용', ph: '한 줄에 하나씩 · 줄 앞 그림 문자는 아이콘이 돼요 · 예: 📅 12월부터 토요일 휴관' }
   ];
 
   w.LFPoster = {
@@ -154,11 +156,13 @@
     if (p.art === 'my') { art = '<div class="pa pa-photo">' + (o.photo ? '<img src="' + e(o.photo) + '" alt="">' : '<div class="pa-wait">사진을 불러오고 있어요</div>') + '</div>'; }
     else if (/^pick-/.test(p.art || '')) { art = '<div class="pa">' + L.art(p.art.slice(5)) + '</div>'; }
     var rows = '';
-    function row(k, v) { if (v) { rows += '<div class="pr"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; } }
+    var rowK = [];
+    function row(k, v) { if (v) { rowK.push(k); rows += '<div class="pr"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; } }
     if (!p.date) { row('시간', e(p.time)); }   /* 날짜가 있으면 날짜 · 요일 · 시간은 위 큰 날짜 칸 한 곳에만 */
     row('장소', e(p.place) + (p.addr ? '<small>' + e(p.addr) + '</small>' : ''));
     row('참여 대상', e(p.who));
     row('신청 방법', e(p.apply));
+    var rowName = rowK.join(' · ');
     var more = (p.more || '').split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
     var big = '';
     if (p.date) {
@@ -174,12 +178,17 @@
       + '<h1 class="pt">' + e(p.title || '제목') + '</h1>'
       + (p.intro ? '<p class="ps">' + e(p.intro) + '</p>' : '')
       + big
-      + (more.length ? '<div class="pm"><div class="pm-t">' + e(K.more) + '</div>' + more.map(function (x) { return '<span>' + e(x) + '</span>'; }).join('') + '</div>' : '')
-      + (rows ? '<div class="pi">' + rows + '</div>' : '')
-      + '<div class="pq">' + (o.qr ? '<div class="qr">' + o.qr + '</div>' : '')
+      + (more.length ? '<div class="pm" data-fold="' + e(K.more) + '" data-fold-sub="' + more.length + '가지"><div class="pm-t">' + e(K.more) + '</div>' + more.map(function (x) { var ic = L.lineIc(x); return '<span' + (ic.i ? ' class="ic"><i>' + ic.i + '</i>' : '>') + e(ic.t) + '</span>'; }).join('') + '</div>' : '')
+      + (rows ? '<div class="pi" data-fold="' + e(rowName) + '">' + rows + '</div>' : '')
+      + '<div class="pq" data-fold="QR 코드" data-fold-sub="현수막 · 종이 전단에 넣는 QR">' + (o.qr ? '<div class="qr">' + o.qr + '</div>' : '')
       + '<div class="qt"><b>' + e(p.host || p.title || '') + '</b><span>' + (o.qr ? 'QR을 스캔하면 이 전단지가 열려요' : '만들기를 마치면 이 자리에 QR이 들어가요') + '</span></div></div>'
-      + '<div class="pmark"><img src="/logo-96.png" alt="">사랑흐름 디지털 전단지' + (o.sample ? ' · 미리보기' : '') + '</div>'
+      + '<div class="pmark"><img src="/logo-96.png" alt="">사랑흐름 모바일 전단지' + (o.sample ? ' · 미리보기' : '') + '</div>'
       + '</div></section>';
+  };
+  /* v2.2 줄 앞 그림 문자(이모지)를 그 줄 아이콘으로(대표 16:58 「아이콘을 하나씩 · 직관적으로」) · 없으면 ✓ */
+  w.LFPoster.lineIc = function (x) {
+    try { var m = new RegExp('^((?:\\p{Extended_Pictographic}|\\p{Regional_Indicator})[\\uFE0F\\u200D\\p{Extended_Pictographic}]*)\\s*(.+)$', 'u').exec(x); if (m) { return { i: m[1], t: m[2] }; } } catch (err) { }
+    return { i: '', t: x };
   };
   w.LFPoster.qr = function (url, cell) {
     try { var q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: cell || 3, margin: 0, scalable: true }); } catch (err) { return ''; }
