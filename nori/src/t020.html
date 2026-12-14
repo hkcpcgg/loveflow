@@ -254,12 +254,13 @@ window.PUT=(function(){
   var W=300, H=400, HUD=50, cv=$('pB'), ctx=cv.getContext('2d'), R=5.5, CR=11, GX0=22, GY0=22, GX1=278, GY1=378;
   var COL=['#2457D6','#E1262D'];
   var HOLES=[
-    {s:[150,350], c:[150,74], sl:[.006,0], bl:[]},
-    {s:[80,352], c:[222,80], sl:[0,0], bl:[[104,196,92,20]]},
-    {s:[150,355], c:[150,92], sl:[-.007,.002], bl:[[48,236,92,18],[160,164,92,18]]}
+    /* v3.36 · 261214 대표 19:00 「기울기(라이)가 반영이 안 돼 · 휘어 가야 들어가게 · 난이도 30% 올려」 → 세 홀 모두 기울기 · 세기를 두 배 가까이 · 곧게 치면 구멍을 비켜 감(1번 홀 곧게 치면 약 45 비켜 감 · 구멍 지름 22) */
+    {s:[150,350], c:[150,74], sl:[.012,0], bl:[]},
+    {s:[80,352], c:[222,80], sl:[-.011,.002], bl:[[104,196,92,20]]},
+    {s:[150,355], c:[150,92], sl:[-.013,.003], bl:[[48,236,92,18],[160,164,92,18]]}
   ];
   var mode=function(){ return $('pM').value; }, say=$('pS');
-  var hole, who, score, balls, running, drag, aim, over, extra, raf=0, idle=0, wallT=0, lastP=0, cad={t:'',until:0};
+  var hole, who, score, balls, running, drag, aim, over, extra, raf=0, idle=0, wallT=0, lastP=0, cad={t:'',until:0}, trail=[], bearT=0;
   function caddie(s,ms){ cad.t=s; cad.until=performance.now()+(ms||2600); if(!running){ draw(); } }
   function reset(){
     cancelAnimationFrame(raf); hole=0; score=[[],[]]; over=false; extra=false; running=false; drag=null; aim=null;
@@ -268,7 +269,7 @@ window.PUT=(function(){
   }
   function H_(){ return HOLES[hole%HOLES.length]; }
   function start(){
-    var h=H_(); lastP=0; who=0; score[0][hole]=0; score[1][hole]=0;
+    var h=H_(); lastP=0; trail=[]; who=0; score[0][hole]=0; score[1][hole]=0;
     balls=[{x:h.s[0]-12,y:h.s[1],vx:0,vy:0,sink:0,in:false},{x:h.s[0]+12,y:h.s[1],vx:0,vy:0,sink:0,in:false}];
     card(); turn();
   }
@@ -276,7 +277,7 @@ window.PUT=(function(){
   function turn(){
     var nm=names(mode()), h=H_(), tip=(h.sl[0]||h.sl[1])?' · 그린 위 흐르는 꺾쇠(›)와 「기울기 방향」 화살표 쪽이 내리막이라 공이 그쪽으로 휘어요':'';
     say.innerHTML='<b>'+(extra?'연장 홀':(hole+1)+'번 홀')+'</b> · <b style="color:'+COL[who]+'">'+esc(nm[who]==='나'?'내':nm[who])+'</b> 차례'+(cpuTurn()?' · 곧 쳐요':' · <b>공을 누른 채 뒤로 당겼다(백스윙) 놓으면</b> 쳐요'+tip);
-    if(!cpuTurn()&&!balls[who].in){ var sx=h.sl[0], dirW= Math.abs(sx)>.001 ? (sx>0?'오른쪽으로 휘어요':'왼쪽으로 휘어요') : ''; caddie(dirW? '이 그린은 '+dirW : (h.bl.length?'턱을 피해서 치세요':'곧게 밀어 보세요'),2800); }
+    if(!cpuTurn()&&!balls[who].in){ var sx=h.sl[0], dirW= Math.abs(sx)>.001 ? (sx>0?'오른쪽으로 휘어요 · 왼쪽을 보고':'왼쪽으로 휘어요 · 오른쪽을 보고') : ''; caddie(dirW? '이 그린은 '+dirW : (h.bl.length?'턱을 피해서 치세요':'곧게 밀어 보세요'),2800); }
     vs(); draw();
     if(cpuTurn()){ setTimeout(cpu,900); }
   }
@@ -333,6 +334,10 @@ window.PUT=(function(){
       ctx.fillStyle='#fff'; ctx.beginPath(); if(ctx.roundRect){ ctx.roundRect(bx2,by2,tw,26,12); } else { ctx.rect(bx2,by2,tw,26); } ctx.fill();
       ctx.beginPath(); ctx.moveTo(bx2+tw-14,by2+26); ctx.lineTo(cxx-4,cyy-18); ctx.lineTo(bx2+tw-28,by2+26); ctx.fill();
       ctx.fillStyle='#16181D'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(cad.t,bx2+tw/2,by2+13); ctx.textBaseline='alphabetic'; }
+    /* v3.36 공이 지나간 길 — 휘어 가는 것이 눈에 보이게 */
+    if(trail.length>1){ ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle=COL[who]; ctx.globalAlpha=.55; ctx.lineWidth=1.6; ctx.beginPath(); trail.forEach(function(q,i){ if(i){ ctx.lineTo(q[0],q[1]); } else { ctx.moveTo(q[0],q[1]); } }); ctx.stroke(); ctx.restore(); }
+    /* v3.36 마당 식구(대표 19:00 「새 · 고라니 · 곰」): 그린 밖 흙 둘레 — 공 · 누르는 곳은 가리지 않음 */
+    animals();
     /* 공 둘 — 테두리 색으로 구분(나 파랑 · 상대 빨강), 차례인 공은 둥근 고리 */
     var nm=names(mode());
     for(var p=0;p<2;p++){ var o=balls[p]; if(o.in&&o.sink>=1) continue; var r=R*(1-o.sink*.5);
@@ -342,6 +347,23 @@ window.PUT=(function(){
       ctx.globalAlpha=1-o.sink*.7; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(o.x,o.y,r,0,6.2832); ctx.fill();
       ctx.strokeStyle=COL[p]; ctx.lineWidth=2.2; ctx.beginPath(); ctx.arc(o.x,o.y,r-1,0,6.2832); ctx.stroke(); ctx.globalAlpha=1; }
     cancelAnimationFrame(idle); idle=0; if(!running&&!over&&(!balls[who].in||performance.now()<cad.until)&&document.getElementById('pP').classList.contains('on')){ idle=requestAnimationFrame(draw); }
+  }
+  function animals(){ var t=performance.now()/1000, i, k;
+    /* 참새 셋: 위 흙 둘레를 가로질러 날아다님 */
+    for(i=0;i<3;i++){ var bx=((t*(16+i*5)+i*110)%(W+40))-20, by=9+i*4+Math.sin(t*2+i)*2.5, wv=Math.sin(t*20+i)*2.4;
+      ctx.fillStyle='#6E5338'; ctx.beginPath(); ctx.ellipse(bx,by,5,3.2,0,0,6.3); ctx.fill(); ctx.strokeStyle='#5E4632'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(bx-7,by-wv*1.6); ctx.lineTo(bx,by-.8); ctx.lineTo(bx+7,by-wv*1.6); ctx.stroke(); ctx.fillStyle='#F2A93B'; ctx.fillRect(bx+4.6,by-.9,3,1.8); }
+    /* 고라니: 왼쪽 아래 흙 둘레에 서서 바라봄 · 가끔 귀를 쫑긋 */
+    var gx=10, gy=H-60, ear=Math.sin(t*1.3)>.9?-2:0; ctx.fillStyle='#A0743F';
+    ctx.beginPath(); ctx.ellipse(gx,gy,6,3.6,0,0,6.3); ctx.fill(); ctx.fillRect(gx-5,gy+2,1.6,7); ctx.fillRect(gx-2,gy+2,1.6,7); ctx.fillRect(gx+2,gy+2,1.6,7); ctx.fillRect(gx+4.4,gy+2,1.6,7);
+    ctx.save(); ctx.translate(gx+5,gy-2); ctx.rotate(-.5); ctx.fillRect(-1.5,-7,3.4,8); ctx.restore(); ctx.beginPath(); ctx.ellipse(gx+9,gy-8,3.2,2.2,.3,0,6.3); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(gx+7.4,gy-11+ear,1,2.4,-.4,0,6.3); ctx.ellipse(gx+10,gy-11+ear,1,2.4,.4,0,6.3); ctx.fill(); ctx.fillStyle='#1E1A16'; ctx.beginPath(); ctx.arc(gx+11.6,gy-7.6,.8,0,6.3); ctx.fill();
+    ctx.fillStyle='#16181D'; ctx.font='700 7px "Noto Sans KR",sans-serif'; ctx.textAlign='center'; ctx.fillText('고라니',gx+3,gy+15);
+    /* 곰: 가끔(약 25초마다) 오른쪽 위 숲에서 어슬렁 나와 흙 둘레를 따라 걷다 들어감 · 놀라면 캐디 언니가 한마디 */
+    if(!bearT){ bearT=t+8; } var bp=(t-bearT); if(bp>14){ bearT=t+11+Math.random()*10; } else if(bp>0){ var u=bp/14, bx2=W+20-u*(W+60), by2=H-8+Math.sin(bp*6)*.6, st=Math.sin(bp*6)*1.6;
+      if(u>.05&&u<.07&&cad.t.indexOf('곰')<0){ caddie('어머, 곰이에요! 천천히 쳐요~',2200); }
+      ctx.fillStyle='#3B2A1E'; ctx.beginPath(); ctx.ellipse(bx2,by2-8,11,7,0,0,6.3); ctx.fill(); ctx.beginPath(); ctx.arc(bx2-11,by2-11,5.4,0,6.3); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx2-13.5,by2-16,2,0,6.3); ctx.arc(bx2-8.5,by2-16.2,2,0,6.3); ctx.fill(); ctx.fillRect(bx2-8+st,by2-3,3.2,6); ctx.fillRect(bx2-1-st,by2-3,3.2,6); ctx.fillRect(bx2+4+st,by2-3,3.2,6); ctx.fillRect(bx2+8-st,by2-3,3.2,6);
+      ctx.fillStyle='#C9A27A'; ctx.beginPath(); ctx.ellipse(bx2-14.6,by2-10,2.4,1.8,0,0,6.3); ctx.fill(); ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(bx2-16.4,by2-10.4,.9,0,6.3); ctx.arc(bx2-12.4,by2-12.6,.7,0,6.3); ctx.fill(); }
   }
   function blocks(b){
     H_().bl.forEach(function(k){
@@ -355,7 +377,7 @@ window.PUT=(function(){
     if(b.sink>0){ b.sink+=.08; b.x+=(h.c[0]-b.x)*.3; b.y+=(h.c[1]-b.y)*.3; draw(); if(b.sink<1){ raf=requestAnimationFrame(step); } else { running=false; b.in=true; holed(); } return; }
     for(var s=0;s<3;s++){
       var sp=Math.hypot(b.vx,b.vy);
-      if(sp>.3){ b.vx+=h.sl[0]/3; b.vy+=h.sl[1]/3; }
+      if(sp>.15){ b.vx+=h.sl[0]/3; b.vy+=h.sl[1]/3; }   /* v3.36 느려질 때까지 기울기를 받음 — 끝에서 크게 휨(실제 퍼팅처럼) */
       b.x+=b.vx/3; b.y+=b.vy/3;
       if(b.x<GX0+R){ b.x=GX0+R; if(b.vx<0){ hitWall(-b.vx); b.vx*=-.65; } }
       if(b.x>GX1-R){ b.x=GX1-R; if(b.vx>0){ hitWall(b.vx); b.vx*=-.65; } }
@@ -366,14 +388,15 @@ window.PUT=(function(){
       if(d<CR-1){ if(sp<5.6){ b.sink=.01; SND.ding(); setTimeout(function(){ SND.ding(.45); },140); break; } else if(d<CR*.55){ /* 너무 세게 친 공: 구멍 턱에 걸려 튐 — 무작위 아님 · 공이 구멍 가운데에서 비낀 쪽으로 꺾임(049 원칙 3) */ var off=((h.c[0]-b.x)*b.vy-(h.c[1]-b.y)*b.vx)/(sp*CR), a=Math.max(-.3,Math.min(.3,-off*.6))||.12, c=Math.cos(a), si=Math.sin(a), vx=b.vx; b.vx=vx*c-b.vy*si; b.vy=vx*si+b.vy*c; b.vx*=.75; b.vy*=.75; SND.clack(.4); } }
     }
     var sp2=Math.hypot(b.vx,b.vy); if(sp2>0){ var k2=Math.max(0,sp2-.028)*.993/sp2; b.vx*=k2; b.vy*=k2; }
+    trail.push([b.x,b.y]); if(trail.length>400){ trail.shift(); }
     if(Math.hypot(b.vx,b.vy)<.07){ b.vx=0; b.vy=0; } else { moving=true; }
     draw();
     if(b.sink>0||moving){ raf=requestAnimationFrame(step); } else { running=false; rest(); }
   }
-  function shoot(vx,vy){ cancelAnimationFrame(raf); var b=balls[who]; lastP=Math.hypot(vx,vy)/9; SND.putt(lastP); b.vx=vx; b.vy=vy; running=true; aim=null; drag=null; score[who][hole]++; card(); vs(); raf=requestAnimationFrame(step); }
+  function shoot(vx,vy){ cancelAnimationFrame(raf); var b=balls[who]; lastP=Math.hypot(vx,vy)/9; SND.putt(lastP); b.vx=vx; b.vy=vy; running=true; aim=null; drag=null; trail=[[b.x,b.y]]; score[who][hole]++; card(); vs(); raf=requestAnimationFrame(step); }
   function rest(){
     if(who===0||mode()==='two'){ var h=H_(), b=balls[who], dx=b.x-h.c[0], dy=b.y-h.c[1], d=Math.hypot(dx,dy);
-      caddie(d<24?'아깝다! 한 뼘이에요': (dy>0? '조금 짧아요' : '조금 길어요')+(Math.abs(dx)>18?(dx>0?' · 오른쪽으로 갔어요':' · 왼쪽으로 갔어요'):''),2400); }
+      var sx2=h.sl[0]; caddie(d<24?'아깝다! 한 뼘이에요': (Math.abs(dx)>18&&Math.abs(sx2)>.001&&(dx>0)===(sx2>0)? '많이 휘었어요 · 반대쪽('+(sx2>0?'왼쪽':'오른쪽')+')을 보고 쳐요' : (dy>0? '조금 짧아요' : '조금 길어요')+(Math.abs(dx)>18?(dx>0?' · 오른쪽으로 갔어요':' · 왼쪽으로 갔어요'):'')),2600); }
     if(score[who][hole]>=6){ score[who][hole]=7; balls[who].in=true; balls[who].sink=1; say.innerHTML='여섯 번 넘게 쳤어요 · <b>7타</b>로 적어요'; card(); }
     pass();
   }
@@ -388,7 +411,7 @@ window.PUT=(function(){
     setTimeout(function(){
       if(balls[0].in&&balls[1].in){ next(); return; }
       if(!balls[o].in){ who=o; }
-      lastP=0; turn();
+      lastP=0; trail=[]; turn();
     },900);
   }
   function next(){
@@ -409,14 +432,22 @@ window.PUT=(function(){
     $('pBig').innerHTML=h; say.innerHTML=esc(nm[0])+' '+t[0]+'타 · '+esc(nm[1])+' '+t[1]+'타';
     $('pD').classList.add('on'); $('pNew').style.display='none';
   }
+  function simShot(x,y,vx,vy){ var h=H_(), o={x:x,y:y,vx:vx,vy:vy}, best=1e9;
+    for(var f=0;f<900;f++){ for(var s=0;s<3;s++){ var sp=Math.hypot(o.vx,o.vy); if(sp>.15){ o.vx+=h.sl[0]/3; o.vy+=h.sl[1]/3; } o.x+=o.vx/3; o.y+=o.vy/3;
+        if(o.x<GX0+R){ o.x=GX0+R; if(o.vx<0){ o.vx*=-.65; } } if(o.x>GX1-R){ o.x=GX1-R; if(o.vx>0){ o.vx*=-.65; } } if(o.y<GY0+R){ o.y=GY0+R; if(o.vy<0){ o.vy*=-.65; } } if(o.y>GY1-R){ o.y=GY1-R; if(o.vy>0){ o.vy*=-.65; } }
+        h.bl.forEach(function(k){ var nx=Math.max(k[0],Math.min(o.x,k[0]+k[2])), ny=Math.max(k[1],Math.min(o.y,k[1]+k[3])), dx=o.x-nx, dy=o.y-ny, d=Math.hypot(dx,dy); if(d<R&&d>0){ var ux=dx/d, uy=dy/d, dot=o.vx*ux+o.vy*uy; o.x=nx+ux*R; o.y=ny+uy*R; if(dot<0){ o.vx-=1.7*dot*ux; o.vy-=1.7*dot*uy; } } });
+        var dd=Math.hypot(o.x-h.c[0],o.y-h.c[1]); if(dd<CR-1&&Math.hypot(o.vx,o.vy)<5.6){ return 0; } }
+      var sp2=Math.hypot(o.vx,o.vy); if(sp2>0){ var k2=Math.max(0,sp2-.028)*.993/sp2; o.vx*=k2; o.vy*=k2; } if(Math.hypot(o.vx,o.vy)<.07){ break; } }
+    return Math.hypot(o.x-h.c[0],o.y-h.c[1]); }
   function roll(v){ var d=0; while(v>.07){ d+=v; v=Math.max(0,v-.028)*.993; } return d; }
   function need(D){ var lo=.5, hi=9; for(var i=0;i<18;i++){ var m=(lo+hi)/2; if(roll(m)<D){ lo=m; } else { hi=m; } } return hi; }
   function cpu(){
     if(over||running||!cpuTurn()) return;
     var h=H_(), b=balls[1], L=LVN[mode()]||0, tx=h.c[0], ty=h.c[1];
-    var D=Math.hypot(tx-b.x,ty-b.y), v0=need(D+14), T=D/(v0*.55); tx-=h.sl[0]*.5*T*T*.6; ty-=h.sl[1]*.5*T*T*.6;
-    h.bl.forEach(function(k){ var cx=k[0]+k[2]/2, cy=k[1]+k[3]/2; if(Math.min(b.y,ty)<cy&&cy<Math.max(b.y,ty)){ var xAt=b.x+(tx-b.x)*(cy-b.y)/(ty-b.y); if(xAt>k[0]-8&&xAt<k[0]+k[2]+8){ tx=(cx<150? k[0]+k[2]+26 : k[0]-26); ty=cy; v0=need(Math.hypot(tx-b.x,ty-b.y)+40); } } });
-    var ang=Math.atan2(ty-b.y,tx-b.x)+bossV([10,6,2.5],L)*(Math.random()*2-1)*Math.PI/180;
+    /* v3.36 같은 물리로 미리 굴려 보고 가장 가까이 가는 방향 · 힘을 고름(기울기 · 턱 · 벽 다 셈) — 손님과 같은 규칙 · 그 뒤 손 떨림(049 원칙) */
+    var D=Math.hypot(tx-b.x,ty-b.y), base=Math.atan2(ty-b.y,tx-b.x), best=null;
+    for(var ai=-32;ai<=32;ai++){ for(var vi=0;vi<6;vi++){ var a0=base+ai*.02, v1=Math.min(9,need(D+4+vi*12)), r=simShot(b.x,b.y,Math.cos(a0)*v1,Math.sin(a0)*v1); if(!best||r<best.r){ best={r:r,a:a0,v:v1}; } } }
+    var v0=best.v, ang=best.a+bossV([10,6,2.5],L)*(Math.random()*2-1)*Math.PI/180;
     v0*=1+bossV([.22,.13,.06],L)*(Math.random()*2-1);
     var L=Math.min(110,v0/9*110); aim={px:b.x-Math.cos(ang)*L,py:b.y-Math.sin(ang)*L}; say.innerHTML='<b style="color:'+COL[1]+'">'+esc(names(mode())[1])+'</b> 겨누는 중…';
     setTimeout(function(){ shoot(Math.cos(ang)*v0,Math.sin(ang)*v0); },700);
