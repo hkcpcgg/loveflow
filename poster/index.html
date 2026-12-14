@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/poster/poster.css?v=2">
+<link rel="stylesheet" href="/poster/poster.css?v=3">
 <style>
 .acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .mine{margin-bottom:14px;background:var(--card);border:1px solid #D9E2EC;border-radius:14px;padding:12px 14px}
@@ -65,7 +65,7 @@
 <div id="lfFoot"></div>
 
 <script src="/my/qrcode.js?v=1"></script>
-<script src="/poster/art.js?v=2.1"></script>
+<script src="/poster/art.js?v=2.2"></script>
 <script>
 var L=window.LFPoster, e=L.esc;
 function $(i){return document.getElementById(i);}
@@ -154,7 +154,7 @@ function qrDown(){
 (function start(){
   if(!/^[a-z0-9]{6,20}$/.test(PID)){ state('none'); return; }
   if(PID==='loveflow'){   /* v3.3 사랑흐름 소개 전단지 — 손님이 만드는 것과 같은 칸 · 같은 보는 화면(대표 15:46 「실제 구현되는 것을 보여 줘야」) · 글은 poster/loveflow.json */
-    fetch('/poster/loveflow.json?v=1').then(function(r){return r.json();}).then(function(d){ DATA=d; PHOTO=d.photo||''; $('load').style.display='none'; $('view').style.display='block'; paint(); }).catch(function(){ state('err'); });
+    fetch('/poster/loveflow.json?v=2').then(function(r){return r.json();}).then(function(d){ DATA=d; PHOTO=d.photo||''; $('load').style.display='none'; $('view').style.display='block'; paint(); }).catch(function(){ state('err'); });
     return;
   }
   var k=myKey(PID), u=L.API+'?a=pget&p='+encodeURIComponent(PID)+(k?'&k='+encodeURIComponent(k):'')+(PV?'&pv=1':'');
