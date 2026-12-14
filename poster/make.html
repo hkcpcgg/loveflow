@@ -89,6 +89,7 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 .rw b{font-size:14px;color:var(--ink)}.rw input{width:100%;min-width:0;border:0;background:transparent;font:15px 'Noto Sans KR',sans-serif;color:var(--ink);padding:12px 0}.rw input:focus{outline:none;border-bottom:1.5px solid var(--navy)}
 .ri{display:flex;align-items:center;justify-content:center;font-size:17px}.ri svg{width:22px;height:22px;fill:none;stroke:#6B7684;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ri.bk svg{stroke:#C9A96E}
 .dockp{display:grid;border:1px solid #E6DCCB;border-radius:12px;background:#fff;margin-top:10px;padding:4px}.dockp span{display:flex;align-items:center;justify-content:center;min-height:44px}.dockp svg{width:24px;height:24px;fill:none;stroke:#6B7684;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:#6B7684}.dockp .bk svg{stroke:#C9A96E;color:#C9A96E}
+.madd{margin-top:12px;background:#fff;border:1px solid #EDE5D8;border-radius:14px;padding:12px 14px}.madd summary{font-weight:800;color:var(--navy);cursor:pointer;list-style:none}.madd .mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.madd .mlist button{min-height:44px;border:1.5px solid #D9DEE5;border-radius:10px;background:#fff;font:600 14px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer}
 </style>
 </head>
 <body data-lf-fab="off">
@@ -183,6 +184,10 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
       <h2 class="st">미리 보기</h2>
       <div id="prev"></div>
       <div class="dockp" id="prevDock"></div>
+      <details class="madd" id="moreAdd"><summary>더 넣기 ›</summary><div class="mlist">
+        <button type="button" onclick="show('art')">그림 · 내 사진</button><button type="button" onclick="show('intro')">한 줄 소개</button>
+        <button type="button" onclick="show('where')">장소</button><button type="button" onclick="show('more')" id="moreAddK">갈래 내용</button>
+        <button type="button" onclick="show('who')">참여 대상</button><button type="button" onclick="show('apply')">신청 방법</button></div></details>
       <p class="willshow" style="margin-top:8px;font-size:12.5px">미리 보고 수정할 곳이 있으면 ‹ 앞 화면</p>
     </section>
 
@@ -306,11 +311,13 @@ function dockHtml(p){   /* 보는 화면 아래 단추 줄과 같은 차례: 전
 }
 
 /* ── 단계 이동 ── */
-var SCR=['kind','art','biz','ok','title','intro','when','where','more','who','apply','prev'];
+var SCR=['kind','biz','ok','title','when','prev'];   /* v5 대표 22:22 시안 OK · 총괄-1214-65 — 기본 길 여섯 · 나머지는 미리 보기 「더 넣기」 */
+var XTRA=['art','intro','where','more','who','apply'];
+var DEMO={perform:'송년 음악회',shop:'개업 1주년 할인 행사','class':'휴대폰 사진 강좌',meet:'동창회 안내',market:'농산물 직거래 장터',exhibit:'회원 사진 전시',recruit:'봉사자 모집',notice:'토요일 운영 시간 변경 안내'};   /* 견본 제목(poster/ex 견본과 같은 말) */
 var NAME={kind:'갈래',art:'그림',biz:'기본 정보',ok:'기본 정보 확인',title:'제목',intro:'한 줄 소개',when:'날짜',where:'장소',more:'',who:'참여 대상',apply:'신청 방법',prev:'미리 보기'};
 function show(n){
-  if(SCR.indexOf(n)<0){ n='kind'; }
-  S.step=n; var i=SCR.indexOf(n);
+  if(SCR.indexOf(n)<0&&XTRA.indexOf(n)<0){ n='kind'; }
+  S.step=n; var i=SCR.indexOf(n); if(i<0){ i=SCR.length-1; }
   var ld=document.getElementById('lead'); if(ld){ ld.style.display=n==='kind'?'':'none'; }
   [].forEach.call(document.querySelectorAll('#wiz section'),function(x){ x.hidden=(x.getAttribute('data-s')!==n); });
   var nm=n==='more'?L.kind(S.kind).more:NAME[n];
@@ -318,13 +325,17 @@ function show(n){
   $('pbar').style.width=Math.round((i+1)/SCR.length*100)+'%';
   $('nav2').style.display=n==='kind'?'none':'flex';
   $('nextBtn').textContent=n==='prev'?(EDIT?'저장':'모바일 홍보 페이지 만들기'):'다음';
+  $('moreAdd').style.display=n==='prev'?'':'none';
   $('nextBtn').disabled=(n==='prev'&&!SRV);
+  if(n==='title'&&!$('f-title').value.trim()&&DEMO[S.kind]){ $('f-title').value=DEMO[S.kind]; readFields(); }   /* 견본 제목 기본 · 바꿀 것만 수정 */
+  if(n==='when'&&!$('f-date').value){ var d7=new Date(Date.now()+7*86400000); $('f-date').value=d7.getFullYear()+'-'+('0'+(d7.getMonth()+1)).slice(-2)+'-'+('0'+d7.getDate()).slice(-2); readFields(); }   /* 일주일 뒤 기본 */
+  if(XTRA.indexOf(n)>=0){ $('nextBtn').textContent='미리 보기로'; }
   if(n==='kind'){ drawKinds(); }
   if(n==='art'){ drawArts(); }
   if(n==='biz'){ bizMount(); }
   if(n==='more'){ $('moreQ').textContent=L.kind(S.kind).more; $('f-more').placeholder=L.kind(S.kind).ph; }
   if(n==='where'){ $('whereHint').textContent=$('f-addr').value.trim()?'주소 「'+$('f-addr').value.trim()+'」로 내비가 열려요.':'주소는 앞 화면의 내비 줄에 넣어요.'; }
-  if(n==='prev'){ readFields(); var p=poster(); $('prev').innerHTML=L.render(p,{photo:S.photo,sample:true}); if(window.LFFold){ LFFold.run(); } var d=dockHtml(p); $('prevDock').innerHTML=d.join(''); $('prevDock').style.gridTemplateColumns='repeat('+Math.max(1,d.length)+',1fr)'; $('prevDock').style.display=d.length?'grid':'none'; }
+  if(n==='prev'){ try{ $('moreAddK').textContent=L.kind(S.kind).more; }catch(xk){} readFields(); var p=poster(); $('prev').innerHTML=L.render(p,{photo:S.photo,sample:true}); if(window.LFFold){ LFFold.run(); } var d=dockHtml(p); $('prevDock').innerHTML=d.join(''); $('prevDock').style.gridTemplateColumns='repeat('+Math.max(1,d.length)+',1fr)'; $('prevDock').style.display=d.length?'grid':'none'; }
   var fi=document.querySelector('#wiz section[data-s="'+n+'"] input[type=text],#wiz section[data-s="'+n+'"] textarea'); if(fi&&n!=='ok'&&!('ontouchstart' in window)){ try{ fi.focus(); }catch(x){} }
   window.scrollTo(0,0);
 }
@@ -338,7 +349,9 @@ function go(d){
     if(S.step==='when'&&S.p.date&&S.p.dateEnd&&S.p.dateEnd<S.p.date){ toast('끝 날짜가 날짜보다 앞서 있어요'); return; }
     if(S.step==='prev'){ submit(); return; }
   }
-  save(); show(SCR[Math.max(0,Math.min(SCR.length-1,i+d))]);
+  save();
+  if(XTRA.indexOf(S.step)>=0){ show('prev'); return; }   /* 더 넣기 화면은 다음 · 앞 모두 미리 보기로 */
+  show(SCR[Math.max(0,Math.min(SCR.length-1,i+d))]);
 }
 
 /* ── 이 휴대폰에 저절로 저장 ── */
