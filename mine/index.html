@@ -5,7 +5,7 @@
 <!-- v3.3 · 261212 19:55 · [총괄 · 대표 19:49 OK] 단추 말 = 회사 표준 「카카오 로그인」 · 「네이버 로그인」 · 「Google 계정으로 로그인」 · 차례 카카오 › 네이버 › 구글 · 아래 설명 줄 뺌 · 들어온 뒤 「○○님 · 로그인됨 · 로그아웃」 · 카카오 말풍선 심볼 -->
 <!-- v3.2 · 261212 18:55 · [총괄 · 우리-1212-16 · 17 · 대표 16:16 「입장 길 셋」] 구글로 들어가기 · 네이버로 들어가기(검수 전이라 ?nv=1 대표 시험에서만) · 들어온 길 표시 · 구글 · 네이버로 만든 것 0이면 한 줄 안내 · lf/kakao.js v2 -->
 <!-- (이전) v3 · 261212 14:15 · [총괄] 카카오 하나(lf/kakao.js) 실제로 붙임 · ①②⑤ recLfMine · ⑥ mineNori · ③④ 마음 카드 a=mine(계정 열쇠 있을 때) · ?back= 돌려보내기 -->
-<!-- (이전) v2 · 261212 · [총괄 · 대표 OK 12:35 카카오 로그인 하나 · 운영-1212-06] 카카오 상자(우리 이야기 lf/kakao.js 가 오면 「카카오로 들어가기」 · 동의 한 줄) · 이 휴대폰에서 만든 카드 · 전단지 수(로그인 없이) · 각 방 함수 SRC 칸(오는 대로 한 줄) → 「내 ○○」 목록 -->
+<!-- (이전) v2 · 261212 · [총괄 · 대표 OK 12:35 카카오 로그인 하나 · 운영-1212-06] 카카오 상자(우리 이야기 lf/kakao.js 가 오면 「카카오로 들어가기」 · 동의 한 줄) · 이 휴대폰에서 만든 카드 · 홍보 페이지 수(로그인 없이) · 각 방 함수 SRC 칸(오는 대로 한 줄) → 「내 ○○」 목록 -->
 <!-- (이전) ★ 현재 버전 ▶ mine/index.html · v1.0 · 261212 · [총괄 · 대표 08:10 「패키지든 낱개든 관리하는 자리 하나 · 어느 경로로든 · 이리 뛰고 저리 뛰지 않게」 · 08:42 OK] 「나의 사랑흐름」 — 일곱 상품 관리 입구를 같은 꼴로 한 화면에 · 이름 · 주소 · 열쇠는 상품 원장(lf/products.js mine · lock)에서만 · 관리 길이 없으면 막지 않고 카카오 상담 단추 · 1단계(열쇠는 아직 상품마다) → 2단계 카카오 로그인 하나는 설계 중 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -51,7 +51,7 @@ html.lfm-in .mode{display:flex}html.lfm-in h1,html.lfm-in .lead{display:none}
 <script>
 /* ★v4 · 261213 17:53 대표 OK — 「내 서비스」 관리 화면 = 홈과 같은 틀(탭 「사랑흐름 여행 | 비즈니스」 · 순서 · 이름 · 아이콘 · 강점 한 줄은 홈 그대로)
    · 위 「관리 화면 · ○○ 님 · ○○ 계정으로 본인 확인됨」 · 단추 세 칸 · 공유는 늘 오른쪽 끝 · 이용 중 / 이용 가능 / 아직 이용 권한 없음
-   · 자료 길은 v3 그대로(LFKakao.mine → 명함 · 모바일 홈 · 이야기방 · 놀이 mineNori · 카드 · 전단지 LFAcct) · 여행 상태와 🍇 최근에 한 일은 권한 원장이 열리면 */
+   · 자료 길은 v3 그대로(LFKakao.mine → 명함 · 모바일 홈 · 이야기방 · 놀이 mineNori · 카드 · 홍보 페이지 LFAcct) · 여행 상태와 🍇 최근에 한 일은 권한 원장이 열리면 */
 (function(){var K=window.LFKakao,A=window.LFAcct,kk=document.getElementById('KK'),el=document.getElementById('L'),md=document.getElementById('MD');
 var NORI='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTaPFaeUTVo7x0_VL-Qmohq-ED6VlFDb9p8/exec';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -61,7 +61,7 @@ function share(u,t){if(!u)return;try{if(navigator.share){navigator.share({title:
 var B=[
  {k:'card',ic:'📇',n:'디지털 명함',one:'한 번 건넨 명함이 오래 기억되도록',b:['보기','수정','공유'],free:1,make:'https://uriyagi.kr/card/my/'},
  {k:'home',ic:'🏠',n:'모바일 홈페이지',one:'내 사업을 스마트폰으로 전해 드려요',b:['보기','수정','공유'],more:'https://uriyagi.kr/home/'},
- {k:'poster',ic:'📰',n:'모바일 전단지',one:'우리 가게 반가운 소식을 링크 하나로',b:['보기','수정','공유'],free:1,make:'/poster/home.html'},
+ {k:'poster',ic:'📰',n:'모바일 홍보 페이지',one:'우리 가게 반가운 소식을 링크 하나로',b:['보기','수정','공유'],free:1,make:'/poster/home.html'},
  {k:'mcard',ic:'💌',n:'사랑흐름 마음 카드',one:'따뜻한 마음을 봉투에 담아 전해 드려요',b:['보기','만들기','공유'],free:1,make:'/card/home.html',mk:'/card/home.html'},
  {k:'room',ic:'📸',n:'우리 이야기방',one:'소중한 사진과 이야기를 함께 모아요',b:['보기','관리','공유'],free:1,make:'https://uriyagi.kr/room/about/'},
  {k:'nori',ic:'🎲',n:'그때 그 놀이',one:'우리 매장에서 손님과 함께 즐기는 옛 놀이',b:['관리','이벤트','공유'],free:1,make:'/nori/about/'},
@@ -110,8 +110,8 @@ K.mine(function(r){
  if(A&&A.get&&A.get())A.mine(function(d){if(!d||d.ok===false)return;
   function arr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(id){var o=v[id];return typeof o==='object'?Object.assign({id:id},o):{id:id}}):[])}
   put('mcard',arr(d.cards).map(function(c){return{t:(c.to?c.to+'께':'카드 '+(c.id||c.no||'')),u:c.url||c.view||'/card/mine.html',m:'/card/mine.html'}}));
-  put('poster',arr(d.posters).map(function(c){return{t:(c.title||'전단지'),u:c.url||c.view||'/poster/make.html#myBox',m:'/poster/make.html#myBox'}}))});
- /* 카드 · 전단지는 만든 휴대폰에 남은 것도 함께 */
+  put('poster',arr(d.posters).map(function(c){return{t:(c.title||'홍보 페이지'),u:c.url||c.view||'/poster/make.html#myBox',m:'/poster/make.html#myBox'}}))});
+ /* 카드 · 홍보 페이지는 만든 휴대폰에 남은 것도 함께 */
  [['mcard','lfCardKeys','/card/mine.html'],['poster','lfPosterKeys','/poster/make.html#myBox']].forEach(function(z){try{var o=JSON.parse(localStorage.getItem(z[1])||'{}')||{};var n=Object.keys(o).length;if(n&&!(ITEMS[z[0]]||[]).length)put(z[0],[{t:'이 휴대폰에서 만든 '+n+'개',u:z[2],m:z[2]}])}catch(e){}});
 });
 })();

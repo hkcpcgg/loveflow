@@ -1,6 +1,6 @@
 import sys,json
 sys.argv=['x'];exec(open('/tmp/audit/run.py').read().split('res=[]')[0])
-E=[('①명함',UR+'/card/my/'),('②모바일홈',UR+'/home/'),('③전단지',LF+'/poster/home.html'),('④카드',LF+'/card/home.html'),('⑤이야기방',UR+'/room/about/'),('⑥놀이',LF+'/nori/about/')]
+E=[('①명함',UR+'/card/my/'),('②모바일홈',UR+'/home/'),('③홍보 페이지',LF+'/poster/home.html'),('④카드',LF+'/card/home.html'),('⑤이야기방',UR+'/room/about/'),('⑥놀이',LF+'/nori/about/')]
 J="""()=>{const L=document.querySelector('.lfi');const t=s=>(s||'').replace(/\\s+/g,' ').trim();const cs=e=>e?getComputedStyle(e).backgroundColor:'';
 const go=[...L.querySelectorAll('a.go')];const h1=L.querySelector('h1');
 return {title:t(h1&&h1.innerText),head:t((document.querySelector('.lfx-title,.lfx-t,header h1,#lfxTitle')||{}).innerText),

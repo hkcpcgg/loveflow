@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════
    현재 버전 ▶ lf/acct.js · v1 · 261212 · [운영-1212-04 · 카카오 로그인 하나 안 v1.0 · 대표 OK 12:35 · 상품 공사] 「내 카카오에 잇기」 공통 부품
-   · LFAcct.box(자리, { what:'카드' | '전단지', back }) — 잇기 상자(동의 한 줄 · 「잇기」 · 「다음에」) · 이미 이었으면 「카카오에 이어져 있어요」
+   · LFAcct.box(자리, { what:'카드' | '홍보 페이지', back }) — 잇기 상자(동의 한 줄 · 「잇기」 · 「다음에」) · 이미 이었으면 「카카오에 이어져 있어요」
    · LFAcct.order(주문번호) — 결제 끝 화면에서 부름 · 로그인한 손님이면 주문번호 ↔ 회원번호(마음 카드 서버가 결제 서버에 「승인」을 물어본 뒤)
-   · LFAcct.get() — { ak, nick } 또는 null · LFAcct.mine(cb) — 내 카드 · 내 전단지 · 내 주문 · 내 자서전
+   · LFAcct.get() — { ak, nick } 또는 null · LFAcct.mine(cb) — 내 카드 · 내 홍보 페이지 · 내 주문 · 내 자서전
    · 로그인은 카카오 앱 「사랑흐름」(1483391 · 우리 이야기 · 자서전과 같은 앱) · 돌아오는 화면 /lf/kakao-link.html
    · 휴대폰에는 「계정 열쇠」(lfAcct · 회원번호 + 끝나는 날 + 서명)만 · 이름 · 전화 · 이메일은 받지 않음
    · 우리 이야기 lf/kakao.js 가 나오면 로그인 부분만 그것으로 바꿈(이 부품 이름 · 꼴은 그대로)
@@ -26,7 +26,7 @@
     var m = /\.(\d{9,11})\./.exec(a.ak); if (m && Number(m[1]) * 1000 < Date.now()) { ls(AK, null); return null; }
     return a;
   }
-  function items() {   /* 이 휴대폰의 카드 · 전단지 열쇠 */
+  function items() {   /* 이 휴대폰의 카드 · 홍보 페이지 열쇠 */
     var out = [], c = {}, p = {};
     try { c = JSON.parse(ls('lfCardKeys') || '{}') || {}; } catch (e) { c = {}; }
     try { p = JSON.parse(ls('lfPosterKeys') || '{}') || {}; } catch (e2) { p = {}; }
@@ -69,7 +69,7 @@
   function box(el, o) {
     if (typeof el === 'string') { el = document.getElementById(el); } if (!el) { return; }
     o = o || {}; css();
-    var what = o.what || '카드', way = o.way || (what === '전단지' ? '전단지 목록' : '카드 목록'), a = get();
+    var what = o.what || '카드', way = o.way || (what === '홍보 페이지' ? '홍보 페이지 목록' : '카드 목록'), a = get();
     if (ls('lfAcctLater') && !a && Date.now() - Number(ls('lfAcctLater')) < 7 * 86400000) { el.innerHTML = ''; return; }   /* 「다음에」 누르면 이레 동안 안 보임 */
     if (a) {
       el.innerHTML = '<div class="lfak"><b class="t">카카오에 이어져 있어요' + (a.nick ? ' · ' + esc(a.nick) + ' 님' : '') + '</b><p>이 휴대폰에서 만든 ' + esc(what) + '는 다른 휴대폰에서도 카카오로 볼 수 있어요.</p></div>';

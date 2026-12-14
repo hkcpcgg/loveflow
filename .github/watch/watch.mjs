@@ -24,7 +24,7 @@ const UA = 'Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML,
 const STAMP = /v[0-9][0-9.\-a-z]*\s*·\s*26[0-9]{4}/;
 const PRICE = /[0-9]{1,3}(?:,[0-9]{3})+\s?원|[0-9]+만\s?원/g;
 const NAMES = [
-  [/포스터/, '「포스터」 → 「디지털 전단지」(12월 2일 통일)'],
+  [/포스터/, '「포스터」 → 「모바일 홍보 페이지」(12월 14일 21:27 · 「전단지」도 안 씀)'],
   [/복요리맛집/, '「복요리맛집」 붙여 씀 → 「복요리 맛집」'],
   [/다복 식당/, '「다복 식당」 지은 이름'],
   [/프로방스 복요리/, '「프로방스 복요리」 마을 빠짐 → 「프로방스 마을 복요리 맛집 다복」'],
@@ -35,7 +35,7 @@ const WORDS = /(우리 가게|가게 이름|사장님|개인 사업자|법인 �
 const OURS = /^https:\/\/(www\.)?(loveflow\.ai\.kr|uriyagi\.kr)\//;
 
 const PAY = 'https://script.google.com/macros/s/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip_UurBfQ-53bxgq2T63dSre6YO9j4hxBZM1A/exec';
-const SELL = { card: '마음 카드', poster: '디지털 전단지', bcard: '유료 명함', bhome: '유료 명함 + 모바일 홈페이지', bshow: '유료 명함 + 모바일 홈페이지 + 쇼룸' };
+const SELL = { card: '마음 카드', poster: '모바일 홍보 페이지', bcard: '유료 명함', bhome: '유료 명함 + 모바일 홈페이지', bshow: '유료 명함 + 모바일 홈페이지 + 쇼룸' };
 const pages = CONF.pages.filter(p => SCOPE === 'all' || (p.repo === SCOPE));
 const out = { bad: [], broken: [], wait: [], ok: [], info: [] };
 const add = (k, p, msg) => out[k].push(`${p.p} · ${p.name} — ${msg}`);
