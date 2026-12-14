@@ -16,10 +16,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전단지 만들기 · 사랑흐름</title>
-<meta name="description" content="가입 없이 5분이면 만드는 사랑흐름 디지털 전단지(모바일 전단지)">
+<meta name="description" content="가입 없이 5분이면 만드는 사랑흐름 모바일 전단지(모바일 전단지)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사랑흐름">
-<meta property="og:title" content="사랑흐름 디지털 전단지 만들기">
+<meta property="og:title" content="사랑흐름 모바일 전단지 만들기">
 <meta property="og:description" content="전단지 한 장 = 주소 하나 · 카톡으로 보내고 현수막 QR로도 열려요">
 <meta property="og:image" content="https://www.loveflow.ai.kr/card/og.jpg?v=1">
 <meta name="robots" content="noindex">
@@ -374,7 +374,7 @@ function showDone(p,k,title){
   if(title){ S.p.title=title; }
   drawMine(); window.scrollTo(0,0);
   /* 유료 결제 — 결제 서버에 값이 있을 때만 상자가 보임(/lf/pay-one.js) */
-  if(window.LFPayOne&&k){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'디지털 전단지 한 장',extra:{p:p,t:title||''}}); }
+  if(window.LFPayOne&&k){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'모바일 전단지 한 장',extra:{p:p,t:title||''}}); }
 }
 function payBack(r){
   if(!r){return;} var x=(r.pend&&r.pend.extra)||null, pk=function(){ return (keys()[x.p]||{}).k||((r.pend.items||[])[0]||{}).k||''; };
@@ -390,7 +390,7 @@ function copyLink(){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(DONE).then(ok,fail);return;} }catch(x){}
   try{var a=document.createElement('textarea');a.value=DONE;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():fail();}catch(x){fail();}
 }
-function shareIt(){ var d={title:(S.p.title||'디지털 전단지')+' · 사랑흐름',url:DONE}; if(navigator.share){navigator.share(d).catch(function(){});}else{copyLink();} }
+function shareIt(){ var d={title:(S.p.title||'모바일 전단지')+' · 사랑흐름',url:DONE}; if(navigator.share){navigator.share(d).catch(function(){});}else{copyLink();} }
 function qrDown(){
   try{ var q=qrcode(0,'M'); q.addData(DONE); q.make();
     var n=q.getModuleCount(), cell=12, pad=4*cell, c=document.createElement('canvas'); c.width=c.height=n*cell+pad*2;
