@@ -29,7 +29,7 @@
       entry: UR + '/home/', make: UR + '/card/new/?m=pay&hm=1', mine: UR + '/card/my/?m=1', lock: '카카오 로그인 · 명함 관리 안에서', hall: UR + '/home/hall/',
       home: UR + '/home/', pre: [UR + '/home/'], room: '우리 이야기', repo: 'uriyagi', who: 'ob', kind: '유료 · 주문' },
     { no: 3, k: 'poster', g: 'tool', n: '모바일 전단지', alt: '디지털 전단지', one: '행사 · 할인 · 모집 소식을 한 장에 담아 링크로 나눠요.',
-      entry: LF + '/poster/home.html', make: LF + '/poster/make.html', mine: LF + '/poster/make.html#myBox', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: LF + '/card/poster-sample.html',
+      entry: LF + '/poster/home.html', make: LF + '/poster/make.html', mine: LF + '/poster/make.html#myBox', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: LF + '/poster/home.html',
       home: LF + '/poster/home.html', pre: [LF + '/poster/'], room: '상품 공사', repo: 'loveflow', who: 'ob', kind: '유료' },
     { no: 4, k: 'mcard', g: 'tool', n: '마음 카드', one: '봉투를 열면 소리와 함께 펼쳐지는 계절 인사 카드예요.',
       entry: LF + '/card/home.html', make: LF + '/card/make.html', mine: LF + '/card/mine.html', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: null,
