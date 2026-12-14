@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v55.5 · 261214 09:10 · [대표 08:53 사진 · 크로스 점검 총괄-1213-49 ⑤] 견본 창(LFPeek · 「‹ 닫기 · ○○ · 견본」) 안에 열린 화면은 우리 위 · 아래 띠 · 두 줄을 그리지 않음 → 머리 한 겹. [무손] v55.4 전부.
+   현재 버전 ▶ lf/frame.js · v55.6 · 261214 10:30 · [크로스 점검 AI-1213-07 ① · 그때-1213-06 ② · 대표 09:06 「권장안대로」] 카톡 안: 받는 화면 · 손님 결과물(카드 ?c= · /m/ · /d/ · /g/ · 선물권 · 손님 명함 · 모바일 홈 · 이야기방 · 전단지 ?p= · 가게 놀이판 · 골목 놀이)은 바깥으로 넘기지 않고 바로 보여 줌 · 덮개에 「카카오톡에서 계속 보기」(닫기) 더함. [무손] v55.5 전부.
+   (이전) lf/frame.js · v55.5 · 261214 09:10 · [대표 08:53 사진 · 크로스 점검 총괄-1213-49 ⑤] 견본 창(LFPeek · 「‹ 닫기 · ○○ · 견본」) 안에 열린 화면은 우리 위 · 아래 띠 · 두 줄을 그리지 않음 → 머리 한 겹. [무손] v55.4 전부.
    (이전) lf/frame.js · v55.4 · 261214 08:50 · [상품-1213-07 크로스 점검] look.css 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰. [무손] v55.3 전부.
    (이전) lf/frame.js · v55.3 · 261213 20:10 · [그때-1213-04 ①] 골목 놀이 /nori/play/{이름}/ = 꽉 찬 놀이 화면이라 띠 없음(가게 번호 있든 없든) · 두 줄은 화면이 준 [data-lf-cr] 자리 안에(없으면 예전처럼 맨 끝) · 숨은 링크는 /nori/ 규칙 그대로(/nori/about/). [무손] v55.2 전부.
    (이전) lf/frame.js · v55.2 · 261213 18:50 · [총괄-1213-20 ⑤] 놀이판 /nori/ 는 가게 번호(?c=)가 있을 때만 고객 결과물(띠 없음 · 두 줄) · 번호 없는 다복 견본은 우리 안내 화면(띠 있음) — 놀이판 body 에 data-lf-own 을 고정으로 달지 않음. [무손] v55.1 전부.
@@ -89,12 +90,14 @@ window.LFKakaoOut = function (u, auto) {
         + '<p style="margin:0 0 6px;font-weight:700;color:#1E4A76;font-size:17px">휴대폰 기본 앱에서 열어요</p>'
         + '<p style="margin:0 0 18px;color:#4A525C;font-size:15px">카카오톡 안에서는 저장 · 결제가 막히는 곳이 있어요. 이용을 마치면 카카오톡으로 돌아오시면 돼요.</p>'
         + '<a href="' + go + '" style="display:block;min-height:52px;line-height:52px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:700;text-decoration:none">휴대폰 기본 앱에서 열기</a>'
+        + '<button type="button" id="lfKkStay" style="display:block;width:100%;margin-top:10px;min-height:48px;border:0;background:none;color:#4A525C;font-size:15px;text-decoration:underline;cursor:pointer">카카오톡에서 계속 보기</button>'   /* ★v55.6 닫기 — 덮개가 화면을 막고 닫을 길이 없던 것(AI-1213-07 ①) */
         + '</div>';
       (document.body || document.documentElement).appendChild(d);
+      var st = document.getElementById('lfKkStay'); if (st) { st.onclick = function () { window.__lfKkStay = 1; try { d.parentNode.removeChild(d); } catch (e3) {} }; }
     } catch (e) {}
   }
   if (document.body) { paint(); } else { document.addEventListener('DOMContentLoaded', paint); }
-  setTimeout(function () { try { location.replace(go); } catch (e) {} }, auto ? 1400 : 900);
+  setTimeout(function () { try { if (!window.__lfKkStay) { location.replace(go); } } catch (e) {} }, auto ? 1400 : 900);
 };
 /* ★v40 늘 새 화면 — 모든 화면 */
 (function () { try { if (localStorage.getItem('lf_pv') !== '0') { return; } if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
@@ -106,6 +109,9 @@ window.LFKakaoOut = function (u, auto) {
     if (!/KAKAOTALK/i.test(ua) || /[?&]kk=0/.test(location.search)) { return; }
     /* ★v46 소통 668 — 나눔 기간만 나눔 전단지 · 카드 만들기는 카톡 안에서 그대로(12월 11일 0시 한국 = 2026-12-10 15:00 UTC 부터 저절로 다시 넘김) */
     if (Date.now() < Date.UTC(2026, 11, 10, 15, 0, 0) && /^\/card\/(nanum\/(index\.html)?|make\.html)$/.test(location.pathname)) { return; }
+    /* ★v55.6 받는 화면 · 손님 결과물은 카톡 안에서 그대로 바로 보여 줌(크로스 점검 AI-1213-07 ① · 그때-1213-06 ②) — 넘기지 않음 */
+    var kH = location.hostname, kP = location.pathname, kQ = location.search;
+    if (/uriyagi\.kr$/.test(kH) && (/[?&]c=C-\d+/i.test(kQ) || /^\/(card|home|hall)\/C-\d+/i.test(kP)) || /^\/card\/(index\.html)?$/.test(kP) && /[?&]c=/.test(kQ) || /^\/(m|d|g)\/(index\.html)?$/.test(kP) || /^\/card\/gift\/(index\.html)?$/.test(kP) || /^\/poster\/(index\.html)?$/.test(kP) && /[?&]p=/.test(kQ) || /^\/nori\/(index\.html)?$/.test(kP) && /[?&]c=/.test(kQ) || /^\/nori\/play\//.test(kP)) { return; }
     if (sessionStorage.getItem('lf_kk_out') === '1') { return; }
     sessionStorage.setItem('lf_kk_out', '1');
     var u = location.href.split('#')[0];
