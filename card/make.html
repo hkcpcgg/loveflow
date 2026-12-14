@@ -433,6 +433,7 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 <script src="/lf/fx.js?v=5"></script>
 <script src="pack.js?v=6"></script>
 <script src="icons.js?v=2"></script>
+<script src="/lf/config.js?v=5"></script>   <!-- v4.10 카톡 보내기 키(LF_CONFIG.kakaoJs) — 없으면 env.js 가 「카카오톡을 열지 못했어요」 -->
 <script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=2"></script>
 <script src="/lf/pay-one.js?v=11"></script>
@@ -872,7 +873,7 @@ function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;try{if(window.L
 /* v4.14 결제 전에 「무엇을 사는지」를 보여 줌 — 카드 링크 하나 · 몇 분께나 · 카톡에 가는 그림(봉투 겉면 · 공통 봉투 CardEnv.png) */
 function kpv(){var k=$('kpv');if(!k)return;if(paidAll()){k.innerHTML='';return}var c=envC(),nm=c.name;
  k.innerHTML='<div class="kpv"><p class="cap">받는 분 카톡에 이렇게 도착해요</p><div class="bx" role="img" aria-label="받는 분 카톡 화면 미리 보기"><span class="pvtag">미리 보기 그림</span><img id="kpvImg" alt=""><div class="t">'+esc(nm)+' 님이 카드를 보냈습니다</div><div class="d">눌러서 봉투를 열어 보세요</div><div class="b">봉투 열기</div></div><p class="cap2">☝️ 받는 분 화면을 보여 드리는 그림이에요(여기서는 눌러도 열리지 않아요).<br>아래에서 결제하시면 이 모양으로 보낼 수 있어요.</p></div>';
- k.querySelector('.bx').onclick=function(){toast('받는 분 화면을 보여 드리는 그림이에요 · 아래에서 결제하면 보낼 수 있어요');var p=$('payOne');if(p)p.scrollIntoView({block:'center',behavior:'smooth'})};   /* v6.3 대표 17:59 「진짜 눌러서 펴지는 줄 알고 계속 눌렀다」 */
+ k.querySelector('.bx').onclick=function(){toast(document.getElementById('lfevGo')?'받는 분 화면을 보여 드리는 그림이에요 · 아래 「선물권 사용하기」를 누르면 이 모양으로 보낼 수 있어요 · 모바일 마음카드 선물권을 받으신 분은 무료입니다':'받는 분 화면을 보여 드리는 그림이에요 · 아래에서 결제하면 보낼 수 있어요');   /* v4.10 선물권으로 온 분(대표 12/15 01:17) */var p=$('payOne');if(p)p.scrollIntoView({block:'center',behavior:'smooth'})};   /* v6.3 대표 17:59 「진짜 눌러서 펴지는 줄 알고 계속 눌렀다」 */
  try{if(window.CardEnv&&CardEnv.png)CardEnv.png(c,function(b){var i=$('kpvImg');if(b&&i){i.src=URL.createObjectURL(b)}})}catch(e){}}
 function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent;if(r.pend)PAYON=true;
  function after(){if(r.state==='paid'){cheer();drawSent()}
@@ -931,7 +932,7 @@ dots();
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=6"></script>
-<script src="make-wiz.js?v=28"></script>
+<script src="make-wiz.js?v=29"></script>
 <script src="make-edit.js?v=5"></script>
 <script src="/lf/event.js?v=5"></script>
 <script>

@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.9 · 261215 · 상품 공사 · [대표 12/15 00:34 「카드 만들다가 웬 명함 · 설명 없이 · 세 화면을 한꺼번에」 · 00:50 시안 OK] 카드 맨 아래 단추를 한 화면에 하나씩 — ⓐ 왜(단추 그림 · 누르면 되는 일 · ATT 말) › ⓑ 채우는 법 셋(lf/biz.js · 건너뛰기면 단추 없이 다 됐어요로) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인(카드 단추 그림 · ✏️ 수정) · ⓔ 에서 켠 예약 · 명함이 bizApply 로 지워지던 것 고침 · [무손] 그 밖 v4.8 전부
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.10 · 261215 · 상품 공사 · [대표 12/15 01:17 · 01:30 OK] 수정(?edit=)이 0번 ?biz=1 화면(홍보 물음)부터 열던 것 — LFWiz.go 가 안 보일 화면은 건너뜀 · 고른 카드 그림 170 → 300(아래 작은 그림보다 크게) · [무손] 그 밖 v4.9 전부
+   (이전) card/make-wiz.js · v4.9 · 261215 · 상품 공사 · [대표 12/15 00:34 「카드 만들다가 웬 명함 · 설명 없이 · 세 화면을 한꺼번에」 · 00:50 시안 OK] 카드 맨 아래 단추를 한 화면에 하나씩 — ⓐ 왜(단추 그림 · 누르면 되는 일 · ATT 말) › ⓑ 채우는 법 셋(lf/biz.js · 건너뛰기면 단추 없이 다 됐어요로) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인(카드 단추 그림 · ✏️ 수정) · ⓔ 에서 켠 예약 · 명함이 bizApply 로 지워지던 것 고침 · [무손] 그 밖 v4.8 전부
    (이전) card/make-wiz.js · v4.8 · 261214 · 상품 공사 · [대표 23:39 「모바일 기본 기능 어디 갔냐」] 서명 뒤 · 다 됐어요 앞에 「카드 맨 아래 단추를 확인해요」(lf/biz.js 물음 없이 채우기 셋 + 전화 · 내비 · 예약 · 명함 단추) 기본 길로
    (이전) card/make-wiz.js · v4.7 · 261214 · 상품 공사 · [대표 23:29 · 12/8 결정 지킴] 사업장 홍보 물음은 ?biz=1 로 온 때만 맨 앞 · 일반 길 = 카드 그림 › 받는 분(칸 하나 · 누르는 말 · ✏️ 직접 쓰기) › 인사말 › 보내는 분 이름과 서명(손글씨 칸 하나 · 안 쓰면 「다음」 안 됨 · 이름 칸 걷음) › 다 됐어요 · 만들 때 봉투의 「○○ 드림」 · 직인 감춤 · 옛 알림 「바로 수정할 수 있어요」 걷음(make.html)
    (이전) card/make-wiz.js · v4.6 · 261215 · 상품 공사 · [대표 22:41 · 22:54 · 총괄-1214-70 · 73 · 상품-1214-49 ③ 지금 있는 말만] 한 틀: 첫 화면 lf/biz.js 원래 물음(고르지 않으면 아니요) › 「네」면 카드 맨 아래 단추 확인(B3) › 카드 그림(넷씩 · 그림 더 보기 · 내 사진 · 내가 만든 카드 올리기) › 받는 분(봉투 아래 칸 하나 + 누르면 들어가는 말 다섯 · 여러 분 이름 적기 ›) › 인사말(글 칸 하나 · 받는 분에 맞는 글 · 권하는 인사말 › 글 셋) › 보내는 분 이름과 서명(원래 화면) › 다 됐어요(원래 6/6) · [무손] v4.5 값 줄 · 번호 걷음 · ‹ 앞 화면
@@ -225,7 +226,7 @@
     + '.wzok{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:#E8F7EE;color:#047A3A;font:800 13px "Noto Sans KR"}'
     + '.wzpoint{outline:3px solid #E3A008;outline-offset:3px;border-radius:12px;animation:wzBlink .5s 3}@keyframes wzBlink{50%{outline-color:transparent}}'
     + '.wzfg{position:absolute;z-index:40;font-size:34px;pointer-events:none;animation:wzTap 1s ease-in-out 3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}@keyframes wzTap{50%{transform:translateY(-10px)}}'
-    + '#cover{max-width:170px;margin:0 auto}'
+    + '#cover{max-width:300px;margin:0 auto}'
     + '#menv2 .whom b,#menv2 .lfpk-chop{display:none!important}'
     + '#gre:not(.wzopen){display:none!important}#gre.wzopen{display:block}'
     + '.wzown{display:block;margin:10px 0 0;border:0;background:none;color:#1E4A76;font:700 14px "Noto Sans KR";cursor:pointer;padding:6px 0}.wzgre .wzgm{border-style:dashed}'
@@ -545,7 +546,7 @@
   if ($('allDone')) { $('allDone').addEventListener('click', clearResume); }
   function waitPay(list, to) { WAIT = list && list.length ? { c: list, to: to || '' } : null; save(); }
   function toEnd() { try { goIn(2); goIn(3); goIn(4); goIn(5); } catch (e) { } W = N - 1; apply(); }   /* v3.0.4 결제만 남은 카드 → 마지막 「다 됐어요」 화면으로 */
-  window.LFWiz = { end: toEnd, wait: waitPay, clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
+  window.LFWiz = { end: toEnd, wait: waitPay, clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); while (W < N - 1 && WZ[W].when && !WZ[W].when()) { W++; } apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
   function start() { drawArts(); W = firstVis(); apply(); }
   var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId|cpay=|edit=/.test(location.search);
   if (busy || typeof idb !== 'function') { start(); return; }
