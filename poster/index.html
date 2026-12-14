@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/index.html · v3.2 · 261213 · [상품 공사 · 총괄-1213-12 ② · 1213-17 · 표준 v2.1 고객 결과물] body data-lf-own(사랑흐름 띠 · 메뉴 걷고 맨 아래 두 줄은 공통 틀 v55) · data-lf-go="/poster/home.html"(두 줄 「사랑흐름 LoveFlow」 링크 자리 · 총괄 틀이 읽게 부탁) · 「전단지 만들기 ›」 걷음 · 「공유하기 · 링크 복사」 → 「공유하기」 하나 · 틀 ?v=55 · 전단지 안 「사랑흐름 디지털 전단지」 표시(.pmark) 감춤 · QR 칸 이름 비면 제목(art.js v2). [무손] 그 밖 v3.1 전부 -->
+<!-- ★ 현재 버전 ▶ poster/index.html · v3.3 · 261214 · [상품 공사 · 대표 15:46 · 16:39 OK] ?p=loveflow = 사랑흐름 소개 전단지(손님 전단지와 같은 보는 화면 · 같은 칸 · 글은 /poster/loveflow.json · 서버 안 부름) · [무손] 그 밖 v3.2 전부 -->
+<!-- (이전) poster/index.html · v3.2 · 261213 · [상품 공사 · 총괄-1213-12 ② · 1213-17 · 표준 v2.1 고객 결과물] body data-lf-own(사랑흐름 띠 · 메뉴 걷고 맨 아래 두 줄은 공통 틀 v55) · data-lf-go="/poster/home.html"(두 줄 「사랑흐름 LoveFlow」 링크 자리 · 총괄 틀이 읽게 부탁) · 「전단지 만들기 ›」 걷음 · 「공유하기 · 링크 복사」 → 「공유하기」 하나 · 틀 ?v=55 · 전단지 안 「사랑흐름 디지털 전단지」 표시(.pmark) 감춤 · QR 칸 이름 비면 제목(art.js v2). [무손] 그 밖 v3.1 전부 -->
 <!-- ★ 현재 버전 ▶ poster/index.html · v3.1 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤] 「내 명함」이 이어진 전단지는 열 때 명함의 전화번호로 전화하기 · 문자 보내기(우리 이야기 서버 recCardGet) · 못 읽으면 만들 때 번호 · [무손] 그 밖 v3 전부 -->
 <!-- (이전) poster/index.html · v3 · 261212 · [상품 공사 · 손님 길 표준 v1] 번호 없이 열면 만들기가 아니라 상품 입구(/poster/home.html)로 · [무손] 그 밖 v2 전부 -->
 <!-- (이전) poster/index.html · v2 · 261125 · [대표 261124 22:49 「홈 단추는 그 행위를 하던 홈으로」] 홈(⌂)은 사랑흐름 메인이 아니라 포스터 만들기로. -->
@@ -152,6 +153,10 @@ function qrDown(){
 
 (function start(){
   if(!/^[a-z0-9]{6,20}$/.test(PID)){ state('none'); return; }
+  if(PID==='loveflow'){   /* v3.3 사랑흐름 소개 전단지 — 손님이 만드는 것과 같은 칸 · 같은 보는 화면(대표 15:46 「실제 구현되는 것을 보여 줘야」) · 글은 poster/loveflow.json */
+    fetch('/poster/loveflow.json?v=1').then(function(r){return r.json();}).then(function(d){ DATA=d; $('load').style.display='none'; $('view').style.display='block'; paint(); }).catch(function(){ state('err'); });
+    return;
+  }
   var k=myKey(PID), u=L.API+'?a=pget&p='+encodeURIComponent(PID)+(k?'&k='+encodeURIComponent(k):'')+(PV?'&pv=1':'');
   fetch(u).then(function(r){return r.json();}).then(function(d){
     if(!d||!d.ok){ state(d&&d.code?d.code:'err'); return; }
