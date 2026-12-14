@@ -4,7 +4,7 @@
    - 고른 것은 놀이판과 같은 열쇠(localStorage nori-bet)에 남음 → 다음에 열어도 그대로
    - 위 알약 줄에 「걸린 것 · 👉 딱밤 3대」 · 끝 판(#pEnd)에 누가 맞는지 한 줄
    - 「진짜 때리기」는 화면에선 안 됨(놀이판과 같은 말)
-   쓰는 법: </body> 앞에 <script src="/nori/play/bet.js?v=1"></script> 한 줄 (#btnStart · #btnTwo · #pIntro · #pEnd · #endTitle · .chips 가 있는 쪽) */
+   쓰는 법: body 끝에 /nori/play/bet.js?v=1 를 script 로 부름 (#btnStart · #btnTwo · #pIntro · #pEnd · #endTitle · .chips 가 있는 쪽) */
 (function () {
   var d = document;
   var BETS = { ttak: { i: '👉', n: '딱밤 3대', s: '이마에 딱!' }, kkul: { i: '✊', n: '꿀밤 3대', s: '머리에 콩!' }, indian: { i: '🙌', n: '인디언밥', s: '등짝 따다닥 밥!' }, none: { i: '🎁', n: '선물만', s: '벌칙 없이' } };
