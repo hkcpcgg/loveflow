@@ -621,7 +621,7 @@ window.LFKakaoOut = function (u, auto) {
      · 화면이 window.LF_WAY = { back, home, fwd } 를 주면 그 뜻으로(자서전 물음 = 앞 물음 · 자서전 홈 · 다음 물음)
      · 글 쓰는 칸을 눌러도 숨지 않음(화면 안에 놓임) */
   /* ★v41 서비스 홈 표 — 아래 ⌂ 는 그 서비스 홈으로(대표 261203 13:35 · 위 로고만 사랑흐름 메인) · 화면이 window.LF_SVC = { home, name } 를 주면 그것이 먼저 */
-  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드', '카드 홈'], ['/poster/', '/poster/home.html', '디지털 전단지', '전단지 홈'], ['/nori/', '/nori/', '그때 그 놀이', '놀이 홈'], ['/use/', '/use/', '서비스 고르기', '서비스 고르기 홈'], ['/hanmadi/', '/hanmadi/', '마음 한마디', '마음 한마디 홈'], ['/draw/', '/draw/', '마음 도화지', '도화지 홈']];
+  var SVC = [['/card/', '/card/home.html', '사랑흐름 마음 카드', '카드 홈'], ['/poster/', '/poster/home.html', '모바일 전단지', '전단지 홈'], ['/nori/', '/nori/', '그때 그 놀이', '놀이 홈'], ['/use/', '/use/', '서비스 고르기', '서비스 고르기 홈'], ['/hanmadi/', '/hanmadi/', '마음 한마디', '마음 한마디 홈'], ['/draw/', '/draw/', '마음 도화지', '도화지 홈']];
   var SVCU = [['/card/', '/card/my/', '디지털 명함', '명함 홈'], ['/home/', '/home/', '모바일 홈페이지', '모바일 홈페이지 홈'], ['/room/', '/room/about/', '우리 이야기방', '이야기방 홈']];   /* ★v49 우리 이야기 사이트 서비스 홈 */
   function svcOf() {
     var S = window.LF_SVC; if (S && S.home) { return S; }

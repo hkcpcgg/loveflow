@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- [총괄] 관리자 화면 공통 틀 견본 v1.0 · 261214 · 공통 부품 lf/admin.js 를 부름(방은 값만 넘김) · 대표 17:24 OK
+     숫자: 운영-1214-07 「숫자 세는 기준」 — 세는 길이 없는 명함 · 모바일 홈은 활동 현황 칸 없음 · 「명」은 명부 있는 곳만
+     ★맨 위 점선 상자만 견본용 · 숫자는 견본 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>관리자 화면 공통 틀 · 견본 v1.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FFFCF7;color:#2E3A46;font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:480px;margin:0 auto}
+.sian{margin:6px;border:2px dashed #B9C2CC;border-radius:10px;padding:6px 8px;background:#fff;font-size:12px;color:#55606C}
+.sian div{display:flex;gap:5px;overflow-x:auto;padding-top:4px;scrollbar-width:none}
+.sian button{flex:0 0 auto;border:1px solid #DDE2E8;background:#F7F9FB;border-radius:999px;padding:4px 9px;font:inherit;cursor:pointer}
+.sian button.on{background:#1E4A76;color:#fff;border-color:#1E4A76}
+.top{height:46px;display:flex;align-items:center;padding:0 12px;background:#fff;border-bottom:1px solid #DDE2E8}
+.top b{font-weight:900;color:#8c2a22;flex:1;margin-left:6px}.top a{font-size:14px;color:#2E3A46;text-decoration:none;margin-left:12px}.top .bk{border:0;background:none;font-size:22px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #DDE2E8;margin-top:8px}
+.nav button{border:0;background:none;font:inherit;font-size:12.5px;padding:6px 0 8px;color:#4A525C;display:flex;flex-direction:column;align-items:center}
+.nav button span{font-size:18px}.nav button.on{color:#C9A96E;font-weight:800}
+.foot{padding:8px 14px 14px;font-size:10px;color:#8A94A0;text-align:center;background:#fff}
+</style></head><body><div class="wrap">
+<div class="sian"><b>견본</b> · 상품을 바꿔 보세요 · 숫자는 견본<div id="ps"></div></div>
+<div class="top"><button type="button" class="bk" aria-label="뒤로">‹</button><b>사랑흐름</b><a href="#">전체 서비스</a><a href="#">내 서비스</a></div>
+<div id="lfAdmin"></div>
+<div class="nav"><button type="button"><span>⌂</span>홈</button><button type="button"><span>☰</span>전체 서비스</button><button type="button" class="on"><span>👤</span>내 서비스</button></div>
+<div class="foot">© 2026 · Unauthorized use prohibited · 무단 복제 금지 · 사랑흐름 LoveFlow</div>
+</div>
+<script src="/lf/admin.js?v=1.0"></script>
+<script>
+{
+const I=s=>({상호:s,대표자:'김다복',전화:'051-000-0000',주소:'부산 ○○구 ○○로 12'});
+const P={
+ card:{product:'디지털 명함',info:I('복요리 맛집 다복'),notice:['명함 공유','',['명함 공유','링크 복사']],manage:['명함 수정','QR 내려받기'],linkable:'모바일 홈 · 전단지'},
+ home:{product:'모바일 홈페이지',paid:true,until:'2027.12.14',info:I('복요리 맛집 다복'),notice:['소식','',['소식 올리기','쉬는 날 알리기']],manage:['사진 바꾸기','상품 바꾸기','예약 주소 넣기','카카오톡 채널 주소 넣기'],linkable:'전단지 · 마음 카드'},
+ poster:{product:'모바일 전단지',info:I('복요리 맛집 다복'),nums:[[57,'열어 본 횟수']],notice:['전단지 공유','',['전단지 공유','링크 복사']],manage:['전단지 수정','QR 내려받기','이 전단지로 새로 만들기'],linkable:'모바일 홈 · 명함'},
+ mcard:{product:'마음 카드',info:I('복요리 맛집 다복'),nums:[[41,'열어 본 횟수']],people:['받은 분','12분',['받은 분 보기']],notice:['카드 보내기','',['카드 보내기','새 카드 만들기']],manage:['카드 수정'],linkable:'명함 · 모바일 홈'},
+ room:{product:'우리 이야기방',info:I('우리 동네 이야기방'),nums:[[128,'회원(명)'],[864,'열어 본 횟수']],people:['회원','128명',['명부 보기','회원 초대']],notice:['공지 · 글 · 사진','',['공지 올리기','글 올리기','사진 올리기']],manage:['방 설정'],linkable:'모바일 홈 소식 칸'},
+ nori:{product:'그때 그 놀이',paid:true,until:'2027.12.14',info:I('복요리 맛집 다복'),nums:[[214,'판'],[11,'선물 나간 번']],people:['참여 기록','',['참여 기록 보기']],notice:['선물 안내','',['선물 설정']],manage:['우리 사업장 QR 내려받기'],linkable:'모바일 홈 · 명함'},
+ org:{product:'통합 솔루션',paid:true,until:'2027.12.14',info:I('창원황씨 ○○종중'),nums:[[183,'회원(명)']],people:['회원 명부','183명',['명부 보기','회원 추가','명부 내려받기']],notice:['공지 · 행사','',['공지 올리기','행사 안내']],manage:['회비','회의'],linkable:'명함 · 마음 카드'}
+};
+const N={card:'명함',home:'모바일 홈',poster:'전단지',mcard:'마음 카드',room:'이야기방',nori:'놀이',org:'통합 솔루션'};
+const ps=document.getElementById('ps');let L=false,cur='card';
+ps.innerHTML=Object.keys(P).map(k=>'<button type="button" data-k="'+k+'">'+N[k]+'</button>').join('');
+function go(k){cur=k;ps.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ LFAdmin.mount('#lfAdmin',Object.assign({linked:['디지털 명함','모바일 홈페이지'],numsNote:'최근 30일 · 견본 숫자',admins:1,
+  act:()=>{},save:()=>new Promise(r=>setTimeout(r,300)),loggedIn:()=>L,login:()=>{L=true;go(cur)}},P[k],{info:Object.assign({},P[k].info)}))}
+ps.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};
+go('card');
+}
+</script></body></html>
