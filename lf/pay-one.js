@@ -316,7 +316,7 @@
         + '<button type="button" class="go">결제하기</button>' + grpHtml(W) + '</div>';
       var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
       var EM = null, emBox = el.querySelector('.lfpoEm');   /* v6.4 이메일 한 칸 */
-      (function emMount(){ if (!emBox) { return; } if (window.LFEmail) { EM = LFEmail.mount(emBox, { need: true }); return; } var sc = document.createElement('script'); sc.src = '/lf/email.js?v=1.1'; sc.onload = function(){ if (window.LFEmail) { EM = LFEmail.mount(emBox, { need: true }); } }; document.head.appendChild(sc); })();
+      (function emMount(){ if (!emBox) { return; } if (window.LFEmail) { EM = LFEmail.mount(emBox, { need: true }); return; } var sc = document.createElement('script'); sc.src = '/lf/email.js?v=2'; sc.onload = function(){ if (window.LFEmail) { EM = LFEmail.mount(emBox, { need: true }); } }; document.head.appendChild(sc); })();
       var mth = 'CARD';   /* v6 고른 결제 방법 */
       Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(b){ b.onclick = function(){
         var tr = b.getAttribute('data-p') === 'TRANSFER';
