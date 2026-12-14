@@ -1,4 +1,4 @@
-/* ★loveflow lf/admin.js v1.0 · 261214 · 총괄 · 관리자 화면 공통 틀 (대표 17:24 OK · GPT 회신 261214_1730 차례)
+/* ★loveflow lf/admin.js v1.1 · 261214 20:45 · 위 띠 두 줄(frame.js v56 LFX_crumb) · v1.0 · 261214 · 총괄 · 관리자 화면 공통 틀 (대표 17:24 OK · GPT 회신 261214_1730 차례)
  * 차례: 지금 위치 + 무료·유료 › 기본 정보 › 활동 현황 숫자 › 접힌 줄(사람 · 알리는 일 · 상품별 관리 · 이용·결제 · 관리자 초대 · 다른 상품 잇기) 하나씩 펼침
  * 쓰는 법(방은 값만 넘김 · 틀 · 글 · 색은 손대지 않음):
  *   <div id="lfAdmin"></div>
@@ -16,7 +16,7 @@
  *     act:name=>{},                            // 단추를 누르면 이름이 옴(그 상품 화면으로 보냄)
  *     save:(field,value)=>Promise,             // 기본 정보 한 칸 저장(서버) · 로그인 뒤에만 부름
  *     loggedIn:()=>bool, login:()=>{},          // 로그인 전이면 저장 앞에서 카카오 한 번(적은 값은 sessionStorage 에 둠)
- *     fill:()=>{}                              // 「명함으로 한 번에 채우기」 · lf/biz.js 를 엶(없으면 줄 숨김)
+ *     fill:kind=>{}                            // 「명함으로 한 번에 채우기」 셋 중 고른 것('scan' 명함 사진 · 'mine' 내 명함) · lf/biz.js 를 엶 · 「직접 적기」는 부품이 한 칸씩(없으면 줄 숨김)
  *   });
  * 위 · 아래 띠와 맨 아래 두 줄은 frame.js 가 그림(이 부품은 본문만). 견본: /lab/admin-frame/
  */
@@ -77,12 +77,13 @@ function mount(sel,o){
     R.push(['다른 상품 잇기','',btns(['다른 상품 잇기'],0)+(o.linkable?'<p>잇기 좋은 상품: '+esc(o.linkable)+'</p>':'')]);
     var info=Object.keys(V),first=info[0];
     root.innerHTML='<div class="lfa">'+
-     '<div class="hd"><span>내 서비스 › <b>'+esc(P)+' 관리</b></span><span class="chip'+(o.paid?' pay':'')+'">'+(o.paid?'유료 · ~ '+esc(o.until):'무료 · 이용 중')+'</span></div>'+
+     '<div class="hd"><span class="lfa-loc">내 서비스 › <b>'+esc(P)+' 관리</b></span><span class="chip'+(o.paid?' pay':'')+'">'+(o.paid?'유료 · ~ '+esc(o.until):'무료 · 이용 중')+'</span></div>'+
      '<div class="box"><div class="t">기본 정보<button type="button" data-k="info">기본 정보 수정 ›</button></div><div class="info">'+esc(V[first])+'<br><span>'+info.slice(1).map(function(k){return esc(V[k])}).join(' · ')+'</span></div></div>'+
      ((o.nums&&o.nums.length)?'<div class="box"><div class="t">활동 현황'+(o.stats?'<button type="button" data-k="stats">상세 통계 보기 ›</button>':'')+'</div><div class="nums">'+o.nums.map(function(n){return '<div><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>'}).join('')+'</div>'+(o.numsNote?'<div class="s">'+esc(o.numsNote)+'</div>':'')+'</div>':'')+
      '<div class="fold">'+R.map(function(r){return '<div><button type="button" class="h"><span>'+esc(r[0])+'</span><i>'+esc(r[1])+'</i><em>›</em></button><div class="b">'+r[2]+'</div></div>'}).join('')+'</div></div>';
   }
   function info(){var ks=Object.keys(V);open(W('기본 정보')+'<h3>기본 정보</h3><p>바꿀 줄만 누르세요.</p><div class="rows">'+ks.map(function(k){return '<button data-one="'+esc(k)+'"><span><small>'+esc(k)+'</small>'+esc(V[k])+'</span><i>'+esc(k)+' 수정 ›</i></button>'}).join('')+'</div>'+(o.fill?'<button class="go w" data-k="fill">명함으로 한 번에 채우기</button>':''))}
+  function fillPick(){open(W('기본 정보 › 한 번에 채우기','info')+'<h3>무엇으로 채울까요?</h3><div class="rows"><button data-fill="scan"><span>📷 명함으로 입력하기<small>지금 찍기 · 저장된 사진 · 인쇄소 시안 파일(가장 선명해요)</small></span><i>›</i></button><button data-fill="mine"><span>📇 내 명함에서 불러오기<small>상호와 대표자 이름으로 찾아요</small></span><i>›</i></button><button data-fill="type"><span>⌨️ 직접 적기<small>명함이 없을 때</small></span><i>›</i></button></div>')}
   function one(k){open(W('기본 정보 › '+k+' 수정','info')+'<h3>'+esc(k)+'</h3><input id="lfaV" value="'+esc(V[k])+'"><button class="go" data-ask="'+esc(k)+'">다음</button>')}
   function ask(k,v){open(W('기본 정보 › '+k+' 수정','info')+'<h3>이대로 저장할까요?</h3><p>'+esc(k)+': <b>'+esc(v)+'</b></p>'+((o.linked&&o.linked.length)?'<div class="link">이 정보는 연결된 사랑흐름 상품에 함께 반영됩니다.<br>지금 연결된 상품: '+o.linked.map(esc).join(' · ')+'</div>':'')+'<div class="two"><button class="go w" data-k="info">취소</button><button class="go" data-save="'+esc(k)+'">저장</button></div>');sh.dataset.v=v}
   function save(k){var v=sh.dataset.v;
@@ -100,13 +101,15 @@ function mount(sel,o){
     if(b.dataset.a)ACT(b.dataset.a);
   };root.addEventListener('click',root._lfa);
   sh.onclick=function(e){var b=e.target.closest('button');if(!b)return;
-    var k=b.dataset.k;if(k==='shut')return shut();if(k==='info')return info();if(k==='fill')return o.fill&&o.fill();if(k==='login')return o.login&&o.login();
+    var k=b.dataset.k;if(k==='shut')return shut();if(k==='info')return info();if(k==='fill')return fillPick();if(b.dataset.fill){if(b.dataset.fill==='type')return one(Object.keys(V)[0]);return o.fill&&o.fill(b.dataset.fill)}if(k==='login')return o.login&&o.login();
     if(b.dataset.one)return one(b.dataset.one);if(b.dataset.ask)return ask(b.dataset.ask,sh.querySelector('#lfaV').value);if(b.dataset.save)return save(b.dataset.save);
   };
   draw();
+  /* v1.1 · 경로는 위 띠 안 두 줄(대표 19:23) — 공통 틀(frame.js v56)이 있으면 위 띠에 「내 서비스 › ○○ 관리」를 올리고 본문 위치 줄은 감춤 */
+  if(typeof window.LFX_crumb==='function'){window.LFX_crumb('내 서비스',P+' 관리');var lc=root.querySelector('.lfa-loc');if(lc)lc.style.visibility='hidden'}
   /* 카카오에 다녀온 뒤: 적어 둔 값이 있고 로그인됐으면 바로 저장 */
   try{var d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(d&&(!o.loggedIn||o.loggedIn())){sh.dataset.v=d.v;save(d.k)}}catch(e){}
   return {info:info,redraw:function(n){for(var x in n)o[x]=n[x];V=o.info||V;draw()},close:shut};
 }
-window.LFAdmin={mount:mount,v:'1.0'};
+window.LFAdmin={mount:mount,v:'1.1'};
 })();
