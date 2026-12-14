@@ -13,14 +13,14 @@ body{background:#FFFCF7;color:#2E3A46;font:16px/1.5 -apple-system,"Apple SD Goth
 .sian button{flex:0 0 auto;border:1px solid #DDE2E8;background:#F7F9FB;border-radius:999px;padding:4px 9px;font:inherit;cursor:pointer}
 .sian button.on{background:#1E4A76;color:#fff;border-color:#1E4A76}
 .top{height:46px;display:flex;align-items:center;padding:0 12px;background:#fff;border-bottom:1px solid #DDE2E8}
-.top .tt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;margin-left:4px}.top .tt small{font-size:11.5px;color:#6B7580}.top .tt b{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top a{font-size:14px;color:#2E3A46;text-decoration:none;margin-left:12px}.top .bk{border:0;background:none;font-size:22px}
+.top .tt{flex:1;min-width:0;margin-left:4px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top a{font-size:14px;color:#2E3A46;text-decoration:none;margin-left:12px}.top .bk{border:0;background:none;font-size:22px}
 .nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #DDE2E8;margin-top:8px}
 .nav button{border:0;background:none;font:inherit;font-size:12.5px;padding:6px 0 8px;color:#4A525C;display:flex;flex-direction:column;align-items:center}
 .nav button span{font-size:18px}.nav button.on{color:#C9A96E;font-weight:800}
 .foot{padding:8px 14px 14px;font-size:10px;color:#8A94A0;text-align:center;background:#fff}
 </style></head><body><div class="wrap">
 <div class="sian"><b>견본</b> · 상품을 바꿔 보세요 · 숫자는 견본<div id="ps"></div></div>
-<div class="top"><button type="button" class="bk" aria-label="뒤로">‹</button><span class="tt"><small>내 서비스</small><b id="ttl">디지털 명함 관리</b></span><a href="#">전체 서비스</a><a href="#">내 서비스</a></div>
+<div class="top"><button type="button" class="bk" aria-label="뒤로">‹</button><span class="tt" id="ttl">내 서비스 › 디지털 명함 관리</span><a href="#">전체 서비스</a><a href="#">내 서비스</a></div>
 <div id="lfAdmin"></div>
 <div class="nav"><button type="button"><span>⌂</span>홈</button><button type="button"><span>☰</span>전체 서비스</button><button type="button" class="on"><span>👤</span>내 서비스</button></div>
 <div class="foot">© 2026 · Unauthorized use prohibited · 무단 복제 금지 · 사랑흐름 LoveFlow</div>
@@ -41,11 +41,11 @@ const P={
 const N={card:'명함',home:'모바일 홈',poster:'전단지',mcard:'마음 카드',room:'이야기방',nori:'놀이',org:'통합 솔루션'};
 const ps=document.getElementById('ps');let L=false,cur='card';
 ps.innerHTML=Object.keys(P).map(k=>'<button type="button" data-k="'+k+'">'+N[k]+'</button>').join('');
-function go(k){cur=k;document.getElementById('ttl').textContent=P[k].product+' 관리';ps.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+function go(k){cur=k;ps.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  LFAdmin.mount('#lfAdmin',Object.assign({linked:['디지털 명함','모바일 홈페이지'],numsNote:'최근 30일 · 견본 숫자',admins:1,
   fill:k=>{},act:()=>{},save:()=>new Promise(r=>setTimeout(r,300)),loggedIn:()=>L,login:()=>{L=true;go(cur)}},P[k],{info:Object.assign({},P[k].info)}))}
 function alert1(){}
-window.LFX_crumb=(c,t)=>{document.querySelector('.tt small').textContent=c;document.getElementById('ttl').textContent=t};
+window.LFX_crumb=(c,t)=>{document.getElementById('ttl').textContent=c+' › '+t};
 ps.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};
 go('card');
 }
