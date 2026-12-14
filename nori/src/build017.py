@@ -59,11 +59,10 @@ V02_GAME=(':root{--ink:#2E3A46;--sub:#4A525C;--chip:#F4EEE4;--btn:#F4EEE4}html,b
   '.nbar .home{background:#C9A96E!important}.ncard{background:#FFFCF7!important}.ncard .bt2 .gift{background:#C9A96E!important;color:#1E4A76!important}'
   '.kgs{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important}.kgs::after{left:11px!important;top:13px!important}'
   '.grid5 .bt,.spd button,.rules button,#oUndo,.ncard .bt2 button{min-height:48px!important}html body .ncard .bt2 .row.one{grid-template-columns:1fr!important}')
-MADANG=open('madang.js',encoding='utf-8').read()
 def guest(path, extra_css, extra_js=''):
     h=askin(open(path,encoding='utf-8').read())
     h=h.replace('</style>',extra_css+V02_GAME+'\n</style>',1)
-    h=h.replace('</body>','<script>'+extra_js+'</script>\n<script>\n'+MADANG+'\n</script>\n</body>',1)   # v3.34 · 261214 마당 식구(madang.js · 친구 셋 · 흰둥이 · 누렁이 · 참새)
+    h=h.replace('</body>','<script>'+extra_js+'</script>\n<script src="/nori/play/madang.js?v=1"></script>\n</body>',1)   # v3.34 · 261214 마당 식구(madang.js · 친구 셋 · 흰둥이 · 누렁이 · 참새)
     return base64.b64encode(h.encode('utf-8')).decode()
 T13=guest('그때그놀이-013_동그란딱지시험판_261121.html','.shop{display:none!important}.note{display:none}.top .ttl{padding:0 46px}'
   # 작은 폰(360x640)에서 「딱지 내기」가 아래 막대에 가리던 것 (261123 기술 이사 점검)
