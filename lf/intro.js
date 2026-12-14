@@ -1,4 +1,6 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.14 · 2026-12-15 00:40 · 총괄 · 대표 00:26 「첫 화면에 텍스트 3줄 · 뭔지도 모르는데」 · 23:09 「타이틀 맨 위 · 그림이 눈을 끌고」 → (hideH1:true 면 이름 줄 생략 · 화면이 따로 이름을 단 곳) 제목이 두 줄 넘는 글(<br> · 16자 넘음)이면 맨 위 제목 = 상품 이름 한 줄(document.title 앞) · 그 글은 둘째 장(이런 게 돼요) 맨 위로 내림 · 일곱 입구 한 번에 · [무손] v1.13 전부
+ * v1.13 · 2026-12-14 23:20 · 총괄 · 대표 23:09 「타이틀 맨 위 · 그림이 눈을 끌고 · 기능 · 설명은 아래」 · 사전 v1.3 4장 3 · 4 · 실수 목록 22 · 우리-1214-27 · 33 · AI-1214-22 → 맨 위 경로 줄(비즈니스 › ○○) · 「n / N · 이름」 · 「바로 ○○ 만들기 ›」 · 막대 걷음(경로는 위 띠 한 줄 frame.js) · 제목 바로 아래 큰 「○○ 전체 보기 ›」 단추 걷고 첫 장 맨 끝 작은 글 줄로(세 칸 원칙 길은 남김) · 아래 「‹ 이전 장 · 점 · 다음 장 ›」 그대로 · 각 방 고칠 것 없음
  * v1.12 · 2026-12-14 08:50 · 총괄 · 상품-1213-07 크로스 점검 · icons.js 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰 · [무손] v1.11 전부
  * v1.11 · 2026-12-13 19:35 · 총괄 · AI-1213-05 ① · 총괄-1213-20 ② 입구 첫 장 영상 위 한 줄: watchTop 영상 표지 글 = watch[0].title(있으면 그 글 · 빈 글 '' 이면 글 없음 · 없으면 예전처럼 「영상으로 보기」) · 글은 <b class="wtt"> · [무손] v1.10 전부
  * v1.10 · 2026-12-13 00:50 · 총괄 · 대표 23:32 「이미 쓰고 계신가요?」 말 쓰지 않음 → v1.9 미리보기 바꾸기를 끔(「이미 만드신 분」 그대로)
@@ -188,7 +190,7 @@
     ].filter(function (x) { return x[1] && x[1].replace(/<[^>]*>/g, '').trim(); });
     var N = L.length;
     var nm0 = (document.title || '').split(' · ')[0];
-    return '<div class="lfi lfp"><div class="pgc"><a href="' + LFB + '/?from=biz">비즈니스</a> › <b>' + esc(nm0) + '</b></div><div class="pgt"><span class="pgn"></span>' + (o.make ? '<button type="button" class="pgj">바로 ' + esc(mk) + ' ›</button>' : '') + '<i class="pgb"><u></u></i></div>'
+    return '<div class="lfi lfp">'   /* ★v1.13 위 경로 · n / N · 바로 만들기 · 막대 걷음 */
       + L.map(function (x, k) { return '<section class="pgs" data-pg="' + k + '" data-name="' + esc(x[0]) + '"' + (x[1].indexOf('class="go"') >= 0 ? ' data-mk="1"' : '') + (k ? ' hidden' : '') + '>' + x[1] + '</section>'; }).join('')
       + '<div class="pgw"><button type="button" class="pgp">‹ 이전 장</button><span class="pgd"></span><button type="button" class="pgx">다음 장 ›</button></div></div>';
   }
@@ -196,6 +198,7 @@
     if (document.getElementById('lfiPgCss')) return;
     var s = document.createElement('style'); s.id = 'lfiPgCss';
     s.textContent = '.lfp .pgc{margin:0 0 6px;font-size:13px;color:#6B7580;word-break:keep-all}.lfp .pgc a{color:#6B7580;text-decoration:none}.lfp .pgc b{color:#1E4A76;font-weight:800}.lfp .pgt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 12px}.lfp .pgn{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1E4A76;word-break:keep-all}.lfp .pgn em{font-style:normal;color:#8A94A0;font-weight:700;margin-right:6px}'
+      + '.lfi p.ld{margin:2px 0 14px;font-size:17px;line-height:1.6;font-weight:700;color:#2E3A46;text-align:center;word-break:keep-all}'
       + '.lfp .pgj{flex:none;width:auto;white-space:nowrap;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:800;color:var(--lc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
       + '.lfp .pgb{flex:0 0 100%;display:block;height:5px;border-radius:3px;background:#E8E2D6;overflow:hidden}.lfp .pgb u{display:block;height:100%;width:0;background:#1E4A76;transition:width .25s}'
       + '.lfp .pgs{min-height:52vh;animation:lfpIn .22s ease-out}.lfp .pgs>.bx:first-child,.lfp .pgs>.st:first-child,.lfp .pgs>.fl:first-child,.lfp .pgs>.vr:first-child,.lfp .pgs>.mb:first-child{margin-top:0}@keyframes lfpIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}'
@@ -209,7 +212,7 @@
     var S = [].slice.call(el.querySelectorAll('.pgs')), N = S.length, n = 0, nm = el.querySelector('.pgn'), bar = el.querySelector('.pgb u'), pv = el.querySelector('.pgp'), nx = el.querySelector('.pgx'), jp = el.querySelector('.pgj');
     var mi = -1; S.forEach(function (x, k) { if (x.getAttribute('data-mk')) mi = k; });
     function show(k, top) { n = Math.max(0, Math.min(N - 1, k)); S.forEach(function (x, j) { x.hidden = j !== n; });
-      nm.innerHTML = '<em>' + (n + 1) + ' / ' + N + '</em>' + esc(S[n].getAttribute('data-name')); bar.style.width = ((n + 1) / N * 100) + '%';
+      if (nm) { nm.innerHTML = '<em>' + (n + 1) + ' / ' + N + '</em>' + esc(S[n].getAttribute('data-name')); } if (bar) { bar.style.width = ((n + 1) / N * 100) + '%'; }
       pv.disabled = n === 0; nx.disabled = n === N - 1; var dd = el.querySelector('.pgd'); if (dd) { dd.innerHTML = S.map(function (x, j) { return '<i' + (j === n ? ' class="on"' : '') + '></i>'; }).join(''); } if (jp) jp.hidden = mi < 0 || n === mi;
       if (top) { var y = el.getBoundingClientRect().top + window.pageYOffset - 70; if (window.pageYOffset > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } }
     pv.onclick = function () { show(n - 1, 1); }; nx.onclick = function () { show(n + 1, 1); }; if (jp) jp.onclick = function () { show(mi, 1); };
@@ -218,7 +221,7 @@
     el.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(n + (dx < 0 ? 1 : -1), 1); }, { passive: true });
     function low() { var m = 0; [].forEach.call(document.body.querySelectorAll('*'), function (x) { if (x.closest('.lfi,.lfi-sh')) return; var cs = getComputedStyle(x); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return; var r = x.getBoundingClientRect(); if (r.height > 0 && r.height < innerHeight * .3 && r.width > innerWidth * .6 && Math.abs(r.bottom - innerHeight) < 4) m = Math.max(m, r.height); }); el.querySelector('.lfp').style.setProperty('--lfpb', m + 'px'); }   /* 아래 고정 띠 위에 「이전 · 다음」이 늘 보이게 */
     low(); setTimeout(low, 800); setTimeout(low, 2500); setTimeout(low, 5000); setTimeout(low, 9000); addEventListener('resize', low);
-    S.forEach(function (x) { [].forEach.call(x.querySelectorAll('h2'), function (h) { if (h.textContent.replace(/\s+/g, ' ').trim() === x.getAttribute('data-name')) { h.style.display = 'none'; } }); });   /* ★v1.3 위 「n / N · 이름」과 같은 제목이 또 나오던 것 숨김 */
+    /* ★v1.13 위 「n / N · 이름」 줄이 없으니 장 제목(h2)은 그대로 보임 */   /* ★v1.3 위 「n / N · 이름」과 같은 제목이 또 나오던 것 숨김 */
     var box = el.querySelector('.lfp'); function bk() { box.style.marginTop = document.getElementById('lfBk') ? '52px' : ''; }   /* ★v1.3 「‹ ○○로 돌아가기」 알약이 위 「n / N」 줄을 가리던 것 → 알약이 있을 때 그만큼 내림 */
     bk(); try { new MutationObserver(bk).observe(document.body, { childList: true }); } catch (e) { }
     show(0, 0);
@@ -236,9 +239,9 @@
       var P = window.LFProd, x = null; if (P && o.key) { P.all.forEach(function (z) { if (z.k === o.key) { x = z; } }); }
       var href = (o.enter && o.enter.href) || (x && x.hall && x.hall !== x.entry ? x.hall : ''); if (!href || el.querySelector('.ent')) { return; }   /* ★v1.5 세 칸 원칙: 입구 첫 단추 = ② 전체 보기(원장 hall) */
       var a = document.createElement('a'); a.className = 'ent'; a.href = href; a.textContent = (o.enter && o.enter.label) || ((x ? x.n : '') + ' 전체 보기') + ' ›';
-      if (!document.getElementById('lfiEntCss')) { var st = document.createElement('style'); st.id = 'lfiEntCss'; st.textContent = '.lfi a.ent{display:block;text-align:center;margin:4px 0 14px;padding:15px 12px;border-radius:14px;background:#1E4A76;color:#fff;font-weight:800;font-size:17px;text-decoration:none;word-break:keep-all}'; document.head.appendChild(st); }
+      if (!document.getElementById('lfiEntCss')) { var st = document.createElement('style'); st.id = 'lfiEntCss'; st.textContent = '.lfi a.ent{display:block;text-align:center;margin:14px 0 4px;padding:8px 4px;color:#1E4A76;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;word-break:keep-all}'; document.head.appendChild(st); }
       var s0 = el.querySelector('.pgs[data-pg="0"]') || el.querySelector('.lfi'), t = s0 && s0.querySelector('h1');
-      if (t && t.parentNode) { t.parentNode.insertBefore(a, t.nextSibling); } else if (s0) { s0.insertBefore(a, s0.firstChild); }   /* 맨 위 제목 바로 아래 = 첫 단추 */
+      if (s0) { s0.appendChild(a); }   /* ★v1.13 대표 23:09 「전체 보기가 왜 꼭대기에」 → 첫 장 맨 끝(견본 · 이미 만드신 분 아래) 작은 글 줄 */
       if (x && x.hallMine) {   /* ★v1.6 대표 20:43 「이미 만드신 분」도 ② 전체 보기로 · ② 맨 위 「내 ○○ ›」가 있다고 원장에 적힌(hallMine) 상품만 */
         [].forEach.call(el.querySelectorAll('a.pmn, #lfiMine a.v'), function (b) { b.href = href; });
         var mr = el.querySelector('#lfiMine .mr'); if (mr) { [].forEach.call(mr.querySelectorAll('a:not(.v)'), function (b) { b.parentNode.removeChild(b); }); var v = mr.querySelector('a.v'); if (v) { v.textContent = v.textContent.replace(/\s*›\s*$/, '').replace(/ · 수정$/, '') + ' · 수정 ›'; } }
@@ -251,8 +254,11 @@
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
     var h = '<div class="lfi">', cut = [];
-    if (o.title) h += '<h1>' + o.title + '</h1>';
+    var ld = '';   /* ★v1.14 긴 제목은 둘째 장으로 · 맨 위는 상품 이름 한 줄 */
+    if (o.title) { var pl = String(o.title).replace(/<[^>]*>/g, '').trim(), nm1 = (document.title || '').split(' · ')[0].trim();
+      if ((/<br/i.test(o.title) || pl.length > 16) && nm1 && nm1.length <= 16) { if (!o.hideH1) { h += '<h1>' + esc(nm1) + '</h1>'; } ld = String(o.title).replace(/<br\s*\/?>/gi, ' '); } else { h += '<h1>' + o.title + '</h1>'; } }
     cut.push(['title', h.length]);
+    if (ld) h += '<p class="ld">' + ld + '</p>';
     if (o.can && o.can.length) h += '<div class="bx bx0"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c, k) { return (c.d || c.ex || c.img) ? '<button type="button" class="cnb" data-ci="' + k + '"><b>' + c.ic + '</b><strong>' + esc(c.t) + '</strong><em>자세히 ›</em></button>' : '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
     cut.push(['can', h.length]);
     h += '<h2 class="sh">' + esc(o.sampleTitle || '이렇게 쓰여요') + '</h2>';
