@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ★ 261214 · [총괄-1214-03 ⑧ · 그때-1213-06] 「만들던 카드」 줄 말: 「19단계 중 20번째 화면까지」(옛 단계 수 · 차례가 바뀌어 틀림) → 「「인사말을 골라요」 화면까지 만들어 두셨어요」(화면 이름) · 결제만 남은 카드는 「끝까지 만들어 두셨어요」. [무손] 그 밖 전부 -->
 <!-- ★ 현재 버전 ▶ card/mine.html · v1.3 · 261212 · [운영-1212-04 ② 카카오 로그인 하나] 목록 위에 「내 카카오에 잇기」 상자(lf/acct.js · 동의 한 줄 · 잇기 · 다음에) · 이미 이었으면 「카카오에 이어져 있어요」 · [무손] 그 밖 전부 -->
 <!-- ★ 현재 버전 ▶ card/mine.html · v1.1 · 261203 · 옛 카드 날짜가 「2026-11-22T15:00:00.000Z」로 보이던 것 → 「2026년 11월 23일」 · 보내는 분이 없으면 「 · 」 앞 빈칸 없앰. -->
 <!-- (이전) ★ 현재 버전 ▶ card/mine.html · v1 · 261203 · [대표 13시 54분 · 13시 58분 · 13시 59분] 「내가 만든 카드」 — 공통 부품 lf/mine.js v0.1 에 카드 데이터만 넘김.
@@ -31,7 +32,7 @@
     throw new Error('no kakao')}}
   try{var ab=document.createElement('div');ab.id='lfAcctBox';var mm=document.getElementById('lfMine');mm.parentNode.insertBefore(ab,mm);LFAcct.box(ab,{what:'카드',back:'/card/mine.html'})}catch(e){}   /* v1.3 내 카카오에 잇기(운영-1212-04) */
   LFMine.mount('lfMine',{what:'카드',keys:'lfCardKeys',make:'/card/make.html',move:'/card/move.html',color:'#C8202F',
-    resume:function(cb){try{var q=indexedDB.open('lfCard',1);q.onupgradeneeded=function(){q.result.createObjectStore('d')};q.onsuccess=function(){try{var g=q.result.transaction('d').objectStore('d').get('resume');g.onsuccess=function(){var o=g.result;if(!o||!o.ST||!o.w||Date.now()-(o.at||0)>14*864e5){cb(null);return}cb({text:STEPS+'단계 중 '+(o.w+1)+'번째 화면까지 만들어 두셨어요'+(o.all?' · '+o.all:''),href:'/card/make.html?resume=1'})};g.onerror=function(){cb(null)}}catch(e){cb(null)}};q.onerror=function(){cb(null)}}catch(e){cb(null)}},
+    resume:function(cb){try{var q=indexedDB.open('lfCard',1);q.onupgradeneeded=function(){q.result.createObjectStore('d')};q.onsuccess=function(){try{var g=q.result.transaction('d').objectStore('d').get('resume');g.onsuccess=function(){var o=g.result;if(!o||!o.ST||!o.w||Date.now()-(o.at||0)>14*864e5){cb(null);return}cb({text:((o.wait&&o.wait.c&&o.wait.c.length)?'끝까지 만들어 두셨어요':(o.wt?'「'+o.wt+'」 화면까지 만들어 두셨어요':'만들던 카드가 있어요'))+(o.all?' · '+o.all:''),href:'/card/make.html?resume=1'})};g.onerror=function(){cb(null)}}catch(e){cb(null)}};q.onerror=function(){cb(null)}}catch(e){cb(null)}},
     load:function(c,k){return fetch(API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json()}).then(function(d){
       if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/card/?c='+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
       return {title:cc.to||'받는 분',sub:[cc.from||'',dd(cc.date)].filter(Boolean).join(' · '),img:th(cc.art),state:d.unpaid?'unpaid':(d.grade==='유료'?'paid':'free'),

@@ -1,5 +1,6 @@
 <!-- ★ 261023 · [할일 418 · 휴대폰 비밀번호 창] 여권번호 칸(LF-XXXXX)을 한 줄 textarea 로 — 크롬 · 삼성 휴대폰 비밀번호 창은 input 칸에만 붙음 · Enter = 자판 닫기 -->
-<!-- ★ 현재 버전 ▶ reenter.html · v2-32 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 연결 예정 · 여는 중 · 확인 중 · 이어짐 안내 「~요」. 큰 글 「문을 엽니다」는 그대로. [무손] 그 밖 v2-31 전부. -->
+<!-- ★ 현재 버전 ▶ reenter.html · v2-33 · 261214 · [총괄-1214-03 ② ⑪ · 우리-1213-05 크로스 점검] ① 이 휴대폰이 기억한 사랑흐름 여권번호(주소 id · lf_passport)를 번호 칸에 채워 바로 확인(자서전 「LF-••• 쓰던 곳으로 이어서 쓰기」에서 와도 다시 안 침) ② 고르기 칸에 「두 분의 여정」(여행지도 · 편지 · 한 편의 기록 셋을 한 칸에) ③ 「이(가)」 글자 → 받침 따라 「이」/「가」 ④ LC-(관계 나침반 결과 번호)를 넣으면 compass.html?r= 로 ⑤ 이 번호로 산 것이 하나도 없으면 「번호를 다시 확인」 안내. [무손] 그 밖 v2-32 전부 -->
+<!-- (이전) ★ reenter.html · v2-32 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 연결 예정 · 여는 중 · 확인 중 · 이어짐 안내 「~요」. 큰 글 「문을 엽니다」는 그대로. [무손] 그 밖 v2-31 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ reenter.html · v2-31 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) reenter.html · v2-30 · 261124 · [통합 표준 v0.2 단추 말 · 대표 261124 21:04 「글은 그냥 고치시고」] 번호 확인. 모양 · 동작은 그대로.
    (이전) reenter.html · v2-29 · 261111 · [공사 칸 ⑦ 말 · 577~579 · 점검표 말 사전 v1] 손님 화면 말 — 「마음 여행여권 · 관계 여권 · 마음관리청 · 앞말 없는 여권(여권번호)」 → 「사랑흐름 여권 · 사랑흐름 여권번호」 · 「바탕화면에 두기」 → 「홈 화면에 추가」 · 「장수」 → 「몇 명에게」 · 「담긴 여행」 → 「구성」 · 시트 칸 이름(여권번호)과 본부 표 머리 · 짧은 칩은 그대로 -->
@@ -278,6 +279,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#eef1f4;display:flex;justi
         <option value="map">마음 여행지도</option>
         <option value="letter">마음 여행편지</option>
         <option value="memoir">한 편의 기록</option>
+        <option value="life">두 분의 여정</option>
       </select>
       <div class="lfhave-btns" id="lfHaveBtns"></div>
       <div class="lfhave-note" id="lfHaveNote"></div>
@@ -902,7 +904,9 @@ if (document.readyState === 'loading') {
 <script>
 var LFHAVE_GAS='https://script.google.com/macros/s/AKfycbyTroJxyBICtL516b6l9KQ45eQRSaKspj35IXOKET2sHvbS_pAlH2gxM9mvBsVsZJ9X/exec';
 var LFHAVE_SHOWROOM='/showroom.html';
-var LFHAVE_NAME={map:'마음 여행지도', letter:'마음 여행편지', memoir:'한 편의 기록'};
+var LFHAVE_NAME={map:'마음 여행지도', letter:'마음 여행편지', memoir:'한 편의 기록', life:'두 분의 여정'};
+/* v2-33 받침 따라 이/가 */
+function lfJosa(w){ var c=String(w||'').charCodeAt(String(w||'').length-1); return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'가'; }
 var LFHAVE_DEST={
   map:    {cont:'/journey/',           read:'/journey/'},
   letter: {cont:'/l/',                 read:'/l/'},
@@ -944,6 +948,19 @@ function lfHavePaint(){
   }
 
   var k=sel.value;
+  /* v2-33 이 번호로 산 것이 하나도 없으면 — 「아직 …이 없어요」 대신 번호 다시 확인 */
+  if(!(LFHAVE_DATA.map&&LFHAVE_DATA.map.owned)&&!(LFHAVE_DATA.letter&&LFHAVE_DATA.letter.owned)&&!(LFHAVE_DATA.memoir&&LFHAVE_DATA.memoir.owned)){
+    btns.innerHTML=lfHaveBtn('sub','사랑흐름 여권 찾기',"go('find')");
+    note.innerHTML='이 번호로 산 것을 찾지 못했어요.<br>번호를 다시 확인해 주세요.'; return;
+  }
+  /* v2-33 두 분의 여정 = 여행지도 · 편지 · 한 편의 기록 셋 */
+  if(k==='life'){
+    var all=['map','letter','memoir'], have=all.filter(function(x){ return LFHAVE_DATA[x]&&LFHAVE_DATA[x].owned; });
+    if(have.length<3){ btns.innerHTML=lfHaveBtn('look','어떤 것인지 보러 가기',"location.href='/item/life/'"); note.innerHTML='이 사랑흐름 여권에는 아직 <b>두 분의 여정</b>이 없어요.<br>어떤 것인지 먼저 보고 오세요.'; return; }
+    btns.innerHTML=all.map(function(x){ var sx=LFHAVE_DATA[x]||{}, dx=LFHAVE_DEST[x], vx=LFHAVE_VERB[x], w=(x==='memoir'?(sx.writing>0?vx.cont:(sx.done>0?vx.read:vx.start)):(sx.done?vx.read:vx.start)); return lfHaveBtn(x==='map'?'':'sub', w, "lfHaveGo('"+(x==='memoir'&&sx.done>0&&!(sx.writing>0)?dx.read:dx.cont)+"')"); }).join('');
+    note.innerHTML='두 분의 여정은 <b>여행지도 · 편지 · 한 편의 기록</b> 셋이에요. 하나를 골라 이어 가세요.';
+    lfMyPaint(); return;
+  }
   var s=LFHAVE_DATA[k]||{};
   var nm=LFHAVE_NAME[k];
   var d=LFHAVE_DEST[k];
@@ -952,7 +969,7 @@ function lfHavePaint(){
 
   if(!s.owned){
     h = lfHaveBtn('look', '어떤 것인지 보러 가기', 'lfHaveShowroom()');
-    n = '이 사랑흐름 여권에는 아직 <b>'+nm+'</b>이(가) 없어요.<br>어떤 것인지 먼저 보고 오세요.';
+    n = '이 사랑흐름 여권에는 아직 <b>'+nm+'</b>'+lfJosa(nm)+' 없어요.<br>어떤 것인지 먼저 보고 오세요.';
     btns.innerHTML=h; note.innerHTML=n; return;
   }
 
@@ -970,7 +987,7 @@ function lfHavePaint(){
   } else if(s.done){
     h  = lfHaveBtn('', v.read, "lfHaveGo('"+d.read+"')");
     if(k==='letter'){ h += lfHaveBtn('sub', v.cont, "lfHaveGo('"+d.cont+"')"); }
-    n = '마치신 '+nm+'이(가) 있어요.';
+    n = '마치신 '+nm+lfJosa(nm)+' 있어요.';
   } else {
     h = lfHaveBtn('', v.start, "lfHaveGo('"+d.cont+"')");
     n = '아직 떠나지 않으셨어요. 지금 시작하실 수 있어요.';
@@ -1043,6 +1060,7 @@ function lfHaveState(st){
 function lfHaveCheck(force){
   var el=document.getElementById('ppInput'); if(!el){ return; }
   var v=(el.value||'').trim().toUpperCase(), err=document.getElementById('errMsg');
+  if(/^LC-[A-Z0-9]{4,}$/.test(v)){ location.href='/compass.html?r='+encodeURIComponent(v); return; }   /* v2-33 관계 나침반 결과 번호 */
   if(!/^LF[ML]?-[A-Z0-9]{4,}$/.test(v)){ if(err){ err.classList.add('on'); } return; }
   if(err){ err.classList.remove('on'); }
   el.value=v;
@@ -1084,6 +1102,7 @@ function lfHaveLookup(pp){
 function lfHaveWatch(){
   var el=document.getElementById('ppInput'); if(!el){ return; }
   var v=(el.value||'').trim().toUpperCase();
+  if(/^LC-[A-Z0-9]{4,}$/.test(v)){ LFHAVE_DATA=null; LFHAVE_PP=''; lfHaveState('done'); lfHavePaint(); var e2=document.getElementById('lfHaveWait'); if(e2){ e2.innerHTML='관계 나침반 결과 번호예요. <button type="button" class="again" onclick="location.href=\'/compass.html?r='+v+'\'">결과 다시 보기 ›</button>'; } return; }
   if(!/^LF[ML]?-[A-Z0-9]{4,}$/.test(v)){ LFHAVE_DATA=null; LFHAVE_PP=''; lfHaveState('done'); lfHavePaint(); return; }
   if(v===LFHAVE_PP && LFHAVE_DATA){ return; }
   if(LFHAVE_TIMER){ clearTimeout(LFHAVE_TIMER); }
@@ -1094,6 +1113,8 @@ function lfHaveWatch(){
   var boot=function(){
     var el=document.getElementById('ppInput');
     if(el){ el.addEventListener('input', lfHaveWatch); }
+    /* v2-33 이 휴대폰이 기억한 번호를 칸에 채움(자서전 「LF-••• 쓰던 곳으로 이어서 쓰기」에서 와도 다시 안 침) */
+    try{ if(el && !el.value){ var pp0=lfPassport(); if(/^LF[ML]?-[A-Z0-9]{4,}$/.test(pp0)){ el.value=pp0; try{ checkResume(); }catch(e1){} } } }catch(e0){}
     lfHavePaint();
     lfHaveWatch();
   };
