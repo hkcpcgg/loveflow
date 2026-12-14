@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.3.1 · 261212 · [총괄 · 대표 06:29 「카카오 채널로 문의하라면서 링크 단추가 없다 · 전수로 다 붙여」] 당첨 안내 글 아래 「카카오톡 채널 열기 ›」 단추 · 그 밖 v1.3 그대로
+   현재 버전 ▶ lf/event.js · v1.4 · 261214 · 상품 공사 · [총괄-1214-62 ⓑ · 63 · 65 · 대표 22:10 · 22:15] gift26 이름 「모바일 마음카드 선물권」 · 결제 상자 자리 = 결제 서버 값(얇은 빨간 두 줄로 지움) › 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 › 작은 줄 「12월 25일까지」 › 단추 「선물권 사용하기」(한 줄 · 「0원」 · 「한 장」 안 씀) · [무손] 그 밖 v1.3.1 전부
+   (이전) lf/event.js · v1.3.1 · 261212 · [총괄 · 대표 06:29 「카카오 채널로 문의하라면서 링크 단추가 없다 · 전수로 다 붙여」] 당첨 안내 글 아래 「카카오톡 채널 열기 ›」 단추 · 그 밖 v1.3 그대로
    (이전)    현재 버전 ▶ lf/event.js · v1.3 · 261210 · [소통 727 · 대표 「권고대로 오케이」 20:04] gift26 만들기 맨 위 한 줄 「🎁 디지털 마음카드 선물권으로 만들어요」만(line) · 결제 상자 자리 큰 줄(big) 뺌 · [무손] 그 밖 v1.2 전부
    (이전) lf/event.js · v1.2 · 261210 · 상품 공사 · [소통 719 · 대표 「ok」 12월 10일 18시 27분] 행사 gift26 「디지털 마음카드 선물권」 한 칸(선물권 주소 /card/gift/ 에서 표시 · 마감 12월 25일 밤 12시 · 서버 21) · 주소 ?ev=gift26 으로 와도 표시(카톡 › 바깥 브라우저로 넘어가도 이어지게) · 의견 단추 없는 행사(nofb)는 응모 칸을 그리지 않음 · 화면 말에 값 · 「무료」 · 「휴대폰 하나에 한 장」 없음 · [무손] xmas26 · 그 밖 v1.1 전부
    (이전) lf/event.js · v1.1 · 261208 · 공통 부품 P30 「행사 틀」 · 상품 공사가 고침(총괄 창 저장소 막힘 · 소통 638)
@@ -36,12 +37,12 @@
         ['받은 분 반응은 어땠나요?', ['무척 좋아했어요', '고맙다고 했어요', '특별한 반응은 없었어요', '아직 보내지 않았어요']],
         ['다음에도 보내고 싶으세요?', ['꼭 다시 보내고 싶어요', '특별한 날에 보내고 싶어요', '아직 잘 모르겠어요', '지금은 생각이 없어요']]]
     },
-    gift26: {   /* ★v1.2 디지털 마음카드 선물권 · 소통 719 · 선물권 주소 /card/gift/ 에서만 표시 */
-      name: '디지털 마음카드 선물권', icon: '🎁',
-      line: '🎁 디지털 마음카드 선물권으로 만들어요',   /* ★v1.3 소통 727 대표 OK · 맨 위 한 줄은 이것만 */
-      top: '', big: '',
-      go: '선물권으로 완성하기', busy: '선물권으로 완성하는 중이에요…',
-      note: '12월 25일까지 언제든 보낼 수 있습니다.',
+    gift26: {   /* ★v1.4 모바일 마음카드 선물권(대표 16:57) · 값 줄 대표 22:10 · 22:15 — 값은 얇은 빨간 두 줄 · 「한 장」 · 「0원」 안 씀 · 단추 한 줄 */
+      name: '모바일 마음카드 선물권', icon: '🎁',
+      line: '🎁 모바일 마음카드 선물권으로 만들어요',
+      top: '', big: '<s class="lfev-x" id="lfevX"></s><b class="lfev-f">모바일 마음카드 선물권을 받으신 분은 무료입니다</b>',
+      go: '선물권 사용하기', busy: '선물권을 쓰는 중이에요…', noIcon: true,
+      note: '12월 25일까지',
       nofb: true
     }
   };
@@ -81,6 +82,7 @@
   /* ── 모양: 결제 상자(pay-one .lfpo)를 그대로 쓰고 모자란 것만 ── */
   var css = '.lfev-top{margin:10px auto 4px;max-width:560px;padding:10px 14px;border-radius:14px;background:#1E4A76;color:#fff;text-align:center;font-size:14px;line-height:1.55}.lfev-top b{color:#F3D98B}'
     + '.lfpo .lfev-big{margin:6px 0 10px;font-size:16.5px;font-weight:800;color:#C8202F;line-height:1.5;text-align:center}'
+    + '.lfpo .lfev-x{display:block;font-size:14px;font-weight:400;color:#8A8F96;text-decoration:line-through;text-decoration-color:#D0021B;text-decoration-style:double;text-decoration-thickness:1px}.lfpo .lfev-x:empty{display:none}.lfpo .lfev-f{display:block;color:#1E4A76;word-break:keep-all}'
     + '.lfpo .lfev-q{margin:0 0 12px}.lfpo .lfev-q p{margin:0 0 6px;font-weight:800;font-size:14.5px}'
     + '.lfpo .lfev-q .bs{display:grid;grid-template-columns:1fr 1fr;gap:6px}'
     + '.lfpo .lfev-q .bs button{min-height:44px;padding:10px 6px;border-radius:12px;border:1px solid #E4E0D8;background:#fff;font:inherit;font-size:13.5px;color:#1D2433;cursor:pointer}'
@@ -111,7 +113,8 @@
     box.innerHTML = '<div class="lfpo"><h4>' + E.icon + ' ' + esc(E.name) + '</h4>'
       + (E.big ? '<div class="lfev-big">' + E.big + '</div>' : '')
       + '<div class="s">' + esc(E.note) + '</div>'
-      + '<button type="button" class="go" id="lfevGo">' + E.icon + ' ' + esc(E.go) + '</button></div>';
+      + '<button type="button" class="go" id="lfevGo">' + (E.noIcon ? '' : E.icon + ' ') + esc(E.go) + '</button></div>';
+    try { var xx = document.getElementById('lfevX'); if (xx && window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (n > 0) { xx.textContent = Number(n).toLocaleString('ko-KR') + '원'; } }); } } catch (eX) { }   /* v1.4 지운 값은 결제 서버 값 그대로(지어내지 않음) */
     document.getElementById('lfevGo').onclick = function () {
       var b = this; if (b.disabled) { return; } b.disabled = true; b.textContent = E.busy;
       var s = SENT[0];
