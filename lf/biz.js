@@ -1,5 +1,9 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.5 · 2026-12-06 · 상품 공사 · 우리 이야기 부탁(20시 25분 「카카오 로그인으로 불러오기」 가 · 나)
+ * ★ 현재 버전 ▶ lf/biz.js · v0.6 · 2026-12-14 · 상품 공사 · [표준 사전 v1.2 1-1 「기본 정보 채우기 셋」 · 3장 biz.js(→v0.6 상품 공사) · 총괄-1214-47 ②]
+ *   v0.6: 첫 고르기 = 셋(📷 명함으로 입력하기 · 📇 내 명함에서 불러오기 · ✏️ 직접 적기) · 같은 모양 단추 셋 · 「직접 적기」는 늘 보임(O.onSelf 가 있으면 그것을 부름)
+ *         · 칸 하나 더: 카톡 문의 링크(kakao · 있으면) + 「카톡 문의 링크 만드는 법 ›」 접힌 세 줄(총괄-1214-47 ① 글 그대로) · 칸 안내 「길 찾기」→「내비」 · 「고쳐 쓰기」→「수정 · 관리」(사전 1-4) · get() 에 kakao
+ *         · 그 밖 v0.5 전부 그대로(조회 · 끝 4자리 · 카카오 길 · 명함 사진 UriParts.scan)
+ *   (이전) lf/biz.js · v0.5 · 2026-12-06 · 상품 공사 · 우리 이야기 부탁(20시 25분 「카카오 로그인으로 불러오기」 가 · 나)
  *   v0.5: 카카오 길 받는 쪽만(KAKAO 는 그대로 false · 고를 창이 지어지면 켬) — ①작은 창 주소에 &back=지금 주소(# 뺌) · 작은 창이 보내는 글은 우리 이야기(https://uriyagi.kr)에서 온 것만 받음
  *         ②카톡 안처럼 작은 창의 opener 가 끊기면 우리 이야기가 원래 주소로 돌려보내며 끝에 #lfbiz=번호.표 → 부품이 읽고 주소에서 지운 뒤 recBizPick(no · tok)으로 채움(사업장 홍보 「네」로) · 표가 안 맞으면 조회 칸에 까닭 한 줄
  *         · 그 밖 v0.4(명함 사진 찍기 · 조회 · 끝 4자리) 전부 그대로
@@ -41,11 +45,14 @@
     { k: 'name', n: '상호 · 단체 이름', ph: '예) 복요리 맛집 다복', need: 1 },
     { k: 'owner', n: '대표자', ph: '예) 유형숙' },
     { k: 'tel', n: '전화', ph: '예) 031-948-2714', type: 'tel', need: 1, hint: '전화 · 문자 단추가 저절로 생겨요' },
-    { k: 'addr', n: '주소', ph: '예) 경기 파주시 탄현면 매봉길 17-13', hint: '길 찾기 단추가 저절로 생겨요' },
+    { k: 'kakao', n: '카톡 문의 링크', ph: '있으면 붙여 넣기 · 예) open.kakao.com/o/…', opt: 1, help: 1 },
+    { k: 'addr', n: '주소', ph: '예) 경기 파주시 탄현면 매봉길 17-13', hint: '내비 단추가 저절로 생겨요' },
     { k: 'book', n: '예약 · 신청 주소', ph: '있으면 붙여 넣기 · 예) 네이버 예약 주소', hint: '네이버 지도에서 내 사업장 › 예약 › 공유 › 링크 복사', opt: 1 },
     { k: 'card', n: '디지털 명함 주소', ph: '있으면 붙여 넣기 · 예) uriyagi.kr/card/C-1001', hint: '우리 이야기 디지털 명함 화면 › 공유 › 링크 복사', opt: 1 }
   ];
   var ST = { on: null, info: {}, look: 0 }, O = {}, EL = null;
+  /* v0.6 총괄-1214-47 ① 글 그대로 · 접힌 한 줄(details) */
+  var KHELP = '<details class="kh"><summary>카톡 문의 링크 만드는 법 ›</summary><p>카톡 채널이 없어도 돼요.<br>① 카카오톡 › 채팅 › 오른쪽 위 💬+ › 오픈채팅 › 1:1 채팅방 만들기<br>② 방 이름에 가게 이름을 넣고 완료<br>③ 만든 방의 링크를 복사해 여기에 붙여 넣어 주세요.<br>손님이 누르면 친구 추가 없이 바로 사장님과 1:1 대화가 열려요. (카카오톡 채널이 있으면 채널 주소를 넣어도 돼요.)</p></details>';
   var UY = 'https://uriyagi.kr';   /* v0.5 카카오 길 · 고를 창이 있는 곳 */
   var RET = (function () {   /* v0.5 카톡 안 등 opener 가 끊겼을 때 우리 이야기가 돌려보내는 꼬리 #lfbiz=번호.표 */
     try {
@@ -102,6 +109,8 @@
       + '.lfb .lfb-lk .it{display:block;width:100%;text-align:left;border:1.5px solid #D9D2C5;background:#fff;border-radius:12px;padding:12px;margin-top:8px;font:700 15px inherit;cursor:pointer}.lfb .lfb-lk .it.on{border-color:#1E4A76;box-shadow:0 0 0 3px rgba(30,74,118,.15)}'
       + '.lfb .lfb-lk .ms{margin-top:10px;font-size:14px;line-height:1.55;color:#8A2A1F}.lfb .lfb-lk .ok{color:#1F6B33;font-weight:800}'
       + '.lfb .lfb-lk .sc{display:block;width:100%;border:0;border-radius:14px;padding:15px 10px;margin:0 0 12px;background:#C8202F;color:#fff;font:800 17px inherit;cursor:pointer;word-break:keep-all}.lfb .lfb-lk .sc small{display:block;font-weight:600;font-size:12.5px;opacity:.9;margin-top:3px}'
+      + '.lfb .lfb-lk .c3{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #D9D3C7;background:#fff;border-radius:14px;padding:13px 12px;margin:0 0 10px;font:inherit;cursor:pointer;color:#1E4A76}.lfb .lfb-lk .c3>span{width:38px;height:38px;border-radius:50%;background:#EEF3F8;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}.lfb .lfb-lk .c3 b{font-size:15.5px}.lfb .lfb-lk .c3 small{display:block;font-weight:400;color:#4A525C;font-size:12.5px;margin-top:2px}'
+      + '.lfb .kh{margin:-4px 0 12px}.lfb .kh summary{font-size:13px;color:#1E4A76;font-weight:700;cursor:pointer;list-style:none}.lfb .kh p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#4A525C;background:#F7F4EE;border-radius:10px;padding:10px 12px}'
       + '.lfb .lfb-lk .sk{display:block;margin:10px auto 0;border:0;background:none;color:#6A737D;font:700 13.5px inherit;text-decoration:underline;cursor:pointer}';
     document.head.appendChild(s);
   }
@@ -117,9 +126,9 @@
       h += '<div class="nt"><b>사업장 · 단체 정보</b>' + (LIVE ? '조회로 불러오거나 ' : '') + '아래에 한 번만 적어 주세요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</div>';
       F.forEach(function (f) {
         if (O.fields && O.fields.indexOf && O.fields.indexOf(f.k) < 0) { return; }   /* v0.3 fields:['name','tel'] — 보일 칸만 */
-        h += '<label><span>' + esc(f.n) + (f.need ? '' : '<i>' + (f.opt ? '있으면' : '선택') + '</i>') + '</span><input data-k="' + f.k + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.ph) + '" value="' + esc(i[f.k] || '') + '">' + (f.hint ? '<em>' + esc(f.hint) + '</em>' : '') + '</label>';
+        h += '<label><span>' + esc(f.n) + (f.need ? '' : '<i>' + (f.opt ? '있으면' : '선택') + '</i>') + '</span><input data-k="' + f.k + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.ph) + '" value="' + esc(i[f.k] || '') + '">' + (f.hint ? '<em>' + esc(f.hint) + '</em>' : '') + '</label>' + (f.help ? KHELP : '');
       });
-      h += '<p class="later">지금 없는 칸은 비워 두셔도 돼요. 나중에 「내가 만든 카드 › 고쳐 쓰기」로 채워도 주소는 그대로예요.</p>';
+      h += '<p class="later">지금 없는 칸은 비워 두셔도 돼요. 나중에 「수정 · 관리」에서 채워도 주소는 그대로예요.</p>';
     }
     h += '</div>';
     EL.innerHTML = h;
@@ -143,11 +152,10 @@
       return '<b>내 것을 골라 주세요</b>' + LK.rows.map(function (r, k) { return '<button type="button" class="it' + (k === LK.sel ? ' on' : '') + '" data-i="' + k + '">' + (k === LK.sel ? '✓ ' : '') + esc(r.name) + ' · ' + esc(r.owner || '') + '<br><small style="color:#6A737D">디지털 명함 ' + esc(r.id) + '</small></button>'; }).join('')
         + (LK.sel >= 0 ? '<label style="margin-top:10px"><span>전화번호 끝 4자리를 넣어 주세요</span><input class="t4" inputmode="numeric" maxlength="4" placeholder="예) 2714"><em>명함에 적힌 전화 · 휴대폰 어느 쪽이든 돼요(본인 확인)</em></label><div class="r2"><button type="button" class="y" data-a="pick">확인</button><button type="button" class="n" data-a="b1">다시 찾기</button></div>' : '<div class="r2"><button type="button" class="n" data-a="b1">다시 찾기</button></div>') + m;
     }
-    return '<button type="button" class="sc" data-a="scan">📷 명함 사진 찍기<small>명함 사진 한 장이면 기본 정보 입력 끝 · 확인만 눌러 주세요</small></button>'   /* ★v0.4 */
-      + '<b>사랑흐름에서 만든 디지털 상품이 있으세요?</b><p>디지털 명함(모바일 명함) · 모바일 홈페이지가 있으면 상호 · 전화 · 주소 · 예약 주소를 그대로 불러올게요.</p>'
-      + '<button type="button" class="go3" data-a="open">🔎 내 디지털 상품 조회하기</button>'
+    return '<button type="button" class="c3" data-a="scan"><span>📷</span><b>명함으로 입력하기<small>지금 찍기 · 저장된 사진</small></b></button>'   /* ★v0.6 사전 1-1 기본 정보 채우기 셋 */
+      + '<button type="button" class="c3" data-a="open"><span>📇</span><b>내 명함에서 불러오기<small>상호 + 대표자로 찾기</small></b></button>'
       + (KAKAO ? '<button type="button" class="kk" data-a="kakao">💬 카카오 로그인으로 불러오기</button>' : '')
-      + (O.ask === false && O.fields === false ? '' : '<button type="button" class="sk" data-a="skip">없어요 · 건너뛰기</button>') + m;
+      + '<button type="button" class="c3" data-a="skip"><span>✏️</span><b>직접 적기</b></button>' + m;
   }
   function relook() { var w = EL.querySelector('#lfbLk'); if (w) { w.innerHTML = lookHtml(); wireLook(); } }
   function filled(info) { ST.info = info; keep(); ST.look = 3; LK.msg = ''; draw(); fire(); try { var w = EL.querySelector('#lfbLk'); w && w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }
@@ -167,7 +175,7 @@
         var a = b.getAttribute('data-a');
         if (a === 'scan') { scanCard(); return; }   /* ★v0.4 명함 사진 · 우리 이야기 부속 UriParts.scan */
         if (a === 'open' || a === 'b1') { ST.look = 1; LK.msg = ''; relook(); return; }
-        if (a === 'back' || a === 'skip') { ST.look = 0; LK.msg = ''; if (a === 'skip') { w.style.display = 'none'; var f = EL.querySelector('input[data-k]'); f && f.focus(); } else { relook(); } return; }
+        if (a === 'back' || a === 'skip') { ST.look = 0; LK.msg = ''; if (a === 'skip') { if (O.onSelf) { O.onSelf(); return; } w.style.display = 'none'; var f = EL.querySelector('input[data-k]'); f && f.focus(); } else { relook(); } return; }   /* v0.6 직접 적기 · onSelf 가 있으면 그 화면으로 */
         if (a === 'find') {
           LK.n = w.querySelector('.qn').value.trim(); LK.o = w.querySelector('.qo').value.trim();
           if (LK.n.length < 2 || !LK.o) { LK.msg = '상호(두 글자 이상)와 대표자 이름을 둘 다 적어 주세요.'; relook(); return; }
@@ -223,7 +231,7 @@
       srvPick(r.no, '', r.tok, function (info, j) { if (!info) { ST.look = 1; LK.msg = why(j); draw(); return; } filled(info); });
     }
   }
-  function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
+  function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', kakao: i.kakao || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.5' };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.6' };
 })();
