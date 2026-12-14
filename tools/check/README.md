@@ -14,3 +14,4 @@ Playwright 필요: `pip install playwright --break-system-packages && playwright
   한계: 로그인 · 서버 자료로 그려지는 화면(내 명함 관리 로그인 뒤 등)은 서버를 못 불러 빠짐 → 각 방이 실폰으로
 
 - std21.py — 표준 v2.1 전수(261213): 실주소로 열고 로컬 파일로 돌려줌(틀이 실제 주소로 가름) · 화면 오류 · 「여권」 단독 · 고객 결과물 두 줄 · `python3 tools/check/std21.py <loveflow> <uriyagi> /tmp/std21.json` · 약 4분(셋 나란히) · 295화면
+- phone.py — 휴대폰 화면 그대로 찍기(261214 · 크롬 창이 360 폭으로 안 줄어드는 문제 대신): `python3 tools/check/phone.py <loveflow> <uriyagi> <출력 폴더> [--kakao] [--wide=412] [--full] [--click="단추 글자"] <주소…>` · 실주소로 열고 두 저장소 파일로 돌려줌 · 서버 자료는 비어 보일 수 있음
