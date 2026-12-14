@@ -1,4 +1,8 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.4 · 261214 · 상품 공사 · [대표 22:10 · 22:15 · 총괄-1214-63 · 65] 6화면 값 줄: 선물권(ev=gift26)으로 온 분 = 값(얇은 빨간 두 줄로 지움) · 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 · 「12월 25일까지」 · 보통 손님 = 「한 장」 뺌 · [무손] 그 밖 v4.3 전부
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.8 · 261214 · 상품 공사 · [대표 23:39 「모바일 기본 기능 어디 갔냐」] 서명 뒤 · 다 됐어요 앞에 「카드 맨 아래 단추를 확인해요」(lf/biz.js 물음 없이 채우기 셋 + 전화 · 내비 · 예약 · 명함 단추) 기본 길로
+   (이전) card/make-wiz.js · v4.7 · 261214 · 상품 공사 · [대표 23:29 · 12/8 결정 지킴] 사업장 홍보 물음은 ?biz=1 로 온 때만 맨 앞 · 일반 길 = 카드 그림 › 받는 분(칸 하나 · 누르는 말 · ✏️ 직접 쓰기) › 인사말 › 보내는 분 이름과 서명(손글씨 칸 하나 · 안 쓰면 「다음」 안 됨 · 이름 칸 걷음) › 다 됐어요 · 만들 때 봉투의 「○○ 드림」 · 직인 감춤 · 옛 알림 「바로 수정할 수 있어요」 걷음(make.html)
+   (이전) card/make-wiz.js · v4.6 · 261215 · 상품 공사 · [대표 22:41 · 22:54 · 총괄-1214-70 · 73 · 상품-1214-49 ③ 지금 있는 말만] 한 틀: 첫 화면 lf/biz.js 원래 물음(고르지 않으면 아니요) › 「네」면 카드 맨 아래 단추 확인(B3) › 카드 그림(넷씩 · 그림 더 보기 · 내 사진 · 내가 만든 카드 올리기) › 받는 분(봉투 아래 칸 하나 + 누르면 들어가는 말 다섯 · 여러 분 이름 적기 ›) › 인사말(글 칸 하나 · 받는 분에 맞는 글 · 권하는 인사말 › 글 셋) › 보내는 분 이름과 서명(원래 화면) › 다 됐어요(원래 6/6) · [무손] v4.5 값 줄 · 번호 걷음 · ‹ 앞 화면
+   (이전) card/make-wiz.js · v4.5 · 261214 · 상품 공사 · [대표 22:22 시안 OK · 총괄-1214-64 · 사전 v1.3 4장 2] 기본 길 줄임: 첫 그림 기본 › 받는 분(안 적으면 「고마운 분께」) › 인사말(갈래 다섯 + 더 보기 · 갈래마다 글 셋 · 첫 글 기본 · 분위기 · 말투 · 길이 · 저장 걷음 · 종교 갈래 없음 · 직접 쓰기 ›) › 보내는 분(이름 한 칸 · 기억된 상호 채움) › 다 됐어요 · 봉투 세트 · 손글씨 서명은 더 꾸미기로 · [무손] 그 밖 v4.4 전부
+   (이전) card/make-wiz.js · v4.4 · 261214 · 상품 공사 · [대표 22:10 · 22:15 · 총괄-1214-63 · 65] 6화면 값 줄: 선물권(ev=gift26)으로 온 분 = 값(얇은 빨간 두 줄로 지움) · 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 · 「12월 25일까지」 · 보통 손님 = 「한 장」 뺌 · [무손] 그 밖 v4.3 전부
    (이전) card/make-wiz.js · v4.3 · 261214 · [총괄-1214-03 ⑥ · 그때-1213-06 크로스 점검] 마지막 6/6 화면에서 아래 「← 이전」 바를 붙박이에서 풀어 내용 아래로 · 알림(토스트)은 화면 위로 — 「👇 여기를 누르세요」 · 「짜잔, 카드 보기」를 덮지 않음 · 「짜잔」 아래 값 한 줄 · 「만들던 카드가 있어요」 말에서 번호(「5번째 화면」 — 건너뛰는 화면까지 세어 틀림) 걷고 화면 이름만(⑧)(만들기 · 미리 보기는 무료 · 보낼 때 한 장 ○○원 — 결제 서버 값 그대로 · ⑦). [무손] 그 밖 전부. */
 /* v4.2 · 261212 · [총괄-1212-02 ⑤ 말 사전] 손님 말 「고쳐 · 고친 · 고칠」 › 「수정」 · [무손] 그 밖 전부
    (이전)  ★ 현재 버전 ▶ card/make-wiz.js · v4.1 · 261209 · [대표 12/9 9:31 실폰 「카드 고르기를 열면 준비해 놓은 화려한 카드가 먼저 · 내 사진 · 내가 만든 카드 고르기는 맨 아래 · 처음 화면이 뭘 만들어야 되는 걸로 착각」] ①그림 화면: 그림을 고르기 전에는 위 빈 큰 칸(「준비된 카드나 사진을 넣어 주세요」)을 감춤 · 준비된 그림 갈래가 맨 위 · 「📷 내 사진 · 내가 만든 카드 올리기」는 맨 아래 작은 줄로 · 고르면 위에 큰 그림 · 설명 「준비된 그림 가운데 마음에 드는 것을 한 번 누르세요」 · [무손] 그 밖 v4.0 전부
@@ -42,7 +46,7 @@
     { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','bok','candle'] },
     { t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise'] }
   ];
-  var OPEN = {}, MORE = {}, STEP = 6;   /* v2.2 갈래마다 여섯 장씩 · 「더 보기」로 여섯 장 더 */
+  var OPEN = {}, MORE = {}, STEP = 4;   /* v4.6 넷씩 · 「그림 더 보기」 */   /* v2.2 갈래마다 여섯 장씩 · 「더 보기」로 여섯 장 더 */
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var KIDX = {}; ART.forEach(function (a, i) { KIDX[a.k] = i; });
   GRP.forEach(function (g) { var ny = g.k[0].indexOf('pn') === 0; g.i = g.k.map(function (k) { return KIDX[k]; }).filter(function (i) { return i != null; }); if (!ny) { shuffle(g.i); } });
@@ -106,13 +110,14 @@
   function exRow(n, t) { return { s: 1, t: t, show: ['#packBox'], row: n, ex: 'env', when: exOn('env') }; }
   var WZ = [
     /* ?biz=1 사업용 입구 — 사업장 더하기가 맨 앞에 펼쳐진 채 */
-    with2(B0, { when: b1 }), with2(B1, { when: b1On }), with2(B2, { when: b1On }), with2(B3, { when: b1On }),
+    with2(B0, { when: b1 }), with2(B1, { when: b1On }), with2(B2, { when: b1On }), with2(B3, { when: b1On }),   /* v4.7 12/8 대표 결정대로 ?biz=1 로 온 때만 · 일반 길은 카드부터 · 사업장 홍보는 다 됐어요 아래 더 꾸미기 */
     /* ── 일반 길 6단계 ── */
     { s: 1, t: '카드 그림을 골라요', sub: '준비된 그림 가운데 마음에 드는 것을 한 번 누르세요.', show: ['#cover', '.h3t', '#arts'], ok: function () { return ST.cover != null; }, need: '카드 그림을 먼저 한 장 골라 주세요', point: '#arts' },
-    { s: 1, t: '봉투를 골라요', sub: '그림에 맞는 봉투 세트를 골라 두었어요. 그대로 「다음」을 눌러도 돼요.', show: ['#wzSets', '#packBox'], row: '세트', set: 1 },
-    { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '#menv', '#rmode', '.pane'], ok: function () { try { return wmOk(); } catch (e) { return true; } }, need: '받는 분 이름이나 부르는 말을 적어 주세요', point: '.pane.on' },
-    { s: 3, t: '인사말을 골라 수정해요', sub: '갈래를 누르고 글을 고르면 아래 칸에 들어가요. 바로 수정해도 돼요.', show: ['#moods', '#tone', '#seg', '#more', '.h3t', '#gre', '.paper', '#manyNote', '.srow'], gre: 1 },
-    { s: 4, t: '보내는 분 이름과 서명', sub: '이름은 꼭 적어 주세요. 서명은 손가락으로 써요 · 안 써도 돼요.', show: ['.meta2', '.pad', '#hwsave', '.btnrow'], hide: ['#recBtn'], tab: 'sig', ok: function () { return !!($('from').value || '').trim(); }, need: '보내는 분 이름을 적어 주세요  예) 복요리 맛집 다복', point: '#from' },
+    { s: 1, t: '봉투를 골라요', sub: '그림에 맞는 봉투 세트를 골라 두었어요. 그대로 「다음」을 눌러도 돼요.', show: ['#wzSets', '#packBox'], row: '세트', set: 1, ex: 'env', when: exOn('env') },   /* v4.5 기본 길에서 빼고 더 꾸미기로(대표 22:22 시안 OK) */
+    { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '.pane'], who: 1, sub: '' },   /* v4.6 봉투 바로 아래 칸 하나 · 누르면 칸에 들어가는 말 · 여러 분 이름은 접힌 줄 */   /* v4.5 기본값으로 넘어감 */
+    { s: 3, t: '인사말을 골라 수정해요', sub: '갈래를 누르고 글을 고르면 아래 칸에 들어가요. 바로 수정해도 돼요.', show: ['.paper', '#gre', '#manyNote'], gre: 1, sub: '' },   /* v4.6 글 칸 하나 · 받는 분에 맞는 글 · 권하는 인사말 › 누르면 글 셋 */   /* v4.5 분위기 · 말투 · 길이 · 저장 걷음 · 갈래 다섯 + 글 셋 */
+    { s: 4, t: '보내는 분 이름과 서명', sub: '', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn', '.meta2', '#tabs'], tab: 'sig', ok: function () { return !!(ST.hw && ST.hw.sig); }, need: '먼저 손으로 써 주세요', point: '.pad' },   /* v4.7 대표 23:29 — 이름 칸 걷음 · 손글씨 칸 하나(이름이든 서명이든) · 안 쓰면 「다음」 안 됨 */
+    { s: 5, t: '카드 맨 아래 단추를 확인해요', sub: '', show: ['#lfBiz', '#att', '#gWrap'], biz: 1, mob: 1, ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att', when: function () { return !BIZ1; } },   /* v4.8 대표 23:39 모바일 기본 기능(전화 · 내비 · 예약 · 명함 단추)은 기본 길 — 묻지 않고 명함에서 채우기 셋 + 단추 확인 · 서명 뒤 · 다 됐어요 앞 */
     /* ── 더 꾸미기(다 됐어요 화면에서 누를 때만) ── */
     with2(B0, { t: '사업장 · 단체 홍보를 더해요', sub: '「네」를 누르고 상호와 전화를 적으면 카드 맨 아래에 전화 · 길 찾기 · 명함 단추가 생겨요.', ex: 'biz', when: exOn('biz') }),
     with2(B1, { ex: 'biz', when: exBiz }), with2(B2, { ex: 'biz', when: exBiz }), with2(B3, { ex: 'biz', when: exBiz }),
@@ -212,6 +217,10 @@
     + '.wzok{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:#E8F7EE;color:#047A3A;font:800 13px "Noto Sans KR"}'
     + '.wzpoint{outline:3px solid #E3A008;outline-offset:3px;border-radius:12px;animation:wzBlink .5s 3}@keyframes wzBlink{50%{outline-color:transparent}}'
     + '.wzfg{position:absolute;z-index:40;font-size:34px;pointer-events:none;animation:wzTap 1s ease-in-out 3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}@keyframes wzTap{50%{transform:translateY(-10px)}}'
+    + '#cover{max-width:170px;margin:0 auto}'
+    + '#menv2 .whom b,#menv2 .lfpk-chop{display:none!important}'
+    + '#gre:not(.wzopen){display:none!important}#gre.wzopen{display:block}'
+    + '.wzown{display:block;margin:10px 0 0;border:0;background:none;color:#1E4A76;font:700 14px "Noto Sans KR";cursor:pointer;padding:6px 0}.wzgre .wzgm{border-style:dashed}'
     + '.wzgre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.wzgre button{padding:9px 14px;border-radius:999px;border:1.5px solid #cfc6b5;background:#fff;font:700 14px "Noto Sans KR";color:#1E2B4A;cursor:pointer}.wzgre button.on{background:#1E4A76;border-color:#1E4A76;color:#fff}'
     + '.pad{position:relative;margin-left:14px!important;margin-right:14px!important}.wzlock{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-radius:inherit;background:rgba(255,255,255,.82);border:2px dashed #1E4A76;cursor:pointer;font:800 17px "Noto Sans KR";color:#1E4A76}'
     + '.wzlock small{font:500 13px "Noto Sans KR";color:#5b6470}.wzdone{display:block;margin:8px auto 0;padding:9px 18px;border-radius:999px;border:0;background:#E8F7EE;color:#047A3A;font:800 14px "Noto Sans KR";cursor:pointer}'
@@ -226,7 +235,7 @@
   wrap.insertBefore(hd, wrap.firstChild);
   (function () { var nv = document.querySelector('.lf-nav'); if (nv) { document.documentElement.style.setProperty('--wztop', nv.offsetHeight + 'px'); } })();
   (function () { var b = document.getElementById('wzHow'); if (!b) return; b.onclick = function () { if (window.LFHowto) { LFHowto.open('make'); return; } var sc = document.createElement('script'); sc.src = '/card/howto.js?v=1'; sc.onload = function () { if (window.LFHowto) LFHowto.open('make'); }; document.head.appendChild(sc); }; })();
-  var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">← 이전</button><button type="button" class="nx" id="wzNext">다음 ›</button>';
+  var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">‹ 앞 화면</button><button type="button" class="nx" id="wzNext">다음 ›</button>';
   wrap.appendChild(ft);
 
   /* ── 다른 곳(카드 보기의 「수정」 · 선물 결제에서 돌아옴)이 단계를 옮기면 틀도 따라감 ── */
@@ -251,12 +260,12 @@
     (w.show || []).forEach(function (q) { each(sec.querySelectorAll(q), function (e) { var x = e; while (x && x !== sec) { x.classList.remove('wzx'); x = x.parentNode; } }); });
     (w.hide || []).forEach(function (q) { each(sec.querySelectorAll(q), function (e) { e.classList.add('wzx'); }); });
     if (w.s === 1 && !w.row) { secOf(1).querySelector('.h3t').textContent = '카드 그림'; }
-    try { if (w.biz && window.LFBiz && $('lfBiz') && !$('lfBiz').__m) { $('lfBiz').__m = 1; LFBiz.mount('lfBiz', { what: '카드', on: (ST.bizOn === true || ST.bizOn === false) ? ST.bizOn : null, value: ST.bizInfo || null, onChange: function () { wzMark(); } }); } else if (w.biz && window.LFBiz && (ST.bizOn === true || ST.bizOn === false) && LFBiz.get().on === null) { LFBiz.set(ST.bizOn, ST.bizInfo || null); } } catch (eB) { }   /* 이어 만들기 · 고쳐 쓰기로 채운 값 */
+    try { if (w.biz && window.LFBiz && $('lfBiz') && !$('lfBiz').__m) { $('lfBiz').__m = 1; LFBiz.mount('lfBiz', { what: '카드', ask: w.mob ? false : undefined, on: (ST.bizOn === true || ST.bizOn === false) ? ST.bizOn : null, value: ST.bizInfo || null, onChange: function () { if (w.mob) { try { bizApply(); } catch (eA) { } } wzMark(); } }); } else if (w.biz && window.LFBiz && (ST.bizOn === true || ST.bizOn === false) && LFBiz.get().on === null) { LFBiz.set(ST.bizOn, ST.bizInfo || null); } } catch (eB) { }   /* 이어 만들기 · 고쳐 쓰기로 채운 값 */
     try { sumDraw(w); } catch (eS) { }
     try { if (w.show && w.show.indexOf('.photos2') >= 0 && window.photoBoxes) { photoBoxes(); } } catch (eP) { }   /* v3.0.3 넣어 둔 사진이 보이게 */
     try { var rt = $('wzRet'); if (!rt) { rt = document.createElement('div'); rt.id = 'wzRet'; var nv = $('wzNext').parentNode; nv.parentNode.insertBefore(rt, nv); } rt.textContent = '✏️ 수정한 뒤 「다음」을 누르면 확인 화면으로 돌아가요'; rt.classList.toggle('on', RET != null && !w.last); } catch (eR) { }
     var vis = 0, pos = 0; for (var q = 0; q < N; q++) { if (!WZ[q].when || WZ[q].when() || q === W) { vis++; if (q <= W) { pos = vis; } } }   /* v3.0 건너뛰는 화면은 세지 않음 */
-    $('wzN').textContent = w.ex ? '✨ 더 꾸미기' : pos + ' / ' + vis; $('wzT').textContent = w.t; $('wzS').textContent = (typeof w.sub === 'function' ? w.sub() : w.sub) || '';
+    $('wzN').textContent = w.ex ? '✨ 더 꾸미기' : '';   /* v4.5 「1 / 5」 번호 걷음(사전 1-4 번호판) · 진행 막대만 */ $('wzT').textContent = w.t; $('wzS').textContent = (typeof w.sub === 'function' ? w.sub() : w.sub) || '';
     $('wzBar').style.width = Math.round(pos / vis * 100) + '%';
     var fv = W > firstVis();
     $('wzPrev').style.visibility = fv ? 'visible' : 'hidden'; $('wzPrev').style.display = fv ? '' : 'none';   /* v2.2 첫 장은 「다음」 하나만 가운데 */
@@ -265,7 +274,10 @@
     ft.style.gridTemplateColumns = (w.last || !fv) ? '1fr' : '96px 1fr';
     try { setsDraw(w); moreDraw(w); } catch (eX) { }
     if (w.row) { packShow(); } else { try { $('packBox').removeAttribute('data-row'); } catch (eR) { } }
+    if (w.s === 1 && !w.row && ST.cover == null) { try { ST.cover = GRP[0].i[0]; paintCover(); drawArts(); } catch (eD) { } }   /* v4.5 첫 그림 기본 */
+    if (w.who) { whoChips(); }
     if (w.gre) { greTabs(); }
+    if (w.fromFill) { try { if (!($('from').value || '').trim() && window.LFBiz && LFBiz.remembered) { var rb = LFBiz.remembered(); if (rb && rb.name) { $('from').value = rb.name; } } } catch (eF) { } }   /* v4.5 보내는 분 = 이 휴대폰에 기억된 상호 */
     if (w.tab) { var tb = $('tabs').querySelector('[data-t="' + w.tab + '"]'); if (tb) { tb.click(); } padLock(true); }
     if (w.last) { lastHint(); }
     try { document.documentElement.classList.toggle('wz-last', !!w.last); } catch (eL) { }   /* v4.3 마지막 화면: 이전 바 · 토스트가 단추를 덮지 않게 */
@@ -313,15 +325,16 @@
     rows.push(['그림 · 봉투', (ST.cover != null && ART[ST.cover]) ? ART[ST.cover].n : (ST.cover === 'photo' ? '내 사진' : ''), function (x) { return x.s === 1 && !x.row; }]);
     rows.push(['받는 분', ($('allName') && $('allName').value) || (LIST && LIST.length ? LIST.length + '분' : ''), function (x) { return x.s === 2; }]);
     rows.push(['인사말', ($('msg').value || '').replace(/\s+/g, ' ').slice(0, 40), function (x) { return !!x.gre; }]);
-    rows.push(['손글씨', hw(), function (x) { return x.tab === 'sig'; }]);
+    rows.push(['서명', (ST.hw && ST.hw.sig) ? '넣음' : '없음', function (x) { return x.tab === 'sig'; }]);
     rows.push(['목소리', MX.voice ? '넣음' : '없음', function (x) { return x.s === 4 && !x.tab && x.skip && !x.show[0].indexOf('.btnrow'); }]);
-    rows.push(['보내는 분', $('from').value || '', function (x) { return x.show && x.show[0] === '.meta2'; }]);
     box.innerHTML = '<div style="padding:12px 14px 4px;font:800 15px \'Noto Sans KR\'">한눈에 확인하고, 바꿀 것만 ✏️ 수정</div>' + rows.map(function (r, k) { return '<div class="r"><b>' + r[0] + '</b><span>' + (String(r[1] || '—').replace(/[<>&]/g, '')) + '</span><button type="button" data-k="' + k + '">✏️ 수정</button></div>'; }).join('');
     each(box.querySelectorAll('button'), function (bt) { bt.onclick = function () { var r = rows[+bt.getAttribute('data-k')]; RET = 1; W = idxOf(r[2]); apply(); try { window.scrollTo({ top: 0 }); } catch (e) { } }; });
   }
   var RET = null;
   function next() {
     var w = WZ[W];
+    if (w.biz && window.LFBiz) { try { var b0 = LFBiz.get(); if (b0.on !== true && b0.on !== false) { LFBiz.set(false); ST.bizOn = false; } } catch (eB) { } }   /* v4.6 고르지 않고 「다음」 = 아니요 */
+    if (w.s === 2 && !w.row) { try { if (!wmOk()) { var gb = $('rmode').querySelector('[data-r="group"]'); if (gb) { gb.click(); } $('allName').value = '여러분'; $('allName').dispatchEvent(new Event('input')); } } catch (eR) { } }   /* v4.5 받는 분 기본값 */
     if (w.ok && !w.ok()) { toast(w.need || '먼저 골라 주세요'); if (w.point) { point(w.point); } return; }
     if (w.tab) { try { saveHW(); } catch (e) { } padLock(true); }
     if (w.biz) { bizApply(); }
@@ -415,16 +428,28 @@
   mo.observe($('packBox'), { childList: true, subtree: true });
 
   /* ── 인사말 갈래 ── */
-  function greTabs() {
+  /* v4.6 받는 분 = 칸 하나 + 누르면 칸에 들어가는 말(총괄-1214-70 ③ 말 그대로) · 그 말에 맞는 인사말 갈래 */
+  var WHOM = [['고객님께', '고객님', '고객께'], ['회원 여러분께', '회원 여러분', '모임 회원'], ['거래처 대표님께', '거래처 대표님', '거래처'], ['직원 여러분께', '직원 여러분', '직원 · 동료'], ['부모님께', '부모님', '부모님']];
+  function whoChips() {
+    try { if (ST.rmode !== 'group' && !(window.LIST && LIST.some(function (r) { return r.name; }))) { var gb = $('rmode').querySelector('[data-r="group"]'); if (gb) { gb.click(); } } } catch (eG) { }
+    var p = document.querySelector('.pane[data-p="group"]'); if (!p) { return; }
+    var c = $('wzWho'); if (!c) { c = document.createElement('div'); c.id = 'wzWho'; c.className = 'wzgre'; p.appendChild(c); }
+    c.innerHTML = WHOM.map(function (x, i) { return '<button type="button" data-i="' + i + '" class="' + (ST.whoI === i ? 'on' : '') + '">' + x[0] + '</button>'; }).join('') + '<button type="button" data-own="1">✏️ 직접 쓰기</button><button type="button" class="wzgm" id="wzList">여러 분 이름 적기 ›</button>';
+    var ow = c.querySelector('[data-own]'); if (ow) { ow.onclick = function () { ST.whoI = null; var a = $('allName'); a.value = ''; a.dispatchEvent(new Event('input')); tick(); whoChips(); a.focus(); }; }
+    each(c.querySelectorAll('[data-i]'), function (b) { b.onclick = function () { var i = +b.getAttribute('data-i'); ST.whoI = i; $('allName').value = WHOM[i][1]; $('allName').dispatchEvent(new Event('input')); tick(); whoChips(); }; });
+    $('wzList').onclick = function () { var lb = $('rmode').querySelector('[data-r="list"]'); if (lb) { lb.click(); } var q = document.querySelector('.pane[data-p="list"]'); var x = q; while (x && !x.classList.contains('step')) { x.classList.remove('wzx'); x = x.parentNode; } };
+  }
+  function greTabs() {   /* v4.6 글 칸 하나(.paper) 위 · 「권하는 인사말 ›」 누르면 받는 분에 맞는 글 셋 · 고르면 칸에 · 종교 갈래 없음 */
     var g = $('gre'); if (!g) { return; }
-    var bar = $('wzGre'); if (!bar) { bar = document.createElement('div'); bar.className = 'wzgre'; bar.id = 'wzGre'; g.parentNode.insertBefore(bar, g); }
-    var keys = [], ix = [];
-    each(g.children, function (b, i) { var L0 = (GRE[i] && GRE[i][0] || ''), k = L0.lastIndexOf(' · ') > 0 ? L0.slice(0, L0.lastIndexOf(' · ')) : L0;   /* v2.9 갈래 이름에 「 · 」가 있어도(직원 · 동료) 끝 말만 뗌 */ ix.push(k); if (keys.indexOf(k) < 0) { keys.push(k); } });
-    var cur0 = bar.dataset.k; if (!cur0) { var onI = [].indexOf.call(g.children, g.querySelector('.on')); cur0 = ix[onI >= 0 ? onI : 0]; }
-    bar.dataset.k = cur0;
-    bar.innerHTML = keys.map(function (k) { return '<button type="button" class="' + (k === cur0 ? 'on' : '') + '">' + k + '</button>'; }).join('');
-    each(bar.children, function (b) { b.onclick = function () { bar.dataset.k = b.textContent; tick(); greTabs(); }; });
-    each(g.children, function (b, i) { b.style.display = ix[i] === cur0 ? '' : 'none'; });
+    var pp = document.querySelector('.step[data-s="3"] .paper'); if (pp && pp.nextSibling !== g && pp.parentNode === g.parentNode) { pp.parentNode.insertBefore(g, pp.nextSibling); }
+    var NO = /교회|성당|불자/;
+    var key = (ST.whoI != null && WHOM[ST.whoI]) ? WHOM[ST.whoI][2] : '고객께';
+    var ix = []; each(g.children, function (b, i) { var L0 = (GRE[i] && GRE[i][0] || ''); ix.push(L0.lastIndexOf(' · ') > 0 ? L0.slice(0, L0.lastIndexOf(' · ')) : L0); });
+    var n = 0; each(g.children, function (b, i) { var show = ix[i] === key && !NO.test(ix[i]) && n < 3; if (show) { n++; } b.style.display = show ? '' : 'none'; });
+    if (ST.greK !== key || !($('msg').value || '').trim()) { var f0 = null; each(g.children, function (b) { if (!f0 && b.style.display !== 'none') { f0 = b; } }); if (f0) { f0.click(); } ST.greK = key; }
+    var tg = $('wzGreT'); if (!tg) { tg = document.createElement('button'); tg.type = 'button'; tg.id = 'wzGreT'; tg.className = 'wzown'; tg.textContent = '권하는 인사말 ›'; g.parentNode.insertBefore(tg, g); tg.onclick = function () { g.classList.toggle('wzopen'); }; }
+    tg.classList.remove('wzx'); var ol = $('wzGre'); if (ol) { ol.style.display = 'none'; } var ow = $('wzOwn'); if (ow) { ow.style.display = 'none'; }
+    each(document.querySelectorAll('.step[data-s="3"] .h3t'), function (h) { h.classList.add('wzx'); });
   }
 
   /* ── 손글씨 잠금 ── */
