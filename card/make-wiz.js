@@ -92,7 +92,8 @@
     if (b.addr) { att.push('map'); av.place = b.addr; av.shop = b.name; }
     if (b.book) { att.push('book'); av.book = strip(b.book); }
     if (b.card) { att.push('card'); av.url = strip(b.card); av.shop = b.name; }
-    (ST.att || []).forEach(function (k) { if (att.indexOf(k) < 0 && (k === 'link' || k === 'gift' || (k === 'book' && av.book) || (k === 'card' && av.url))) { att.push(k); } });   /* v4.9 ⓔ 에서 켠 예약 · 명함도 남김 */
+    if (b.kakao) { att.push('talk'); av.talk = strip(b.kakao); }   /* v4.10 카톡 문의 링크 → 카톡 단추 */
+    (ST.att || []).forEach(function (k) { if (att.indexOf(k) < 0 && (k === 'link' || k === 'gift' || (k === 'book' && av.book) || (k === 'card' && av.url) || (k === 'talk' && av.talk))) { att.push(k); } });   /* v4.9 ⓔ 에서 켠 예약 · 명함도 남김 */
     ST.att = att; ST.av = av;
     try { drawAtt(); } catch (e) { }
     try { if (!($('from').value || '').trim() && b.name) { $('from').value = b.name; } } catch (e) { }
@@ -120,12 +121,14 @@
     { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '.pane'], who: 1, sub: '' },   /* v4.6 봉투 바로 아래 칸 하나 · 누르면 칸에 들어가는 말 · 여러 분 이름은 접힌 줄 */   /* v4.5 기본값으로 넘어감 */
     { s: 3, t: '인사말을 골라 수정해요', sub: '갈래를 누르고 글을 고르면 아래 칸에 들어가요. 바로 수정해도 돼요.', show: ['.paper', '#gre', '#manyNote'], gre: 1, sub: '' },   /* v4.6 글 칸 하나 · 받는 분에 맞는 글 · 권하는 인사말 › 누르면 글 셋 */   /* v4.5 분위기 · 말투 · 길이 · 저장 걷음 · 갈래 다섯 + 글 셋 */
     { s: 4, t: '보내는 분 이름과 서명', sub: '', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn', '.meta2', '#tabs'], tab: 'sig', ok: function () { return !!(ST.hw && ST.hw.sig); }, need: '먼저 손으로 써 주세요', point: '.pad' },   /* v4.7 대표 23:29 — 이름 칸 걷음 · 손글씨 칸 하나(이름이든 서명이든) · 안 쓰면 「다음」 안 됨 */
+    with2(VOI, { t: '목소리를 담아요', when: function () { return !BIZ1; } }),   /* v4.10 영상 다복 카드처럼 목소리 인사를 기본 길에(넣지 않아도 돼요 · 건너뛰기) */
     /* v4.9 대표 12/15 00:34 · 00:50 시안 OK — 카드 맨 아래 단추를 한 화면에 하나씩: ⓐ 왜(단추 그림 · 누르면 되는 일) › ⓑ 채우는 법 셋(건너뛰기) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인 */
     MB('why', '', ['#wzMob'], {}),
     MB('way', '이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.', ['#lfBiz'], { biz: 1, skip: 1 }),
     MB('nt', '', ['#lfBiz'], { biz: 1 }),
     MB('addr', '', ['#wzMob', '#lfBiz'], { biz: 1 }),
     MB('more', '', ['#att'], { ok: function () { try { return !attMiss(); } catch (e) { return true; } }, need: '켠 단추의 빈칸을 채워 주세요. 안 쓰실 단추는 다시 눌러 꺼 주세요', point: '#att' }),
+    with2(B1, { mob: 1, when: function () { return !BIZ1 && !ST.mbNo; } }), with2(B2, { mob: 1, when: function () { return !BIZ1 && !ST.mbNo; } }),   /* v4.10 영상처럼 명함 칸 사진(얼굴 · 로고 · 사업장) · 넣지 않아도 돼요 */
     MB('chk', '', ['#wzMob'], {}),
     /* ── 더 꾸미기(다 됐어요 화면에서 누를 때만) ── */
     with2(B0, { t: '사업장 · 단체 홍보를 더해요', sub: '「네」를 누르고 상호와 전화를 적으면 카드 맨 아래에 전화 · 길 찾기 · 명함 단추가 생겨요.', ex: 'biz', when: exOn('biz') }),
@@ -238,7 +241,7 @@
     + '.wzres .a{background:#1E4A76;color:#fff;border:0}.wzres .b{background:#fff;color:#1E4A76;border:1.5px solid #cfc6b5}'
     + '.wzhere{display:block;text-align:center;margin:10px 0 4px;font:800 16px "Noto Sans KR";color:#B3261E;animation:wzTap 1s ease-in-out infinite}';
   css += '#lfBiz[data-mb=way] .lfb>*:not(#lfbLk):not(.mem){display:none}'
-    + '#lfBiz[data-mb=nt] .lfb>*:not(label:has(input[data-k=name])):not(label:has(input[data-k=tel])){display:none}'
+    + '#lfBiz[data-mb=nt] .lfb>*:not(label:has(input[data-k=name])):not(label:has(input[data-k=owner])):not(label:has(input[data-k=tel])){display:none}'
     + '#lfBiz[data-mb=addr] .lfb>*:not(label:has(input[data-k=addr])){display:none}'
     + '#att[data-mb=more] .attc[data-k=tel],#att[data-mb=more] .attc[data-k=map]{display:none}'
     + '#wzMob .wzmi{margin:2px 0 10px;padding:8px 8px;border:1px solid #E4E0D8;border-radius:16px;background:#fff}'
@@ -351,6 +354,7 @@
       var L = []; try { L = buttonsOut({}).map(function (x) { return { u: x.type === 'tel' ? 'tel:' + x.value : x.value, label: x.label, type: x.type }; }); } catch (eO) { }
       box.appendChild(iconsRow(L));
       var b = (window.LFBiz && LFBiz.get()) || {};
+      if (MX.face || MX.cover || b.owner || b.addr) { box.insertAdjacentHTML('beforeend', '<div class="wzmr">' + (MX.face ? '<img src="' + MX.face + '" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">' : '') + '<span><b>' + esc(b.name || '') + '</b><small>' + esc([b.owner ? '대표 ' + b.owner : '', b.addr || ''].filter(Boolean).join(' · ')) + '</small></span>' + (MX.cover ? '<img src="' + MX.cover + '" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;margin-left:auto">' : '') + '</div>'); }   /* v4.10 명함 칸 */
       box.insertAdjacentHTML('beforeend', '<div class="wzmr r"><b>사업장 정보</b><span>' + esc((b.name || '') + (b.tel ? ' · ' + b.tel : '')) + '</span><button type="button" data-j="nt">✏️ 수정</button></div>'
         + '<div class="wzmr r"><b>단추</b><span>' + esc(L.map(function (x) { return x.label; }).join(' · ') || '—') + '</span><button type="button" data-j="more">✏️ 수정</button></div>');
       each(box.querySelectorAll('[data-j]'), function (bt) { bt.onclick = function () { var j = bt.getAttribute('data-j'); W = idxOf(function (x) { return x.mb === j; }); apply(); }; });

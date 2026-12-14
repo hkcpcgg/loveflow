@@ -479,6 +479,7 @@ var ATT=[
  {k:'tel',ic:'📞',n:'전화하기',d:'받으신 분이 누르면 전화가 걸려요',f:[['tel','전화번호  예) 031-000-0000']]},
  {k:'map',ic:'🧭',n:'내비게이션',d:'받으신 분이 누르면 카카오맵 길찾기 · 카카오내비가 열려요',f:[['shop','상호 · 단체 이름  예) 다복'],['place','지도에서 찾을 이름  예) 파주 다복 복어']]},
  {k:'card',ic:'📇',n:'내 명함 함께 보내기',d:'받으신 분이 누르면 명함이 열려요',f:[['shop','상호 · 단체 이름  예) 다복'],['url','명함 주소  예) uriyagi.kr/card/C-1001']]},
+ {k:'talk',ic:'💬',n:'카톡',d:'받으신 분이 누르면 카톡 문의가 열려요',f:[['talk','카톡 문의 링크  예) open.kakao.com/o/…']]},   /* v4.10 대표 21:5x · 01:20 카톡 */
  {k:'link',ic:'🔗',n:'내 링크',d:'홈페이지 · 블로그 · 인스타',f:[['label','단추 이름  예) 홈페이지'],['url2','주소  예) blog.naver.com/dabok']]}];   /* v4.15 📅 예약하기 더함 · 「오시는 길」 › 「내비게이션」 · 차례는 메인 안내 창 카드와 같이(예약 · 전화 · 내비 · 명함 · 링크) */
 var ST={cover:null,greInit:0,shape:'basic',rmode:'group',pack:null,w:null,tone1:null,m:null,mf:'',mode:'short',picks:{},hw:{to:'',line:'',sig:''},att:[],av:{},gift:'',gno:'',gk:'',gway:'',gkeys:[],gname:'',mute:false,tone2:'1',tone3:'1'},MX={photo:'',voice:'',face:'',cover:''},LIST=[],cur=1;   /* v4.9 1단계부터 */
 var ORD=[1,2,3,4,5];   /* v4.9 0단계 건너뜀 */
@@ -777,6 +778,7 @@ function buttonsOut(R){var out=[],gl=R&&R.gl;if(ST.gift&&gl)out.push({type:'url'
  if(k==='tel'&&v.tel)out.push({type:'tel',label:'전화하기',value:v.tel.replace(/[^0-9+]/g,'')});
  if(k==='map'&&(v.place||v.shop))out.push({type:'map',label:'내비게이션',value:(window.UriParts&&UriParts.naviUrl?UriParts.naviUrl(v.place||v.shop):'https://map.kakao.com/link/search/'+encodeURIComponent(v.place||v.shop))});   /* v4.14 카카오맵(길찾기 · 카카오내비) · v4.15 이름 「내비게이션」 */
  if(k==='card'&&v.url)out.push({type:'url',label:(v.shop?v.shop+' ':'제 ')+'명함 보기',value:full(v.url)});
+ if(k==='talk'&&v.talk)out.push({type:'url',label:'카톡',value:full(v.talk)});
  if(k==='link'&&v.url2)out.push({type:'url',label:v.label||'바로가기',value:full(v.url2)})});return out.slice(0,6)}   /* v4.15 고른 것 모두(다섯 + 선물) · 차례는 ATT 차례 */
 
 /* ── 미리보기 (첫 분 기준) ── */
@@ -810,7 +812,7 @@ function openIt(){var R=recipients()[0]||RCP();$('env').classList.add('open');$(
   var pp=$('pvPlay');if(pp)pp.onclick=function(){new Audio(MX.voice).play().catch(function(){})}},1500)}
 $('done').onclick=function(){var miss=attMiss();if(miss){toast('「'+miss+'」 칸을 채워 주세요. 넣지 않으려면 체크를 풀어 주세요');var c=$('att').querySelector('.attc.on input');if(c){c.scrollIntoView({block:'center',behavior:'smooth'})}return}show()};
 /* v4.14 고른 덧붙이기에 빈칸이 있으면 알려 줌(전에는 말없이 빠짐) */
-function attMiss(){var v=ST.av,m='';ST.att.forEach(function(k){if(m)return;var ok=k==='book'?v.book:k==='tel'?v.tel:k==='card'?v.url:k==='map'?(v.place||v.shop):k==='link'?v.url2:1;if(!ok){var a=ATT.filter(function(x){return x.k===k})[0];m=a?a.n:k}});return m}$('openBtn').onclick=openIt;$('env').onclick=function(){if(!$('env').classList.contains('open'))openIt()};
+function attMiss(){var v=ST.av,m='';ST.att.forEach(function(k){if(m)return;var ok=k==='talk'?v.talk:k==='book'?v.book:k==='tel'?v.tel:k==='card'?v.url:k==='map'?(v.place||v.shop):k==='link'?v.url2:1;if(!ok){var a=ATT.filter(function(x){return x.k===k})[0];m=a?a.n:k}});return m}$('openBtn').onclick=openIt;$('env').onclick=function(){if(!$('env').classList.contains('open'))openIt()};
 $('again').onclick=show;
 $('ovx').onclick=function(){$('ov').classList.remove('on')};
 $('allDone').onclick=function(){$('fin').classList.add('on');this.style.display='none';cheer();setTimeout(function(){$('fin').scrollIntoView({block:'center',behavior:'smooth'})},50)};
