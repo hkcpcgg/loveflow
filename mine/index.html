@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ mine/index.html · v4 · 261213 17:53 · [대표 OK 17:53 · GPT 17:29 「홈은 상품의 얼굴, 내 서비스는 내 결과물의 얼굴」] 홈과 같은 틀(여행 | 비즈니스 · 순서 · 이름 · 아이콘 · 강점 한 줄) · 관리 화면 띠 · 단추 세 칸 공유 오른쪽 끝 · 상태 셋 -->
+<!-- ★ 현재 버전 ▶ mine/index.html · v4.1 · 261214 · [총괄-1214-09 ③ · 우리-1213-05 ②] 로그인 전 화면에 「사랑흐름 여권번호로 들어가기 ›」(/reenter.html) 한 줄 · [무손] v4 전부 -->
+<!-- ★ (이전) mine/index.html · v4 · 261213 17:53 · [대표 OK 17:53 · GPT 17:29 「홈은 상품의 얼굴, 내 서비스는 내 결과물의 얼굴」] 홈과 같은 틀(여행 | 비즈니스 · 순서 · 이름 · 아이콘 · 강점 한 줄) · 관리 화면 띠 · 단추 세 칸 공유 오른쪽 끝 · 상태 셋 -->
 <!-- ★ 현재 버전 ▶ mine/index.html · v3.1 · 261212 14:25 · [대표 14:17 「이건 아닌 것 같은데」] 내 목록을 칸 아래 넓게 · 한 줄에 이름 · 「수정 ›」 · 셋까지 보이고 「모두 보기 (n개) ›」 · 견본은 뒤로 -->
 <!-- v3.3 · 261212 19:55 · [총괄 · 대표 19:49 OK] 단추 말 = 회사 표준 「카카오 로그인」 · 「네이버 로그인」 · 「Google 계정으로 로그인」 · 차례 카카오 › 네이버 › 구글 · 아래 설명 줄 뺌 · 들어온 뒤 「○○님 · 로그인됨 · 로그아웃」 · 카카오 말풍선 심볼 -->
 <!-- v3.2 · 261212 18:55 · [총괄 · 우리-1212-16 · 17 · 대표 16:16 「입장 길 셋」] 구글로 들어가기 · 네이버로 들어가기(검수 전이라 ?nv=1 대표 시험에서만) · 들어온 길 표시 · 구글 · 네이버로 만든 것 0이면 한 줄 안내 · lf/kakao.js v2 -->
@@ -85,7 +86,7 @@ function login(pv){if(K)K.login({back:'https://www.loveflow.ai.kr/mine/',state:'
 var NV=/[?&]nv=1/.test(location.search);try{if(NV)sessionStorage.setItem('lf_nv','1');else NV=sessionStorage.getItem('lf_nv')==='1'}catch(e){}
 var KS='<i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .9.1 1.3.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i>';
 var GS='<i><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg></i>';
-function outBox(){document.documentElement.classList.remove('lfm-in');kk.innerHTML='<button type="button" class="kbtn" id="kIn">'+KS+'카카오 로그인</button>'+(NV?'<button type="button" class="kbtn nv" id="nIn"><i>N</i>네이버 로그인</button>':'')+'<button type="button" class="kbtn gg" id="gIn">'+GS+'Google 계정으로 로그인</button><p class="kn">둘러보기와 무료 체험은 로그인 없이도 돼요</p>';
+function outBox(){document.documentElement.classList.remove('lfm-in');kk.innerHTML='<button type="button" class="kbtn" id="kIn">'+KS+'카카오 로그인</button>'+(NV?'<button type="button" class="kbtn nv" id="nIn"><i>N</i>네이버 로그인</button>':'')+'<button type="button" class="kbtn gg" id="gIn">'+GS+'Google 계정으로 로그인</button><a class="kn" style="display:block;margin-top:10px;color:#1E4A76;text-decoration:underline" href="/reenter.html">사랑흐름 여권번호로 들어가기 ›</a><p class="kn">둘러보기와 무료 체험은 로그인 없이도 돼요</p>';
  document.getElementById('kIn').onclick=function(){login('kakao')};document.getElementById('gIn').onclick=function(){login('google')};var nb=document.getElementById('nIn');if(nb)nb.onclick=function(){login('naver')}}
 if(!K){kk.innerHTML='<p class="kn">로그인을 잠시 준비하고 있어요. 조금 뒤 다시 열어 주세요.</p>';return}
 var hasCode=/[?&]code=/.test(location.search);
