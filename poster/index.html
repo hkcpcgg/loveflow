@@ -154,7 +154,7 @@ function qrDown(){
 (function start(){
   if(!/^[a-z0-9]{6,20}$/.test(PID)){ state('none'); return; }
   if(PID==='loveflow'){   /* v3.3 사랑흐름 소개 전단지 — 손님이 만드는 것과 같은 칸 · 같은 보는 화면(대표 15:46 「실제 구현되는 것을 보여 줘야」) · 글은 poster/loveflow.json */
-    fetch('/poster/loveflow.json?v=1').then(function(r){return r.json();}).then(function(d){ DATA=d; $('load').style.display='none'; $('view').style.display='block'; paint(); }).catch(function(){ state('err'); });
+    fetch('/poster/loveflow.json?v=1').then(function(r){return r.json();}).then(function(d){ DATA=d; PHOTO=d.photo||''; $('load').style.display='none'; $('view').style.display='block'; paint(); }).catch(function(){ state('err'); });
     return;
   }
   var k=myKey(PID), u=L.API+'?a=pget&p='+encodeURIComponent(PID)+(k?'&k='+encodeURIComponent(k):'')+(PV?'&pv=1':'');
