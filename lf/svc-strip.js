@@ -26,7 +26,7 @@
   var BIZ=[
     ['card',CARD,'디지털','명함',UR+'/card/'],
     ['home','🏠','모바일','홈페이지',UR+'/home/'],
-    ['poster','📣','모바일','홍보 페이지',LF+'/card/poster-sample.html'],
+    ['poster','📣','모바일','홍보 페이지',LF+'/poster/home.html'],
     ['season','💌','시즌','카드',LF+'/card/'],
     ['room','📔','우리','이야기방',UR+'/'],
     ['nori','🪀','그때 그','놀이',LF+'/nori/'],
