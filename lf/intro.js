@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.14 · 2026-12-15 00:40 · 총괄 · 대표 00:26 「첫 화면에 텍스트 3줄 · 뭔지도 모르는데」 · 23:09 「타이틀 맨 위 · 그림이 눈을 끌고」 → (hideH1:true 면 이름 줄 생략 · 화면이 따로 이름을 단 곳) 제목이 두 줄 넘는 글(<br> · 16자 넘음)이면 맨 위 제목 = 상품 이름 한 줄(document.title 앞) · 그 글은 둘째 장(이런 게 돼요) 맨 위로 내림 · 일곱 입구 한 번에 · [무손] v1.13 전부
  * v1.13 · 2026-12-14 23:20 · 총괄 · 대표 23:09 「타이틀 맨 위 · 그림이 눈을 끌고 · 기능 · 설명은 아래」 · 사전 v1.3 4장 3 · 4 · 실수 목록 22 · 우리-1214-27 · 33 · AI-1214-22 → 맨 위 경로 줄(비즈니스 › ○○) · 「n / N · 이름」 · 「바로 ○○ 만들기 ›」 · 막대 걷음(경로는 위 띠 한 줄 frame.js) · 제목 바로 아래 큰 「○○ 전체 보기 ›」 단추 걷고 첫 장 맨 끝 작은 글 줄로(세 칸 원칙 길은 남김) · 아래 「‹ 이전 장 · 점 · 다음 장 ›」 그대로 · 각 방 고칠 것 없음
  * v1.12 · 2026-12-14 08:50 · 총괄 · 상품-1213-07 크로스 점검 · icons.js 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰 · [무손] v1.11 전부
  * v1.11 · 2026-12-13 19:35 · 총괄 · AI-1213-05 ① · 총괄-1213-20 ② 입구 첫 장 영상 위 한 줄: watchTop 영상 표지 글 = watch[0].title(있으면 그 글 · 빈 글 '' 이면 글 없음 · 없으면 예전처럼 「영상으로 보기」) · 글은 <b class="wtt"> · [무손] v1.10 전부
@@ -197,6 +198,7 @@
     if (document.getElementById('lfiPgCss')) return;
     var s = document.createElement('style'); s.id = 'lfiPgCss';
     s.textContent = '.lfp .pgc{margin:0 0 6px;font-size:13px;color:#6B7580;word-break:keep-all}.lfp .pgc a{color:#6B7580;text-decoration:none}.lfp .pgc b{color:#1E4A76;font-weight:800}.lfp .pgt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 12px}.lfp .pgn{flex:1;min-width:0;font-size:15px;font-weight:800;color:#1E4A76;word-break:keep-all}.lfp .pgn em{font-style:normal;color:#8A94A0;font-weight:700;margin-right:6px}'
+      + '.lfi p.ld{margin:2px 0 14px;font-size:17px;line-height:1.6;font-weight:700;color:#2E3A46;text-align:center;word-break:keep-all}'
       + '.lfp .pgj{flex:none;width:auto;white-space:nowrap;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:800;color:var(--lc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
       + '.lfp .pgb{flex:0 0 100%;display:block;height:5px;border-radius:3px;background:#E8E2D6;overflow:hidden}.lfp .pgb u{display:block;height:100%;width:0;background:#1E4A76;transition:width .25s}'
       + '.lfp .pgs{min-height:52vh;animation:lfpIn .22s ease-out}.lfp .pgs>.bx:first-child,.lfp .pgs>.st:first-child,.lfp .pgs>.fl:first-child,.lfp .pgs>.vr:first-child,.lfp .pgs>.mb:first-child{margin-top:0}@keyframes lfpIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}'
@@ -252,8 +254,11 @@
     var el = typeof id === 'string' ? document.getElementById(id) : id; if (!el || !o) return;
     css(o.color || '#1E4A76');
     var h = '<div class="lfi">', cut = [];
-    if (o.title) h += '<h1>' + o.title + '</h1>';
+    var ld = '';   /* ★v1.14 긴 제목은 둘째 장으로 · 맨 위는 상품 이름 한 줄 */
+    if (o.title) { var pl = String(o.title).replace(/<[^>]*>/g, '').trim(), nm1 = (document.title || '').split(' · ')[0].trim();
+      if ((/<br/i.test(o.title) || pl.length > 16) && nm1 && nm1.length <= 16) { if (!o.hideH1) { h += '<h1>' + esc(nm1) + '</h1>'; } ld = String(o.title).replace(/<br\s*\/?>/gi, ' '); } else { h += '<h1>' + o.title + '</h1>'; } }
     cut.push(['title', h.length]);
+    if (ld) h += '<p class="ld">' + ld + '</p>';
     if (o.can && o.can.length) h += '<div class="bx bx0"><h2>' + esc(o.canTitle || '이런 게 돼요') + '</h2><div class="cn">' + o.can.map(function (c, k) { return (c.d || c.ex || c.img) ? '<button type="button" class="cnb" data-ci="' + k + '"><b>' + c.ic + '</b><strong>' + esc(c.t) + '</strong><em>자세히 ›</em></button>' : '<div><b>' + c.ic + '</b>' + esc(c.t) + '</div>'; }).join('') + '</div></div>';
     cut.push(['can', h.length]);
     h += '<h2 class="sh">' + esc(o.sampleTitle || '이렇게 쓰여요') + '</h2>';
