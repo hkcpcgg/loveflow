@@ -1,137 +1,50 @@
 <!DOCTYPE html>
-<!-- [총괄] 관리자 화면 공통 틀 · 시안 v0.4 · 261214 17:35 · GPT 이사 회신(261214 관리자 모드 공통 틀) 차례대로
-     차례: 기본 정보 › 사람 › 알리는 일 › 활동 현황 › 상품별 관리 › 이용 · 결제 › 관리자 초대 › 다른 상품 잇기
-     첫 화면에 기본 정보 · 활동 현황 숫자 · 나머지는 칸 이름 + 핵심 숫자 한 줄 · 누르면 하나씩 펼침 · 사람 칸은 명부 없는 상품(명함 · 전단지 · 모바일 홈)에서 숨김
-     표준 v2.1 띠 · 지금 위치 · 확인 창 「취소 / 동작」 · 말 사전 · ★숫자는 견본 · 기간 · 상세 통계는 아직 없는 기능 -->
+<!-- [총괄] 관리자 화면 공통 틀 견본 v1.0 · 261214 · 공통 부품 lf/admin.js 를 부름(방은 값만 넘김) · 대표 17:24 OK
+     숫자: 운영-1214-07 「숫자 세는 기준」 — 세는 길이 없는 명함 · 모바일 홈은 활동 현황 칸 없음 · 「명」은 명부 있는 곳만
+     ★맨 위 점선 상자만 견본용 · 숫자는 견본 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>관리자 화면 공통 틀 · 시안 v0.4</title>
-<meta name="claude:search" content="휴대폰 관리자 화면 공통 틀 시안. 기본 정보와 활동 숫자를 첫 화면에 두고, 사람 · 알리는 일 · 상품별 관리 · 이용 결제 · 관리자 초대 · 다른 상품 잇기를 한 줄씩 접어 하나씩 펼칩니다. 일곱 상품을 바꿔 볼 수 있습니다.">
+<meta name="robots" content="noindex"><title>관리자 화면 공통 틀 · 견본 v1.0</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#1E4A76;--ink:#2E3A46;--sub:#4A525C;--line:#DDE2E8;--bg:#FFFCF7;--gold:#C9A96E;--here:#7A3520}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{background:#FFFCF7;color:#2E3A46;font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 .wrap{max-width:480px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .sian{margin:6px;border:2px dashed #B9C2CC;border-radius:10px;padding:6px 8px;background:#fff;font-size:12px;color:#55606C}
 .sian div{display:flex;gap:5px;overflow-x:auto;padding-top:4px;scrollbar-width:none}
-.sian button{flex:0 0 auto;border:1px solid var(--line);background:#F7F9FB;border-radius:999px;padding:4px 9px;font:inherit;cursor:pointer}
-.sian button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.top{height:46px;display:flex;align-items:center;padding:0 12px;background:#fff;border-bottom:1px solid var(--line)}
-.top b{font-weight:900;color:#8c2a22;flex:1;margin-left:6px}.top a{font-size:14px;color:var(--ink);text-decoration:none;margin-left:12px}.top .bk{border:0;background:none;font-size:22px}
-.here{margin:8px 16px 0;font-size:13px;color:var(--here)}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
-h1{margin:2px 16px 0;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1 button{border:0;background:none;font:inherit;font-size:13px;font-weight:400;color:var(--navy)}
-.chip{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#E3EFE7;color:#14593A;white-space:nowrap}
-.chip.pay{background:#FFF1BF;color:#5C4300}
-.box{margin:8px 12px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.box .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);font-weight:700}
-.box .t button{border:0;background:none;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
-.info{margin-top:4px;font-size:15px}.info span{color:var(--sub);font-size:13.5px}
-.nums{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:6px}
-.nums div{text-align:center}.nums b{display:block;font-size:26px;line-height:1.15;color:var(--navy)}.nums span{font-size:12.5px;color:var(--sub)}
-.box .s{margin-top:4px;font-size:11.5px;color:#8A94A0;text-align:center}
-.fold{margin:8px 12px 0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.fold>div{border-top:1px solid #EEF1F4}.fold>div:first-child{border-top:0}
-.fold .h{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:0;background:none;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;text-align:left}
-.fold .h span{flex:1}.fold .h i{font-style:normal;font-size:13.5px;color:var(--sub)}.fold .h em{font-style:normal;color:var(--sub);transition:.2s}
-.fold .on .h em{transform:rotate(90deg)}
-.fold .b{display:none;padding:0 14px 12px}.fold .on .b{display:block}
-.fold .b button{margin:4px 6px 0 0;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:9px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
-.fold .b button.p{background:var(--navy);color:#fff}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);margin-top:10px}
-.nav button{border:0;background:none;font:inherit;font-size:12.5px;padding:6px 0 8px;color:var(--sub);display:flex;flex-direction:column;align-items:center}
-.nav button span{font-size:18px}.nav button.on{color:var(--gold);font-weight:800}
+.sian button{flex:0 0 auto;border:1px solid #DDE2E8;background:#F7F9FB;border-radius:999px;padding:4px 9px;font:inherit;cursor:pointer}
+.sian button.on{background:#1E4A76;color:#fff;border-color:#1E4A76}
+.top{height:46px;display:flex;align-items:center;padding:0 12px;background:#fff;border-bottom:1px solid #DDE2E8}
+.top b{font-weight:900;color:#8c2a22;flex:1;margin-left:6px}.top a{font-size:14px;color:#2E3A46;text-decoration:none;margin-left:12px}.top .bk{border:0;background:none;font-size:22px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #DDE2E8;margin-top:8px}
+.nav button{border:0;background:none;font:inherit;font-size:12.5px;padding:6px 0 8px;color:#4A525C;display:flex;flex-direction:column;align-items:center}
+.nav button span{font-size:18px}.nav button.on{color:#C9A96E;font-weight:800}
 .foot{padding:8px 14px 14px;font-size:10px;color:#8A94A0;text-align:center;background:#fff}
-.bg{position:fixed;inset:0;background:rgba(20,28,38,.45);opacity:0;visibility:hidden;transition:.2s}.bg.on{opacity:1;visibility:visible}
-.sh{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;max-height:90vh;overflow:auto;transform:translate(-50%,105%);visibility:hidden;transition:.25s;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 20px}
-.sh.on{transform:translate(-50%,0);visibility:visible}
-.sh .bk{border:0;background:none;font:inherit;font-size:14px;color:var(--navy);cursor:pointer}
-.sh .here{margin:4px 0 6px}.sh h3{font-size:19px;margin-bottom:6px}.sh p{font-size:14.5px;color:var(--sub)}
-.rows{margin-top:8px;border:1px solid var(--line);border-radius:14px}
-.rows button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;border:0;border-top:1px solid #EEF1F4;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
-.rows button:first-child{border-top:0}.rows button i{font-style:normal;color:var(--navy);font-size:13.5px;white-space:nowrap}
-.rows button small{display:block;font-size:12.5px;color:var(--sub)}
-.sh input{width:100%;font:inherit;font-size:18px;border:1.5px solid var(--navy);border-radius:12px;padding:12px;margin-top:10px}
-.go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}
-.go.w{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.go.kk{background:#FEE500;color:#191919}
-.two{display:grid;grid-template-columns:1fr 2fr;gap:8px}
-.link{margin-top:8px;padding:10px 12px;border-radius:12px;background:#FBF1E6;font-size:14px;color:var(--here)}
 </style></head><body><div class="wrap">
-
-<div class="sian"><b>시안 전용</b> · 상품을 바꿔 보세요 · 숫자는 견본<div id="ps"></div></div>
-
+<div class="sian"><b>견본</b> · 상품을 바꿔 보세요 · 숫자는 견본<div id="ps"></div></div>
 <div class="top"><button type="button" class="bk" aria-label="뒤로">‹</button><b>사랑흐름</b><a href="#">전체 서비스</a><a href="#">내 서비스</a></div>
-<div class="here hd"><span>내 서비스 › <b id="here"></b></span><span class="chip" id="st"></span></div>
-
-<div class="box">
- <div class="t">기본 정보<button type="button" id="infoBtn">기본 정보 수정 ›</button></div>
- <div class="info" id="info"></div>
-</div>
-
-<div class="box">
- <div class="t">활동 현황<button type="button" id="statBtn">상세 통계 보기 ›</button></div>
- <div class="nums" id="nums"></div>
- <div class="s">최근 30일 · 열린 횟수 기준 · 견본 숫자</div>
-</div>
-
-<div class="fold" id="fold"></div>
-
+<div id="lfAdmin"></div>
 <div class="nav"><button type="button"><span>⌂</span>홈</button><button type="button"><span>☰</span>전체 서비스</button><button type="button" class="on"><span>👤</span>내 서비스</button></div>
 <div class="foot">© 2026 · Unauthorized use prohibited · 무단 복제 금지 · 사랑흐름 LoveFlow</div>
 </div>
-<div class="bg" id="bg"></div><div class="sh" id="sh"></div>
-
+<script src="/lf/admin.js?v=1.0"></script>
 <script>
 {
-/* [이름, 유료, 사업장, 사람칸[이름,수,단추들] 또는 null, 알리는 일[이름,요약,단추들], 숫자[[수,말]], 상품별 관리 단추들, 잇는 상품] */
+const I=s=>({상호:s,대표자:'김다복',전화:'051-000-0000',주소:'부산 ○○구 ○○로 12'});
 const P={
- card:['디지털 명함',0,'복요리 맛집 다복',null,['명함 공유','',['명함 공유','링크 복사']],[[246,'열어 본 수']],['명함 수정','QR 내려받기'],'모바일 홈 · 전단지'],
- home:['모바일 홈페이지',1,'복요리 맛집 다복',null,['소식','최근 3건',['소식 올리기','쉬는 날 알리기']],[[128,'열어 본 수'],[9,'전화 누른 수'],[14,'길찾기 누른 수']],['사진 바꾸기','상품 바꾸기','예약 주소 넣기','카카오톡 채널 주소 넣기'],'전단지 · 마음 카드'],
- poster:['디지털 전단지',0,'복요리 맛집 다복',null,['전단지 공유','',['전단지 공유','링크 복사']],[[57,'열어 본 수']],['전단지 수정','QR 내려받기','이 전단지로 새로 만들기'],'모바일 홈 · 명함'],
- mcard:['마음 카드',0,'복요리 맛집 다복',['받은 분','12분',['받은 분 보기']],['카드 보내기','',['카드 보내기','새 카드 만들기']],[[12,'받은 분'],[41,'열어 본 수']],['카드 수정'],'명함 · 모바일 홈'],
- room:['우리 이야기방',0,'우리 동네 이야기방',['회원','128명',['명부 보기','회원 초대']],['공지 · 글 · 사진','',['공지 올리기','글 올리기','사진 올리기']],[[128,'회원 수'],[864,'열어 본 수'],[312,'접속 수']],['방 설정'],'모바일 홈 소식 칸'],
- nori:['그때 그 놀이',1,'복요리 맛집 다복',['참여자','86명',['참여 기록 보기']],['선물 안내','',['선물 설정']],[[86,'참여자'],[214,'판 수'],[11,'선물 나간 수']],['우리 사업장 QR 내려받기'],'모바일 홈 · 명함'],
- org:['통합 솔루션',1,'창원황씨 ○○종중',['회원 명부','183명',['명부 보기','회원 추가','명부 내려받기']],['공지 · 행사','',['공지 올리기','행사 안내']],[[183,'회원 수'],[97,'공지 열람'],[240,'접속 수']],['회비','회의'],'명함 · 마음 카드']
+ card:{product:'디지털 명함',info:I('복요리 맛집 다복'),notice:['명함 공유','',['명함 공유','링크 복사']],manage:['명함 수정','QR 내려받기'],linkable:'모바일 홈 · 전단지'},
+ home:{product:'모바일 홈페이지',paid:true,until:'2027.12.14',info:I('복요리 맛집 다복'),notice:['소식','',['소식 올리기','쉬는 날 알리기']],manage:['사진 바꾸기','상품 바꾸기','예약 주소 넣기','카카오톡 채널 주소 넣기'],linkable:'전단지 · 마음 카드'},
+ poster:{product:'디지털 전단지',info:I('복요리 맛집 다복'),nums:[[57,'열어 본 횟수']],notice:['전단지 공유','',['전단지 공유','링크 복사']],manage:['전단지 수정','QR 내려받기','이 전단지로 새로 만들기'],linkable:'모바일 홈 · 명함'},
+ mcard:{product:'마음 카드',info:I('복요리 맛집 다복'),nums:[[41,'열어 본 횟수']],people:['받은 분','12분',['받은 분 보기']],notice:['카드 보내기','',['카드 보내기','새 카드 만들기']],manage:['카드 수정'],linkable:'명함 · 모바일 홈'},
+ room:{product:'우리 이야기방',info:I('우리 동네 이야기방'),nums:[[128,'회원(명)'],[864,'열어 본 횟수']],people:['회원','128명',['명부 보기','회원 초대']],notice:['공지 · 글 · 사진','',['공지 올리기','글 올리기','사진 올리기']],manage:['방 설정'],linkable:'모바일 홈 소식 칸'},
+ nori:{product:'그때 그 놀이',paid:true,until:'2027.12.14',info:I('복요리 맛집 다복'),nums:[[214,'판'],[11,'선물 나간 번']],people:['참여 기록','',['참여 기록 보기']],notice:['선물 안내','',['선물 설정']],manage:['우리 사업장 QR 내려받기'],linkable:'모바일 홈 · 명함'},
+ org:{product:'통합 솔루션',paid:true,until:'2027.12.14',info:I('창원황씨 ○○종중'),nums:[[183,'회원(명)']],people:['회원 명부','183명',['명부 보기','회원 추가','명부 내려받기']],notice:['공지 · 행사','',['공지 올리기','행사 안내']],manage:['회비','회의'],linkable:'명함 · 마음 카드'}
 };
 const N={card:'명함',home:'모바일 홈',poster:'전단지',mcard:'마음 카드',room:'이야기방',nori:'놀이',org:'통합 솔루션'};
-let K='card',L=0;const $=i=>document.getElementById(i);
-let V={상호:'복요리 맛집 다복',대표자:'김다복',전화:'051-000-0000',주소:'부산 ○○구 ○○로 12'};
-$('ps').innerHTML=Object.keys(P).map(k=>'<button type="button" data-k="'+k+'">'+N[k]+'</button>').join('');
-const btns=(a,first)=>a.map((x,i)=>'<button type="button" class="'+(i===0&&first?'p':'')+'" data-a="'+x+'">'+x+'</button>').join('');
-function draw(){const p=P[K];
- document.querySelectorAll('#ps button').forEach(b=>b.classList.toggle('on',b.dataset.k===K));
- $('here').textContent=p[0]+' 관리';
- $('st').textContent=p[1]?'유료 · ~ 2027.12.14':'무료 · 이용 중';$('st').className='chip'+(p[1]?' pay':'');
- V.상호=p[2];
- $('info').innerHTML=V.상호+'<br><span>'+V.대표자+' · '+V.전화+' · '+V.주소+'</span>';
- $('nums').innerHTML=p[5].map(n=>'<div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>').join('');
- const R=[];
- if(p[3])R.push([p[3][0],p[3][1],btns(p[3][2],1)]);
- R.push([p[4][0],p[4][1],btns(p[4][2],1)]);
- R.push(['상품별 관리','',btns(p[6],1)]);
- R.push(['이용 · 결제',p[1]?'~ 2027.12.14':'무료',btns(p[1]?['결제 내역 보기','이용 연장']:['유료 이용 알아보기'],0)]);
- R.push(['관리자 초대','1명',btns(['관리자 초대'],0)]);
- R.push(['다른 상품 잇기','',btns(['다른 상품 잇기'],0)+'<p style="font-size:13px;color:#4A525C;margin-top:6px">잇기 좋은 상품: '+p[7]+'</p>']);
- $('fold').innerHTML=R.map(r=>'<div><button type="button" class="h"><span>'+r[0]+'</span><i>'+r[1]+'</i><em>›</em></button><div class="b">'+r[2]+'</div></div>').join('');
-}
-$('ps').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;draw()}};
-$('fold').onclick=e=>{const h=e.target.closest('.h');if(h){const d=h.parentNode,o=d.classList.contains('on');document.querySelectorAll('#fold>div').forEach(x=>x.classList.remove('on'));if(!o)d.classList.add('on');return}
- const b=e.target.closest('.b button');if(b)simple(b.dataset.a)};
-const open=h=>{$('sh').innerHTML=h;$('bg').classList.add('on');$('sh').classList.add('on')};
-const shut=()=>{$('bg').classList.remove('on');$('sh').classList.remove('on')};
-$('bg').onclick=shut;window.shut=shut;
-const W=(t,back)=>'<button class="bk" onclick="'+(back||'shut()')+'">‹ '+(back?'앞 화면':P[K][0]+' 관리')+'</button><div class="here">'+P[K][0]+' 관리 › <b>'+t+'</b></div>';
-function simple(a){open(W(a)+'<h3>'+a+'</h3><p>그 상품의 지금 화면이 열려요. 다 하면 이 관리 화면으로 돌아와요.</p><button class="go" onclick="shut()">'+a+'</button>')}
-window.info=()=>open(W('기본 정보')+'<h3>기본 정보</h3><p>바꿀 줄만 누르세요.</p><div class="rows">'+Object.keys(V).map(k=>'<button onclick="one(\''+k+'\')"><span><small>'+k+'</small>'+V[k]+'</span><i>'+k+' 수정 ›</i></button>').join('')+'</div><button class="go w" onclick="all3()">명함으로 한 번에 채우기</button>');
-window.all3=()=>open(W('기본 정보 › 한 번에 채우기','info()')+'<h3>무엇으로 채울까요?</h3><div class="rows"><button onclick="info()"><span>📷 명함으로 입력하기<small>지금 찍기 · 저장된 사진 · 인쇄소 시안 파일(가장 선명)</small></span><i>›</i></button><button onclick="info()"><span>📇 내 명함에서 불러오기</span><i>›</i></button><button onclick="one(\'상호\')"><span>⌨️ 직접 적기</span><i>›</i></button></div>');
-window.one=k=>open(W('기본 정보 › '+k+' 수정','info()')+'<h3>'+k+'</h3><input id="v" value="'+V[k]+'"><button class="go" onclick="ask(\''+k+'\')">다음</button>');
-window.ask=k=>{V['_'+k]=$('v').value;open(W('기본 정보 › '+k+' 수정','one(\''+k+'\')')+'<h3>이대로 저장할까요?</h3><p>'+k+': <b>'+V['_'+k]+'</b></p><div class="link">이 정보는 연결된 사랑흐름 상품에 함께 반영됩니다.<br>지금 연결된 상품: 디지털 명함 · 모바일 홈페이지</div><div class="two"><button class="go w" onclick="info()">취소</button><button class="go" onclick="save(\''+k+'\')">저장</button></div>')};
-window.save=k=>{V[k]=V['_'+k];if(L){done()}else{open(W('기본 정보')+'<h3>카카오로 한 번 확인해요</h3><p>적은 것은 그대로 있어요.</p><button class="go kk" onclick="login()">카카오 로그인</button>')}};
-window.login=()=>{L=1;done()};
-window.done=()=>{draw();open(W('기본 정보')+'<h3>✅ 저장했어요</h3><button class="go" onclick="info()">기본 정보로</button><button class="go w" onclick="shut()">관리 화면으로</button>')};
-$('infoBtn').onclick=()=>info();
-$('statBtn').onclick=()=>open(W('상세 통계')+'<h3>상세 통계</h3><p>날짜별 · 항목별 숫자를 보여 드려요. (시안: 아직 없는 화면 · 숫자 세는 기준을 먼저 확인한 뒤 지음)</p><button class="go" onclick="shut()">관리 화면으로</button>');
-draw();
+const ps=document.getElementById('ps');let L=false,cur='card';
+ps.innerHTML=Object.keys(P).map(k=>'<button type="button" data-k="'+k+'">'+N[k]+'</button>').join('');
+function go(k){cur=k;ps.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ LFAdmin.mount('#lfAdmin',Object.assign({linked:['디지털 명함','모바일 홈페이지'],numsNote:'최근 30일 · 견본 숫자',admins:1,
+  act:()=>{},save:()=>new Promise(r=>setTimeout(r,300)),loggedIn:()=>L,login:()=>{L=true;go(cur)}},P[k],{info:Object.assign({},P[k].info)}))}
+ps.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};
+go('card');
 }
 </script></body></html>
