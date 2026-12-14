@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:360px;height:640px;overflow:hidden}
+body{font-family:"Noto Sans CJK KR",sans-serif;background:#f7efe4}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 38%,#fffaf2 0%,#f6ead9 55%,#ecd9c0 100%)}
+.ab{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity}
+#glow{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,215,140,.55) 0%,rgba(255,215,140,.18) 35%,rgba(255,215,140,0) 65%)}
+#rays{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;
+ background:repeating-conic-gradient(from 0deg,rgba(255,226,170,.22) 0deg 6deg,rgba(255,226,170,0) 6deg 18deg);
+ -webkit-mask:radial-gradient(circle,#000 0%,#000 25%,transparent 60%);mask:radial-gradient(circle,#000 0%,#000 25%,transparent 60%)}
+.tx{position:absolute;left:0;width:360px;text-align:center;color:#7a3e1d}
+#t1{top:74px;font-size:15px;letter-spacing:.18em;color:#b07a4a;font-weight:500}
+#t2{top:96px;font-size:24px;font-weight:900;color:#8c2a22}
+#t4{top:72px;font-size:15px;color:#b07a4a;font-weight:500}
+#t3{top:96px;font-size:24px;font-weight:900;color:#8c2a22}
+#d1{top:236px;font-family:"Noto Serif CJK KR",serif;font-weight:900;font-size:44px;
+ background:linear-gradient(180deg,#e8bf62 0%,#b8862f 55%,#8a5a17 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 0 rgba(255,255,255,.7))}
+#d2{top:312px;font-size:22px;font-weight:700;color:#7a3e1d}
+#d3{top:346px;font-size:14px;color:#9a7458}
+#foot{position:absolute;left:0;width:360px;bottom:16px;text-align:center;font-size:10px;line-height:1.6;color:#a08a74;letter-spacing:.02em}
+#logo{position:absolute;left:0;width:360px;top:24px;text-align:center;font-family:"Noto Serif CJK KR",serif;font-weight:700;font-size:12px;color:#a0705a;letter-spacing:.14em;opacity:.85}
+#d4{top:418px;font-size:14px;font-weight:700;color:#8c2a22}
+#url{position:absolute;left:0;width:360px;top:560px;text-align:center;font-size:13px;color:#7a3e1d;font-weight:700}
+#bd{position:absolute;left:50%;top:462px;width:236px;margin-left:-118px;text-align:center;padding:9px 0;border-radius:24px;background:linear-gradient(180deg,#d9ae55,#b8862f);color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(140,90,20,.3)}
+#bd span{font-family:sans-serif}
+#tap{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(140,42,34,.35)}
+.sp{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="st">
+ <div id="rays"></div><div id="glow"></div>
+ <div id="logo">사랑흐름</div>
+ <div class="tx" id="t1">고마운 분께</div>
+ <div class="tx" id="t2">마음을 담은 선물권이 도착했어요</div>
+ <div id="bd"><span>🎁</span> 12월 25일까지 무료 선물권</div>
+ <div class="tx" id="t4">올해 고마웠던 분, 떠오르세요?</div>
+ <div class="tx" id="t3">마음카드 선물권으로 전해 보세요</div>
+ <img class="ab" id="vou" src="a/gv.png">
+ <img class="ab" id="envo" src="a/env_op2.png">
+ <img class="ab" id="env" src="a/env2.png">
+ <img class="ab ic" id="i0" src="a/ic0.png"><img class="ab ic" id="i1" src="a/ic1.png"><img class="ab ic" id="i2" src="a/ic2.png">
+ <img class="ab ic" id="i3" src="a/ic3.png"><img class="ab ic" id="i4" src="a/ic4.png"><img class="ab ic" id="i5" src="a/ic5.png">
+ <div class="tx" id="d1">12월 25일까지</div>
+ <div class="tx" id="d2">마음 카드를 무료로 보내세요</div>
+ <div class="tx" id="d3">카톡 · 문자로 인원 제한 없이</div>
+ <img class="ab" id="cta" src="a/cta.png">
+ <div id="tap"></div>
+ <div class="tx" id="d4">받은 분도 바로 만들어 보낼 수 있어요</div>
+ <div id="url">www.loveflow.ai.kr/card/gift</div>
+ <canvas id="cv" width="1080" height="1920" style="position:absolute;inset:0;width:360px;height:640px"></canvas>
+ <div id="foot">© 2026 · Unauthorized use prohibited · 무단 복제 금지<br>사랑흐름 LoveFlow</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function cl(x,a,b){return x<a?a:x>b?b:x}
+function p(t,a,b){return cl((t-a)/(b-a),0,1)}
+function eo(x){return 1-Math.pow(1-x,3)}
+function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function back(x){var c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
+function bounce(x){var n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375}
+/* 이미지 자리: 가운데 (cx,cy) · 폭 w(css px) · 배율 s · 돌림 r · 투명 o */
+function put(el,cx,cy,w,s,r,o){var nat=el.naturalWidth/3,nh=el.naturalHeight/3,k=w/nat;
+ el.style.width=w+'px';el.style.height=(nh*k)+'px';
+ el.style.transform='translate('+(cx-w/2)+'px,'+(cy-nh*k/2)+'px) rotate('+(r||0)+'deg) scale('+s+')';el.style.opacity=o}
+function op(el,o,dy){el.style.opacity=o;el.style.transform='translateY('+(dy||0)+'px)'}
+/* 반짝이 · 눈 */
+var R=(function(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}})(42);
+var snow=[];for(var i=0;i<46;i++)snow.push({x:R()*360,y:R()*640,v:12+R()*22,sw:R()*6.28,a:4+R()*10,r:.8+R()*2.2,g:R()<.45});
+var bursts=[[2.05,180,345,34],[3.45,180,300,40],[9.7,180,470,46]];
+var burstP=bursts.map(function(b){var a=[];for(var i=0;i<b[3];i++){a.push({an:R()*6.283,sp:70+R()*170,r:1.2+R()*2.8,c:R()<.5?'#f2c45a':(R()<.5?'#ffffff':'#e0525a'),star:R()<.35})}return a});
+var cv,ctx;
+function star(x,y,r){ctx.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,rr=i%2?r*.35:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fill()}
+function drawFx(t){ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,360,640);
+ snow.forEach(function(s){var y=(s.y+s.v*t)%660-10,x=s.x+Math.sin(t*1.3+s.sw)*s.a;
+  ctx.globalAlpha=s.g?.85:.7;ctx.fillStyle=s.g?'#e9be62':'#ffffff';
+  if(s.g){star(x,y,s.r*1.6)}else{ctx.beginPath();ctx.arc(x,y,s.r,0,6.283);ctx.fill()}});
+ bursts.forEach(function(b,bi){var k=(t-b[0])/1.3;if(k<0||k>1)return;
+  burstP[bi].forEach(function(q){var d=eo(k)*q.sp,x=b[1]+Math.cos(q.an)*d,y=b[2]+Math.sin(q.an)*d+k*k*40;
+   ctx.globalAlpha=1-k;ctx.fillStyle=q.c;if(q.star)star(x,y,q.r*2.2);else{ctx.beginPath();ctx.arc(x,y,q.r,0,6.283);ctx.fill()}})});
+ /* 선물권 빛줄기(쓸기) */
+ ctx.globalAlpha=1}
+function shine(t,a,cx,cy,w,h){var k=p(t,a,a+.9);if(k<=0||k>=1)return;ctx.save();ctx.beginPath();ctx.rect(cx-w/2,cy-h/2,w,h);ctx.clip();
+ var x=cx-w/2-80+(w+160)*eio(k);var g=ctx.createLinearGradient(x-40,0,x+40,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=g;ctx.translate(x,cy);ctx.rotate(.35);ctx.fillRect(-40,-h,80,h*2);ctx.restore()}
+window.render=function(t){
+ cv=cv||$('cv');ctx=ctx||cv.getContext('2d');
+ /* 빛 */
+ var gl=p(t,3.2,3.9)*(1-p(t,7.6,8.2))+p(t,9.3,9.9)*.8;$('glow').style.opacity=.35+gl*.65;
+ $('rays').style.opacity=p(t,3.3,4.0)*(1-p(t,4.8,5.4))*.9+p(t,9.4,10)*.7;$('rays').style.transform='rotate('+(t*14)+'deg)';
+ /* 위 글 */
+ op($('t1'),1-p(t,2.3,2.7),0);
+ op($('t2'),1-p(t,2.3,2.7),0);op($('bd'),1-p(t,2.2,2.6),0);
+ op($('t3'),p(t,3.75,4.35)*(1-p(t,7.6,8.0)),(1-eo(p(t,3.75,4.35)))*14);op($('t4'),p(t,3.5,4.1)*(1-p(t,7.6,8.0)),(1-eo(p(t,3.5,4.1)))*10);
+ /* 봉투: 떨어짐 › 흔들림 › 열림 › 내려감 */
+ var dy=-22*Math.sin(p(t,.35,.75)*Math.PI),wig=t>1.4&&t<2.1?Math.sin((t-1.4)*38)*4*(1-p(t,1.4,2.1)):0;
+ var sc=1+.06*Math.sin(p(t,1.85,2.15)*Math.PI);
+ var down=eio(p(t,2.9,3.7))*560,eo2=1-p(t,3.3,3.7);
+ var ecy=330+dy+down;
+ put($('env'),180,ecy,330,sc,wig,t<2.15?1:0);
+ put($('envo'),180,ecy,330,sc,0,t>=2.15?eo2:0);
+ /* 선물권: 봉투 뒤에서 솟음 › 가운데 › 위로 */
+ var rise=eo(p(t,2.2,3.1)),vcy,vw,vs=1,vo=t<2.2?0:1;
+ vcy=330-rise*110; vw=300;
+ var cen=eio(p(t,3.1,3.8)); vcy=vcy+(300-vcy)*cen; vw=300+(330-300)*cen;
+ vs=1+.05*Math.sin(p(t,3.3,3.9)*Math.PI);
+ var upk=eio(p(t,4.6,5.3)); vcy=vcy+(212-vcy)*upk; vw=vw+(300-vw)*upk;
+ var fk=eio(p(t,7.6,8.2)); vcy=vcy+(150-vcy)*fk; vw=vw+(230-vw)*fk; var fade=1;
+ put($('vou'),180,vcy,vw,vs,0,vo*fade);
+ $('vou').style.zIndex=t<2.9?0:3; $('env').style.zIndex=$('envo').style.zIndex=t<2.9?2:1;
+ /* 여섯 칸 */
+ var pos=[[66,380],[180,380],[294,380],[66,470],[180,470],[294,470]];
+ for(var i=0;i<6;i++){var a=5.2+i*.22,k=p(t,a,a+.45),out=p(t,7.6,8.0);
+  var el=$('i'+i);put(el,pos[i][0],pos[i][1]+(i>2?8:0),104,(k?back(k):0)*(1-out*.4),0,k>0?(1-out):0);
+  if(t>a+.45&&t<7.6){var hk=p(t,6.7+i*.12,6.95+i*.12);el.style.transform+=' translateY('+(-6*Math.sin(hk*Math.PI))+'px)'}}
+ /* 날짜 · 무료 */
+ var k1=p(t,8.1,8.7);$('d1').style.opacity=k1;$('d1').style.transform='scale('+(k1?back(k1)*1:0.6)+')';
+ op($('d2'),p(t,8.5,9.0),(1-eo(p(t,8.5,9.0)))*12);op($('d3'),p(t,8.8,9.3),(1-eo(p(t,8.8,9.3)))*12);
+ /* 단추 · 누름 */
+ var kc=p(t,9.3,9.9),pul=t>10.3?1+.035*Math.sin((t-10.3)*7):1,press=t>10.9&&t<11.25?.94:1;
+ put($('cta'),180,470+(1-eo(kc))*120,316,pul*press,0,kc);
+ var tk=p(t,10.4,10.9),tp=$('tap');tp.style.opacity=t<10.4||t>11.6?0:(t<11.25?1:1-p(t,11.25,11.6));
+ var tx=260-tk*70,ty=560-tk*80;tp.style.transform='translate('+(tx-22)+'px,'+(ty-22)+'px) scale('+(t>10.9&&t<11.3?.8:1)+')';
+ op($('url'),p(t,9.8,10.3),0);op($('d4'),p(t,9.5,10.0),(1-eo(p(t,9.5,10.0)))*8);
+ op($('logo'),1,0);
+ drawFx(t);
+ shine(t,4.05,180,300,330,174);shine(t,8.6,180,150,230,121);shine(t,10.0,180,470,316,52);
+};
+render(0);
+</script></body></html>
