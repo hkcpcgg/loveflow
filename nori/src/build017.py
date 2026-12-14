@@ -98,7 +98,7 @@ html='''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <script>window.NORI_EDU=/[?&]edu=1(&|$)/.test(location.search);if(window.NORI_EDU){document.documentElement.classList.add('edu');}</script>
-<style>'''+css.replace('/* 그때그놀이-016 · 메인 화면 7차','/* 그때그놀이-017 · 다복 손님용 놀이 입구(링크 하나로 바로 놂) — 016 메인 7차 바탕')+'''</style>
+<style>'''+css.replace('/* 그때그놀이-016 · 메인 화면 7차','/* 그때그놀이-017 · 다복 손님용 놀이 입구(링크 하나로 바로 놂) — 016 메인 7차 바탕')+'html.nori-ov .lfx-tab,html.nori-ov .lfx-top,html.nori-ov .lfx-back,html.nori-ov .lfx-fab{display:none!important}  /* v3.33 놀이 창이 열린 동안 사랑흐름 위 · 아래 띠를 걷음(놀이 안 ‹ 놀이판 · 놀이 방법 · 다시 하기로 다님) */'+'''</style>
 </head>
 <body>
 <div class="app">
@@ -120,10 +120,10 @@ html='''<!DOCTYPE html>
     var solo={om:'omok',ak:'alkkagi',pt:'putt',bw:'bow',tk:'ttak',th:'tuho',mb:'marble',dt:'dart',rp:'rps',hj:'holjjak',mj:'mjb',br:'bori',aw:'arm',yt:'yeot',sb:'sab',sg:'sug',jg:'jegi',gg:'gong',mg:'mugung',yn:'yut',bn:'bun',ru:'run',bk:'bak',gm:'gomu',gr:'gul',gl:'ball',bc:'brick',cg:'chil',bm:'blk',tg:'pong',pk:'pk',jr:'rope',jk:'jokgu',bd:'badminton'}[k]; if(solo){ doc=doc.replace('</body>','<script>solo("'+solo+'");<\\/script></body>'); }
     
     if(cur!==k){ fr.srcdoc=doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
-    ov.classList.add('on'); document.body.style.overflow='hidden';
+    ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov');   /* v3.33 · 261214 대표 08:43 · 총괄-1214-02 ★4③ : 놀이 창이 열린 동안 아래 띠(홈 · 전체 서비스 · 내 서비스)를 내림 → 「시작!」 · 「다시 하기」가 안 가림 */
     try{ history.pushState({nori:k},''); }catch(e){}
   }
-  function close(){ ov.classList.remove('on'); document.body.style.overflow=''; }
+  function close(){ ov.classList.remove('on'); document.body.style.overflow=''; document.documentElement.classList.remove('nori-ov'); }
   /* 홈: 놀이 창을 바로 닫고 첫 화면 맨 위로. 놀이 안 주소 바뀜(#)이 뒤로가기 기록을 먹어 history.back 이 안 먹던 문제 고침 (261122) */
   function home(){ close(); try{ if(history.state&&history.state.nori){ history.replaceState(null,''); } }catch(x){} window.scrollTo(0,0); }
   document.getElementById('ovBack').addEventListener('click',home);
