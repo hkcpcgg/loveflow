@@ -66,6 +66,7 @@ def restructure(scr):
         return ('<section class="grp"><h2>%s<small>%s</small></h2><div class="games">' % (title, sub)) + ''.join(items) + '</div></section>'
     body = ('<div class="body">'
       '<p class="lure"><b class="shopN">다복</b>에서 준비한 <b>푸짐한 선물</b> 받아가세요</p><p class="eduN">교육 시간 연습 판이에요 · 선물 없이 함께 놀아요</p>'
+      '<details class="how" open><summary>이렇게 써요</summary><ol><li>놀이 하나를 누르면 바로 시작해요</li><li>놀이가 끝나면 「선물 받기」를 눌러요</li><li>받은 선물은 이곳에서 보여 주세요</li></ol></details>'
       + sec('혼자서 바로', '운영자와 겨루기', [newt('rp'), newt('hj'), newt('mj'), newt('br'), newt('aw'), newt('yt'), tiles['dt'], tiles['th'], tiles['pt'], tiles['bw'], newt('jg'), newt('gg'), newt('mg'), newt('bn'), newt('ru'), newt('gm'), newt('gr'), newt('gl'), newt('bc'), newt('bm'), newt('cg'), newt('tg'), newt('pk'), newt('jr'), newt('jk'), newt('bd')])
       + sec('둘이서 겨루기', '폰 하나로 번갈아', [tiles['om'], tiles['ak'], tiles['tk'], tiles['rd'], tiles['mb'], newt('yn')])
       + sec('여럿이 함께', '폰 하나로 돌려 가며', [newt('sb'), newt('sg'), newt('bk')])
@@ -194,6 +195,7 @@ V02_HOME = '''
 html,body,.app,.body{background:#FFFCF7!important}
 .top{background:#1E4A76!important;color:#fff!important}.top .ttl,.top .ttl i{color:#fff!important}.top button{background:rgba(255,255,255,.14)!important;color:#fff!important}.top .snd,.na-snd{position:relative}.top .snd::before,.na-snd::before{content:"";position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px}
 .lure{color:#2E3A46!important}.lure b{color:#7A3520!important}.lure b.shopN{color:#2E3A46!important}
+.how{margin:8px 0 2px;background:#fff;border-radius:14px;padding:2px 14px;color:#2E3A46}.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::after{content:"›";font-size:20px;color:#1E4A76;transform:rotate(90deg)}.how[open] summary::after{transform:rotate(-90deg)}.how ol{margin:0;padding:0 0 12px 20px;font-size:14.5px;line-height:1.7}.how li::marker{font-weight:800;color:#1E4A76}.edu .how{display:none}
 .grp h2{color:#2E3A46!important}.grp h2 small{color:#4A525C!important}.g b{color:#2E3A46!important}
 .fbar{background:#1E4A76!important}.fbar button{color:#fff!important}.fbar button svg{stroke:#C9A96E!important}.fbar .home{background:#C9A96E!important;color:#1E4A76!important}.fbar .home svg{stroke:#1E4A76!important}
 .fam a,.own button{min-height:48px!important;display:inline-flex!important;align-items:center;justify-content:center}
