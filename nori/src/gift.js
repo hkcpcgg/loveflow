@@ -536,6 +536,9 @@ window.GIFT=(function(){
   document.addEventListener('click',function(){ menu.classList.remove('on'); });
   menu.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; menu.classList.remove('on'); var mm=b.getAttribute('data-m'); if(mm==='mine'){ myBox(); } else if(mm==='guide'){ location.href='guide/'+(C?'?c='+C:''); } else if(mm==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { toast('크롬 · 사파리 메뉴에서 「홈 화면에 추가」를 눌러 주세요'); } } else if(mm==='share'){ var f=document.getElementById('fShare'); if(f){ f.click(); } } else { adminLogin(); } });
   marquee(); shopText();
+  /* v3.43 번호 없는 /nori/ 는 사랑흐름 아래 띠가 「내 선물함 · 처음으로 · 공유하기」 줄을 덮어 못 누르던 것 — 띠 높이만큼 올림 */
+  function lift(){ var f=document.querySelector('nav.fbar'), t=document.getElementById('lfxTab'); if(!f) return; var h=t&&getComputedStyle(t).display!=='none'&&getComputedStyle(t).position==='fixed'?t.offsetHeight:0; f.style.bottom=h?h+'px':''; document.body.style.paddingBottom=h?(h+f.offsetHeight+8)+'px':''; }
+  [300,900,2000,4000].forEach(function(ms){ setTimeout(lift,ms); }); window.addEventListener('resize',lift); try{ new MutationObserver(function(){ setTimeout(lift,30); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']}); }catch(e){}
   /* v3.42 첫 칸 손가락: 처음 온 분께만 · 놀이를 하나 누르면 사라짐 (글 안내 대신 · 대표 12/15 17:34) */
   (function(){ var f=document.querySelector('.grp .games .g:not(.soon)'); if(!f||load('nori-tap',0)) return; f.classList.add('tapme');
     document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.games .g')){ f.classList.remove('tapme'); save('nori-tap',1); } },true); })();
