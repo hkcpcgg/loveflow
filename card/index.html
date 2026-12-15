@@ -244,7 +244,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 </script>
 <script src="art.js?v=6"></script>
 <script src="pack.js?v=6"></script>
-<script src="icons.js?v=2"></script>
+<script src="icons.js?v=2"></script><script src="env-sign.js?v=1"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="/lf/done.js?v=6"></script>
 <script>
@@ -477,6 +477,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
     if (window.CardEnv && hasPack(d.card)) {   /* v3.8 공통 봉투(우리 이야기 env.js v3)로 엶 */
       var cc=d.card; $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); });
       reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){}
+        try{ if(window.LFEnvSign) LFEnvSign(document.querySelector('#cenv .env'), {to:cc.to||'', name:(cc.from||'').replace(/\s*드림$/,''), sig:(d.hands&&d.hands.me)||''}); }catch(eS){}   /* 대표 12/15 18:28 봉투에 받는 분(왼쪽 가운데) · 보내는 분 이름과 서명 */
         /* v3.22 봉투 화면 아무 데나 눌러도 열림(「봉투를 눌러 열어 보세요」 글 · 빈 곳 · 위 제목) — 「바로 보기」만 빼고 · 처음 보는 분은 글자를 누름 */
         try{ var cv=document.getElementById('cenv'); if(cv){ cv.style.cursor='pointer'; var ch=cv.querySelector('.ch'); if(ch){ ch.textContent='👆 아무 데나 누르면 봉투가 열려요'; }
           cv.addEventListener('click', function(ev){ if(ev.target.closest('.sk')||ev.target.closest('.env')) return; var en=cv.querySelector('.env'); if(en) en.click(); }); } }catch(e2){} };
