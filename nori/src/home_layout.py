@@ -177,7 +177,7 @@ html,body{background:#E6E1D7}
 .fam a{background:#F2EBDB!important;color:#1C1D21;font-weight:800;font-size:12.5px;padding:6px 12px 6px 8px}
 .own{display:flex;justify-content:center;align-items:center;gap:6px;margin:14px 0 2px;font-size:11.5px;color:#B3A889}
 .own button{border:0;background:none;padding:6px 2px;font:700 11.5px var(--body);color:#9A8E70;cursor:pointer}
-#lfFoot{margin:14px -14px 0!important}
+#lfFoot{margin:14px 0 0!important}
 .app{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 .fbar{background:#fff;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 .fbar>div{grid-template-columns:1fr 1.15fr 1fr;gap:8px}
