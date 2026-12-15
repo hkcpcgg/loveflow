@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 견본 사업장 화면 · v0.1 · 261209 · 소통 대장 681 가. · 읽기 전용 시연 · 놀이 소개 슬라이드 다섯(결과 카드 · 선물 받기 · 쿠폰 · QR 안내 · 놀이 관리)이 저마다 이 화면의 그 자리로 옴(#card #gift #coupon #qr #admin) · 무엇을 눌러도 저장 · 전송 없음 -->
+<!-- ★ 견본 사업장 화면 · v0.2 · 261215 · 크로스 점검 5-2 · 3-5(총괄-1215-11 · 사전 1-1 12/15): 맨 위 견본 띠 걷음 · 맨 아래 「그때 그 놀이 신청 상담 ›」 한 줄(값 전이라 1-1 신청 상담 말) · 위 · 아래 띠 frame.js · 칸 다섯 360 한 줄에(넘치면 두 줄로 · 잘림 0) -->
+<!-- (이전) 견본 사업장 화면 · v0.1 · 261209 · 소통 대장 681 가. · 읽기 전용 시연 · 놀이 소개 슬라이드 다섯(결과 카드 · 선물 받기 · 쿠폰 · QR 안내 · 놀이 관리)이 저마다 이 화면의 그 자리로 옴(#card #gift #coupon #qr #admin) · 무엇을 눌러도 저장 · 전송 없음 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -16,9 +17,9 @@ header{background:var(--navy);color:#fff;padding:14px 16px 12px;position:sticky;
 header .t{font-size:19px;font-weight:700;letter-spacing:-.3px}
 header .s{font-size:13px;opacity:.85;margin-top:3px}
 .badge{display:inline-block;border:1px solid var(--gold);color:#F3E6C8;border-radius:20px;font-size:12px;padding:2px 9px;margin-left:6px;vertical-align:2px;font-weight:500}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg);position:sticky;top:62px;z-index:4;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--bg);position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:8px 9px;font-size:14px;font-weight:600;white-space:nowrap}
+nav.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:20px;padding:8px 6px;font-size:13.5px;font-weight:600;white-space:nowrap}
 nav.tabs a.on{background:var(--navy);color:#fff}
 section{display:none;padding:14px 14px 0}
 section.on{display:block}
@@ -86,17 +87,13 @@ section.on{display:block}
 .rad b{display:block;font-size:15.5px}.rad span{font-size:13px;color:var(--sub)}
 .kv{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15.5px}.kv span{color:var(--sub)}
 .foot{padding:20px 14px 0;display:flex;flex-direction:column;gap:8px}
-.foot a{text-decoration:none}
+.foot a{text-decoration:none}.foot .mk{display:block;text-align:center;color:var(--navy);font-weight:700;font-size:16px;padding:14px 0;border-top:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(29,36,51,.94);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body>
+<body data-lf-title="그때 그 놀이 · 견본 다복">
 <div class="ph">
-<header>
-  <div class="t">견본 사업장 · 다복<span class="badge">견본</span></div>
-  <div class="s">실제 화면 그대로 보여 드려요 · 눌러도 바뀌지 않아요</div>
-</header>
 <nav class="tabs" id="tabs">
   <a href="#card" data-k="card">결과 카드</a>
   <a href="#gift" data-k="gift">선물 받기</a>
@@ -198,10 +195,7 @@ section.on{display:block}
   </div>
 </section>
 
-<div class="foot">
-  <a class="btn" href="/nori/">놀이 직접 해 보기 ›</a>
-  <a class="btn lt" href="/nori/about/">놀이 소개로 돌아가기</a>
-</div>
+<div class="foot"><a class="mk" href="https://pf.kakao.com/_ExndxfX/chat">그때 그 놀이 신청 상담 ›</a></div>
 </div>
 <div id="toast"></div>
 <script>
@@ -236,6 +230,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   try{var q=qrcode(0,'M');q.addData('https://www.loveflow.ai.kr/nori/');q.make();var n=q.getModuleCount(),c=document.getElementById('qrc'),g=c.getContext('2d'),m=4,s=Math.floor(200/(n+m*2));c.width=c.height=s*(n+m*2);g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#111';for(var r=0;r<n;r++)for(var cc=0;cc<n;cc++)if(q.isDark(r,cc))g.fillRect((cc+m)*s,(r+m)*s,s,s)}catch(e){}
 })();
 </script>
-<script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script><!-- 261212 손님 길 표준 v1.1 돌아가는 길 -->
+<script src="/lf/frame.js?v=50"></script><!-- v0.2 · 261215 위 · 아래 띠 = 사랑흐름 frame.js(‹ 돌아가는 길 포함 · back.js 갈음) -->
 </body>
 </html>
