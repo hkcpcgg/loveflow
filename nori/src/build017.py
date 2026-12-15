@@ -93,7 +93,8 @@ html='''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>그때 그 놀이</title>
+<title>그때 그 놀이 · 옛 놀이 · 게임</title>
+<meta name="description" content="윷놀이 · 제기차기 · 투호 · 족구 같은 옛 놀이와 추억의 게임을 QR로 바로 즐기고 선물도 받아요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
