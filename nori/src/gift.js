@@ -302,7 +302,7 @@ window.GIFT=(function(){
   function adminHome(){
     open('<button class="x" type="button" data-c="x">닫기 ✕</button><div id="lfAdmin"></div>'); gs.firstChild.classList.add('adm');
     gs.querySelector('[data-c=x]').addEventListener('click',close);
-    needJs(function(){ return !!window.LFAdmin; },'https://www.loveflow.ai.kr/lf/admin.js?v=1.1',mountHome,function(){ var e=$('lfAdmin'); if(e) e.innerHTML='<p class="note">관리 화면을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }); }
+    needJs(function(){ return !!window.LFAdmin; },'https://www.loveflow.ai.kr/lf/admin.js?v=1.2',mountHome,function(){ var e=$('lfAdmin'); if(e) e.innerHTML='<p class="note">관리 화면을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }); }
   function mountHome(){ var el=$('lfAdmin'); if(!el) return;
     if(!el.getAttribute('data-w')){ el.setAttribute('data-w','1');
       el.parentNode.addEventListener('click',function(e){ if(window.NORI_CO&&e.target.closest('#lfAdmin [data-k=info]')){ e.stopPropagation(); admin('biz'); } },true); }   /* 명함이 이어진 사업장은 상호가 명함에서 옴 */
@@ -310,12 +310,12 @@ window.GIFT=(function(){
       linked:window.NORI_CARD&&window.NORI_CO?['디지털 명함']:[],
       people:['참여 기록','',['참여 기록 보기']], notice:['선물 안내','',['선물 설정']],
       manage:['우리 사업장 QR'].concat(window.NORI_KK?['내 카카오에 잇기']:[]).concat(MASTER?['가게들']:[]),
-      linkable:'모바일 홈 · 명함', stats:function(){ admin('rec'); }, loggedIn:function(){ return !!apin; }, login:function(){ location.href=MINE_IN('shop'); },
+      linkable:'모바일 홈 · 명함', admins:null, stats:function(){ admin('rec'); }, loggedIn:function(){ return !!apin; }, login:function(){ location.href=MINE_IN('shop'); },
       fill:function(k){ LFAdminNow.close(); BZ=k==='mine'?'open':'scan'; admin('biz'); },
       save:function(k,v){ var b=load('nori-shop',{}), n={s:b.s||'다복',h:b.h||'사장님',t:b.t||'',a:b.a||'',k:b.k||''}; n[{'상호':'s','전화':'t','주소':'a','카톡 문의 링크':'k'}[k]]=String(v||'').trim();
         return new Promise(function(ok,bad){ shopSave(n,function(y){ if(y){ ok(); setTimeout(tidy,0); } else bad(); }); }); },
       act:function(n){ if(n==='참여 기록 보기') admin('rec'); else if(n==='선물 설정') admin('gift'); else if(n==='우리 사업장 QR') admin('qr'); else if(n==='내 카카오에 잇기') admin('kk'); else if(n==='가게들') admin('shops');
-        else if(n==='유료 이용 알아보기'||n==='이용 연장') location.href='https://www.loveflow.ai.kr/nori/buy/'; else if(n==='관리자 초대') window.open(ASK,'_blank','noopener'); else location.href='https://www.loveflow.ai.kr/mine/'; } });
+        else if(n==='유료 이용 알아보기'||n==='이용 연장') location.href='https://www.loveflow.ai.kr/nori/buy/'; else location.href='https://www.loveflow.ai.kr/mine/'; } });
     window.LFAdminNow=A; tidy();
     crumbOn();
     if(apin) run('stats',[apin,7],function(r){ if(!r||!r.ok||!$('lfAdmin')) return; var w=Date.now()-7*864e5;

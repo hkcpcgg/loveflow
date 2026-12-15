@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <!-- 색 c2 · 261202 · 바깥 틀만 · 놀이판 안 그림 색 그대로 -->
-<!-- ★ 현재 버전 ▶ nori/index.html · v3.39 · 261215 · 관리자 창 = 공통 틀 lf/admin.js v1.1(대표 12/14 17:24 OK · 방은 값만 넘김) : 기본 정보(상호 · 전화 · 주소 · 카톡 문의 링크) › 활동 현황 › 참여 기록 · 선물 안내 · 상품별 관리 · 이용 · 결제 … 하나씩 펼침 · 로그인은 저장 · 기록 · 선물 앞 카카오 한 번(v3.35 그대로) · ★놀이 서버 v13(nori-v13c) 붙인 뒤에 올릴 것(전화 · 주소 · 카톡 칸) -->
+<!-- ★ 현재 버전 ▶ nori/index.html · v3.39 · 261215 · 관리자 창 = 공통 틀 lf/admin.js v1.2(대표 12/14 17:24 OK · 방은 값만 넘김) : 기본 정보(상호 · 전화 · 주소 · 카톡 문의 링크) › 활동 현황 › 참여 기록 · 선물 안내 · 상품별 관리 · 이용 · 결제 … 하나씩 펼침 · 로그인은 저장 · 기록 · 선물 앞 카카오 한 번(v3.35 그대로) · ★놀이 서버 v13(nori-v13c) 붙인 뒤에 올릴 것(전화 · 주소 · 카톡 칸) -->
 <!-- (이전) v3.38 · 261215 : 휴대폰 360 에서 가로 374 로 넘쳐 위 띠 「로그인」이 잘리던 것 고침(맨 아래 칸 좌우 여백) · [무손] 그 밖 v3.37 전부 -->
 <!-- (이전) v3.37 · 261214 · 대표 19:09 · 19:11 : 골프 홀 여섯 가운데 셋을 판마다 무작위(반은 좌우 뒤집음) · 다복 운영자은 들어가는 길의 한가운데를 노림 · 손 떨림 줄임(흉내 한 홀 평균 약 1.6타) · 활쏘기는 누르자마자 망원경 · 처음부터 과녁이 보이고 당길수록 겨눔이 위로 -->
 <!-- (이전) v3.36 · 261214 · 대표 19:00 : 골프 기울기(라이)가 실제로 공을 휘게 — 세 홀 모두 기울기 · 세기 두 배 가까이 · 곧게 치면 비켜 감(난이도 약 30% 올림) · 공이 지나간 길 점선 · 캐디 언니가 「반대쪽을 보고 쳐요」 · 다복 운영자은 같은 물리로 미리 굴려 보고 겨눔 · 참새 셋 · 고라니 · 가끔 곰 -->
@@ -1041,7 +1041,7 @@ window.GIFT=(function(){
   function adminHome(){
     open('<button class="x" type="button" data-c="x">닫기 ✕</button><div id="lfAdmin"></div>'); gs.firstChild.classList.add('adm');
     gs.querySelector('[data-c=x]').addEventListener('click',close);
-    needJs(function(){ return !!window.LFAdmin; },'https://www.loveflow.ai.kr/lf/admin.js?v=1.1',mountHome,function(){ var e=$('lfAdmin'); if(e) e.innerHTML='<p class="note">관리 화면을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }); }
+    needJs(function(){ return !!window.LFAdmin; },'https://www.loveflow.ai.kr/lf/admin.js?v=1.2',mountHome,function(){ var e=$('lfAdmin'); if(e) e.innerHTML='<p class="note">관리 화면을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }); }
   function mountHome(){ var el=$('lfAdmin'); if(!el) return;
     if(!el.getAttribute('data-w')){ el.setAttribute('data-w','1');
       el.parentNode.addEventListener('click',function(e){ if(window.NORI_CO&&e.target.closest('#lfAdmin [data-k=info]')){ e.stopPropagation(); admin('biz'); } },true); }   /* 명함이 이어진 사업장은 상호가 명함에서 옴 */
@@ -1049,12 +1049,12 @@ window.GIFT=(function(){
       linked:window.NORI_CARD&&window.NORI_CO?['디지털 명함']:[],
       people:['참여 기록','',['참여 기록 보기']], notice:['선물 안내','',['선물 설정']],
       manage:['우리 사업장 QR'].concat(window.NORI_KK?['내 카카오에 잇기']:[]).concat(MASTER?['가게들']:[]),
-      linkable:'모바일 홈 · 명함', stats:function(){ admin('rec'); }, loggedIn:function(){ return !!apin; }, login:function(){ location.href=MINE_IN('shop'); },
+      linkable:'모바일 홈 · 명함', admins:null, stats:function(){ admin('rec'); }, loggedIn:function(){ return !!apin; }, login:function(){ location.href=MINE_IN('shop'); },
       fill:function(k){ LFAdminNow.close(); BZ=k==='mine'?'open':'scan'; admin('biz'); },
       save:function(k,v){ var b=load('nori-shop',{}), n={s:b.s||'다복',h:b.h||'사장님',t:b.t||'',a:b.a||'',k:b.k||''}; n[{'상호':'s','전화':'t','주소':'a','카톡 문의 링크':'k'}[k]]=String(v||'').trim();
         return new Promise(function(ok,bad){ shopSave(n,function(y){ if(y){ ok(); setTimeout(tidy,0); } else bad(); }); }); },
       act:function(n){ if(n==='참여 기록 보기') admin('rec'); else if(n==='선물 설정') admin('gift'); else if(n==='우리 사업장 QR') admin('qr'); else if(n==='내 카카오에 잇기') admin('kk'); else if(n==='가게들') admin('shops');
-        else if(n==='유료 이용 알아보기'||n==='이용 연장') location.href='https://www.loveflow.ai.kr/nori/buy/'; else if(n==='관리자 초대') window.open(ASK,'_blank','noopener'); else location.href='https://www.loveflow.ai.kr/mine/'; } });
+        else if(n==='유료 이용 알아보기'||n==='이용 연장') location.href='https://www.loveflow.ai.kr/nori/buy/'; else location.href='https://www.loveflow.ai.kr/mine/'; } });
     window.LFAdminNow=A; tidy();
     crumbOn();
     if(apin) run('stats',[apin,7],function(r){ if(!r||!r.ok||!$('lfAdmin')) return; var w=Date.now()-7*864e5;
