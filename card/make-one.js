@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v1.4 · 261215 · 상품 공사 · [대표 17:45] 다음 단추를 없애고 손가락이 바로 밑 줄을 가리킴(같은 이름 두 번 없앰) · 그림 갈래 한 줄(크리스마스 · 동양풍 · 귀여운 · 내 사진) · 새해 · 연하장 뺌 · 그림과 봉투는 화살표로 넘김 · 봉투 바꾸기 · 서명 칸 좁히고 굵게 · 단추와 글 크기 줄임
+/* ★ 현재 버전 ▶ card/make-one.js · v1.5 · 261215 · 상품 공사 · [대표 18:15] 이름은 활자로 적고 서명은 손으로(하나만 넣어도 넘어감) · 보내기 = 카카오톡 · 단톡방 + 아이콘 여덟 · 내 카드 보기 하나로(모두 보기 · 다른 휴대폰은 그 속)
+   (이전) v1.4 · [대표 17:45] 다음 단추를 없애고 손가락이 바로 밑 줄을 가리킴(같은 이름 두 번 없앰) · 그림 갈래 한 줄(크리스마스 · 동양풍 · 귀여운 · 내 사진) · 새해 · 연하장 뺌 · 그림과 봉투는 화살표로 넘김 · 봉투 바꾸기 · 서명 칸 좁히고 굵게 · 단추와 글 크기 줄임
    (이전) v1.3 · [대표 17:22 「카드 맨 아래 단추가 아니고 모바일로 연결하기 · 명함은 명함으로 입력하기 하나 속에 사진 찍기 · 이미지 불러오기 · 사랑흐름 명함에서 불러오기 · 봉투 보기 다음은 바로 보내기로 한 흐름」] 5번 이름 바꿈 · 명함 단추 하나 · 7. 카드 보내기를 처음부터 보이는 줄로(봉투를 안 열어도 다음 단추 보임 · 담는 동안도 그 자리)
    (이전) v1.2 · [대표 16:47 「직접 적기 단추가 왜 필요해 · 안내 글 하나면 되지 · 단추 · 쓸데없는 글 다 지워」] 단추와 글을 줄임(받는 분 단추 둘 + 한 줄 · 5번 안내 한 줄 + 칸 셋 · 더 넣기 하나 · 그림 · 서명 · 봉투 단추 줄임 · 색 설명 줄 걷음)
    (이전) v1.1 · [대표 16:45 「2번은 고객님께 · 회원 여러분께 · 직접 적기만 · 여러 분 이름 적기 · 명단 표 · 존칭은 필요 없어」] 받는 분 = 단추 + 한 줄 · 적은 그대로(님께 · 께 · 에게)
@@ -26,7 +27,7 @@
 
   /* ── 모양 ── */
   var css = el('style'); css.textContent =
-    'body.one{background:#fff!important}body.one .ov,body.one .toast.off{display:none!important}body.one #one+*,body.one .lfx-tab{display:none!important}'
+    'body.one{background:#fff!important}body.one .ov,body.one .toast.off{display:none!important}body.one #one+*,body.one .lfx-tab,body.one #lfhBand{display:none!important}'
     + '#one{--g:' + G + ';--gl:#FBF0D6;--gd:#C08A2B;--n:#1E4A76;--ok:#14593A;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;color:#2E3A46;word-break:keep-all;text-align:left;font-size:16px;line-height:1.55}#one *{box-sizing:border-box}#one [hidden]{display:none!important}'
     + '#one button,#one input,#one textarea,#one select{font-family:inherit}'
     + '#oL{position:sticky;top:var(--ot,52px);height:calc(100vh - var(--ot,52px) - var(--ob,0px));height:calc(100dvh - var(--ot,52px) - var(--ob,0px));background:#E8ECF1;padding:12px 16px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;z-index:20}'
@@ -56,13 +57,16 @@
     + '.oGr{padding:8px 10px;font-size:14.5px;line-height:1.5;border-width:1.5px;border-radius:10px;gap:8px}#one input[type=text],#one input[type=tel]{min-height:42px;padding:7px 11px;border-width:1.5px;border-radius:10px}'
     + '.oSig{display:grid;grid-template-columns:minmax(0,1fr) 98px;gap:12px}.oSg{display:grid;gap:7px;align-content:space-between}.oSg .oLn{width:100%;padding:0 4px!important;font-size:13.5px!important}#one .pad canvas{height:132px}#one .full .meta .frm .hsig{height:auto;max-height:54px;max-width:60%}'
     + '#lfBiz .lfb .lfb-lk .c3[data-a=scan]{padding:4px 10px;margin:0 0 8px!important;min-height:40px;border:1.5px solid #1E4A76;border-radius:10px;gap:8px;justify-content:center}#lfBiz .lfb .lfb-lk .c3>span{width:26px;height:26px;font-size:15px}#lfBiz .lfb .lfb-lk .c3 b{font-size:14.5px}#lfBiz .lfb>label{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;margin:0 0 7px}#lfBiz .lfb>label span{margin:0;font-size:14px}'
+    + '.oSh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}.oSh button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#2E3A46;cursor:pointer;white-space:nowrap}.oSh i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 19px/1 sans-serif;color:#fff}.oSh .kk1{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;background:#FEE500;color:#191919;font-size:16px;font-weight:800}.oSh .kk1 i{width:auto;height:auto;font-size:22px}'
+    + '.oMl{display:grid;gap:7px;margin-top:8px}.oMc{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:7px;align-items:center;text-align:left;border:1.5px solid #E3DCCB;border-radius:10px;background:#fff;padding:6px 8px}.oMc img{width:40px;height:40px;object-fit:cover;border-radius:7px}.oMc b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oMc a{text-decoration:none}.oMv{font-size:13.5px;font-weight:700;color:#1E4A76;text-align:center;padding:6px}'
+    + '#one .lfd{padding:12px 10px}#one .lfd .ok{display:none}#one .lfd h3{margin:0 0 2px;font-size:18px}#one .lfd .sub{margin:0 0 10px;font-size:14px}'
     + '.oT b{display:none}.oSeg{max-width:none}'
     + '.oF{position:relative!important;animation:oPu 1.1s ease-in-out infinite}.oF::after{content:"👆";position:absolute;left:62%;bottom:-24px;font-size:38px;line-height:1;z-index:8;pointer-events:none;animation:oTa 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oPu{0%,100%{box-shadow:0 0 0 0 rgba(227,190,116,0)}50%{box-shadow:0 0 0 9px rgba(240,180,40,.75)}}@keyframes oTa{0%,100%{transform:translateY(10px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}'
     + '#oA .oF{overflow:visible}#oA .oF::after{bottom:4px;left:30%}#oE.oF::after{left:46%;bottom:18%;font-size:54px}'
     + '.oOld{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}.oPr{margin:0;text-align:center;font-size:15px}'
     + '#one .sendp{display:block;max-width:none;margin:0;padding:4px 0;box-shadow:none;border-radius:0}'
     + '@media(min-width:761px){#oR{height:calc(100vh - var(--ot,52px) - var(--ob,0px));height:calc(100dvh - var(--ot,52px) - var(--ob,0px));overflow:auto;scroll-padding-top:8px}.oS{scroll-margin-top:8px}}'
-    + '@media(max-width:760px){#one.big #oR{display:flex;flex-direction:column}#one.big .oS:not(.on):not(.nx){display:none}#one{grid-template-columns:minmax(0,1fr)}#oL{height:calc(44vh - 20px);height:calc(44dvh - 20px);padding:8px 10px;gap:6px}#one.big #oL{height:calc(62vh - 40px);height:calc(62dvh - 40px)}.oT b{font-size:15.5px;padding:3px 9px}#oE{width:min(100%,280px)}#one.big #oE{width:min(100%,360px)}#one .full{width:min(100%,320px)}#one.big .full{width:100%}#oE p.oh{margin-top:4px;font-size:15px}.oKey{font-size:13.5px;gap:4px 10px}}'
+    + '@media(max-width:760px){#one.big #oR{display:flex;flex-direction:column}#one.snd #oL{height:25vh;height:25dvh}#one.big .oS:not(.on):not(.nx){display:none}#one{grid-template-columns:minmax(0,1fr)}#oL{height:calc(44vh - 20px);height:calc(44dvh - 20px);padding:8px 10px;gap:6px}#one.big #oL{height:calc(62vh - 40px);height:calc(62dvh - 40px)}.oT b{font-size:15.5px;padding:3px 9px}#oE{width:min(100%,280px)}#one.big #oE{width:min(100%,360px)}#one .full{width:min(100%,320px)}#one.big .full{width:100%}#oE p.oh{margin-top:4px;font-size:15px}.oKey{font-size:13.5px;gap:4px 10px}}'
     + '@media(prefers-reduced-motion:reduce){.oF,.oF::after,#one .full.pop{animation:none}}';
   D.head.appendChild(css);
 
@@ -135,6 +139,9 @@
 
   /* 4. 이름과 서명 · 목소리 */
   var b4 = body('sig'), pad = D.querySelector('.pad'), br = el('div', 'oSg'), sg = el('div', 'oSig'), vo = el('div'); vo.hidden = true;
+  var nf = $('from'); nf.placeholder = '이름 적기  예) 홍길동'; nf.setAttribute('aria-label', '이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(nfw); PH.sig = '여기에 손으로 서명'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
+  function named1() { var t = nf.value.trim(); return t && t !== auto ? t : ''; }
+  function hasSig() { return !!(ST.hw.sig || named1()); }
   sg.appendChild(pad); br.appendChild($('undo')); br.appendChild($('clr')); sg.appendChild(br); b4.appendChild(sg); $('hwsave').hidden = true; b4.appendChild($('hwsave')); b4.appendChild(vo);
   ['recBtn', 'recOn', 'vHint', 'vBox'].forEach(function (i) { vo.appendChild($(i)); });
   ['undo', 'clr', 'recBtn'].forEach(function (i) { $(i).className = 'oLn'; });
@@ -201,7 +208,7 @@
   function mark7() { var R = recipients()[0] || {}; try { var c = JSON.parse(JSON.stringify(cardOut(R))); return JSON.stringify([c, ST.hw.sig, (MX.photo || '').length, (MX.voice || '').length, (MX.face || '').length, (MX.cover || '').length]); } catch (e) { return String(Date.now()); } }
   function goSend() {   /* 봉투 보기 다음 바로 — 담기 · 선물권(결제) · 보내기가 모두 7번 안에서 */
     if (busy7) { open('send'); return; }
-    var need = ST.cover == null ? 'art' : !wmOk() ? 'who' : !ST.hw.sig ? 'sig' : ''; if (need) { toast(name(need) + '부터 해 주세요'); open(need); return; }
+    var need = ST.cover == null ? 'art' : !wmOk() ? 'who' : !hasSig() ? 'sig' : ''; if (need) { toast(name(need) + '부터 해 주세요'); open(need); return; }
     var m = attMiss(); if (m) { toast('「' + m + '」 칸을 채워 주세요. 넣지 않으려면 체크를 풀어 주세요'); at.hidden = false; open('biz'); return; }
     var g = mark7(); if (sent && g === sigOf) { open('send'); return; }
     sigOf = g; sent = false; busy7 = true; done.env = 1; $('sendp').classList.remove('on'); say7('카드를 담는 중이에요…'); open('send'); $('sendBtn').disabled = false; $('sendBtn').click();
@@ -212,7 +219,39 @@
     if (on && ok && !sent) { sent = true; say7(''); if (step === 'send') { all(); } else { open('send'); } }
   }
   new MutationObserver(look7).observe(D.body, { subtree: true, attributes: true, attributeFilter: ['class', 'disabled'] });
-  new MutationObserver(function () { if (step === 'send') { guide(); } }).observe($('sendp'), { subtree: true, childList: true });
+  /* 보내기 자리 — 공통 부품(lf/done.js)의 카카오톡 · 링크 복사를 그대로 부르고, 아이콘과 내 카드 보기만 우리 화면에서 그림 */
+  function go7(u) { window.open(u, '_blank', 'noopener'); }
+  function share() {
+    var d = $('lfDone') && $('lfDone').querySelector('.lfd'); if (!d || d.querySelector('.oSh')) { return; }
+    var U = SENT[0].url, M = SENT[0].to + ', 마음 카드가 도착했어요', e = encodeURIComponent, kb = d.querySelector('[data-w=kko]'), cb = d.querySelector('[data-w=copy]'), phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent), w = el('div', 'oSh');
+    d.querySelector('.ways').style.display = 'none'; d.querySelector('.mine').style.display = 'none';
+    function put(t, m, c, f, k) { var b = el('button', k || '', '<i style="background:' + c + '">' + m + '</i><span>' + t + '</span>'); b.type = 'button'; b.onclick = f; w.appendChild(b); return b; }
+    put('카카오톡 · 단톡방으로 보내기', '💬', 'none', function () { kb.click(); }, 'kk1');
+    if (phone) { put('문자', '✉️', '#E4F2E6', function () { location.href = smsHref(M + '. ' + U); }); }
+    put('이메일', '📧', '#E8EEF6', function () { location.href = 'mailto:?subject=' + e(M) + '&body=' + e(M + '. ' + U); });
+    put('페이스북', 'f', '#1877F2', function () { go7('https://www.facebook.com/sharer/sharer.php?u=' + e(U)); });
+    put('인스타그램', 'IG', '#C13584', function () { cb.click(); go7('https://www.instagram.com/'); toast('주소를 복사했어요. 인스타그램에 붙여 넣어 주세요'); });
+    put('밴드', 'B', '#00A83C', function () { go7('https://www.band.us/plugin/share?body=' + e(M + '\n' + U) + '&route=' + e(U)); });
+    put('블로그 · 카페', 'N', '#03A94D', function () { go7('https://share.naver.com/web/shareView?url=' + e(U) + '&title=' + e(M)); });
+    if (!(phone && navigator.share)) { put('엑스', 'X', '#1D2433', function () { go7('https://twitter.com/intent/tweet?text=' + e(M) + '&url=' + e(U)); }); }
+    else { put('다른 앱', '＋', '#6A7280', function () { navigator.share({ title: M, text: M, url: U })['catch'](function () { }); }); }
+    put('링크 복사', '🔗', '#FBF0D6', function () { cb.click(); });
+    d.appendChild(w); var lb = el('div', 'oMl'); lb.hidden = true; var mb = pill('내 카드 보기', function () { lb.hidden = !lb.hidden; if (!lb.hidden && !lb.firstChild) { cards(lb); } if (!lb.hidden) { setTimeout(function () { mb.scrollIntoView({ block: innerWidth > 760 ? 'nearest' : 'center', behavior: 'smooth' }); }, 250); } }); mb.style.width = '100%'; mb.style.marginTop = '12px'; d.appendChild(mb); d.appendChild(lb);
+  }
+  /* 내 카드 보기 — 이 휴대폰에서 만든 카드를 새것부터 · 골라 보기 · 수정(card/mine.html 과 같은 자리 lfCardKeys · 같은 서버 길) */
+  function cards(box) {
+    var K = {}; try { K = JSON.parse(localStorage.getItem('lfCardKeys') || '{}') || {}; } catch (e) { } SENT.forEach(function (x) { K[x.c] = x.k; }); var L = Object.keys(K).reverse(), at = 0;
+    var more = pill('더 보기', add), mv = el('a', 'oMv', '다른 휴대폰에서도 보기 ›'); mv.href = '/card/move.html'; box.appendChild(more); box.appendChild(mv); add();
+    function add() { L.slice(at, at + 4).forEach(function (c) { var q = el('div', 'oMc', '<img alt=""><b>불러오는 중이에요…</b>'); box.insertBefore(q, more); one7(c, K[c], q); }); at += 4; more.hidden = at >= L.length; }
+  }
+  function get7(c, k) { return fetch(CARD_API + '?a=get&cid=' + encodeURIComponent(c) + '&k=' + encodeURIComponent(k) + '&pv=1').then(function (r) { return r.json(); }); }
+  function one7(c, k, q) {
+    get7(c, k).then(function (d) {
+      if (!d || !d.ok || !d.card) { q.remove(); return; } var a = ART[KX[d.card.art]] || {}, im = q.querySelector('img'), src = a.th || a.img; if (src) { im.src = src; } else { im.hidden = true; }
+      q.querySelector('b').textContent = d.card.to || '받는 분'; var v = el('a', 'oP', '보기'), m = el('a', 'oP', '수정'); v.href = (SENT[0].c === c && SENT[0].url) || LF + '/card/?c=' + encodeURIComponent(c); v.target = '_blank'; v.rel = 'noopener'; m.href = '/card/make.html?edit=' + encodeURIComponent(c); q.appendChild(v); q.appendChild(m);
+    })['catch'](function () { q.querySelector('b').textContent = '불러오지 못했어요'; });
+  }
+  new MutationObserver(function () { share(); if (step === 'send') { guide(); } }).observe($('sendp'), { subtree: true, childList: true });
 
   /* ── 왼쪽 그리기 ── */
   function see(v) { $('oE').hidden = v !== 'env'; $('full').style.display = v === 'card' ? 'block' : 'none'; }
@@ -233,23 +272,24 @@
   /* ── 오른쪽 그리기 ── */
   function rows() {
     var L = buttonsOut(recipients()[0] || {});
-    var V = { art: ST.cover === 'photo' ? '내 사진' : (ST.cover != null ? ART[ST.cover].n : ''), who: an.value.trim() ? RCP().to : '', msg: mine(), sig: ST.hw.sig ? '넣음' : '', biz: L.map(function (b) { return b.label; }).join(' · '), env: opened ? '열어 봤어요' : '', send: '' };
-    done.sig = ST.hw.sig ? 1 : 0; pad.classList.toggle('sel', !!ST.hw.sig);
+    var V = { art: ST.cover === 'photo' ? '내 사진' : (ST.cover != null ? ART[ST.cover].n : ''), who: an.value.trim() ? RCP().to : '', msg: mine(), sig: named1() || (ST.hw.sig ? '서명 넣음' : ''), biz: L.map(function (b) { return b.label; }).join(' · '), env: opened ? '열어 봤어요' : '', send: '' };
+    done.sig = hasSig() ? 1 : 0; pad.classList.toggle('sel', !!ST.hw.sig);
     each(one.querySelectorAll('.oS'), function (r) { var k = r.dataset.s, on = k === step; r.classList.toggle('on', on); r.classList.toggle('ok', !on && !!done[k] && !!V[k]); r.querySelector('.oB').hidden = !on; var h = r.querySelector('.oH'); h.setAttribute('aria-expanded', on); h.children[1].textContent = on ? '지금 여기' : (done[k] ? V[k] : ''); h.children[2].style.visibility = (k === 'send' ? sent : done[k]) ? '' : 'hidden'; });
     $('oNow').textContent = name(step); each(one.querySelectorAll('.oSeg i'), function (e, i) { var sk = S[i] ? S[i][0] : 'send'; e.className = sk === step ? 'c' : done[sk] ? 'd' : ''; });
     each(wc.children, function (b, i) { b.classList.toggle('sel', ST.whoI === i); });
     again.hidden = !opened; var nk = nextK(), go = ready(); each(one.querySelectorAll('.oS'), function (r) { var x = r.dataset.s === nk && go; r.classList.toggle('nx', x); if (x && step === 'biz' && !done.biz) { r.querySelector('.oH').children[1].textContent = '건너뛰기'; } });
     if (step === 'env' && !opened && !pr.textContent) { b6.hidden = true; } $('oE').classList.toggle('ch', step === 'env');
     $('oE').querySelector('.oh').textContent = step === 'env' ? '눌러서 열어 보세요' : '';
-    one.classList.toggle('big', step === 'env');
+    one.classList.toggle('big', step === 'env'); one.classList.toggle('snd', step === 'send');
     try { if (window.LFX_crumb) { LFX_crumb('마음 카드 만들기', name(step)); } } catch (e) { }
   }
   /* 손가락 — 지금 누를 곳 하나에만 */
   function guide() {
     each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); var t = null, b = step !== 'send' && body(step);
     if (step === 'env') { t = opened ? row('send').querySelector('.oH') : $('oE'); }
-    else if (step === 'send') { t = wt.hidden ? ($('lfevGo') || $('sendp').querySelector('.lfd .k,.ways .k')) : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
-    else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], msg: gl.children[0], sig: pad, biz: [].filter.call($('lfBiz').querySelectorAll('button,input'), function (x) { return x.offsetParent && !x.value; })[0] }[step]; } }
+    else if (step === 'send') { t = wt.hidden ? ($('lfevGo') || $('sendp').querySelector('.oSh .kk1')) : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
+    else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], msg: gl.children[0], sig: nf, biz: [].filter.call($('lfBiz').querySelectorAll('button,input'), function (x) { return x.offsetParent && !x.value; })[0] }[step]; } }
+    if (step === 'sig' && named1() && !ST.hw.sig) { t = pad; }
     if (t) { if (t.tagName === 'INPUT') { t = t.parentNode; } t.classList.add('oF'); }
   }
   function all() { arts(); gres(); rows(); if (step === 'who' || (step === 'env' && !opened)) { see('env'); env(); } else { see('card'); card(); } guide(); keep(); }
@@ -267,10 +307,10 @@
   function leave(k, to) {
     if (k === 'art' && ST.cover == null) { toast('카드 그림을 먼저 골라 주세요'); place('art'); return; }
     if (k === 'who' && !wmOk()) { toast('받는 분을 적어 주세요'); guide(); place('who'); return; }
-    if (k === 'sig') { saveHW(); if (!ST.hw.sig) { toast('먼저 손으로 써 주세요'); guide(); place('sig'); return; } }
+    if (k === 'sig') { saveHW(); if (!hasSig()) { toast('이름을 적거나 서명해 주세요'); guide(); place('sig'); return; } }
     if (k !== 'biz') { done[k] = 1; } tick(); if (to === 'send') { goSend(); } else { open(to); }
   }
-  each(one.querySelectorAll('.oH'), function (h) { h.onclick = function () { var k = h.parentNode.dataset.s; if (k === step) { return; } if (k === nextK()) { leave(step, k); return; } if (k === 'send') { var q = ['art', 'who', 'msg', 'sig'].filter(function (x) { return !done[x]; })[0]; if (q) { toast(name(q) + '부터 해 주세요'); return; } goSend(); return; } { var ix = 0, me = 0; S.forEach(function (s, i) { if (s[0] === k) { me = i; } if (done[s[0]]) { ix = Math.max(ix, i + 1); } }); if (!done[k] && me > ix) { toast(name(S[Math.min(ix, 5)][0]) + '부터 해 주세요'); return; } if (k === 'env' && !ST.hw.sig) { toast('먼저 손으로 이름을 써 주세요'); open('sig'); return; } } open(k); }; });
+  each(one.querySelectorAll('.oH'), function (h) { h.onclick = function () { var k = h.parentNode.dataset.s; if (k === step) { return; } if (k === nextK()) { leave(step, k); return; } if (k === 'send') { var q = ['art', 'who', 'msg', 'sig'].filter(function (x) { return !done[x]; })[0]; if (q) { toast(name(q) + '부터 해 주세요'); return; } goSend(); return; } { var ix = 0, me = 0; S.forEach(function (s, i) { if (s[0] === k) { me = i; } if (done[s[0]]) { ix = Math.max(ix, i + 1); } }); if (!done[k] && me > ix) { toast(name(S[Math.min(ix, 5)][0]) + '부터 해 주세요'); return; } if (k === 'env' && !hasSig()) { toast('이름을 적거나 서명해 주세요'); open('sig'); return; } } open(k); }; });
   function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); guide(); keep(); } }); if (m && (m.name || m.tel)) { biz(); all(); } }
   function bar() { var t = D.querySelector('.lfx-top'); return t ? Math.round(t.getBoundingClientRect().height) : 56; }
   window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { for (var i = 1; i < 6; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
