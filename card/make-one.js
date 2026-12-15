@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v1.8 · 261215 · 상품 공사 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
+/* ★ 현재 버전 ▶ card/make-one.js · v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
+   (이전) v1.8 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
    (이전) v1.7 · [대표 18:41] 보내는 분은 봉투 오른쪽 아래 · 완성 자리 맨 아래에 「선물권도 함께 보내 보세요」(lf/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임)
    (이전) v1.6 · [대표 18:28] 봉투에 받는 분은 왼쪽 가운데 · 보내는 분 이름과 서명은 아래 가운데(card/env-sign.js) · 7번에서도 봉투가 이어 보이고 「봉투 다시 보기 · 카드 수정하기」로 돌아감
    (이전) v1.5 · [대표 18:15] 이름은 활자로 적고 서명은 손으로(하나만 넣어도 넘어감) · 보내기 = 카카오톡 · 단톡방 + 아이콘 여덟 · 내 카드 보기 하나로(모두 보기 · 다른 휴대폰은 그 속)
@@ -64,6 +65,7 @@
     + '.oMl{display:grid;gap:7px;margin-top:8px}.oMc{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:7px;align-items:center;text-align:left;border:1.5px solid #E3DCCB;border-radius:10px;background:#fff;padding:6px 8px}.oMc img{width:40px;height:40px;object-fit:cover;border-radius:7px}.oMc b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oMc a{text-decoration:none}.oMv{font-size:13.5px;font-weight:700;color:#1E4A76;text-align:center;padding:6px}'
     + '#one .lfd{padding:12px 10px}#one .lfd .ok{display:none}#one .lfd h3{margin:0 0 2px;font-size:18px}#one .lfd .sub{margin:0 0 10px;font-size:14px}'
     + '#oE .esNs .whom .lfpk-chop{display:inline-block!important}.oBk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#oR .oBk .oLn{border-color:var(--ok);color:var(--ok)}'
+    + '#oG{position:relative;z-index:3;margin:-2px 0 10px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4;color:#7D1F2A}'
     + '.oT b{display:none}.oSeg{max-width:none}'
     + '.oF{position:relative!important;animation:oPu 1.1s ease-in-out infinite}.oF::after{content:"👆";position:absolute;left:62%;bottom:-24px;font-size:38px;line-height:1;z-index:8;pointer-events:none;animation:oTa 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oPu{0%,100%{box-shadow:0 0 0 0 rgba(227,190,116,0)}50%{box-shadow:0 0 0 9px rgba(240,180,40,.75)}}@keyframes oTa{0%,100%{transform:translateY(10px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}'
     + '#oA .oF{overflow:visible}#oA .oF::after{bottom:4px;left:30%}#oE.oF::after{left:48%;bottom:35%;font-size:40px}'
@@ -76,7 +78,7 @@
 
   /* ── 뼈대 ── */
   var one = el('div'); one.id = 'one';
-  one.innerHTML = '<section id="oL" aria-label="보이는 카드"><div class="oT"><b id="oNow"></b><div class="oSeg">' + S.map(function () { return '<i></i>'; }).join('') + '<i></i>' + '</div></div><div id="oV"><div id="oE" role="button" tabindex="0" aria-label="봉투 열기"><p class="oh"></p></div></div></section>'
+  one.innerHTML = '<section id="oL" aria-label="보이는 카드"><div class="oT"><b id="oNow"></b><div class="oSeg">' + S.map(function () { return '<i></i>'; }).join('') + '<i></i>' + '</div></div><p id="oG" hidden></p><div id="oV"><div id="oE" role="button" tabindex="0" aria-label="봉투 열기"><p class="oh"></p></div></div></section>'
     + '<section id="oR"><div id="oOld"></div>'
     + S.map(function (s) { return '<div class="oS" data-s="' + s[0] + '"><button type="button" class="oH"><b>' + s[1] + '</b><span></span><em class="oP" style="font-style:normal">수정</em></button><div class="oB"></div></div>'; }).join('')
     + '<div class="oS" data-s="send"><button type="button" class="oH"><b>7. 카드 보내기</b><span></span><em class="oP" style="font-style:normal">열기</em></button><div class="oB"></div></div></section>';
@@ -203,7 +205,9 @@
     setTimeout(function () { e.classList.remove('op'); if (step === 'env') { opened = true; done.env = 1; } all(); see('card'); $('full').classList.remove('pop'); void $('full').offsetWidth; $('full').classList.add('pop'); $('oV').scrollTop = 0; setTimeout(function () { $('oV').scrollTo({ top: $('oV').scrollHeight, behavior: 'smooth' }); }, 1700); }, 1200);
   }
   $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { openEnv(); } }; $('oE').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } };
-  try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26')) ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
+  function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
+  (function () { if (!gift7()) { return; } var g = $('oG'); g.hidden = false; g.textContent = LFGift.used() ? '선물권은 이미 쓰셨어요' : '🎁 선물권으로 만들어요 · 무료'; })();
+  try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } if (gift7() && LFGift.used()) { $('oG').textContent = '선물권은 이미 쓰셨어요 · 새 카드는 보낼 때 ' + n.toLocaleString('ko-KR') + '원'; } var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = (gift7() && !LFGift.used()) ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
 
   /* 보내기 — 같은 화면에서 */
   var b7 = body('send'), wt = el('div', 'oWt', '<span></span>'), rt = el('button', 'oN', '다시 하기 ›'), busy7 = false, sigOf = ''; rt.type = 'button'; rt.onclick = function () { sigOf = ''; goSend(); }; wt.appendChild(rt);
@@ -235,7 +239,7 @@
     if (phone) { put('문자', '✉️', '#E4F2E6', function () { location.href = smsHref(MG + '. ' + U); }); }
     put('이메일', '📧', '#E8EEF6', function () { location.href = 'mailto:?subject=' + e(M) + '&body=' + e(MG + '. ' + U); });
     put('페이스북', 'f', '#1877F2', function () { go7('https://www.facebook.com/sharer/sharer.php?u=' + e(U)); });
-    put('인스타그램', 'IG', '#C13584', function () { cb.click(); go7('https://www.instagram.com/'); toast('주소를 복사했어요. 인스타그램에 붙여 넣어 주세요'); });
+    put('인스타그램', 'IG', '#C13584', function () { if (phone && navigator.share) { toast('목록에서 인스타그램을 고르세요'); navigator.share({ title: M, text: MG, url: U })['catch'](function () { }); return; } cb.click(); go7('https://www.instagram.com/'); toast('주소를 복사했어요. 인스타그램에 붙여 넣어 주세요'); });
     put('밴드', 'B', '#00A83C', function () { go7('https://www.band.us/plugin/share?body=' + e(MG + '\n' + U) + '&route=' + e(U)); });
     put('블로그 · 카페', 'N', '#03A94D', function () { go7('https://share.naver.com/web/shareView?url=' + e(U) + '&title=' + e(M)); });
     if (!(phone && navigator.share)) { put('엑스', 'X', '#1D2433', function () { go7('https://twitter.com/intent/tweet?text=' + e(M) + '&url=' + e(U)); }); }
