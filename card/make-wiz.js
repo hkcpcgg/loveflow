@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.11 · 261215 · 상품 공사 · [대표 01:44 「같은 설명 두세 번 · 두엇 장 줄이자」 · 총괄-1215-08 찬성] 서명 뒤 열 화면 → 여섯: 목소리 › 단추 왜 › 채우는 법(이 휴대폰에 기본 정보가 있으면 건너뜀) › 사업장 정보(상호 · 대표자 · 전화 · 주소 + 「예약 · 명함 · 카톡 · 내 링크 더 넣기 ›」 접힌 한 줄) › 사진 두 칸 › 다 됐어요(카드 맨 아래 단추 줄) · 단추 확인 화면 걷음 · [무손] 그 밖 v4.10 전부
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.12 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 받는 분 화면 같은 말 세 번 → 제목 한 번(빈 봉투에 「받는 분」 안 씀 · 칸 예시는 「회원 여러분」) · 말없이 들어가던 기본값 「여러분」을 칸 · 봉투에 처음부터 보임 · 다 됐어요의 빈 줄(사업장 정보 — · 단추 0개 · 목소리 없음) 숨김(넣기는 「더 꾸미기」) · 「아래 빨간 짜잔」 → 「아래 짜잔」(단추가 남색) · [무손] 그 밖 v4.11 전부
+   (이전) card/make-wiz.js · v4.11 · 261215 · 상품 공사 · [대표 01:44 「같은 설명 두세 번 · 두엇 장 줄이자」 · 총괄-1215-08 찬성] 서명 뒤 열 화면 → 여섯: 목소리 › 단추 왜 › 채우는 법(이 휴대폰에 기본 정보가 있으면 건너뜀) › 사업장 정보(상호 · 대표자 · 전화 · 주소 + 「예약 · 명함 · 카톡 · 내 링크 더 넣기 ›」 접힌 한 줄) › 사진 두 칸 › 다 됐어요(카드 맨 아래 단추 줄) · 단추 확인 화면 걷음 · [무손] 그 밖 v4.10 전부
    (이전) card/make-wiz.js · v4.10 · 261215 · 상품 공사 · [대표 12/15 01:17 · 01:30 OK] 수정(?edit=)이 0번 ?biz=1 화면(홍보 물음)부터 열던 것 — LFWiz.go 가 안 보일 화면은 건너뜀 · 고른 카드 그림 170 → 300(아래 작은 그림보다 크게) · [무손] 그 밖 v4.9 전부
    (이전) card/make-wiz.js · v4.9 · 261215 · 상품 공사 · [대표 12/15 00:34 「카드 만들다가 웬 명함 · 설명 없이 · 세 화면을 한꺼번에」 · 00:50 시안 OK] 카드 맨 아래 단추를 한 화면에 하나씩 — ⓐ 왜(단추 그림 · 누르면 되는 일 · ATT 말) › ⓑ 채우는 법 셋(lf/biz.js · 건너뛰기면 단추 없이 다 됐어요로) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인(카드 단추 그림 · ✏️ 수정) · ⓔ 에서 켠 예약 · 명함이 bizApply 로 지워지던 것 고침 · [무손] 그 밖 v4.8 전부
    (이전) card/make-wiz.js · v4.8 · 261214 · 상품 공사 · [대표 23:39 「모바일 기본 기능 어디 갔냐」] 서명 뒤 · 다 됐어요 앞에 「카드 맨 아래 단추를 확인해요」(lf/biz.js 물음 없이 채우기 셋 + 전화 · 내비 · 예약 · 명함 단추) 기본 길로
@@ -134,7 +135,7 @@
     with2(B1, { ex: 'biz', when: exBiz }), with2(B2, { ex: 'biz', when: exBiz }), with2(B3, { ex: 'biz', when: exBiz }),
     with2(VOI, { ex: 'voice', when: exOn('voice') }),
     exRow('봉투', '봉투 무늬를 바꿔요'), exRow('우표', '우표를 바꿔요'), exRow('직인', '직인을 바꿔요'), exRow('봉인', '봉인을 바꿔요'), exRow('소리', '봉투를 열 때 소리를 바꿔요'),
-    { s: 5, t: '다 됐어요! 카드를 봉투에 담아 볼까요', sub: '아래 빨간 「짜잔, 카드 보기」를 누르세요.', show: ['#done', '#wzMore'], last: 1 }
+    { s: 5, t: '다 됐어요! 카드를 봉투에 담아 볼까요', sub: '아래 「짜잔, 카드 보기」를 누르세요.', show: ['#done', '#wzMore'], last: 1 }
   ];
   N = WZ.length;
   function firstVis() { for (var q = 0; q < N; q++) { if (!WZ[q].when || WZ[q].when()) { return q; } } return 0; }
@@ -379,13 +380,14 @@
     box.style.display = '';
     var b = ST.bizInfo || {}, rows = [];
     function hw() { var n = 0; ['to', 'line', 'sig'].forEach(function (k) { if (ST.hw && ST.hw[k]) { n++; } }); return n ? n + '개 넣음' : '없음'; }
-    if (ST.bizOn) { rows.push(['사업장 정보', (b.name || '') + (b.tel ? ' · ' + b.tel : ''), function (x) { return BIZ1 ? x.biz : x.mb === 'nt'; }]); rows.push(['단추', (ST.att || []).length + '개', function (x) { return BIZ1 ? (x.show && x.show[0] === '#att') : x.mb === 'more'; }]); }
+    if (ST.bizOn && (b.name || b.tel)) { rows.push(['사업장 정보', (b.name || '') + (b.tel ? ' · ' + b.tel : ''), function (x) { return BIZ1 ? x.biz : x.mb === 'nt'; }]); if ((ST.att || []).length) rows.push(['단추', (ST.att || []).length + '개', function (x) { return BIZ1 ? (x.show && x.show[0] === '#att') : x.mb === 'more'; }]); }
     /* v4.0 사업장을 안 더했으면 줄 없음(더 꾸미기에서) */
     rows.push(['그림 · 봉투', (ST.cover != null && ART[ST.cover]) ? ART[ST.cover].n : (ST.cover === 'photo' ? '내 사진' : ''), function (x) { return x.s === 1 && !x.row; }]);
-    rows.push(['받는 분', ($('allName') && $('allName').value) || (LIST && LIST.length ? LIST.length + '분' : ''), function (x) { return x.s === 2; }]);
+    var nL = LIST ? LIST.filter(function (r) { return r.name; }).length : 0;
+    rows.push(['받는 분', ST.rmode === 'list' && nL ? nL + '분' : (($('allName') && $('allName').value) || ''), function (x) { return x.s === 2; }]);
     rows.push(['인사말', ($('msg').value || '').replace(/\s+/g, ' ').slice(0, 40), function (x) { return !!x.gre; }]);
     rows.push(['서명', (ST.hw && ST.hw.sig) ? '넣음' : '없음', function (x) { return x.tab === 'sig'; }]);
-    rows.push(['목소리', MX.voice ? '넣음' : '없음', function (x) { return x.s === 4 && !x.tab && x.skip && !x.show[0].indexOf('.btnrow'); }]);
+    if (MX.voice) rows.push(['목소리', '넣음', function (x) { return x.s === 4 && !x.tab && x.skip && !x.show[0].indexOf('.btnrow'); }]);
     box.innerHTML = '<div style="padding:12px 14px 4px;font:800 15px \'Noto Sans KR\'">한눈에 확인하고, 바꿀 것만 ✏️ 수정</div>' + rows.map(function (r, k) { return '<div class="r"><b>' + r[0] + '</b><span>' + (String(r[1] || '—').replace(/[<>&]/g, '')) + '</span><button type="button" data-k="' + k + '">✏️ 수정</button></div>'; }).join('');
     try { if (!BIZ1) { var L0 = buttonsOut({}).map(function (x) { return { u: x.type === 'tel' ? 'tel:' + x.value : x.value, label: x.label, type: x.type }; }); if (L0.length) { var ir = iconsRow(L0); ir.style.margin = '4px 12px 10px'; box.insertBefore(ir, box.children[1] || null); } } } catch (eI) { }   /* v4.11 총괄-1215-08 ② 확인은 다 됐어요 한 곳 · 카드 맨 아래 단추 줄 */
     each(box.querySelectorAll('button'), function (bt) { bt.onclick = function () { var r = rows[+bt.getAttribute('data-k')]; RET = 1; W = idxOf(r[2]); apply(); try { window.scrollTo({ top: 0 }); } catch (e) { } }; });
@@ -494,6 +496,7 @@
   function whoChips() {
     try { if (ST.rmode !== 'group' && !(window.LIST && LIST.some(function (r) { return r.name; }))) { var gb = $('rmode').querySelector('[data-r="group"]'); if (gb) { gb.click(); } } } catch (eG) { }
     var p = document.querySelector('.pane[data-p="group"]'); if (!p) { return; }
+    if (!ST.whoDef) { ST.whoDef = 1; var a0 = $('allName'); if (ST.rmode === 'group' && !a0.value.trim()) { a0.value = '여러분'; a0.dispatchEvent(new Event('input')); try { envName(); } catch (eN) { } a0.addEventListener('focus', function () { if (a0.value === '여러분') { a0.select(); } }); } }   /* v4.12 기본값을 말없이 넣지 않고 처음부터 보임 · 누르면 통째로 골라져 바로 덮어 씀 */
     var c = $('wzWho'); if (!c) { c = document.createElement('div'); c.id = 'wzWho'; c.className = 'wzgre'; p.appendChild(c); }
     c.innerHTML = WHOM.map(function (x, i) { return '<button type="button" data-i="' + i + '" class="' + (ST.whoI === i ? 'on' : '') + '">' + x[0] + '</button>'; }).join('') + '<button type="button" data-own="1">✏️ 직접 쓰기</button><button type="button" class="wzgm" id="wzList">여러 분 이름 적기 ›</button>';
     var ow = c.querySelector('[data-own]'); if (ow) { ow.onclick = function () { ST.whoI = null; var a = $('allName'); a.value = ''; a.dispatchEvent(new Event('input')); tick(); whoChips(); a.focus(); }; }

@@ -1,4 +1,4 @@
-/* ★loveflow lf/admin.js v1.1 · 261214 20:45 · 위 띠 두 줄(frame.js v56 LFX_crumb) · v1.0 · 261214 · 총괄 · 관리자 화면 공통 틀 (대표 17:24 OK · GPT 회신 261214_1730 차례)
+/* ★loveflow lf/admin.js v1.2 · 261215 12:40 · 총괄 · 그때-1215-05 ⑤ 넷: 빈 기본 정보 칸 뺌 · 위 띠 제목이 있는 화면에서만 본문 위치 줄 감춤 · admins:null 이면 관리자 초대 줄 없음 · 창 안 단추 모양을 화면 것과 겹치지 않게 굳힘 · [무손] v1.1 전부 · (이전) v1.1 · 261214 20:45 · 위 띠 두 줄(frame.js v56 LFX_crumb) · v1.0 · 261214 · 총괄 · 관리자 화면 공통 틀 (대표 17:24 OK · GPT 회신 261214_1730 차례)
  * 차례: 지금 위치 + 무료·유료 › 기본 정보 › 활동 현황 숫자 › 접힌 줄(사람 · 알리는 일 · 상품별 관리 · 이용·결제 · 관리자 초대 · 다른 상품 잇기) 하나씩 펼침
  * 쓰는 법(방은 값만 넘김 · 틀 · 글 · 색은 손대지 않음):
  *   <div id="lfAdmin"></div>
@@ -41,16 +41,16 @@ var CSS='.lfa{--navy:#1E4A76;--ink:#2E3A46;--sub:#4A525C;--line:#DDE2E8;--here:#
 '.lfa-bg{position:fixed;inset:0;background:rgba(20,28,38,.45);opacity:0;visibility:hidden;transition:.2s;z-index:90}.lfa-bg.on{opacity:1;visibility:visible}'+
 '.lfa-sh{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;max-height:90vh;overflow:auto;transform:translate(-50%,105%);visibility:hidden;transition:.25s;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 20px;z-index:91;color:#2E3A46}'+
 '.lfa-sh.on{transform:translate(-50%,0);visibility:visible}'+
-'.lfa-sh .bk{border:0;background:none;font:inherit;font-size:14px;color:#1E4A76;cursor:pointer;min-height:32px}'+
-'.lfa-sh .here{margin:2px 0 6px;font-size:13px;color:#7A3520}.lfa-sh h3{font-size:19px;margin-bottom:6px}.lfa-sh p{font-size:14.5px;color:#4A525C}'+
-'.lfa-sh .rows{margin-top:8px;border:1px solid #DDE2E8;border-radius:14px}'+
-'.lfa-sh .rows button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;border:0;border-top:1px solid #EEF1F4;background:none;font:inherit;font-size:15px;color:#2E3A46;cursor:pointer;text-align:left}'+
-'.lfa-sh .rows button:first-child{border-top:0}.lfa-sh .rows i{font-style:normal;color:#1E4A76;font-size:13.5px;white-space:nowrap}.lfa-sh .rows small{display:block;font-size:12.5px;color:#4A525C}'+
+'body .lfa-sh .bk{border:0;background:none;font:inherit;font-size:14px;color:#1E4A76;cursor:pointer;min-height:32px}'+
+'body .lfa-sh .here{margin:2px 0 6px;font-size:13px;color:#7A3520}body .lfa-sh h3{font-size:19px;margin-bottom:6px}body .lfa-sh p{font-size:14.5px;color:#4A525C}'+
+'body .lfa-sh .rows{margin-top:8px;border:1px solid #DDE2E8;border-radius:14px}'+
+'body .lfa-sh .rows button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;border:0;border-top:1px solid #EEF1F4;background:none;font:inherit;font-size:15px;color:#2E3A46;cursor:pointer;text-align:left}'+
+'body .lfa-sh .rows button:first-child{border-top:0}body .lfa-sh .rows i{font-style:normal;color:#1E4A76;font-size:13.5px;white-space:nowrap}.lfa-sh .rows small{display:block;font-size:12.5px;color:#4A525C}'+
 '.lfa-sh input{width:100%;font:inherit;font-size:18px;border:1.5px solid #1E4A76;border-radius:12px;padding:12px;margin-top:10px}'+
-'.lfa-sh .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}'+
-'.lfa-sh .go.w{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.lfa-sh .go.kk{background:#FEE500;color:#191919}'+
-'.lfa-sh .two{display:grid;grid-template-columns:1fr 2fr;gap:8px}'+
-'.lfa-sh .link{margin-top:8px;padding:10px 12px;border-radius:12px;background:#FBF1E6;font-size:14px;color:#7A3520}'+
+'body .lfa-sh .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}'+
+'body .lfa-sh .go.w{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}body .lfa-sh .go.kk{background:#FEE500;color:#191919}'+
+'body .lfa-sh .two{display:grid;grid-template-columns:1fr 2fr;gap:8px}'+
+'body .lfa-sh .link{margin-top:8px;padding:10px 12px;border-radius:12px;background:#FBF1E6;font-size:14px;color:#7A3520}'+
 '@media (prefers-reduced-motion:reduce){.lfa *,.lfa-sh,.lfa-bg{transition:none!important}}';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var KEY='lfAdminDraft';
@@ -73,9 +73,9 @@ function mount(sel,o){
     if(o.notice)R.push([o.notice[0],o.notice[1],btns(o.notice[2],1)]);
     if(o.manage&&o.manage.length)R.push(['상품별 관리','',btns(o.manage,1)]);
     R.push(['이용 · 결제',o.paid?'~ '+o.until:'무료',btns(o.paid?['결제 내역 보기','이용 연장']:['유료 이용 알아보기'],0)]);
-    R.push(['관리자 초대',(o.admins||1)+'명',btns(['관리자 초대'],0)]);
+    if(o.admins!==null)R.push(['관리자 초대',(o.admins||1)+'명',btns(['관리자 초대'],0)]);
     R.push(['다른 상품 잇기','',btns(['다른 상품 잇기'],0)+(o.linkable?'<p>잇기 좋은 상품: '+esc(o.linkable)+'</p>':'')]);
-    var info=Object.keys(V),first=info[0];
+    var info=Object.keys(V).filter(function(k){return V[k]!=null&&String(V[k]).trim()!==''}),first=info[0];
     root.innerHTML='<div class="lfa">'+
      '<div class="hd"><span class="lfa-loc">내 서비스 › <b>'+esc(P)+' 관리</b></span><span class="chip'+(o.paid?' pay':'')+'">'+(o.paid?'유료 · ~ '+esc(o.until):'무료 · 이용 중')+'</span></div>'+
      '<div class="box"><div class="t">기본 정보<button type="button" data-k="info">기본 정보 수정 ›</button></div><div class="info">'+esc(V[first])+'<br><span>'+info.slice(1).map(function(k){return esc(V[k])}).join(' · ')+'</span></div></div>'+
@@ -106,7 +106,7 @@ function mount(sel,o){
   };
   draw();
   /* v1.1 · 경로는 위 띠 안 두 줄(대표 19:23) — 공통 틀(frame.js v56)이 있으면 위 띠에 「내 서비스 › ○○ 관리」를 올리고 본문 위치 줄은 감춤 */
-  if(typeof window.LFX_crumb==='function'){window.LFX_crumb('내 서비스',P+' 관리');var lc=root.querySelector('.lfa-loc');if(lc)lc.style.visibility='hidden'}
+  (function tc(n){if(typeof window.LFX_crumb==='function'){window.LFX_crumb('내 서비스',P+' 관리');var tp=document.querySelector('.lfx-top'),lc=root.querySelector('.lfa-loc');if(lc&&tp&&tp.offsetHeight&&tp.textContent.indexOf(P+' 관리')>=0)lc.style.display='none';return}if(n<30)setTimeout(function(){tc(n+1)},100)})(0)
   /* 카카오에 다녀온 뒤: 적어 둔 값이 있고 로그인됐으면 바로 저장 */
   try{var d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(d&&(!o.loggedIn||o.loggedIn())){sh.dataset.v=d.v;save(d.k)}}catch(e){}
   return {info:info,redraw:function(n){for(var x in n)o[x]=n[x];V=o.info||V;draw()},close:shut};
