@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 홍보 페이지와 같은 영상) · [무손] 그 밖 v1.2 전부
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.4 · 261215 · 총괄 · [대표 12/15 15:59 · 18:33] 받은 즉시 다른 분께 보내기(lf/gift-share.js) · 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 · 쓰는 법 한 줄 · 12월 25일이 지나면 안내로 바뀜 · 들어온 길 from 셈 · [무손] 그 밖 v1.3 전부
+     (이전) card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 홍보 페이지와 같은 영상) · [무손] 그 밖 v1.2 전부
      (이전) card/gift/index.html · v1.2 · 261210 · [대표 19:47 「C로 갑니다 · 오케이」] 선물권 테두리 = 금 3px(#c9a24f) + 바깥 와인 가는 줄(#7d1f2a) · 안쪽 가는 줄 와인 옅게 · [무손] 그 밖 v1.1 전부
      (이전) card/gift/index.html · v1.1 · 261210 · [대표 19:41 「선물권 테두리 딥네이비 · 포인트」] 선물권 바깥 테두리 딥네이비(#16395c · 사랑흐름 남색) 2.5px · 안쪽 가는 줄도 남색 옅게 · [무손] 그 밖 v1 전부
      (이전) card/gift/index.html · v1 · 261210 · 상품 공사 · 「모바일 마음카드 선물권」 받는 분 화면 · [총괄 시안 v0.14 · 대표 「ok」 12월 10일 18시 27분 · 소통 719번 · 글자 그대로]
@@ -30,7 +31,7 @@
   try{ localStorage.setItem('lf_way','선물권|'+now); }catch(e){}
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){ window.dataLayer.push(arguments); };
   gtag('js',new Date()); gtag('config','G-DWCSSE71NS',{page_location:location.origin+location.pathname,send_page_view:false});
-  gtag('event','lf_go',{item:'gift',from:'gift'});
+  var fr=(location.search.match(/[?&]from=(gift|done|recv|send)\b/)||[])[1]||'gift'; gtag('event','lf_go',{item:'gift',from:fr});
   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-DWCSSE71NS'; document.head.appendChild(s);
 })();
 </script><style>
@@ -96,7 +97,7 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 .ic svg{width:27px;height:27px;display:block;margin:0 auto 5px;stroke:#a7683d;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ic .biz{border-color:#f1b8b3;background:#fdeceb}.ic .biz svg{stroke:var(--red)}
 .use{margin:14px 2px 0;font-size:14px;color:#444;line-height:1.6;text-align:center}
-.use b{color:#8a5530}
+.use b{color:#8a5530}.free{margin:16px 0 0;text-align:center;font-size:18px;font-weight:800;line-height:1.5;color:#16395c;word-break:keep-all}
 .cta{display:block;margin-top:14px;background:#b07446;color:#fff;text-align:center;font-weight:800;font-size:17px;padding:16px;border-radius:12px;text-decoration:none}
 </style></head><body data-lf-title="마음카드 선물권">
 <div class="lf-nav">
@@ -157,14 +158,19 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 
 <div class="ic"><button type="button" data-sh="0"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>카드 그림 고르기<em>자세히 ›</em></button><button type="button" data-sh="1"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 5-4 7-4s2 3 5 3 4-3 4-3"/><path d="M14 4l6 6-8 8H6v-6z"/></svg>손글씨 서명<em>자세히 ›</em></button><button type="button" data-sh="2"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>봉투·우표·봉인<em>자세히 ›</em></button><button type="button" data-sh="3"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>카톡·문자<br>인원 제한 없음<em>자세히 ›</em></button><button type="button" data-sh="4"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>보낸 뒤 수정해도<br>바뀐 내용으로<em>자세히 ›</em></button><button type="button" data-sh="5" class="biz"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>사업자<br>전화·예약<br>길찾기<em>자세히 ›</em></button></div>
 
-<div class="use"><b>12월 25일까지</b> 언제든 보낼 수 있습니다.</div>
+<div class="free" id="gFree">모바일 마음카드 선물권을<br>받으신 분은 무료입니다</div>
+<div class="use" id="gUse">그림 고르고 › 인사말 쓰고 › 카톡으로 보내면 끝<br><b>12월 25일까지</b> 언제든 보낼 수 있습니다.</div>
 <a class="cta" id="go" href="/card/make.html?ev=gift26">선물권으로 내 카드 만들기</a>
+<div id="gShare"></div>
 </section>
 </main>
 <div class="sheet-bg" id="shBg"></div><div class="sheet" id="sh" role="dialog" aria-modal="true"><h3 id="shT"></h3><ul id="shL"></ul><div id="shX2"></div><button type="button" class="x" id="shX">닫기</button></div>
 <div class="vbox" id="vb"><video id="vv" controls playsinline></video><button type="button" id="vx">닫기</button></div>
 <div id="lfFoot"></div><script src="/lf-foot.js" defer></script>
+<script src="/lf/gift-share.js?v=1"></script>
 <script>
+/* v1.4 기간 안 = 다른 분께 보내기 · 지나면 안내와 마음 카드 입구 */
+if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.getElementById('gFree').textContent='선물권 사용 기간이 끝났어요'; document.getElementById('gUse').textContent='12월 25일까지 쓸 수 있는 선물권이었어요.'; var g0=document.getElementById('go'); g0.textContent='마음 카드 만들기'; g0.href='/card/home.html'; try{ localStorage.removeItem('lf_event'); }catch(e){} } }
 (function(){
   var env=document.getElementById('env'), vp=document.getElementById('vp'), done=false;
   function open(){
@@ -184,7 +190,7 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
     ['카드 그림 고르기','준비된 그림 가운데 마음에 드는 것을 한 번 누르면 돼요|내 사진이나 내가 만든 카드 그림을 올려 쓸 수도 있어요',1],
     ['손글씨 서명','카드 끝 보내는 분 자리에 손가락으로 직접 서명해요|글자로만 보내는 것보다 마음이 더 잘 전해져요',1],
     ['봉투 · 우표 · 봉인','봉투 · 우표 · 봉인을 골라 카드를 봉투에 담아 보내요|받는 분이 봉투를 열면 띵동 소리와 함께 카드가 펼쳐져요',1],
-    ['카톡 · 문자 · 인원 제한 없음','카톡 · 문자 · 단체방 · 밴드 어디든 링크 하나로 보내요|카드 한 장이면, 받는 분은 몇 분이든 보낼 수 있어요',0],
+    ['카톡 · 문자 · 인원 제한 없음','카톡 · 문자 · 단체방 · 밴드 어디든 링크 하나로 보내요|한 번 만들면 몇 분께든 보낼 수 있어요',0],
     ['보낸 뒤 수정해도 바뀐 내용으로','보낸 뒤에도 카드 내용을 수정할 수 있어요 · 주소는 그대로예요|이미 받은 분이 링크를 다시 열면 수정한 내용으로 보여요',0],
     ['사업자 · 전화 · 예약 · 길찾기','사업하시는 분은 카드 안에 전화 · 예약 · 길 찾기 단추를 넣을 수 있어요|받는 분이 카드를 보다가 바로 전화하고, 예약하고, 찾아올 수 있어요|사업장 이름 · 사진 · 내 디지털 명함도 함께 넣을 수 있어요',1]
   ];
