@@ -98,7 +98,7 @@ html='''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <script>window.NORI_EDU=/[?&]edu=1(&|$)/.test(location.search);if(window.NORI_EDU){document.documentElement.classList.add('edu');}</script>
-<style>'''+css.replace('/* 그때그놀이-016 · 메인 화면 7차','/* 그때그놀이-017 · 다복 손님용 놀이 입구(링크 하나로 바로 놂) — 016 메인 7차 바탕')+'html.nori-ov .lfx-tab,html.nori-ov .lfx-top,html.nori-ov .lfx-back,html.nori-ov .lfx-fab{display:none!important}  /* v3.33 놀이 창이 열린 동안 사랑흐름 위 · 아래 띠를 걷음(놀이 안 ‹ 놀이판 · 놀이 방법 · 다시 하기로 다님) */'+'''</style>
+<style>'''+css.replace('/* 그때그놀이-016 · 메인 화면 7차','/* 그때그놀이-017 · 다복 손님용 놀이 입구(링크 하나로 바로 놂) — 016 메인 7차 바탕')+'html.nori-ov .lfx-tab,html.nori-ov .lfx-top,html.nori-ov .lfx-back,html.nori-ov .lfx-fab{display:none!important}html.nori-gs .lfx-tab,html.nori-gs .lfx-back,html.nori-gs .lfx-fab{display:none!important}  /* v3.33 놀이 창이 열린 동안 사랑흐름 위 · 아래 띠를 걷음(놀이 안 ‹ 놀이판 · 놀이 방법 · 다시 하기로 다님) */'+'''</style>
 </head>
 <body>
 <div class="app">
@@ -165,7 +165,7 @@ html='''<!DOCTYPE html>
   /* 261212 손님 길 표준 v1 자리 8 「수정 · 관리」: /nori/#admin 으로 오면 관리자 창(번호 넣는 곳)을 바로 엶 */
   /* v3.30 놀이 전체 보기(/nori/all/ · 총괄-1212-49 ②)에서 놀이 이름을 누르면 /nori/#g=번호 → 그 놀이를 바로 엶 · 주소의 #g= 는 지워 뒤로 가면 놀이판 */
   var gm=/^#g=([a-z]{2})$/.exec(location.hash); if(gm){ var gb=document.querySelector('.g[data-go='+gm[1]+']'); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} if(gb) setTimeout(function(){ gb.click(); },400); }
-  if(location.hash==='#admin'){ var tries=0; (function go(){ tries++; if(window.NORI_API&&window.NORI_KK===undefined&&tries<12){ setTimeout(go,300); return; } var b=document.querySelector('.own [data-own=admin]'); if(b) b.click(); })(); } })();   /* v3.28 서버 답(카카오 단추 여부)을 3초까지 기다림 */
+  var am=/^#admin(?:=(rec|gift|shop|kk))?$/.exec(location.hash); if(am){ window.NORI_ATAB=am[1]||''; var tries=0; (function go(){ tries++; if(window.NORI_API&&window.NORI_KK===undefined&&tries<12){ setTimeout(go,300); return; } var b=document.querySelector('.own [data-own=admin]'); if(b) b.click(); })(); } })();   /* v3.28 서버 답(카카오 단추 여부)을 3초까지 기다림 */
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>

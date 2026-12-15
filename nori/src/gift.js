@@ -124,13 +124,15 @@ window.GIFT=(function(){
    +'.menu{position:fixed;z-index:55;top:calc(60px + env(safe-area-inset-top,0px));right:max(10px,calc(50% - 230px));background:#fff;border-radius:14px;display:none;flex-direction:column;overflow:hidden;min-width:170px}'
    +'.menu.on{display:flex}'
    +'.menu button{font:inherit;font-family:"Noto Sans KR",sans-serif;text-align:left;border:0;background:#fff;padding:13px 16px;font-size:15px;font-weight:800;cursor:pointer;color:#1B1A1F;}';
+  css.textContent+='.gs .sh.adm,.gs .sh.ad2{background:#FFFCF7}.gs .sh.adm{padding-left:4px;padding-right:4px}.gs .sh.adm .x{padding-right:14px}.lfa-sh .bk,.sh .bk{animation:none!important;transform:none!important}.lfa-sh .two .go{background:#1E4A76!important}.lfa-sh .go.w,.lfa-sh .two .go.w{background:#fff!important;border:1.5px solid #1E4A76!important}.lfa .b button{border:1.5px solid #1E4A76!important}.gs .ad2 h3{font-family:inherit;font-weight:800;font-size:19px;color:#2E3A46;text-align:left}.gs .ad2 .go.dark{background:#1E4A76;color:#fff}.gs .ad2 .go.light{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76!important}.gs .ad2 .sum b{color:#2E3A46}.gs .ad2 .sum,.gs .ad2 label,.gs .ad2 .note{color:#4A525C}.gs .ad2 .stat b{color:#1E4A76}.sh .bk{align-self:flex-start;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#1E4A76;cursor:pointer;min-height:44px;padding:0 4px}'
+   +'html.nori-gs .lfx-top.pv.cr .lfx-logo,html.nori-gs .lfx-top.pv.cr .lfx-pa:not(.lfx-me){display:none!important}html.nori-gs .lfx-top.pv.cr .lfx-title{display:block!important;flex:1;min-width:0;text-align:left;font:500 14px/1.3 "Noto Sans KR",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
   document.head.appendChild(css);
   var gs=document.createElement('div'); gs.className='gs'; gs.setAttribute('role','dialog'); document.body.appendChild(gs);
   var menu=document.createElement('div'); menu.className='menu';
   menu.innerHTML='<button type="button" data-m="mine">내 선물함</button><button type="button" data-m="guide">사용법</button>'+(window.NORI_API?'<button type="button" data-m="home">홈 화면에 추가</button><button type="button" data-m="share">공유하기</button>':'')+'<button type="button" data-m="admin">관리자 창</button>';
   document.body.appendChild(menu);
-  function open(h){ gs.innerHTML='<div class="sh">'+h+'</div>'; gs.classList.add('on'); }
-  function close(){ gs.classList.remove('on'); }
+  function open(h){ gs.innerHTML='<div class="sh">'+h+'</div>'; gs.classList.add('on'); document.documentElement.classList.add('nori-gs'); }   /* v3.35 · 총괄-1214-05 ⑤: 아래 창이 열린 동안 아래 띠를 걷어 「들어가기」 · 「저장」이 안 가림 */
+  function close(){ gs.classList.remove('on'); document.documentElement.classList.remove('nori-gs'); crumbOff(); }
   gs.addEventListener('click',function(e){ if(e.target===gs){ close(); } });
   function prizeName(t){ return SET.prizes[t]||''; }
 
@@ -236,20 +238,37 @@ window.GIFT=(function(){
 
   /* ── v12 카카오 잇기 · 나의 사랑흐름 열쇠(mk)는 /mine/ 카카오 로그인이 이 휴대폰에 둠 ── */
   function MK(){ try{ return localStorage.getItem('lf_mine_mk')||''; }catch(e){ return ''; } }
-  function MINE_IN(){ return 'https://www.loveflow.ai.kr/mine/?back='+encodeURIComponent(location.pathname+location.search+'#admin'); }
+  function MINE_IN(t){ return 'https://www.loveflow.ai.kr/mine/?back='+encodeURIComponent(location.pathname+location.search+'#admin'+(t?'='+t:'')); }
   function kkPaint(){ var b=document.getElementById('kkB'), sm=document.getElementById('kkS'); if(!b) return; var mk=MK();
     if(!mk){ b.innerHTML='<a class="go dark" href="'+esc(MINE_IN())+'" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#FEE500;color:#191919">카카오로 로그인하고 잇기 ›</a>'; return; }
     b.innerHTML='<p class="note">확인하는 중…</p>';
     run('kakaoState',[apin,mk],function(r){ if(!r||!r.ok){ b.innerHTML=''; return; }
       if(!r.who){ b.innerHTML='<a class="go dark" href="'+esc(MINE_IN())+'" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#FEE500;color:#191919">카카오로 다시 로그인하고 잇기 ›</a>'; return; }
       if(r.me){ sm.innerHTML='<b>내 카카오에 이어져 있어요 ✓</b><br>다른 휴대폰에서도 「카카오로 들어가기」로 들어와요.'; b.innerHTML='<button class="go light" type="button" data-c="kkU">잇기 풀기</button>';
-        b.querySelector('[data-c=kkU]').addEventListener('click',function(e){ var t=e.currentTarget; if(!t.getAttribute('data-sure')){ t.setAttribute('data-sure','1'); t.textContent='한 번 더 누르면 풀어요'; return; } run('kakaoUnlink',[apin,mk],function(x){ if(x&&x.ok){ if(String(apin).indexOf('k.')===0){ close(); toast('잇기를 풀었어요. 다음에는 관리자 번호로 들어와요'); return; } admin('shop'); } }); }); return; }
+        b.querySelector('[data-c=kkU]').addEventListener('click',function(e){ var t=e.currentTarget; if(!t.getAttribute('data-sure')){ t.setAttribute('data-sure','1'); t.textContent='한 번 더 누르면 풀어요'; return; } run('kakaoUnlink',[apin,mk],function(x){ if(x&&x.ok){ if(String(apin).indexOf('k.')===0){ close(); toast('잇기를 풀었어요. 다음에는 관리자 번호로 들어와요'); return; } admin('kk'); } }); }); return; }
       sm.innerHTML='우리 사업장 놀이 관리를 내 카카오에 잇습니다. 다른 휴대폰에서도 관리자 번호 없이 카카오로 들어와요.';
       b.innerHTML='<div class="row2"><button class="go dark" type="button" data-c="kkL">잇기</button><button class="go light" type="button" data-c="kkN2">다음에</button></div>';
       b.querySelector('[data-c=kkN2]').addEventListener('click',function(){ b.innerHTML=''; });
       b.querySelector('[data-c=kkL]').addEventListener('click',function(){ run('kakaoLink',[apin,mk],function(x){ if(x&&x.ok) kkPaint(); else if(x&&x.msg==='kakao') location.href=MINE_IN(); }); }); },function(){ b.innerHTML=''; }); }
   /* ── 관리자 창 ── */
-  function adminLogin(){
+  /* v3.35 · 총괄-1214-23 · 25(대표 OK 13:32): 관리자 창은 로그인 없이 「사업장」 칸부터 · 카카오 확인은 저장 · 참여 기록 · 선물 설정 앞에서 한 번
+     · 확인 길은 지금처럼 나의 사랑흐름(/mine/)을 거쳐 돌아옴(총괄-1214-21 가) · 적은 값은 이 휴대폰에 남김(nori-shop-pend · lf/biz.js 기억) */
+  var GOTAB='';
+  function kkTry(done){ var mk=MK(); if(!mk||!window.NORI_KK){ done(false); return; }
+    run('kakaoIn',[mk],function(r){ if(r&&r.ok){ apin=r.kt; run('list',[apin],function(x){ if(x&&x.ok){ REC=x.recs; REC.forEach(function(y){ sent[y.id]=JSON.stringify(y); }); } done(true); },function(){ done(true); }); return; } done(false,r); },function(){ done(false); }); }
+  function gate(tab){   /* 확인 전 「참여 기록」 · 「선물 설정」 · 「내 카카오에 잇기」 자리 — 말은 lf/admin.js 그대로 */
+    return '<div class="sum" style="text-align:center"><b style="color:#1B1A1F">카카오로 한 번 확인해요</b></div>'
+      +'<a class="go dark" href="'+esc(MINE_IN(tab))+'" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#FEE500;color:#191919">카카오 로그인</a>'
+      +'<p class="note" id="kkN" style="margin:0;text-align:center"></p>'
+      +(window.NORI_OWNER?'':'<details style="margin-top:4px"><summary style="cursor:pointer;font-size:13px;font-weight:800;color:#6B5A30;min-height:44px;display:flex;align-items:center;justify-content:center">관리자 번호로 들어가기</summary><label>관리자 번호<input id="aP" inputmode="numeric" maxlength="8" placeholder="관리자 번호"></label><button class="go light" type="button" data-c="in" style="width:100%;margin-top:8px">들어가기</button></details>'); }
+  function adminLogin(tab){
+    if(CL){ GOTAB=tab||window.NORI_ATAB||''; window.NORI_ATAB=''; var want=/^(rec|gift|kk)$/.test(GOTAB)?GOTAB:'';   /* #admin=shop 은 관리 첫 화면(기본 정보) */
+      function show(){ if(want) admin(want); else adminHome(); }
+      show(); if(apin) return;
+      kkTry(function(ok,r){ if(!gs.classList.contains('on')) return;
+        if(ok){ var pend=load('nori-shop-pend',null); if(pend){ save('nori-shop-pend',null); shopSave(pend,function(y){ toast(y?'저장했어요 ✓':'저장하지 못했어요. 다시 해 주세요'); adminHome(); }); return; } show(); return; }
+        if(r&&r.msg==='none'){ admin('kk'); var n=$('kkN'); if(n) n.textContent='이 계정은 아직 이 사업장에 이어져 있지 않아요.'; var dt=gs.querySelector('details'); if(dt) dt.open=true; } });
+      return; }
     open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>관리자 창</h3><label>관리자 번호<input id="aP" inputmode="numeric" maxlength="8" placeholder="'+(CL?'관리자 번호':'처음 번호 0000')+'"></label><button class="go dark" type="button" data-c="in">들어가기</button>'+(CL?(window.NORI_KK?'<button class="go light" type="button" data-c="kk" style="background:#FEE500;color:#191919">카카오로 들어가기</button><p class="note" id="kkN">놀이를 열 때 받은 관리자 번호를 넣으세요. 「내 카카오에 잇기」를 해 두면 카카오로 바로 들어와요.</p>':'<p class="note">놀이를 열 때 받은 관리자 번호를 넣으세요.</p>'):'<p class="note">시험판 처음 번호는 0000이에요. 들어가서 바꾸세요.</p>'));
     gs.querySelector('[data-c=x]').addEventListener('click',close);
     /* v12 카카오 로그인 하나(운영-1212-05 · 대표 OK 12:35): 이어진 카카오면 번호 없이 · 관리자 번호 길은 그대로 */
@@ -272,9 +291,41 @@ window.GIFT=(function(){
       el.innerHTML='<b style="color:#1B1A1F">우리 사업장 숫자 · 지난 7일</b><br>운영자와 겨룬 놀이 <b>'+(sm.n||0)+'번</b>'+(sm.n?' · 참여자가 이긴 판 <b>'+sm.rate+'%</b>':'')
         +(top.length?'<br>많이 한 놀이: '+top.map(function(k){ return esc(GNAME[k]||k)+' '+g[k].n+'판('+g[k].rate+'%)'; }).join(' · '):'')
         +'<br><span style="font-size:12px;color:#8A7A50">참여자 승률은 45% 안팎이 알맞아요</span>'; },function(){ var e2=document.getElementById('nSt'); if(e2) e2.textContent='우리 사업장 숫자를 불러오지 못했어요'; }); }
+  /* ── v3.39 · 261215 · 관리 첫 화면 = 공통 틀 lf/admin.js v1.1 (방은 값만 넘김 · 총괄 대표 OK 12/14 17:24) ── */
+  var BZ='';   /* 「명함으로 한 번에 채우기」에서 고른 것 — biz.js 에서 다시 묻지 않고 바로 엶(실수 27) */
+  var P_AD='그때 그 놀이', TT={rec:'참여 기록',gift:'선물 설정',qr:'우리 사업장 QR',kk:'내 카카오에 잇기',biz:'기본 정보',shops:'가게들'};
+  function crumbOn(){ var t=document.querySelector('.lfx-top.pv'), on=!!t, lc=gs.querySelector('.lfa-loc'); if(t) t.classList.add('cr'); if(lc) lc.style.visibility=on?'hidden':''; }   /* 위 띠가 있으면 경로는 위 띠 한 줄 · 없으면(사업장 주소 ?c=) 본문 위치 줄 */
+  function crumbOff(){ var t=document.querySelector('.lfx-top'); if(t) t.classList.remove('cr'); ['data-lf-crumb','data-lf-title'].forEach(function(k){ document.body.removeAttribute(k); }); }
+  function needJs(ok,src,done,bad){ if(ok()){ done(); return; } var sc=document.createElement('script'); sc.src=src; sc.onload=done; sc.onerror=bad; document.head.appendChild(sc); }
+  function adminInfo(){ var sp=load('nori-shop',{}); return {'상호':window.NORI_CO||sp.s||'','전화':sp.t||'','주소':sp.a||'','카톡 문의 링크':sp.k||''}; }
+  function tidy(){ var e=gs.querySelector('#lfAdmin .info span'), v=adminInfo(); if(e) e.textContent=['전화','주소','카톡 문의 링크'].map(function(k){ return v[k]; }).filter(Boolean).join(' · '); }   /* 빈 칸은 가운뎃점 없이 */
+  function adminHome(){
+    open('<button class="x" type="button" data-c="x">닫기 ✕</button><div id="lfAdmin"></div>'); gs.firstChild.classList.add('adm');
+    gs.querySelector('[data-c=x]').addEventListener('click',close);
+    needJs(function(){ return !!window.LFAdmin; },'https://www.loveflow.ai.kr/lf/admin.js?v=1.1',mountHome,function(){ var e=$('lfAdmin'); if(e) e.innerHTML='<p class="note">관리 화면을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }); }
+  function mountHome(){ var el=$('lfAdmin'); if(!el) return;
+    if(!el.getAttribute('data-w')){ el.setAttribute('data-w','1');
+      el.parentNode.addEventListener('click',function(e){ if(window.NORI_CO&&e.target.closest('#lfAdmin [data-k=info]')){ e.stopPropagation(); admin('biz'); } },true); }   /* 명함이 이어진 사업장은 상호가 명함에서 옴 */
+    var A=LFAdmin.mount('#lfAdmin',{ product:P_AD, paid:PI.plan==='paid'&&!PI.ended, until:String(PI.until||'').replace(/-/g,'.'), info:adminInfo(),
+      linked:window.NORI_CARD&&window.NORI_CO?['디지털 명함']:[],
+      people:['참여 기록','',['참여 기록 보기']], notice:['선물 안내','',['선물 설정']],
+      manage:['우리 사업장 QR'].concat(window.NORI_KK?['내 카카오에 잇기']:[]).concat(MASTER?['가게들']:[]),
+      linkable:'모바일 홈 · 명함', stats:function(){ admin('rec'); }, loggedIn:function(){ return !!apin; }, login:function(){ location.href=MINE_IN('shop'); },
+      fill:function(k){ LFAdminNow.close(); BZ=k==='mine'?'open':'scan'; admin('biz'); },
+      save:function(k,v){ var b=load('nori-shop',{}), n={s:b.s||'다복',h:b.h||'사장님',t:b.t||'',a:b.a||'',k:b.k||''}; n[{'상호':'s','전화':'t','주소':'a','카톡 문의 링크':'k'}[k]]=String(v||'').trim();
+        return new Promise(function(ok,bad){ shopSave(n,function(y){ if(y){ ok(); setTimeout(tidy,0); } else bad(); }); }); },
+      act:function(n){ if(n==='참여 기록 보기') admin('rec'); else if(n==='선물 설정') admin('gift'); else if(n==='우리 사업장 QR') admin('qr'); else if(n==='내 카카오에 잇기') admin('kk'); else if(n==='가게들') admin('shops');
+        else if(n==='유료 이용 알아보기'||n==='이용 연장') location.href='https://www.loveflow.ai.kr/nori/buy/'; else if(n==='관리자 초대') window.open(ASK,'_blank','noopener'); else location.href='https://www.loveflow.ai.kr/mine/'; } });
+    window.LFAdminNow=A; tidy();
+    crumbOn();
+    if(apin) run('stats',[apin,7],function(r){ if(!r||!r.ok||!$('lfAdmin')) return; var w=Date.now()-7*864e5;
+      A.redraw({nums:[[(r.sum&&r.sum.n)||0,'운영자와 겨룬 놀이'],[REC.filter(function(x){ return x.status==='given'&&x.t>=w; }).length,'전달한 선물']],numsNote:'지난 7일'}); tidy();
+      crumbOn(); },function(){}); }
   function admin(tab){
-    var tabs='<div class="tabs2'+(MASTER?' t4':'')+'" role="tablist"><button type="button" data-t="rec" aria-selected="'+(tab==='rec')+'">참여 기록</button><button type="button" data-t="gift" aria-selected="'+(tab==='gift')+'">선물 설정</button><button type="button" data-t="shop" aria-selected="'+(tab==='shop')+'">사업장</button>'+(MASTER?'<button type="button" data-t="shops" aria-selected="'+(tab==='shops')+'">가게들</button>':'')+'</div>', body='';
-    if(tab==='rec'){
+    if(CL&&tab==='shop'){ adminHome(); return; }
+    var tabs=CL?'<button class="bk" type="button" data-c="bk">‹ '+P_AD+' 관리</button><h3>'+TT[tab]+'</h3>':'<div class="tabs2'+(MASTER?' t4':'')+'" role="tablist"><button type="button" data-t="rec" aria-selected="'+(tab==='rec')+'">참여 기록</button><button type="button" data-t="gift" aria-selected="'+(tab==='gift')+'">선물 설정</button><button type="button" data-t="shop" aria-selected="'+(tab==='shop')+'">사업장</button>'+(MASTER?'<button type="button" data-t="shops" aria-selected="'+(tab==='shops')+'">가게들</button>':'')+'</div>', body='';
+    if(CL&&!apin&&(tab==='rec'||tab==='gift'||tab==='kk')){ body=gate(tab); }
+    else if(tab==='rec'){
       var today=new Date(); today.setHours(0,0,0,0);
       var head=(CL&&(PI.ended||(PI.plan==='paid'&&PI.left!=null&&PI.left<=30))?planLine():'')+(CL?'<div id="nSt" class="sum" style="font-size:13.5px">우리 사업장 숫자 불러오는 중…</div>':'');
       var td=REC.filter(function(r){ return r.t>=today.getTime(); }), wait=td.filter(function(r){ return r.status!=='given'; }).length;
@@ -284,7 +335,7 @@ window.GIFT=(function(){
       REC.forEach(function(r){ var st=ST[r.status]; body+='<div class="mi"><b>'+esc(r.name)+(r.seat?' · '+esc(r.seat):'')+' — '+TIER[r.tier]+' '+esc(r.prize)+'</b><small>'+hm(r.t)+' · '+esc(r.gname)+' · '+esc(r.opp||'')+(LVTAG[r.lv]?'('+LVTAG[r.lv]+')':'')+' · '+(r.win?'이김':'짐')+' · '+esc(r.detail||'')+' · 번호 '+esc(r.code)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-g="'+r.id+'"'+(r.status==='given'?' disabled':'')+'>'+(r.status==='given'?'전달함':'전달하기')+'</button></div>'; });
       body+='</div>'+(REC.length?'<button class="go light" type="button" data-c="clr">이 폰 기록 삭제</button>':'');
     }
-    if(tab==='gift'){
+    else if(tab==='gift'){
       function sel(id,v){ var inList=PRESET.indexOf(v)>=0; return '<select id="'+id+'">'+PRESET.map(function(x){ return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'; }).join('')+'<option value="__own"'+(inList?'':' selected')+'>직접 쓰기</option></select><input id="'+id+'o" placeholder="선물 이름 쓰기" value="'+(inList?'':esc(v))+'" style="'+(inList?'display:none':'')+'">'; }
       body='<label>이기면 받는 선물'+sel('s1',SET.prizes.p1)+'</label><label>참가 선물 (진 분 · 친구끼리)'+sel('s0',SET.prizes.p0)+'</label><label>오늘의 특별 선물 (비우면 안 보임)<input id="sS" maxlength="30" placeholder="예: 첫 손님 막걸리 한 병" value="'+esc(SET.prizes.sp||'')+'"></label>'
         +'<div class="rad"><b style="font-size:13px;color:#6B5A30">선물 주는 조건</b>'
@@ -294,15 +345,15 @@ window.GIFT=(function(){
         +'<div class="row2"><label>직원 번호'+(CL?' (바꿀 때만)':'')+'<input id="sP" inputmode="numeric" maxlength="6" value="'+(CL?'':esc(SET.staffPin))+'"></label><label>관리자 번호'+(CL?' (바꿀 때만)':'')+'<input id="sA" inputmode="numeric" maxlength="8" value="'+(CL?'':esc(SET.adminPin))+'"></label></div>'
         +'<button class="go dark" type="button" data-c="sv">저장</button>';
     }
-    if(tab==='shop'){
-      var sp=load('nori-shop',{s:'다복'});
-      body=(CL?planLine():'')+(CL&&window.NORI_CO?'<label>상호<input id="hS" value="'+esc(window.NORI_CO)+'" readonly style="opacity:.75"></label><div class="sum">상호는 <b>우리 디지털 명함</b>에서 와요. 명함에서 수정하면 10분 안에 놀이에도 바뀌어요.<br><a href="https://uriyagi.kr/card/my/?m=1" style="font-weight:800;color:#1E4A76">명함에서 수정 ›</a></div><div class="sum">놀이 상대 이름: <b>'+esc(window.NORI_CO+' 사장님')+'</b></div>'
-        :'<label>상호<input id="hS" maxlength="8" value="'+esc(sp.s||'다복')+'"></label>'
-        +'<div class="sum">놀이 상대 이름: <b>'+esc((sp.s||'다복')+' 사장님')+'</b></div>'
-        +'<button class="go dark" type="button" data-c="svs">저장</button>')
-        +(CL&&window.NORI_KK?'<h3 style="margin:14px 0 0;font-size:16px">내 카카오에 잇기</h3><div class="sum" id="kkS">우리 사업장 놀이 관리를 내 카카오에 이으면 다른 휴대폰에서도 관리자 번호 없이 카카오로 들어와요. 「나의 사랑흐름」에도 보여요.</div><div id="kkB"></div>':'')
+    var sp=load('nori-shop',{s:'다복'});
+    if(tab==='biz'){
+      body=window.NORI_CO?'<div class="sum"><b>'+esc(window.NORI_CO)+'</b><br>상호는 <b>우리 디지털 명함</b>에서 와요. 명함에서 수정하면 10분 안에 놀이에도 바뀌어요.</div><a class="go dark" href="https://uriyagi.kr/card/my/?m=1" style="display:flex;align-items:center;justify-content:center;text-decoration:none">명함에서 수정 ›</a>'
+        :'<div id="lfBiz"></div><button class="go dark" type="button" data-c="svs">확인</button>'; }
+    if(tab==='kk'&&apin){ body='<div class="sum" id="kkS">우리 사업장 놀이 관리를 내 카카오에 이으면 다른 휴대폰에서도 관리자 번호 없이 카카오로 들어와요. 「나의 사랑흐름」에도 보여요.</div><div id="kkB"></div>'; }
+    if(tab==='shop'){ body='<label>상호<input id="hS" maxlength="8" value="'+esc(sp.s||'다복')+'"></label><div class="sum">놀이 상대 이름: <b>'+esc((sp.s||'다복')+' 사장님')+'</b></div><button class="go dark" type="button" data-c="svs">저장</button>'; }
+    if(tab==='qr'||tab==='shop'){
+      body+=''
         /* 261125 우리 사업장 QR — 포스터 · 현수막 · 탁자 위에 붙일 QR. 주소에 가게 번호(?c=)가 들어감 */
-        +'<h3 style="margin:14px 0 0;font-size:16px">우리 사업장 QR</h3>'
         +'<div class="sum">찾아온 분이 이 QR 로 들어오면 <b>'+esc(sp.s||'다복')+'</b> 놀이 · 선물 · 기록으로 이어져요.<br><span style="font-size:12.5px;word-break:break-all;color:#6B5A30">'+esc(qrURL())+'</span></div>'
         +'<img id="qrP" alt="우리 사업장 QR 포스터" style="display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px">'
         +'<div class="row2"><button class="go dark" type="button" data-c="qrs">QR 사진 저장</button><button class="go light" type="button" data-c="qru">링크 복사</button></div>'
@@ -319,9 +370,13 @@ window.GIFT=(function(){
         +'<div id="fR"></div>'
         +'<div class="mlist" id="fL">'+shopsList()+'</div>';
     }
-    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>관리자 창</h3>'+tabs+body+'<p class="note">'+(CL?'기록은 구글 시트 「손님기록」에 함께 모여요. 「이 폰 기록 삭제」는 이 폰 화면만 비워요(시트는 그대로).':'시험판: 기록은 이 폰에만 남아요. 본 서비스에서는 손님 폰 기록이 구글 시트로 모여 주인장 폰에서 함께 봐요.')+'</p>');
+    open('<button class="x" type="button" data-c="x">닫기 ✕</button>'+(CL?'':'<h3>관리자 창</h3>')+tabs+body+(CL&&!(tab==='rec'&&apin)?'':'<p class="note">'+(CL?'기록은 구글 시트 「손님기록」에 함께 모여요. 「이 폰 기록 삭제」는 이 폰 화면만 비워요(시트는 그대로).':'시험판: 기록은 이 폰에만 남아요. 본 서비스에서는 손님 폰 기록이 구글 시트로 모여 주인장 폰에서 함께 봐요.')+'</p>'));
     gs.querySelector('[data-c=x]').addEventListener('click',close);
-    if(tab==='shop'&&CL&&window.NORI_KK) kkPaint();
+    if(CL) gs.firstChild.classList.add('ad2');
+    var bk=gs.querySelector('[data-c=bk]'); if(bk) bk.addEventListener('click',adminHome); if(CL) crumbOn();
+    if(tab==='kk'&&apin) kkPaint();
+    if(tab==='biz'&&!window.NORI_CO) bizMount();
+    var ai=gs.querySelector('[data-c=in]'); if(ai){ ai.addEventListener('click',function(){ var p=$('aP').value.trim(); if(!p) return; run('list',[p],function(r){ if(r&&r.ok){ apin=p; REC=r.recs; REC.forEach(function(x){ sent[x.id]=JSON.stringify(x); }); if(!C){ run('shopsDl',[p],function(d){ if(d&&d.ok) MASTER=d; },function(){}); } admin(tab); } else { $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } }); }); }
     gs.querySelectorAll('.tabs2 button').forEach(function(b){ b.addEventListener('click',function(){ admin(b.getAttribute('data-t')); }); });
     gs.querySelectorAll('[data-g]').forEach(function(b){ b.addEventListener('click',function(){ var r=find(b.getAttribute('data-g'));
       if(CL){ run('give',[r.id,apin],function(x){ if(x&&x.ok){ r.status='given'; r.givenAt=Date.now(); sent[r.id]=JSON.stringify(r); save('nori-recs',REC); admin('rec'); } }); return; }
@@ -332,13 +387,25 @@ window.GIFT=(function(){
     var v=gs.querySelector('[data-c=sv]'); if(v){ v.addEventListener('click',function(){ SET.prizes={p1:pv('s1')||DEF.prizes.p1,p0:pv('s0')||DEF.prizes.p0,sp:$('sS').value.trim()}; var r=gs.querySelector('input[name=cd]:checked'); SET.cond=r?r.value:'a'; var sp=$('sP').value.trim(), sa=$('sA').value.trim();
       if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:load('nori-shop',{s:'다복',h:'사장님'})},sp,sa],function(x){ if(x&&x.ok){ if(sa){ apin=sa; } save('nori-gift-set',{prizes:SET.prizes,cond:SET.cond}); marquee(); v.textContent='저장했어요 ✓ (모든 참여자 폰에 적용)'; } }); return; }
       SET.staffPin=sp||'1234'; SET.adminPin=sa||'0000'; save('nori-gift-set',SET); marquee(); v.textContent='저장했어요 ✓'; }); }
-    var vs=gs.querySelector('[data-c=svs]'); if(vs){ vs.addEventListener('click',function(){ var shp={s:$('hS').value.trim()||'다복',h:'사장님'}; save('nori-shop',shp); shopText();
+    var vs=gs.querySelector('[data-c=svs]'); if(vs&&CL&&!window.NORI_CO){ var vb=vs; vb.addEventListener('click',function(){ var vs=vb, b=bizGet(); if(!b.s){ toast('상호를 넣어 주세요'); return; }
+        if(!vs.getAttribute('data-sure')){ vs.setAttribute('data-sure','1'); vs.textContent='이대로 저장할까요? · 저장'; var q=document.createElement('div'); q.className='sum'; q.innerHTML='<b>'+esc(b.s)+'</b>'+(b.t?' · '+esc(b.t):'')+(b.a?'<br>'+esc(b.a):'')+(b.k?'<br>'+esc(b.k):''); vs.parentNode.insertBefore(q,vs); return; }
+        if(!apin){ save('nori-shop-pend',b); location.href=MINE_IN('shop'); return; }
+        shopSave(b,function(ok){ if(ok){ toast('저장했어요 ✓'); } adminHome(); }); }); vs=null; }
+    if(vs){ vs.addEventListener('click',function(){ var shp={s:$('hS').value.trim()||'다복',h:'사장님'}; save('nori-shop',shp); shopText();
       if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:shp},'',''],function(){ admin('shop'); }); return; } admin('shop'); }); }
     var qp=$('qrP'); if(qp){ var png=qrPoster(); if(png){ qp.src=png; }
       gs.querySelector('[data-c=qrs]').addEventListener('click',function(){ var a=document.createElement('a'); a.href=qp.src; a.download='우리가게QR_'+(C||'기본')+'.png'; document.body.appendChild(a); a.click(); a.remove(); });
       gs.querySelector('[data-c=qru]').addEventListener('click',function(){ var u=qrURL(), b=this; function ok(){ b.textContent='복사했어요 ✓'; }
         if(navigator.clipboard){ navigator.clipboard.writeText(u).then(ok,function(){ prompt('주소',u); }); } else { prompt('주소',u); } }); }    if(tab==='shops'){ shopsWire(); }
   }
+  /* v3.35 · 사업장 칸 = 공통 부품 lf/biz.js(명함 사진 읽기 card/parts.js 가 그 안에 있음) · 상호 · 전화 · 주소 세 칸만 */
+  function bizMount(){ var el=$('lfBiz'); if(!el) return; var sp=load('nori-shop',{}), pend=load('nori-shop-pend',null)||{};
+    var v={ name:pend.s||sp.s||'', tel:pend.t||sp.t||'', addr:pend.a||sp.a||'', kakao:pend.k||sp.k||'' };
+    function go(){ try{ LFBiz.mount('lfBiz',{ what:'놀이', ask:false, fields:['name','tel','kakao','addr'], value:(v.name||v.tel||v.addr)?v:null }); if(BZ){ var bb=el.querySelector('[data-a='+BZ+']'); BZ=''; if(bb) bb.click(); } }catch(e){ el.innerHTML='<p class="note">사업장 정보 칸을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; } }
+    if(window.LFBiz){ go(); return; } var sc=document.createElement('script'); sc.src='https://www.loveflow.ai.kr/lf/biz.js?v=6'; sc.onload=go; sc.onerror=function(){ el.innerHTML='<p class="note">사업장 정보 칸을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }; document.head.appendChild(sc); }
+  function bizGet(){ var g=window.LFBiz?LFBiz.get():{}; ['name','tel','addr','kakao'].forEach(function(k){ var e=gs.querySelector('#lfBiz input[data-k='+k+']'); if(e&&e.value.trim()) g[k]=e.value; });   /* 칸에 적힌 그대로가 먼저 */
+    return { s:String(g.name||'').trim(), h:'사장님', t:String(g.tel||'').trim(), a:String(g.addr||'').trim(), k:String(g.kakao||'').trim() }; }
+  function shopSave(b,cb){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:b},'',''],function(x){ var ok=!!(x&&x.ok); if(ok){ save('nori-shop',b); shopText(); } cb(ok); },function(){ cb(false); }); }
   function shopsList(){ return MASTER.rows.slice(0,5).map(function(r){ return '<div class="mi"><b>'+esc(r[0])+' · '+esc(r[1]||'(상호 아직)')+'</b><small>'+esc(r[2]?'이기면 '+r[2]:'')+(r[7]?' · '+esc(r[7]):'')+'</small></div>'; }).join('')+(MASTER.rows.length>5?'<div class="sum" style="font-size:12.5px">그 밖 '+(MASTER.rows.length-5)+'곳은 「가게 내려받기」로 보세요</div>':''); }
   /* ── 가게 파일 올리기 (261125 · 사랑흐름-총괄-035 파일 올리기 공통 꼴 · 서버 v5) — 대표 번호 · 기본 주소에서만 ── */
   function shopsWire(){ var R=$('fR'), FR=null, FN='', FQ=''; if(!R) return;
@@ -418,7 +485,7 @@ window.GIFT=(function(){
   menu.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; menu.classList.remove('on'); var mm=b.getAttribute('data-m'); if(mm==='mine'){ myBox(); } else if(mm==='guide'){ location.href='guide/'+(C?'?c='+C:''); } else if(mm==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { toast('크롬 · 사파리 메뉴에서 「홈 화면에 추가」를 눌러 주세요'); } } else if(mm==='share'){ var f=document.getElementById('fShare'); if(f){ f.click(); } } else { adminLogin(); } });
   marquee(); shopText();
   /* v3.12 · 서버 v9 info.room(남기는 방) · info.ask(상담하기 가는 곳) */
-  function roomSet(x){ if(!x) return; window.NORI_KK=!!x.kakao; window.NORI_CO=x.nameFrom==='card'?((x.set&&x.set.shop&&x.set.shop.s)||''):'';   /* v12 상호는 명함에서(총괄-1212-21) */   /* v12 서버가 카카오 잇기를 알 때만 단추 */ PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; if(!C&&!window.NORI_CARD) window.NORI_CARD=BASE_CARD; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; if(!C&&(!window.NORI_ROOM||/^https:\/\/uriyagi\.kr\/?$/.test(window.NORI_ROOM))) window.NORI_ROOM=BASE_ROOM; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; }
+  function roomSet(x){ if(!x) return; window.NORI_KK=!!x.kakao; window.NORI_OWNER=!!x.owner;   /* v13 주인 계정이 이어진 사업장이면 관리자 번호 칸을 숨김 */ window.NORI_CO=x.nameFrom==='card'?((x.set&&x.set.shop&&x.set.shop.s)||''):'';   /* v12 상호는 명함에서(총괄-1212-21) */   /* v12 서버가 카카오 잇기를 알 때만 단추 */ PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; if(!C&&!window.NORI_CARD) window.NORI_CARD=BASE_CARD; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; if(!C&&(!window.NORI_ROOM||/^https:\/\/uriyagi\.kr\/?$/.test(window.NORI_ROOM))) window.NORI_ROOM=BASE_ROOM; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; }
   /* 시험판(lab)은 기록 서버로 보내지 않음 · 남기는 방을 보려고 info 하나만 읽음(NORI_INFO_API) */
   if(!CL&&window.NORI_INFO_API){ try{ fetch(window.NORI_INFO_API,{method:'POST',body:JSON.stringify({fn:'info',args:[],c:C})}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) roomSet(j.res); }).catch(function(){}); }catch(e){} }
   run('info',[],function(x){ if(!x) return; if(x.unknown&&C){ C=''; window.NORI_C=''; try{ localStorage.removeItem('nori-c'); }catch(e){} window.NORI_URL=String(window.NORI_URL||'').replace(/[?#].*$/,''); run('info',[],function(y){ roomSet(y); },function(){}); return; } if(!window.NORI_URL){ window.NORI_URL=x.url||''; } if(x.plan){ SET.plan=x.plan; } if(x.stop){ STOP=true; } if(x.set){ if(x.set.prizes){ var xp=x.set.prizes; SET.prizes={p1:xp.p1||DEF.prizes.p1,p0:xp.p0||DEF.prizes.p0,sp:xp.sp||''}; } if(x.set.cond){ SET.cond=x.set.cond; } if(x.set.shop){ save('nori-shop',x.set.shop); } marquee(); shopText(); } roomSet(x); },function(){});
