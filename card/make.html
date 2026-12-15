@@ -296,6 +296,9 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 .ovx{position:fixed;top:12px;right:12px;z-index:1600;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
 .fin{display:none;margin-top:14px;text-align:center}.fin.on{display:block}.fin .fh{font-weight:800;font-size:16px;margin-bottom:10px}.fin .go{margin-top:8px;display:block;text-decoration:none;text-align:center}
 .lres{display:none;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#F5F1E8;font-size:13px;line-height:1.7;color:#4a4438}.lres.on{display:block}.lres b{color:var(--navy)}.lres button{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}
+
+body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6.4 이름 없으면 짜잔 봉투 이름 줄 감춤 */
+#done.go.red{background:#1E4A76;border-color:#1E4A76}#wzHow{display:none!important}   /* v6.4 크로스 점검: 「짜잔, 카드 보기」 남색(사전 2장) · 옛 「1 / 19 단계」 만드는 법 영상 단추 감춤(1-4) */
 </style>
 </head>
 <body>
@@ -516,7 +519,8 @@ paintCover();document.addEventListener('DOMContentLoaded',function(){if(!window.
 /* v4.3 꾸러미 — 처음엔 무작위로 골라져 있음 · 「다시 섞기」 */
 /* v4.5 꾸러미는 공통 봉투 부품(CardEnv · 우리 이야기 env.js v3)으로 고름 · 고르면 바로 정해짐 · 「다시 섞기」 */
 function packRand(){var r=window.LFPack?LFPack.random():{};return {env:r.env,stamp:r.stamp,chop:['post','name','bok','maeum','lf'][Math.floor(Math.random()*5)],seal:['lfh','lfw','wax','heart','star'][Math.floor(Math.random()*5)],sound:'ding2'}}
-function envC(){var fr=(($('from')&&$('from').value)||'').trim();return {what:'카드',name:fr||'보내는 분',paid:true,pk:ST.pack}}   /* v5.0 이름을 적기 전에는 「홍길동」 대신 「보내는 분」(대표 14시 3분 「여기도 홍길동으로 나오잖아」) · 보내는 분은 이제 꼭 적음 */
+function packOut(){var fr=(($('from')&&$('from').value)||'').trim(),p=ST.pack;if(!p||fr||(p.chop!=='name'&&p.chop!=='nameh'))return p;var q={};for(var k in p)q[k]=p[k];q.chop='post';return q}   /* v6.4 크로스 점검 짜잔 봉투: 이름 없이 서명만 쓴 카드에 이름 직인이면 「홍길동」이 찍혀 우체국 직인으로 */
+function envC(){var fr=(($('from')&&$('from').value)||'').trim();document.body.classList.toggle('lf-noname',!fr);return {what:'카드',name:fr,paid:true,pk:packOut()}}   /* v6.4 크로스 점검(총괄-1215-11): 「보내는 분」 칸 이름을 봉투에 찍지 않음 · 이름이 없으면 짜잔 봉투의 「○○ 님이 보낸 카드」 · 「○○ 드림」 줄을 감춤 */   /* v5.0 이름을 적기 전에는 「홍길동」 대신 「보내는 분」(대표 14시 3분 「여기도 홍길동으로 나오잖아」) · 보내는 분은 이제 꼭 적음 */
 function packDraw(){var b=$('packBox');if(!b)return;b.innerHTML='';if(!window.CardEnv){if(window.LFPack)LFPack.picker(b,ST.pack,function(p){ST.pack=p});return}
  b.insertAdjacentHTML('beforeend','<button type="button" class="mixb" id="mixBtn">다시 섞기</button><div id="packIn"></div>');
  $('mixBtn').onclick=function(){var biz=ST.pack&&ST.pack.biz;ST.pack=packRand();if(biz)ST.pack.biz=biz;tick();packDraw()};
@@ -822,7 +826,7 @@ $('mute').onclick=function(){ST.mute=!ST.mute;$('mute').textContent=ST.mute?'소
 var SENT=[];
 function keep(c,k){try{var o=JSON.parse(localStorage.getItem('lfCardKeys')||'{}');o[c]=k;localStorage.setItem('lfCardKeys',JSON.stringify(o))}catch(e){}}
 function cardOut(R){var m=moodOf(),fr=($('from').value||'').trim(),a=coverArt();
- return {mood:m.k==='free'?ST.mf:m.k,to:R.to,tone:RCP().biz?'고객':RCP().hon?'공손':'편하게',way:ST.shape,art:a?a.k:'photo',greeting:msgFor(R),date:$('dt').value||'',from:fr?fr+' 드림':'',buttons:buttonsOut(R),video:vidUrl(),pack:ST.pack||null}}
+ return {mood:m.k==='free'?ST.mf:m.k,to:R.to,tone:RCP().biz?'고객':RCP().hon?'공손':'편하게',way:ST.shape,art:a?a.k:'photo',greeting:msgFor(R),date:$('dt').value||'',from:fr?fr+' 드림':'',buttons:buttonsOut(R),video:vidUrl(),pack:packOut()||null}}
 function saveOne(R,prev){var body={a:'save',card:cardOut(R),hands:{to:one()?(ST.hw.to||''):'',end:ST.hw.line||'',me:ST.hw.sig||''},media:{photo:ST.cover==='photo'?MX.photo:'',voice:MX.voice||'',face:MX.face||'',cover:MX.cover||''}};   /* v4.5 얼굴 · 사업장 사진 */
  if(prev&&prev.c){body.c=prev.c;body.k=prev.k}
  if(DEMO)return Promise.resolve({ok:true,c:'shian'+Math.random().toString(36).slice(2,7),k:'x',url:''});
@@ -873,7 +877,7 @@ function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;try{if(window.L
   beforeLeave:function(done){draftSave(done)}})}   /* v4.3 결제 전 확인 상자(pay-one v4) · 결제가 끝나야 보내기 단추가 나옴 */
 /* v4.14 결제 전에 「무엇을 사는지」를 보여 줌 — 카드 링크 하나 · 몇 분께나 · 카톡에 가는 그림(봉투 겉면 · 공통 봉투 CardEnv.png) */
 function kpv(){var k=$('kpv');if(!k)return;if(paidAll()){k.innerHTML='';return}var c=envC(),nm=c.name;
- k.innerHTML='<div class="kpv"><p class="cap">받는 분 카톡에 이렇게 도착해요</p><div class="bx" role="img" aria-label="받는 분 카톡 화면 미리 보기"><span class="pvtag">미리 보기 그림</span><img id="kpvImg" alt=""><div class="t">'+esc(nm)+' 님이 카드를 보냈습니다</div><div class="d">눌러서 봉투를 열어 보세요</div><div class="b">봉투 열기</div></div><p class="cap2">☝️ 받는 분 화면을 보여 드리는 그림이에요(여기서는 눌러도 열리지 않아요).<br>아래에서 결제하시면 이 모양으로 보낼 수 있어요.</p></div>';
+ k.innerHTML='<div class="kpv"><p class="cap">받는 분 카톡에 이렇게 도착해요</p><div class="bx" role="img" aria-label="받는 분 카톡 화면 미리 보기"><span class="pvtag">미리 보기 그림</span><img id="kpvImg" alt=""><div class="t">'+(nm?esc(nm)+' 님이 카드를 보냈습니다':'마음 카드가 도착했어요')+'</div><div class="d">눌러서 봉투를 열어 보세요</div><div class="b">봉투 열기</div></div><p class="cap2">☝️ 받는 분 화면을 보여 드리는 그림이에요(여기서는 눌러도 열리지 않아요).<br>아래에서 결제하시면 이 모양으로 보낼 수 있어요.</p></div>';
  k.querySelector('.bx').onclick=function(){toast(document.getElementById('lfevGo')?'받는 분 화면을 보여 드리는 그림이에요 · 아래 「선물권 사용하기」를 누르면 이 모양으로 보낼 수 있어요 · 모바일 마음카드 선물권을 받으신 분은 무료입니다':'받는 분 화면을 보여 드리는 그림이에요 · 아래에서 결제하면 보낼 수 있어요');   /* v4.10 선물권으로 온 분(대표 12/15 01:17) */var p=$('payOne');if(p)p.scrollIntoView({block:'center',behavior:'smooth'})};   /* v6.3 대표 17:59 「진짜 눌러서 펴지는 줄 알고 계속 눌렀다」 */
  try{if(window.CardEnv&&CardEnv.png)CardEnv.png(c,function(b){var i=$('kpvImg');if(b&&i){i.src=URL.createObjectURL(b)}})}catch(e){}}
 function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent;if(r.pend)PAYON=true;
