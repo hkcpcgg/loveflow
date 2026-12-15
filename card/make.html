@@ -360,7 +360,7 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
     </div>
 
     <div class="pane" data-p="group">
-      <input type="text" id="allName" maxlength="24" placeholder="받는 분을 적어요">
+      <input type="text" id="allName" maxlength="24" aria-label="받는 분" placeholder="예) 회원 여러분">
       <p class="hint">카드 하나, 주소 하나로 단체 대화방이나 단체 문자에 올려요.</p>
     </div>
 
@@ -605,7 +605,7 @@ function wmOk(){var who=ST.rmode==='list'?LIST.some(function(r){return r.name}):
 function wmCheck(){$('wmGo').classList.toggle('dim',!wmOk());if(cur===2)envName()}
 $('wmGo').onclick=function(){if(wmOk()){go(3);return}var who=ST.rmode==='list'?LIST.some(function(r){return r.name}):!!$('allName').value.trim();
  if(!who){toast(ST.rmode==='list'?'받는 분 이름을 적어 주세요':'부르는 말을 적어 주세요');var t=ST.rmode==='list'?$('tbody').querySelector('input[data-c="name"]'):$('allName');if(t){t.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){t.focus()},350)}return}};
-function envName(r){var n;if(ST.rmode==='group'){var g=$('allName').value.trim();n=g?RCP().to:'받는 분'}else{var L=named();r=L[0];n=r?addr(r)+(L.length>1?' 외 '+(L.length-1)+'분':''):'받는 분'}$('mnm').textContent=n;
+function envName(r){var n;if(ST.rmode==='group'){var g=$('allName').value.trim();n=g?RCP().to:''}else{var L=named();r=L[0];n=r?addr(r)+(L.length>1?' 외 '+(L.length-1)+'분':''):'받는 분'}$('mnm').textContent=n;
  var w=$('menv2').querySelector('.whom');if(w){var t=w.querySelector('.to3');if(!t){t=document.createElement('span');t.className='to3';w.insertBefore(t,w.firstChild)}t.textContent=n}}   /* v4.9 부르는 말이 공통 봉투 앞 글에 바로 */
 /* v4.9 2단계 봉투 — 1단계에서 고른 공통 봉투(CardEnv)를 부르기만 함 · 고르기 칸 · 단추는 감춤 */
 function env2(){var b=$('menv2');if(!window.CardEnv||!ST.pack){b.style.display='none';$('menv').style.display='';return}b.style.display='';try{CardEnv.picker(b,envC(),function(){})}catch(x){}var t=0;(function w8(){if(b.querySelector('.whom')||++t>40){envName();return}setTimeout(w8,75)})()}
@@ -937,7 +937,7 @@ dots();
 </script>
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=6"></script>
-<script src="make-wiz.js?v=30"></script>
+<script src="make-wiz.js?v=31"></script>
 <script src="make-edit.js?v=5"></script>
 <script src="/lf/event.js?v=5"></script>
 <script>

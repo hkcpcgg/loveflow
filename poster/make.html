@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/make.html · v4.2 · 261215 · 상품 공사 · [크로스 점검 총괄-1215-11 · 대표 10:58 OK] 1-2 「현수막 · 인쇄물에 넣는 QR」 · 「한 장」 걷음 · 3-5 맨 끝 단추 한 줄 · 아래 띠 위 · 5-5 「어디서」 화면에 주소 칸 · [무손] 그 밖 v4.1 전부 -->
+<!-- ★ 현재 버전 ▶ poster/make.html · v4.3 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 그림 화면에서 갈래를 또 고르던 것 → 고른 갈래 그림 하나가 크게 골라져 있고 「다른 그림 ›」을 눌러야 넷씩 펼침 · 그림 밑 갈래 이름 걷음 · 갈래를 바꾸면 그림도 따라 바뀜(직접 고른 그림은 그대로) · [무손] 그 밖 v4.2 전부 -->
+<!-- (이전) poster/make.html · v4.2 · 261215 · 상품 공사 · [크로스 점검 총괄-1215-11 · 대표 10:58 OK] 1-2 「현수막 · 인쇄물에 넣는 QR」 · 「한 장」 걷음 · 3-5 맨 끝 단추 한 줄 · 아래 띠 위 · 5-5 「어디서」 화면에 주소 칸 · [무손] 그 밖 v4.1 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ poster/make.html · v4.1 · 261214 · [총괄-1214-55 · 59 · 사전 v1.3 4장 3] 경로를 위 띠 한 줄로(data-lf-crumb · LFX_crumb · frame.js v56.2) · [무손] 그 밖 main 판 전부 -->
 <!-- ★ 현재 버전 ▶ poster/make.html · v4 · 261214 · [대표 20:22 시안 OK · 사전 v1.2 4장 2 · 5 · 6] 한 화면 한 물음: 갈래 › 그림 › 기본 정보(lf/biz.js v0.6 채우기 셋) › 이대로 쓸까요?(상호 · 전화 · 내비 · 예약 · 홈페이지 한 장 · 틀린 줄만 수정) › 제목 › 한 줄 소개 › 날짜 › 장소 › 갈래 내용 › 참여 대상 › 신청 방법 › 미리 보기(아래 단추 줄 같이) › 「모바일 홍보 페이지 만들기」 · 경로 한 줄 「모바일 홍보 페이지 만들기 › 지금 화면」 · 진행 막대 · 「‹ 앞 화면」 · 단계 번호 걷음 · 옛 「카카오로 내 명함 찾기」 걷음 · 단추 고르기 칸 걷음(값이 있으면 단추) · [무손] 저장 · 결제 · 수정 · 옮기기 · 내 홍보 페이지 -->
 <!-- ★ 261214 · [총괄-1214-03 ⑩ · 그때-1213-06] 손님 화면 말 「포스터」 → 「홍보 페이지」(만들기 칸 안내 · 단추 칸 · 다 만든 상자 · 이 휴대폰에서 만든 홍보 페이지). 동작 · 주소(/poster/)는 그대로. [무손] 그 밖 전부 -->
@@ -36,6 +37,7 @@
 .stepbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .stepbar .n{font-size:13px;color:var(--ink2);font-weight:600}
 .stepbar .sv{font-size:12.5px;color:var(--done)}
+#arts.one{grid-template-columns:1fr}#arts.one .th{height:auto;aspect-ratio:16/9}#arts.one .th svg{width:100%;height:100%}
 .dots{display:flex;gap:6px;margin-bottom:14px}
 .dots i{flex:1;height:5px;border-radius:3px;background:#E3E8EE}
 .dots i.on{background:var(--navy)}
@@ -254,11 +256,16 @@ function pager(id,html,lab,sel){
 function drawKinds(){
   var sel=-1; L.KINDS.forEach(function(k,x){ if(S.kind===k.k){ sel=x; } });
   pager('kinds',L.KINDS.map(function(k){return '<button type="button" data-k="'+k.k+'"'+(S.kind===k.k?' class="on"':'')+'><span class="ic">'+k.ic+'</span><b>'+e(k.t)+'</b><small>'+e(k.ex)+'</small></button>';}),'다른 갈래',sel);
-  [].forEach.call($('kinds').querySelectorAll('button'),function(b){ b.onclick=function(){ S.kind=b.getAttribute('data-k'); if(!S.art){ S.art='pick-'+S.kind; } drawKinds(); save(); go(1); }; });
+  [].forEach.call($('kinds').querySelectorAll('button'),function(b){ b.onclick=function(){ var k0=S.kind; S.kind=b.getAttribute('data-k'); if(!S.art||S.art==='pick-'+k0){ S.art='pick-'+S.kind; ARTO=false; PG.arts=-1; } drawKinds(); save(); go(1); }; });
 }
+var ARTO=false;   /* v4.3 다른 그림을 펼쳤는지 */
 function drawArts(){
+  var one=!ARTO; $('arts').classList.toggle('one',one);
   var order=L.KINDS.map(function(k){return k.k;}); if(S.kind){ order.splice(order.indexOf(S.kind),1); order.unshift(S.kind); }
-  pager('arts',order.map(function(k){var K=L.kind(k);return '<button type="button" data-a="pick-'+k+'" class="t-'+k+(S.art==='pick-'+k?' on':'')+'"><div class="th">'+L.art(k)+'</div><span>'+e(K.t)+'</span></button>';}),'다른 그림',order.indexOf((S.art||'').replace(/^pick-/,'')));
+  var cur=(S.art||'').replace(/^pick-/,''); if(order.indexOf(cur)<0){ cur=S.kind||order[0]; }
+  function ab(k){ return '<button type="button" data-a="pick-'+k+'" aria-label="'+e(L.kind(k).t)+' 그림" class="t-'+k+(S.art==='pick-'+k?' on':'')+'"><div class="th">'+L.art(k)+'</div></button>'; }
+  if(one){ $('arts').innerHTML=ab(cur); var g1=$('artsPg'); if(!g1){ g1=document.createElement('div'); g1.className='pgr'; g1.id='artsPg'; $('arts').parentNode.insertBefore(g1,$('arts').nextSibling); } g1.innerHTML='<button type="button" style="visibility:hidden" disabled>‹ 앞</button><button type="button">다른 그림 ›</button>'; g1.lastChild.onclick=function(){ ARTO=true; PG.arts=-1; drawArts(); }; }
+  else { pager('arts',order.map(ab),'다른 그림',order.indexOf(cur)); }
   [].forEach.call($('arts').querySelectorAll('button'),function(b){ b.onclick=function(){ pickArt(b.getAttribute('data-a')); }; });
   [].forEach.call(document.querySelectorAll('.opt>button'),function(b){ b.classList.toggle('on', b.getAttribute('data-a')===S.art || (b.getAttribute('data-a')==='my'&&S.art==='my')); });
   $('phBox').style.display=(S.art==='my'&&S.photo)?'block':'none'; if(S.photo){ $('phImg').src=S.photo; }
