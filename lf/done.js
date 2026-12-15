@@ -75,6 +75,7 @@
       + '<div class="ok">🎉</div>'
       + '<h3>' + esc(josa(what, '이', '가')) + ' 완성됐어요</h3>'
       + '<p class="sub">마음을 전할 분들에게 보내드리세요</p>'
+      + '<div class="lfdg"></div>'   /* 대표 12/15 20:29 선물권이 먼저 담기고 그다음 보내기 한 번 */
       + '<div class="ways">'
       + '<button type="button" class="k" data-w="kko"><i>💬</i>카카오톡</button>'
       + (MOB ? '<a class="m" data-w="sms" href="' + esc(smsHref(txt)) + '"><i>✉️</i>문자</a>' : '')   /* ★v0.6 PC 에는 문자 앱이 없어 앱 고르기 창만 뜸 → 휴대폰에서만 */
@@ -82,7 +83,6 @@
       + '</div>'
       + '<p class="how"><b>💬 카카오톡은 노란 단추로</b> 보내면 카드로 깔끔하게 가요<br>문자 · 메일 · 밴드는 <b>📋 주소 복사</b> 뒤 붙여 넣기</p>'
       + '<div class="u" data-w="copy"><span>' + esc(url) + '</span><b>📋 주소 복사하기</b></div>'
-      + '<div class="lfdg"></div>'
       + '<div class="mine"><p class="lb">' + (o.noView ? '만드신 분께만 보여요' : '만드신 분 확인용') + '</p>'
       + (o.noView ? '' : '<a class="v" href="' + esc(url) + '" target="_blank" rel="noopener">내 ' + esc(what) + ' 보기<small>받는 분이 보는 화면 그대로예요</small></a>')
       + (o.mine ? '<a class="mv" href="' + esc(o.mine) + '" style="display:block">내가 만든 ' + esc(what) + ' 모두 보기 ›</a>' : '')

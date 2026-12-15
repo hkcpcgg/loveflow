@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v2 · 2026-12-15 · 상품 공사 · [대표 18:39 · 18:41 「패턴이 이어지면 좋겠어요」 · 총괄-1215-62] 색과 단추를 마음 카드 한 화면과 하나로 — 남색 = 누르는 단추 · 노랑 = 카카오톡 · 골드 = 테두리 · 밑줄 글자 대신 같은 아이콘 줄(문자 · 다른 앱 · 링크 복사) · 글 · 주소 · 날짜 · 세기는 v1 그대로
+ * ★ 현재 버전 ▶ lf/gift-share.js · v3 · 2026-12-15 · 상품 공사 · [대표 20:29 「순서가 바뀌었다 · 보내기를 눌렀다가 다시 들어가게 하지 말 것」] 완성 자리(done)는 따로 보내는 단추를 없애고 「선물권이 카드에 담겼어요」 안내만(받는 카드에 선물권 칸이 저절로 나오므로 한 번만 보내면 됨)
+ * (이전) lf/gift-share.js · v2 · 2026-12-15 · 상품 공사 · [대표 18:39 · 18:41 「패턴이 이어지면 좋겠어요」 · 총괄-1215-62] 색과 단추를 마음 카드 한 화면과 하나로 — 남색 = 누르는 단추 · 노랑 = 카카오톡 · 골드 = 테두리 · 밑줄 글자 대신 같은 아이콘 줄(문자 · 다른 앱 · 링크 복사) · 글 · 주소 · 날짜 · 세기는 v1 그대로
  * (이전) lf/gift-share.js · v1 · 2026-12-15 · 총괄 · 대표 12/15 15:59 · 18:33 · 총괄-1215-53
  *   세 자리에서 같은 선물권을 보냄: gift(선물권 받은 즉시) · done(내 카드 완성 뒤) · recv(카드를 받은 화면)
  *   카카오톡 한 번 · 아래 작은 줄 「문자」 「링크 복사」 · 보내는 주소 = /card/gift/?from=자리
@@ -37,6 +38,7 @@
     var s = document.createElement('style'); s.id = 'lfgC';
     s.textContent = '.lfg{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;word-break:keep-all}'
       + '.lfg.bx{max-width:460px;margin:16px auto 0;padding:18px 14px 14px;border:1.5px solid #c9a24f;border-radius:12px;background:#fffbf0;box-sizing:border-box}'
+      + '.lfg.in{margin:0 0 10px;padding:9px 8px;border-radius:10px;background:#FBF0D6;font-size:13.5px;line-height:1.5;color:#3A4450}.lfg.in b{display:block;font-size:15px;color:#1D2433}'
       + '.lfg h4{margin:0 0 3px;font-size:17px;line-height:1.4;color:#1D2433}.lfg p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#3A4450}'
       + '.lfg .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 8px;border:0;border-radius:12px;box-sizing:border-box;font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}'
       + '.lfg .mk{background:#1E4A76;color:#fff}.lfg .kk{background:#FEE500;color:#191919}'
@@ -47,14 +49,14 @@
   }
   var TX = {
     gift: { bt: '이 선물권 다른 분께도 보내기', n: '내 카드를 안 만들어도 보낼 수 있어요' },
-    done: { h: '선물권도 함께 보내 보세요', p: '받으신 분도 12월 25일까지<br>무료로 카드를 만들 수 있어요', bt: '선물권 보내기' },
+    done: { only: '<b>🎁 무료 선물권도 카드에 담겼어요</b>받으신 분도 12월 25일까지 무료예요' },
     recv: { h: '카드와 함께 선물권이 왔어요', p: '모바일 마음카드 선물권을<br>받으신 분은 무료입니다 · 12월 25일까지', mk: 1, bt: '선물권 다른 분께도 보내기' }
   };
   /* el 안에 칸을 그림 · 기간이 지났으면 비우고 false */
   function box(el, w) {
     el = typeof el === 'string' ? document.getElementById(el) : el; var x = TX[w]; if (!el || !x) { return false; }
     if (!on()) { el.innerHTML = ''; return false; }
-    css(); sdk();
+    css(); if (x.only) { el.innerHTML = '<div class="lfg in">' + x.only + '</div>'; return true; } sdk();
     el.innerHTML = '<div class="lfg' + (x.h ? ' bx' : '') + '">' + (x.h ? '<h4>' + x.h + '</h4><p>' + x.p + '</p>' : '')
       + (x.mk ? '<a class="b mk" href="/card/make.html?ev=gift26">선물권으로 내 카드 만들기</a>' : '')
       + '<button type="button" class="b kk">💬&nbsp; ' + x.bt + '</button>' + (x.n ? '<p class="n">' + x.n + '</p>' : '')
