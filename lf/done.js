@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 완성 뒤 「보내기」 상자 (lf/done.js)
- * ★ 현재 버전 ▶ lf/done.js · v0.6 · 2026-12-15 01:40 · 총괄 · 상품-1215-06 ② · ⑧ ⑴ PC 에서는 문자 단추 뺌(휴대폰만) · 실수 23 「한 장」 걷음 · [무손] v0.5 전부
+ * ★ 현재 버전 ▶ lf/done.js · v0.7 · 2026-12-15 · 상품 공사 · [대표 18:09 · 총괄-1215-53 ②] 카드일 때만 「선물권도 함께 보내 보세요」 칸(card/gift-share.js) · [무손] 그 밖 v0.6 전부
+ * (이전) lf/done.js · v0.6 · 2026-12-15 01:40 · 총괄 · 상품-1215-06 ② · ⑧ ⑴ PC 에서는 문자 단추 뺌(휴대폰만) · 실수 23 「한 장」 걷음 · [무손] v0.5 전부
  * (이전) lf/done.js · v0.5 · 2026-12-05 · [대표 13:47 「최대한 깔끔하게 · 치렁치렁하면 스팸으로 안다」] 복사는 주소 한 줄만 · 안내 「카카오톡은 노란 단추로 = 카드 한 장 · 문자 · 메일 · 밴드는 주소 복사 뒤 붙여 넣기」
  * (이전) lf/done.js · v0.4 · 2026-12-05 · [대표 10:50 「카카오톡 · 문자 · 메일에 붙여 보내세요 · 주소 복사하기 있는 거지?」] 세 단추 아래 안내 한 줄 「카카오톡 · 문자 · 메일 · 밴드 어디든 붙여 넣어 보내세요」 + 주소 칸을 「주소 복사하기」 상자로(누르면 복사 · 어떤 상품이든 같음)
  * (이전) lf/done.js · v0.3 · 2026-12-03 14:05 · [대표 13시 54분 「만든 사람은 내 카드 보고 싶잖아」] mine:'주소' 를 주면 「내가 만든 ○○ 모두 보기 ›」(그 기기에서 만든 것 모음) · 그 밖 v0.2 그대로
@@ -87,6 +88,11 @@
       + (o.move ? '<a class="mv" href="' + esc(o.move) + '">다른 기기로 옮기기 ›</a>' : '')
       + '</div></div>'
       + (o.next ? '<p class="lfdn">' + esc(o.next.text || '') + '<br><a href="' + esc(o.next.href) + '">' + esc(o.next.label || '다른 것도 만들기 ›') + '</a></p>' : '');
+    /* ★ 261215 대표 18:09 · 총괄-1215-53 ② 카드일 때만 「선물권도 함께 보내 보세요」 칸(card/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임) */
+    if (what === '카드') {
+      var gput = function () { if (window.LFGift && LFGift.on() && !el.querySelector('.lfg-box')) { el.appendChild(LFGift.box('done')); } };
+      if (window.LFGift) { gput(); } else { var gs = document.createElement('script'); gs.src = '/card/gift-share.js?v=1'; gs.onload = gput; document.head.appendChild(gs); }
+    }
     Array.prototype.forEach.call(el.querySelectorAll('[data-w]'), function (b) {
       b.addEventListener('click', function () {
         var w = b.getAttribute('data-w');

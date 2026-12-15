@@ -1,6 +1,7 @@
 <!-- ★ 현재 버전 ▶ card/index.html · v3.27 · 261213 · [상품 공사 · 총괄-1213-33 ② · 총괄-1213-29 ①] 카드를 못 찾음 · 준비 중 · 기간 지남 화면 맨 아래 「사랑흐름 둘러보기 ›」(홈) → 「나도 보내 보기 ›」(마음 카드 입구 /card/home.html · /m/ 과 같은 꼴 · 받는 화면은 단추 하나) · 영어 「Send one too ›」. [무손] 그 밖 v3.26 전부 -->
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.26 · 261213 · [상품 공사 · 총괄-1212-47 ⑦ · 설계도 v3 K 받는 화면 꼴 「받은 것만 크게 · 다른 메뉴 · 상품 줄 없음 · 맨 아래 단추 하나 「나도 보내 보기 ›」 → 그 서비스 ① 입구」 · 12월 12일 이사회 121차 대표 OK(11월 21일 · 12월 1일 「나도」 뺌 결정보다 나중)] ① 「💌 나도 카드 만들기」(/card/?from=recv → 만들기) → 「나도 보내 보기 ›」(마음 카드 ① 입구 /card/home.html?from=recv) ② 바닥 위 상품 줄(lf/svc-strip.js season) 걷음 · 보내는 분께만 보이는 「내 카드」 상자 · 결제 상자는 그대로. [무손] 그 밖 v3.25 전부 -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.27 · 261215 · [대표 18:09 · 총괄-1215-53 ③] 받은 분께 「카드와 함께 선물권이 왔어요 · 선물권으로 내 카드 만들기」(만드신 분 기기에는 안 보임 · 12월 25일 밤 12시 뒤 원래 단추) · [무손] 그 밖 v3.26 전부 -->
+<!-- (이전) card/index.html · v3.26 · 261213 · [상품 공사 · 총괄-1212-47 ⑦ · 설계도 v3 K 받는 화면 꼴 「받은 것만 크게 · 다른 메뉴 · 상품 줄 없음 · 맨 아래 단추 하나 「나도 보내 보기 ›」 → 그 서비스 ① 입구」 · 12월 12일 이사회 121차 대표 OK(11월 21일 · 12월 1일 「나도」 뺌 결정보다 나중)] ① 「💌 나도 카드 만들기」(/card/?from=recv → 만들기) → 「나도 보내 보기 ›」(마음 카드 ① 입구 /card/home.html?from=recv) ② 바닥 위 상품 줄(lf/svc-strip.js season) 걷음 · 보내는 분께만 보이는 「내 카드」 상자 · 결제 상자는 그대로. [무손] 그 밖 v3.25 전부 -->
 <html lang="ko">
 <head>
 <!-- ★ 현재 버전 ▶ card/index.html · v3.25 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤ 「상품은 값을 따로 두지 않고 명함 번호로 열 때 읽기」] 보내는 분 명함(꾸러미 biz)을 열 때 읽으면 전화하기 · 내비게이션 단추도 명함의 전화 · 주소로(명함 한 곳에서 수정 › 이미 보낸 카드도 바뀜) · 못 읽으면 만들 때 값 그대로 · [무손] 그 밖 v3.24 전부 -->
@@ -217,7 +218,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
     <button type="button" class="reEnv" id="reEnv" style="display:none">✉️ 봉투 다시 열어 보기</button>
     <div class="mine" id="mineBox" style="display:none"></div>
     <div id="lfDone" style="max-width:460px;margin:12px auto 0;display:none"></div>
-    <a class="mineB" href="/card/home.html?from=recv">나도 보내 보기 ›</a>   <!-- v3.24 대표 12/5 14:36 「나도 이렇게 보내기랑 카드 만들기 똑같은 것 · 하나만」 -->
+    <a class="mineB" id="mineB" href="/card/home.html?from=recv">나도 보내 보기 ›</a><script src="/card/gift-share.js?v=1"></script><script>/* 대표 12/15 18:09 · 총괄-1215-53 ③ 받은 카드에서 선물권으로 이어짐 · 12월 25일 밤 12시 뒤에는 원래 단추 */(function(){ var a=document.getElementById("mineB"); if(!window.LFGift||!LFGift.on()){ return; } try{ var c=new URLSearchParams(location.search).get("c"), K=JSON.parse(localStorage.getItem("lfCardKeys")||"{}"); if(c&&K[c]){ return; } }catch(e){} LFGift.css(); var d=document.createElement("div"); d.className="lfg-box"; d.id="giftBox"; d.innerHTML="<b>🎁 카드와 함께 선물권이 왔어요</b><p>모바일 마음카드 선물권을 받으신 분은 무료입니다<br>12월 25일까지</p>"; a.parentNode.insertBefore(d,a); a.className="go"; a.href="/card/make.html?ev=gift26"; a.textContent="선물권으로 내 카드 만들기 ›"; d.appendChild(a); a.addEventListener("click",function(){ try{ if(window.gtag){ gtag("event","lf_gift",{step:"make",from:"recv",transport_type:"beacon"}); } }catch(e){} }); })();</script>   <!-- v3.24 대표 12/5 14:36 「나도 이렇게 보내기랑 카드 만들기 똑같은 것 · 하나만」 -->
   </div>
 </main>
 
@@ -246,7 +247,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 <script src="pack.js?v=6"></script>
 <script src="icons.js?v=2"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3"></script>
-<script src="/lf/done.js?v=6"></script>
+<script src="/lf/done.js?v=7"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';

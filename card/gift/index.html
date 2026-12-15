@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 홍보 페이지와 같은 영상) · [무손] 그 밖 v1.2 전부
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.4 · 261215 · [대표 18:09 · 총괄-1215-53 ①] 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 · 만들기 단추 아래 「이 선물권 다른 분께도 보내기」(card/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임) · [무손] 그 밖 v1.3 전부
+     (이전) card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 홍보 페이지와 같은 영상) · [무손] 그 밖 v1.2 전부
      (이전) card/gift/index.html · v1.2 · 261210 · [대표 19:47 「C로 갑니다 · 오케이」] 선물권 테두리 = 금 3px(#c9a24f) + 바깥 와인 가는 줄(#7d1f2a) · 안쪽 가는 줄 와인 옅게 · [무손] 그 밖 v1.1 전부
      (이전) card/gift/index.html · v1.1 · 261210 · [대표 19:41 「선물권 테두리 딥네이비 · 포인트」] 선물권 바깥 테두리 딥네이비(#16395c · 사랑흐름 남색) 2.5px · 안쪽 가는 줄도 남색 옅게 · [무손] 그 밖 v1 전부
      (이전) card/gift/index.html · v1 · 261210 · 상품 공사 · 「모바일 마음카드 선물권」 받는 분 화면 · [총괄 시안 v0.14 · 대표 「ok」 12월 10일 18시 27분 · 소통 719번 · 글자 그대로]
@@ -98,6 +99,8 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 .use{margin:14px 2px 0;font-size:14px;color:#444;line-height:1.6;text-align:center}
 .use b{color:#8a5530}
 .cta{display:block;margin-top:14px;background:#b07446;color:#fff;text-align:center;font-weight:800;font-size:17px;padding:16px;border-radius:12px;text-decoration:none}
+.use .free{display:block;font-size:15.5px;color:#7d1f2a;word-break:keep-all}
+.pass{display:block;width:100%;margin-top:10px;background:#fff;color:#8a5530;border:2px solid #b07446;border-radius:12px;font:inherit;font-weight:800;font-size:16px;padding:13px;cursor:pointer}.passn{margin:7px 0 0;text-align:center;font-size:13.5px;color:#666}
 </style></head><body data-lf-title="마음카드 선물권">
 <div class="lf-nav">
   <a class="lf-nav-home" href="/"><img class="lf-nav-logo" src="https://raw.githubusercontent.com/hkcpcgg/loveflow/main/logo.png" alt=""><span>사랑흐름</span></a>
@@ -157,13 +160,17 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 
 <div class="ic"><button type="button" data-sh="0"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>카드 그림 고르기<em>자세히 ›</em></button><button type="button" data-sh="1"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 5-4 7-4s2 3 5 3 4-3 4-3"/><path d="M14 4l6 6-8 8H6v-6z"/></svg>손글씨 서명<em>자세히 ›</em></button><button type="button" data-sh="2"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>봉투·우표·봉인<em>자세히 ›</em></button><button type="button" data-sh="3"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>카톡·문자<br>인원 제한 없음<em>자세히 ›</em></button><button type="button" data-sh="4"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>보낸 뒤 수정해도<br>바뀐 내용으로<em>자세히 ›</em></button><button type="button" data-sh="5" class="biz"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>사업자<br>전화·예약<br>길찾기<em>자세히 ›</em></button></div>
 
-<div class="use"><b>12월 25일까지</b> 언제든 보낼 수 있습니다.</div>
+<div class="use"><b class="free" id="free">모바일 마음카드 선물권을 받으신 분은 무료입니다</b><b>12월 25일까지</b> 언제든 보낼 수 있습니다.</div>
 <a class="cta" id="go" href="/card/make.html?ev=gift26">선물권으로 내 카드 만들기</a>
+<button type="button" class="pass" id="pass">이 선물권 다른 분께도 보내기</button>
+<p class="passn" id="passn">내 카드를 안 만들어도 보낼 수 있어요</p>
 </section>
 </main>
 <div class="sheet-bg" id="shBg"></div><div class="sheet" id="sh" role="dialog" aria-modal="true"><h3 id="shT"></h3><ul id="shL"></ul><div id="shX2"></div><button type="button" class="x" id="shX">닫기</button></div>
 <div class="vbox" id="vb"><video id="vv" controls playsinline></video><button type="button" id="vx">닫기</button></div>
 <div id="lfFoot"></div><script src="/lf-foot.js" defer></script>
+<script src="/card/gift-share.js?v=1"></script>
+<script>(function(){ var p=document.getElementById("pass"); if(!window.LFGift||!LFGift.on()){ ["free","pass","passn"].forEach(function(i){ document.getElementById(i).style.display="none"; }); return; } p.onclick=function(){ LFGift.send("gift"); }; })();</script>
 <script>
 (function(){
   var env=document.getElementById('env'), vp=document.getElementById('vp'), done=false;
