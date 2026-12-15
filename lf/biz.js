@@ -153,7 +153,7 @@
       return '<b>내 것을 골라 주세요</b>' + LK.rows.map(function (r, k) { return '<button type="button" class="it' + (k === LK.sel ? ' on' : '') + '" data-i="' + k + '">' + (k === LK.sel ? '✓ ' : '') + esc(r.name) + ' · ' + esc(r.owner || '') + '<br><small style="color:#6A737D">디지털 명함 ' + esc(r.id) + '</small></button>'; }).join('')
         + (LK.sel >= 0 ? '<label style="margin-top:10px"><span>전화번호 끝 4자리를 넣어 주세요</span><input class="t4" inputmode="numeric" maxlength="4" placeholder="예) 2714"><em>명함에 적힌 전화 · 휴대폰 어느 쪽이든 돼요(본인 확인)</em></label><div class="r2"><button type="button" class="y" data-a="pick">확인</button><button type="button" class="n" data-a="b1">다시 찾기</button></div>' : '<div class="r2"><button type="button" class="n" data-a="b1">다시 찾기</button></div>') + m;
     }
-    return '<button type="button" class="c3" data-a="scan"><span>📷</span><b>명함으로 입력하기<small>종이 명함을 찍으면 글자를 읽어 채워 드려요</small></b></button>'   /* ★v0.6 사전 1-1 기본 정보 채우기 셋 */
+    return '<button type="button" class="c3" data-a="scan"><span>📷</span><b>명함으로 입력하기<small>종이 명함 글자를 읽어 채워 드려요</small></b></button>'   /* ★v0.6 사전 1-1 기본 정보 채우기 셋 */
       + '<button type="button" class="c3" data-a="open"><span>📇</span><b>내 명함에서 불러오기<small>만들어 둔 디지털 명함 정보를 불러 드려요</small></b></button>'
       + (KAKAO ? '<button type="button" class="kk" data-a="kakao">💬 카카오 로그인으로 불러오기</button>' : '')
       + '<button type="button" class="c3" data-a="skip"><span>✏️</span><b>직접 적기<small>명함이 없어도 돼요</small></b></button>' + m;
