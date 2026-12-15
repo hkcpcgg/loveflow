@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.6 · 2026-12-14 · 상품 공사 · [표준 사전 v1.2 1-1 「기본 정보 채우기 셋」 · 3장 biz.js(→v0.6 상품 공사) · 총괄-1214-47 ②]
+ * ★ 현재 버전 ▶ lf/biz.js · v0.7 · 2026-12-15 · 총괄 · 채우기 셋에 무엇을 해 주는지 한 줄씩(대표 12/15 14:13 「왜 하는 건지 설명」 · 우리-1215-10)
+ *   (이전) lf/biz.js · v0.6 · 2026-12-14 · 상품 공사 · [표준 사전 v1.2 1-1 「기본 정보 채우기 셋」 · 3장 biz.js(→v0.6 상품 공사) · 총괄-1214-47 ②]
  *   v0.6: 첫 고르기 = 셋(📷 명함으로 입력하기 · 📇 내 명함에서 불러오기 · ✏️ 직접 적기) · 같은 모양 단추 셋 · 「직접 적기」는 늘 보임(O.onSelf 가 있으면 그것을 부름)
  *         · 칸 하나 더: 카톡 문의 링크(kakao · 있으면) + 「카톡 문의 링크 만드는 법 ›」 접힌 세 줄(총괄-1214-47 ① 글 그대로) · 칸 안내 「길 찾기」→「내비」 · 「고쳐 쓰기」→「수정 · 관리」(사전 1-4) · get() 에 kakao
  *         · 그 밖 v0.5 전부 그대로(조회 · 끝 4자리 · 카카오 길 · 명함 사진 UriParts.scan)
@@ -152,10 +153,10 @@
       return '<b>내 것을 골라 주세요</b>' + LK.rows.map(function (r, k) { return '<button type="button" class="it' + (k === LK.sel ? ' on' : '') + '" data-i="' + k + '">' + (k === LK.sel ? '✓ ' : '') + esc(r.name) + ' · ' + esc(r.owner || '') + '<br><small style="color:#6A737D">디지털 명함 ' + esc(r.id) + '</small></button>'; }).join('')
         + (LK.sel >= 0 ? '<label style="margin-top:10px"><span>전화번호 끝 4자리를 넣어 주세요</span><input class="t4" inputmode="numeric" maxlength="4" placeholder="예) 2714"><em>명함에 적힌 전화 · 휴대폰 어느 쪽이든 돼요(본인 확인)</em></label><div class="r2"><button type="button" class="y" data-a="pick">확인</button><button type="button" class="n" data-a="b1">다시 찾기</button></div>' : '<div class="r2"><button type="button" class="n" data-a="b1">다시 찾기</button></div>') + m;
     }
-    return '<button type="button" class="c3" data-a="scan"><span>📷</span><b>명함으로 입력하기<small>지금 찍기 · 저장된 사진</small></b></button>'   /* ★v0.6 사전 1-1 기본 정보 채우기 셋 */
-      + '<button type="button" class="c3" data-a="open"><span>📇</span><b>내 명함에서 불러오기<small>상호 + 대표자로 찾기</small></b></button>'
+    return '<button type="button" class="c3" data-a="scan"><span>📷</span><b>명함으로 입력하기<small>종이 명함을 찍으면 글자를 읽어 채워 드려요</small></b></button>'   /* ★v0.6 사전 1-1 기본 정보 채우기 셋 */
+      + '<button type="button" class="c3" data-a="open"><span>📇</span><b>내 명함에서 불러오기<small>만들어 둔 디지털 명함 정보를 불러 드려요</small></b></button>'
       + (KAKAO ? '<button type="button" class="kk" data-a="kakao">💬 카카오 로그인으로 불러오기</button>' : '')
-      + '<button type="button" class="c3" data-a="skip"><span>✏️</span><b>직접 적기</b></button>' + m;
+      + '<button type="button" class="c3" data-a="skip"><span>✏️</span><b>직접 적기<small>명함이 없어도 돼요</small></b></button>' + m;
   }
   function relook() { var w = EL.querySelector('#lfbLk'); if (w) { w.innerHTML = lookHtml(); wireLook(); } }
   function filled(info) { ST.info = info; keep(); ST.look = 3; LK.msg = ''; draw(); fire(); try { var w = EL.querySelector('#lfbLk'); w && w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }
@@ -233,5 +234,5 @@
   }
   function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', kakao: i.kakao || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.6' };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.7' };
 })();
