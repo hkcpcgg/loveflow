@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.16 · 2026-12-15 12:10 · 총괄 · AI-1215-07 △ 접힘 칸 위 제목 한 줄 foldTitle(있을 때만) · [무손] v1.15 전부
  * v1.15 · 2026-12-15 11:20 · 총괄 · 크로스 점검 보고서 3-1 · 3-3 · 2-5(대표 10:58 OK) · 견본 도는 그림의 이름을 그림 위에 겹치지 않고 그림 아래 남색 띠로(그림 속 글과 엉킴 0) · 「견본 더 보기」 금색 → 남색 · 「이미 만드신 분」은 첫 장 한 줄만(끝 장 상자 걷음) · [무손] v1.14 전부
  * v1.14 · 2026-12-15 00:40 · 총괄 · 대표 00:26 「첫 화면에 텍스트 3줄 · 뭔지도 모르는데」 · 23:09 「타이틀 맨 위 · 그림이 눈을 끌고」 → (hideH1:true 면 이름 줄 생략 · 화면이 따로 이름을 단 곳) 제목이 두 줄 넘는 글(<br> · 16자 넘음)이면 맨 위 제목 = 상품 이름 한 줄(document.title 앞) · 그 글은 둘째 장(이런 게 돼요) 맨 위로 내림 · 일곱 입구 한 번에 · [무손] v1.13 전부
  * v1.13 · 2026-12-14 23:20 · 총괄 · 대표 23:09 「타이틀 맨 위 · 그림이 눈을 끌고 · 기능 · 설명은 아래」 · 사전 v1.3 4장 3 · 4 · 실수 목록 22 · 우리-1214-27 · 33 · AI-1214-22 → 맨 위 경로 줄(비즈니스 › ○○) · 「n / N · 이름」 · 「바로 ○○ 만들기 ›」 · 막대 걷음(경로는 위 띠 한 줄 frame.js) · 제목 바로 아래 큰 「○○ 전체 보기 ›」 단추 걷고 첫 장 맨 끝 작은 글 줄로(세 칸 원칙 길은 남김) · 아래 「‹ 이전 장 · 점 · 다음 장 ›」 그대로 · 각 방 고칠 것 없음
@@ -280,7 +281,7 @@
       }).join('') + '</div>' + (o.steps.img ? '<button type="button" class="sp"><img src="' + esc(o.steps.img) + '" alt="' + esc(o.steps.cap || '') + '" loading="lazy"><small>' + esc(o.steps.cap || '') + '</small></button>' : '') + '</div>';
     }
     cut.push(['vid', h.length]);
-    if ((o.fold || []).length) h += '<div class="fl">' + o.fold.map(function (f, k) { return '<button type="button" class="flb" data-fi="' + k + '">' + esc(f.t) + '<span>›</span></button>'; }).join('') + '</div>';   /* ★v0.4.3 누르면 올라오는 창 · ★v0.7 만들기 위로(설명 › 만들기) */
+    if ((o.fold || []).length) h += (o.foldTitle ? '<h2 class="sh">' + esc(o.foldTitle) + '</h2>' : '') + '<div class="fl">' + o.fold.map(function (f, k) { return '<button type="button" class="flb" data-fi="' + k + '">' + esc(f.t) + '<span>›</span></button>'; }).join('') + '</div>';   /* ★v0.4.3 누르면 올라오는 창 · ★v0.7 만들기 위로(설명 › 만들기) */
     if ((o.faq || []).length) h += '<div class="fq"><h2>자주 묻는 질문</h2><div class="fl" style="margin-top:0">' + o.faq.map(function (f, k) { return '<button type="button" class="flb" data-qi="' + k + '">' + esc(f.q) + '<span>›</span></button>'; }).join('') + '</div></div>';   /* ★v0.8 자리 5 */
     cut.push(['info', h.length]);
     var pr = o.prep ? (o.prep.items || o.prep) : null;
