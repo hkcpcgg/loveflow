@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v1.0 · 261215 · 상품 공사 · [대표 14:31 · 15:01 · 15:39 · 15:51 · 15:53] 마음 카드 만들기 한 화면 —
+/* ★ 현재 버전 ▶ card/make-one.js · v1.1 · 261215 · 상품 공사 · [대표 16:45 「2번은 고객님께 · 회원 여러분께 · 직접 적기만 · 여러 분 이름 적기 · 명단 표 · 존칭은 필요 없어」] 받는 분 = 단추 + 한 줄 · 적은 그대로(님께 · 께 · 에게)
+   (이전) v1.0 · [대표 14:31 · 15:01 · 15:39 · 15:51 · 15:53] 마음 카드 만들기 한 화면 —
    왼쪽(휴대폰은 위) = 보이는 봉투 · 카드 / 오른쪽(아래) = 번호 붙은 줄 여섯(1. 카드 그림 › 2. 받는 분 › 3. 인사말 › 4. 이름과 서명 › 5. 카드 맨 아래 단추 › 6. 봉투 보기) › 마음 카드 만들기 › 같은 화면에서 결제 · 선물권 · 보내기.
    색 뜻: 골드 = 고른 것 · 채운 것 · 지금 열린 줄 / 남색 = 누르는 단추 / 초록 동그란 단추 = 수정 · 지금 누를 곳 하나에만 손가락이 깜빡임.
    속(저장 · 결제 · 선물권 · 명함 읽기 · 그림 · 봉투 · 사진 · 목소리)은 make.html · lf/biz.js · env.js 그대로 부름. 겉(make-wiz.js)만 갈아 끼움 · ?one=1 로만 열림(손님 길은 그대로).
@@ -88,12 +89,17 @@
   window.paintCover = function () { autoShape(); };
 
   /* 2. 받는 분 */
-  var b2 = body('who'), wc = el('div', 'oC'), lp = D.querySelector('.pane[data-p="list"]'), many = pill('여러 분 이름 적기 ›', function () { mode('list'); done.who = 1; all(); });
+  var b2 = body('who'), wc = el('div', 'oC'), self = el('button', '', '직접 적기'); self.type = 'button';
+  self.onclick = function () { ST.whoI = null; an.value = ''; done.who = 0; tick(); all(); an.focus(); };
   WHO1.forEach(function (w, i) { var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); ST.whoI = i; $('allName').value = w[1]; done.who = 1; gk = w[2]; if (!done.msg) { pick(0); } tick(); all(); }; wc.appendChild(b); });
-  b2.appendChild(wc); var an = $('allName'); b2.appendChild(an); b2.appendChild(many); b2.appendChild(lp); b2.appendChild(nextBtn('who'));
-  an.placeholder = '직접 쓰기  예) 회원 여러분';
+  wc.appendChild(self); b2.appendChild(wc); var an = $('allName'); b2.appendChild(an); b2.appendChild(nextBtn('who'));
+  an.placeholder = '예) 홍길동 님께';
+  /* 적은 그대로 — 끝에 붙인 님께 · 께 · 에게를 살림 · 안 붙이면 「께」 */
+  window.gName = function () { return an.value.trim().replace(/\s*(께|에게)$/, ''); };
+  function toW() { var t = an.value.trim(); return !t ? '여러분께' : /(께|에게)$/.test(t) ? t : t + '께'; }
+  window.RCP = function () { var t = toW(), n = window.gName() || '여러분'; return { to: t, call: n, hon: !/에게$/.test(t), biz: false }; };
+  window.opGroup = function () { return '늘 고마운 ' + toW(); };
   an.oninput = function () { ST.whoI = null; done.who = an.value.trim() ? 1 : 0; all(); };
-  lp.addEventListener('input', function () { setTimeout(all, 30); });
   function mode(m) { var b = $('rmode').querySelector('[data-r="' + m + '"]'); if (b && ST.rmode !== m) { b.click(); } ST.rmode = m; }
 
   /* 3. 인사말 — 고른 글은 골드 · 그 칸에서 바로 수정(같은 글을 두 번 보이지 않음) */
@@ -178,12 +184,12 @@
 
   /* ── 오른쪽 그리기 ── */
   function rows() {
-    var L = buttonsOut(recipients()[0] || {}), n = named().length;
-    var V = { art: ST.cover === 'photo' ? '내 사진' : (ST.cover != null ? ART[ST.cover].n : ''), who: ST.rmode === 'list' ? (n ? n + '분' : '') : (an.value.trim() ? RCP().to : ''), msg: mine(), sig: ST.hw.sig ? '넣음' : '', biz: L.map(function (b) { return b.label; }).join(' · '), env: opened ? '열어 봤어요' : '', send: '' };
+    var L = buttonsOut(recipients()[0] || {});
+    var V = { art: ST.cover === 'photo' ? '내 사진' : (ST.cover != null ? ART[ST.cover].n : ''), who: an.value.trim() ? RCP().to : '', msg: mine(), sig: ST.hw.sig ? '넣음' : '', biz: L.map(function (b) { return b.label; }).join(' · '), env: opened ? '열어 봤어요' : '', send: '' };
     done.sig = ST.hw.sig ? 1 : 0; pad.classList.toggle('sel', !!ST.hw.sig);
     each(one.querySelectorAll('.oS'), function (r) { var k = r.dataset.s, on = k === step; r.classList.toggle('on', on); r.classList.toggle('ok', !on && !!done[k] && !!V[k]); r.querySelector('.oB').hidden = !on; var h = r.querySelector('.oH'); h.setAttribute('aria-expanded', on); h.children[1].textContent = on ? '지금 여기' : (done[k] ? V[k] : ''); h.children[2].style.visibility = done[k] || k === 'send' ? '' : 'hidden'; });
     $('oNow').textContent = name(step); each(one.querySelectorAll('.oSeg i'), function (e, i) { e.className = S[i][0] === step ? 'c' : done[S[i][0]] ? 'd' : ''; });
-    each(wc.children, function (b, i) { b.classList.toggle('sel', ST.rmode === 'group' && ST.whoI === i); }); many.classList.toggle('sel', ST.rmode === 'list'); lp.hidden = ST.rmode !== 'list'; lp.classList.add('on'); an.hidden = ST.rmode === 'list';
+    each(wc.children, function (b, i) { b.classList.toggle('sel', b === self ? (ST.whoI == null && !!an.value.trim()) : ST.whoI === i); });
     var nb = body('biz').querySelector('.oN'); nb.textContent = (done.biz ? '' : '건너뛰고 ') + '6. 봉투 보기 ›'; again.disabled = !opened; fin.hidden = !opened; pr.hidden = !opened;
     eh.textContent = opened ? '봉투가 열렸어요. 받는 분도 이렇게 열어 봐요.' : (innerWidth > 760 ? '왼쪽 봉투를 눌러 열어 보세요.' : '위 봉투를 눌러 열어 보세요.'); $('oE').querySelector('.oh').textContent = step === 'env' ? '봉투를 눌러 열어 보세요' : '';
     one.classList.toggle('big', step === 'env');
@@ -236,7 +242,7 @@
       if (!db) { start(); return; }
       try { var q = db.transaction('d').objectStore('d').get('one'); q.onerror = start; q.onsuccess = function () {
         var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); return; }
-        try { draftApply(o); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
+        try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : (o.step === 'send' ? 'env' : o.step || 'art'));
         if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드예요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
       }; } catch (e) { start(); }
