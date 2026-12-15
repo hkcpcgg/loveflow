@@ -1144,7 +1144,7 @@ window.GIFT=(function(){
   function bizMount(){ var el=$('lfBiz'); if(!el) return; var sp=load('nori-shop',{}), pend=load('nori-shop-pend',null)||{};
     var v={ name:pend.s||sp.s||'', tel:pend.t||sp.t||'', addr:pend.a||sp.a||'', kakao:pend.k||sp.k||'' };
     function go(){ try{ LFBiz.mount('lfBiz',{ what:'놀이', ask:false, fields:['name','tel','kakao','addr'], value:(v.name||v.tel||v.addr)?v:null }); if(BZ){ var bb=el.querySelector('[data-a='+BZ+']'); BZ=''; if(bb) bb.click(); } }catch(e){ el.innerHTML='<p class="note">사업장 정보 칸을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; } }
-    if(window.LFBiz){ go(); return; } var sc=document.createElement('script'); sc.src='https://www.loveflow.ai.kr/lf/biz.js?v=7'; sc.onload=go; sc.onerror=function(){ el.innerHTML='<p class="note">사업장 정보 칸을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }; document.head.appendChild(sc); }
+    if(window.LFBiz){ go(); return; } var sc=document.createElement('script'); sc.src='https://www.loveflow.ai.kr/lf/biz.js?v=8'; sc.onload=go; sc.onerror=function(){ el.innerHTML='<p class="note">사업장 정보 칸을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }; document.head.appendChild(sc); }
   function bizGet(){ var g=window.LFBiz?LFBiz.get():{}; ['name','tel','addr','kakao'].forEach(function(k){ var e=gs.querySelector('#lfBiz input[data-k='+k+']'); if(e&&e.value.trim()) g[k]=e.value; });   /* 칸에 적힌 그대로가 먼저 */
     return { s:String(g.name||'').trim(), h:'사장님', t:String(g.tel||'').trim(), a:String(g.addr||'').trim(), k:String(g.kakao||'').trim() }; }
   function shopSave(b,cb){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:b},'',''],function(x){ var ok=!!(x&&x.ok); if(ok){ save('nori-shop',b); shopText(); } cb(ok); },function(){ cb(false); }); }
