@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v55.7 · 261214 11:20 · 견본 창 이름 .lfpk(peek.js v0.2)도 알아봄 · 소개 판(.lfi.lfp)은 견본 창으로 안 봄. [무손] v55.6 전부.
+   현재 버전 ▶ lf/frame.js · v55.8 · 261215 11:40 · 총괄 · 크로스 점검 6-4(대표 10:58 OK) 본부(/hq/) 위 띠에서 손님 단추(전체 서비스 · 로그인) 뺌 · [무손] v55.7 전부.
+   (이전) lf/frame.js · v55.7 · 261214 11:20 · 견본 창 이름 .lfpk(peek.js v0.2)도 알아봄 · 소개 판(.lfi.lfp)은 견본 창으로 안 봄. [무손] v55.6 전부.
    (이전) lf/frame.js · v55.6 · 261214 10:30 · [크로스 점검 AI-1213-07 ① · 그때-1213-06 ② · 대표 09:06 「권장안대로」] 카톡 안: 받는 화면 · 손님 결과물(카드 ?c= · /m/ · /d/ · /g/ · 선물권 · 손님 명함 · 모바일 홈 · 이야기방 · 홍보 페이지 ?p= · 가게 놀이판 · 골목 놀이)은 바깥으로 넘기지 않고 바로 보여 줌 · 덮개에 「카카오톡에서 계속 보기」(닫기) 더함. [무손] v55.5 전부.
    (이전) lf/frame.js · v55.5 · 261214 09:10 · [대표 08:53 사진 · 크로스 점검 총괄-1213-49 ⑤] 견본 창(LFPeek · 「‹ 닫기 · ○○ · 견본」) 안에 열린 화면은 우리 위 · 아래 띠 · 두 줄을 그리지 않음 → 머리 한 겹. [무손] v55.4 전부.
    (이전) lf/frame.js · v55.4 · 261214 08:50 · [상품-1213-07 크로스 점검] look.css 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰. [무손] v55.3 전부.
@@ -522,7 +523,7 @@ window.LFKakaoOut = function (u, auto) {
     top.className = 'lfx-top'; top.id = 'lfxTop';
     top.innerHTML = '<button class="lfx-logo" aria-label="사랑흐름 홈으로 가기"><span class="lfx-lc"><img src="' + LFO + '/logo-96.png" alt=""></span><span class="lfx-ll">사랑흐름 홈</span></button>'
       + '<div class="lfx-title">' + esc(titleOf()) + '</div>'
-      + (PV ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
+      + (PV && !/^\/hq(\/|$)/.test(location.pathname) ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
     if (/^work\./.test(location.hostname)) { top.style.display = 'none'; document.documentElement.classList.add('lfx-notop'); var nt = document.createElement('style'); nt.textContent = 'html.lfx-notop body{padding-top:0!important}'; document.head.appendChild(nt); }   /* ★v53 통합 솔루션은 앱 자기 위 띠(로고 · 화면 이름 · ☰)가 있어 두 벌 막음 · 아래 띠만 같게 */
     if (PV && !/^\/(index\.html)?$/.test(location.pathname)) { var kb = document.createElement('button'); kb.type = 'button'; kb.className = 'lfx-bk'; kb.setAttribute('aria-label', '뒤로'); kb.textContent = '‹'; kb.onclick = function () { var r = document.referrer || ''; if (history.length > 1 && r) { history.back(); } else { location.href = LFO + '/'; } }; top.insertBefore(kb, top.firstChild); }   /* ★v53 위 띠 왼쪽 ‹ 뒤로(GPT 회신 1 · 일반 앱처럼) */

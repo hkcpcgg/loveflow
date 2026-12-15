@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 상품 입구(소개) 표준 틀 (lf/intro.js)
+ * v1.15 · 2026-12-15 11:20 · 총괄 · 크로스 점검 보고서 3-1 · 3-3 · 2-5(대표 10:58 OK) · 견본 도는 그림의 이름을 그림 위에 겹치지 않고 그림 아래 남색 띠로(그림 속 글과 엉킴 0) · 「견본 더 보기」 금색 → 남색 · 「이미 만드신 분」은 첫 장 한 줄만(끝 장 상자 걷음) · [무손] v1.14 전부
  * v1.14 · 2026-12-15 00:40 · 총괄 · 대표 00:26 「첫 화면에 텍스트 3줄 · 뭔지도 모르는데」 · 23:09 「타이틀 맨 위 · 그림이 눈을 끌고」 → (hideH1:true 면 이름 줄 생략 · 화면이 따로 이름을 단 곳) 제목이 두 줄 넘는 글(<br> · 16자 넘음)이면 맨 위 제목 = 상품 이름 한 줄(document.title 앞) · 그 글은 둘째 장(이런 게 돼요) 맨 위로 내림 · 일곱 입구 한 번에 · [무손] v1.13 전부
  * v1.13 · 2026-12-14 23:20 · 총괄 · 대표 23:09 「타이틀 맨 위 · 그림이 눈을 끌고 · 기능 · 설명은 아래」 · 사전 v1.3 4장 3 · 4 · 실수 목록 22 · 우리-1214-27 · 33 · AI-1214-22 → 맨 위 경로 줄(비즈니스 › ○○) · 「n / N · 이름」 · 「바로 ○○ 만들기 ›」 · 막대 걷음(경로는 위 띠 한 줄 frame.js) · 제목 바로 아래 큰 「○○ 전체 보기 ›」 단추 걷고 첫 장 맨 끝 작은 글 줄로(세 칸 원칙 길은 남김) · 아래 「‹ 이전 장 · 점 · 다음 장 ›」 그대로 · 각 방 고칠 것 없음
  * v1.12 · 2026-12-14 08:50 · 총괄 · 상품-1213-07 크로스 점검 · icons.js 를 사랑흐름 주소로 불러 uriyagi.kr 404 없앰 · [무손] v1.11 전부
@@ -84,13 +85,13 @@
       + '.lfi .sw{position:relative}.lfi .swr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 8px 20px rgba(30,74,118,.22);-webkit-overflow-scrolling:touch}.lfi .swr::-webkit-scrollbar{display:none}'
       + '.lfi .swr a{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;height:300px;background:#E8E2D6 center/cover no-repeat;display:block;color:#fff;text-decoration:none}'
       + '.lfi .swr a.ct{background-size:contain;background-color:#FFFCF7}'
-      + '.lfi .swr a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(transparent,rgba(20,32,48,.8))}'
-      + '.lfi .swr span{position:absolute;left:16px;right:16px;bottom:30px;z-index:1}.lfi .swr span i{font-style:normal;font-size:13px;color:#F3E3C0;font-weight:800}.lfi .swr span b{display:block;font-size:21px;line-height:1.3}'
-      + '.lfi .swr span em{position:absolute;right:0;bottom:2px;font-style:normal;font-size:13px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:3px 10px}'
-      + '.lfi .swd{position:absolute;left:0;right:0;bottom:12px;z-index:2;text-align:center;pointer-events:none}.lfi .swd i{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 3px;transition:width .2s}.lfi .swd i.on{background:#fff;width:18px;border-radius:4px}'
+      + '.lfi .swr a{padding-bottom:62px;box-sizing:border-box;background-origin:content-box;background-clip:content-box}'
+      + '.lfi .swr span{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:1;background:#1E4A76;padding:8px 92px 0 16px;box-sizing:border-box}.lfi .swr span i{font-style:normal;font-size:13px;color:#F3E3C0;font-weight:800}.lfi .swr span b{display:block;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+      + '.lfi .swr span em{position:absolute;right:14px;bottom:17px;font-style:normal;font-size:13px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:3px 10px}'
+      + '.lfi .swd{position:absolute;left:0;right:0;bottom:72px;z-index:2;text-align:center;pointer-events:none}.lfi .swd i{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 3px;transition:width .2s}.lfi .swd i.on{background:#fff;width:18px;border-radius:4px}'
       + '.lfi .swb{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1E4A76;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}.lfi .swb.l{left:8px}.lfi .swb.r{right:8px}'
       + '.lfi .bx0{margin:0 0 18px}.lfi .sh{margin:0 0 8px;font-size:17px;color:#1E4A76;text-align:center}'
-      + '.lfi .more{display:block;text-align:center;margin:10px 0 0;padding:13px;border-radius:14px;background:#C9A96E;color:#2E3A46;font-weight:800;font-size:16px;text-decoration:none}'
+      + '.lfi .more{display:block;text-align:center;margin:10px 0 0;padding:13px;border-radius:14px;background:#1E4A76;color:#fff;font-weight:800;font-size:16px;text-decoration:none}'
       + '.lfi .bx{background:#FFFCF7;border:1px solid #E6DDCF;border-radius:16px;padding:14px 16px;margin:14px 0 0}.lfi .bx h2{margin:0 0 8px;font-size:17px;color:#1E4A76}'
       + '.lfi .cn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfi .cn div{background:#fff;border:1px solid #EEE6D9;border-radius:12px;padding:10px;font-size:14px;line-height:1.45;word-break:keep-all}.lfi .cn b{display:block;font-size:22px;margin-bottom:2px}'
       + '.lfi .cn .cnb{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid #D9CDB8;border-radius:12px;padding:10px 10px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(30,42,58,.07);word-break:keep-all}.lfi .cn .cnb:active{transform:scale(.98);border-color:var(--lc)}'
@@ -188,6 +189,7 @@
       ['알아 두기', seg.info],
       [mk, (seg.prep || '') + (seg.make || '') + (seg.pairs || '') + (seg.pair || '')]
     ].filter(function (x) { return x[1] && x[1].replace(/<[^>]*>/g, '').trim(); });
+    if (L.length && L[0][1].indexOf('class="pmn"') >= 0) { L[L.length - 1][1] = L[L.length - 1][1].replace(/<div class="mb" id="lfiMine">[\s\S]*?<\/div><\/div>/, ''); }   /* ★v1.15 이미 만드신 분은 첫 장 한 줄만 */
     var N = L.length;
     var nm0 = (document.title || '').split(' · ')[0];
     return '<div class="lfi lfp">'   /* ★v1.13 위 경로 · n / N · 바로 만들기 · 막대 걷음 */

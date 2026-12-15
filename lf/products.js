@@ -22,13 +22,13 @@
 (function () {
   var LF = 'https://www.loveflow.ai.kr', UR = 'https://uriyagi.kr', CW = 'https://work.loveflow.ai.kr', CWD = 'https://cwp-dev.pages.dev';  /* 261209 소통 681 · 684 정식 주소 work · 옛 개발 주소는 ⌂ 판단(pre)에만 남김 */
   var P = [
-    { no: 1, k: 'card', g: 'tool', n: '디지털 명함', alt: '모바일 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함 한 장에 담아요.',
+    { no: 1, k: 'card', g: 'tool', n: '디지털 명함', alt: '모바일 명함', one: '연락처 · 소개 · 사업 정보를 휴대폰 명함에 담아요.',
       entry: UR + '/card/my/', make: UR + '/card/new/', mine: UR + '/card/my/?m=1', lock: '카카오 로그인', hall: UR + '/card/hall/',
       home: UR + '/card/my/', pre: [UR + '/card/'], room: '우리 이야기', repo: 'uriyagi', who: 'obp', kind: '무료 · 유료' },
     { no: 2, k: 'home', g: 'tool', n: '모바일 홈페이지', one: '명함에서 한 걸음 더, 사업 · 단체를 소개하는 작은 홈페이지예요.',
       entry: UR + '/home/', make: UR + '/card/new/?m=pay&hm=1', mine: UR + '/card/my/?m=1', lock: '카카오 로그인 · 명함 관리 안에서', hall: UR + '/home/hall/',
       home: UR + '/home/', pre: [UR + '/home/'], room: '우리 이야기', repo: 'uriyagi', who: 'ob', kind: '유료 · 주문' },
-    { no: 3, k: 'poster', g: 'tool', n: '모바일 홍보 페이지', alt: '랜딩 페이지', one: '행사 · 할인 · 모집 소식을 한 장에 담아 링크로 나눠요.',
+    { no: 3, k: 'poster', g: 'tool', n: '모바일 홍보 페이지', alt: '랜딩 페이지', one: '행사 · 할인 · 모집 소식을 링크 하나로 나눠요.',
       entry: LF + '/poster/home.html', make: LF + '/poster/make.html', mine: LF + '/poster/make.html#myBox', lock: '만든 휴대폰 · 다른 휴대폰은 옮기기 번호', hall: LF + '/poster/home.html',
       home: LF + '/poster/home.html', pre: [LF + '/poster/'], room: '상품 공사', repo: 'loveflow', who: 'ob', kind: '유료' },
     { no: 4, k: 'mcard', g: 'tool', n: '마음 카드', one: '봉투를 열면 소리와 함께 펼쳐지는 계절 인사 카드예요.',
