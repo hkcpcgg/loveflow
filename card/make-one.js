@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v1.6 · 261215 · 상품 공사 · [대표 18:28] 봉투에 받는 분은 왼쪽 가운데 · 보내는 분 이름과 서명은 아래 가운데(card/env-sign.js) · 7번에서도 봉투가 이어 보이고 「봉투 다시 보기 · 카드 수정하기」로 돌아감
+/* ★ 현재 버전 ▶ card/make-one.js · v1.7 · 261215 · 상품 공사 · [대표 18:41] 보내는 분은 봉투 오른쪽 아래 · 완성 자리 맨 아래에 「선물권도 함께 보내 보세요」(lf/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임)
+   (이전) v1.6 · [대표 18:28] 봉투에 받는 분은 왼쪽 가운데 · 보내는 분 이름과 서명은 아래 가운데(card/env-sign.js) · 7번에서도 봉투가 이어 보이고 「봉투 다시 보기 · 카드 수정하기」로 돌아감
    (이전) v1.5 · [대표 18:15] 이름은 활자로 적고 서명은 손으로(하나만 넣어도 넘어감) · 보내기 = 카카오톡 · 단톡방 + 아이콘 여덟 · 내 카드 보기 하나로(모두 보기 · 다른 휴대폰은 그 속)
    (이전) v1.4 · [대표 17:45] 다음 단추를 없애고 손가락이 바로 밑 줄을 가리킴(같은 이름 두 번 없앰) · 그림 갈래 한 줄(크리스마스 · 동양풍 · 귀여운 · 내 사진) · 새해 · 연하장 뺌 · 그림과 봉투는 화살표로 넘김 · 봉투 바꾸기 · 서명 칸 좁히고 굵게 · 단추와 글 크기 줄임
    (이전) v1.3 · [대표 17:22 「카드 맨 아래 단추가 아니고 모바일로 연결하기 · 명함은 명함으로 입력하기 하나 속에 사진 찍기 · 이미지 불러오기 · 사랑흐름 명함에서 불러오기 · 봉투 보기 다음은 바로 보내기로 한 흐름」] 5번 이름 바꿈 · 명함 단추 하나 · 7. 카드 보내기를 처음부터 보이는 줄로(봉투를 안 열어도 다음 단추 보임 · 담는 동안도 그 자리)
@@ -239,7 +240,7 @@
     if (!(phone && navigator.share)) { put('엑스', 'X', '#1D2433', function () { go7('https://twitter.com/intent/tweet?text=' + e(M) + '&url=' + e(U)); }); }
     else { put('다른 앱', '＋', '#6A7280', function () { navigator.share({ title: M, text: M, url: U })['catch'](function () { }); }); }
     put('링크 복사', '🔗', '#FBF0D6', function () { cb.click(); });
-    d.appendChild(w); var lb = el('div', 'oMl'); lb.hidden = true; var mb = pill('내 카드 보기', function () { lb.hidden = !lb.hidden; if (!lb.hidden && !lb.firstChild) { cards(lb); } if (!lb.hidden) { setTimeout(function () { mb.scrollIntoView({ block: innerWidth > 760 ? 'nearest' : 'center', behavior: 'smooth' }); }, 250); } }); mb.style.width = '100%'; mb.style.marginTop = '12px'; d.appendChild(mb); d.appendChild(lb);
+    d.appendChild(w); var lb = el('div', 'oMl'); lb.hidden = true; var mb = pill('내 카드 보기', function () { lb.hidden = !lb.hidden; if (!lb.hidden && !lb.firstChild) { cards(lb); } if (!lb.hidden) { setTimeout(function () { mb.scrollIntoView({ block: innerWidth > 760 ? 'nearest' : 'center', behavior: 'smooth' }); }, 250); } }); mb.style.width = '100%'; mb.style.marginTop = '12px'; d.appendChild(mb); d.appendChild(lb); var gv = d.querySelector('.lfdg'); if (gv) { d.appendChild(gv); }
   }
   /* 내 카드 보기 — 이 휴대폰에서 만든 카드를 새것부터 · 골라 보기 · 수정(card/mine.html 과 같은 자리 lfCardKeys · 같은 서버 길) */
   function cards(box) {
