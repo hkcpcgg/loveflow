@@ -56,7 +56,7 @@
       o += '<path d="M300 52V296" stroke="' + m + '" stroke-width="2" stroke-dasharray="6 6"/>';
       o += '<text x="20" y="31" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif" letter-spacing="3">사랑흐름 · 마음 탑승권</text>';
       o += '<path d="M352 18l14 6-14 6-2-4 6-2-6-2z" fill="#fff"/>';
-      o += '<g fill="' + m + '" opacity=".5"><rect x="316" y="230" width="3" height="40"/><rect x="322" y="230" width="1.5" height="40"/><rect x="327" y="230" width="4" height="40"/><rect x="335" y="230" width="2" height="40"/><rect x="341" y="230" width="3" height="40"/><rect x="348" y="230" width="1.5" height="40"/><rect x="353" y="230" width="4" height="40"/><rect x="361" y="230" width="2" height="40"/><rect x="367" y="230" width="3" height="40"/><rect x="374" y="230" width="1.5" height="40"/></g>';
+      /* 바코드는 걷음 — 보내는 분 이름과 서명이 오른쪽 아래에 앉음(대표 12/15 18:41) */
     } else if (e.t === 'window') {
       /* v1.4 대표 10:23 「글씨 박스 다 없애」 — 주소 창 네모를 그리지 않음(글씨가 어디 앉아도 어긋나 보이지 않게) · 바탕색만 */
     } else if (e.t === 'check') {
@@ -72,11 +72,11 @@
       o += '<path d="M0 150H400M200 0V300" stroke="#F3E7CF" stroke-width="5" opacity=".85"/><path d="M188 138q12 -24 24 0q-12 10 -24 0zM188 162q12 24 24 0" fill="none" stroke="#F3E7CF" stroke-width="4"/>';
     } else if (e.t === 'saek') {
       var band = ['#C8202F', '#F08A24', '#F5C842', '#2F7D4F', '#2F6FB5', '#8E3B8E'];
-      band.forEach(function (col, i) { o += '<rect x="0" y="' + (i * 7) + '" width="400" height="7" fill="' + col + '"/><rect x="0" y="' + (258 + i * 7) + '" width="400" height="7" fill="' + col + '"/>'; });
+      band.forEach(function (col, i) { o += '<rect x="0" y="' + (i * 7) + '" width="400" height="7" fill="' + col + '"/><rect x="0" y="' + (282 + i * 3) + '" width="400" height="3" fill="' + col + '"/>'; });
     } else if (e.t === 'holly') {
       function leaf(x, y, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><path d="M0 0c10-8 26-8 36 0-6 3-6 7 0 10-10 8-26 8-36 0 6-3 6-7 0-10z" fill="' + m + '"/></g>'; }
       o += leaf(10, 20, 20) + leaf(30, 10, 60) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="40" cy="38" r="5"/><circle cx="50" cy="44" r="5"/><circle cx="44" cy="52" r="5"/></g>';
-      o += leaf(350, 260, -150) + leaf(360, 250, 160) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="352" cy="262" r="5"/><circle cx="362" cy="268" r="5"/><circle cx="356" cy="276" r="5"/></g>';
+      o += leaf(14, 282, -20) + leaf(30, 286, -62) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="44" cy="262" r="5"/><circle cx="54" cy="256" r="5"/><circle cx="48" cy="248" r="5"/></g>';
     } else if (e.t === 'night') {
       for (var n = 0; n < 34; n++) { o += '<circle cx="' + ((n * 113) % 400) + '" cy="' + ((n * 71) % 200) + '" r="' + (n % 5 === 0 ? 2 : 1) + '" fill="' + m + '" opacity="' + (n % 3 === 0 ? 1 : .6) + '"/>'; }
       o += '<path d="M0 300V284q100-16 200 0t200-4V300z" fill="#fff" opacity=".85"/>';
