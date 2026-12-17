@@ -124,7 +124,17 @@ html='''<!DOCTYPE html>
     ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov');   /* v3.33 · 261214 대표 08:43 · 총괄-1214-02 ★4③ : 놀이 창이 열린 동안 아래 띠(홈 · 전체 서비스 · 내 서비스)를 내림 → 「시작!」 · 「다시 하기」가 안 가림 */
     try{ history.pushState({nori:k},''); }catch(e){}
   }
-  function close(){ ov.classList.remove('on'); document.body.style.overflow=''; document.documentElement.classList.remove('nori-ov'); }
+  /* v3.45 골목 놀이 여덟도 놀이 창 안에서(총괄-1217-15): 그 쪽 글을 읽어 사업장 이름으로 바꾸고 결과 카드 부품을 끼워 넣음 · 못 읽으면 전처럼 그 쪽으로 감 */
+  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕'}, plB=0;
+  function play(k,href){ if(plB) return; plB=1; fetch('/nori/play/'+k+'/').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){ plB=0;
+      var s=(((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim())||'다복', cut='</bo'+'dy>';
+      if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
+      h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').split('다복').join(s);
+      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=1"><\/script>'+cut; });
+      fr.srcdoc=h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
+    }).catch(function(){ plB=0; location.href=href; }); }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });
+  function close(){ if(cur.indexOf('p:')===0){ cur=''; fr.srcdoc=''; } ov.classList.remove('on'); document.body.style.overflow=''; document.documentElement.classList.remove('nori-ov'); }
   /* 홈: 놀이 창을 바로 닫고 첫 화면 맨 위로. 놀이 안 주소 바뀜(#)이 뒤로가기 기록을 먹어 history.back 이 안 먹던 문제 고침 (261122) */
   function home(){ close(); try{ if(history.state&&history.state.nori){ history.replaceState(null,''); } }catch(x){} window.scrollTo(0,0); }
   document.getElementById('ovBack').addEventListener('click',home);
