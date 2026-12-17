@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.13 · 261217 · 상품 공사 · [대표 12/15 20:53 · 총괄-1217-03 ⑦] 새해 그림 열셋(pn01~11 · 해돋이 · 복주머니)을 12월 19일까지 안 보임(갈래 · ?art= 모두). [무손] 그 밖 v4.12.
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.14 · 261217 · 상품 공사 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 갈래를 펼치면 값이 먼저 · (이전) v4.13 · 261217 · 상품 공사 · [대표 12/15 20:53 · 총괄-1217-03 ⑦] 새해 그림 열셋(pn01~11 · 해돋이 · 복주머니)을 12월 19일까지 안 보임(갈래 · ?art= 모두). [무손] 그 밖 v4.12.
    (이전) card/make-wiz.js · v4.12 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 받는 분 화면 같은 말 세 번 → 제목 한 번(빈 봉투에 「받는 분」 안 씀 · 칸 예시는 「회원 여러분」) · 말없이 들어가던 기본값 「여러분」을 칸 · 봉투에 처음부터 보임 · 다 됐어요의 빈 줄(사업장 정보 — · 단추 0개 · 목소리 없음) 숨김(넣기는 「더 꾸미기」) · 「아래 빨간 짜잔」 → 「아래 짜잔」(단추가 남색) · [무손] 그 밖 v4.11 전부
    (이전) card/make-wiz.js · v4.11 · 261215 · 상품 공사 · [대표 01:44 「같은 설명 두세 번 · 두엇 장 줄이자」 · 총괄-1215-08 찬성] 서명 뒤 열 화면 → 여섯: 목소리 › 단추 왜 › 채우는 법(이 휴대폰에 기본 정보가 있으면 건너뜀) › 사업장 정보(상호 · 대표자 · 전화 · 주소 + 「예약 · 명함 · 카톡 · 내 링크 더 넣기 ›」 접힌 한 줄) › 사진 두 칸 › 다 됐어요(카드 맨 아래 단추 줄) · 단추 확인 화면 걷음 · [무손] 그 밖 v4.10 전부
    (이전) card/make-wiz.js · v4.10 · 261215 · 상품 공사 · [대표 12/15 01:17 · 01:30 OK] 수정(?edit=)이 0번 ?biz=1 화면(홍보 물음)부터 열던 것 — LFWiz.go 가 안 보일 화면은 건너뜀 · 고른 카드 그림 170 → 300(아래 작은 그림보다 크게) · [무손] 그 밖 v4.9 전부
@@ -50,7 +50,7 @@
     { t: '🧸 귀여운 · 아이', k: ['pb13','pb15','pb18','pa12','crayon'] },
     { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','candle'] },
     /* 대표 12/15 20:53 · 12/17 10:38 새해 카드는 12월 20일에 엶 — 그때까지 갈래와 그림을 안 보임(여는 일은 유료 안내와 함께) */
-    { off: 1, t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise','bok'] }
+    { off: !window.LF_NYON, ny: 1, t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise','bok'] }
   ];
   var OPEN = {}, MORE = {}, STEP = 4;   /* v4.6 넷씩 · 「그림 더 보기」 */   /* v2.2 갈래마다 여섯 장씩 · 「더 보기」로 여섯 장 더 */
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -61,6 +61,7 @@
   ART.forEach(function (a, i) { if (!seen[i]) { GRP[0].i.push(i); } });   /* 빠진 그림은 첫 갈래로 */
   function grpOf(i) { for (var g = 0; g < GRP.length; g++) { if (GRP[g].i.indexOf(i) >= 0) { return g; } } return -1; }
   function artBtn(i) { var a = ART[i]; return '<button class="art' + (String(ST.cover) === String(i) ? ' on' : '') + '" type="button" data-i="' + i + '"><div class="pic" style="background:' + a.bg + '">' + (isImg(a) ? '<img class="artimg" alt="" loading="lazy" src="' + a.th + '">' : art(a.k, a.a)) + '</div><b>' + a.n + '</b></button>'; }
+  var NYP = ''; try { LFPayOne.price('card', function (n) { if (n > 0) { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } NYP = '새해 카드는 ' + Number(n).toLocaleString('ko-KR') + '원' + (o && o.ev === 'gift26' ? ' · 선물권은 크리스마스 그림만' : '이에요'); drawArts(); } }); } catch (eP) { }
   window.drawArts = function () {
     var h = '';   /* v4.1 내 사진 단추는 맨 아래로 */
     try { $('cover').style.display = ST.cover == null ? 'none' : ''; } catch (eC) { }   /* v4.1 고르기 전에는 빈 큰 칸 감춤 */
@@ -69,7 +70,7 @@
     GRP.forEach(function (g, gi) {
       var on = !!OPEN[gi];
       var pos = sg === gi ? g.i.indexOf(+ST.cover) : -1, cnt = Math.max(MORE[gi] || STEP, pos >= 0 ? Math.ceil((pos + 1) / STEP) * STEP : 0), rest = g.i.length - cnt;
-      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + ' <small>' + g.i.length + '장</small></span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button><div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
+      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + ' <small>' + g.i.length + '장</small></span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button>' + (on && g.ny && NYP ? '<p style="margin:8px 4px;font-size:14px;font-weight:700;color:#7D1F2A">' + NYP + '</p>' : '') + '<div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
     });
     h += '<button class="art mine wzmine wzmy' + (ST.cover === 'photo' ? ' on' : '') + '" type="button" data-i="photo"><div class="pic">' + (MX.photo ? '<img alt="" src="' + MX.photo + '">' : '📷') + '</div><span><b>' + (MX.photo ? '다른 사진 올리기' : '내 사진 · 내가 만든 카드 올리기') + '</b><small>직접 만든 카드나 사진이 있으면 여기로</small></span></button>';
     $('arts').innerHTML = h;
@@ -433,7 +434,7 @@
   function tabGap() { var t = document.getElementById('lfxTab'), h = 0; if (t) { var r = t.getBoundingClientRect(), cs = getComputedStyle(t); if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0 && r.bottom >= window.innerHeight - 2) { h = Math.round(window.innerHeight - r.top); } } ft.style.bottom = h + 'px'; }
   tabGap(); setTimeout(tabGap, 600); setTimeout(tabGap, 2000); window.addEventListener('resize', tabGap);
   /* v2.3 ?art=그림열쇠 — 카드 입구 견본에서 누른 그림을 골라 둔 채로 시작(대표 12월 3일 12시 18분) */
-  try { var qa = new URLSearchParams(location.search).get('art'); if (qa && !/^(pn\d+|sunrise|bok)$/.test(qa) && KIDX[qa] != null && ST.cover == null) { ST.cover = KIDX[qa]; OPEN = {}; drawArts(); paintCover(); wzMark(); toast('「' + ART[ST.cover].n + '」 그림을 골라 두었어요 ✓'); } } catch (eA) { }
+  try { var qa = new URLSearchParams(location.search).get('art'); if (qa && (window.LF_NYON || !/^(pn\d+|sunrise|bok)$/.test(qa)) && KIDX[qa] != null && ST.cover == null) { ST.cover = KIDX[qa]; OPEN = {}; drawArts(); paintCover(); wzMark(); toast('「' + ART[ST.cover].n + '」 그림을 골라 두었어요 ✓'); } } catch (eA) { }
   window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W > firstVis()) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.step')) { setTimeout(wzMark, 60); } }, true);
   document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);

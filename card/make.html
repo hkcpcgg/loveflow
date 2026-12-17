@@ -499,7 +499,13 @@ function tick(){tone(196,0,.2)}function cheer(){tone(196,0,.4);tone(246.94,.1,.4
 /* ── 1 겉 · 카드 모양 ── */
 function coverArt(){return ST.cover==='photo'?null:ART[ST.cover==null?0:ST.cover]}
 function coverInner(h){var a=coverArt();if(!a)return '<img alt="" src="'+MX.photo+'" style="display:block;width:100%">';return art(a.k,a.a)+(a.snow&&!h?snow():'')}
-function autoShape(){var a=coverArt();if(a&&a.ny){ST.shape='basic';return}   /* v4.13 새해 그림은 크리스마스 줄무늬 테두리 없이 */
+/* 261217 새해 카드(대표 12/15 20:53 · 총괄-1217-15 ⑥) — 12월 20일 0시(한국)에 저절로 열림 · 29,900원(결제 서버 값) · 선물권은 크리스마스 그림만 */
+window.LF_NYON=Date.now()>=Date.UTC(2026,11,19,15,0,0);
+function nyArt(){var a=ST.cover==null||ST.cover==='photo'?null:ART[ST.cover];return !!(a&&(a.ny||a.k==='sunrise'||a.k==='bok'))}
+var GRE0=null,NYG=false;
+function nyText(t){var r=t.split(/(?<=[.!])\s+/).map(function(x){if(!/성탄|크리스마스|연말/.test(x))return x;var i=x.indexOf(', ');return i>0&&!/성탄|크리스마스|연말/.test(x.slice(i+2))&&/새해/.test(x)?x.slice(i+2):''}).filter(Boolean);return r.concat('새해 복 많이 받으세요.').join(' ')}
+function nyGre(){var on=nyArt();if(on===NYG)return;NYG=on;if(!GRE0)GRE0=GRE.map(function(g){return g[1]});var m=$('msg');GRE.forEach(function(g,i){var o=g[1],n=on?nyText(GRE0[i]):GRE0[i];if(o!==n&&m.value.indexOf(o)>=0)m.value=m.value.replace(o,n);g[1]=n;var b=$('gre').children[i];if(b)b.innerHTML='<small>'+g[0]+'</small>'+n})}
+function autoShape(){nyGre();var a=coverArt();if(a&&a.ny){ST.shape='basic';return}   /* v4.13 새해 그림은 크리스마스 줄무늬 테두리 없이 */
  ST.shape=((a&&(a.k.charAt(0)==='x'||isImg(a)))||(ST.m!=null&&MOOD[ST.m].k==='xmas'))?'stripe':'basic'}
 function paintCover(){var p=$('coverPic'),cv=$('cover');autoShape();p.className='pic'+(isImg(coverArt())&&ST.cover!=='photo'&&ST.cover!=null?' ia':'');p.style.background='';cv.className='cover'+(ST.cover!=null&&ST.shape==='stripe'?' xmas':'');cv.style.boxShadow=ST.cover==null?'none':'';cv.style.background=ST.cover==null?'transparent':'';
  if(ST.cover==='photo'&&MX.photo){p.style.background='#fff';p.innerHTML='<img alt="" src="'+MX.photo+'">'}
@@ -832,6 +838,7 @@ function saveOne(R,prev){var body={a:'save',card:cardOut(R),hands:{to:one()?(ST.
  if(DEMO)return Promise.resolve({ok:true,c:'shian'+Math.random().toString(36).slice(2,7),k:'x',url:''});
  return fetch(CARD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 $('sendBtn').onclick=function(){var b=this;if(b.disabled)return;
+ if(nyArt()&&SENT.length&&window.LFPayOne&&LFPayOne.paidIds()[SENT[0].c]==='ev:gift26')SENT=[];   /* 선물권으로 만든 카드를 새해 그림으로 바꾸면 새 카드로(선물권은 크리스마스 그림만) */
  var RS=recipients();if(!RS.length){toast('받으실 분을 먼저 넣어 주세요');return}
  b.disabled=true;var i=0,out=[];if(ST.pack)ST.pack.post=LFPack.today();
  var PW=null;if(!DEMO&&window.LFPayOne){var pr={done:false,cb:null};try{sessionStorage.removeItem('lfPayPrice')}catch(e){}LFPayOne.price('card',function(n){PAYON=n>0;pr.done=true;if(pr.cb){var f=pr.cb;pr.cb=null;f()}});PW=function(f){if(pr.done)f();else pr.cb=f}}   /* v4.12 판매 스위치는 담기 직전에 새로 묻되(v4.3 그대로) 카드 담기와 같이 감 · 담기가 끝나면 답을 기다렸다 보여 줌 · 전에는 묻고 나서야 담기 시작 */
@@ -873,7 +880,7 @@ function payTags(){if(!PAYON)return;[$('tabs').querySelector('[data-t="line"]'),
  var g=$('rmode').querySelector('[data-r="group"] small');if(g&&!$('rmode').querySelector('.paytag'))g.insertAdjacentHTML('beforebegin',PT());drawArts();if(cur===5)drawAtt()}
 if(!DEMO&&window.LFPayOne)LFPayOne.price('card',function(n){PAYON=n>0});
 function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;try{if(window.LFWiz&&LFWiz.wait)LFWiz.wait(SENT.map(function(x){return x.c}),SENT.length>1?SENT.length+'장':SENT[0].to)}catch(eW){}kpv();
- LFPayOne.render($('payOne'),{kind:'card',ver:'3-8',confirm:true,name:'사랑흐름 마음 카드 · 크리스마스',back:'/card/make.html',items:SENT.map(function(s){return {id:s.c,k:s.k}}),extra:{sent:SENT},
+ LFPayOne.render($('payOne'),{kind:'card',ver:'3-8',confirm:true,name:'사랑흐름 마음 카드 · '+(nyArt()?'새해':'크리스마스'),back:'/card/make.html',items:SENT.map(function(s){return {id:s.c,k:s.k}}),extra:{sent:SENT},
   beforeLeave:function(done){draftSave(done)}})}   /* v4.3 결제 전 확인 상자(pay-one v4) · 결제가 끝나야 보내기 단추가 나옴 */
 /* v4.14 결제 전에 「무엇을 사는지」를 보여 줌 — 카드 링크 하나 · 몇 분께나 · 카톡에 가는 그림(봉투 겉면 · 공통 봉투 CardEnv.png) */
 function kpv(){var k=$('kpv');if(!k)return;if(paidAll()){k.innerHTML='';return}var c=envC(),nm=c.name;
@@ -938,9 +945,9 @@ dots();
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=8"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o==='1'&&!q.get('edit')&&!q.get('biz');document.write('<script src="'+(window.LF_ONE?'make-one.js?v=12':'make-wiz.js?v=32')+'"><\/script>')})();</script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o==='1'&&!q.get('edit')&&!q.get('biz');document.write('<script src="'+(window.LF_ONE?'make-one.js?v=13':'make-wiz.js?v=33')+'"><\/script>')})();</script>
 <script src="make-edit.js?v=5"></script>
-<script src="/lf/event.js?v=5"></script>
+<script src="/lf/event.js?v=6"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */
 (function(){

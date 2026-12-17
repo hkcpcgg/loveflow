@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
+/* ★ 현재 버전 ▶ card/make-one.js · v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
    (이전) v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
    (이전) v1.8 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
    (이전) v1.7 · [대표 18:41] 보내는 분은 봉투 오른쪽 아래 · 완성 자리 맨 아래에 「선물권도 함께 보내 보세요」(lf/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임)
@@ -23,7 +23,7 @@
     ['크리스마스', 'pb07 pa08 pa19 pa18 pa02 pb06 pb01 pb02 pb03 pb04 pb05 pb08 pb09 pb10 pb11 pb12 pa04 pa05 pa07 pa10 pa11 pa13 pa15 pa17 pa20 pm01 pm02 pm03 pm04 pm05 pm06 pm07 pm08 pm09 pm10 pb19 pb20 pb21 pb22 pb23 xtree xsanta xdeer xwreath xsnowman village candle gyul bung yeon'],
     ['동양풍', 'pa01 pb16 pa03 pa06 pa09 pa14 pa16 pb14 pb17'],
     ['귀여운', 'pb15 pb13 pb18 pa12 crayon']
-  ], OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 25일까지 안 보임(대표 17:45) */
+  ].concat(window.LF_NYON ? [['새해', 'pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn11 sunrise bok']] : []), OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 20일 0시에 저절로 열림(대표 12/15 20:53) */
   var KX = {}, used = {}; ART.forEach(function (a, i) { KX[a.k] = i; });
   GRP = GRP.map(function (g) { return [g[0], g[1].split(' ').map(function (k) { used[k] = 1; return KX[k]; }).filter(function (i) { return i != null; })]; });
   ART.forEach(function (a, i) { if (!used[a.k] && !OFF.test(' ' + a.k + ' ')) { GRP[0][1].push(i); } });
@@ -55,7 +55,7 @@
     + '#one .pad{margin:0;width:100%;max-width:none}#one .pad.sel{border-color:var(--gd)!important;background:var(--gl)!important}#one .btnrow,#one .hwsave{margin:0}#one .photos2{margin:0}'
     + '#lfBiz .nt,#lfBiz .later,#lfBiz label i,#lfBiz label em,#lfBiz .kh,#lfBiz .c3[data-a=skip],#lfBiz .c3[data-a=open],#lfBiz .kk,#lfBiz .c3 small,.ups.oUp .sub,.ups.oUp [data-a=self]{display:none!important}.ups.oUp .upt-two{grid-template-columns:1fr!important}.ups.oUp .alb,.ups.oUp .shot{min-height:52px;font-size:16px}#one #kpv,#one .lfd .how,#one .lfd .u,#one .lfdn,#one .sendp>.hint{display:none!important}#one .lfd{--dc:var(--n)}#one #sendH:empty,#one #sendSub:empty,.oPr:empty{display:none}#lfBiz:has(#lfbLk .qn,#lfbLk .it) .lfb>label,#lfBiz:has(#lfbLk .qn,#lfbLk .it) label:has(>[data-k]){display:none!important}.oWt{display:grid;gap:12px;text-align:center;font-weight:700;padding:18px 0}#lfBiz .lfb,#lfBiz .lfb-lk{border:0!important;background:none!important;padding:0!important;margin:0!important}'
     + '.oN{position:relative;min-height:56px;border:0;border-radius:14px;background:var(--n);color:#fff;font-weight:800;font-size:18px;width:100%;cursor:pointer}.oN.sub{background:#fff;color:var(--n);border:2px solid var(--n);font-size:16px}.oN:disabled{opacity:.6}.oB>.oN.oF{position:sticky!important;bottom:26px;z-index:6}html.lfx-typing #oL{top:0}html.lfx-typing .oB>.oN.oF{position:relative!important;bottom:auto}#one .sendp{scroll-margin-top:calc(var(--st,70px) + 70px)}#oE .cepv{max-width:none!important;width:100%!important;zoom:1!important}'
-    + '.oB{grid-template-columns:minmax(0,1fr)}.one1{flex-wrap:nowrap!important;gap:5px!important}.oC button,.oLn,#oR .oLn{min-height:38px;border-width:1.5px;border-radius:10px;padding:0 10px;font-size:14px;white-space:nowrap}.one1 button{padding:0 9px}'
+    + '.oB{grid-template-columns:minmax(0,1fr)}.one1{flex-wrap:nowrap!important;gap:4px!important}.oC button,.oLn,#oR .oLn{min-height:38px;border-width:1.5px;border-radius:10px;padding:0 10px;font-size:14px;white-space:nowrap}.one1 button{padding:0 6px;flex:1 1 auto}'
     + '.oSl{position:relative}.oAn{position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;border:0;border-radius:50%;background:rgba(255,255,255,.96);color:#1E4A76;font:800 24px/1 sans-serif;box-shadow:0 2px 8px rgba(20,30,50,.4);cursor:pointer;z-index:4;padding:0 0 3px}.oAn.l{left:-6px}.oAn.r{right:-6px}#oE{position:relative}#oE .oAn,#oE .oEc{display:none}#oE.ch .oAn{display:block}#oE.ch .oAn{top:3px;margin:0;width:36px;height:36px}#oE.ch .oAn.l{left:calc(50% - 106px)}#oE.ch .oAn.r{right:calc(50% - 106px)}#oE.ch .oEc{display:inline-block;margin:0 0 8px;padding:5px 14px;border-radius:10px;background:#fff;border:1.5px solid #1E4A76;color:#1E4A76;font-weight:800;font-size:14px}#oE.op .oAn,#oE.op .oEc{visibility:hidden}'
     + '.oS{margin-bottom:7px;border-width:1.5px;border-radius:11px}.oH{min-height:42px;padding:3px 10px 3px 12px;border-radius:10px}.oH b{font-size:15.5px}.oH>span{font-size:14px}.oS.on>.oH{min-height:36px;border-radius:9px 9px 0 0}.oP{min-height:30px;padding:0 12px;font-size:13.5px;border-width:1.5px}.oB{padding:10px 10px 12px;gap:9px}.oW{font-size:14.5px}'
     + '.oS.nx{background:var(--n)!important;border-color:var(--n)!important;position:sticky;bottom:8px;z-index:7}.oS.nx>.oH,.oS.nx>.oH b{color:#fff}.oS.nx>.oH::after{content:"›";font-size:22px;font-weight:800}.oS.nx .oP{display:none}html.lfx-typing .oS.nx{position:static}.oH.oF::after{content:"👆"!important;left:auto;right:16px;bottom:3px;font-size:28px}#one .lfpo,#one .lfd{margin:0}#one .sendp{padding:0}'
@@ -66,7 +66,7 @@
     + '.oMl{display:grid;gap:7px;margin-top:8px}.oMc{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:7px;align-items:center;text-align:left;border:1.5px solid #E3DCCB;border-radius:10px;background:#fff;padding:6px 8px}.oMc img{width:40px;height:40px;object-fit:cover;border-radius:7px}.oMc b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oMc a{text-decoration:none}.oMv{font-size:13.5px;font-weight:700;color:#1E4A76;text-align:center;padding:6px}'
     + '#one .lfd{padding:12px 10px}#one .lfd .ok{display:none}#one .lfd h3{margin:0 0 2px;font-size:18px}#one .lfd .sub{margin:0 0 10px;font-size:14px}'
     + '#oE .esNs .whom .lfpk-chop{display:inline-block!important}.oBk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#oR .oBk .oLn{border-color:var(--ok);color:var(--ok)}'
-    + '#oG{position:relative;z-index:3;margin:-4px 0 14px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4;color:#7D1F2A}'
+    + '.oNy{margin:0 0 8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.45;color:#7D1F2A;word-break:keep-all}#oG{position:relative;z-index:3;margin:-4px 0 14px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4;color:#7D1F2A}'
     + '.oT b{display:none}.oSeg{max-width:none}'
     + '.oF{position:relative!important;animation:oPu 1.1s ease-in-out infinite}.oF::after{content:"👆";position:absolute;left:62%;bottom:-24px;font-size:38px;line-height:1;z-index:8;pointer-events:none;animation:oTa 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oPu{0%,100%{box-shadow:0 0 0 0 rgba(227,190,116,0)}50%{box-shadow:0 0 0 9px rgba(240,180,40,.75)}}@keyframes oTa{0%,100%{transform:translateY(10px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}'
     + '#oA .oF{overflow:visible}#oA .oF::after{bottom:4px;left:30%}#oE.oF::after{left:48%;bottom:35%;font-size:40px}'
@@ -99,12 +99,12 @@
   function slide(d) { return function () { oa.scrollBy({ left: d * oa.clientWidth, behavior: 'smooth' }); }; }
   var aw = el('div', 'oSl'), aL = arrow('‹', '앞 그림', slide(-1)), aR = arrow('›', '다음 그림', slide(1));
   var my = el('button', '', '📷 내 사진'); my.type = 'button'; my.onclick = function () { $('fileP').click(); }; gc.appendChild(my); gc.classList.add('one1');
-  aw.appendChild(oa); aw.appendChild(aL); aw.appendChild(aR); b1.appendChild(gc); b1.appendChild(aw); oa.addEventListener('scroll', arrows);
+  aw.appendChild(oa); aw.appendChild(aL); aw.appendChild(aR); b1.appendChild(gc); var np = el('p', 'oNy'); np.hidden = true; b1.appendChild(np); b1.appendChild(aw); oa.addEventListener('scroll', arrows);
   function arrows() { aL.hidden = oa.scrollLeft < 8; aR.hidden = oa.scrollLeft + oa.clientWidth > oa.scrollWidth - 8; }
   function arts(top) {
-    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } });
+    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } }); np.hidden = !(GRP[artG][0] === '새해' && np.textContent);
     if (oa.__g !== artG) { oa.__g = artG; oa.innerHTML = GRP[artG][1].map(function (i) { var a = ART[i]; return '<button type="button" data-i="' + i + '" aria-label="' + esc(a.n) + '">' + (isImg(a) ? '<img alt="" loading="lazy" src="' + a.th + '">' : '<div class="sv" style="background:' + a.bg + '">' + art(a.k, a.a) + '</div>') + '</button>'; }).join(''); if (top) { oa.scrollLeft = 0; }
-      each(oa.children, function (b) { b.onclick = function () { ST.cover = +b.dataset.i; done.art = 1; tick(); autoShape(); all(); }; }); }
+      each(oa.children, function (b) { b.onclick = function () { ST.cover = +b.dataset.i; done.art = 1; tick(); autoShape(); tell(); all(); }; }); }
     each(oa.children, function (b) { b.classList.toggle('sel', String(ST.cover) === b.dataset.i); }); my.classList.toggle('sel', ST.cover === 'photo'); setTimeout(arrows, 60);
   }
   window.drawArts = function () { if (ST.cover === 'photo') { done.art = 1; } all(); };
@@ -207,8 +207,8 @@
   }
   $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { openEnv(); } }; $('oE').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } };
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
-  (function () { if (!gift7()) { return; } var g = $('oG'); g.hidden = false; g.textContent = LFGift.used() ? '선물권은 이미 쓰셨어요' : '🎁 선물권으로 만들어요 · 무료'; })();
-  try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } if (gift7() && LFGift.used()) { $('oG').textContent = '선물권은 이미 쓰셨어요 · 새 카드는 보낼 때 ' + n.toLocaleString('ko-KR') + '원'; } var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = (gift7() && !LFGift.used()) ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
+  function tell() { if (!gift7()) { return; } var g = $('oG'); g.hidden = false; if (nyArt()) { g.textContent = NYN ? '새해 카드 · ' + NYN + '원' : '새해 카드'; return; } g.textContent = LFGift.used() ? '선물권은 이미 쓰셨어요' + (NYN ? ' · 새 카드는 보낼 때 ' + NYN + '원' : '') : '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
+  try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); np.textContent = '새해 카드는 ' + NYN + '원' + (gift7() ? ' · 선물권은 크리스마스 그림만' : '이에요'); arts(); tell(); var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = (gift7() && !LFGift.used()) ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
 
   /* 보내기 — 같은 화면에서 */
   var b7 = body('send'), wt = el('div', 'oWt', '<span></span>'), rt = el('button', 'oN', '다시 하기 ›'), busy7 = false, sigOf = ''; rt.type = 'button'; rt.onclick = function () { sigOf = ''; goSend(); }; wt.appendChild(rt);
