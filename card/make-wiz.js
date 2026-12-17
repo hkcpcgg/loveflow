@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.12 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 받는 분 화면 같은 말 세 번 → 제목 한 번(빈 봉투에 「받는 분」 안 씀 · 칸 예시는 「회원 여러분」) · 말없이 들어가던 기본값 「여러분」을 칸 · 봉투에 처음부터 보임 · 다 됐어요의 빈 줄(사업장 정보 — · 단추 0개 · 목소리 없음) 숨김(넣기는 「더 꾸미기」) · 「아래 빨간 짜잔」 → 「아래 짜잔」(단추가 남색) · [무손] 그 밖 v4.11 전부
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.13 · 261217 · 상품 공사 · [대표 12/15 20:53 · 총괄-1217-03 ⑦] 새해 그림 열셋(pn01~11 · 해돋이 · 복주머니)을 12월 19일까지 안 보임(갈래 · ?art= 모두). [무손] 그 밖 v4.12.
+   (이전) card/make-wiz.js · v4.12 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 받는 분 화면 같은 말 세 번 → 제목 한 번(빈 봉투에 「받는 분」 안 씀 · 칸 예시는 「회원 여러분」) · 말없이 들어가던 기본값 「여러분」을 칸 · 봉투에 처음부터 보임 · 다 됐어요의 빈 줄(사업장 정보 — · 단추 0개 · 목소리 없음) 숨김(넣기는 「더 꾸미기」) · 「아래 빨간 짜잔」 → 「아래 짜잔」(단추가 남색) · [무손] 그 밖 v4.11 전부
    (이전) card/make-wiz.js · v4.11 · 261215 · 상품 공사 · [대표 01:44 「같은 설명 두세 번 · 두엇 장 줄이자」 · 총괄-1215-08 찬성] 서명 뒤 열 화면 → 여섯: 목소리 › 단추 왜 › 채우는 법(이 휴대폰에 기본 정보가 있으면 건너뜀) › 사업장 정보(상호 · 대표자 · 전화 · 주소 + 「예약 · 명함 · 카톡 · 내 링크 더 넣기 ›」 접힌 한 줄) › 사진 두 칸 › 다 됐어요(카드 맨 아래 단추 줄) · 단추 확인 화면 걷음 · [무손] 그 밖 v4.10 전부
    (이전) card/make-wiz.js · v4.10 · 261215 · 상품 공사 · [대표 12/15 01:17 · 01:30 OK] 수정(?edit=)이 0번 ?biz=1 화면(홍보 물음)부터 열던 것 — LFWiz.go 가 안 보일 화면은 건너뜀 · 고른 카드 그림 170 → 300(아래 작은 그림보다 크게) · [무손] 그 밖 v4.9 전부
    (이전) card/make-wiz.js · v4.9 · 261215 · 상품 공사 · [대표 12/15 00:34 「카드 만들다가 웬 명함 · 설명 없이 · 세 화면을 한꺼번에」 · 00:50 시안 OK] 카드 맨 아래 단추를 한 화면에 하나씩 — ⓐ 왜(단추 그림 · 누르면 되는 일 · ATT 말) › ⓑ 채우는 법 셋(lf/biz.js · 건너뛰기면 단추 없이 다 됐어요로) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인(카드 단추 그림 · ✏️ 수정) · ⓔ 에서 켠 예약 · 명함이 bizApply 로 지워지던 것 고침 · [무손] 그 밖 v4.8 전부
@@ -47,14 +48,16 @@
     { t: '✨ 모던', k: ['pm01','pm02','pm03','pm04','pm05','pm06','pm07','pm08','pm09','pm10','pb19','pb20','pb21','pb22','pb23'] },
     { t: '🏯 우리 멋 · 동양풍', k: ['pa01','pa03','pa06','pa09','pa14','pa16','pb14','pb16','pb17'] },
     { t: '🧸 귀여운 · 아이', k: ['pb13','pb15','pb18','pa12','crayon'] },
-    { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','bok','candle'] },
-    { t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise'] }
+    { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','candle'] },
+    /* 대표 12/15 20:53 · 12/17 10:38 새해 카드는 12월 20일에 엶 — 그때까지 갈래와 그림을 안 보임(여는 일은 유료 안내와 함께) */
+    { off: 1, t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','sunrise','bok'] }
   ];
   var OPEN = {}, MORE = {}, STEP = 4;   /* v4.6 넷씩 · 「그림 더 보기」 */   /* v2.2 갈래마다 여섯 장씩 · 「더 보기」로 여섯 장 더 */
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var KIDX = {}; ART.forEach(function (a, i) { KIDX[a.k] = i; });
   GRP.forEach(function (g) { var ny = g.k[0].indexOf('pn') === 0; g.i = g.k.map(function (k) { return KIDX[k]; }).filter(function (i) { return i != null; }); if (!ny) { shuffle(g.i); } });
   var seen = {}; GRP.forEach(function (g) { g.i.forEach(function (i) { seen[i] = 1; }); });
+  GRP = GRP.filter(function (g) { return !g.off; });
   ART.forEach(function (a, i) { if (!seen[i]) { GRP[0].i.push(i); } });   /* 빠진 그림은 첫 갈래로 */
   function grpOf(i) { for (var g = 0; g < GRP.length; g++) { if (GRP[g].i.indexOf(i) >= 0) { return g; } } return -1; }
   function artBtn(i) { var a = ART[i]; return '<button class="art' + (String(ST.cover) === String(i) ? ' on' : '') + '" type="button" data-i="' + i + '"><div class="pic" style="background:' + a.bg + '">' + (isImg(a) ? '<img class="artimg" alt="" loading="lazy" src="' + a.th + '">' : art(a.k, a.a)) + '</div><b>' + a.n + '</b></button>'; }
@@ -430,7 +433,7 @@
   function tabGap() { var t = document.getElementById('lfxTab'), h = 0; if (t) { var r = t.getBoundingClientRect(), cs = getComputedStyle(t); if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0 && r.bottom >= window.innerHeight - 2) { h = Math.round(window.innerHeight - r.top); } } ft.style.bottom = h + 'px'; }
   tabGap(); setTimeout(tabGap, 600); setTimeout(tabGap, 2000); window.addEventListener('resize', tabGap);
   /* v2.3 ?art=그림열쇠 — 카드 입구 견본에서 누른 그림을 골라 둔 채로 시작(대표 12월 3일 12시 18분) */
-  try { var qa = new URLSearchParams(location.search).get('art'); if (qa && KIDX[qa] != null && ST.cover == null) { ST.cover = KIDX[qa]; OPEN = {}; drawArts(); paintCover(); wzMark(); toast('「' + ART[ST.cover].n + '」 그림을 골라 두었어요 ✓'); } } catch (eA) { }
+  try { var qa = new URLSearchParams(location.search).get('art'); if (qa && !/^(pn\d+|sunrise|bok)$/.test(qa) && KIDX[qa] != null && ST.cover == null) { ST.cover = KIDX[qa]; OPEN = {}; drawArts(); paintCover(); wzMark(); toast('「' + ART[ST.cover].n + '」 그림을 골라 두었어요 ✓'); } } catch (eA) { }
   window.LF_WAY = { home: function () { location.href = '/card/make.html'; return true; }, back: function () { if ($('ov').classList.contains('on')) { $('ov').classList.remove('on'); return true; } if (W > firstVis()) { prev(); return true; } return false; }, fwd: function () { next(); return true; } };
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.step')) { setTimeout(wzMark, 60); } }, true);
   document.addEventListener('input', function () { setTimeout(wzMark, 30); }, true);
