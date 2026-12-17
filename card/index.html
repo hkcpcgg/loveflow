@@ -1,7 +1,7 @@
 <!-- ★ 현재 버전 ▶ card/index.html · v3.28 · 261215 · [총괄 · 대표 12/15 15:59 · 18:33] 받는 분 카드 아래 「카드와 함께 선물권이 왔어요」(무료로 내 카드 만들기 · 다른 분께도 보내기) · 12월 25일이 지나면 「나도 보내 보기 ›」로 돌아감. [무손] 그 밖 v3.27 전부 -->
 <!-- (이전) card/index.html · v3.27 · 261213 · [상품 공사 · 총괄-1213-33 ② · 총괄-1213-29 ①] 카드를 못 찾음 · 준비 중 · 기간 지남 화면 맨 아래 「사랑흐름 둘러보기 ›」(홈) → 「나도 보내 보기 ›」(마음 카드 입구 /card/home.html · /m/ 과 같은 꼴 · 받는 화면은 단추 하나) · 영어 「Send one too ›」. [무손] 그 밖 v3.26 전부 -->
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.26 · 261213 · [상품 공사 · 총괄-1212-47 ⑦ · 설계도 v3 K 받는 화면 꼴 「받은 것만 크게 · 다른 메뉴 · 상품 줄 없음 · 맨 아래 단추 하나 「나도 보내 보기 ›」 → 그 서비스 ① 입구」 · 12월 12일 이사회 121차 대표 OK(11월 21일 · 12월 1일 「나도」 뺌 결정보다 나중)] ① 「💌 나도 카드 만들기」(/card/?from=recv → 만들기) → 「나도 보내 보기 ›」(마음 카드 ① 입구 /card/home.html?from=recv) ② 바닥 위 상품 줄(lf/svc-strip.js season) 걷음 · 보내는 분께만 보이는 「내 카드」 상자 · 결제 상자는 그대로. [무손] 그 밖 v3.25 전부 -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.29 · 261217 · [상품 공사 · 대표 12/17 16:36 · 16:41] open=1(여러 명에게 보낸 주소 /card/open/)은 봉투 없이 카드가 바로 · 만든 분 보내기 단추 둘 · (이전) v3.26 · 261213 · [상품 공사 · 총괄-1212-47 ⑦ · 설계도 v3 K 받는 화면 꼴 「받은 것만 크게 · 다른 메뉴 · 상품 줄 없음 · 맨 아래 단추 하나 「나도 보내 보기 ›」 → 그 서비스 ① 입구」 · 12월 12일 이사회 121차 대표 OK(11월 21일 · 12월 1일 「나도」 뺌 결정보다 나중)] ① 「💌 나도 카드 만들기」(/card/?from=recv → 만들기) → 「나도 보내 보기 ›」(마음 카드 ① 입구 /card/home.html?from=recv) ② 바닥 위 상품 줄(lf/svc-strip.js season) 걷음 · 보내는 분께만 보이는 「내 카드」 상자 · 결제 상자는 그대로. [무손] 그 밖 v3.25 전부 -->
 <html lang="ko">
 <head>
 <!-- ★ 현재 버전 ▶ card/index.html · v3.25 · 261212 · [총괄-1212-21 기본 정보 한 벌 ⑤ 「상품은 값을 따로 두지 않고 명함 번호로 열 때 읽기」] 보내는 분 명함(꾸러미 biz)을 열 때 읽으면 전화하기 · 내비게이션 단추도 명함의 전화 · 주소로(명함 한 곳에서 수정 › 이미 보낸 카드도 바뀜) · 못 읽으면 만들 때 값 그대로 · [무손] 그 밖 v3.24 전부 -->
@@ -249,7 +249,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 <script src="pack.js?v=7"></script>
 <script src="icons.js?v=2"></script><script src="env-sign.js?v=1"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3"></script>
-<script src="/lf/gift-share.js?v=5"></script><script src="/lf/done.js?v=7"></script>
+<script src="/lf/send.js?v=1"></script><script src="/lf/gift-share.js?v=6"></script><script src="/lf/done.js?v=7"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -305,7 +305,7 @@ function showState(code){
 /* 보내는 분 기기에 남은 고침열쇠 (만들기 화면이 저장할 때 lfCardKeys 에 넣음) */
 function myKey(c){ try{ var o=JSON.parse(localStorage.getItem('lfCardKeys')||'{}'); return o[c]||''; }catch(e){ return ''; } }
 
-var Q = new URLSearchParams(location.search), CID = (Q.get('c')||'').trim(), PV = Q.get('pv')==='1';
+var Q = new URLSearchParams(location.search), CID = (Q.get('c')||'').trim(), PV = Q.get('pv')==='1', OPEN1 = Q.get('open')==='1';   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
 
 function api(params){
   var u = CARD_API + '?' + Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&');
@@ -364,7 +364,7 @@ function fillCard(d, again){
   var mb=$('mineBox');
   /* v3.19 만드신 분 기기 · 결제 끝난 카드면 「카드가 완성됐어요 · 보내기」 상자(공통 부품 lf/done.js) · 받는 분에게는 안 보임 */
   try { var dn=$('lfDone'); if (d.mine && !d.unpaid && window.LFDone && dn) { var u0=location.origin+'/card/?c='+encodeURIComponent(CID); dn.style.display='block';
-    LFDone.mount('lfDone',{what:'카드',url:u0,msg:(c.to?c.to+', ':'')+'마음 카드가 도착했어요.',kakao:cardKakao,move:'/card/move.html',mine:'/card/mine.html',noView:true,color:'#C8202F'}); } else if (dn) { dn.style.display='none'; } } catch (eD) { }
+    LFDone.mount('lfDone',{what:'카드',url:u0,msg:(c.to?c.to+', ':'')+'마음 카드가 도착했어요.',kakao:cardKakao,move:'/card/move.html',mine:'/card/mine.html',noView:true,color:'#C8202F'}); var wy=dn.querySelector('.ways'); if (wy && window.LFSend) { ['.ways','.how','.u'].forEach(function(q){ var x=dn.querySelector(q); if(x){ x.style.display='none'; } }); var tb=document.createElement('div'); wy.parentNode.insertBefore(tb, wy); LFSend.two(tb, {many:manyGo, one:function(){ cardKakao(); }}); } } else if (dn) { dn.style.display='none'; } } catch (eD) { }
   try { if (d.mine) { $('mineB').style.display='none'; } else if (window.LFGift && LFGift.box('giftBox','recv')) { $('mineB').style.display='none'; } } catch (eG) { }   /* v3.28 */
   if (d.mine) { mb.style.display='block'; mb.textContent = t('mineT')+' · '+(d.unpaid ? t('unpaidMine') : (d.opened ? t('opened')(d.opened) : t('notYet')))+(d.locked ? ' '+t('lockT') : ''); } else { mb.style.display='none'; }
 }
@@ -377,7 +377,8 @@ function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://ww
   try { if (window.Kakao && Kakao.Share) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
     Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:cc.from?cc.from.replace(/\s*드림$/,'')+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]}); return true; } } catch (e2) { }
   cp(); return true; }
-window.LF_SHARE = function(){ if (!CID) { return false; } return cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
+function manyGo(){ var c=(window.__card&&window.__card.card)||{}; LFSend.many(LFSend.hello(c.from, c.greeting), 'https://www.loveflow.ai.kr/card/open/?c='+encodeURIComponent(CID), '카드 보기'); return true; }
+window.LF_SHARE = function(){ if (!CID) { return false; } return OPEN1 ? manyGo() : cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
 
 function artOf(){ var k=(window.__card&&window.__card.card&&window.__card.card.art)||''; for(var i=0;i<ART.length;i++){ if(ART[i].k===k) return ART[i]; } return null; }
 function drawArt(){
@@ -463,7 +464,7 @@ function openEnv(){
 /* v3.21 봉투는 열 때마다 — 카톡 · 문자에서 같은 주소를 다시 누르면 휴대폰이 열어 둔 화면(이미 연 카드)을 그대로 꺼내 보여 주는 일이 있음 → 그때도 봉투부터 · 카드 아래 「봉투 다시 열어 보기」 */
 var reCover = null;
 $('reEnv').addEventListener('click', function(){ window.scrollTo({top:0}); if (reCover) { reCover(); } else { var eb=$('envBox'); if (eb) { $('cardWrap').classList.remove('show'); $('cardWrap').style.display='none'; eb.style.display='block'; var en=$('env'); if(en){ en.classList.remove('gone','open'); } } } });
-window.addEventListener('pageshow', function(e){ if (e.persisted && window.__card) { try { $('reEnv').click(); } catch (x) { } } });
+window.addEventListener('pageshow', function(e){ if (e.persisted && window.__card && !OPEN1) { try { $('reEnv').click(); } catch (x) { } } });
 $('env').addEventListener('click', openEnv);
 $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEnv(); } });
 
@@ -478,6 +479,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
     window.__card = d; window.__state = null;
     fillCard(d, false);
     $('load').style.display='none';
+    if (OPEN1) { $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); }); return; }
     if (window.CardEnv && hasPack(d.card)) {   /* v3.8 공통 봉투(우리 이야기 env.js v3)로 엶 */
       var cc=d.card; $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); });
       reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){}

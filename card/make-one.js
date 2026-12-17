@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
+/* ★ 현재 버전 ▶ card/make-one.js · v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
+   (이전) v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
    (이전) v1.8 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
    (이전) v1.7 · [대표 18:41] 보내는 분은 봉투 오른쪽 아래 · 완성 자리 맨 아래에 「선물권도 함께 보내 보세요」(lf/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임)
    (이전) v1.6 · [대표 18:28] 봉투에 받는 분은 왼쪽 가운데 · 보내는 분 이름과 서명은 아래 가운데(card/env-sign.js) · 7번에서도 봉투가 이어 보이고 「봉투 다시 보기 · 카드 수정하기」로 돌아감
@@ -61,7 +62,7 @@
     + '.oGr{padding:8px 10px;font-size:14.5px;line-height:1.5;border-width:1.5px;border-radius:10px;gap:8px}#one input[type=text],#one input[type=tel]{min-height:42px;padding:7px 11px;border-width:1.5px;border-radius:10px}'
     + '.oSig{display:grid;grid-template-columns:minmax(0,1fr) 98px;gap:12px}.oSg{display:grid;gap:7px;align-content:space-between}.oSg .oLn{width:100%;padding:0 4px!important;font-size:13.5px!important}#one .pad canvas{height:132px}#one .full .meta .frm .hsig{height:auto;max-height:54px;max-width:60%}'
     + '#lfBiz .lfb .lfb-lk .c3[data-a=scan]{padding:4px 10px;margin:0 0 8px!important;min-height:40px;border:1.5px solid #1E4A76;border-radius:10px;gap:8px;justify-content:center}#lfBiz .lfb .lfb-lk .c3>span{width:26px;height:26px;font-size:15px}#lfBiz .lfb .lfb-lk .c3 b{font-size:14.5px}#lfBiz .lfb>label{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;margin:0 0 7px}#lfBiz .lfb>label span{margin:0;font-size:14px}'
-    + '.oSh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}.oSh button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#2E3A46;cursor:pointer;white-space:nowrap}.oSh i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 19px/1 sans-serif;color:#fff}.oSh .kk1{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;background:#FEE500;color:#191919;font-size:16px;font-weight:800}.oSh .kk1 i{width:auto;height:auto;font-size:22px}'
+    + '.oSh{display:block}'
     + '.oMl{display:grid;gap:7px;margin-top:8px}.oMc{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:7px;align-items:center;text-align:left;border:1.5px solid #E3DCCB;border-radius:10px;background:#fff;padding:6px 8px}.oMc img{width:40px;height:40px;object-fit:cover;border-radius:7px}.oMc b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oMc a{text-decoration:none}.oMv{font-size:13.5px;font-weight:700;color:#1E4A76;text-align:center;padding:6px}'
     + '#one .lfd{padding:12px 10px}#one .lfd .ok{display:none}#one .lfd h3{margin:0 0 2px;font-size:18px}#one .lfd .sub{margin:0 0 10px;font-size:14px}'
     + '#oE .esNs .whom .lfpk-chop{display:inline-block!important}.oBk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#oR .oBk .oLn{border-color:var(--ok);color:var(--ok)}'
@@ -228,23 +229,13 @@
     if (on && ok && !sent) { sent = true; say7(''); if (step === 'send') { all(); } else { open('send'); } }
   }
   new MutationObserver(look7).observe(D.body, { subtree: true, attributes: true, attributeFilter: ['class', 'disabled'] });
-  /* 보내기 자리 — 공통 부품(lf/done.js)의 카카오톡 · 링크 복사를 그대로 부르고, 아이콘과 내 카드 보기만 우리 화면에서 그림 */
-  function go7(u) { window.open(u, '_blank', 'noopener'); }
+  /* 보내기 자리 — 단추 둘(lf/send.js) · 한 명 = 봉투 그림이 가는 카카오톡(lf/done.js 의 길 그대로) · 여러 명 = 글과 링크만 */
+  function cnt(w) { try { if (window.gtag) { gtag('event', 'lf_card_send', { way: w }); } } catch (e) { } }
   function share() {
     var d = $('lfDone') && $('lfDone').querySelector('.lfd'); if (!d || d.querySelector('.oSh')) { return; }
-    var U = SENT[0].url, M = SENT[0].to + ', 마음 카드가 도착했어요', MG = M + (window.LFGift && LFGift.on() ? '. 무료 선물권도 함께 드려요' : ''), e = encodeURIComponent, kb = d.querySelector('[data-w=kko]'), cb = d.querySelector('[data-w=copy]'), phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent), w = el('div', 'oSh');
+    var U = SENT[0].url, kb = d.querySelector('[data-w=kko]'), w = el('div', 'oSh'), T = LFSend.hello(($('from').value || ''), cardOut(recipients()[0] || {}).greeting);
     d.querySelector('.ways').style.display = 'none'; d.querySelector('.mine').style.display = 'none';
-    function put(t, m, c, f, k) { var b = el('button', k || '', '<i style="background:' + c + '">' + m + '</i><span>' + t + '</span>'); b.type = 'button'; b.onclick = f; w.appendChild(b); return b; }
-    put('카카오톡 · 단톡방으로 보내기', '💬', 'none', function () { kb.click(); }, 'kk1');
-    if (phone) { put('문자', '✉️', '#E4F2E6', function () { location.href = smsHref(MG + '. ' + U); }); }
-    put('이메일', '📧', '#E8EEF6', function () { location.href = 'mailto:?subject=' + e(M) + '&body=' + e(MG + '. ' + U); });
-    put('페이스북', 'f', '#1877F2', function () { go7('https://www.facebook.com/sharer/sharer.php?u=' + e(U)); });
-    put('인스타그램', 'IG', '#C13584', function () { if (phone && navigator.share) { toast('목록에서 인스타그램을 고르세요'); navigator.share({ title: M, text: MG, url: U })['catch'](function () { }); return; } cb.click(); go7('https://www.instagram.com/'); toast('주소를 복사했어요. 인스타그램에 붙여 넣어 주세요'); });
-    put('밴드', 'B', '#00A83C', function () { go7('https://www.band.us/plugin/share?body=' + e(MG + '\n' + U) + '&route=' + e(U)); });
-    put('블로그 · 카페', 'N', '#03A94D', function () { go7('https://share.naver.com/web/shareView?url=' + e(U) + '&title=' + e(M)); });
-    if (!(phone && navigator.share)) { put('엑스', 'X', '#1D2433', function () { go7('https://twitter.com/intent/tweet?text=' + e(M) + '&url=' + e(U)); }); }
-    else { put('다른 앱', '＋', '#6A7280', function () { navigator.share({ title: M, text: M, url: U })['catch'](function () { }); }); }
-    put('링크 복사', '🔗', '#FBF0D6', function () { cb.click(); });
+    LFSend.two(w, { many: function () { cnt('many'); LFSend.many(T, LF + '/card/open/?c=' + SENT[0].c, '카드 보기'); }, one: function () { cnt('one'); if (window.CardEnv && ST.pack && !DEMO) { CardEnv.kakao(envC(), U, function () { LFSend.copy(T + '\n' + U); }, LF + '/card/og.jpg?v=1'); } else { kb.click(); } } });
     d.appendChild(w); var lb = el('div', 'oMl'); lb.hidden = true; var mb = pill('내 카드 보기', function () { lb.hidden = !lb.hidden; if (!lb.hidden && !lb.firstChild) { cards(lb); } if (!lb.hidden) { setTimeout(function () { mb.scrollIntoView({ block: innerWidth > 760 ? 'nearest' : 'center', behavior: 'smooth' }); }, 250); } }); mb.style.width = '100%'; mb.style.marginTop = '12px'; d.appendChild(mb); d.appendChild(lb);
   }
   /* 내 카드 보기 — 이 휴대폰에서 만든 카드를 새것부터 · 골라 보기 · 수정(card/mine.html 과 같은 자리 lfCardKeys · 같은 서버 길) */
@@ -297,7 +288,7 @@
   function guide() {
     each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); var t = null, b = step !== 'send' && body(step);
     if (step === 'env') { t = opened ? row('send').querySelector('.oH') : $('oE'); }
-    else if (step === 'send') { t = wt.hidden ? ($('lfevGo') || $('sendp').querySelector('.oSh .kk1')) : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
+    else if (step === 'send') { t = wt.hidden ? $('lfevGo') : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
     else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], msg: gl.children[0], sig: nf, biz: [].filter.call($('lfBiz').querySelectorAll('button,input'), function (x) { return x.offsetParent && !x.value; })[0] }[step]; } }
     if (step === 'sig' && named1() && !ST.hw.sig) { t = pad; }
     if (t) { if (t.tagName === 'INPUT') { t = t.parentNode; } t.classList.add('oF'); }

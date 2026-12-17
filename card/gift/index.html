@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.6 · 261217 · 상품 공사 · [대표 12/17 10:38 · 총괄-1217-03] 들어온 곳 나누어 셈 from = friend(1:1) · family(가족방) · room(단체방) · fb · band · kakao · 공개용 주소 /card/gift/open/
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.7 · 261217 · [대표 16:36 · 16:41] 여러 명에게 보낸 주소(open=1)는 봉투 없이 바로 · 보내기 단추 둘 · (이전) v1.6 · 261217 · 상품 공사 · [대표 12/17 10:38 · 총괄-1217-03] 들어온 곳 나누어 셈 from = friend(1:1) · family(가족방) · room(단체방) · fb · band · kakao · 공개용 주소 /card/gift/open/
      (이전) card/gift/index.html · v1.5 · 261215 · 상품 공사 · [대표 20:29 · 20:38 순서 · 한 흐름] 선물권 바로 밑에 「내 카드 만들기」 · 「다른 분께도 보내기」, 설명 아이콘 여섯은 그 아래 · 홈 화면 추가 띠 안 보임 · 단추 색 남색 · 손가락 · [무손] 그 밖 v1.4 전부
      (이전) card/gift/index.html · v1.4 · 261215 · 총괄 · [대표 12/15 15:59 · 18:33] 받은 즉시 다른 분께 보내기(lf/gift-share.js) · 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 · 쓰는 법 한 줄 · 12월 25일이 지나면 안내로 바뀜 · 들어온 길 from 셈 · [무손] 그 밖 v1.3 전부
      (이전) card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 홍보 페이지와 같은 영상) · [무손] 그 밖 v1.2 전부
@@ -167,7 +167,7 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 <div class="sheet-bg" id="shBg"></div><div class="sheet" id="sh" role="dialog" aria-modal="true"><h3 id="shT"></h3><ul id="shL"></ul><div id="shX2"></div><button type="button" class="x" id="shX">닫기</button></div>
 <div class="vbox" id="vb"><video id="vv" controls playsinline></video><button type="button" id="vx">닫기</button></div>
 <div id="lfFoot"></div><script src="/lf-foot.js" defer></script>
-<script src="/lf/gift-share.js?v=5"></script>
+<script src="/lf/send.js?v=1"></script><script src="/lf/gift-share.js?v=6"></script>
 <script>
 /* v1.4 기간 안 = 다른 분께 보내기 · 지나면 안내와 마음 카드 입구 */
 if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.getElementById('gShare').innerHTML='<div class="free">선물권 사용 기간이 끝났어요</div><div class="use">12월 25일까지 쓸 수 있는 선물권이었어요.</div><a class="cta" href="/card/home.html">마음 카드 만들기</a>'; try{ localStorage.removeItem('lf_event'); }catch(e){} } }
@@ -178,6 +178,7 @@ if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.ge
     try{ if(window.gtag){ gtag('event','lf_gift',{step:'open'}); } }catch(e){}
     setTimeout(function(){ env.style.display='none'; vp.classList.add('on'); window.scrollTo(0,0); }, 750);
   }
+  if(/[?&]open=1\b/.test(location.search)){ done=true; env.style.display='none'; vp.classList.add('on'); }   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
   env.onclick=open;
   env.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
 })();
