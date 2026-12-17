@@ -1,5 +1,5 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
+ * ★ 현재 버전 ▶ lf/gift-share.js · v5 · 261217 · 들어온 곳(LFG_SRC)을 보내기 · 만들기 셈에 함께 실음 · (이전) v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
  * (이전) lf/gift-share.js · v3 · 2026-12-15 · 상품 공사 · [대표 20:29 「순서가 바뀌었다 · 보내기를 눌렀다가 다시 들어가게 하지 말 것」] 완성 자리(done)는 따로 보내는 단추를 없애고 「선물권이 카드에 담겼어요」 안내만(받는 카드에 선물권 칸이 저절로 나오므로 한 번만 보내면 됨)
  * (이전) lf/gift-share.js · v2 · 2026-12-15 · 상품 공사 · [대표 18:39 · 18:41 「패턴이 이어지면 좋겠어요」 · 총괄-1215-62] 색과 단추를 마음 카드 한 화면과 하나로 — 남색 = 누르는 단추 · 노랑 = 카카오톡 · 골드 = 테두리 · 밑줄 글자 대신 같은 아이콘 줄(문자 · 다른 앱 · 링크 복사) · 글 · 주소 · 날짜 · 세기는 v1 그대로
  * (이전) lf/gift-share.js · v1 · 2026-12-15 · 총괄 · 대표 12/15 15:59 · 18:33 · 총괄-1215-53
@@ -14,7 +14,7 @@
   function on() { return Date.now() < END; }
   function url(w) { return LF + '/card/gift/?from=' + w; }
   function text(w) { return T1 + '\n' + T2 + '\n' + url(w); }
-  function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k }); } } catch (e) { } }
+  function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
   function say(m) { var d = document.getElementById('lfgT'); if (!d) { d = document.createElement('div'); d.id = 'lfgT'; document.body.appendChild(d); } d.textContent = m; d.className = 'on'; clearTimeout(d._t); d._t = setTimeout(function () { d.className = ''; }, 2400); }
   function copy(w) {
     var t = text(w), ok = function () { say('복사했어요 · 대화방에 붙여 넣으세요'); };
@@ -67,7 +67,7 @@
         : '<h4>모바일 마음카드 선물권을<br>받으신 분은 무료입니다</h4><p>그림 고르고 › 인사말 쓰고 › 보내면 끝<br>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
       + '<button type="button" class="b kk">💬&nbsp; 선물권 다른 분께도 보내기</button>'
       + '<div class="o">' + (MOB ? '<a class="sm" href="' + (/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(text(w)) + '"><i style="background:#E4F2E6">✉️</i>문자</a>' : '') + (MOB && navigator.share ? '<button type="button" class="ap"><i style="background:#6A7280">＋</i>다른 앱</button>' : '') + '<button type="button" class="cp"><i style="background:#FBF0D6">🔗</i>링크 복사</button></div></div>';
-    el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, transport_type: 'beacon' }); } } catch (e) { } });
+    el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     var ap = el.querySelector('.ap'); if (ap) { ap.onclick = function () { ev(w, 'app'); navigator.share({ title: T1, text: T1 + '\n' + T2, url: url(w) })['catch'](function () { }); }; }
     el.querySelector('.kk').onclick = function () { ev(w, 'kakao'); kakao(w); };
     el.querySelector('.cp').onclick = function () { ev(w, 'copy'); copy(w); };

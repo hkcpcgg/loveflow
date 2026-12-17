@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.5 · 261215 · 상품 공사 · [대표 20:29 · 20:38 순서 · 한 흐름] 선물권 바로 밑에 「내 카드 만들기」 · 「다른 분께도 보내기」, 설명 아이콘 여섯은 그 아래 · 홈 화면 추가 띠 안 보임 · 단추 색 남색 · 손가락 · [무손] 그 밖 v1.4 전부
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.6 · 261217 · 상품 공사 · [대표 12/17 10:38 · 총괄-1217-03] 들어온 곳 나누어 셈 from = friend(1:1) · family(가족방) · room(단체방) · fb · band · kakao · 공개용 주소 /card/gift/open/
+     (이전) card/gift/index.html · v1.5 · 261215 · 상품 공사 · [대표 20:29 · 20:38 순서 · 한 흐름] 선물권 바로 밑에 「내 카드 만들기」 · 「다른 분께도 보내기」, 설명 아이콘 여섯은 그 아래 · 홈 화면 추가 띠 안 보임 · 단추 색 남색 · 손가락 · [무손] 그 밖 v1.4 전부
      (이전) card/gift/index.html · v1.4 · 261215 · 총괄 · [대표 12/15 15:59 · 18:33] 받은 즉시 다른 분께 보내기(lf/gift-share.js) · 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 · 쓰는 법 한 줄 · 12월 25일이 지나면 안내로 바뀜 · 들어온 길 from 셈 · [무손] 그 밖 v1.3 전부
      (이전) card/gift/index.html · v1.3 · 261210 · [대표 21:13 「단추처럼 생겼는데 누르면 설명이 없다 · 눌렀을 때 설명 · 예시가 나와야 안다」] 아이콘 여섯을 진짜 단추로(밑에 「자세히 ›」) · 누르면 아래에서 설명 창(두세 줄) · 그림 · 서명 · 봉투 · 사업자 칸은 「실제 보낸 카드 보기 · 복요리 맛집 다복」 영상(나눔 홍보 페이지와 같은 영상) · [무손] 그 밖 v1.2 전부
      (이전) card/gift/index.html · v1.2 · 261210 · [대표 19:47 「C로 갑니다 · 오케이」] 선물권 테두리 = 금 3px(#c9a24f) + 바깥 와인 가는 줄(#7d1f2a) · 안쪽 가는 줄 와인 옅게 · [무손] 그 밖 v1.1 전부
@@ -32,7 +33,7 @@
   try{ localStorage.setItem('lf_way','선물권|'+now); }catch(e){}
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){ window.dataLayer.push(arguments); };
   gtag('js',new Date()); gtag('config','G-DWCSSE71NS',{page_location:location.origin+location.pathname,send_page_view:false});
-  var fr=(location.search.match(/[?&]from=(gift|done|recv|send)\b/)||[])[1]||'gift'; gtag('event','lf_go',{item:'gift',from:fr});
+  var fr=(location.search.match(/[?&]from=(gift|done|recv|send|friend|family|room|fb|band|kakao)\b/)||[])[1]||'gift'; window.LFG_SRC=fr; gtag('event','lf_go',{item:'gift',from:fr});
   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-DWCSSE71NS'; document.head.appendChild(s);
 })();
 </script><style>
@@ -166,7 +167,7 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 <div class="sheet-bg" id="shBg"></div><div class="sheet" id="sh" role="dialog" aria-modal="true"><h3 id="shT"></h3><ul id="shL"></ul><div id="shX2"></div><button type="button" class="x" id="shX">닫기</button></div>
 <div class="vbox" id="vb"><video id="vv" controls playsinline></video><button type="button" id="vx">닫기</button></div>
 <div id="lfFoot"></div><script src="/lf-foot.js" defer></script>
-<script src="/lf/gift-share.js?v=4"></script>
+<script src="/lf/gift-share.js?v=5"></script>
 <script>
 /* v1.4 기간 안 = 다른 분께 보내기 · 지나면 안내와 마음 카드 입구 */
 if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.getElementById('gShare').innerHTML='<div class="free">선물권 사용 기간이 끝났어요</div><div class="use">12월 25일까지 쓸 수 있는 선물권이었어요.</div><a class="cta" href="/card/home.html">마음 카드 만들기</a>'; try{ localStorage.removeItem('lf_event'); }catch(e){} } }
