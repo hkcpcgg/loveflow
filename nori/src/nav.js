@@ -96,7 +96,15 @@ window.noriNav=function(o){
   var HOME='https://www.loveflow.ai.kr/nori/';
   /* 남기기 방 (v3.12 · 서버 v9): 바깥 화면 NORI_ROOM(서버 info.room)을 그때그때 읽음 · 초대 링크를 여기 적지 않음 · 비면 「이야기방에 올리기」 단추를 감춤 */
   function STORY(){ try{ if(window.parent&&window.parent!==window&&('NORI_ROOM' in window.parent)) return window.parent.NORI_ROOM||''; }catch(e){} return window.NORI_ROOM||''; }
-  var RULE={om:'가로·세로·대각선 어느 쪽이든 내 돌 다섯 개를 먼저 한 줄로 이으면 이겨요. 한 수 무르기는 세 번까지 돼요.',
+  var RULE={plane:'비행기를 접고, 뒤로 당겼다 놓아 날려요. 세 번씩 날려 가장 멀리 간 쪽이 이겨요.',
+    skip:'납작한 돌을 골라 뒤로 당겼다 놓아요. 물 위에서 많이 튄 쪽이 이겨요.',
+    jachi:'한 번 눌러 알을 튀기고, 초록 고리일 때 다시 눌러 쳐요. 멀리 보낸 쪽이 이겨요.',
+    top:'끈을 당겨 팽이를 돌리고, 고리가 초록일 때 눌러 쳐 줘요. 오래 버틴 쪽이 이겨요.',
+    biseok:'뒤로 당겼다 놓아 비석을 맞혀 쓰러뜨려요. 먼저 5단까지 깨거나 더 많이 깬 쪽이 이겨요.',
+    disc:'뒤로 당겼다 놓아 원반을 과녁 가운데로 던져요. 점수가 높은 쪽이 이겨요.',
+    ttang:'돌을 세 번 튕겨 한 바퀴 돌아 집으로 오면 그만큼 내 땅이 돼요. 땅이 넓은 쪽이 이겨요.',
+    jjim:'공이 동그라미 한가운데 올 때 눌러 주먹으로 쳐요. 홈까지 많이 들어온 쪽이 이겨요.',
+    om:'가로·세로·대각선 어느 쪽이든 내 돌 다섯 개를 먼저 한 줄로 이으면 이겨요. 한 수 무르기는 세 번까지 돼요.',
     ak:'내 알을 손가락으로 끌었다 놓아 튕겨요. 상대 알을 판 밖으로 쳐내고, 상대 알을 먼저 다 떨어뜨리면 이겨요.',
     rd:'서로 딱지를 한 장씩 내요. 정한 기준(글자 많기 · 숫자 높기)으로 센 쪽이 딱지를 가져가고, 다섯 판 뒤 많이 딴 사람이 이겨요.'};
   var framed=false; try{ framed=window.parent!==window; }catch(e){ framed=true; }

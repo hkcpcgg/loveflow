@@ -41,3 +41,6 @@ python3 test/guideshot.py && python3 mkguide.py        # 흉내 서버 :8766 · 
 - 시험: `test/flow.py 놀이 벌칙 [크기] [cpu|two]`(한 판 끝까지 · 사진) · `test/shot.py` · `test/penshot.py 놀이 벌칙`(벌칙 → 카드) · `test/reopen.py`(취소 → 다시 열기 · 다시 → 시작 전 창) · `test/play_all.py 375x667 60`(13종 끝까지 · 골프 · 알까기는 막 누르기로는 60번 안에 안 끝남) · `test/newtest.py jg|gg|mg 375x667 벌칙 실수율`(새 놀이 셋) · `test/yntest.py 375x667 벌칙 cpu|two 실수율`(윷놀이) · `test/bntest.py 375x667 벌칙 cpu|two`(번데기 돌림판) · `test/sabtest.py` · `test/sugtest.py` · `test/fitchk.py`(한 화면) · `test/cardchk.py`(결과 카드) · `test/protochk5.py`(시안) — 로컬 서버 `python3 -m http.server 8765` (loveflow 폴더에서)
 
 다음 할 일은 프로젝트 문서 그때그놀이 최신 번호(052 이후)를 보세요.
+
+## 골목 놀이 결과 카드 부품 (v3.45 · 261217)
+`nori/play/card.js` 는 손으로 고치지 않고 이어 붙여 지음: `cat nori/src/emit.js nori/src/nav.js nori/src/playcard.js > nori/play/card.js` (머리 주석 한 줄). nav.js 나 playcard.js 를 고치면 다시 짓고, build017.py 의 `card.js?v=` 숫자를 올림.

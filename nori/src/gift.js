@@ -526,7 +526,7 @@ window.GIFT=(function(){
   function marquee(){ var m=document.querySelector('.mq-in'); if(!m) return;
     if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
     m.innerHTML='<span class="tag">푸짐한 선물</span><span><b>이기면</b>'+esc(SET.prizes.p1)+'</span><span><b>참가 선물</b>'+esc(SET.prizes.p0)+'</span>'+(SET.prizes.sp?'<span><b>오늘의 특별 선물</b>'+esc(SET.prizes.sp)+'</span>':'')+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
-  function shopText(){ var s=shop(); document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
+  function shopText(){ var s=shop(); if(!C&&/다복$/.test(s)) s='다복'; document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
   function toast(t){ var el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ el.classList.remove('on'); },2400); }
 
   /* ── 연결 ── */
