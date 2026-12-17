@@ -209,7 +209,8 @@ window.noriNav=function(o){
       +(STORY()?'<p class="tip">이야기방에는 저장된 결과 사진을 골라 올려 주세요.</p>':'');
     var ph=cd.querySelector('.ph'), im=ph.querySelector('img');
     im.onload=function(){ photo=im; ph.classList.add('has'); };
-    [].forEach.call(ph.querySelectorAll('input[type=file]'),function(inp){ inp.addEventListener('change',function(){ var f=inp.files&&inp.files[0]; if(!f) return; im.src=URL.createObjectURL(f); }); });
+    [].forEach.call(ph.querySelectorAll('input[type=file]'),function(inp){ inp.addEventListener('change',function(){ var f=inp.files&&inp.files[0]; if(!f) return; im.src=URL.createObjectURL(f); window.__noriCardPhoto=im.src; }); });   /* v3.43 포도송이 공유에 이 사진을 그대로 씀 */
+    window.__noriCardPhoto=window.__noriPhoto||'';
     if(window.__noriPhoto){ im.src=window.__noriPhoto; }
     MEMO_AT=-1; var mi=cd.querySelector('.memo'); if(mi){ mi.addEventListener('input',function(){ }); mi.addEventListener('change',memoKeep); }
     cd.classList.add('on'); document.body.classList.add('ncard-on'); cd.scrollTop=0; setNew(true);
