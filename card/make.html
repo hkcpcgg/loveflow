@@ -434,7 +434,7 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
 <script src="art.js?v=6"></script>
 <script src="/lf/fx.js?v=5"></script>
-<script src="pack.js?v=6"></script>
+<script src="pack.js?v=7"></script>
 <script src="icons.js?v=2"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=2"></script>
@@ -520,7 +520,8 @@ paintCover();document.addEventListener('DOMContentLoaded',function(){if(!window.
 /* v4.5 꾸러미는 공통 봉투 부품(CardEnv · 우리 이야기 env.js v3)으로 고름 · 고르면 바로 정해짐 · 「다시 섞기」 */
 function packRand(){var r=window.LFPack?LFPack.random():{};return {env:r.env,stamp:r.stamp,chop:['post','name','bok','maeum','lf'][Math.floor(Math.random()*5)],seal:['lfh','lfw','wax','heart','star'][Math.floor(Math.random()*5)],sound:'ding2'}}
 function packOut(){var fr=(($('from')&&$('from').value)||'').trim(),p=ST.pack;if(!p||fr||(p.chop!=='name'&&p.chop!=='nameh'))return p;var q={};for(var k in p)q[k]=p[k];q.chop='post';return q}   /* v6.4 크로스 점검 짜잔 봉투: 이름 없이 서명만 쓴 카드에 이름 직인이면 「홍길동」이 찍혀 우체국 직인으로 */
-function envC(){var fr=(($('from')&&$('from').value)||'').trim();document.body.classList.toggle('lf-noname',!fr);return {what:'카드',name:fr,paid:true,pk:packOut()}}   /* v6.4 크로스 점검(총괄-1215-11): 「보내는 분」 칸 이름을 봉투에 찍지 않음 · 이름이 없으면 짜잔 봉투의 「○○ 님이 보낸 카드」 · 「○○ 드림」 줄을 감춤 */   /* v5.0 이름을 적기 전에는 「홍길동」 대신 「보내는 분」(대표 14시 3분 「여기도 홍길동으로 나오잖아」) · 보내는 분은 이제 꼭 적음 */
+function envC(){var fr=(($('from')&&$('from').value)||'').trim();document.body.classList.toggle('lf-noname',!fr);return {what:'카드',name:fr,nn:!fr,rcv:envTo0(),sig:(ST.hw&&ST.hw.sig)||'',paid:true,pk:packOut()}}
+function envTo0(){if(ST.rmode==='group'){return $('allName')&&$('allName').value.trim()?RCP().to:''}var L=named(),r=L[0];return r?addr(r)+(L.length>1?' 외 '+(L.length-1)+'분':''):''}   /* 봉투 왼쪽 가운데 · 받는 분(대표 12/15 18:28) */   /* v6.4 크로스 점검(총괄-1215-11): 「보내는 분」 칸 이름을 봉투에 찍지 않음 · 이름이 없으면 짜잔 봉투의 「○○ 님이 보낸 카드」 · 「○○ 드림」 줄을 감춤 */   /* v5.0 이름을 적기 전에는 「홍길동」 대신 「보내는 분」(대표 14시 3분 「여기도 홍길동으로 나오잖아」) · 보내는 분은 이제 꼭 적음 */
 function packDraw(){var b=$('packBox');if(!b)return;b.innerHTML='';if(!window.CardEnv){if(window.LFPack)LFPack.picker(b,ST.pack,function(p){ST.pack=p});return}
  b.insertAdjacentHTML('beforeend','<button type="button" class="mixb" id="mixBtn">다시 섞기</button><div id="packIn"></div>');
  $('mixBtn').onclick=function(){var biz=ST.pack&&ST.pack.biz;ST.pack=packRand();if(biz)ST.pack.biz=biz;tick();packDraw()};
@@ -606,7 +607,7 @@ function wmCheck(){$('wmGo').classList.toggle('dim',!wmOk());if(cur===2)envName(
 $('wmGo').onclick=function(){if(wmOk()){go(3);return}var who=ST.rmode==='list'?LIST.some(function(r){return r.name}):!!$('allName').value.trim();
  if(!who){toast(ST.rmode==='list'?'받는 분 이름을 적어 주세요':'부르는 말을 적어 주세요');var t=ST.rmode==='list'?$('tbody').querySelector('input[data-c="name"]'):$('allName');if(t){t.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){t.focus()},350)}return}};
 function envName(r){var n;if(ST.rmode==='group'){var g=$('allName').value.trim();n=g?RCP().to:''}else{var L=named();r=L[0];n=r?addr(r)+(L.length>1?' 외 '+(L.length-1)+'분':''):'받는 분'}$('mnm').textContent=n;
- var w=$('menv2').querySelector('.whom');if(w){var t=w.querySelector('.to3');if(!t){t=document.createElement('span');t.className='to3';w.insertBefore(t,w.firstChild)}t.textContent=n}}   /* v4.9 부르는 말이 공통 봉투 앞 글에 바로 */
+ var w=$('menv2').querySelector('.env');if(w&&window.CardEnv&&CardEnv.front)CardEnv.front(w,{rcv:n})}   /* v4.9 부르는 말이 공통 봉투 앞 글에 바로 */
 /* v4.9 2단계 봉투 — 1단계에서 고른 공통 봉투(CardEnv)를 부르기만 함 · 고르기 칸 · 단추는 감춤 */
 function env2(){var b=$('menv2');if(!window.CardEnv||!ST.pack){b.style.display='none';$('menv').style.display='';return}b.style.display='';try{CardEnv.picker(b,envC(),function(){})}catch(x){}var t=0;(function w8(){if(b.querySelector('.whom')||++t>40){envName();return}setTimeout(w8,75)})()}
 function envPaint(){env2();var a=coverArt(),c=$('mcd');if(ST.cover==='photo'&&MX.photo){c.style.background='#fff';c.innerHTML='<img alt="" src="'+MX.photo+'">'}else if(a){c.style.background=a.bg;c.innerHTML=coverInner()}
@@ -938,7 +939,7 @@ dots();
 <script src="/lf/photo-pick.js?v=1"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=8"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o==='1'&&!q.get('edit')&&!q.get('biz');document.write('<script src="'+(window.LF_ONE?'make-one.js?v=3':'make-wiz.js?v=32')+'"><\/script>')})();</script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o==='1'&&!q.get('edit')&&!q.get('biz');document.write('<script src="'+(window.LF_ONE?'make-one.js?v=3':'make-wiz.js?v=33')+'"><\/script>')})();</script>
 <script src="make-edit.js?v=5"></script>
 <script src="/lf/event.js?v=5"></script>
 <script>

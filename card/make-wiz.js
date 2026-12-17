@@ -233,7 +233,7 @@
     + '.wzpoint{outline:3px solid #E3A008;outline-offset:3px;border-radius:12px;animation:wzBlink .5s 3}@keyframes wzBlink{50%{outline-color:transparent}}'
     + '.wzfg{position:absolute;z-index:40;font-size:34px;pointer-events:none;animation:wzTap 1s ease-in-out 3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}@keyframes wzTap{50%{transform:translateY(-10px)}}'
     + '#cover{max-width:300px;margin:0 auto}'
-    + '#menv2 .whom b,#menv2 .lfpk-chop{display:none!important}'
+    + '#menv2 .lfpk-chop{display:none!important}'
     + '#gre:not(.wzopen){display:none!important}#gre.wzopen{display:block}'
     + '.wzown{display:block;margin:10px 0 0;border:0;background:none;color:#1E4A76;font:700 14px "Noto Sans KR";cursor:pointer;padding:6px 0}.wzgre .wzgm{border-style:dashed}'
     + '.wzgre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.wzgre button{padding:9px 14px;border-radius:999px;border:1.5px solid #cfc6b5;background:#fff;font:700 14px "Noto Sans KR";color:#1E2B4A;cursor:pointer}.wzgre button.on{background:#1E4A76;border-color:#1E4A76;color:#fff}'

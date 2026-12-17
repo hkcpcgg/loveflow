@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/pack.js · v1.6 · 261203 · [대표 18시 41분 「도형을 원형과 사각 두 개로」] 직접 써넣기 도장 모양 둘 — 네모('t-') · 동그라미('o-') · [무손] 그 밖 v1.5 전부
+/* ★ 현재 버전 ▶ card/pack.js · v1.7 · 261217 · 봉투 겉면 원칙(받는 분 왼쪽 가운데 · 보내는 분 오른쪽 아래) 자리에 무늬가 겹치지 않게 · 바코드 · 색동 · 호랑가시 · 아래 별
+   (이전) card/pack.js · v1.6 · 261203 · [대표 18시 41분 「도형을 원형과 사각 두 개로」] 직접 써넣기 도장 모양 둘 — 네모('t-') · 동그라미('o-') · [무손] 그 밖 v1.5 전부
    (이전) ★ 현재 버전 ▶ card/pack.js · v1.5 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인에 직접 써넣은 글자(1~4자 · 't-'+16진 · 서버 꾸러미 칸 그대로) · LFPack.txtCode · txtOf · fix 가 지킴 · [무손] 그 밖 v1.4 전부
    (이전) ★ 현재 버전 ▶ card/pack.js · v1.4 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 「창문」 봉투의 주소 창 네모를 아예 그리지 않음 · 직인 고르기 · 무작위에서 祝(축) 뺌(예전 카드에 찍힌 祝 은 그대로 그려짐). 앞서 같은 판에서(대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 「창문」 봉투의 주소 창이 왼쪽 아래에 치우쳐 있던 것을 가운데로 · 봉투 앞 받는 분 이름 자리에 맞춤 · 창 안 가짜 줄 셋 뺌(봉투 25가지 전수검사 · 나머지는 좌우가 맞거나 일부러 그린 꼴). [무손] 그 밖 v1.3 전부.
    (이전 v1.3) card/pack.js · v1.3 · 261201 · [대표 18시 59분 OK · 인계 v3.4 9번] 봉투 이름이 같은 열(한지 · 한지 · 한지 등)에 색을 붙여 나눔(예 한지 · 미색 · 한지 · 연분홍 · 한지 · 연초록 · 봉투 색을 보고 정함) · 봉투 열쇠(k) · 색 · 그림은 그대로. [무손] 그 밖 v1.2 전부.
@@ -50,13 +51,13 @@
       for (var h = 0; h < 26; h++) { o += '<circle cx="' + ((h * 97) % 400) + '" cy="' + ((h * 61) % 300) + '" r="' + (1 + h % 3) + '" fill="' + m + '" opacity=".35"/>'; }
     } else if (e.t === 'navy') {
       o += '<rect x="12" y="12" width="376" height="276" fill="none" stroke="' + m + '" stroke-width="3"/><rect x="20" y="20" width="360" height="260" fill="none" stroke="' + m + '" stroke-width="1"/>';
-      [[60, 60], [340, 60], [60, 240], [340, 240], [200, 40]].forEach(function (p) { o += '<path d="M' + p[0] + ' ' + (p[1] - 7) + 'l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="' + m + '"/>'; });
+      [[60, 60], [340, 60], [200, 40]].forEach(function (p) { o += '<path d="M' + p[0] + ' ' + (p[1] - 7) + 'l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="' + m + '"/>'; });
     } else if (e.t === 'pass') {
       o += '<rect x="0" y="0" width="400" height="46" fill="' + m + '"/><rect x="300" y="46" width="100" height="254" fill="' + m + '" opacity=".1"/>';
       o += '<path d="M300 52V296" stroke="' + m + '" stroke-width="2" stroke-dasharray="6 6"/>';
       o += '<text x="20" y="31" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif" letter-spacing="3">사랑흐름 · 마음 탑승권</text>';
       o += '<path d="M352 18l14 6-14 6-2-4 6-2-6-2z" fill="#fff"/>';
-      o += '<g fill="' + m + '" opacity=".5"><rect x="316" y="230" width="3" height="40"/><rect x="322" y="230" width="1.5" height="40"/><rect x="327" y="230" width="4" height="40"/><rect x="335" y="230" width="2" height="40"/><rect x="341" y="230" width="3" height="40"/><rect x="348" y="230" width="1.5" height="40"/><rect x="353" y="230" width="4" height="40"/><rect x="361" y="230" width="2" height="40"/><rect x="367" y="230" width="3" height="40"/><rect x="374" y="230" width="1.5" height="40"/></g>';
+      /* 바코드는 걷음 — 보내는 분 이름과 서명이 오른쪽 아래에 앉음(대표 12/15 18:41) */
     } else if (e.t === 'window') {
       /* v1.4 대표 10:23 「글씨 박스 다 없애」 — 주소 창 네모를 그리지 않음(글씨가 어디 앉아도 어긋나 보이지 않게) · 바탕색만 */
     } else if (e.t === 'check') {
@@ -72,11 +73,11 @@
       o += '<path d="M0 150H400M200 0V300" stroke="#F3E7CF" stroke-width="5" opacity=".85"/><path d="M188 138q12 -24 24 0q-12 10 -24 0zM188 162q12 24 24 0" fill="none" stroke="#F3E7CF" stroke-width="4"/>';
     } else if (e.t === 'saek') {
       var band = ['#C8202F', '#F08A24', '#F5C842', '#2F7D4F', '#2F6FB5', '#8E3B8E'];
-      band.forEach(function (col, i) { o += '<rect x="0" y="' + (i * 7) + '" width="400" height="7" fill="' + col + '"/><rect x="0" y="' + (258 + i * 7) + '" width="400" height="7" fill="' + col + '"/>'; });
+      band.forEach(function (col, i) { o += '<rect x="0" y="' + (i * 7) + '" width="400" height="7" fill="' + col + '"/><rect x="0" y="' + (282 + i * 3) + '" width="400" height="3" fill="' + col + '"/>'; });
     } else if (e.t === 'holly') {
       function leaf(x, y, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><path d="M0 0c10-8 26-8 36 0-6 3-6 7 0 10-10 8-26 8-36 0 6-3 6-7 0-10z" fill="' + m + '"/></g>'; }
       o += leaf(10, 20, 20) + leaf(30, 10, 60) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="40" cy="38" r="5"/><circle cx="50" cy="44" r="5"/><circle cx="44" cy="52" r="5"/></g>';
-      o += leaf(350, 260, -150) + leaf(360, 250, 160) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="352" cy="262" r="5"/><circle cx="362" cy="268" r="5"/><circle cx="356" cy="276" r="5"/></g>';
+      o += leaf(14, 282, -20) + leaf(30, 286, -62) + '<g fill="' + (b === '#B3242C' ? '#FBF6EE' : '#C8202F') + '"><circle cx="44" cy="262" r="5"/><circle cx="54" cy="256" r="5"/><circle cx="48" cy="248" r="5"/></g>';
     } else if (e.t === 'night') {
       for (var n = 0; n < 34; n++) { o += '<circle cx="' + ((n * 113) % 400) + '" cy="' + ((n * 71) % 200) + '" r="' + (n % 5 === 0 ? 2 : 1) + '" fill="' + m + '" opacity="' + (n % 3 === 0 ? 1 : .6) + '"/>'; }
       o += '<path d="M0 300V284q100-16 200 0t200-4V300z" fill="#fff" opacity=".85"/>';
