@@ -14,10 +14,10 @@
   function on() { return Date.now() < END; }
   function url(w) { return LF + '/card/gift/?from=' + w; }
   function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
-  /* 여러 명에게 — 6마케 36번 재전달 글에서 가져옴 · 여는 분마다 다른 글이 먼저 나옴(6마케가 두 줄로 줄인 글을 주면 여기만 바꿈) */
-  var MADE = ['그림 고르는 재미가 있어요. 저는 고르는 데 제일 오래 걸렸어요.'];
-  var NEW = ['아이랑 같이 할머니 할아버지께 카드 써 보세요. 그림 고르고 이름 적으면 된대요.', '뭐라고 써야 할지 막막할 때 좋겠어요. 인사말이 여러 개 있어서 고르면 된대요.', '단골손님께 감사 인사 드릴 때 쓰시면 좋을 것 같아 보내요. 가게 전화 단추도 넣을 수 있대요.'];
-  function line(made) { var a = made ? MADE : NEW; return a[Math.floor(Math.random() * a.length)] + '\n크리스마스 카드 만들기 · 12월 25일까지 무료'; }
+  /* 여러 명에게 — 6마케 37번 ㄴ 두 줄 글에서 높임말이고 누구에게나 맞는 다섯 · 누를 때마다 바뀜 */
+  var MADE = ['카드 그림 고르는 재미가 있어요.\n저는 한참 골랐어요. 25일까지 무료예요.', '못 나오신 분들 안부에 좋겠어요.\n제가 써 본 카드예요. 25일까지 무료예요.'];
+  var NEW = ['아이랑 할머니께 카드 써 보세요.\n같이 그림 골라요. 25일까지 무료래요.', '카드에 뭐라고 쓸지 막막하지요?\n인사말도 골라 써요. 25일까지 무료래요.', '단골손님께 감사 카드 어떠세요?\n전화 단추도 있대요. 25일까지 무료래요.'];
+  function line(made) { var a = made ? MADE : NEW; return a[Math.floor(Math.random() * a.length)]; }
   function css() {
     if (document.getElementById('lfgC')) { return; }
     var s = document.createElement('style'); s.id = 'lfgC';
