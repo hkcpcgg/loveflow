@@ -72,7 +72,7 @@
   }).catch(function(){$('wait').innerHTML='<p class="lead">카드를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</p>'});
 
   function kk(u){var img='https://www.loveflow.ai.kr/card/og.jpg?v=1';function cp(){try{navigator.clipboard.writeText(u).then(function(){toast('링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요')})}catch(e){toast(u)}}
-    try{if(window.CardEnv&&CardEnv.kakao&&CARD.pack){CardEnv.kakao({what:'카드',name:(CARD.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:CARD.pack},u,cp,img);return}}catch(e){}
+    try{if(window.CardEnv&&CardEnv.kakao&&CARD.pack){CardEnv.kakao({what:'카드',rcv:CARD.to||'',nn:!CARD.from,sig:($('nowImg')&&$('nowImg').getAttribute('src'))||'',name:(CARD.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:CARD.pack},u,cp,img);return}}catch(e){}
     try{if(window.Kakao&&Kakao.Share){if(!Kakao.isInitialized())Kakao.init('0c7493c2a8668712a43ccb9cf17387c8');Kakao.Share.sendDefault({objectType:'feed',content:{title:(CARD.to?CARD.to+', ':'')+'마음 카드가 도착했어요',description:'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]});return}}catch(e2){}
     cp()}
   var cv=$('cv'),cx=cv.getContext('2d'),drawn=false,down=false,last=null;

@@ -27,7 +27,7 @@
   function dd(v){v=String(v||'');if(/^\d{4}-\d\d-\d\dT/.test(v)){var t=new Date(new Date(v).getTime()+9*36e5);return t.getUTCFullYear()+'년 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일'}return v}   /* v1.1 옛 카드 날짜(시트 날짜 값) 읽기 좋게 */
   function th(k){try{for(var i=0;i<ART.length;i++){if(ART[i].k===k)return ART[i].th||ART[i].img||''}}catch(e){}return ''}
   function kk(cc,url,msg){return function(){var ogi=LF+'/card/og.jpg?v=1';function cp(){try{navigator.clipboard.writeText(msg)}catch(e){}}
-    try{if(window.CardEnv&&CardEnv.kakao&&cc.pack){CardEnv.kakao({what:'카드',name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:cc.pack},url,cp,ogi);return}}catch(e){}
+    try{if(window.CardEnv&&CardEnv.kakao&&cc.pack){CardEnv.kakao({what:'카드',rcv:cc.to||'',nn:!cc.from,name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:cc.pack},url,cp,ogi);return}}catch(e){}
     if(window.Kakao&&Kakao.Share){if(!Kakao.isInitialized())Kakao.init('0c7493c2a8668712a43ccb9cf17387c8');Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:'눌러서 봉투를 열어 보세요',imageUrl:ogi,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:url,webUrl:url}}]});return}
     throw new Error('no kakao')}}
   try{var ab=document.createElement('div');ab.id='lfAcctBox';var mm=document.getElementById('lfMine');mm.parentNode.insertBefore(ab,mm);LFAcct.box(ab,{what:'카드',back:'/card/mine.html'})}catch(e){}   /* v1.3 내 카카오에 잇기(운영-1212-04) */
