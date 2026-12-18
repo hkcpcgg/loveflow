@@ -1,5 +1,8 @@
 /* 사랑흐름 공통 부품 · 휴대폰 뒤로 가기로 훅 빠져나가지 않게 (lf/stay.js)
- * ★ 현재 버전 ▶ lf/stay.js · v0.2 · 2026-12-18 · 총괄 · [대표 12/18 10:43 · 11:02] 창 · 영상이 열린 채 뒤로 가기 = 창만 닫힘 — LFStay.layers() 한 줄(화면을 크게 덮는 창이 뜨면 저절로 지킴)
+ * ★ 현재 버전 ▶ lf/stay.js · v0.3 · 2026-12-18 · 2상품 · [총괄-1218-07 ③ · 08] LFStay.guard(창 요소, 닫는 함수[, class='on']) 더함 — 창을 직접 지정해 지킴.
+ *   layers() 가 못 잡는 둘에 씀: ㄱ 화면이 자기 뒤로 가기를 따로 가진 곳(마음 카드 한 화면) ㄴ 어두운 바탕 + 아래 창이 따로인 곳(바탕만 닫히고 창은 남음).
+ *   guard 는 뒤로 가기를 먼저 받고(capture) 다른 처리에 넘기지 않음 · 단추로 닫으면 쌓은 한 칸을 조용히 걷음. layers() 는 그대로.
+ * (이전) v0.2 · 2026-12-18 · 총괄 · [대표 12/18 10:43 · 11:02] 창 · 영상이 열린 채 뒤로 가기 = 창만 닫힘 — LFStay.layers() 한 줄(화면을 크게 덮는 창이 뜨면 저절로 지킴)
  *   (이전) v0.1 · 상품 공사 · [대표 12/18 10:04 · 10:26 「훅 빠져나가는 것 · 공통으로」]
  *   단계가 있는 화면(만들기 · 주문 · 물음)에서 휴대폰 뒤로 가기 · 위 띠 ‹ 를 누르면 화면 밖이 아니라 앞 단계로.
  *   첫 단계에서 누를 때만 밖으로 나감.
@@ -32,5 +35,26 @@
     addEventListener('popstate', function () { if (L.busy) { return; } var t = tops(); if (t.length && L.held > 0) { L.held--; L.busy = 1; shut(t[t.length - 1]); setTimeout(function () { L.busy = 0; L.n = tops().length; }, 300); } });
     new MutationObserver(function () { clearTimeout(L.tm); L.tm = setTimeout(look, 120); }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
   }
-  window.LFStay = { back: back, layers: layers };
+  /* v0.3 창 지킴이(직접 지정) — 열린 창이 있으면 뒤로 가기는 그 창만 닫음(다른 뒤로 가기 처리보다 먼저) */
+  var G = [], gskip = 0, ghook = false;
+  function ghookOnce() {
+    if (ghook) { return; } ghook = true;
+    addEventListener('popstate', function (ev) {
+      if (gskip > 0) { gskip--; ev.stopImmediatePropagation(); return; }
+      var g = G.pop(); if (!g) { return; }
+      ev.stopImmediatePropagation(); g.byBack = true; try { g.close(); } catch (e) { }
+    }, true);
+  }
+  function guard(el, close, cls) {
+    if (!el || !window.MutationObserver) { return; }
+    cls = cls || 'on'; ghookOnce();
+    var g = { close: close, byBack: false }, was = el.classList.contains(cls);
+    new MutationObserver(function () {
+      var now = el.classList.contains(cls); if (now === was) { return; } was = now;
+      if (now) { g.byBack = false; try { history.pushState({ lfGuard: 1 }, '', location.href); G.push(g); } catch (e) { } return; }
+      if (g.byBack) { g.byBack = false; return; }
+      var i = G.indexOf(g); if (i > -1) { G.splice(i, 1); gskip++; try { history.back(); } catch (e) { gskip--; } }
+    }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  }
+  window.LFStay = { back: back, layers: layers, guard: guard };
 })();
