@@ -66,7 +66,8 @@ def restructure(scr):
         return ('<section class="grp"><h2>%s<small>%s</small></h2><div class="games">' % (title, sub)) + ''.join(items) + '</div></section>'
     body = ('<div class="body">'
       '<p class="lure"><span class="shopN">다복</span>에서 즐기는 <span style="white-space:nowrap">옛 놀이 · 게임</span><br><b>푸짐한 선물</b> 받아가세요</p><p class="eduN">교육 시간 연습 판이에요 · 선물 없이 함께 놀아요</p>'
-      '<div class="how"><b class="ht">이렇게 즐겨 보세요</b><p>선물은 <span class="shopN">다복</span>에서 받아가세요</p><p><span class="shopN">다복</span> 관계자에게 말씀하세요</p></div>'
+      '<div class="how"><p>🎲 옛 놀이 · 게임 <b class="nG">43가지</b></p><p>📱 앱 설치 · 가입 없이 <b>바로</b></p><p>👨‍👩‍👧 혼자서도 · 둘이서도 · <b>여럿이 함께</b></p></div>'
+      '<script>/* 261218 대표 11:21 : 놀이 수는 칸을 세어 맞춤(놀이가 늘어도 그대로) */(function(){function f(){var n=document.querySelectorAll(".grp .games .g:not(.soon)").length,b=document.querySelector(".how .nG");if(b&&n>9)b.textContent=n+"가지";}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();</script>'
       + sec('혼자서 바로', '옛 놀이 · 게임', [newt('rp'), newt('hj'), newt('mj'), newt('br'), newt('aw'), newt('yt'), tiles['dt'], tiles['th'], tiles['pt'], tiles['bw'], newt('jg'), newt('gg'), newt('mg'), newt('bn'), newt('ru'), newt('gm'), newt('gr'), newt('gl'), newt('bc'), newt('bm'), newt('cg'), newt('tg'), newt('pk'), newt('jr'), newt('jk'), newt('bd')])
       + sec('둘이서 겨루기', '폰 하나로 번갈아', [tiles['om'], tiles['ak'], tiles['tk'], tiles['rd'], tiles['mb'], newt('yn')])
       + sec('여럿이 함께', '폰 하나로 돌려 가며', [newt('sb'), newt('sg'), newt('bk')])
@@ -195,7 +196,7 @@ V02_HOME = '''
 html,body,.app,.body{background:#FFFCF7!important}
 .top{background:#1E4A76!important;color:#fff!important}.top .ttl,.top .ttl i{color:#fff!important}.top button{background:rgba(255,255,255,.14)!important;color:#fff!important}.top .snd,.na-snd{position:relative}.top .snd::before,.na-snd::before{content:"";position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px}
 .lure{color:#2E3A46!important}.lure b{color:#7A3520!important}.lure b.shopN{color:#2E3A46!important}
-.how{margin:10px 0 2px;background:#fff;border-radius:16px;padding:14px;color:#2E3A46;text-align:center}.how .ht{display:block;font-size:16px;font-weight:800;color:#1E4A76;margin-bottom:4px}.how p{margin:0;font-size:14.5px;line-height:1.65;word-break:keep-all}.edu .how{display:none}
+.how{margin:10px 0 2px;background:#fff;border-radius:16px;padding:14px;color:#2E3A46;text-align:center}.how .ht{display:block;font-size:16px;font-weight:800;color:#1E4A76;margin-bottom:4px}.how p{margin:0;font-size:15.5px;line-height:1.75;word-break:keep-all;white-space:nowrap}.how p b{color:#1E4A76}.edu .how{display:none}
 /* v3.42 첫 칸 손가락(글 대신 · 처음 온 분께만) */
 .g.tapme{position:relative}.g.tapme::after{content:"👆";position:absolute;left:67%;top:20%;font-size:32px;line-height:1;opacity:.82;pointer-events:none;animation:tapme 1.3s ease-in-out infinite}@keyframes tapme{0%,100%{transform:translateY(7px)}45%{transform:translateY(0) scale(.92)}}@media (prefers-reduced-motion:reduce){.g.tapme::after{animation:none}}
 /* v3.42 놀이 칸을 작게 · 아래 단추 줄은 비치게(대표 12/15 17:34) */
