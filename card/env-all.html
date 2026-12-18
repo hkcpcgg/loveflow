@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>봉투 모음 · 원본 하나에서 고르는 디자인</title>
+<!-- card/env-all.html · v0.1 · 261218 · 총괄 · [대표 16:33 · 16:45 「다양한 디자인을 뿌려 · 다양하게 쓸 수 있도록」] 봉투 원본(uriyagi card/env.js CardEnv + card/pack.js) 하나에서 나오는 디자인 모두 · 각 방은 여기서 고른 열쇠(env-색 · 우표 · 봉인 · 직인 · 소리)를 c.pk 로 넘겨 씀 · 새로 그리지 않음(실수 목록 41 ~ 43) -->
+<style>body{margin:0;background:#F4F2EE;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1D2433}h1{font-size:20px;margin:22px 16px 4px}p.s{margin:0 16px 14px;color:#667085;font-size:14px;line-height:1.6}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:0 16px 40px}.it{background:#fff;border:1px solid #E4E0D8;border-radius:14px;padding:12px}.it b{display:block;font-size:14px;margin:8px 2px 0}.it code{display:block;font-size:11.5px;color:#667085;word-break:break-all;margin-top:4px}</style>
+<script src="https://uriyagi.kr/card/env.js?v=3.9"></script></head><body>
+<h1>봉투 모음</h1><p class="s">모든 봉투는 원본 하나에서 나옵니다. 아래에서 고른 이름을 그대로 쓰세요. 누르면 열리고 소리가 납니다.</p>
+<div class="g" id="g"></div>
+<script>
+CardEnv.load(function(ok){ if(!ok||!window.LFPack){ document.getElementById('g').textContent='봉투를 불러오지 못했어요'; return; }
+  var list=LFPack.ENV.map(function(e){ return {k:e.k,n:e.n}; });
+  var stamps=LFPack.STAMP.map(function(x){ return x.k; }), seals=['lfh','wax','heart','star','lfw'];
+  list.forEach(function(x,n){ var it=document.createElement('div'); it.className='it'; var h=document.createElement('div'); it.appendChild(h);
+    var pk={env:x.k,stamp:stamps[n%stamps.length],seal:seals[n%seals.length],chop:'name',sound:'dingdong'};
+    CardEnv.inline(h,{rcv:'소중한 분',name:'홍길동',paid:1,pk:pk});
+    var b=document.createElement('b'); b.textContent=x.n; it.appendChild(b); var c=document.createElement('code'); c.textContent=JSON.stringify(pk); it.appendChild(c);
+    document.getElementById('g').appendChild(it); });
+});
+</script></body></html>
