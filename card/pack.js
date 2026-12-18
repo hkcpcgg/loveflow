@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/pack.js · v1.7 · 261217 · 봉투 겉면 원칙(받는 분 왼쪽 가운데 · 보내는 분 오른쪽 아래) 자리에 무늬가 겹치지 않게 · 바코드 · 색동 · 호랑가시 · 아래 별
+/* ★ 현재 버전 ▶ card/pack.js · v1.8 · 261218 · [대표 15:30] 봉투 위 덮개(삼각형)를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게 — 밝은 봉투에서 덮개만 회색으로 보이던 것
+   (이전) card/pack.js · v1.7 · 261217 · 봉투 겉면 원칙(받는 분 왼쪽 가운데 · 보내는 분 오른쪽 아래) 자리에 무늬가 겹치지 않게 · 바코드 · 색동 · 호랑가시 · 아래 별
    (이전) card/pack.js · v1.6 · 261203 · [대표 18시 41분 「도형을 원형과 사각 두 개로」] 직접 써넣기 도장 모양 둘 — 네모('t-') · 동그라미('o-') · [무손] 그 밖 v1.5 전부
    (이전) ★ 현재 버전 ▶ card/pack.js · v1.5 · 261203 · [대표 18시 35분 「네모 도장 틀 하나 비워 놓고 직접 써넣기 · 우표 말고 인장만」] 직인에 직접 써넣은 글자(1~4자 · 't-'+16진 · 서버 꾸러미 칸 그대로) · LFPack.txtCode · txtOf · fix 가 지킴 · [무손] 그 밖 v1.4 전부
    (이전) ★ 현재 버전 ▶ card/pack.js · v1.4 · 261202 · [대표 10시 23분 「봉인이 뾰족한 모서리를 덮게 · 글씨 박스 다 없애 · 祝 도장 빼」] 「창문」 봉투의 주소 창 네모를 아예 그리지 않음 · 직인 고르기 · 무작위에서 祝(축) 뺌(예전 카드에 찍힌 祝 은 그대로 그려짐). 앞서 같은 판에서(대표 10시 6분 · 10시 7분 「균형 · 안정 · 전수검사」 「보내기가 아니고 만들기」 「내 명함 함께 보내기」 「카카오 내비 경로」] 「창문」 봉투의 주소 창이 왼쪽 아래에 치우쳐 있던 것을 가운데로 · 봉투 앞 받는 분 이름 자리에 맞춤 · 창 안 가짜 줄 셋 뺌(봉투 25가지 전수검사 · 나머지는 좌우가 맞거나 일부러 그린 꼴). [무손] 그 밖 v1.3 전부.
@@ -234,8 +235,8 @@
     if (front && info.pocket) { front.style.background = 'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06)),' + bg + ' center/cover no-repeat'; }
     if (flap) {
       var path = flap.querySelector('path');
-      if (path) { path.setAttribute('fill', shade(e.c[0], -0.08)); var line = flap.querySelectorAll('path')[1]; if (line) { line.setAttribute('stroke', e.c[1]); } }
-      else { flap.style.background = shade(e.c[0], -0.1); }
+      if (path) { path.setAttribute('fill', e.c[0]); var line = flap.querySelectorAll('path')[1]; if (line) { line.setAttribute('stroke', shade(e.c[0], -0.22)); } }   /* v1.8 덮개는 봉투 종이와 같은 색 · 접힌 금만 살짝 짙게(대표 12/18 15:30 「삼각형만 색이 달라 이상」) */
+      else { flap.style.background = e.c[0]; }
     }
     if (seal) { seal.innerHTML = '<span class="lfpk-sl">' + sealSvg(p.seal) + '</span>'; seal.style.background = 'none'; seal.style.boxShadow = 'none'; seal.style.fontSize = '0'; }
     var ink = e.c[2] || '#fff';
