@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v7 · 261218 · [대표 12/18 09:41 「한 명은 봉투, 단체는 링크」] 한 명에게 보내기는 카카오톡에 봉투 그림 · (이전) v6 · 261217 · [대표 12/17 16:36 · 16:41] 보내기 단추 둘(lf/send.js) · 선물권 봉투 그림을 대화방에 안 붙임 · (이전) v5 · 들어온 곳(LFG_SRC)을 보내기 · 만들기 셈에 함께 실음 · (이전) v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
+ * ★ 현재 버전 ▶ lf/gift-share.js · v8 · 261218 · [대표 17:18 「보내면 끝 · 끝 자는 왜 써 · 색으로 강조」] 「그림 고르기 › 인사말 쓰기 › 보내기」 · 세 낱말은 남색 굵게 · 화살표는 금빛
+ * (이전) lf/gift-share.js · v7 · 261218 · [대표 12/18 09:41 「한 명은 봉투, 단체는 링크」] 한 명에게 보내기는 카카오톡에 봉투 그림 · (이전) v6 · 261217 · [대표 12/17 16:36 · 16:41] 보내기 단추 둘(lf/send.js) · 선물권 봉투 그림을 대화방에 안 붙임 · (이전) v5 · 들어온 곳(LFG_SRC)을 보내기 · 만들기 셈에 함께 실음 · (이전) v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
  * (이전) lf/gift-share.js · v3 · 2026-12-15 · 상품 공사 · [대표 20:29 「순서가 바뀌었다 · 보내기를 눌렀다가 다시 들어가게 하지 말 것」] 완성 자리(done)는 따로 보내는 단추를 없애고 「선물권이 카드에 담겼어요」 안내만(받는 카드에 선물권 칸이 저절로 나오므로 한 번만 보내면 됨)
  * (이전) lf/gift-share.js · v2 · 2026-12-15 · 상품 공사 · [대표 18:39 · 18:41 「패턴이 이어지면 좋겠어요」 · 총괄-1215-62] 색과 단추를 마음 카드 한 화면과 하나로 — 남색 = 누르는 단추 · 노랑 = 카카오톡 · 골드 = 테두리 · 밑줄 글자 대신 같은 아이콘 줄(문자 · 다른 앱 · 링크 복사) · 글 · 주소 · 날짜 · 세기는 v1 그대로
  * (이전) lf/gift-share.js · v1 · 2026-12-15 · 총괄 · 대표 12/15 15:59 · 18:33 · 총괄-1215-53
@@ -31,7 +32,7 @@
     s.textContent = '.lfg{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;word-break:keep-all}'
       + '.lfg.bx{max-width:460px;margin:16px auto 0;padding:18px 14px 14px;border:1.5px solid #c9a24f;border-radius:12px;background:#fffbf0;box-sizing:border-box}'
       + '.lfg.in{margin:0 0 10px;padding:9px 8px;border-radius:10px;background:#FBF0D6;font-size:13.5px;line-height:1.5;color:#3A4450}.lfg.in b{display:block;font-size:15px;color:#1D2433}'
-      + '.lfg h4{margin:0 0 3px;font-size:17px;line-height:1.4;color:#1D2433}.lfg p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#3A4450}'
+      + '.lfg h4{margin:0 0 3px;font-size:17px;line-height:1.4;color:#1D2433}.lfg p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#3A4450}.lfg p.lfgS{margin:4px 0 2px;font-size:15px;color:#a7683d}.lfg p.lfgS b{color:#1E4A76;font-weight:800}'
       + '.lfg .fg{position:relative}.lfg .fg::after{content:"👆";position:absolute;right:12%;bottom:-10px;font-size:30px;line-height:1;pointer-events:none;z-index:2;animation:lfgTa 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes lfgTa{0%,100%{transform:translateY(8px);opacity:.4}50%{transform:translateY(-3px);opacity:1}}@media(prefers-reduced-motion:reduce){.lfg .fg::after{animation:none}}'
       + '.lfg .h0{margin:0 0 8px;font-size:15px;font-weight:800;color:#7d1f2a}'
       + '.lfg .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 8px;border:0;border-radius:12px;box-sizing:border-box;font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}'
@@ -55,7 +56,7 @@
     /* 만나는 칸 — 두 길 모두 글 · 색 · 단추 차례가 같음. 카드를 받은 분은 선물권을 모르므로 머리 한 줄만 더함 */
     el.innerHTML = '<div class="lfg bx">' + (w === 'recv' ? '<p class="h0">🎁 카드와 함께 선물권이 왔어요</p>' : '')
       + (u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
-        : '<h4>모바일 마음카드 선물권을<br>받으신 분은 무료입니다</h4><p>그림 고르고 › 인사말 쓰고 › 보내면 끝<br>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
+        : '<h4>모바일 마음카드 선물권을<br>받으신 분은 무료입니다</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
       + '<p class="sh2">선물권 다른 분께도 보내기</p><div class="two"></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     LFSend.two(el.querySelector('.two'), { small: 1,
