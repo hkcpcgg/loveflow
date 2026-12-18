@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v13 · 261218 · 2상품 · [대표 20:02 「쓸데없는 글 · 중복 걷고 직관적으로 · 누른 길에 필요한 설명만 · 카톡과 링크 복사 나란히」] 「👤 한 분께 · 👥 여럿에게」 둘 › 누르면 그 길의 칸 · 한 줄 · 「💬 카톡 · 🔗 링크 복사」
+ * ★ 현재 버전 ▶ lf/gift-share.js · v14 · 261218 · 2상품 · [대표 20:19 「누가 받는 거야 · 홍길동은 누구야 · 고른 길에 맞는 설명만」] 머리 「이 선물권으로 마음 카드를 무료로 만들어 보내세요」 · 「이 선물권을 다른 분께도 선물하기 / 받으신 분도 무료로 만들 수 있어요」 · 칸 이름 「보내는 분 · 내 이름」「받는 분 · 그분 이름」(받는 분은 한 분께일 때만) · 고른 길 설명 한 줄 위 · 누르면 뜨는 것 한 줄 아래
+ * (이전) lf/gift-share.js · v13 · 261218 · 2상품 · [대표 20:02 「쓸데없는 글 · 중복 걷고 직관적으로 · 누른 길에 필요한 설명만 · 카톡과 링크 복사 나란히」] 「👤 한 분께 · 👥 여럿에게」 둘 › 누르면 그 길의 칸 · 한 줄 · 「💬 카톡 · 🔗 링크 복사」
  * (이전) lf/gift-share.js · v12 · 261218 · 2상품 · [대표 19:55 「밴드 · 페이스북 · 단체 문자는 개인이 아닌데 왜 받는 분 이름?」] 보내는 분 칸 하나 + 「👤 한 분께」(받는 분 칸 · 카톡) / 「👥 여럿에게」(받는 분 없이 「고마운 분께」 · 카톡 단톡방 · 링크 복사)
  * (이전) lf/gift-share.js · v11 · 261218 · 2상품 · [대표 19:41 · 19:43] 링크 복사도 적은 이름이 봉투에(주소 f · t) · 칸 이름 「보내는 분 · 받는 분」과 칸 안에 어디에 나오는지 · 단톡방 안내는 붉게 이유와 함께 · 맨 밑 「사랑흐름 드림」 줄 걷음 · 단추 밑 작은 글 = 무엇이 되는지
  * (이전) v10 · 261218 · 2상품 · [총괄-1218-28 · 대표 19:22 · 시안] 보내는 분 이름 칸(처음 비움 · 비우면 이름 없이) · 받는 분 칸(비움 · 단톡방이면 비워 두세요) · 「💬 카톡으로 보내기」(봉투 그림) · 「🔗 링크 복사」 · 밑에 링크는 「사랑흐름 드림」 · 기본 이름 「사랑흐름 대표 황규찬」 걷음
@@ -58,7 +59,7 @@
       + '.lfg .sh2{margin:16px 0 8px;font-size:14.5px;font-weight:700;color:#1D2433}'
       + '.lfg .n{margin:8px 0 0;font-size:14px;color:#5c5348}'
       + '.lfg .ch2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .c1{min-height:48px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.lfg .c1.on{background:#1E4A76;color:#fff}'
-      + '.lfg .pn{margin:10px 0 0;text-align:left}.lfg .pn[hidden]{display:none}.lfg .hn{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#5c5348;text-align:center}.lfg .pn input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:0 0 8px;padding:0 12px;border:1px solid #d9cdb6;border-radius:10px;background:#fff;font:inherit;font-size:16px}.lfg .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .ac .b{margin:0}.lfg .cp{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}'
+      + '.lfg .pn{margin:10px 0 0;text-align:left}.lfg .pn[hidden]{display:none}.lfg .hn{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#5c5348;text-align:center}.lfg .sh2 small{display:block;font-size:13px;font-weight:600;color:#5c5348;margin-top:2px}.lfg .lb{display:block;font-size:13.5px;font-weight:700;color:#1D2433;margin:0 0 2px}.lfg .hf{margin:8px 0 0;font-size:13px;color:#5c5348;text-align:center}.lfg .pn input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:4px 0 8px;padding:0 12px;border:1px solid #d9cdb6;border-radius:10px;background:#fff;font:inherit;font-size:16px}.lfg .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .ac .b{margin:0}.lfg .cp{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}'
       + '#lfgT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:88vw;background:rgba(30,42,58,.94);color:#fff;padding:11px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99999}#lfgT.on{opacity:1}';
     document.head.appendChild(s);
   }
@@ -76,18 +77,19 @@
     /* 만나는 칸 — 두 길 모두 글 · 색 · 단추 차례가 같음. 카드를 받은 분은 선물권을 모르므로 머리 한 줄만 더함 */
     el.innerHTML = '<div class="lfg bx">' + (w === 'recv' ? '<p class="h0">🎁 카드와 함께 선물권이 왔어요</p>' : '')
       + (u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
-        : '<h4>모바일 마음카드 선물권을<br>받으신 분은 무료입니다</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
-      + '<p class="sh2">선물권 다른 분께도 보내기</p>'
+        : '<h4>이 선물권으로 마음 카드를<br>무료로 만들어 보내세요</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
+      + '<p class="sh2">이 선물권을 다른 분께도 선물하기<small>받으신 분도 무료로 만들 수 있어요</small></p>'
       + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분께</button><button type="button" class="c1" data-m="many">👥 여럿에게</button></div>'
       + '<div class="pn" hidden><p class="hn"></p>'
-      + '<input class="fr" maxlength="14" placeholder="보내는 분 이름" autocomplete="name"><input class="to" maxlength="14" placeholder="받는 분 이름">'
-      + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div></div></div>';
+      + '<label class="lb">보내는 분 · 내 이름<input class="fr" maxlength="14" autocomplete="name"></label><label class="lb lt">받는 분 · 그분 이름<input class="to" maxlength="14"></label>'
+      + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     /* v10 총괄-1218-28 · 대표 19:22 — 이름 칸 · 받는 분 칸 · 카톡(봉투 그림) · 링크 복사 */
     /* v13 대표 20:02 — 「한 분께 · 여럿에게」 둘 중 하나를 누르면 그 길에 맞는 칸 · 한 줄 설명 · 카톡과 링크 복사 나란히 */
     var M = '', pn = el.querySelector('.pn'), to = el.querySelector('.to'), hn = el.querySelector('.hn');
-    var HN = { one: '받는 분 이름이 봉투에 「○○께」로 들어가요', many: '단톡방 · 밴드 · 페이스북 · 단체 문자 — 받는 분 없이 「고마운 분께」로 나가요' };
-    [].forEach.call(el.querySelectorAll('.c1'), function (c) { c.onclick = function () { M = c.getAttribute('data-m'); [].forEach.call(el.querySelectorAll('.c1'), function (x) { x.classList.toggle('on', x === c); }); pn.hidden = false; to.style.display = M === 'one' ? '' : 'none'; hn.textContent = HN[M]; }; });
+    var HN = { one: '한 분의 이름을 적어서 보내실 수 있어요', many: '단톡방 · 밴드 · 단체 문자에 맞아요 · 받는 분 이름 없이 「고마운 분께」로 가요' };
+    var HF = { one: '카톡을 누르면 그분 카톡에 이름이 든 봉투가 떠요', many: '카톡을 누르면 단톡방에 「고마운 분께」 봉투가 떠요' };
+    [].forEach.call(el.querySelectorAll('.c1'), function (c) { c.onclick = function () { M = c.getAttribute('data-m'); [].forEach.call(el.querySelectorAll('.c1'), function (x) { x.classList.toggle('on', x === c); }); pn.hidden = false; el.querySelector('.lt').style.display = M === 'one' ? '' : 'none'; hn.textContent = HN[M]; el.querySelector('.hf').textContent = HF[M]; }; });
     function F() { return cut(el.querySelector('.fr').value); }
     function T() { return M === 'one' ? cut(to.value) : ''; }
     el.querySelector('.sk').onclick = function () { var f = F(), t = T(); ev(w, M + '-kakao'); env1(url(w, f, t), f, t); };
