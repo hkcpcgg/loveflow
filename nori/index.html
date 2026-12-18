@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <!-- 색 c2 · 261202 · 바깥 틀만 · 놀이판 안 그림 색 그대로 -->
-<!-- ★ 현재 버전 ▶ nori/index.html · v3.44 · 261217 · 대표 14:59 : 포도송이 화면에 「이곳 운영자의 마음과 정성을 담아 선물을 준비했습니다」 · 견본 선물 이름은 선물 1 · 2 · 3(서버 v14) -->
+<!-- ★ 현재 버전 ▶ nori/index.html · v3.44b · 261218 · 대표 09:24 : 첫 화면 흐르는 띠에서 「이기면 음료 한 잔 · 참가 선물 사탕 하나」 지움 → 「이곳 운영자의 마음과 정성을 담아 선물을 준비했습니다」 · 놀이판 안 이름은 「다복」 -->
+<!-- (이전) v3.44 · 261217 · 대표 14:59 : 포도송이 화면에 「이곳 운영자의 마음과 정성을 담아 선물을 준비했습니다」 · 견본 선물 이름은 선물 1 · 2 · 3(서버 v14) -->
 <!-- (이전) v3.43 · 261215 · 대표 20:39 : 포도송이 선물(이야기방 사진 · 공유 · 리뷰를 하나 할 때마다 한 송이 · 송이 수에 따라 선물) · 관리자 창 「선물 설정」에서 켜고 끄기 · 놀이 서버 v14 부터 보임(그 전에는 v3.42 그대로) -->
 <!-- (이전) v3.42 · 261215 · 대표 17:34 : 「이렇게 즐겨 보세요」(선물은 ○○에서 받아가세요 · ○○ 관계자에게 말씀하세요) · 놀이 안내 글 대신 첫 칸 손가락 · 놀이 칸 작게 · 아래 단추 줄 비치게 -->
 <!-- (이전) v3.41 · 261215 · 대표 17:19 : 「○○에서 즐기는 옛 놀이 · 게임」(○○ = 상호 · 단체명 · 행사명) · 검색에 걸리게 「게임」 넣음 · 첫 화면 「이렇게 써요」 세 줄(처음 온 분께만 펼침) -->
@@ -941,8 +942,8 @@ window.GIFT=(function(){
       if(!j||!j.ok) throw 0; ok&&ok(j.res); }).catch(function(){ bad(); }); }
   function push(){ if(!CL) return; REC.forEach(function(r){ if(!apin && mine.indexOf(r.id)<0) return; var j=JSON.stringify(r); if(sent[r.id]!==j){ sent[r.id]=j; run('put',[r]); } }); }
   /* plan: 무료 · 유료를 가를 칸 (총괄-009 지시 5, 261123) — 지금은 모두 'free'. 결제하면 'paid' 로 켜짐 */
-  var DEF={prizes:{p1:'음료 한 잔',p0:'사탕 하나',sp:''}, cond:'a', staffPin:'1234', adminPin:'0000', plan:'free'};
-  var PRESET=['음료 한 잔','식혜 한 잔','반찬 하나 더','떡볶이 한 접시','뻥튀기 한 봉','사탕 하나','10% 할인','다음 방문 쿠폰'];
+  var DEF={prizes:{p1:'선물 2',p0:'선물 1',sp:''}, cond:'a', staffPin:'1234', adminPin:'0000', plan:'free'};
+  var PRESET=['음료 한 잔','식혜 한 잔','반찬 하나 더','떡볶이 한 접시','뻥튀기 한 봉','10% 할인','다음 방문 쿠폰'];
   var SET=load('nori-gift-set',DEF); SET.prizes=SET.prizes||DEF.prizes; if(SET.prizes.p2!=null&&SET.prizes.sp==null){ SET.prizes={p1:SET.prizes.p1||DEF.prizes.p1,p0:SET.prizes.p0||DEF.prizes.p0,sp:''}; }
   window.noriPlan=function(){ return (SET&&SET.plan)||'free'; };
   var REC=load('nori-recs',[]), last=null, mine=load('nori-mine',[]), MASTER=null;
@@ -1398,9 +1399,10 @@ window.GIFT=(function(){
 
   /* ── 메인 화면에 선물 · 상호 반영 ── */
   function marquee(){ var m=document.querySelector('.mq-in'); if(!m) return;
-    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
-    m.innerHTML='<span class="tag">푸짐한 선물</span><span><b>이기면</b>'+esc(SET.prizes.p1)+'</span><span><b>참가 선물</b>'+esc(SET.prizes.p0)+'</span>'+(SET.prizes.sp?'<span><b>오늘의 특별 선물</b>'+esc(SET.prizes.sp)+'</span>':'')+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
-  function shopText(){ var s=shop(); document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
+    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
+    /* v3.44b 대표 12/18 09:24: 「푸짐한 선물」 옆에 사탕 같은 작은 선물 이름을 띄우지 않음 · 서버 답 전에도 같은 글 */
+    m.innerHTML='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span><span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
+  function shopText(){ var s=shop(); if(!C&&/다복$/.test(s)) s='다복'; document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
   function toast(t){ var el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ el.classList.remove('on'); },2400); }
 
   /* ── 연결 ── */

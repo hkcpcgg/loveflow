@@ -67,8 +67,8 @@ window.GIFT=(function(){
       if(!j||!j.ok) throw 0; ok&&ok(j.res); }).catch(function(){ bad(); }); }
   function push(){ if(!CL) return; REC.forEach(function(r){ if(!apin && mine.indexOf(r.id)<0) return; var j=JSON.stringify(r); if(sent[r.id]!==j){ sent[r.id]=j; run('put',[r]); } }); }
   /* plan: 무료 · 유료를 가를 칸 (총괄-009 지시 5, 261123) — 지금은 모두 'free'. 결제하면 'paid' 로 켜짐 */
-  var DEF={prizes:{p1:'음료 한 잔',p0:'사탕 하나',sp:''}, cond:'a', staffPin:'1234', adminPin:'0000', plan:'free'};
-  var PRESET=['음료 한 잔','식혜 한 잔','반찬 하나 더','떡볶이 한 접시','뻥튀기 한 봉','사탕 하나','10% 할인','다음 방문 쿠폰'];
+  var DEF={prizes:{p1:'선물 2',p0:'선물 1',sp:''}, cond:'a', staffPin:'1234', adminPin:'0000', plan:'free'};
+  var PRESET=['음료 한 잔','식혜 한 잔','반찬 하나 더','떡볶이 한 접시','뻥튀기 한 봉','10% 할인','다음 방문 쿠폰'];
   var SET=load('nori-gift-set',DEF); SET.prizes=SET.prizes||DEF.prizes; if(SET.prizes.p2!=null&&SET.prizes.sp==null){ SET.prizes={p1:SET.prizes.p1||DEF.prizes.p1,p0:SET.prizes.p0||DEF.prizes.p0,sp:''}; }
   window.noriPlan=function(){ return (SET&&SET.plan)||'free'; };
   var REC=load('nori-recs',[]), last=null, mine=load('nori-mine',[]), MASTER=null;
@@ -524,9 +524,10 @@ window.GIFT=(function(){
 
   /* ── 메인 화면에 선물 · 상호 반영 ── */
   function marquee(){ var m=document.querySelector('.mq-in'); if(!m) return;
-    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
-    m.innerHTML='<span class="tag">푸짐한 선물</span><span><b>이기면</b>'+esc(SET.prizes.p1)+'</span><span><b>참가 선물</b>'+esc(SET.prizes.p0)+'</span>'+(SET.prizes.sp?'<span><b>오늘의 특별 선물</b>'+esc(SET.prizes.sp)+'</span>':'')+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
-  function shopText(){ var s=shop(); document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
+    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
+    /* v3.44b 대표 12/18 09:24: 「푸짐한 선물」 옆에 사탕 같은 작은 선물 이름을 띄우지 않음 · 서버 답 전에도 같은 글 */
+    m.innerHTML='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span><span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
+  function shopText(){ var s=shop(); if(!C&&/다복$/.test(s)) s='다복'; document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
   function toast(t){ var el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ el.classList.remove('on'); },2400); }
 
   /* ── 연결 ── */
