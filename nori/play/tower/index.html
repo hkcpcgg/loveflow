@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ nori/play/tower/index.html · v1.0 · 261218 · 대표 19:57 OK(시안 아티팩트 v0.5.1) · 골목 놀이 아홉째 · 층마다 엇갈린 토막 · 받침 셈 · 돌리기 · 소리 · 걸기 · 마당 식구 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>나무 탑 뽑기 게임 · 그때 그 놀이</title>
+<meta name="claude:search" content="나무 토막을 쌓은 탑에서 하나씩 손가락으로 밀어 빼고 맨 위에 올리는 휴대폰 놀이 시안입니다. 다복과 번갈아 겨루거나 친구와 폰 하나로 번갈아 하고, 탑을 무너뜨린 쪽이 집니다. 블록 쌓기 · 탑 무너뜨리기 게임과 비슷합니다.">
+<meta name="description" content="나무 탑 뽑기 게임. 층마다 엇갈려 쌓은 나무 토막을 하나씩 살살 빼서 맨 위에 올려요. 탑을 돌려 가며 받침이 남는 토막을 고르고, 무너뜨리는 쪽이 져요. 휴대폰에서 바로 즐기는 그때 그 놀이.">
+<link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/tower/">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.top a.back{position:absolute;left:8px;top:8px;height:36px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;text-decoration:none}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.chips span.warn{background:#FDE7D8;color:#B4410C}.chips span.bad{background:#FBD5D8;color:#B3261E}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .on{border-color:currentColor}
+.score b{font-size:20px}.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block;position:absolute;inset:0}
+.panel{position:absolute;z-index:3;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:100%;overflow:auto}
+.panel h3{margin:0 0 8px;font-size:21px;text-align:center}
+.story{background:#FFF6E4;border-radius:14px;padding:10px 12px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+#pEnd,#pIntro{inset:0 0 auto 0;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding-bottom:16px}
+.rot{position:absolute;top:40%;width:70px;height:74px;border-radius:16px;border:0;background:#1E4A76;color:#fff;font:700 11px/1 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;z-index:2}.rot span{font-size:11.5px;font-weight:800;line-height:1.25;text-align:center;letter-spacing:-.3px}#rotL{left:8px}#rotR{right:8px}
+.hidden{display:none}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:9px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fl 1.8s ease-in-out infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}15%{opacity:1}65%{transform:translate(-70px,0);opacity:1}100%{transform:translate(-70px,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.finger{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a class="back" id="bk" href="/nori/">‹ 놀이판</a>나무 탑 뽑기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span id="chN">뺀 토막 0개</span><span id="chR">탑 튼튼</span></div>
+  <div class="score"><div class="me" id="scMe">나 <b id="bMe">0</b><i>개</i></div><div class="op" id="scOp"><span id="opN">다복</span> <b id="bOp">0</b><i>개</i></div></div>
+  <div id="say">토막 하나를 손가락으로 살살 밀어 빼요</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><button class="rot" id="rotL" type="button" aria-label="탑 왼쪽으로 돌리기"><svg viewBox="0 0 40 30" width="38" height="28" aria-hidden="true"><g transform="scale(-1,1) translate(-40,0)"><rect x="15" y="3" width="10" height="4" rx="1" fill="#fff"/><rect x="15" y="8.5" width="10" height="4" rx="1" fill="#fff" opacity=".8"/><rect x="15" y="14" width="10" height="4" rx="1" fill="#fff"/><path d="M8 17 C3 21 8 26 20 26 C30 26 35 23 34 19" fill="none" stroke="#FFD86B" stroke-width="3.2" stroke-linecap="round"/><path d="M29 15.5 L37 19 L30 23.5 Z" fill="#FFD86B"/></g></svg><span>왼쪽으로<br>돌리기</span></button><button class="rot" id="rotR" type="button" aria-label="탑 오른쪽으로 돌리기"><svg viewBox="0 0 40 30" width="38" height="28" aria-hidden="true"><g transform=""><rect x="15" y="3" width="10" height="4" rx="1" fill="#fff"/><rect x="15" y="8.5" width="10" height="4" rx="1" fill="#fff" opacity=".8"/><rect x="15" y="14" width="10" height="4" rx="1" fill="#fff"/><path d="M8 17 C3 21 8 26 20 26 C30 26 35 23 34 19" fill="none" stroke="#FFD86B" stroke-width="3.2" stroke-linecap="round"/><path d="M29 15.5 L37 19 L30 23.5 Z" fill="#FFD86B"/></g></svg><span>오른쪽으로<br>돌리기</span></button><div class="finger hidden" id="finger">👆</div>
+    <div class="panel" id="pIntro">
+      <div class="story">🪵 <b>나무 탑 뽑기</b><br>알록달록 나무 토막 탑에서<br>층마다 엇갈려 쌓인 토막을 <b>살살</b> 밀어 빼서<br>맨 위에 올려요. 양옆 단추로 탑을 돌려 가며<br>받침이 남는 토막을 골라요. 무너뜨리면 져요!</div>
+      <button class="go" id="btnStart" type="button">👆 다복과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 번갈아</button>
+    <div data-lf-cr></div></div>
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">와르르!</h3>
+      <div class="story" id="endSub"></div>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+      <a class="go sub" href="/nori/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">놀이판으로</a>
+    </div>
+  </div>
+</div>
+<script src="/nori/play/tower/engine.js?v=1"></script>
+<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=55.3"></script>
+<script src="/nori/play/bet.js?v=2"></script><script src="/nori/play/madang.js?v=1"></script>
+</body>
+</html>
