@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v2.0 · 261218 · 상품 공사 · [총괄-1218-17 · 실수 목록 41 ~ 43 · 대표 16:33] 손으로 그린 빨간 봉투를 걷고 원본 봉투(CardEnv.cover · uriyagi card/env.js + card/pack.js)로 · 소리도 원본 엔진 · 카톡 그림 og.jpg?v=3 = CardEnv.png 로 찍은 것(글자 박지 않음)
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v2.1 · 261218 · [대표 17:35 「크리스마스 카드니 붉은 계통」] 봉투 열쇠 holly-2(호랑가시 · 빨강) · 트리 우표 · 종소리 · 카톡 그림도 같은 봉투(og.jpg?v=4)
+     (이전) card/gift/index.html · v2.0 · 261218 · 상품 공사 · [총괄-1218-17 · 실수 목록 41 ~ 43 · 대표 16:33] 손으로 그린 빨간 봉투를 걷고 원본 봉투(CardEnv.cover · uriyagi card/env.js + card/pack.js)로 · 소리도 원본 엔진 · 카톡 그림 og.jpg?v=3 = CardEnv.png 로 찍은 것(글자 박지 않음)
      (이전) card/gift/index.html · v1.9 · 261218 · 상품 공사 · [대표 13:09] 기능은 한 줄 「📱 모바일 마음카드 기능 여섯 가지 ▾」 · 누르면 그 자리에 펼쳐 아이콘 + 설명(「이런 기능은 이렇게 쓰여요」 · 두 칸 여섯 · 이름 + 짧은 한 줄 · 대표 13:12 「너무 길어 · 서술형 말고 직관적으로」) · 그 밑 영상 · 「나도 만들어 보기 ›」 · [대표 13:45 「하나 있으면 된다」] 만들기 단추는 맨 밑 하나만(위 선물권 상자의 「선물권으로 내 카드 만들기」는 이 화면에서만 숨김 · 주소는 그대로 씀)
      (이전) card/gift/index.html · v1.8 · 261218 · [대표 10:43] 아이콘 여섯은 보여 주기만 · 영상 단추 하나 · 영상이 열린 채 뒤로 가기 = 영상만 닫힘
      (이전) card/gift/index.html · v1.7 · 261217 · [대표 16:36 · 16:41] 여러 명에게 보낸 주소(open=1)는 봉투 없이 바로 · 보내기 단추 둘 · (이전) v1.6 · 261217 · 상품 공사 · [대표 12/17 10:38 · 총괄-1217-03] 들어온 곳 나누어 셈 from = friend(1:1) · family(가족방) · room(단체방) · fb · band · kakao · 공개용 주소 /card/gift/open/
@@ -21,7 +22,7 @@
 <meta property="og:site_name" content="사랑흐름">
 <meta property="og:title" content="모바일 마음카드 선물권 · 사랑흐름">
 <meta property="og:description" content="고마운 분께 · 봉투를 열어 보세요">
-<meta property="og:image" content="https://www.loveflow.ai.kr/card/gift/og.jpg?v=3">
+<meta property="og:image" content="https://www.loveflow.ai.kr/card/gift/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.loveflow.ai.kr/card/gift/">
@@ -163,9 +164,10 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 /* v1.4 기간 안 = 다른 분께 보내기 · 지나면 안내와 마음 카드 입구 */
 if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.getElementById('gShare').innerHTML='<div class="free">선물권 사용 기간이 끝났어요</div><div class="use">12월 25일까지 쓸 수 있는 선물권이었어요.</div><a class="cta" href="/card/home.html">마음 카드 만들기</a>'; try{ localStorage.removeItem('lf_event'); }catch(e){} } }
 (function(){   /* v2.0 총괄-1218-17 · 실수 목록 41 — 봉투는 원본 부품 하나(uriyagi card/env.js CardEnv + card/pack.js) · 손으로 그린 빨간 봉투 걷음 · 소리는 원본 엔진 자리 */
+  var XPK={env:'holly-2', stamp:'tree', sound:'bell'};   /* v2.1 대표 17:35 「크리스마스 카드니 붉은 계통」 — 원본 봉투 모음의 호랑가시 · 빨강 · 트리 우표 · 종소리(새로 그리지 않음) */
   var vp=document.getElementById('vp'); vp.classList.add('on');
   if(/[?&]open=1\b/.test(location.search)){ return; }   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
-  function go(){ try{ CardEnv.cover({what:'선물권', line:'고마운 분께', ct:'모바일 마음카드 선물권이 도착했어요', paid:false}); try{ if(window.gtag){ gtag('event','lf_gift',{step:'env'}); } }catch(e){} }catch(e){} }
+  function go(){ try{ CardEnv.cover({what:'선물권', line:'고마운 분께', ct:'모바일 마음카드 선물권이 도착했어요', paid:true, pk:XPK}); try{ if(window.gtag){ gtag('event','lf_gift',{step:'env'}); } }catch(e){} }catch(e){} }
   if(window.CardEnv){ go(); return; }
   var t=document.createElement('script'); t.src='https://uriyagi.kr/card/env.js?v=3.9'; t.onload=go; document.head.appendChild(t);
 })();
