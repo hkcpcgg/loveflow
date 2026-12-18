@@ -1,4 +1,5 @@
 /* 사랑흐름 공통 부품 · 결과물 아래 「사랑흐름 서비스 ▾」 (lf/svc-more.js)
+ * v0.2 · 2026-12-18 13:40 · 총괄 · 우리-1218-06 ② 대표 OK 꼴대로 「사랑흐름 LoveFlow · 사랑흐름 서비스 ▾」 한 줄(목록 · 물음은 그 밑)
  * v0.1 · 2026-12-18 13:10 · 총괄 · 1우리 우리-1218-06 · 07 · 대표 OK 꼴
  *   손님 결과물 맨 아래 두 줄(© · 사랑흐름 LoveFlow) 밑에 옅게 「사랑흐름 서비스 ▾」 · 평소에는 닫힘
  *   누르면 상품 이름만 펼침(상품 원장 lf/products.js · 입구 없는 상품은 뺌) › 이름을 누르면 그 자리에서
@@ -21,9 +22,10 @@
     if (document.body && document.body.getAttribute('data-lf-more') === 'off') { return; }
     at.setAttribute('data-lf-more-on', '1');
     var w = el('div', 'text-align:center;font-size:11px;line-height:1.5;opacity:.55;padding:0 12px 14px;word-break:keep-all');
-    var tg = el('button', B + 'font-size:10.5px', '사랑흐름 서비스 ▾'); tg.type = 'button'; tg.setAttribute('aria-expanded', 'false');
-    var ls = el('div', 'display:none;padding-top:2px'); w.appendChild(tg); w.appendChild(ls); at.appendChild(w);
-    function shut() { ls.style.display = 'none'; ls.innerHTML = ''; tg.textContent = '사랑흐름 서비스 ▾'; tg.setAttribute('aria-expanded', 'false'); w.style.opacity = '.55'; }
+    var tg = el('button', B + 'font-size:inherit;padding:2px 4px', '사랑흐름 서비스 ▾'); tg.type = 'button'; tg.setAttribute('aria-expanded', 'false');
+    var ls = el('div', 'display:none;padding-top:4px;font-size:12px'); var lnk = at.parentNode && at.parentNode.id === 'lfOwnCr' ? at.parentNode.querySelector('a') : null;
+    if (lnk) { w.style.cssText = 'display:contents'; var dot = el('span', '', ' · '); lnk.parentNode.insertBefore(dot, lnk.nextSibling); dot.parentNode.insertBefore(tg, dot.nextSibling); at.appendChild(ls); } else { w.appendChild(tg); w.appendChild(ls); at.appendChild(w); }   /* v0.2 우리-1218-06 ② 「사랑흐름 LoveFlow · 사랑흐름 서비스 ▾」 같은 줄 */
+    function shut() { ls.style.display = 'none'; ls.innerHTML = ''; tg.textContent = '사랑흐름 서비스 ▾'; tg.setAttribute('aria-expanded', 'false'); if (!lnk) { w.style.opacity = '.55'; } }
     function ask(p, row) {
       var q = ls.querySelector('.lfmq'); if (q) { q.parentNode.removeChild(q); }
       q = el('div', 'margin:4px auto 8px;max-width:300px;padding:10px 12px;border:1px solid currentColor;border-radius:10px;font-size:12.5px;opacity:1');
@@ -35,12 +37,12 @@
       if (ls.style.display !== 'none') { shut(); return; }
       need(function () {
         var P = (window.LFProd && window.LFProd.all) || []; ls.innerHTML = '';
-        P.forEach(function (p) { if (!p.entry || p.entry.indexOf(location.host + location.pathname) >= 0) { return; } var r = el('button', B + 'display:block;margin:0 auto;font-size:12.5px', p.n); r.type = 'button'; r.onclick = function () { ask(p, r); }; ls.appendChild(r); });
-        ls.style.display = 'block'; tg.textContent = '사랑흐름 서비스 ▴'; tg.setAttribute('aria-expanded', 'true'); w.style.opacity = '.85';
+        P.forEach(function (p) { var here = location.origin.replace('://loveflow', '://www.loveflow') + location.pathname; if (!p.entry || p.entry.indexOf(location.host + location.pathname) >= 0 || (p.pre || []).some(function (x) { return here.indexOf(x) === 0; })) { return; }   /* 보고 있는 상품은 뺌(원장 pre) */ var r = el('button', B + 'display:block;margin:0 auto;font-size:12.5px', p.n); r.type = 'button'; r.onclick = function () { ask(p, r); }; ls.appendChild(r); });
+        ls.style.display = 'block'; tg.textContent = '사랑흐름 서비스 ▴'; tg.setAttribute('aria-expanded', 'true'); if (!lnk) { w.style.opacity = '.85'; } else { ls.style.opacity = '1'; }
       });
     };
   }
-  window.LFMore = { paint: paint, ver: '0.1' };
+  window.LFMore = { paint: paint, ver: '0.2' };
   function auto() { var s = document.querySelectorAll('[data-lf-more]'); for (var i = 0; i < s.length; i++) { paint(s[i]); } }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', auto); } else { auto(); }
 })();
