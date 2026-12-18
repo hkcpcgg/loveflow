@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.8.1 · 261205 · [총괄 · 소통 582 ② · 590번 · 대표 12월 5일 13시 47분 「최대한 깔끔하게」] 큰 창 아래 한 줄 「여러 경로로 여러 분께 한 번에 전해요」 › 「그림 고르고 인사 쓰고, 💬 카톡 단추 한 번이면 끝」(카드 받는 화면 v3.24 · done.js v0.5 와 같은 말) · [무손] 그 밖 v0.8 전부 */
+/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.9 · 261218 · 총괄 · [대표 16:33 봉투 원본 하나 · 실수 목록 41 ~ 43] 봉투를 따로 그리지 않고 CardEnv.inline(uriyagi card/env.js v3.9) · 소리도 원본 자리 · [무손] 그 밖 v0.8.1 전부 */
+/* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.8.1 · 261205 · [총괄 · 소통 582 ② · 590번 · 대표 12월 5일 13시 47분 「최대한 깔끔하게」] 큰 창 아래 한 줄 「여러 경로로 여러 분께 한 번에 전해요」 › 「그림 고르고 인사 쓰고, 💬 카톡 단추 한 번이면 끝」(카드 받는 화면 v3.24 · done.js v0.5 와 같은 말) · [무손] 그 밖 v0.8 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.8 · 261203 · [대표 19시 8분 「포지션이 일반적이지 않음」 → 고름 「가운데 창」] 작은 팝업을 화면 가운데(너비 82% · 최대 330px · 뒤는 살짝 어둡게 · 어두운 곳 누르면 닫힘) · 맨 아래 「오늘 하루 보지 않기 | 닫기」 한 줄 · 위 ✕ 그대로 · [무손] 그 밖 v0.7.2 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.2 · 261203 · 「오늘 하루 보지 않기」 기억 이름을 lfXmasPopOff 로(옛 판이 띄울 때마다 적은 lfXmasPop 때문에 오늘 본 분께 작은 팝업이 안 뜨던 것) */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.1 · 261203 · [대표 18시 57분 「오늘 하루 보지 않기는 넣어 놔야지 · 선택권을 줘야지」] 작은 팝업 · 큰 창 모두 「오늘 하루 보지 않기」(고른 날만 안 뜸 · 위 띠는 남음) · 그냥 ✕ · 닫기는 다음에 또 뜸 */
@@ -74,14 +75,8 @@
     + '#lfxp .notif.off{opacity:0;transform:translateY(-120%)}'
     + '#lfxp .notif img{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain;border:1px solid #eee}'
     + '#lfxp .notif b{display:block;font-size:14px}#lfxp .notif small{display:block;font-size:12.5px;color:#5b6470}'
-    + '#lfxp .env{position:absolute;left:50%;top:100px;width:250px;margin-left:-125px;aspect-ratio:4/3;cursor:pointer;perspective:800px;transition:opacity .35s,transform .35s}'
-    + '#lfxp .env.gone{opacity:0;transform:translateY(30px) scale(.94);pointer-events:none}'
-    + '#lfxp .env .back{position:absolute;inset:0;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35)}'
-    + '#lfxp .env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;transition:transform .8s ease,opacity .3s ease .5s}'
-    + '#lfxp .env .flap svg{width:100%;height:100%;display:block}'
-    + '#lfxp .env .seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:48px;height:48px;z-index:4;transition:opacity .3s,transform .3s}'
-    + '#lfxp .env .front{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 14px;font:700 16px "Gowun Batang",serif}'
-    + '#lfxp .env.open .flap{transform:rotateX(180deg);opacity:0}#lfxp .env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4)}'
+    + '#lfxp .xenv{position:absolute;left:50%;top:100px;width:300px;margin-left:-150px;aspect-ratio:4/3;cursor:pointer;perspective:800px;transition:opacity .35s,transform .35s}'
+    + '#lfxp #lfxpEh,#lfxp #lfxpEh.cepv{width:100%;max-width:none;margin:0}#lfxp .xenv.gone{opacity:0;transform:translateY(30px) scale(.94);pointer-events:none}'
     + '#lfxp .opn{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:11;white-space:nowrap;padding:12px 24px;border-radius:999px;border:1px solid #E7C873;background:#C8202F;color:#fff;font:700 16px "Noto Sans KR";cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .3s}'
     + '#lfxp .opn.off{opacity:0;pointer-events:none}'
     + '#lfxp .end{position:absolute;left:0;right:0;top:410px;z-index:22;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .35s,transform .35s}'
@@ -232,13 +227,7 @@
     + '<h2>크리스마스에 전한 마음,<br>새해에도 이어 가세요.</h2>'
     + '<div class="scene" id="lfxpScene">'
     + '<div class="notif" id="lfxpNotif"><img alt="" src="' + LOGO + '"><span><b>💌 카드가 도착했어요</b><small>복요리 맛집 다복에서 카드를 보냈어요</small></span></div>'
-    + '<div class="env" id="lfxpEnv" role="button" tabindex="0" aria-label="봉투 열어 보기">'
-    + '<div class="back"></div>'
-    + '<div class="flap"><svg viewBox="0 0 100 58" preserveAspectRatio="none"><path d="M0 0 H100 L50 56 Z" fill="#a8222c"/><path d="M0 0 L50 56 L100 0" fill="none" stroke="#e7c873" stroke-width=".6"/></svg></div>'
-    + '<div class="seal"></div>'
-    + '<div class="front" id="lfxpWhom">다복 손님 여러분께</div>'
-    + '</div>'
-    + '<div class="card" id="lfxpCard">'
+    + '<div class="xenv" id="lfxpEnv" role="button" tabindex="0" aria-label="봉투 열어 보기"><div id="lfxpEh"></div></div>'     + '<div class="card" id="lfxpCard">'
     + '<img alt="" id="lfxpImg">'
     + '<div class="bd" id="lfxpTxt"></div>'
     + '<div class="meta" id="lfxpMeta"><span>복요리 맛집 다복 드림</span><img alt="다복 도장" src="' + CHOP + '"></div>'
@@ -311,7 +300,7 @@
   }
 
   /* ── 봉투 열기 장면(손님이 누를 때만) ── */
-  var P = null, T = [], typing = null, busy = false;
+  var P = null, EH = null, T = [], typing = null, busy = false;
   function at(ms, f) { T.push(setTimeout(f, ms)); }
   function stop() { T.forEach(clearTimeout); T = []; if (typing) { clearInterval(typing); typing = null; } busy = false; }
   function cls(id, c, on) { var e = $(id); if (e) { e.classList.toggle(c, on); } }
@@ -330,7 +319,7 @@
     ['go2', 'go3', 'go4'].forEach(function (c) { cls('lfxpSend', c, false); });
     cls('lfxpCard', 'fold', false); cls('lfxpVc', 'play', false);
     cls('lfxpNotif', 'off', false); cls('lfxpOpen', 'off', false); cls('lfxpEnd', 'on', false); cls('lfxpScene', 'ended', false);
-    var e = $('lfxpEnv'); if (e) { e.classList.remove('open', 'gone'); }
+    var e = $('lfxpEnv'); if (e) { e.classList.remove('open', 'gone'); } if (EH) { EH.shut(); }
     var tx = $('lfxpTxt'); if (tx) { tx.textContent = ''; }
     var tp = $('lfxpTap'); if (tp) { tp.style.left = '50%'; tp.style.top = '420px'; }
   }
@@ -339,7 +328,7 @@
     reset(); busy = true; tag('xpop_env_open');
     cls('lfxpOpen', 'off', true);
     snd('dingdong'); var n = $('lfxpNotif'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
-    at(500, function () { finger($('lfxpEnv').querySelector('.seal'), function () { snd('tuk'); cls('lfxpEnv', 'open', true); }); });
+    at(500, function () { finger($('lfxpEnv').querySelector('.seal') || $('lfxpEnv'), function () { if (EH) { EH.open(); } cls('lfxpEnv', 'open', true); }); });
     at(1700, function () { cls('lfxpNotif', 'off', true); cls('lfxpEnv', 'gone', true); });
     at(1900, function () {
       cls('lfxpCard', 'on', true); snd('sagak'); cls('lfxpPts', 'dim', false);
@@ -428,8 +417,8 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('on'); }); });
     tag('xpop_show');
     load('/lf/fx.js?v=5', function () { return !!window.LFFx; }, function () { });
-    load('/card/pack.js?v=4', function () { return !!window.LFPack; }, function () {
-      try { if (window.LFPack) { P = LFPack.random(); LFPack.dress($('lfxpEnv'), P, { ink: $('lfxpWhom') }); } } catch (e) { }
+    load('https://uriyagi.kr/card/env.js?v=3.9', function () { return !!window.CardEnv && !!CardEnv.inline; }, function () {   /* ★v0.9 봉투 원본 하나(대표 12/18 16:33) */
+      try { EH = CardEnv.inline($('lfxpEh'), { rcv: '다복 손님께', name: '유형숙', paid: 1 }, { still: 1 }); } catch (e) { }
     });
   }
 
