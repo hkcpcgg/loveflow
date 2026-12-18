@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v2.3 · 261218 · [대표 15:30] 6. 봉투 보기에서 봉투 소리가 다시 남(들어올 때 · 누를 때 · 봉투 바꾸기) — 봉투는 그대로 안 열림
+/* ★ 현재 버전 ▶ card/make-one.js · v2.4 · 261218 · [대표 17:18 최종 검토] 7번 작은 봉투에서 「고객님께」가 「고객님 / 께」로 갈리던 것 — 작게 줄일 때 폭을 줄이지 않고 봉투 전체를 그대로 줄임(zoom .6) — 받는 분 글 · 보내는 분 이름이 봉투 밖으로 나가지 않음
+   (이전) card/make-one.js · v2.3 · 261218 · [대표 15:30] 6. 봉투 보기에서 봉투 소리가 다시 남(들어올 때 · 누를 때 · 봉투 바꾸기) — 봉투는 그대로 안 열림
    (이전) ★ 현재 버전 ▶ card/make-one.js · v2.2 · 261218 · [대표 12/18 10:02 · 10:04] 5번 설명 글 · 6번 봉투 보기는 봉투만(열지 않음) · 휴대폰 뒤로 가기는 앞 줄로 · 「만들던 카드를 이어서 만들어요」 · (이전) v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
    (이전) v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
    (이전) v1.8 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
@@ -74,7 +75,7 @@
     + '.oOld{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}.oPr{margin:0;text-align:center;font-size:15px}'
     + '#one .sendp{display:block;max-width:none;margin:0;padding:4px 0;box-shadow:none;border-radius:0}'
     + '@media(min-width:761px){#oR{height:calc(100vh - var(--ot,52px) - var(--ob,0px));height:calc(100dvh - var(--ot,52px) - var(--ob,0px));overflow:auto;scroll-padding-top:8px}.oS{scroll-margin-top:8px}}'
-    + '@media(max-width:760px){#one.big #oR{display:flex;flex-direction:column}#one.snd #oL{height:27vh;height:27dvh}#one.snd #oE{width:206px;padding:0}#one.snd #oE .seal{width:42px;height:42px}#one.big .oS:not(.on):not(.nx){display:none}#one{grid-template-columns:minmax(0,1fr)}#oL{height:calc(44vh - 20px);height:calc(44dvh - 20px);padding:8px 10px;gap:6px}#one.big #oL{height:calc(62vh - 40px);height:calc(62dvh - 40px)}.oT b{font-size:15.5px;padding:3px 9px}#oE{width:min(100%,280px)}#one.big #oE{width:min(100%,360px)}#one .full{width:min(100%,320px)}#one.big .full{width:100%}#oE p.oh{margin-top:4px;font-size:15px}.oKey{font-size:13.5px;gap:4px 10px}}'
+    + '@media(max-width:760px){#one.big #oR{display:flex;flex-direction:column}#one.snd #oL{height:27vh;height:27dvh}#one.snd #oE{width:340px;max-width:none;padding:0;zoom:.6}#one.snd #oE .seal{width:42px;height:42px}#one.big .oS:not(.on):not(.nx){display:none}#one{grid-template-columns:minmax(0,1fr)}#oL{height:calc(44vh - 20px);height:calc(44dvh - 20px);padding:8px 10px;gap:6px}#one.big #oL{height:calc(62vh - 40px);height:calc(62dvh - 40px)}.oT b{font-size:15.5px;padding:3px 9px}#oE{width:min(100%,280px)}#one.big #oE{width:min(100%,360px)}#one .full{width:min(100%,320px)}#one.big .full{width:100%}#oE p.oh{margin-top:4px;font-size:15px}.oKey{font-size:13.5px;gap:4px 10px}}'
     + '@media(prefers-reduced-motion:reduce){.oF,.oF::after,#one .full.pop{animation:none}}';
   D.head.appendChild(css);
 
