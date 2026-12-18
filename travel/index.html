@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </main>
 <div id="lfFoot"></div>
 <div class="hdim" id="hDim"></div>
-<div class="hsheet" id="hSheet" role="dialog" aria-modal="true"></div>
+<div class="hsheet" id="hSheet" role="dialog" aria-modal="true"></div><script src="/lf/stay.js?v=3"></script>
 <script>
 var HS={
   hanmadi:{t:'마음 한마디',s:'무료로 해 보기',ic:'word',c:'#E59273',p:'그 사람과 나 사이는 지금 어떤 계절일까요? 건반을 누르며 지금 마음을 한마디로 남기고, 카톡으로 보낼 수 있어요.',go:['마음 한마디 해 보기','/hanmadi/']},
@@ -150,6 +150,8 @@ function hOpen(k){
 }
 function hClose(){ document.getElementById('hDim').classList.remove('on'); document.getElementById('hSheet').classList.remove('on'); }
 document.getElementById('hDim').onclick=hClose;
+/* 총괄-1218-07 ③ 자세히 창이 열린 채 휴대폰 뒤로 가기 = 창만 닫힘(lf/stay.js v0.2) */
+if(window.LFStay&&LFStay.guard){ LFStay.guard(document.getElementById('hSheet'),hClose); }
 (function(){ var ts=document.querySelectorAll('.tile'); for(var i=0;i<ts.length;i++){ ts[i].onclick=function(){ hOpen(this.getAttribute('data-k')); }; } })();
 (function(){ var y0=null, sh=document.getElementById('hSheet');
   sh.addEventListener('touchstart',function(e){ y0=e.touches[0].clientY; },{passive:true});
