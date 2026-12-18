@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/gift/index.html · v1.9 · 261218 · 상품 공사 · [대표 13:09] 기능은 한 줄 「📱 모바일 마음카드 기능 여섯 가지 ▾」 · 누르면 그 자리에 펼쳐 아이콘 + 설명(「이런 기능은 이렇게 쓰여요」 · 두 칸 여섯 · 이름 + 짧은 한 줄 · 대표 13:12 「너무 길어 · 서술형 말고 직관적으로」) · 그 밑 영상 · 「나도 만들어 보기 ›」 · [대표 13:45 「하나 있으면 된다」] 만들기 단추는 맨 밑 하나만(위 선물권 상자의 「선물권으로 내 카드 만들기」는 이 화면에서만 숨김 · 주소는 그대로 씀)
+<!-- ★ 현재 버전 ▶ card/gift/index.html · v2.0 · 261218 · 상품 공사 · [총괄-1218-17 · 실수 목록 41 ~ 43 · 대표 16:33] 손으로 그린 빨간 봉투를 걷고 원본 봉투(CardEnv.cover · uriyagi card/env.js + card/pack.js)로 · 소리도 원본 엔진 · 카톡 그림 og.jpg?v=3 = CardEnv.png 로 찍은 것(글자 박지 않음)
+     (이전) card/gift/index.html · v1.9 · 261218 · 상품 공사 · [대표 13:09] 기능은 한 줄 「📱 모바일 마음카드 기능 여섯 가지 ▾」 · 누르면 그 자리에 펼쳐 아이콘 + 설명(「이런 기능은 이렇게 쓰여요」 · 두 칸 여섯 · 이름 + 짧은 한 줄 · 대표 13:12 「너무 길어 · 서술형 말고 직관적으로」) · 그 밑 영상 · 「나도 만들어 보기 ›」 · [대표 13:45 「하나 있으면 된다」] 만들기 단추는 맨 밑 하나만(위 선물권 상자의 「선물권으로 내 카드 만들기」는 이 화면에서만 숨김 · 주소는 그대로 씀)
      (이전) card/gift/index.html · v1.8 · 261218 · [대표 10:43] 아이콘 여섯은 보여 주기만 · 영상 단추 하나 · 영상이 열린 채 뒤로 가기 = 영상만 닫힘
      (이전) card/gift/index.html · v1.7 · 261217 · [대표 16:36 · 16:41] 여러 명에게 보낸 주소(open=1)는 봉투 없이 바로 · 보내기 단추 둘 · (이전) v1.6 · 261217 · 상품 공사 · [대표 12/17 10:38 · 총괄-1217-03] 들어온 곳 나누어 셈 from = friend(1:1) · family(가족방) · room(단체방) · fb · band · kakao · 공개용 주소 /card/gift/open/
      (이전) card/gift/index.html · v1.5 · 261215 · 상품 공사 · [대표 20:29 · 20:38 순서 · 한 흐름] 선물권 바로 밑에 「내 카드 만들기」 · 「다른 분께도 보내기」, 설명 아이콘 여섯은 그 아래 · 홈 화면 추가 띠 안 보임 · 단추 색 남색 · 손가락 · [무손] 그 밖 v1.4 전부
@@ -20,7 +21,7 @@
 <meta property="og:site_name" content="사랑흐름">
 <meta property="og:title" content="모바일 마음카드 선물권 · 사랑흐름">
 <meta property="og:description" content="고마운 분께 · 봉투를 열어 보세요">
-<meta property="og:image" content="https://www.loveflow.ai.kr/card/gift/og.jpg?v=2">
+<meta property="og:image" content="https://www.loveflow.ai.kr/card/gift/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.loveflow.ai.kr/card/gift/">
@@ -59,19 +60,7 @@ img{max-width:100%}
 .lf-backdrop.open{opacity:1;visibility:visible}
 
 main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
-/* ① 봉투 */
-.envcard{background:#f3ece0;border-radius:14px;padding:44px 12px 30px;text-align:center;cursor:pointer;user-select:none}
-.env{width:260px;height:172px;margin:0 auto 22px;position:relative}
-.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#c43a35,#9d2420);border-radius:6px;box-shadow:0 10px 24px rgba(90,20,20,.35)}
-.env .flap{position:absolute;left:0;right:0;top:0;height:104px;background:linear-gradient(#b52e2a,#8f1f1c);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));transform-origin:50% 0;transition:transform .7s ease;z-index:2}
-.env .seal{position:absolute;left:50%;top:80px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6dfa6,#d4a64a 55%,#a97b26);box-shadow:0 2px 4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#8a5f14;font-size:18px;z-index:3;transition:opacity .3s}
-.env .stamp{position:absolute;right:14px;top:12px;width:38px;height:47px;padding:3px;background:#fffaf0;outline:3px dotted #a82824;outline-offset:-2px;transform:rotate(4deg);z-index:4;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.env .stamp i{display:block;width:100%;height:100%;background:#1f5a3a;position:relative}
-.env .stamp svg{position:absolute;inset:0;width:100%;height:100%}
-.env .to{position:absolute;left:18px;top:57%;transform:translateY(-50%);color:#fff4e0;font-family:"Nanum Pen Script",cursive;font-size:25px;line-height:1;z-index:1}.env .fr{position:absolute;right:16px;bottom:11px;display:flex;align-items:center;gap:6px;color:#fff4e0;font-family:"Nanum Pen Script",cursive;font-size:25px;line-height:1;z-index:1}.env .fr i{width:29px;height:29px;border:1.6px solid #f4d58d;border-radius:4px;color:#f4d58d;display:flex;align-items:center;justify-content:center;text-align:center;font:800 9px/1.1 "Nanum Myeongjo",serif;transform:rotate(-5deg)}   /* 봉투 겉면 원칙(대표 12/15 18:28 · 18:41 · 12/17 22:37): 받는 분 = 봉인 왼쪽 가운데 · 보내는 분 이름과 서명 = 오른쪽 아래 */
 .open{display:inline-block;border:0;background:#fff;color:var(--n2);font:inherit;font-weight:700;border-radius:24px;padding:12px 30px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:pointer}
-.envcard.op .flap{transform:rotateX(180deg)}
-.envcard.op .seal{opacity:0}
 /* ② 선물권 */
 #vp{display:none}
 #vp.on{display:block;animation:up .6s ease both}
@@ -105,7 +94,7 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 .use{margin:14px 2px 0;font-size:14px;color:#444;line-height:1.6;text-align:center}
 .use b{color:#8a5530}.free{margin:16px 0 0;text-align:center;font-size:18px;font-weight:800;line-height:1.5;color:#16395c;word-break:keep-all}
 .cta::after{content:" ›"}.oF{position:relative}.oF::after{content:"👆";position:absolute;right:14%;bottom:-12px;font-size:32px;line-height:1;pointer-events:none;animation:oTa 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oTa{0%,100%{transform:translateY(8px);opacity:.4}50%{transform:translateY(-3px);opacity:1}}@media(prefers-reduced-motion:reduce){.oF::after{animation:none}}.cta{display:block;margin-top:14px;background:#1E4A76;color:#fff;text-align:center;font-weight:800;font-size:17px;padding:16px;border-radius:12px;text-decoration:none}
-#lfhBand{display:none!important}.envcard{background:none!important;min-height:calc(100vh - 190px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0!important}.et{margin:0 0 18px;font-size:18px;font-weight:800;color:#16395c}.open{background:none!important;box-shadow:none!important;color:#5c5348!important;font-size:15px!important;font-weight:600!important;padding:12px!important}.ic{margin-top:22px!important}
+#lfhBand{display:none!important}.et{margin:0 0 18px;font-size:18px;font-weight:800;color:#16395c}.open{background:none!important;box-shadow:none!important;color:#5c5348!important;font-size:15px!important;font-weight:600!important;padding:12px!important}.ic{margin-top:22px!important}
 </style></head><body data-lf-title="마음카드 선물권">
 <div class="lf-nav">
   <a class="lf-nav-home" href="/"><img class="lf-nav-logo" src="https://raw.githubusercontent.com/hkcpcgg/loveflow/main/logo.png" alt=""><span>사랑흐름</span></a>
@@ -121,10 +110,6 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 </nav>
 
 <main>
-<div class="envcard" id="env" role="button" tabindex="0" aria-label="봉투 열기"><p class="et">모바일 마음카드 선물권이 도착했어요</p>
-  <div class="env"><div class="body"></div><div class="stamp"><i><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M15 5 L22 17 H18 L24 26 H6 L12 17 H8Z" fill="#7fbf8e"/><rect x="13.5" y="26" width="3" height="4" fill="#8a5f14"/><path d="M15 2.5 l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#e8c56a"/><text x="15" y="35.5" font-size="4.6" fill="#e8c56a" text-anchor="middle" font-family="sans-serif">2026</text></svg></i></div><div class="flap"></div><div class="seal">♥</div><div class="to">고마운 분께</div><div class="fr">사랑흐름 드림<i>사랑<br>흐름</i></div></div>
-  <button type="button" class="open" id="openBtn">👆 아무 데나 누르면 봉투가 열려요</button>
-</div>
 <section id="vp">
 <div class="gv">
       <div class="frame"></div>
@@ -177,16 +162,12 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 <script>
 /* v1.4 기간 안 = 다른 분께 보내기 · 지나면 안내와 마음 카드 입구 */
 if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.getElementById('gShare').innerHTML='<div class="free">선물권 사용 기간이 끝났어요</div><div class="use">12월 25일까지 쓸 수 있는 선물권이었어요.</div><a class="cta" href="/card/home.html">마음 카드 만들기</a>'; try{ localStorage.removeItem('lf_event'); }catch(e){} } }
-(function(){
-  var env=document.getElementById('env'), vp=document.getElementById('vp'), done=false;
-  function open(){
-    if(done){return;} done=true; env.classList.add('op');
-    try{ if(window.gtag){ gtag('event','lf_gift',{step:'open'}); } }catch(e){}
-    setTimeout(function(){ env.style.display='none'; vp.classList.add('on'); window.scrollTo(0,0); }, 750);
-  }
-  if(/[?&]open=1\b/.test(location.search)){ done=true; env.style.display='none'; vp.classList.add('on'); }   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
-  env.onclick=open;
-  env.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
+(function(){   /* v2.0 총괄-1218-17 · 실수 목록 41 — 봉투는 원본 부품 하나(uriyagi card/env.js CardEnv + card/pack.js) · 손으로 그린 빨간 봉투 걷음 · 소리는 원본 엔진 자리 */
+  var vp=document.getElementById('vp'); vp.classList.add('on');
+  if(/[?&]open=1\b/.test(location.search)){ return; }   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
+  function go(){ try{ CardEnv.cover({what:'선물권', line:'고마운 분께', ct:'모바일 마음카드 선물권이 도착했어요', paid:false}); try{ if(window.gtag){ gtag('event','lf_gift',{step:'env'}); } }catch(e){} }catch(e){} }
+  if(window.CardEnv){ go(); return; }
+  var t=document.createElement('script'); t.src='https://uriyagi.kr/card/env.js?v=3'; t.onload=go; document.head.appendChild(t);
 })();
 
 (function(){
