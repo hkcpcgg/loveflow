@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
+/* ★ 현재 버전 ▶ card/make-one.js · v2.2 · 261218 · [대표 12/18 10:02 · 10:04] 5번 설명 글 · 6번 봉투 보기는 봉투만(열지 않음) · 휴대폰 뒤로 가기는 앞 줄로 · 「만들던 카드를 이어서 만들어요」 · (이전) v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
    (이전) v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
    (이전) v1.8 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
    (이전) v1.7 · [대표 18:41] 보내는 분은 봉투 오른쪽 아래 · 완성 자리 맨 아래에 「선물권도 함께 보내 보세요」(lf/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임)
@@ -170,7 +170,7 @@
 
   /* 5. 모바일로 연결하기 — 왜 › 채우기 셋(lf/biz.js) › 더 넣기 */
   var b5 = body('biz'), at = $('att'), ph = D.querySelector('.photos2'); at.hidden = true; ph.hidden = true;
-  b5.appendChild(el('p', 'oW', '넣으면 카드에 전화 · 내비 단추가 생겨요.'));
+  b5.appendChild(el('p', 'oW', '전화번호와 주소를 넣으면, 받는 분이 카드에서 바로 전화를 걸고 길을 찾아요.'));
   b5.appendChild($('lfBiz')); $('lfBiz').addEventListener('click', function () { setTimeout(guide, 80); });
   b5.appendChild(pill('예약 · 카톡 · 사진 더 넣기', function () { at.hidden = ph.hidden = !at.hidden; })); b5.appendChild(at); b5.appendChild(ph);
   /* 명함 — 단추 하나를 누르면 그 속에서 고름: 사진 찍기 · 이미지 불러오기 · 사랑흐름 명함에서 불러오기(동의 · 읽기는 우리 이야기 부속 그대로) */
@@ -205,7 +205,7 @@
     try { if (window.LFPack && ST.pack && !ST.mute) { LFPack.sound(ST.pack.sound); } } catch (x) { } cheer();
     setTimeout(function () { e.classList.remove('op'); if (step === 'env') { opened = true; done.env = 1; } all(); see('card'); $('full').classList.remove('pop'); void $('full').offsetWidth; $('full').classList.add('pop'); $('oV').scrollTop = 0; setTimeout(function () { $('oV').scrollTo({ top: $('oV').scrollHeight, behavior: 'smooth' }); }, 1700); }, 1200);
   }
-  $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { openEnv(); } }; $('oE').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } };
+  $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { toast('받는 분이 이 봉투를 열면 카드가 나와요'); } };   /* 대표 12/18 10:04 봉투 보기는 봉투만 · 여는 것은 받는 분 */
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
   function tell() { if (!gift7()) { return; } var g = $('oG'); g.hidden = false; if (nyArt()) { g.textContent = NYN ? '새해 카드 · ' + NYN + '원' : '새해 카드'; return; } g.textContent = LFGift.used() ? '선물권은 이미 쓰셨어요' + (NYN ? ' · 새 카드는 보낼 때 ' + NYN + '원' : '') : '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
   try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); np.textContent = '새해 카드는 ' + NYN + '원' + (gift7() ? ' · 선물권은 크리스마스 그림만' : '이에요'); arts(); tell(); var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = (gift7() && !LFGift.used()) ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
@@ -280,14 +280,14 @@
     each(wc.children, function (b, i) { b.classList.toggle('sel', ST.whoI === i); });
     again.hidden = !opened; var nk = nextK(), go = ready(); each(one.querySelectorAll('.oS'), function (r) { var x = r.dataset.s === nk && go; r.classList.toggle('nx', x); if (x && step === 'biz' && !done.biz) { r.querySelector('.oH').children[1].textContent = '건너뛰기'; } });
     if (step === 'env' && !opened && !pr.textContent) { b6.hidden = true; } $('oE').classList.toggle('ch', step === 'env');
-    $('oE').querySelector('.oh').textContent = step === 'env' ? '눌러서 열어 보세요' : '';
+    $('oE').querySelector('.oh').textContent = '';
     one.classList.toggle('big', step === 'env'); one.classList.toggle('snd', step === 'send');
     try { if (window.LFX_crumb) { LFX_crumb('마음 카드 만들기', name(step)); } } catch (e) { }
   }
   /* 손가락 — 지금 누를 곳 하나에만 */
   function guide() {
     each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); var t = null, b = step !== 'send' && body(step);
-    if (step === 'env') { t = opened ? row('send').querySelector('.oH') : $('oE'); }
+    if (step === 'env') { t = row('send').querySelector('.oH'); }
     else if (step === 'send') { t = wt.hidden ? $('lfevGo') : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
     else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], msg: gl.children[0], sig: nf, biz: [].filter.call($('lfBiz').querySelectorAll('button,input'), function (x) { return x.offsetParent && !x.value; })[0] }[step]; } }
     if (step === 'sig' && named1() && !ST.hw.sig) { t = pad; }
@@ -299,7 +299,7 @@
     setTimeout(function () { focus1(); if (k === 'env' && innerWidth <= 760) { top1(); } else { var r = row(k); D.documentElement.style.setProperty('--st', ((innerWidth <= 760 ? $('oL').getBoundingClientRect().height : 0) + bar()) + 'px'); if (innerWidth > 760) { window.scrollTo(0, 0); var R = $('oR'); R.scrollTo({ top: r.getBoundingClientRect().top - R.getBoundingClientRect().top + R.scrollTop - 10, behavior: 'smooth' }); } else { r.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } }, k === 'send' ? 260 : 60);
   }
   function open(k) {
-    if (edit) { edit = false; } step = k; if (k === 'env') { opened = false; }
+    if (edit) { edit = false; } step = k; if (k === 'env') { opened = false; done.env = 1; }
     if (k === 'send') { one.classList.remove('big'); }
     all(); if (k === 'sig') { HT = 'sig'; setTimeout(function () { fit(); loadHW('sig'); }, 30); }
     if (k === 'biz') { mountBiz(); photoBoxes(); drawAtt(); guide(); }
@@ -316,6 +316,8 @@
   function bar() { var t = D.querySelector('.lfx-top'); return t ? Math.round(t.getBoundingClientRect().height) : 56; }
   window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { for (var i = 1; i < 6; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
   $('mute').onclick = null;
+  /* 대표 12/18 10:04 휴대폰 뒤로 가기를 누르면 화면 밖으로 나가 버림 → 앞 줄로(1번에서 누르면 그때 나감) */
+  try { history.pushState({ lfo: 1 }, '', location.href); addEventListener('popstate', function () { if (LF_WAY.back()) { history.pushState({ lfo: 1 }, '', location.href); } else { history.back(); } }); } catch (eH) { }
 
   /* ── 만들던 것 — 묻는 창 없이 그대로 이어지고, 「새로 만들기」 하나만 ── */
   var KT = 0, NO = false;
@@ -335,7 +337,7 @@
         var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); return; }
         try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : (o.step === 'send' ? 'env' : o.step || 'art'));
-        if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드예요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
+        if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
       }; } catch (e) { start(); }
     });
   }
