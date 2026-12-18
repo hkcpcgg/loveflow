@@ -1,5 +1,5 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v19 · 261219 · 2상품 · [대표 12/19 08:25 「단톡방에 올릴 내 말 = 지어낸 말」 · 08:26 「예문을 넣어줘 · 크리스마스 카드 한 장 빼고(빼서) 보내보세요」] 단체 칸 이름 걷고 「예문 · 고쳐 쓰셔도 돼요」 · 칸에 예문 넣음
+ * ★ 현재 버전 ▶ lf/gift-share.js · v19 · 261219 · 2상품 · [대표 12/19 08:25 「단톡방에 올릴 내 말 = 지어낸 말」 · 08:26 「예문을 넣어줘 · 크리스마스 카드 한 장 빼고 보내보세요」 · 08:28 「한 장을 빼란 말」] 단체 칸 이름 걷고 「예문 · 고쳐 쓰셔도 돼요」 · 칸 예문 「크리스마스 카드 보내 보세요」
  * (이전) lf/gift-share.js · v18 · 261218 · 2상품 · [대표 21:51 「그분 카톡이 아니라 받는 분 카톡에 보내는 분 봉투 · 두루뭉술하지 말고 구체적으로」] 아래 한 줄이 적은 이름 그대로 「받는 분 카톡에 「○○께 · ○○ 드림」 봉투」 · 단체는 「내 말과 선물권 링크 · 링크를 누르면 봉투 없이 바로 선물권」 · 칸 이름 「받는 분 성함 · 보내는 분 이름」
  * (이전) lf/gift-share.js · v17 · 261218 · 2상품 · [결정 원장 D-06 · 대표 21:34 · 총괄-1218-36] 여러분께 단체로 = 기본 「단톡방에 올릴 내 말」 + 링크(/card/gift/open/ · 그림 없음 · 열면 봉투 없이 바로) · 「봉투에 담아 보내기」(처음 꺼짐) 켜면 「여러분께」 봉투 · 「고마운 분께」 미리 넣은 값 걷음(D-03) · 한 분 한 분께는 그대로
  * (이전) lf/gift-share.js · v16 · 261218 · 2상품 · [대표 20:27 「받는 사람이 봉투 왼쪽 위 · 받는 분이 먼저」] 칸 차례 = 받는 분 › 보내는 분(봉투 겉면 차례와 같게)
@@ -86,7 +86,7 @@
       + '<p class="sh2">이 선물권을 다른 분께도 선물하기<small>선물권을 받으신 분도 무료로 만들 수 있어요</small></p>'
       + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분 한 분께</button><button type="button" class="c1" data-m="many">👥 여러분께 단체로</button></div>'
       + '<div class="pn" hidden><p class="hn"></p>'
-      + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">크리스마스 카드 한 장 빼서 보내 보세요</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
+      + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">크리스마스 카드 보내 보세요</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
       + '<label class="ev2"><input type="checkbox" class="eb"> 봉투에 담아 보내기</label>'
       + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
