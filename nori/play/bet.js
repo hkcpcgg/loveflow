@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ nori/play/bet.js · v1.0 · 261214 · 그때 그 놀이 · 대표 08:43 「어제 지은 놀이는 딱밤 맞기가 안 나와 · 겨루기까지만」 → 대표 10:08 OK
+/* ★ 현재 버전 ▶ nori/play/bet.js · v1.1 · 261218 · 총괄-1218-07 ③ : 「무엇을 걸까요?」 창이 열린 채 휴대폰 뒤로 가기 = 창만 닫힘(화면 밖으로 안 나감) · 닫기 · 시작! 으로 닫으면 막아 둔 한 칸을 조용히 걷음 · 놀이판 안(iframe)에서도 같음
+   (이전) v1.0 · 261214 · 그때 그 놀이 · 대표 08:43 「어제 지은 놀이는 딱밤 맞기가 안 나와 · 겨루기까지만」 → 대표 10:08 OK
    골목 놀이 여섯(/nori/play/*)에 놀이판과 같은 「무엇을 걸까요?」 판을 붙임.
    - 「○○ 사장님과 겨루기」 · 「친구와 폰 하나로」를 누르면 먼저 이 판이 뜸 → 「시작!」 을 누르면 원래 놀이가 시작
    - 고른 것은 놀이판과 같은 열쇠(localStorage nori-bet)에 남음 → 다음에 열어도 그대로
@@ -36,9 +37,12 @@
     if (b.getAttribute('data-b') === 'real') { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); var sm = b.querySelector('small'); if (!sm._o) sm._o = sm.textContent; sm.textContent = '화면에선 안 돼요 😆 다복 사장님께 직접!'; clearTimeout(sm._t); sm._t = setTimeout(function () { sm.textContent = sm._o; }, 2000); return; }
     BET = b.getAttribute('data-b'); try { localStorage.setItem('nori-bet', BET); } catch (x) {} paint();
   });
-  function open() { paint(); dim.classList.add('on'); sh.classList.add('on'); }
-  function close() { dim.classList.remove('on'); sh.classList.remove('on'); }
-  dim.addEventListener('click', close);
+  /* v1.1 뒤로 가기 지킴: 창을 열 때 한 칸을 쌓고, 뒤로 가기가 오면 창만 닫음 · 손으로 닫으면 쌓은 칸을 조용히 되돌림 */
+  var held = 0, quiet = 0;
+  function open() { paint(); dim.classList.add('on'); sh.classList.add('on'); if (!held) { try { history.pushState({ nbBet: 1 }, ''); held = 1; } catch (x) { held = 0; } } }
+  function close(byBack) { dim.classList.remove('on'); sh.classList.remove('on'); if (held && byBack !== true) { held = 0; quiet = 1; try { history.back(); } catch (x) { quiet = 0; } } else { held = 0; } }
+  window.addEventListener('popstate', function (e) { if (quiet) { quiet = 0; e.stopImmediatePropagation(); return; } if (held && sh.classList.contains('on')) { e.stopImmediatePropagation(); close(true); } }, true);
+  dim.addEventListener('click', function () { close(); });
   sh.querySelector('.nb-go').addEventListener('click', function () { close(); ok = true; if (pass) { var p = pass; pass = null; p.click(); } });
   function hook(id, nm) {
     var b = d.getElementById(id); if (!b) return;
