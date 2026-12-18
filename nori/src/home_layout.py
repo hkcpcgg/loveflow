@@ -66,7 +66,7 @@ def restructure(scr):
         return ('<section class="grp"><h2>%s<small>%s</small></h2><div class="games">' % (title, sub)) + ''.join(items) + '</div></section>'
     body = ('<div class="body">'
       '<p class="lure"><span class="shopN">다복</span>에서 즐기는 <span style="white-space:nowrap">옛 놀이 · 게임</span><br><b>푸짐한 선물</b> 받아가세요</p><p class="eduN">교육 시간 연습 판이에요 · 선물 없이 함께 놀아요</p>'
-      '<div class="how"><p>🎲 옛 놀이 · 게임 <b class="nG">43가지</b></p><p>📱 앱 설치 · 가입 없이 <b>바로</b></p><p>👨‍👩‍👧 혼자서도 · 둘이서도 · <b>여럿이 함께</b></p></div>'
+      '<div class="how"><p>🎲 옛 놀이 · 게임 <b class="nG">43가지</b></p><p>👨‍👩‍👧 폰 하나로 혼자서도 · <b>여럿이 함께</b></p></div>'
       '<script>/* 261218 대표 11:21 : 놀이 수는 칸을 세어 맞춤(놀이가 늘어도 그대로) */(function(){function f(){var n=document.querySelectorAll(".grp .games .g:not(.soon)").length,b=document.querySelector(".how .nG");if(b&&n>9)b.textContent=n+"가지";}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();</script>'
       + sec('혼자서 바로', '옛 놀이 · 게임', [newt('rp'), newt('hj'), newt('mj'), newt('br'), newt('aw'), newt('yt'), tiles['dt'], tiles['th'], tiles['pt'], tiles['bw'], newt('jg'), newt('gg'), newt('mg'), newt('bn'), newt('ru'), newt('gm'), newt('gr'), newt('gl'), newt('bc'), newt('bm'), newt('cg'), newt('tg'), newt('pk'), newt('jr'), newt('jk'), newt('bd')])
       + sec('둘이서 겨루기', '폰 하나로 번갈아', [tiles['om'], tiles['ak'], tiles['tk'], tiles['rd'], tiles['mb'], newt('yn')])
