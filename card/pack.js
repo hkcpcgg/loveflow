@@ -1,3 +1,4 @@
+/* ★ card/pack.js · v1.9 · 261218 · 총괄 · [대표 17:16] 보딩 패스 · 옛 우체국 봉투의 덮개 밑 글(끝만 비침) 걷음 · [무손] 그 밖 v1.8 전부 */
 /* ★ 현재 버전 ▶ card/pack.js · v1.8 · 261218 · [대표 15:30] 봉투 위 덮개(삼각형)를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게 — 밝은 봉투에서 덮개만 회색으로 보이던 것
    (이전) card/pack.js · v1.7 · 261217 · 봉투 겉면 원칙(받는 분 왼쪽 가운데 · 보내는 분 오른쪽 아래) 자리에 무늬가 겹치지 않게 · 바코드 · 색동 · 호랑가시 · 아래 별
    (이전) card/pack.js · v1.6 · 261203 · [대표 18시 41분 「도형을 원형과 사각 두 개로」] 직접 써넣기 도장 모양 둘 — 네모('t-') · 동그라미('o-') · [무손] 그 밖 v1.5 전부
@@ -56,7 +57,7 @@
     } else if (e.t === 'pass') {
       o += '<rect x="0" y="0" width="400" height="46" fill="' + m + '"/><rect x="300" y="46" width="100" height="254" fill="' + m + '" opacity=".1"/>';
       o += '<path d="M300 52V296" stroke="' + m + '" stroke-width="2" stroke-dasharray="6 6"/>';
-      o += '<text x="20" y="31" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif" letter-spacing="3">사랑흐름 · 마음 탑승권</text>';
+      /* v1.9 덮개 밑에 숨어 끝만 비치던 「사랑흐름 · 마음 탑승권」 글 걷음(대표 12/18 17:16) */
       o += '<path d="M352 18l14 6-14 6-2-4 6-2-6-2z" fill="#fff"/>';
       /* 바코드는 걷음 — 보내는 분 이름과 서명이 오른쪽 아래에 앉음(대표 12/15 18:41) */
     } else if (e.t === 'window') {
@@ -68,7 +69,7 @@
       var s2 = c[3] || '#2F5FA8', st = '';
       for (var a = -40; a < 440; a += 40) { st += '<path d="M' + a + ' 0l20 0-20 16-20 0z" fill="' + m + '"/><path d="M' + (a + 20) + ' 0l20 0-20 16-20 0z" fill="' + s2 + '"/>'; }
       o += st + '<g transform="translate(0 284)">' + st + '</g>';
-      o += '<text x="24" y="44" font-size="15" font-weight="700" fill="' + s2 + '" font-family="sans-serif" letter-spacing="2">사랑흐름 우체국 · 항공</text>';
+      /* v1.9 덮개 밑에 비치던 「사랑흐름 우체국 · 항공」 글 걷음(대표 12/18 17:16) */
     } else if (e.t === 'kraft') {
       for (var g = 0; g < 40; g++) { o += '<circle cx="' + ((g * 53) % 400) + '" cy="' + ((g * 37) % 300) + '" r="' + (1 + g % 2) + '" fill="' + m + '" opacity=".35"/>'; }
       o += '<path d="M0 150H400M200 0V300" stroke="#F3E7CF" stroke-width="5" opacity=".85"/><path d="M188 138q12 -24 24 0q-12 10 -24 0zM188 162q12 24 24 0" fill="none" stroke="#F3E7CF" stroke-width="4"/>';
