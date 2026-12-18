@@ -1,4 +1,5 @@
-/* ★ card/pack.js · v1.9 · 261218 · 총괄 · [대표 17:16] 보딩 패스 · 옛 우체국 봉투의 덮개 밑 글(끝만 비침) 걷음 · [무손] 그 밖 v1.8 전부 */
+/* ★ card/pack.js · v2.0 · 261218 17:50 · 총괄 · [대표 17:43 「며칠 전 지어 놓은 빨간 봉투 어디 갔지」] 대표 선물권 빨간 봉투(gift-1)와 금빛 하트 봉인(gold)을 원본에 넣음 · 다른 화면도 이 이름으로 꺼내 씀 · [무손] 그 밖 v1.9 전부 */
+/* (이전) ★ card/pack.js · v1.9 · 261218 · 총괄 · [대표 17:16] 보딩 패스 · 옛 우체국 봉투의 덮개 밑 글(끝만 비침) 걷음 · [무손] 그 밖 v1.8 전부 */
 /* ★ 현재 버전 ▶ card/pack.js · v1.8 · 261218 · [대표 15:30] 봉투 위 덮개(삼각형)를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게 — 밝은 봉투에서 덮개만 회색으로 보이던 것
    (이전) card/pack.js · v1.7 · 261217 · 봉투 겉면 원칙(받는 분 왼쪽 가운데 · 보내는 분 오른쪽 아래) 자리에 무늬가 겹치지 않게 · 바코드 · 색동 · 호랑가시 · 아래 별
    (이전) card/pack.js · v1.6 · 261203 · [대표 18시 41분 「도형을 원형과 사각 두 개로」] 직접 써넣기 도장 모양 둘 — 네모('t-') · 동그라미('o-') · [무손] 그 밖 v1.5 전부
@@ -36,6 +37,7 @@
     { k: 'airmail', n: '옛 우체국', cn: ['파랑', '초록'], v: [['#FBF8F1', '#C8202F', '#1D2433', '#2F5FA8'], ['#FBF8F1', '#C8202F', '#1D2433', '#2F7D4F']] },
     { k: 'kraft', n: '크라프트', cn: ['밝은 갈색', '짙은 갈색'], v: [['#C9A77C', '#8E6B45', '#2B1F18'], ['#A9845A', '#6E5230', '#FFF6E8']] },
     { k: 'saek', n: '색동', cn: ['흰색', '남색'], v: [['#FFFDF8', '#C8202F', '#1D2433'], ['#1B2C47', '#E6C17A', '#F3E7CF']] },
+    { k: 'gift', n: '선물 빨강', v: [['#B52E2A', '#F4D58D', '#FFF4E0']] },   /* v2.0 대표 12/15 지은 선물권 빨간 봉투를 원본에 넣음(대표 12/18 17:43) */
     { k: 'holly', n: '호랑가시', cn: ['미색', '빨강', '초록'], v: [['#FBF6EE', '#1F7A43', '#3B3328'], ['#B3242C', '#1F7A43', '#FFFFFF'], ['#1F5B3A', '#C8202F', '#FFFFFF']] },
     { k: 'night', n: '겨울밤 별빛', cn: ['남색', '보라'], v: [['#14213D', '#E6C17A', '#F3E7CF'], ['#2A1A40', '#E6C17A', '#F3E7CF']] }
   ];
@@ -54,6 +56,8 @@
     } else if (e.t === 'navy') {
       o += '<rect x="12" y="12" width="376" height="276" fill="none" stroke="' + m + '" stroke-width="3"/><rect x="20" y="20" width="360" height="260" fill="none" stroke="' + m + '" stroke-width="1"/>';
       [[60, 60], [340, 60], [200, 40]].forEach(function (p) { o += '<path d="M' + p[0] + ' ' + (p[1] - 7) + 'l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="' + m + '"/>'; });
+    } else if (e.t === 'gift') {
+      o += '<defs><linearGradient id="lfpkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c43a35"/><stop offset="1" stop-color="#9d2420"/></linearGradient></defs><rect width="400" height="300" fill="url(#lfpkG)"/>';
     } else if (e.t === 'pass') {
       o += '<rect x="0" y="0" width="400" height="46" fill="' + m + '"/><rect x="300" y="46" width="100" height="254" fill="' + m + '" opacity=".1"/>';
       o += '<path d="M300 52V296" stroke="' + m + '" stroke-width="2" stroke-dasharray="6 6"/>';
@@ -181,10 +185,11 @@
   }
 
   /* ── 봉인 넷 ── */
-  var SEAL = [{ k: 'wax', n: '밀랍' }, { k: 'heart', n: '하트' }, { k: 'star', n: '별' }, { k: 'flow', n: '사랑흐름 문양' }];
+  var SEAL = [{ k: 'gold', n: '금빛 하트' }, { k: 'wax', n: '밀랍' }, { k: 'heart', n: '하트' }, { k: 'star', n: '별' }, { k: 'flow', n: '사랑흐름 문양' }];
   function sealSvg(k) {
     var blob = '<path d="M50 4c10 0 14 8 22 10s16 4 18 14-4 16-2 24 6 16-2 24-18 6-24 12-10 10-18 8-14-8-22-10-18-4-20-14 4-16 2-24-6-16 2-24 18-6 24-12 8-8 20-8z" fill="' + (k === 'star' ? '#1B2C47' : k === 'flow' ? '#7A1E2C' : '#A8222C') + '"/><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>';
     var mark;
+    if (k === 'gold') { return svg('0 0 100 100', '<defs><radialGradient id="lfpkGd" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f6dfa6"/><stop offset=".55" stop-color="#d4a64a"/><stop offset="1" stop-color="#a97b26"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#lfpkGd)"/><path d="M50 68c-13-9-20-16-20-24 0-6 4-10 10-10 4 0 8 3 10 6 2-3 6-6 10-6 6 0 10 4 10 10 0 8-7 15-20 24z" fill="#8a2a1f" opacity=".85"/>', ' width="100%" height="100%"'); }   /* v2.0 대표 선물권 금빛 하트 봉인 */
     if (k === 'heart') { mark = '<path d="M50 66c-14-10-22-18-22-27 0-7 5-11 11-11 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 4 11 11 0 9-8 17-22 27z" fill="rgba(255,255,255,.55)"/>'; }
     else if (k === 'star') { mark = '<path d="M50 26l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z" fill="#E6C17A"/>'; }
     else if (k === 'flow') { mark = '<path d="M30 56q10-16 20-6t20-6M30 46q10-16 20-6t20-6" fill="none" stroke="#F3E7CF" stroke-width="4" stroke-linecap="round"/>'; }
