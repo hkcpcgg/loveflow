@@ -66,8 +66,8 @@ def restructure(scr):
         return ('<section class="grp"><h2>%s<small>%s</small></h2><div class="games">' % (title, sub)) + ''.join(items) + '</div></section>'
     body = ('<div class="body">'
       '<p class="lure"><span class="shopN">다복</span>에서 즐기는 <span style="white-space:nowrap">옛 놀이 · 게임</span><br><b>푸짐한 선물</b> 받아가세요</p><p class="eduN">교육 시간 연습 판이에요 · 선물 없이 함께 놀아요</p>'
-      '<div class="how"><p>🎲 옛 놀이 · 게임 <b class="nG">43가지</b></p><p>👨‍👩‍👧 폰 하나로 혼자서도 · <b>여럿이 함께</b></p></div>'
-      '<script>/* 261218 대표 11:21 : 놀이 수는 칸을 세어 맞춤(놀이가 늘어도 그대로) */(function(){function f(){var n=document.querySelectorAll(".grp .games .g:not(.soon)").length,b=document.querySelector(".how .nG");if(b&&n>9)b.textContent=n+"가지";}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();</script>'
+      '<div class="how"><p class="h1">혼자서도 · 둘이서도 · 여럿이 함께<br>옛 놀이 · 게임을 즐겨요</p><p class="h2">링크를 복사해 두면 집에서도 할 수 있어요 <button type="button" class="hcp" id="hCopy">🔗 링크 복사</button></p></div>'
+      '<script>/* 261218 대표 13:53 : 집에서도 — 이 사업장 번호가 붙은 링크를 복사(선물은 그 사업장에서) */(function(){var b=document.getElementById("hCopy");if(!b)return;b.addEventListener("click",function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1],u=location.origin+"/nori/"+(c?"?c="+c:""),done=function(){b.textContent="✓ 복사했어요";setTimeout(function(){b.textContent="🔗 링크 복사";},2000);};try{navigator.clipboard.writeText(u).then(done,function(){prompt("링크",u);});}catch(e){prompt("링크",u);}});})();</script>'
       + sec('혼자서 바로', '옛 놀이 · 게임', [newt('rp'), newt('hj'), newt('mj'), newt('br'), newt('aw'), newt('yt'), tiles['dt'], tiles['th'], tiles['pt'], tiles['bw'], newt('jg'), newt('gg'), newt('mg'), newt('bn'), newt('ru'), newt('gm'), newt('gr'), newt('gl'), newt('bc'), newt('bm'), newt('cg'), newt('tg'), newt('pk'), newt('jr'), newt('jk'), newt('bd')])
       + sec('둘이서 겨루기', '폰 하나로 번갈아', [tiles['om'], tiles['ak'], tiles['tk'], tiles['rd'], tiles['mb'], newt('yn')])
       + sec('여럿이 함께', '폰 하나로 돌려 가며', [newt('sb'), newt('sg'), newt('bk')])
@@ -196,7 +196,7 @@ V02_HOME = '''
 html,body,.app,.body{background:#FFFCF7!important}
 .top{background:#1E4A76!important;color:#fff!important}.top .ttl,.top .ttl i{color:#fff!important}.top button{background:rgba(255,255,255,.14)!important;color:#fff!important}.top .snd,.na-snd{position:relative}.top .snd::before,.na-snd::before{content:"";position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px}
 .lure{color:#2E3A46!important}.lure b{color:#7A3520!important}.lure b.shopN{color:#2E3A46!important}
-.how{margin:10px 0 2px;background:#fff;border-radius:16px;padding:14px;color:#2E3A46;text-align:center}.how .ht{display:block;font-size:16px;font-weight:800;color:#1E4A76;margin-bottom:4px}.how p{margin:0;font-size:15.5px;line-height:1.75;word-break:keep-all;white-space:nowrap}.how p b{color:#1E4A76}.edu .how{display:none}
+.how{margin:10px 0 2px;background:#fff;border-radius:16px;padding:14px;color:#2E3A46;text-align:center}.how .ht{display:block;font-size:16px;font-weight:800;color:#1E4A76;margin-bottom:4px}.how p{margin:0;word-break:keep-all}.how .h1{font-size:17px;line-height:1.5;font-weight:800;color:#1E4A76}.how .h2{margin-top:8px;font-size:14px;line-height:1.6;color:#4A525C}.how .hcp{display:inline-block;margin-left:4px;border:1px solid #1E4A76;background:#fff;color:#1E4A76;border-radius:999px;padding:3px 12px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}.edu .how{display:none}
 /* v3.42 첫 칸 손가락(글 대신 · 처음 온 분께만) */
 .g.tapme{position:relative}.g.tapme::after{content:"👆";position:absolute;left:67%;top:20%;font-size:32px;line-height:1;opacity:.82;pointer-events:none;animation:tapme 1.3s ease-in-out infinite}@keyframes tapme{0%,100%{transform:translateY(7px)}45%{transform:translateY(0) scale(.92)}}@media (prefers-reduced-motion:reduce){.g.tapme::after{animation:none}}
 /* v3.42 놀이 칸을 작게 · 아래 단추 줄은 비치게(대표 12/15 17:34) */
