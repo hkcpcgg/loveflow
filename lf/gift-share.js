@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v15 · 261218 · 2상품 · [대표 20:24 「여럿 같은 지은 말 금지 · 한 분 한 분께 · 여러분께 단체로 · 고마운 분께도 고쳐 쓰게」] 단추 「👤 한 분 한 분께」「👥 여러분께 단체로」 · 단체도 받는 분 칸(처음 「고마운 분께」 · 고쳐 씀)
+ * ★ 현재 버전 ▶ lf/gift-share.js · v16 · 261218 · 2상품 · [대표 20:27 「받는 사람이 봉투 왼쪽 위 · 받는 분이 먼저」] 칸 차례 = 받는 분 › 보내는 분(봉투 겉면 차례와 같게)
+ * (이전) lf/gift-share.js · v15 · 261218 · 2상품 · [대표 20:24 「여럿 같은 지은 말 금지 · 한 분 한 분께 · 여러분께 단체로 · 고마운 분께도 고쳐 쓰게」] 단추 「👤 한 분 한 분께」「👥 여러분께 단체로」 · 단체도 받는 분 칸(처음 「고마운 분께」 · 고쳐 씀)
  * (이전) lf/gift-share.js · v14 · 261218 · 2상품 · [대표 20:19 「누가 받는 거야 · 홍길동은 누구야 · 고른 길에 맞는 설명만」] 머리 「이 선물권으로 마음 카드를 무료로 만들어 보내세요」 · 「이 선물권을 다른 분께도 선물하기 / 받으신 분도 무료로 만들 수 있어요」 · 칸 이름 「보내는 분 · 내 이름」「받는 분 · 그분 이름」(받는 분은 한 분께일 때만) · 고른 길 설명 한 줄 위 · 누르면 뜨는 것 한 줄 아래
  * (이전) lf/gift-share.js · v13 · 261218 · 2상품 · [대표 20:02 「쓸데없는 글 · 중복 걷고 직관적으로 · 누른 길에 필요한 설명만 · 카톡과 링크 복사 나란히」] 「👤 한 분께 · 👥 여럿에게」 둘 › 누르면 그 길의 칸 · 한 줄 · 「💬 카톡 · 🔗 링크 복사」
  * (이전) lf/gift-share.js · v12 · 261218 · 2상품 · [대표 19:55 「밴드 · 페이스북 · 단체 문자는 개인이 아닌데 왜 받는 분 이름?」] 보내는 분 칸 하나 + 「👤 한 분께」(받는 분 칸 · 카톡) / 「👥 여럿에게」(받는 분 없이 「고마운 분께」 · 카톡 단톡방 · 링크 복사)
@@ -82,7 +83,7 @@
       + '<p class="sh2">이 선물권을 다른 분께도 선물하기<small>받으신 분도 무료로 만들 수 있어요</small></p>'
       + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분 한 분께</button><button type="button" class="c1" data-m="many">👥 여러분께 단체로</button></div>'
       + '<div class="pn" hidden><p class="hn"></p>'
-      + '<label class="lb">보내는 분 · 내 이름<input class="fr" maxlength="14" autocomplete="name"></label><label class="lb lt"><span class="ltx">받는 분</span><input class="to" maxlength="14"></label>'
+      + '<label class="lb lt"><span class="ltx">받는 분</span><input class="to" maxlength="14"></label><label class="lb">보내는 분 · 내 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
       + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     /* v10 총괄-1218-28 · 대표 19:22 — 이름 칸 · 받는 분 칸 · 카톡(봉투 그림) · 링크 복사 */
