@@ -1,5 +1,5 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v6 · 261217 · [대표 12/17 16:36 · 16:41] 보내기 단추 둘(lf/send.js) · 선물권 봉투 그림을 대화방에 안 붙임 · (이전) v5 · 들어온 곳(LFG_SRC)을 보내기 · 만들기 셈에 함께 실음 · (이전) v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
+ * ★ 현재 버전 ▶ lf/gift-share.js · v7 · 261218 · [대표 12/18 09:41 「한 명은 봉투, 단체는 링크」] 한 명에게 보내기는 카카오톡에 봉투 그림 · (이전) v6 · 261217 · [대표 12/17 16:36 · 16:41] 보내기 단추 둘(lf/send.js) · 선물권 봉투 그림을 대화방에 안 붙임 · (이전) v5 · 들어온 곳(LFG_SRC)을 보내기 · 만들기 셈에 함께 실음 · (이전) v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
  * (이전) lf/gift-share.js · v3 · 2026-12-15 · 상품 공사 · [대표 20:29 「순서가 바뀌었다 · 보내기를 눌렀다가 다시 들어가게 하지 말 것」] 완성 자리(done)는 따로 보내는 단추를 없애고 「선물권이 카드에 담겼어요」 안내만(받는 카드에 선물권 칸이 저절로 나오므로 한 번만 보내면 됨)
  * (이전) lf/gift-share.js · v2 · 2026-12-15 · 상품 공사 · [대표 18:39 · 18:41 「패턴이 이어지면 좋겠어요」 · 총괄-1215-62] 색과 단추를 마음 카드 한 화면과 하나로 — 남색 = 누르는 단추 · 노랑 = 카카오톡 · 골드 = 테두리 · 밑줄 글자 대신 같은 아이콘 줄(문자 · 다른 앱 · 링크 복사) · 글 · 주소 · 날짜 · 세기는 v1 그대로
  * (이전) lf/gift-share.js · v1 · 2026-12-15 · 총괄 · 대표 12/15 15:59 · 18:33 · 총괄-1215-53
@@ -12,6 +12,13 @@
   var END = Date.UTC(2026, 11, 25, 15, 0, 0), LF = 'https://www.loveflow.ai.kr';
   var T1 = '모바일 마음카드 선물권이 도착했어요', T2 = '받으신 분은 12월 25일까지 무료입니다';
   function on() { return Date.now() < END; }
+  /* ★v7 한 명에게 = 카카오톡에 빨간 봉투 그림 · 단추 「봉투 열기」 / 카카오톡이 안 되면 휴대폰 공유(주소의 미리 보기도 봉투) · 컴퓨터는 복사 */
+  function env1(u) {
+    try { if (window.Kakao) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
+      Kakao.Share.sendDefault({ objectType: 'feed', content: { title: T1, description: T2, imageUrl: LF + '/card/gift/og.jpg?v=2', imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: u, webUrl: u } }, buttons: [{ title: '봉투 열기', link: { mobileWebUrl: u, webUrl: u } }] }); return; } } catch (e) { }
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && navigator.share) { navigator.share({ text: T1 + '\n' + T2, url: u })['catch'](function () { }); return; }
+    LFSend.copy(T1 + '\n' + T2 + '\n' + u);
+  }
   function url(w) { return LF + '/card/gift/?from=' + w; }
   function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
   /* 여러 명에게 — 6마케 37번 ㄴ 두 줄 글에서 높임말이고 누구에게나 맞는 다섯 · 누를 때마다 바뀜 */
@@ -53,7 +60,7 @@
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     LFSend.two(el.querySelector('.two'), { small: 1,
       many: function () { ev(w, 'many'); LFSend.many(line(u), LF + '/card/gift/open/?from=' + w, '선물권 보기'); },
-      one: function () { ev(w, 'one'); LFSend.text(T1 + '\n' + T2, url(w), '봉투 열기'); } });   /* 한 명 = 열면 봉투가 나오는 주소 · 대화방에 선물권 그림은 안 붙음(총괄-1217-12 ⑦) */
+      one: function () { ev(w, 'one'); env1(url(w)); } });   /* 한 명 = 대화방에 봉투 그림 · 열면 봉투(대표 12/18 09:41) */
     return true;
   }
   window.LFGift = { on: on, used: used, make: make, box: box, url: url };
