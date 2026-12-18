@@ -199,7 +199,7 @@ LFOpenVideo.mount('lfOV',{src:'/card/gift/v/promo.mp4?v=1',poster:'/card/gift/v/
 
 (function(){ /* ★v1.9 대표 12/18 13:09 기능은 한 줄 · 누르면 펼쳐 아이콘과 설명 · 그 밑 영상 · 나도 만들어 보기 */
   var b=document.getElementById('fxB'),l=document.getElementById('fxL'); b.onclick=function(){ var o=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',o?'true':'false'); l.hidden=!o; try{ if(o&&window.gtag){ gtag('event','lf_gift',{step:'fx'}); } }catch(e){} };
-  var me=document.getElementById('meGo'), mk=document.querySelector('#gShare a.mk'); if(mk){ me.href=mk.href; } else { me.style.display='none'; }   /* 위 「선물권으로 내 카드 만들기」와 같은 곳 · 마감 뒤 없으면 숨김 */
+  var me=document.getElementById('meGo'), mk=document.querySelector('#gShare a.mk'); if(mk){ me.href=mk.href; if(/mine\.html/.test(mk.getAttribute('href')||'')){ me.textContent='내가 만든 카드 보기 ›'; } } else { me.style.display='none'; }   /* 선물권을 이미 쓴 분 = 「내가 만든 카드 보기」(대표 20:34) */   /* 위 「선물권으로 내 카드 만들기」와 같은 곳 · 마감 뒤 없으면 숨김 */
 })();
 </script>
 <script src="/lf/frame.js?v=55"></script></body></html>
