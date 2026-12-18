@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v2.2 · 261218 · [대표 12/18 10:02 · 10:04] 5번 설명 글 · 6번 봉투 보기는 봉투만(열지 않음) · 휴대폰 뒤로 가기는 앞 줄로 · 「만들던 카드를 이어서 만들어요」 · (이전) v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
+/* ★ 현재 버전 ▶ card/make-one.js · v2.3 · 261218 · [대표 15:30] 6. 봉투 보기에서 봉투 소리가 다시 남(들어올 때 · 누를 때 · 봉투 바꾸기) — 봉투는 그대로 안 열림
+   (이전) ★ 현재 버전 ▶ card/make-one.js · v2.2 · 261218 · [대표 12/18 10:02 · 10:04] 5번 설명 글 · 6번 봉투 보기는 봉투만(열지 않음) · 휴대폰 뒤로 가기는 앞 줄로 · 「만들던 카드를 이어서 만들어요」 · (이전) v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
    (이전) v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
    (이전) v1.8 · [대표 20:29] 완성 자리 차례 = 선물권이 카드에 담김 › 보내기 한 번(따로 선물권 보내기 없앰)
    (이전) v1.7 · [대표 18:41] 보내는 분은 봉투 오른쪽 아래 · 완성 자리 맨 아래에 「선물권도 함께 보내 보세요」(lf/gift-share.js · 12월 25일 밤 12시 뒤 저절로 안 보임)
@@ -197,15 +198,16 @@
   /* 6. 봉투 보기 */
   var b6 = body('env'), e2 = el('div', 'oC'), pr = el('p', 'oPr'), again = pill('봉투 다시 보기', function () { opened = false; all(); top1(); }), EH = [], EI = 0;
   e2.appendChild(again); e2.appendChild(pr); e2.style.alignItems = 'center'; b6.appendChild(e2);
-  function turn(d) { if (!EH.length) { EH = [ST.pack]; EI = 0; } EI += d; if (EI < 0) { EI = 0; EH.unshift(packRand()); } if (EI >= EH.length) { EH.push(packRand()); } ST.pack = EH[EI]; tick(); env(); all(); }
+  function turn(d) { if (!EH.length) { EH = [ST.pack]; EI = 0; } EI += d; if (EI < 0) { EI = 0; EH.unshift(packRand()); } if (EI >= EH.length) { EH.push(packRand()); } ST.pack = EH[EI]; tick(); env(); all(); snd(); }
   var ec = el('div', 'oEc', '봉투 바꾸기'); $('oE').appendChild(arrow('‹', '앞 봉투로 바꾸기', function () { turn(-1); })); $('oE').appendChild(arrow('›', '다음 봉투로 바꾸기', function () { turn(1); })); $('oE').insertBefore(ec, $('oE').firstChild); ec.onclick = function (e) { e.stopPropagation(); turn(1); };
+  function snd() { try { if (window.LFPack && ST.pack && !ST.mute) { LFPack.sound(ST.pack.sound); } } catch (x) { } }   /* v2.3 대표 12/18 15:30 「소리가 없어졌다」 — 6. 봉투 보기에 들어올 때 · 봉투를 누를 때 · 봉투 바꾸기 때 그 봉투 소리(받는 분이 열 때 듣는 소리) */
   function openEnv() {
     if (opened || $('oE').classList.contains('op')) { return; }
     var e = $('oE'); e.classList.add('op'); one.querySelectorAll('.oF').forEach(function (x) { x.classList.remove('oF'); });
     try { if (window.LFPack && ST.pack && !ST.mute) { LFPack.sound(ST.pack.sound); } } catch (x) { } cheer();
     setTimeout(function () { e.classList.remove('op'); if (step === 'env') { opened = true; done.env = 1; } all(); see('card'); $('full').classList.remove('pop'); void $('full').offsetWidth; $('full').classList.add('pop'); $('oV').scrollTop = 0; setTimeout(function () { $('oV').scrollTo({ top: $('oV').scrollHeight, behavior: 'smooth' }); }, 1700); }, 1200);
   }
-  $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { toast('받는 분이 이 봉투를 열면 카드가 나와요'); } };   /* 대표 12/18 10:04 봉투 보기는 봉투만 · 여는 것은 받는 분 */
+  $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { snd(); toast('받는 분이 이 봉투를 열면 이 소리와 함께 카드가 나와요'); } };   /* 대표 12/18 10:04 봉투 보기는 봉투만 · 여는 것은 받는 분 */
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
   function tell() { if (!gift7()) { return; } var g = $('oG'); g.hidden = false; if (nyArt()) { g.textContent = NYN ? '새해 카드 · ' + NYN + '원' : '새해 카드'; return; } g.textContent = LFGift.used() ? '선물권은 이미 쓰셨어요' + (NYN ? ' · 새 카드는 보낼 때 ' + NYN + '원' : '') : '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
   try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); np.textContent = '새해 카드는 ' + NYN + '원' + (gift7() ? ' · 선물권은 크리스마스 그림만' : '이에요'); arts(); tell(); var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = (gift7() && !LFGift.used()) ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
@@ -299,7 +301,7 @@
     setTimeout(function () { focus1(); if (k === 'env' && innerWidth <= 760) { top1(); } else { var r = row(k); D.documentElement.style.setProperty('--st', ((innerWidth <= 760 ? $('oL').getBoundingClientRect().height : 0) + bar()) + 'px'); if (innerWidth > 760) { window.scrollTo(0, 0); var R = $('oR'); R.scrollTo({ top: r.getBoundingClientRect().top - R.getBoundingClientRect().top + R.scrollTop - 10, behavior: 'smooth' }); } else { r.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } }, k === 'send' ? 260 : 60);
   }
   function open(k) {
-    if (edit) { edit = false; } step = k; if (k === 'env') { opened = false; done.env = 1; }
+    if (edit) { edit = false; } step = k; if (k === 'env') { opened = false; done.env = 1; snd(); }
     if (k === 'send') { one.classList.remove('big'); }
     all(); if (k === 'sig') { HT = 'sig'; setTimeout(function () { fit(); loadHW('sig'); }, 30); }
     if (k === 'biz') { mountBiz(); photoBoxes(); drawAtt(); guide(); }
