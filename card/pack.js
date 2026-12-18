@@ -1,4 +1,5 @@
-/* ★ card/pack.js · v2.0 · 261218 17:50 · 총괄 · [대표 17:43 「며칠 전 지어 놓은 빨간 봉투 어디 갔지」] 대표 선물권 빨간 봉투(gift-1)와 금빛 하트 봉인(gold)을 원본에 넣음 · 다른 화면도 이 이름으로 꺼내 씀 · [무손] 그 밖 v1.9 전부 */
+/* ★ card/pack.js · v2.1 · 261218 18:10 · 총괄 · [대표 17:50 「하얀 꽃 · 꽃말 어디 갔지」] 12/14 대표 OK 흰 포인세티아 + 두 줄을 선물 빨강 봉투(gift)에 붙임 · LFPack.orn(t) · ornLines(t) 로 카톡 그림도 같게 · [무손] v2.0 전부 */
+/* (이전) ★ card/pack.js · v2.0 · 261218 17:50 · 총괄 · [대표 17:43 「며칠 전 지어 놓은 빨간 봉투 어디 갔지」] 대표 선물권 빨간 봉투(gift-1)와 금빛 하트 봉인(gold)을 원본에 넣음 · 다른 화면도 이 이름으로 꺼내 씀 · [무손] 그 밖 v1.9 전부 */
 /* (이전) ★ card/pack.js · v1.9 · 261218 · 총괄 · [대표 17:16] 보딩 패스 · 옛 우체국 봉투의 덮개 밑 글(끝만 비침) 걷음 · [무손] 그 밖 v1.8 전부 */
 /* ★ 현재 버전 ▶ card/pack.js · v1.8 · 261218 · [대표 15:30] 봉투 위 덮개(삼각형)를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게 — 밝은 봉투에서 덮개만 회색으로 보이던 것
    (이전) card/pack.js · v1.7 · 261217 · 봉투 겉면 원칙(받는 분 왼쪽 가운데 · 보내는 분 오른쪽 아래) 자리에 무늬가 겹치지 않게 · 바코드 · 색동 · 호랑가시 · 아래 별
@@ -232,6 +233,20 @@
     + '.lfpk .pv .sl2{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px}';
   function css() { if (document.getElementById('lfpkCss')) { return; } var s = document.createElement('style'); s.id = 'lfpkCss'; s.textContent = CSS; document.head.appendChild(s); }
 
+  /* v2.1 대표 12/14 15:40 가-1 「흰 포인세티아 봉투」(총괄 12/14 지음 · gift-flower-1214) 를 원본에 — 선물 빨강(gift) 봉투에만 · 덮개 위 왼쪽 위 꽃 + 왼쪽 아래 두 줄 */
+  var ORN = { gift: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 130"> <g stroke="#2f6b3a" stroke-width="3" stroke-linecap="round"><path d="M40 70 L8 40"/><path d="M45 72 L10 78"/><path d="M48 66 L28 22"/><path d="M60 62 L84 20"/></g> <g stroke="#3f8a4a" stroke-width="1.6"><path d="M30 55 l-6 -6 M22 47 l-6 -2 M26 74 l-8 2 M18 76 l-8 -1 M38 44 l-4 -8 M34 34 l-2 -7 M70 42 l6 -6 M76 32 l4 -7"/></g> <g transform="translate(62 64)"> <g fill="#fffaf0" stroke="#e9dcc4" stroke-width=".8"> <path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(0)"/><path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(45)"/> <path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(90)"/><path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(135)"/> <path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(180)"/><path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(225)"/> <path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(270)"/><path d="M0 0 C-8 -14 -4 -30 0 -36 C4 -30 8 -14 0 0Z" transform="rotate(315)"/> </g> <g fill="#fff" opacity=".9"><path d="M0 0 C-5 -9 -3 -20 0 -24 C3 -20 5 -9 0 0Z" transform="rotate(22)"/><path d="M0 0 C-5 -9 -3 -20 0 -24 C3 -20 5 -9 0 0Z" transform="rotate(112)"/><path d="M0 0 C-5 -9 -3 -20 0 -24 C3 -20 5 -9 0 0Z" transform="rotate(202)"/><path d="M0 0 C-5 -9 -3 -20 0 -24 C3 -20 5 -9 0 0Z" transform="rotate(292)"/></g> <g fill="#e2b13c"><circle r="3" cx="-3" cy="-2"/><circle r="3" cx="3" cy="-1"/><circle r="3" cx="0" cy="3"/></g> </g> <circle cx="26" cy="92" r="8" fill="#d9ae55"/><circle cx="23" cy="89" r="2.5" fill="#fff6d8"/> <circle cx="40" cy="98" r="6" fill="#c9302c" stroke="#8a1c1a"/><circle cx="38" cy="96" r="1.8" fill="#ffd"/> </svg>' };
+  var ORNL = { gift: ['12월의 꽃, 포인세티아', '한 해의 감사와 축복을 전하는 꽃이에요'] };
+  function orn(t) { return ORN[t] || ''; }
+  function ornLines(t) { return ORNL[t] || null; }
+  function ornDress(el, e) {
+    var o = el.querySelector('.lfpk-or'), l = el.querySelector('.lfpk-ol'); if (o) { o.remove(); } if (l) { l.remove(); }
+    if (!ORN[e.t]) { return; }
+    o = document.createElement('div'); o.className = 'lfpk-or'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = ORN[e.t];
+    o.style.cssText = 'position:absolute;left:-3%;top:-7%;width:44%;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));transition:opacity .3s'; el.appendChild(o);
+    var L = ORNL[e.t]; if (L) { l = document.createElement('div'); l.className = 'lfpk-ol'; l.innerHTML = '<b style="display:block;color:#ffe6a6;font-weight:700">' + L[0] + '</b>' + L[1];
+      l.style.cssText = 'position:absolute;left:8%;top:62%;z-index:5;color:#fff;line-height:1.5;text-align:left;pointer-events:none;text-shadow:0 1px 2px rgba(80,0,0,.5);max-width:50%;word-break:keep-all'; el.appendChild(l);
+      var fs = function () { var w = el.clientWidth || 300; l.style.fontSize = Math.max(8.5, w * 0.03) + 'px'; }; fs(); setTimeout(fs, 60); }
+  }
   function dress(el, p, info) {
     if (!el) { return; }
     css(); p = fix(p); info = info || {};
@@ -244,6 +259,7 @@
       if (path) { path.setAttribute('fill', e.c[0]); var line = flap.querySelectorAll('path')[1]; if (line) { line.setAttribute('stroke', shade(e.c[0], -0.22)); } }   /* v1.8 덮개는 봉투 종이와 같은 색 · 접힌 금만 살짝 짙게(대표 12/18 15:30 「삼각형만 색이 달라 이상」) */
       else { flap.style.background = e.c[0]; }
     }
+    try { ornDress(el, e); } catch (eO) { }   /* v2.1 */
     if (seal) { seal.innerHTML = '<span class="lfpk-sl">' + sealSvg(p.seal) + '</span>'; seal.style.background = 'none'; seal.style.boxShadow = 'none'; seal.style.fontSize = '0'; }
     var ink = e.c[2] || '#fff';
     (info.ink ? [].concat(info.ink) : [front]).forEach(function (n) { if (n) { n.style.color = ink; n.style.textShadow = light(e.c[0]) ? 'none' : '0 1px 2px rgba(0,0,0,.3)'; } });
@@ -297,5 +313,5 @@
   }
 
   window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopHtml: chopHtml, txtCode: txtCode, txtOf: txtOf, txtRound: txtRound,
-    envSvg: envSvg, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
+    envSvg: envSvg, orn: orn, ornLines: ornLines, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
 })();

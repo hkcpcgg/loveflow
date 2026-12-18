@@ -16,7 +16,7 @@
   /* ★v7 한 명에게 = 카카오톡에 빨간 봉투 그림 · 단추 「봉투 열기」 / 카카오톡이 안 되면 휴대폰 공유(주소의 미리 보기도 봉투) · 컴퓨터는 복사 */
   function env1(u) {
     try { if (window.Kakao) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
-      Kakao.Share.sendDefault({ objectType: 'feed', content: { title: T1, description: T2, imageUrl: LF + '/card/gift/og.jpg?v=5', imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: u, webUrl: u } }, buttons: [{ title: '봉투 열기', link: { mobileWebUrl: u, webUrl: u } }] }); return; } } catch (e) { }
+      Kakao.Share.sendDefault({ objectType: 'feed', content: { title: T1, description: T2, imageUrl: LF + '/card/gift/og.jpg?v=6', imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: u, webUrl: u } }, buttons: [{ title: '봉투 열기', link: { mobileWebUrl: u, webUrl: u } }] }); return; } } catch (e) { }
     if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && navigator.share) { navigator.share({ text: T1 + '\n' + T2, url: u })['catch'](function () { }); return; }
     LFSend.copy(T1 + '\n' + T2 + '\n' + u);
   }
