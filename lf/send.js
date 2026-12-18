@@ -1,5 +1,5 @@
 /* 사랑흐름 공통 부품 · 보내기 단추 둘 (lf/send.js)
- * ★ 현재 버전 ▶ lf/send.js · v0.2 · 2026-12-18 · 상품 공사 · [대표 12/18 16:59 「여러 명 · 한 명 차이를 설명해 줘야 사람들이 안다」] · 17:05 「밑에 길게 쓰지 말고 단추 속에 짧게」 → 단추 안 작은 글자 한 줄: 여러 명 「링크로 · 바로 열림」 · 한 명 「봉투에 담아」 (LFSend.two 를 쓰는 모든 화면 · o.why === false 면 없음)
+ * ★ 현재 버전 ▶ lf/send.js · v0.2 · 2026-12-18 · 상품 공사 · [대표 12/18 16:59 「여러 명 · 한 명 차이를 설명해 줘야 사람들이 안다」] · 17:05 「밑에 길게 쓰지 말고 단추 속에 짧게」 → 17:12 작은 글자는 금빛 갈색 · 조금 작게 · 「한 명에게」 단추는 바탕을 살짝 다르게 · 단추 안 작은 글자 한 줄: 여러 명 「링크로 · 바로 열림」 · 한 명 「봉투에 담아」 (LFSend.two 를 쓰는 모든 화면 · o.why === false 면 없음)
  * (이전) v0.1 · 2026-12-17 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14]
  *   「여러 명에게 보내기」 = 글과 링크만(그림 없음) · 열면 봉투 없이 바로
  *   「한 명에게 보내기」   = 봉투에 담아 보냄
@@ -37,7 +37,7 @@
     if (document.getElementById('lfsC')) { return; } var s = document.createElement('style'); s.id = 'lfsC';
     s.textContent = '.lfs2{display:grid;gap:10px}.lfs2 button{min-height:54px;border:0;border-radius:12px;background:#1E4A76;color:#fff;font:800 17px/1.3 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;cursor:pointer;word-break:keep-all}.lfs2.s{grid-template-columns:1fr 1fr;gap:8px}.lfs2.s button{min-height:48px;padding:0 4px;background:#fff;border:1.5px solid #1E4A76;color:#1E4A76;font-size:14.5px}.lfs2 button:focus-visible{outline:3px solid #E3BE74;outline-offset:2px}'
       + ''
-      + '.lfs2 button small{display:block;margin-top:2px;font-size:12px;font-weight:600;opacity:.75}'
+      + '.lfs2 button small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:#9a6a2e}.lfs2 button.on1{background:#2b5d8f}.lfs2.s button.on1{background:#eef3f9}.lfs2 button.mn small,.lfs2 button.on1 small{color:#e9c98a}.lfs2.s button.mn small,.lfs2.s button.on1 small{color:#9a6a2e}'
       + '#lfsT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:88vw;background:rgba(30,42,58,.94);color:#fff;padding:11px 18px;border-radius:20px;font:600 14px/1.5 sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99999}#lfsT.on{opacity:1}';
     document.head.appendChild(s);
   }
