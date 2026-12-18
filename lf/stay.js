@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 휴대폰 뒤로 가기로 훅 빠져나가지 않게 (lf/stay.js)
- * ★ 현재 버전 ▶ lf/stay.js · v0.1 · 2026-12-18 · 상품 공사 · [대표 12/18 10:04 · 10:26 「훅 빠져나가는 것 · 공통으로」]
+ * ★ 현재 버전 ▶ lf/stay.js · v0.2 · 2026-12-18 · 총괄 · [대표 12/18 10:43 · 11:02] 창 · 영상이 열린 채 뒤로 가기 = 창만 닫힘 — LFStay.layers() 한 줄(화면을 크게 덮는 창이 뜨면 저절로 지킴)
+ *   (이전) v0.1 · 상품 공사 · [대표 12/18 10:04 · 10:26 「훅 빠져나가는 것 · 공통으로」]
  *   단계가 있는 화면(만들기 · 주문 · 물음)에서 휴대폰 뒤로 가기 · 위 띠 ‹ 를 누르면 화면 밖이 아니라 앞 단계로.
  *   첫 단계에서 누를 때만 밖으로 나감.
  *   쓰는 법:  <script src="/lf/stay.js?v=1"></script>
@@ -18,5 +19,18 @@
       addEventListener('popstate', function () { if (F && F()) { history.pushState({ lfStay: 1 }, '', location.href); } else { history.back(); } });
     } catch (e) { }
   }
-  window.LFStay = { back: back };
+  /* ★v0.2 창 지킴 — 화면을 크게 덮는 고정 창(영상 · 보기 창 · 아래에서 올라오는 창 · 메뉴)이 뜨면 뒤로 가기 한 칸을 막아 두고,
+     뒤로 가기를 누르면 그 창의 닫기 단추를 대신 누름(없으면 숨김) · 닫기를 손으로 눌러 닫으면 막아 둔 한 칸을 되돌림 */
+  function big(e) { var s = getComputedStyle(e), b; if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .1) { return false; } b = e.getBoundingClientRect(); var w = Math.min(b.right, innerWidth) - Math.max(b.left, 0), h = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0); return w > 0 && h > 200 && w * h > innerWidth * innerHeight * .35; }   /* 화면 밖에 숨어 있는 메뉴는 세지 않음 */
+  function tops() { var r = [], a = document.body ? document.body.getElementsByTagName('*') : [], i; for (i = 0; i < a.length; i++) { if (big(a[i]) && !(r.length && r[r.length - 1].contains(a[i]))) { r.push(a[i]); } } return r; }
+  function shut(o) { var c = o.querySelector('[aria-label="닫기"],.x,.close,[data-close]'), i, B; if (!c) { B = o.querySelectorAll('button'); for (i = 0; i < B.length; i++) { if (/^(닫기|✕|×|x)$/i.test(B[i].textContent.trim())) { c = B[i]; break; } } } if (c) { c.click(); } else if (o.classList.contains('on')) { o.classList.remove('on'); } else { o.style.display = 'none'; } }
+  var L = { n: 0, held: 0, busy: 0 };
+  function layers() {
+    if (L.on) { return; } L.on = 1;
+    L.n = tops().length;   /* 처음부터 떠 있는 것은 막지 않음 */
+    function look() { if (L.busy) { return; } var t = tops(), n = t.length; if (n > L.n) { for (var k = L.n; k < n; k++) { try { history.pushState({ lfLay: 1 }, '', location.href); L.held++; } catch (e) { } } } else if (n < L.n && L.held > n) { var d = L.held - n; L.held = n; L.busy = 1; try { history.go(-d); } catch (e2) { } setTimeout(function () { L.busy = 0; }, 400); } L.n = n; }
+    addEventListener('popstate', function () { if (L.busy) { return; } var t = tops(); if (t.length && L.held > 0) { L.held--; L.busy = 1; shut(t[t.length - 1]); setTimeout(function () { L.busy = 0; L.n = tops().length; }, 300); } });
+    new MutationObserver(function () { clearTimeout(L.tm); L.tm = setTimeout(look, 120); }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
+  }
+  window.LFStay = { back: back, layers: layers };
 })();
