@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v10 · 261218 · 2상품 · [총괄-1218-28 · 대표 19:22 · 시안] 보내는 분 이름 칸(처음 비움 · 비우면 이름 없이) · 받는 분 칸(비움 · 단톡방이면 비워 두세요) · 「💬 카톡으로 보내기」(봉투 그림) · 「🔗 링크 복사」 · 밑에 링크는 「사랑흐름 드림」 · 기본 이름 「사랑흐름 대표 황규찬」 걷음
+ * ★ 현재 버전 ▶ lf/gift-share.js · v11 · 261218 · 2상품 · [대표 19:41 · 19:43] 링크 복사도 적은 이름이 봉투에(주소 f · t) · 칸 이름 「보내는 분 · 받는 분」과 칸 안에 어디에 나오는지 · 단톡방 안내는 붉게 이유와 함께 · 맨 밑 「사랑흐름 드림」 줄 걷음 · 단추 밑 작은 글 = 무엇이 되는지
+ * (이전) v10 · 261218 · 2상품 · [총괄-1218-28 · 대표 19:22 · 시안] 보내는 분 이름 칸(처음 비움 · 비우면 이름 없이) · 받는 분 칸(비움 · 단톡방이면 비워 두세요) · 「💬 카톡으로 보내기」(봉투 그림) · 「🔗 링크 복사」 · 밑에 링크는 「사랑흐름 드림」 · 기본 이름 「사랑흐름 대표 황규찬」 걷음
  * (이전) v9 · [총괄-1218-27 ④] 한 명에게 = CardEnv.kakao(원본 봉투 · gift-1 · 트리 우표 · 금빛 봉인 · 종) · 보내는 분 이름(기본 「사랑흐름 대표 황규찬」 · 14자까지) · 제목 「고마운 분께 / 따뜻한 마음을 함께 전해요」 · 안 되면 예전 길
  * (이전) lf/gift-share.js · v8 · 261218 · [대표 17:18 「보내면 끝 · 끝 자는 왜 써 · 색으로 강조」] 「그림 고르기 › 인사말 쓰기 › 보내기」 · 세 낱말은 남색 굵게 · 화살표는 금빛
  * (이전) lf/gift-share.js · v7 · 261218 · [대표 12/18 09:41 「한 명은 봉투, 단체는 링크」] 한 명에게 보내기는 카카오톡에 봉투 그림 · (이전) v6 · 261217 · [대표 12/17 16:36 · 16:41] 보내기 단추 둘(lf/send.js) · 선물권 봉투 그림을 대화방에 안 붙임 · (이전) v5 · 들어온 곳(LFG_SRC)을 보내기 · 만들기 셈에 함께 실음 · (이전) v4 · 2026-12-15 · 상품 공사 · [대표 20:37 · 20:38 · 총괄-1215-66 「들어오는 길은 둘 · 만나는 자리는 하나」] gift(선물권 받은 분)와 recv(카드 받은 분)의 칸을 글자까지 한 벌로 · 만들기는 새 한 화면(one=1)으로 · 어느 길인지 way 로 셈 · 이미 선물권을 쓴 휴대폰에는 「내가 만든 카드 보기」(29,900원을 맨 끝에서 만나지 않게) · LFGift.used()
@@ -35,7 +36,7 @@
     if (window.CardEnv && CardEnv.kakao) { go(); return; }
     var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.13'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
   }
-  function url(w) { return LF + '/card/gift/?from=' + w; }
+  function url(w, f, t) { f = cut(f); t = cut(t); return LF + '/card/gift/?from=' + w + (f ? '&f=' + encodeURIComponent(f) : '') + (t ? '&t=' + encodeURIComponent(t) : ''); }   /* v11 적은 이름은 주소에 붙어 여는 봉투에 나옴 */
   function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
   /* 여러 명에게 — 6마케 37번 ㄴ 두 줄 글에서 높임말이고 누구에게나 맞는 다섯 · 누를 때마다 바뀜 */
   var MADE = ['카드 그림 고르는 재미가 있어요.\n저는 한참 골랐어요. 25일까지 무료예요.', '못 나오신 분들 안부에 좋겠어요.\n제가 써 본 카드예요. 25일까지 무료예요.'];
@@ -54,7 +55,7 @@
       + '.lfg .mk{background:#1E4A76;color:#fff}.lfg .kk{background:#FEE500;color:#191919}'
       + '.lfg .sh2{margin:16px 0 8px;font-size:14.5px;font-weight:700;color:#1D2433}'
       + '.lfg .n{margin:8px 0 0;font-size:14px;color:#5c5348}'
-      + '.lfg .sf{display:grid;gap:8px;margin:0 0 4px;text-align:left}.lfg .sf input{width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border:1px solid #d9cdb6;border-radius:10px;background:#fff;font:inherit;font-size:16px}.lfg .sf small{display:block;margin:3px 2px 0;font-size:12.5px;color:#8a7a62}'
+      + '.lfg .sf{display:grid;gap:8px;margin:0 0 4px;text-align:left}.lfg .sf input{width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border:1px solid #d9cdb6;border-radius:10px;background:#fff;font:inherit;font-size:16px}.lfg .sf label{display:block;font-size:13.5px;font-weight:700;color:#3A4450}.lfg .sf label input{margin-top:4px}.lfg .sf .wn{margin:0;padding:8px 10px;border-radius:10px;background:#fdecec;color:#b3242c;font-size:13px;font-weight:700;line-height:1.5;text-align:center}'
       + '.lfg .b small{display:block;font-size:11.5px;font-weight:600;opacity:.8;margin-top:2px}.lfg .kk,.lfg .cp{flex-direction:column}.lfg .cp{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.lfg .nt{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:#8a7a62}'
       + '#lfgT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:88vw;background:rgba(30,42,58,.94);color:#fff;padding:11px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99999}#lfgT.on{opacity:1}';
     document.head.appendChild(s);
@@ -75,14 +76,15 @@
       + (u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
         : '<h4>모바일 마음카드 선물권을<br>받으신 분은 무료입니다</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
       + '<p class="sh2">선물권 다른 분께도 보내기</p>'
-      + '<div class="sf"><input class="fr" maxlength="14" placeholder="보내는 분 이름" autocomplete="name"><div><input class="to" maxlength="14" placeholder="받는 분"><small>단톡방이면 비워 두세요</small></div></div>'
-      + '<button type="button" class="b kk sk">💬 카톡으로 보내기<small>봉투 그림 · 한 분도, 단톡방도</small></button>'
-      + '<button type="button" class="b cp sc">🔗 링크 복사<small>페이스북 · 밴드 · 문자</small></button>'
-      + '<p class="nt">링크로 보내면 봉투에 이름 없이 「사랑흐름 드림」으로 보여요</p></div>';
+      + '<div class="sf"><label>보내는 분<input class="fr" maxlength="14" placeholder="내 이름 · 봉투에 「○○ 드림」" autocomplete="name"></label>'
+      + '<label>받는 분<input class="to" maxlength="14" placeholder="받는 분 · 봉투에 「○○께」"></label>'
+      + '<p class="wn">단톡방 · 밴드처럼 여럿이 보는 곳이면 받는 분은 비워 두세요<br>모두에게 「고마운 분께」로 나가요</p></div>'
+      + '<button type="button" class="b kk sk">💬 카톡으로 보내기<small>대화방에 봉투 그림이 바로 떠요</small></button>'
+      + '<button type="button" class="b cp sc">🔗 링크 복사<small>페이스북 · 밴드 · 문자에 붙여 넣기</small></button></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     /* v10 총괄-1218-28 · 대표 19:22 — 이름 칸 · 받는 분 칸 · 카톡(봉투 그림) · 링크 복사 */
-    el.querySelector('.sk').onclick = function () { ev(w, 'kakao'); env1(url(w), el.querySelector('.fr').value, el.querySelector('.to').value); };
-    el.querySelector('.sc').onclick = function () { ev(w, 'link'); LFSend.copy(line(u) + '\n' + url(w)); };
+    el.querySelector('.sk').onclick = function () { var f = el.querySelector('.fr').value, t = el.querySelector('.to').value; ev(w, 'kakao'); env1(url(w, f, t), f, t); };
+    el.querySelector('.sc').onclick = function () { var f = cut(el.querySelector('.fr').value), t = cut(el.querySelector('.to').value); ev(w, 'link'); LFSend.copy((t ? t.replace(/(께|에게)$/, '') + '께\n' : '') + line(u) + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); };
     return true;
   }
   window.LFGift = { on: on, used: used, make: make, box: box, url: url };

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!-- ★ 현재 버전 ▶ card/gift/index.html · v2.5 · 261218 19:50 · 총괄 · 맨 위 영상을 공통 부품 lf/open-video.js 한 줄로(대표 19:40 「전체 부품으로」) · 이 화면 주인은 2상품 · [무손] v2.4 모습 그대로 -->
 <!-- (이전) card/gift/index.html · v2.4 · 261218 19:40 · 총괄 · [대표 19:27] 봉투를 열면 맨 위 홍보 영상이 소리와 함께 바로 펼쳐짐 · 그 밑 선물권 · 「선물권 영상 보기」 덮는 창 걷음(뒤로 가기에 빠져나가던 것) -->
+<!-- ★ 2상품 v2.5 · 261218 · [대표 19:41 · 19:43] 링크로 받은 분도 봉투에 보낸 분이 적은 이름(주소 f · t) · 없으면 예전 그대로
+     (이전) ★ 현재 버전 ▶ card/gift/index.html · v2.4 · 261218 19:40 · 총괄 · [대표 19:27] 봉투를 열면 맨 위 홍보 영상이 소리와 함께 바로 펼쳐짐 · 그 밑 선물권 · 「선물권 영상 보기」 덮는 창 걷음(뒤로 가기에 빠져나가던 것) -->
 <!-- (이전) ★ 시안 v2.3 · 261218 · 2상품 · [총괄-1218-24 · 대표 17:58] 메인 영상 = 선물권 홍보 영상 card/gift/v/promo.mp4(12/14 대표 OK · 12.5초 · 소리 있음) · 선물권 상자 바로 밑 큰 표지 · 옛 「실제 보낸 카드 보기」(kbg · 소리 없음) 자리를 갈음
      (이전) ★ 현재 버전 ▶ card/gift/index.html · v2.1 · 261218 · [대표 17:35 「크리스마스 카드니 붉은 계통」] 봉투 열쇠 holly-2(호랑가시 · 빨강) · 트리 우표 · 종소리 · 카톡 그림도 같은 봉투(og.jpg?v=4)
      (이전) card/gift/index.html · v2.0 · 261218 · 상품 공사 · [총괄-1218-17 · 실수 목록 41 ~ 43 · 대표 16:33] 손으로 그린 빨간 봉투를 걷고 원본 봉투(CardEnv.cover · uriyagi card/env.js + card/pack.js)로 · 소리도 원본 엔진 · 카톡 그림 og.jpg?v=3 = CardEnv.png 로 찍은 것(글자 박지 않음)
@@ -164,16 +166,19 @@ main{max-width:420px;margin:0 auto;padding:18px 14px 26px}
 <div class="vbox" id="vb"><video id="vv" controls playsinline></video><button type="button" id="vx">닫기</button></div>
 <div id="lfFoot"></div><script src="/lf-foot.js" defer></script>
 <script src="/lf/open-video.js?v=1"></script>
-<script src="/lf/send.js?v=2"></script><script src="/lf/gift-share.js?v=10"></script>
+<script src="/lf/send.js?v=2"></script><script src="/lf/gift-share.js?v=11"></script>
 <script>
 /* v1.4 기간 안 = 다른 분께 보내기 · 지나면 안내와 마음 카드 입구 */
 if(!window.LFGift||!LFGift.box('gShare','gift')){ if(window.LFGift){ document.getElementById('gShare').innerHTML='<div class="free">선물권 사용 기간이 끝났어요</div><div class="use">12월 25일까지 쓸 수 있는 선물권이었어요.</div><a class="cta" href="/card/home.html">마음 카드 만들기</a>'; try{ localStorage.removeItem('lf_event'); }catch(e){} } }
 LFOpenVideo.mount('lfOV',{src:'/card/gift/v/promo.mp4?v=1',poster:'/card/gift/v/promo.jpg?v=1',bare:/[?&]open=1\b/.test(location.search),tag:'lf_gift'});   /* ★v2.5 공통 부품 lf/open-video.js(대표 19:40) — 봉투를 열면 영상 · 뒤로 가기 */
 (function(){   /* v2.0 총괄-1218-17 · 실수 목록 41 — 봉투는 원본 부품 하나(uriyagi card/env.js CardEnv + card/pack.js) · 손으로 그린 빨간 봉투 걷음 · 소리는 원본 엔진 자리 */
-  var XPK={env:'gift-1', stamp:'tree', seal:'gold', sound:'bell'};   /* v2.2 총괄 · 대표 17:43 「며칠 전 지어 놓은 빨간 봉투」 = 원본 모음 gift-1 · 금빛 하트 봉인 */   /* v2.1 대표 17:35 「크리스마스 카드니 붉은 계통」 — 원본 봉투 모음의 호랑가시 · 빨강 · 트리 우표 · 종소리(새로 그리지 않음) */
+  var XPK={env:'gift-1', stamp:'tree', seal:'gold', chop:'lf', sound:'bell'};   /* v2.5 직인 = 사랑흐름(이름 직인은 빨강이라 빨간 봉투에 묻힘) */   /* v2.2 총괄 · 대표 17:43 「며칠 전 지어 놓은 빨간 봉투」 = 원본 모음 gift-1 · 금빛 하트 봉인 */   /* v2.1 대표 17:35 「크리스마스 카드니 붉은 계통」 — 원본 봉투 모음의 호랑가시 · 빨강 · 트리 우표 · 종소리(새로 그리지 않음) */
   var vp=document.getElementById('vp'); vp.classList.add('on');
   if(/[?&]open=1\b/.test(location.search)){ return; }   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
-  function go(){ try{ CardEnv.cover({what:'선물권', line:'고마운 분께', ct:'모바일 마음카드 선물권이 도착했어요', paid:true, pk:XPK}); try{ if(window.gtag){ gtag('event','lf_gift',{step:'env'}); } }catch(e){} }catch(e){} }
+  /* v2.5 대표 19:41 — 보낸 분이 적은 이름이 주소에 붙어 오면(f · t) 여는 봉투에 「○○께 · ○○ 드림」 · 없으면 예전처럼 「고마운 분께 · 사랑흐름 드림」 */
+  function qp(k){ var m=location.search.match(new RegExp('[?&]'+k+'=([^&]*)')); try{ return m?decodeURIComponent(m[1].replace(/\+/g,' ')).slice(0,14).trim():''; }catch(e){ return ''; } }
+  var QF=qp('f'), QT=qp('t');
+  function go(){ try{ var c={what:'선물권', ct:'모바일 마음카드 선물권이 도착했어요', paid:true, pk:XPK}; if(QF){ c.name=QF; c.rcv=QT||'고마운 분께'; } else if(QT){ c.rcv=QT; c.nn=true; } else { c.line='고마운 분께'; } CardEnv.cover(c); try{ if(window.gtag){ gtag('event','lf_gift',{step:'env'}); } }catch(e){} }catch(e){} }
   if(window.CardEnv){ go(); return; }
   var t=document.createElement('script'); t.src='https://uriyagi.kr/card/env.js?v=3.12'; t.onload=go; document.head.appendChild(t);
 })();
