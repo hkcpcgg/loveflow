@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v14 · 261218 · 2상품 · [대표 20:19 「누가 받는 거야 · 홍길동은 누구야 · 고른 길에 맞는 설명만」] 머리 「이 선물권으로 마음 카드를 무료로 만들어 보내세요」 · 「이 선물권을 다른 분께도 선물하기 / 받으신 분도 무료로 만들 수 있어요」 · 칸 이름 「보내는 분 · 내 이름」「받는 분 · 그분 이름」(받는 분은 한 분께일 때만) · 고른 길 설명 한 줄 위 · 누르면 뜨는 것 한 줄 아래
+ * ★ 현재 버전 ▶ lf/gift-share.js · v15 · 261218 · 2상품 · [대표 20:24 「여럿 같은 지은 말 금지 · 한 분 한 분께 · 여러분께 단체로 · 고마운 분께도 고쳐 쓰게」] 단추 「👤 한 분 한 분께」「👥 여러분께 단체로」 · 단체도 받는 분 칸(처음 「고마운 분께」 · 고쳐 씀)
+ * (이전) lf/gift-share.js · v14 · 261218 · 2상품 · [대표 20:19 「누가 받는 거야 · 홍길동은 누구야 · 고른 길에 맞는 설명만」] 머리 「이 선물권으로 마음 카드를 무료로 만들어 보내세요」 · 「이 선물권을 다른 분께도 선물하기 / 받으신 분도 무료로 만들 수 있어요」 · 칸 이름 「보내는 분 · 내 이름」「받는 분 · 그분 이름」(받는 분은 한 분께일 때만) · 고른 길 설명 한 줄 위 · 누르면 뜨는 것 한 줄 아래
  * (이전) lf/gift-share.js · v13 · 261218 · 2상품 · [대표 20:02 「쓸데없는 글 · 중복 걷고 직관적으로 · 누른 길에 필요한 설명만 · 카톡과 링크 복사 나란히」] 「👤 한 분께 · 👥 여럿에게」 둘 › 누르면 그 길의 칸 · 한 줄 · 「💬 카톡 · 🔗 링크 복사」
  * (이전) lf/gift-share.js · v12 · 261218 · 2상품 · [대표 19:55 「밴드 · 페이스북 · 단체 문자는 개인이 아닌데 왜 받는 분 이름?」] 보내는 분 칸 하나 + 「👤 한 분께」(받는 분 칸 · 카톡) / 「👥 여럿에게」(받는 분 없이 「고마운 분께」 · 카톡 단톡방 · 링크 복사)
  * (이전) lf/gift-share.js · v11 · 261218 · 2상품 · [대표 19:41 · 19:43] 링크 복사도 적은 이름이 봉투에(주소 f · t) · 칸 이름 「보내는 분 · 받는 분」과 칸 안에 어디에 나오는지 · 단톡방 안내는 붉게 이유와 함께 · 맨 밑 「사랑흐름 드림」 줄 걷음 · 단추 밑 작은 글 = 무엇이 되는지
@@ -79,19 +80,21 @@
       + (u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
         : '<h4>이 선물권으로 마음 카드를<br>무료로 만들어 보내세요</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
       + '<p class="sh2">이 선물권을 다른 분께도 선물하기<small>받으신 분도 무료로 만들 수 있어요</small></p>'
-      + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분께</button><button type="button" class="c1" data-m="many">👥 여럿에게</button></div>'
+      + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분 한 분께</button><button type="button" class="c1" data-m="many">👥 여러분께 단체로</button></div>'
       + '<div class="pn" hidden><p class="hn"></p>'
-      + '<label class="lb">보내는 분 · 내 이름<input class="fr" maxlength="14" autocomplete="name"></label><label class="lb lt">받는 분 · 그분 이름<input class="to" maxlength="14"></label>'
+      + '<label class="lb">보내는 분 · 내 이름<input class="fr" maxlength="14" autocomplete="name"></label><label class="lb lt"><span class="ltx">받는 분</span><input class="to" maxlength="14"></label>'
       + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
     /* v10 총괄-1218-28 · 대표 19:22 — 이름 칸 · 받는 분 칸 · 카톡(봉투 그림) · 링크 복사 */
     /* v13 대표 20:02 — 「한 분께 · 여럿에게」 둘 중 하나를 누르면 그 길에 맞는 칸 · 한 줄 설명 · 카톡과 링크 복사 나란히 */
     var M = '', pn = el.querySelector('.pn'), to = el.querySelector('.to'), hn = el.querySelector('.hn');
-    var HN = { one: '한 분의 이름을 적어서 보내실 수 있어요', many: '단톡방 · 밴드 · 단체 문자에 맞아요 · 받는 분 이름 없이 「고마운 분께」로 가요' };
-    var HF = { one: '카톡을 누르면 그분 카톡에 이름이 든 봉투가 떠요', many: '카톡을 누르면 단톡방에 「고마운 분께」 봉투가 떠요' };
-    [].forEach.call(el.querySelectorAll('.c1'), function (c) { c.onclick = function () { M = c.getAttribute('data-m'); [].forEach.call(el.querySelectorAll('.c1'), function (x) { x.classList.toggle('on', x === c); }); pn.hidden = false; el.querySelector('.lt').style.display = M === 'one' ? '' : 'none'; hn.textContent = HN[M]; el.querySelector('.hf').textContent = HF[M]; }; });
+    var HN = { one: '한 분 한 분의 성함을 적어 보내세요', many: '단톡방 · 밴드 · 단체 문자로 여러분께 한 번에 보내요' };
+    var V = { one: '', many: '고마운 분께' };   /* 받는 분 칸은 길마다 따로 기억 */
+    var LT = { one: '받는 분 · 그분 성함', many: '받는 분들 · 고쳐 쓸 수 있어요(회원님들께 등)' };
+    var HF = { one: '카톡을 누르면 그분 카톡에 성함이 든 봉투가 떠요', many: '카톡을 누르면 단톡방에 이 글이 든 봉투가 떠요' };
+    [].forEach.call(el.querySelectorAll('.c1'), function (c) { c.onclick = function () { if (M) { V[M] = to.value; } M = c.getAttribute('data-m'); [].forEach.call(el.querySelectorAll('.c1'), function (x) { x.classList.toggle('on', x === c); }); pn.hidden = false; el.querySelector('.ltx').textContent = LT[M]; to.value = V[M]; hn.textContent = HN[M]; el.querySelector('.hf').textContent = HF[M]; }; });
     function F() { return cut(el.querySelector('.fr').value); }
-    function T() { return M === 'one' ? cut(to.value) : ''; }
+    function T() { return cut(to.value); }
     el.querySelector('.sk').onclick = function () { var f = F(), t = T(); ev(w, M + '-kakao'); env1(url(w, f, t), f, t); };
     el.querySelector('.sc').onclick = function () { var f = F(), t = T(); ev(w, M + '-link'); LFSend.copy((t ? t.replace(/(께|에게)$/, '') + '께\n' : '') + line(u) + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); };
     return true;
