@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ nori/play/ski/index.html · v1.0 · 261219 · 대표 14:08 「좋습니다 · 올리시고」(시안 아티팩트 v0.8) · 스포츠 둘째 「스키 점프」 · 까마득한 출발 집 · 넉넉한 활주로 · 하늘로 치솟는 점프대(B안 · 두툼한 판 · 둥근 아치) · 꾹 = 숙여 멀리 · 떼면 착지 · 넘어지면 별 + 안전요원 둘 · 걸기 · 마당 식구 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>스키 점프 · 스포츠 게임 · 그때 그 놀이</title>
+<meta name="claude:search" content="휴대폰으로 하는 스키 점프 스포츠 게임입니다. 까마득한 출발 집에서 넉넉한 활주로를 내려와 하늘로 치솟는 점프대를 박차고, 단추를 꾹 누르는 동안 몸을 숙여 바람을 타며 멀리 날아갑니다. 땅에 닿기 전에 손을 떼야 바르게 착지하고, 늦으면 데구루루 구르며 머리 위에 별이 돌고 안전요원이 달려옵니다. 다복이와 세 번씩 거리를 겨룹니다.">
+<meta name="description" content="스키 점프 스포츠 게임. 하늘로 치솟는 점프대를 박차고 꾹 눌러 몸을 숙여 바람을 타고 멀리, 땅에 닿기 전에 떼어 사뿐 착지해요. 다복이나 친구와 세 번씩 뛰어 누가 더 멀리 가는지 겨뤄요.">
+<link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/ski/">
+<style>
+:root{--navy:#1E4A76;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8;--me:#D9488B;--db:#2F8F5B;--acc:#B5307A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.top a.back{position:absolute;left:8px;top:8px;height:36px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;text-decoration:none}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 2px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.score{flex:none;padding:4px 12px 6px;font-size:14px}
+.score .row{display:flex;align-items:center;gap:6px;line-height:1.7}
+.score .nm{width:52px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score .dots{display:flex;gap:4px;flex:1}
+.score .dots i{display:block;height:22px;line-height:22px;font-style:normal;flex:1;max-width:58px;text-align:center;border-radius:8px;background:#eef2f7;font-size:13px;color:#667}
+.score .dots i.ok{font-weight:800;color:#fff}
+#dMe i.ok{background:var(--me)}#dDb i.ok{background:var(--db)}
+.score .dots i.no{background:#f4ecec;color:#a55}
+#dMe i.now{outline:2px solid var(--me)}#dDb i.now{outline:2px solid var(--db)}
+.score .sum{font-weight:900;min-width:48px;text-align:right}#sMe,#meN{color:var(--me)}#sDb,#opN{color:var(--db)}
+#board{position:relative;flex:1;touch-action:none;background:#cfe6f7}
+canvas{display:block;position:absolute;inset:0}
+#hud{position:absolute;left:12px;top:10px;font-weight:800;font-size:15px;color:var(--navy);text-shadow:0 1px 0 #fff;pointer-events:none;z-index:1}
+#hud b{color:var(--acc);font-size:22px}
+#msg{position:absolute;left:0;right:0;top:18%;text-align:center;pointer-events:none;z-index:1}
+#msg b{display:inline-block;max-width:92%;background:#fffffff0;border-radius:16px;padding:10px 18px;font-size:21px;color:var(--navy);box-shadow:0 2px 10px #0002;transition:opacity .25s}
+#msg small{display:block;font-size:14px;font-weight:500;color:#556;margin-top:2px}
+#pop{position:absolute;left:0;right:0;top:62%;text-align:center;pointer-events:none;font-size:34px;font-weight:900;color:var(--acc);text-shadow:0 2px 0 #fff,0 0 12px #fff;z-index:1}
+#ctl{flex:none;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#E8F0F7}
+#go{display:block;width:100%;height:74px;border:0;border-radius:38px;background:var(--navy);color:#fff;font:800 20px inherit;font-family:inherit;box-shadow:0 4px 0 #0f2238,0 6px 14px #0003;touch-action:none}
+#go small{display:block;font-size:13px;font-weight:500;opacity:.85}
+#go.on{background:var(--acc);box-shadow:0 2px 0 #7a1e51;transform:translateY(2px)}
+#go.wait{background:#8796a8;box-shadow:0 4px 0 #5d6b7b}
+.panel{position:absolute;z-index:3;inset:0 0 auto 0;background:#fff;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:16px 14px 16px;max-height:100%;overflow:auto}
+.panel h3{margin:0 0 8px;font-size:22px;text-align:center;color:var(--navy)}
+.story{background:#EEF5FB;border-radius:14px;padding:10px 12px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:var(--acc)}
+.steps{display:grid;gap:7px;margin:4px 0 2px}.steps div{display:flex;align-items:center;gap:10px;background:#F4F7FB;border-radius:12px;padding:8px 10px;font-size:14.5px;line-height:1.45;text-align:left}
+.steps i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--acc)}
+.go2{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go2.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a class="back" id="bk" href="/nori/">‹ 놀이판</a>스키 점프<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span>🎿 스포츠 · 세 번씩 뛰기</span></div>
+  <div class="score">
+    <div class="row" id="scMe"><span class="nm" id="meN">나</span><span class="dots" id="dMe"></span><span class="sum" id="sMe">0</span></div>
+    <div class="row" id="scOp"><span class="nm" id="opN">다복</span><span class="dots" id="dDb"></span><span class="sum" id="sDb">0</span></div>
+  </div>
+  <div id="board"><canvas id="cv"></canvas><div id="hud"></div><div id="msg"><b id="msgB" style="opacity:0"></b></div><div id="pop"></div>
+    <div class="panel" id="pIntro">
+      <div class="story">🎿 <b>스키 점프</b> · 세 번씩 번갈아 뛰어 더 멀리 간 쪽이 이겨요</div>
+      <div class="steps">
+        <div><i>1</i><span>까마득한 출발 집에서 내려와 <b>하늘로 치솟는 점프대</b>를 박차요 · 끝에서 맞춰 누르면 더 높이!</span></div>
+        <div><i>2</i><span>단추를 <b>꾹 누르는 동안</b> 몸을 숙여 바람을 타고 멀리 날아가요</span></div>
+        <div><i>3</i><span>땅에 닿기 <b>전에 손을 떼야</b> 바르게 내려요 · 늦으면 데구루루, 안전요원이 달려와요</span></div>
+      </div>
+      <button class="go2" id="btnStart" type="button">👆 다복과 겨루기</button>
+    <div data-lf-cr></div></div>
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">끝!</h3>
+      <div class="story" id="endSub"></div>
+      <button class="go2" id="btnAgain" type="button">다시 하기</button>
+      <a class="go2 sub" href="/nori/">놀이판으로</a>
+    </div>
+  </div>
+  <div id="ctl"><button id="go" type="button" class="wait">꾹 누르면 몸을 숙여 멀리<small>떼면 착지 자세</small></button></div>
+</div>
+<script src="/nori/play/ski/engine.js?v=1"></script>
+<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=55.3"></script>
+<script src="/nori/play/bet.js?v=2"></script><script src="/nori/play/madang.js?v=1"></script>
+</body>
+</html>
