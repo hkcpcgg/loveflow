@@ -60,9 +60,10 @@
   (function () {   /* ★v1.2 주소 ?ev= 로 온 분도 행사 표시(카톡 안 › 바깥 브라우저로 넘어가면 기억이 없으므로) */
     try { var q = new URLSearchParams(location.search).get('ev') || ''; if (q && EV[q]) { var o0 = null; try { o0 = JSON.parse(ls(KEY) || 'null'); } catch (e0) { o0 = null; } if (!o0 || o0.ev !== q) { ls(KEY, JSON.stringify({ ev: q, ch: q === 'gift26' ? 'gift' : 'etc', t: Date.now() })); } } } catch (e) { }
   })();
-  /* v1.7 총괄-1219-35 판매용 문(쇼핑몰 · 유료 블로그 · 유료 밴드 글 주소 ?sale=채널) = 결제 · 이 창에서 이어짐(카드 홈 › 만들기) */
-  var SALE = ''; try { var sm = location.search.match(/[?&]sale=([A-Za-z0-9_-]+)/); if (sm) { SALE = sm[1]; sessionStorage.setItem('lf_sale', SALE); } else { SALE = sessionStorage.getItem('lf_sale') || ''; } } catch (eS) { }
-  if (SALE) { return; }
+  /* v1.8 총괄-1219-36 판정은 공통 부품 lf/route.js(LFRoute) — 판매용 주소(?sale=) = 결제 · 행사 표에서 마음 카드 행사가 닫히면 결제 */
+  var RT = window.LFRoute ? LFRoute.decide('card') : null;
+  if (RT && RT.why === 'sale') { return; }
+  if (window.LFRoute) { var E0 = LFRoute.ev('card'); NOW = E0 && EV[E0.ev] ? E0.ev : ''; }
   var N = mine();   /* 행사 주소로 들어온 분 */
   if (!N) {   /* v1.6 총괄-1219-34 받은 카드에서 온 분 = 무료 문(카드 미리 보기 「받으신 분도 무료」 약속) · 표시를 남겨 카톡 안에서도 이어지게 · 그 밖은 결제 */
     var fromCard = /[?&]from=(card|recv)\b/.test(location.search) || /\/card\/(index\.html)?\?c=|\/c\/\?|\/card\/open\/|\/card\/gift\//.test(document.referrer || '');
@@ -141,8 +142,8 @@
   }
   window.payBox = function () {
     var a = arguments, self = this;
-    var cat = (window.nyArt && nyArt()) ? 'ny' : 'xmas';   /* v1.6 카드 갈래 — 행사 only 와 다르면 원래 결제 상자(v1.5 「새해 그림은 선물권으로 안 됨」을 행사 틀 칸으로) */
-    if (E.only && cat !== E.only) { return origBox && origBox.apply(self, a); }
+    var cat = (window.nyArt && nyArt()) ? 'ny' : 'xmas';   /* v1.6 카드 갈래 · v1.8 판정은 LFRoute(행사 표 only) */
+    if (window.LFRoute ? !LFRoute.decide('card', cat).free : (E.only && cat !== E.only)) { return origBox && origBox.apply(self, a); }
     if (closed || window.DEMO || !window.SENT || SENT.length !== 1) { return origBox && origBox.apply(self, a); }
     whenOpen(function (open) { if (open) { evBox(); } else if (origBox) { origBox.apply(self, a); } });
   };
