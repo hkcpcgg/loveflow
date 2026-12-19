@@ -1,7 +1,8 @@
 # 길 표 — 무료 길 · 유료 길 (std/routes.md)
 
 + 처음 세움: 261219 총괄-1219-34 · 대표 16:19 「유료 · 무료 경로를 확실히 구분 · 결제 길은 없애는 게 아니라 유료 조건」 · 16:25 「새해 카드는 팔아야 · 행사마다 길 둘 · 공통 부품으로」
-+ **올리기 전 반드시:** `node std/check/routes.js` (loveflow 폴더에서 `python3 -m http.server` 없이 됨 · 카톡 안 UA) → 「틀림 0」 아니면 올리지 않음. 문을 하나 더 만들면 이 표와 routes.js 에 한 줄씩 더함.
++ **올리기 전 반드시(세 개):** `node std/check/routes.js`(문 · 판정) · `node std/check/used.js`(선물권 쓴 휴대폰 · 무료 길 금액 0) · `node std/check/step7.js`(7번 끝 상자 · 한 명 · 여러 명 · 서버 답 dv · full · over)
++ (앞) `node std/check/routes.js` (loveflow 폴더에서 `python3 -m http.server` 없이 됨 · 카톡 안 UA) → 「틀림 0」 아니면 올리지 않음. 문을 하나 더 만들면 이 표와 routes.js 에 한 줄씩 더함.
 
 ## 00. 공통 부품 「길」 lf/route.js (261219 16:45 대표 · 총괄-1219-36)
 

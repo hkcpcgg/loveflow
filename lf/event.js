@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.9 · 261219 · 총괄-1219-36 · 40 · 판정 = lf/route.js · 무료 상자에 금액(지운 값) 안 그림 · 몇 번이든 무료(D-15) · [무손] 그 밖 v1.5 전부
+   현재 버전 ▶ lf/event.js · v2.0 · 261219 · 총괄-1219-42 · 받는 분 여럿(카드 여러 장)도 장마다 선물권 · 「다 참 · 한 대 한 장」에 결제로 떨어지지 않음(마감 뒤만 결제) · [무손] 그 밖 v1.9 전부
+   (이전) lf/event.js · v1.9 · 261219 · 총괄-1219-36 · 40 · 판정 = lf/route.js · 무료 상자에 금액(지운 값) 안 그림 · 몇 번이든 무료(D-15) · [무손] 그 밖 v1.5 전부
    (이전) lf/event.js · v1.5 · 261217 · 선물권은 크리스마스 그림만(대표 12/15 20:53) · (이전) v1.4 · 261214 · 상품 공사 · [총괄-1214-62 ⓑ · 63 · 65 · 대표 22:10 · 22:15] gift26 이름 「모바일 마음카드 선물권」 · 결제 상자 자리 = 결제 서버 값(얇은 빨간 두 줄로 지움) › 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 › 작은 줄 「12월 25일까지」 › 단추 「선물권 사용하기」(한 줄 · 「0원」 · 「한 장」 안 씀) · [무손] 그 밖 v1.3.1 전부
    (이전) lf/event.js · v1.3.1 · 261212 · [총괄 · 대표 06:29 「카카오 채널로 문의하라면서 링크 단추가 없다 · 전수로 다 붙여」] 당첨 안내 글 아래 「카카오톡 채널 열기 ›」 단추 · 그 밖 v1.3 그대로
    (이전)    현재 버전 ▶ lf/event.js · v1.3 · 261210 · [소통 727 · 대표 「권고대로 오케이」 20:04] gift26 만들기 맨 위 한 줄 「🎁 디지털 마음카드 선물권으로 만들어요」만(line) · 결제 상자 자리 큰 줄(big) 뺌 · [무손] 그 밖 v1.2 전부
@@ -125,27 +126,38 @@
     /* v1.9 총괄-1219-40 대표 17:19 「무료 버전에 돈 얘기 금지」 — 지운 값(빨간 두 줄 29,900원)도 그리지 않음 */   /* v1.4 지운 값은 결제 서버 값 그대로(지어내지 않음) */
     document.getElementById('lfevGo').onclick = function () {
       var b = this; if (b.disabled) { return; } b.disabled = true; b.textContent = E.busy;
-      var s = SENT[0];
-      post({ a: 'evtake', ev: N.ev, id: s.c, k: s.k, ch: N.ch, dv: dv() + '-' + s.c }   /* v1.9 D-15 몇 번이든 무료 — 서버 「휴대폰 하나에 한 장」(code dv)에 걸리지 않게 카드마다 다른 표시 */, function (d) {
-        if (d && d.ok) {
+      /* v2.0 총괄-1219-42 받는 분이 여럿이라 카드가 여러 장이어도 장마다 선물권(D-15) — 전에는 한 장일 때만 · 여러 장이면 결제로 떨어짐 */
+      var L = SENT.slice(), got = [], fail = null;
+      (function one(i) {
+        if (i >= L.length) {
           var o = {}; try { o = JSON.parse(ls(PAID) || '{}'); } catch (e) { o = {}; }
-          SENT.forEach(function (x) { o[x.c] = 'ev:' + N.ev; }); ls(PAID, JSON.stringify(o));
-          try { var kv = document.getElementById('kpv'); if (kv) { kv.innerHTML = ''; } } catch (eV) { }
-          try { if (window.cheer) { cheer(); } } catch (eC) { }
-          try { if (window.gtag) { gtag('event', 'lf_event', { ev: N.ev, from: N.ch }); } } catch (eG) { }
-          window.drawSent(); return;
+          got.forEach(function (c) { o[c] = 'ev:' + N.ev; }); ls(PAID, JSON.stringify(o));
+          if (got.length === L.length) {
+            try { var kv = document.getElementById('kpv'); if (kv) { kv.innerHTML = ''; } } catch (eV) { }
+            try { if (window.cheer) { cheer(); } } catch (eC) { }
+            try { if (window.gtag) { gtag('event', 'lf_event', { ev: N.ev, from: N.ch, n: L.length }); } } catch (eG) { }
+            window.drawSent(); return;
+          }
+          var d = fail;
+          if (d && d.code === 'over') { closed = true; say(d.msg); if (origBox) { box.innerHTML = ''; origBox(); } return; }   /* 행사 마감(12/25 뒤)만 결제 */
+          b.disabled = false; b.textContent = E.go;
+          say((d && d.msg) || '연결이 잠시 끊겼어요. 한 번 더 눌러 주세요.');
+          return;
         }
-        if (d && (d.code === 'full' || d.code === 'over' || d.code === 'dv')) { closed = true; say(d.msg); if (origBox) { box.innerHTML = ''; origBox(); } return; }
-        b.disabled = false; b.textContent = E.icon + ' ' + E.go;
-        say((d && d.msg) || '연결이 잠시 끊겼어요. 한 번 더 눌러 주세요.');
-      });
+        var s = L[i];
+        if (got.indexOf(s.c) >= 0) { one(i + 1); return; }
+        post({ a: 'evtake', ev: N.ev, id: s.c, k: s.k, ch: N.ch, dv: dv() + '-' + s.c }, function (d) {   /* 카드마다 다른 표시 — 서버 「휴대폰 하나에 한 장」(code dv)에 안 걸림 */
+          if (d && d.ok) { got.push(s.c); one(i + 1); return; }
+          fail = d; one(L.length);
+        });
+      })(0);
     };
   }
   window.payBox = function () {
     var a = arguments, self = this;
     var cat = (window.nyArt && nyArt()) ? 'ny' : 'xmas';   /* v1.6 카드 갈래 · v1.8 판정은 LFRoute(행사 표 only) */
     if (window.LFRoute ? !LFRoute.decide('card', cat).free : (E.only && cat !== E.only)) { return origBox && origBox.apply(self, a); }
-    if (closed || window.DEMO || !window.SENT || SENT.length !== 1) { return origBox && origBox.apply(self, a); }
+    if (closed || window.DEMO || !window.SENT || !SENT.length) { return origBox && origBox.apply(self, a); }
     whenOpen(function (open) { if (open) { evBox(); } else if (origBox) { origBox.apply(self, a); } });
   };
 

@@ -66,7 +66,8 @@
       var row = document.createElement('div'); row.className = 'cd'; row.innerHTML = '<div class="pic"></div><div class="tx"><div class="tt">불러오는 중…</div></div>'; ls.appendChild(row);
       Promise.resolve().then(function () { return o.load(cid, K[cid]); }).then(function (d) {
         if (!d) { row.style.display = 'none'; return; }
-        var badge = d.state === 'unpaid' ? '<b class="b-unpaid">결제 전</b>' : d.state === 'paid' ? '<b class="b-paid">완성</b>' : '<b class="b-free">무료</b>';
+        var FREEC = (what === '카드' && window.LFRoute && LFRoute.decide('card', 'xmas').free);   /* 총괄-1219-42 D-15 무료 기간엔 「결제 전」 대신 「보내기 전」 */
+        var badge = d.state === 'unpaid' ? '<b class="b-unpaid">' + (FREEC ? '보내기 전' : '결제 전') + '</b>' : d.state === 'paid' ? '<b class="b-paid">완성</b>' : '<b class="b-free">무료</b>';
         var msg = d.msg || d.url;
         row.innerHTML = '<div class="pic"' + (d.img ? ' style="background-image:url(\'' + esc(d.img) + '\')"' : '') + '></div><div class="tx"><div class="tt">' + esc(d.title || what) + '</div><div class="sb">' + esc(d.sub || '') + '</div><div class="st">' + badge + esc(d.note || '') + '</div>'
           + '<div class="acts"><a class="v" href="' + esc(d.url) + '">' + esc(what) + ' 보기</a>'

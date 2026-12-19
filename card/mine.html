@@ -18,7 +18,7 @@
 <div id="lfFoot"></div>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3"></script>
 <script src="/card/art.js?v=7"></script>
-<script src="/lf/mine.js?v=3"></script>
+<script src="/lf/route.js?v=1"></script><script src="/lf/mine.js?v=4"></script>
 <script src="/lf/acct.js?v=1"></script>
 <script>
 (function(){
@@ -36,7 +36,7 @@
     load:function(c,k){return fetch(API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json()}).then(function(d){
       if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/card/?c='+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
       return {title:cc.to||'받는 분',sub:[cc.from||'',dd(cc.date)].filter(Boolean).join(' · '),img:th(cc.art),state:d.unpaid?'unpaid':(d.grade==='유료'?'paid':'free'),
-        note:d.unpaid?'받는 분께는 아직 「준비 중」으로 보여요':(d.opened?'받는 분이 '+d.opened+'에 처음 열어 보셨어요':'아직 받는 분이 열어 보지 않으셨어요'),
+        note:d.unpaid?((window.LFRoute&&LFRoute.decide('card','xmas').free)?'「확인하고 보내기」를 누르면 선물권으로 보낼 수 있어요':'받는 분께는 아직 「준비 중」으로 보여요'):(d.opened?'받는 분이 '+d.opened+'에 처음 열어 보셨어요':'아직 받는 분이 열어 보지 않으셨어요'),
         url:url,edit:'/card/make.html?edit='+encodeURIComponent(c),msg:msg,kakao:kk(cc,url,msg)}})}});
 })();
 </script>
