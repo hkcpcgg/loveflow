@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v19 · 261219 · 2상품 · [대표 12/19 08:25 「단톡방에 올릴 내 말 = 지어낸 말」 · 08:26 「예문을 넣어줘 · 크리스마스 카드 한 장 빼고 보내보세요」 · 08:28 「한 장을 빼란 말」] 단체 칸 이름 걷고 「예문 · 고쳐 쓰셔도 돼요」 · 칸 예문 「올해 고마웠던 분들께 크리스마스 카드 보내보세요」(대표 08:30 말 그대로)
+ * ★ 현재 버전 ▶ lf/gift-share.js · v20 · 261219 · 2상품 · [대표 12/19 09:02] 카톡 봉투 그림에 크기 800×600(카톡이 1:1로 양옆을 잘라 「여러분께」 · 「드림」이 잘리던 것) · 카톡 단추를 누르면 카톡이 열릴 때까지 도는 동그라미(기다림 표시 · 대표 09:17) · 봉투 카톡 글은 그대로(대표 09:10 「그 자리 아님」)
+ * (이전) lf/gift-share.js · v19 · 261219 · 2상품 · [대표 12/19 08:25 「단톡방에 올릴 내 말 = 지어낸 말」 · 08:26 「예문을 넣어줘 · 크리스마스 카드 한 장 빼고 보내보세요」 · 08:28 「한 장을 빼란 말」] 단체 칸 이름 걷고 「예문 · 고쳐 쓰셔도 돼요」 · 칸 예문 「올해 고마웠던 분들께 크리스마스 카드 보내보세요」(대표 08:30 말 그대로)
  * (이전) lf/gift-share.js · v18 · 261218 · 2상품 · [대표 21:51 「그분 카톡이 아니라 받는 분 카톡에 보내는 분 봉투 · 두루뭉술하지 말고 구체적으로」] 아래 한 줄이 적은 이름 그대로 「받는 분 카톡에 「○○께 · ○○ 드림」 봉투」 · 단체는 「내 말과 선물권 링크 · 링크를 누르면 봉투 없이 바로 선물권」 · 칸 이름 「받는 분 성함 · 보내는 분 이름」
  * (이전) lf/gift-share.js · v17 · 261218 · 2상품 · [결정 원장 D-06 · 대표 21:34 · 총괄-1218-36] 여러분께 단체로 = 기본 「단톡방에 올릴 내 말」 + 링크(/card/gift/open/ · 그림 없음 · 열면 봉투 없이 바로) · 「봉투에 담아 보내기」(처음 꺼짐) 켜면 「여러분께」 봉투 · 「고마운 분께」 미리 넣은 값 걷음(D-03) · 한 분 한 분께는 그대로
  * (이전) lf/gift-share.js · v16 · 261218 · 2상품 · [대표 20:27 「받는 사람이 봉투 왼쪽 위 · 받는 분이 먼저」] 칸 차례 = 받는 분 › 보내는 분(봉투 겉면 차례와 같게)
@@ -40,7 +41,9 @@
       kt: (to ? to.replace(/(께|에게)$/, '') + '께' : '고마운 분께') + '\n따뜻한 마음을 함께 전해요', ds: '모바일 마음카드 선물권 · 사랑흐름', bt: '봉투 열기' };
     if (from) { c.name = from; } else { c.nn = true; }   /* 비우면 이름 없이 받는 분만 */
     try { window.LF_CONFIG = window.LF_CONFIG || {}; if (!LF_CONFIG.kakaoJs) { LF_CONFIG.kakaoJs = '0c7493c2a8668712a43ccb9cf17387c8'; } } catch (e) { }
-    function go() { try { CardEnv.kakao(c, u, function () { old1(u); }, LF + '/card/gift/og.jpg?v=6'); } catch (e) { old1(u); } }
+    function go() { var K = window.Kakao && Kakao.Share, sd = K && K.sendDefault;   /* v20 봉투 그림(800×600)에 크기를 붙여 카톡이 양옆을 자르지 않게 */
+      if (sd && !sd._lf) { K.sendDefault = function (o) { try { var ct = o && o.content; if (ct && ct.imageUrl && !ct.imageWidth && ct.imageUrl.indexOf('og.jpg') < 0) { ct.imageWidth = 800; ct.imageHeight = 600; } } catch (e) { } return sd.apply(K, arguments); }; K.sendDefault._lf = 1; }
+      try { CardEnv.kakao(c, u, function () { old1(u); }, LF + '/card/gift/og.jpg?v=6'); } catch (e) { old1(u); } }
     if (window.CardEnv && CardEnv.kakao) { go(); return; }
     var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.13'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
   }
@@ -61,6 +64,7 @@
       + '.lfg .h0{margin:0 0 8px;font-size:15px;font-weight:800;color:#7d1f2a}'
       + '.lfg .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 8px;border:0;border-radius:12px;box-sizing:border-box;font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}'
       + '.lfg .mk{background:#1E4A76;color:#fff}.lfg .kk{background:#FEE500;color:#191919}'
+      + '.lfg .kk.wt{opacity:.75;pointer-events:none}.lfg .kk.wt::after{content:"";width:16px;height:16px;margin-left:8px;border:2.5px solid rgba(25,25,25,.25);border-top-color:#191919;border-radius:50%;animation:lfgSp .8s linear infinite}@keyframes lfgSp{to{transform:rotate(360deg)}}'   /* v20 기다림 표시(대표 09:17) */
       + '.lfg .sh2{margin:16px 0 8px;font-size:14.5px;font-weight:700;color:#1D2433}'
       + '.lfg .n{margin:8px 0 0;font-size:14px;color:#5c5348}'
       + '.lfg .ch2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .c1{min-height:48px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.lfg .c1.on{background:#1E4A76;color:#fff}'
@@ -106,10 +110,13 @@
     function O() { return LF + '/card/gift/open/?from=' + w; }
     function msg(f) { return String(ms.value || '').trim() + (f ? '\n— ' + f + ' 드림' : ''); }
     function need() { if (String(ms.value || '').trim()) { return false; } hf.textContent = '보낼 글을 적어 주세요'; hf.style.color = '#b3242c'; ms.focus(); return true; }
-    el.querySelector('.sk').onclick = function () { var f = F();
+    var BZ = 0, SK = el.querySelector('.sk'), WT = 0;   /* v20 누르면 카톡이 열릴 때까지 단추에 도는 동그라미(대표 09:17 「기다릴 때는 기다림 표시」) · 그동안 다시 눌리지 않음 */
+    function wt(on) { clearTimeout(WT); SK.classList.toggle('wt', !!on); if (on) { WT = setTimeout(function () { wt(0); }, 12000); } else { BZ = 0; } }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { wt(0); } }); window.addEventListener('pagehide', function () { wt(0); }); window.addEventListener('pageshow', function () { wt(0); });
+    SK.onclick = function () { if (BZ) { return; } BZ = Date.now(); wt(1); var f = F();
       if (M === 'one') { var t = cut(to.value); ev(w, 'one-kakao'); env1(url(w, f, t), f, t); return; }
       if (eb.checked) { ev(w, 'many-env-kakao'); env1(url(w, f, '여러분'), f, '여러분'); return; }
-      if (need()) { return; } ev(w, 'many-kakao'); LFSend.text(msg(f), O(), '선물권 보기'); };
+      if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.text(msg(f), O(), '선물권 보기'); };
     el.querySelector('.sc').onclick = function () { var f = F();
       if (M === 'one') { var t = cut(to.value); ev(w, 'one-link'); LFSend.copy((t ? t.replace(/(께|에게)$/, '') + '께\n' : '') + line(u) + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
       if (eb.checked) { ev(w, 'many-env-link'); LFSend.copy((String(ms.value || '').trim() ? msg(f) + '\n' : (f ? '— ' + f + ' 드림\n' : '')) + url(w, f, '여러분')); return; }
