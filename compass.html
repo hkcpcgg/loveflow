@@ -1,3 +1,4 @@
+<!-- ★ 현재 버전 ▶ compass.html · v29 · 261219 · 상품 공사 · 이메일 저장이 서버에 안 닿으면 「기억해 두었어요」 대신 「저장하지 못했어요 · 다시 눌러 주세요」(실패 숨김 걷음) · [무손] 그 밖 v28 -->
 <!-- ★ 현재 버전 ▶ compass.html · v28 · 261214 · [총괄-1214-03 ③ ④ ⑫ · AI-1213-07 크로스 점검] ① 결과 LC- 번호: 이 휴대폰에 결과를 남겨 두고 compass.html?r=LC-… 로 다시 열림(이어쓰기 /reenter.html 에 LC- 를 넣어도 여기로) · 말 「이 휴대폰에서 이 번호로 결과를 다시 볼 수 있어요」(서버에는 번호로 찾는 길이 없어 다른 휴대폰은 안 됨 — 된다고 쓰지 않음) ② 내 MBTI 에도 「잘 모르겠어요」 ③ 이메일 동의 둘로: 결과 받기(필수 · 이 일에만) + 「사랑흐름 소식도 받아 볼게요」(선택 · 기본 꺼짐) · 보내는 값 newsOk Y/N. [무손] 그 밖 v27 전부. -->
 <!-- (이전) ★ compass.html · v27 · 261125 · [합본 F 3묶음 무료 셋] 상태 「읽고 있어요」 · 이메일 안내 「…에만 써요」. 그대로 둔 것: 큰 제목 · 결과 본문(유형 풀이 · MBTI 풀이 · 결과 문장) · 연구 출처 한 줄. [무손] 그 밖 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ compass.html · v26 · 261122 · [대표 261122 15:40 「누구를 또 물어 · 불합리」] 메인에서 고른 분(?to=)을 받으면 관계 칸(열세 칸)을 접고 맨 위 한 줄 「고르신 분 · 어머니 · 바꾸기」로만 — 「바꾸기」를 누르면 다시 펼침. 메인을 거치지 않고 오면 지금 그대로. [무손] MBTI · 물음 다섯 · 결과 · 그 밖 전부. -->
@@ -881,9 +882,11 @@ async function saveResultEmail() {
     sc: Object.assign({}, sc),
     qset: QSET,
   };
-  try {
-    await fetch(DB_URL, { method: 'POST', body: JSON.stringify(payload) });
-  } catch(e) {}
+  try {   /* 261219 2상품 · 실패를 숨기지 않음 — 서버가 받지 못하면 「기억해 두었어요」 대신 다시 누르게 */
+    var r = await fetch(DB_URL, { method: 'POST', body: JSON.stringify(payload) }), j = null;
+    try { j = await r.json(); } catch(e2) {}
+    if (!r.ok || (j && j.ok === false)) { throw new Error('save'); }
+  } catch(e) { showToast('저장하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요'); return; }
   emailSaved = true;
   document.getElementById('emailCollectBox').style.display = 'none';
   /* 공유 버튼 활성화 */
