@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/issue.html · v1.2 · 261219 · 총괄 · [D-12 대표 11:54 · 11:56] 출고 줄 단추 둘 — 「바로 보내기」(대표가 한 분께 · 발송 대장에 「바로 보내기」) · 「마케팅에 넘기기」(인계 · 이때부터 보내는 책임 마케팅 · 24시간 안 보냄 없으면 5운영 [급]) · 「인계」 거르기 · [무손] 그 밖 v1.1 전부 -->
+<!-- ★ 현재 버전 ▶ hq/issue.html · v1.3 · 261219 · 총괄 · [대표 12:50] 인계된 줄 = 「📦 포장해서 보내기」(hq/pack.html · 마케팅 글 · 발송 대장) · [무손] 그 밖 v1.2 전부 -->
+<!-- (이전) hq/issue.html · v1.2 · 261219 · 총괄 · [D-12 대표 11:54 · 11:56] 출고 줄 단추 둘 — 「바로 보내기」(대표가 한 분께 · 발송 대장에 「바로 보내기」) · 「마케팅에 넘기기」(인계 · 이때부터 보내는 책임 마케팅 · 24시간 안 보냄 없으면 5운영 [급]) · 「인계」 거르기 · [무손] 그 밖 v1.1 전부 -->
 <!-- (이전) hq/issue.html · v1.1 · 261219 · 총괄 · [우리-1219-07 · 대표 11:18 「발송은 어디서?」] 출고 뒤 「보내기」 = uriyagi.kr/send/one.html(1우리 보내는 창 CardGive 그대로 · 봉투에 넣어서 / 명함만 · 문자 · 카톡 · 링크 복사) 새 창 + 저절로 「보냄」 · 「미리 보기」 = 받는 링크 &view=1(보기 전용 · 우리-1219-05) · 링크 복사는 「⋯」 옆 작은 단추로 · [무손] 그 밖 v1.0 전부 -->
 <!-- (이전) hq/issue.html · v1.0 · 261219 · 총괄 · 본부 「발급 원장」 — 결정 원장 D-08(회사 발급은 본부에서) · D-10(판매 · 선물 · 체험 1~12개월 · 검수 › 출고 승인 › 출고 잠금 › 보냄 · 되돌림 · 거둠) · D-11(일곱 상품 색) · 서버 우리 이야기 v본부 46(act issueList · issueAdd · issueCheck · issueShip · issueSent · issueBack)
      본부 틀(hq/index.html ③ 판매 · 발급 › 「📋 발급 원장」) 안에서 엶 · 본부 로그인(lf_rec_ht) 그대로 · 지금은 ① 명함부터(나머지 여섯은 각 방 답 뒤 · 칩은 「준비 중」) · noindex
@@ -83,7 +84,7 @@ function row(o){ var p=pOf(o['상품']), st=o['상태'], id=esc(o['발급 번호
   var pv=o['상품'].indexOf('명함')>-1&&o['대상 번호']?'https://uriyagi.kr/card/'+encodeURIComponent(o['대상 번호'])+'/':'';
   if(st==='만듦'){ b='<button type="button" class="pri" data-a="issueCheck" data-id="'+id+'">검수</button>'; }
   else if(st==='검수 통과'){ b=S.canShip?'<button type="button" class="pri" data-a="issueShip" data-id="'+id+'">출고 승인</button>':'<button type="button" disabled>출고 승인 기다림</button>'; }
-  else if(st==='출고'||st==='보냄'||st==='인계'){ b='<button type="button" class="pri" data-a="send" data-l="'+esc(o.link||'')+'" data-to="'+esc(o['받는 분'])+'" data-w="'+(o['갈래']==='판매'?'order':'gift')+'" data-st="'+esc(st)+'" data-id="'+id+'">'+(st==='보냄'?'다시 보내기':'바로 보내기')+'</button>'+(st==='출고'?'<button type="button" data-a="issueHand" data-id="'+id+'">마케팅에 넘기기</button>':'')+'<button type="button" data-a="copy" data-l="'+esc(o.link||'')+'">링크 복사</button>'; }
+  else if(st==='출고'||st==='보냄'||st==='인계'){ b='<button type="button" class="pri" data-a="send" data-l="'+esc(o.link||'')+'" data-to="'+esc(o['받는 분'])+'" data-w="'+(o['갈래']==='판매'?'order':'gift')+'" data-st="'+esc(st)+'" data-id="'+id+'">'+(st==='보냄'?'다시 보내기':'바로 보내기')+'</button>'+(st==='출고'?'<button type="button" data-a="issueHand" data-id="'+id+'">마케팅에 넘기기</button>':'')+(st==='인계'?'<a href="/hq/pack.html?id='+encodeURIComponent(o['발급 번호'])+'&l='+encodeURIComponent(o.link||'')+'&to='+encodeURIComponent(o['받는 분'])+'" target="_blank" rel="noopener">📦 포장해서 보내기</a>':'')+'<button type="button" data-a="copy" data-l="'+esc(o.link||'')+'">링크 복사</button>'; }
   if(o.link){ pv=o.link+'&view=1'; }   /* 보기 전용(받기 · 수정 단추 없음) */
   if(pv){ b+='<a href="'+pv+'" target="_blank" rel="noopener">미리 보기</a>'; }
   if(S.canShip&&st!=='받으심'&&st!=='거둠'){ b+='<button type="button" class="mo" data-a="more" data-id="'+id+'" aria-label="되돌림 · 거두기">⋯</button>'; }

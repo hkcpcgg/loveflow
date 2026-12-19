@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ hq/pack.html · v1 · 261219 · 총괄(그릇) · 글 주인 6마케 · [D-12 · 대표 12:50 「마케팅에 준비해 둔 것으로 포장해서 보내기」] 본부 포장대
+     ① 발급 원장에서 넘어온 것(?id=발급 번호&l=받는 링크&to=받는 분) = 한 분께 봉투(명-00 · 보내는 창 그대로) · 보내면 원장 「보냄」 + 발송 대장
+     ② 홍보(선물권) = 문구 선-01 · 선-02 × 채널 — 「글 복사」 누르면 꼬리표(?from=채널) 붙은 글이 복사되고 발송 대장에 한 줄(때 · 채널 · 문구 · 보낸 사람)
+     글은 lf/pack-texts.js(드라이브 판매·마케팅 42) · 서버 본부 v48 act packSent · issueSent · noindex · © 2026 사랑흐름 · LFRI™ -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포장대 · 사랑흐름 본부</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFFCF7;color:#2E3A46;font:16px/1.5 "Noto Sans KR",-apple-system,sans-serif;word-break:keep-all}main{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+h1{font-size:20px;margin:0 0 2px}.lead{font-size:13.5px;color:#4A525C;margin:0 0 12px}
+.box{background:#fff;border:1px solid #E6DDCF;border-radius:14px;padding:12px;margin:0 0 12px}.box.one{border:2px solid #2C6E91}.box.gv{border:2px solid #C9A24F;background:#FFF8E6}
+.box h2{font-size:16px;margin:0 0 4px}.meta{font-size:12.5px;color:#4A525C;margin:0 0 8px}
+pre{white-space:pre-wrap;font:inherit;font-size:14px;background:#FBF8F2;border:1px solid #EEE6D8;border-radius:10px;padding:10px;margin:0 0 8px;max-height:180px;overflow:auto}
+.ch{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #F0EAE0}.ch:first-of-type{border-top:0}.ch b{display:block;font-size:15px}.ch small{display:block;font-size:12.5px;color:#4A525C}.ch span{flex:1}
+.ch button,.go{min-height:42px;border-radius:10px;border:0;background:#1E4A76;color:#fff;font:inherit;font-size:14.5px;font-weight:800;padding:0 14px;cursor:pointer;white-space:nowrap}.go{width:100%;font-size:16px;min-height:50px}
+.n{font-size:12px;color:#14593A;font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(30,42,58,.94);color:#fff;padding:10px 16px;border-radius:18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+</style></head><body><main>
+<h1>📦 포장대</h1><p class="lead">알맹이(받는 링크)에 마케팅이 지어 둔 글을 입혀 보냅니다 · 보내면 발송 대장에 저절로 적힘</p>
+<div id="one"></div><div id="list"></div>
+</main><div id="toast"></div>
+<script src="/lf/config.js?v=5"></script><script src="/lf/pack-texts.js?v=1"></script>
+<script>
+(function(){
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', T=window.LFPackTexts, q=new URLSearchParams(location.search);
+function $(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('on'); },2200); }
+function ht(){ var v=null; try{ v=sessionStorage.getItem('lf_rec_ht')||localStorage.getItem('lf_rec_ht'); }catch(e){} try{ var o=JSON.parse(v||'null'); return o&&o.v&&o.e>Date.now()?o.v:''; }catch(e2){ return ''; } }
+function api(p,cb){ var h=ht(); if(!h){ toast('본부로 다시 들어와 주십시오'); cb({status:'err'}); return; } p.action='recHq'; p.ht=h; fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(function(r){ return r.json(); }).then(cb).catch(function(){ cb({status:'err',msg:'연결되지 않습니다'}); }); }
+function copy(t){ return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){ window.prompt('글을 길게 눌러 복사하세요',t); }); }
+if(!ht()){ $('list').innerHTML='<p class="lead">본부로 다시 들어와 주십시오</p>'; return; }
+/* ① 원장에서 넘어온 한 분 */
+var id=q.get('id')||'', L=q.get('l')||'', to=(q.get('to')||'').slice(0,20);
+if(id&&/^https:\/\/uriyagi\.kr\/card\/gift\/\?c=C-\d{4}&g=[a-f0-9]{32}$/.test(L)){
+  $('one').innerHTML='<div class="box one"><h2>① 명함 · '+esc(to)+' 님께</h2><p class="meta">'+esc(T.one.no)+' · '+esc(T.one.note)+'</p><button type="button" class="go" id="oneGo">봉투에 넣어 보내기</button></div>';
+  $('oneGo').onclick=function(){ window.open('https://uriyagi.kr/send/one.html?u='+encodeURIComponent(L)+'&to='+encodeURIComponent(to)+'&w=gift','_blank','noopener'); api({act:'issueSent',id:id,ch:'포장대 · 한 분께',tx:T.one.no},function(d){ toast(d.status==='ok'?'보냄 · 발송 대장에 적었어요':(d.msg||'적지 못했어요')); }); };
+}
+/* ② 홍보 글 */
+var now=Date.now();
+$('list').innerHTML=T.items.filter(function(it){ var u=T.until[it.no]; return !u||Date.parse(u)>now; }).map(function(it){
+  return '<div class="box gv"><h2>'+esc(it.no)+' · '+esc(it.prod)+'</h2><p class="meta">확정 '+esc(it.ok)+'</p><pre>'+esc(it.text.replace('{링크}',it.base+'?from=…'))+'</pre>'+it.ch.map(function(c){ return '<div class="ch"><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span><button type="button" data-no="'+esc(it.no)+'" data-ch="'+esc(c[0])+'" data-nm="'+esc(c[1])+'">글 복사</button></div>'; }).join('')+'</div>';
+}).join('')+'<p class="lead">명함 · 카드 · 모바일 홈 · 홍보 페이지 · 놀이 · 우리 이야기 방 글은 대표 확정 뒤 마케팅이 넣습니다.</p>';
+document.addEventListener('click',function(e){ var b=e.target.closest('button[data-no]'); if(!b){ return; }
+  var it=T.items.filter(function(x){ return x.no===b.dataset.no; })[0], link=it.base+'?from='+b.dataset.ch, txt=it.text.replace('{링크}',link);
+  copy(txt).then(function(){ toast(b.dataset.nm+' 글을 복사했어요 · 붙여 올리세요'); });
+  b.disabled=true; setTimeout(function(){ b.disabled=false; },5000);
+  api({act:'packSent',no:it.no,ch:b.dataset.nm,prod:it.prod},function(d){ if(d.status==='ok'){ b.insertAdjacentHTML('afterend',' <span class="n">발송 대장 ✓</span>'); } });
+});
+})();
+</script></body></html>
