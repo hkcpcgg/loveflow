@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.4 · 261219 · 총괄-1219-47 · [마케-1219-26 · 대표 18:56 흔들림] 손가락 안내는 단계마다 세 번만 · 누르거나 적으면 없앰 · 다음 칸으로 안 뛰어감 · 손가락은 칸 오른쪽 끝 작게 · 단계 넘길 때 스크롤 하나(휴대폰 = 화면만 · 미리 보기는 한 번에 · 이미 제자리면 안 움직임) · 칸 누를 때 보이는 칸은 안 옮김 · [무손] 그 밖 v3.3 전부
+/* ★ 현재 버전 ▶ card/make-one.js · v3.5 · 261219 · 상품 공사 · [대표 19:15 · D-14 · std/routes.md 원칙 1 「무료 · 유료는 7번 맨 끝 상자 하나만 다름」] 위 띠 「새해 카드 · 29,900원」 · 그림 갈래 밑 「새해 카드는 29,900원이에요」 · 6번 「보낼 때 29,900원이에요」 걷음 — 값은 7번 끝 결제 상자에서만 · [무손] 그 밖 v3.4
+   (이전) card/make-one.js · v3.4 · 261219 · 총괄-1219-47 · [마케-1219-26 · 대표 18:56 흔들림] 손가락 안내는 단계마다 세 번만 · 누르거나 적으면 없앰 · 다음 칸으로 안 뛰어감 · 손가락은 칸 오른쪽 끝 작게 · 단계 넘길 때 스크롤 하나(휴대폰 = 화면만 · 미리 보기는 한 번에 · 이미 제자리면 안 움직임) · 칸 누를 때 보이는 칸은 안 옮김 · [무손] 그 밖 v3.3 전부
    (이전) card/make-one.js · v3.3 · 261219 · 총괄-1219-46 · 합침 = 총괄 v3.2(가족 · 지인) + 2상품 v3.1(새해 ?art= 인사말 · 선물권 물음 두 번 걷음) · [무손] 둘 다 전부
    (이전) card/make-one.js · v3.2 · 261219 · 총괄-1219-45 · [대표 18:30 「지인이나 가족에게는 간단하게 하나씩만 · 직접 지을 수 있게」] 2번 받는 분에 「가족 · 지인께」 · 3번 인사말 한 줄 · 5번 「가족 · 지인께는 건너뛰기」 한 줄 · [무손] 그 밖 v3.1 전부
    (이전) card/make-one.js · v3.1(2상품 가지 ny-all-1219) · 261219 · 상품 공사 · ?art= 로 새해 그림을 들고 와도 인사말이 새해 말로(autoShape 먼저) · 선물권 물음에서 「새로 만들어 보내기」 뒤 한 번 더 묻던 것 걷음 · [무손] 그 밖 v3.0
@@ -226,8 +227,8 @@
   $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { snd(); toast('받는 분이 이 봉투를 열면 이 소리와 함께 카드가 나와요'); } };   /* 대표 12/18 10:04 봉투 보기는 봉투만 · 여는 것은 받는 분 */
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
   function free7() { try { return !!(window.LFRoute && LFRoute.decide('card', nyArt() ? 'ny' : 'xmas').free); } catch (e) { return false; } }   /* v3.0 총괄-1219-40 D-15 12/25까지 크리스마스 무조건 무료 · 몇 번이든 — 판정은 공통 부품(lf/route.js) · 「이미 쓰셨어요」 · 무료 길의 금액 말 걷음(대표 17:19) */
-  function tell() { var g = $('oG'); if (nyArt()) { g.hidden = !NYN; g.textContent = NYN ? '새해 카드 · ' + NYN + '원' : ''; return; } if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
-  try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); np.textContent = '새해 카드는 ' + NYN + '원' + (gift7() ? ' · 선물권은 크리스마스 그림만' : '이에요'); arts(); tell(); var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } pr.textContent = free7() ? '' : '보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요'; }); } } catch (e) { }
+  function tell() { var g = $('oG'); if (nyArt()) { g.hidden = true; g.textContent = ''; return; }   /* v3.5 D-14 · routes 원칙 1 — 값은 7번 맨 끝 상자에서만(위 띠 · 그림 고르는 자리 · 6번에서 값 걷음) */ if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
+  try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); arts(); tell(); }); } } catch (e) { }
 
   /* 보내기 — 같은 화면에서 */
   var b7 = body('send'), wt = el('div', 'oWt', '<span></span>'), rt = el('button', 'oN', '다시 하기 ›'), busy7 = false, sigOf = ''; rt.type = 'button'; rt.onclick = function () { sigOf = ''; goSend(); }; wt.appendChild(rt);
