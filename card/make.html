@@ -883,7 +883,7 @@ function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;try{if(window.L
   beforeLeave:function(done){draftSave(done)}})}   /* v4.3 결제 전 확인 상자(pay-one v4) · 결제가 끝나야 보내기 단추가 나옴 */
 /* v4.14 결제 전에 「무엇을 사는지」를 보여 줌 — 카드 링크 하나 · 몇 분께나 · 카톡에 가는 그림(봉투 겉면 · 공통 봉투 CardEnv.png) */
 function kpv(){var k=$('kpv');if(!k)return;if(paidAll()){k.innerHTML='';return}var c=envC(),nm=c.name;
- k.innerHTML='<div class="kpv"><p class="cap">받는 분 카톡에 이렇게 도착해요</p><div class="bx" role="img" aria-label="받는 분 카톡 화면 미리 보기"><span class="pvtag">미리 보기 그림</span><img id="kpvImg" alt=""><div class="t">'+(nm?esc(nm)+' 님이 카드를 보냈습니다':'마음 카드가 도착했어요')+'</div><div class="d">눌러서 봉투를 열어 보세요</div><div class="b">봉투 열기</div></div><p class="cap2">☝️ 받는 분 화면을 보여 드리는 그림이에요(여기서는 눌러도 열리지 않아요).<br>아래에서 결제하시면 이 모양으로 보낼 수 있어요.</p></div>';
+ k.innerHTML='<div class="kpv"><p class="cap">받는 분 카톡에 이렇게 도착해요</p><div class="bx" role="img" aria-label="받는 분 카톡 화면 미리 보기"><span class="pvtag">미리 보기 그림</span><img id="kpvImg" alt=""><div class="t">'+(nm?esc(nm)+' 님이 카드를 보냈습니다':'마음 카드가 도착했어요')+'</div><div class="d">눌러서 봉투를 열어 보세요</div><div class="b">봉투 열기</div></div><p class="cap2">☝️ 받는 분 화면을 보여 드리는 그림이에요(여기서는 눌러도 열리지 않아요).<br>'+((window.LFRoute&&LFRoute.decide('card',nyArt()?'ny':'xmas').free)?'아래 「선물권 사용하기」를 누르면 이 모양으로 보낼 수 있어요.':'아래에서 결제하시면 이 모양으로 보낼 수 있어요.')+'</p></div>';   /* 총괄-1219-43 무료 길엔 처음부터 결제 말 없음 */
  k.querySelector('.bx').onclick=function(){toast(document.getElementById('lfevGo')?'받는 분 화면을 보여 드리는 그림이에요 · 아래 「선물권 사용하기」를 누르면 이 모양으로 보낼 수 있어요 · 모바일 마음카드 선물권을 받으신 분은 무료입니다':'받는 분 화면을 보여 드리는 그림이에요 · 아래에서 결제하면 보낼 수 있어요');   /* v4.10 선물권으로 온 분(대표 12/15 01:17) */var p=$('payOne');if(p)p.scrollIntoView({block:'center',behavior:'smooth'})};   /* v6.3 대표 17:59 「진짜 눌러서 펴지는 줄 알고 계속 눌렀다」 */
  try{if(window.CardEnv&&CardEnv.png)CardEnv.png(c,function(b){var i=$('kpvImg');if(b&&i){i.src=URL.createObjectURL(b)}})}catch(e){}}
 function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent;if(r.pend)PAYON=true;
@@ -946,7 +946,7 @@ dots();
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
 (function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=23':'make-wiz.js?v=35')+'"><\/script>')})();</script>
 <script src="make-edit.js?v=5"></script>
-<script src="/lf/route.js?v=1"></script><script src="/lf/event.js?v=10"></script>
+<script src="/lf/route.js?v=1"></script><script src="/lf/event.js?v=11"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */
 (function(){

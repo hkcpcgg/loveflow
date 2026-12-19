@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v2.0 · 261219 · 총괄-1219-42 · 받는 분 여럿(카드 여러 장)도 장마다 선물권 · 「다 참 · 한 대 한 장」에 결제로 떨어지지 않음(마감 뒤만 결제) · [무손] 그 밖 v1.9 전부
+   현재 버전 ▶ lf/event.js · v2.1 · 261219 · 총괄-1219-43 · 행사 열림은 부품(lf/route.js) 먼저 · 서버를 못 닿아도 결제로 안 떨어짐 · [무손] 그 밖 v2.0 전부
+   (이전) lf/event.js · v2.0 · 261219 · 총괄-1219-42 · 받는 분 여럿(카드 여러 장)도 장마다 선물권 · 「다 참 · 한 대 한 장」에 결제로 떨어지지 않음(마감 뒤만 결제) · [무손] 그 밖 v1.9 전부
    (이전) lf/event.js · v1.9 · 261219 · 총괄-1219-36 · 40 · 판정 = lf/route.js · 무료 상자에 금액(지운 값) 안 그림 · 몇 번이든 무료(D-15) · [무손] 그 밖 v1.5 전부
    (이전) lf/event.js · v1.5 · 261217 · 선물권은 크리스마스 그림만(대표 12/15 20:53) · (이전) v1.4 · 261214 · 상품 공사 · [총괄-1214-62 ⓑ · 63 · 65 · 대표 22:10 · 22:15] gift26 이름 「모바일 마음카드 선물권」 · 결제 상자 자리 = 결제 서버 값(얇은 빨간 두 줄로 지움) › 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 › 작은 줄 「12월 25일까지」 › 단추 「선물권 사용하기」(한 줄 · 「0원」 · 「한 장」 안 씀) · [무손] 그 밖 v1.3.1 전부
    (이전) lf/event.js · v1.3.1 · 261212 · [총괄 · 대표 06:29 「카카오 채널로 문의하라면서 링크 단추가 없다 · 전수로 다 붙여」] 당첨 안내 글 아래 「카카오톡 채널 열기 ›」 단추 · 그 밖 v1.3 그대로
@@ -105,7 +106,9 @@
   /* ── 행사가 열려 있나(남은 수는 묻지 않음) ── */
   var OPEN = null, waiters = [];
   function whenOpen(f) { if (OPEN !== null) { f(OPEN); } else { waiters.push(f); } }
-  jsonp('a=evopen&ev=' + encodeURIComponent(N.ev), function (d) { OPEN = !!(d && d.ok && d.open); var w = waiters; waiters = []; w.forEach(function (f) { f(OPEN); }); if (OPEN) { top(); } });
+  var RFREE = !!(window.LFRoute && LFRoute.ev('card') && LFRoute.ev('card').ev === N.ev);   /* v2.1 총괄-1219-43 부품이 열렸다고 하면 서버 답을 기다리지 않고 열림 · 서버가 「닫힘」이라 분명히 답할 때만 닫음(느린 카톡 망 · 서버 못 닿음 = 결제로 떨어지던 것) */
+  if (RFREE) { OPEN = true; }
+  jsonp('a=evopen&ev=' + encodeURIComponent(N.ev), function (d) { if (RFREE) { if (d && d.ok && d.open === false) { OPEN = false; } else { OPEN = true; } } else { OPEN = !!(d && d.ok && d.open); } var w = waiters; waiters = []; w.forEach(function (f) { f(OPEN); }); if (OPEN) { top(); } });
   function top() {
     if (document.getElementById('lfevTop')) { return; }
     var w = document.querySelector('.wrap'); if (!w) { return; }
