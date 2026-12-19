@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/howto/index.html · v2 · 261219 · 총괄 · [대표 15:03 · 15:18] 새 7단계 영상 ?v=2 · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · [무손] 그 밖 v1 전부 -->
+<!-- ★ 현재 버전 ▶ card/howto/index.html · v3 · 261219 · 총괄 · [대표 15:30] 소리 단추 = 영상 왼쪽 위(card/howto.js LFHowto.snd · 우리 영상 공통 자리) · [무손] 그 밖 v2 전부 -->
+<!-- (이전) card/howto/index.html · v2 · 261219 · 총괄 · [대표 15:03 · 15:18] 새 7단계 영상 ?v=2 · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · [무손] 그 밖 v1 전부 -->
 <!-- (이전) card/howto/index.html · v1 · 261202 · [대표 17시 26분 「임베드 형태로 할 수 있는 방법 … 잘 만든 거 잘 써보자」] 카드 만드는 법 1분 영상의 집.
      두 얼굴: ①그냥 열면(www.loveflow.ai.kr/card/howto/) 영상 + 「카드 만들기」 · 「견본 보기」 + 「퍼가기」(링크 복사 · 홈페이지 붙임 코드 · 한 줄 코드) — 카톡 · 문자로 링크만 보내도 미리보기 그림이 뜸(og)
              ②?embed=1 이면 다른 홈페이지 안 네모(iframe)용: 위 띠 · 바닥 없이 영상 + 「💌 고객께 보내는 카드 만들기 ›」 띠(새 창으로 /card/) · 네모가 가로면 가로판(1280×720) · 세로면 세로판(720×1280) · ?shape=wide|tall 로 정할 수 있음
@@ -117,6 +118,7 @@ body.em .emb{display:flex;flex-direction:column;position:fixed;inset:0}
 
 <div class="toast" id="toast"></div>
 <div id="lfFoot"></div>
+<script src="/card/howto.js?v=4"></script>
 <script>
 (function(){
   var V='/card/video/howto.mp4?v=2',VW='/card/video/howto-wide.mp4?v=2',P='/card/video/howto.jpg?v=2',PW='/card/video/howto-og.jpg?v=2';
@@ -124,7 +126,7 @@ body.em .emb{display:flex;flex-direction:column;position:fixed;inset:0}
   var from=(q.get('from')||(EM?'code':'page')).replace(/[^\w\-]/g,'').slice(0,30);
   function $(i){return document.getElementById(i)}
   function tag(n,x){try{if(window.gtag)gtag('event',n,Object.assign({from:from},x||{}))}catch(e){}}
-  function src(v,wide){v.src=wide?VW:V;v.poster=wide?PW:P;v.addEventListener('play',function once(){tag('howto_open');v.removeEventListener('play',once)});v.addEventListener('ended',function(){tag('howto_end')})}
+  function src(v,wide){v.src=wide?VW:V;v.poster=wide?PW:P;v.addEventListener('play',function once(){tag('howto_open');v.removeEventListener('play',once)});v.addEventListener('ended',function(){tag('howto_end')});if(window.LFHowto&&LFHowto.snd)LFHowto.snd(v)}   /* v3 소리 단추 = 영상 왼쪽 위(대표 15:30 일관성) */
   if(EM){
     document.body.classList.add('em');
     var sh=q.get('shape'),wide=sh?sh==='wide':(innerWidth>=innerHeight);

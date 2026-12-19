@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/howto.js · v2 · 261219 · 총괄 · [대표 15:03 · 15:14 · 15:18] 새 영상(지금 화면 7단계 · 42초 · 손가락 누름 · 작은 소리 — 처음엔 소리 꺼짐) · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · 옛 영상은 card/video/store/old19_* · [무손] 그 밖 v1 전부
+/* ★ 현재 버전 ▶ card/howto.js · v3 · 261219 · 총괄 · [대표 15:30 「소리 단추 한 자리 · 일관성」] 소리 단추 = 영상 왼쪽 위 「🔊 소리 켜기」(우리 다른 영상 부품과 같은 자리 · 같은 꼴) · 아래 조작 줄 없앰 · 누르면 멈춤/이어서 · LFHowto.snd(video) 로 다른 화면도 같게 · [무손] 그 밖 v2 전부
+   (이전) card/howto.js · v2 · 261219 · 총괄 · [대표 15:03 · 15:14 · 15:18] 새 영상(지금 화면 7단계 · 42초 · 손가락 누름 · 작은 소리 — 처음엔 소리 꺼짐) · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · 옛 영상은 card/video/store/old19_* · [무손] 그 밖 v1 전부
    (이전) card/howto.js · v1 · 261202 · [대표 12월 2일 17시 11분 「카드 영상 잘 만들어 놓은 거 … 카드 쪽에도 붙일 자리 만들고 … 만드는 법 미리 보게」]
    카드 만드는 법 1분 영상(소리 없음 · 큰 자막) 을 띄우는 작은 창.
    쓰는 법: <script src="/card/howto.js?v=1"></script> 뒤 LFHowto.open()
@@ -18,20 +19,32 @@
       + '.lfht .t{color:#fff;font:800 17px/1.4 "Noto Sans KR",sans-serif;margin:0 0 10px;text-align:center}'
       + '.lfht video{max-height:calc(100vh - 150px);max-width:100%;aspect-ratio:9/16;border-radius:16px;background:#000}'
       + '.lfht .b{display:flex;gap:10px;margin-top:12px}'
+      + '.lfsb{position:relative;display:inline-block;max-width:100%;line-height:0}.lfsb video{display:block}.lfsn{position:absolute;left:10px;top:10px;border:0;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font:600 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:9px 12px;cursor:pointer;z-index:2}.lfpz{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:28px/64px sans-serif;text-align:center;cursor:pointer}'
       + '.lfht .b a,.lfht .b button{font:800 15px "Noto Sans KR",sans-serif;border-radius:999px;padding:11px 20px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}'
       + '.lfht .go{background:#B3261E;color:#fff}.lfht .x{background:#fff;color:#1E2B4A}.lfht .yt{background:#fff;color:#B3261E}';
     document.head.appendChild(s);
   }
+  /* v3 · 대표 15:30 「소리 단추는 한 자리에 · 일관성」 — 우리 영상 공통 자리(lf/open-video.js · lf/gift-pop.js 와 같음) = 영상 왼쪽 위 「🔊 소리 켜기 / 🔇 소리 끄기」 · 아래 조작 줄(소리가 숨어 있던 곳) 없앰 · 영상을 누르면 멈춤 · 다시 누르면 이어서 */
+  function snd(v) {
+    if (!v || v._lfs) { return; } css(); v._lfs = 1; v.removeAttribute('controls'); v.controls = false; v.muted = true;
+    var box = document.createElement('div'); box.className = 'lfsb'; v.parentNode.insertBefore(box, v); box.appendChild(v);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lfsn'; box.appendChild(b);
+    var pz = document.createElement('div'); pz.className = 'lfpz'; pz.textContent = '▶'; pz.hidden = true; box.appendChild(pz);
+    function paint() { b.textContent = v.muted ? '🔊 소리 켜기' : '🔇 소리 끄기'; }
+    b.onclick = function (e) { e.stopPropagation(); v.muted = !v.muted; if (!v.muted) { v.volume = 0.6; } if (v.paused) { v.play().catch(function () {}); } paint(); };
+    v.onclick = pz.onclick = function () { if (v.paused || v.ended) { v.play().catch(function () {}); } else { v.pause(); } };
+    v.addEventListener('pause', function () { pz.hidden = false; }); v.addEventListener('play', function () { pz.hidden = true; });
+    paint(); }
   function open(from, goHref) {
     css(); tag('howto_open', from);
     var w = document.createElement('div'); w.className = 'lfht'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '마음 나눔 카드 만들기 영상');
     w.innerHTML = '<p class="t">▶ 마음 나눔 카드 만들기</p>'
-      + '<video src="' + V + '" poster="' + P + '" controls playsinline muted autoplay preload="metadata"></video>'
+      + '<video src="' + V + '" poster="' + P + '" playsinline muted autoplay preload="metadata"></video>'
       + '<div class="b">' + (goHref ? '<a class="go" href="' + goHref + '">카드 만들기</a>' : '')
       + (SHORTS ? '<a class="yt" href="' + SHORTS + '" target="_blank" rel="noopener">유튜브로 보기</a>' : '')
       + '<a class="yt" href="/card/howto/#share">퍼가기</a><button type="button" class="x">닫기</button></div>';
     document.body.appendChild(w);
-    var v = w.querySelector('video');
+    var v = w.querySelector('video'); snd(v);
     v.addEventListener('ended', function () { tag('howto_end', from); });
     function close() { try { v.pause(); } catch (e) {} w.remove(); document.removeEventListener('keydown', esc); }
     function esc(e) { if (e.key === 'Escape') close(); }
@@ -39,5 +52,5 @@
     w.onclick = function (e) { if (e.target === w) close(); };
     document.addEventListener('keydown', esc);
   }
-  window.LFHowto = { open: open, poster: P, shorts: function () { return SHORTS; } };
+  window.LFHowto = { open: open, snd: snd, poster: P, shorts: function () { return SHORTS; } };
 })();
