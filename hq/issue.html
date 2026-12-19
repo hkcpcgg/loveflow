@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/issue.html · v1.0 · 261219 · 총괄 · 본부 「발급 원장」 — 결정 원장 D-08(회사 발급은 본부에서) · D-10(판매 · 선물 · 체험 1~12개월 · 검수 › 출고 승인 › 출고 잠금 › 보냄 · 되돌림 · 거둠) · D-11(일곱 상품 색) · 서버 우리 이야기 v본부 46(act issueList · issueAdd · issueCheck · issueShip · issueSent · issueBack)
+<!-- ★ 현재 버전 ▶ hq/issue.html · v1.1 · 261219 · 총괄 · [우리-1219-07 · 대표 11:18 「발송은 어디서?」] 출고 뒤 「보내기」 = uriyagi.kr/send/one.html(1우리 보내는 창 CardGive 그대로 · 봉투에 넣어서 / 명함만 · 문자 · 카톡 · 링크 복사) 새 창 + 저절로 「보냄」 · 「미리 보기」 = 받는 링크 &view=1(보기 전용 · 우리-1219-05) · 링크 복사는 「⋯」 옆 작은 단추로 · [무손] 그 밖 v1.0 전부 -->
+<!-- (이전) hq/issue.html · v1.0 · 261219 · 총괄 · 본부 「발급 원장」 — 결정 원장 D-08(회사 발급은 본부에서) · D-10(판매 · 선물 · 체험 1~12개월 · 검수 › 출고 승인 › 출고 잠금 › 보냄 · 되돌림 · 거둠) · D-11(일곱 상품 색) · 서버 우리 이야기 v본부 46(act issueList · issueAdd · issueCheck · issueShip · issueSent · issueBack)
      본부 틀(hq/index.html ③ 판매 · 발급 › 「📋 발급 원장」) 안에서 엶 · 본부 로그인(lf_rec_ht) 그대로 · 지금은 ① 명함부터(나머지 여섯은 각 방 답 뒤 · 칩은 「준비 중」) · noindex
      © 2026 사랑흐름 · LFRI™ -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -81,7 +82,8 @@ function row(o){ var p=pOf(o['상품']), st=o['상태'], id=esc(o['발급 번호
   var pv=o['상품'].indexOf('명함')>-1&&o['대상 번호']?'https://uriyagi.kr/card/'+encodeURIComponent(o['대상 번호'])+'/':'';
   if(st==='만듦'){ b='<button type="button" class="pri" data-a="issueCheck" data-id="'+id+'">검수</button>'; }
   else if(st==='검수 통과'){ b=S.canShip?'<button type="button" class="pri" data-a="issueShip" data-id="'+id+'">출고 승인</button>':'<button type="button" disabled>출고 승인 기다림</button>'; }
-  else if(st==='출고'||st==='보냄'){ b='<button type="button" class="pri" data-a="copy" data-l="'+esc(o.link||'')+'" data-id="'+id+'">받는 링크 복사</button>'+(st==='출고'?'<button type="button" data-a="issueSent" data-id="'+id+'">보냈어요</button>':''); }
+  else if(st==='출고'||st==='보냄'){ b='<button type="button" class="pri" data-a="send" data-l="'+esc(o.link||'')+'" data-to="'+esc(o['받는 분'])+'" data-w="'+(o['갈래']==='판매'?'order':'gift')+'" data-st="'+esc(st)+'" data-id="'+id+'">'+(st==='보냄'?'다시 보내기':'보내기')+'</button><button type="button" data-a="copy" data-l="'+esc(o.link||'')+'">링크 복사</button>'; }
+  if(o.link){ pv=o.link+'&view=1'; }   /* 보기 전용(받기 · 수정 단추 없음) */
   if(pv){ b+='<a href="'+pv+'" target="_blank" rel="noopener">미리 보기</a>'; }
   if(S.canShip&&st!=='받으심'&&st!=='거둠'){ b+='<button type="button" class="mo" data-a="more" data-id="'+id+'" aria-label="되돌림 · 거두기">⋯</button>'; }
   var chk=/^걸림/.test(o['검수']||'')?'<div class="r3">'+esc(o['검수'])+'</div>':'';
@@ -91,6 +93,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.p!==undefined&&t.parentNode.id==='chips'){ S.prod=t.dataset.p; draw(); return; }
   if(t.dataset.f){ S.flt=t.dataset.f; draw(); return; }
   var a=t.dataset.a, id=t.dataset.id; if(!a){ return; }
+  if(a==='send'){ var L=t.dataset.l; if(!L){ toast('링크가 없습니다 · 새로 고쳐 주세요'); return; } window.open('https://uriyagi.kr/send/one.html?u='+encodeURIComponent(L)+'&to='+encodeURIComponent(t.dataset.to||'')+'&w='+(t.dataset.w||'gift'),'_blank','noopener'); if(t.dataset.st==='출고'){ go('issueSent',{id:id},null); } return; }   /* 보내는 창은 1우리 CardGive 그대로 · 연 때 「보냄」 */
   if(a==='copy'){ var l=t.dataset.l; if(!l){ toast('링크가 없습니다 · 새로 고쳐 주세요'); return; } (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){ toast('받는 링크를 복사했어요'); },function(){ window.prompt('받는 링크',l); }); return; }
   if(a==='more'){ var why=window.prompt('되돌림 · 거두기 까닭을 적어 주세요\n(옛 링크는 막히고 새 링크가 생깁니다)'); if(!why){ return; } var drop=window.confirm('아예 거둘까요?\n[확인] 거둠 · [취소] 만듦으로 되돌림'); go('issueBack',{id:id,why:why,drop:drop?1:0},t); return; }
   if(a==='issueShip'){ var vo=window.prompt('출고 승인합니다.\n대표님 구두 승인이면 적어 주세요(예: 대표 구두 OK 11:05) · 없으면 비워 두고 확인',''); if(vo===null){ return; } go(a,{id:id,voice:vo},t); return; }
