@@ -24,7 +24,7 @@
   function open(from, goHref) {
     css(); tag('howto_open', from);
     var w = document.createElement('div'); w.className = 'lfht'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '카드 만드는 법 영상');
-    w.innerHTML = '<p class="t">▶ 1분 만에 보는 카드 만드는 법</p>'
+    w.innerHTML = '<p class="t">▶ 마음 나눔 카드 만들기</p>'
       + '<video src="' + V + '" poster="' + P + '" controls playsinline muted autoplay preload="metadata"></video>'
       + '<div class="b">' + (goHref ? '<a class="go" href="' + goHref + '">카드 만들기</a>' : '')
       + (SHORTS ? '<a class="yt" href="' + SHORTS + '" target="_blank" rel="noopener">유튜브로 보기</a>' : '')
