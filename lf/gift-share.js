@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
+ * ★ 현재 버전 ▶ lf/gift-share.js · v26 · 261219 · 총괄(D-09) · [대표 14:40 · 마케-1219-10] 여러분께 단체로 · 봉투 끔 = 글만 → 선물권 그림 카드(card/gift/pass.jpg · 제목 「🎁 크리스마스 카드 무료 선물권」 + 내 말 + 「선물권 보기」) · 봉투 켬 = 봉투 그대로 · [무손] 그 밖 v25 전부
+ * (이전) lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
  * (이전) lf/gift-share.js · v24 · 261219 · 총괄(D-09) · [6마케 13:17 · 대표 13:17] ① 받는 분 이름 뒤 말 고르기 「님께 · 에게 · 직접 입력」(이름 칸 빈 칸 그대로 · 카톡 제목 · 봉투 겉면 · 링크 복사 글에 같이) ③가 카톡 봉투 카드 단추 둘 「봉투 열기」 + 「나도 선물하기」(→ /card/gift/?from=pass) · env.js?v=3.15 · [무손] 그 밖 v23 전부
  * (이전) lf/gift-share.js · v23 · 261219 · 총괄 · [대표 12:44 「내가 지은 문장이 아니다 · 삭제」] 한 분께 「링크 복사」에 무작위로 붙던 지은 말(NEW · MADE) 걷음 — 받는 분 · 보내는 분 · 링크만 · [무손] 그 밖 v22 전부
  * (이전) lf/gift-share.js · v22 · 261219 · 총괄 · [대표 09:55 「컬러 다 바꾸세요」] 선물권 상자 색 = 선물권 금빛 · 구리색(테두리 2px 금빛 · 바탕 #fff8e6 · 한 분 / 여러분 · 링크 복사 = 구리색 #a7683d) · 선물권 상자를 쓰는 모든 화면에 · [무손] 그 밖 v21 전부
@@ -110,7 +111,7 @@
     function hint() { hf.style.color = ''; var f = cut(el.querySelector('.fr').value), t = cut(to.value), D = f ? f + ' 드림' : '보내는 분 이름 드림';
       hf.textContent = M === 'one' ? '카톡을 누르면 받는 분 카톡에 「' + (who(t) || '받는 분 성함 님께') + ' · ' + D + '」 봉투가 떠요'
         : (eb.checked ? '카톡을 누르면 단톡방에 「여러분께 · ' + D + '」 봉투가 떠요'
-          : '카톡을 누르면 단톡방에 내 말과 선물권 링크가 올라가요 · 링크를 누르면 봉투 없이 바로 선물권이 열려요'); }
+          : '카톡을 누르면 단톡방에 선물권 그림과 내 말이 올라가요 · 누르면 봉투 없이 바로 선물권이 열려요'); }
     [].forEach.call(el.querySelectorAll('.c1'), function (c) { c.onclick = function () { M = c.getAttribute('data-m'); [].forEach.call(el.querySelectorAll('.c1'), function (x) { x.classList.toggle('on', x === c); }); pn.hidden = false;
       el.querySelector('.lt').style.display = el.querySelector('.sf').style.display = M === 'one' ? '' : 'none'; el.querySelector('.lm').style.display = el.querySelector('.ev2').style.display = M === 'many' ? '' : 'none'; hn.textContent = HN[M]; hint(); }; });
     eb.onchange = hint; to.oninput = hint; el.querySelector('.fr').oninput = hint;
@@ -124,7 +125,7 @@
     SK.onclick = function () { if (BZ) { return; } BZ = Date.now(); wt(1); var f = F();
       if (M === 'one') { var t = who(to.value); ev(w, 'one-kakao'); env1(url(w, f, t), f, t); return; }
       if (eb.checked) { ev(w, 'many-env-kakao'); env1(url(w, f, '여러분'), f, '여러분'); return; }
-      if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.text(msg(f), O(), '선물권 보기'); };
+      if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.feed({ title: '🎁 크리스마스 카드 무료 선물권', desc: msg(f), img: LF + '/card/gift/pass.jpg?v=2', url: O(), b: '선물권 보기' }); };   /* v26 대표 14:40 · 마케-1219-10 — 봉투를 끄면 글만 대신 선물권 그림 카드 */
     el.querySelector('.sc').onclick = function () { var f = F();
       if (M === 'one') { var t = who(to.value); ev(w, 'one-link'); LFSend.copy(t + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
       if (eb.checked) { ev(w, 'many-env-link'); LFSend.copy((String(ms.value || '').trim() ? msg(f) + '\n' : (f ? '— ' + f + ' 드림\n' : '')) + url(w, f, '여러분')); return; }

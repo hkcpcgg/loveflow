@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 보내기 단추 둘 (lf/send.js)
- * ★ 현재 버전 ▶ lf/send.js · v0.4 · 2026-12-19 · 총괄 · [대표 13:47 「여러분께 단체로 카톡을 눌러도 복사만 됨」] 카카오 SDK 가 없으면 불러온 뒤 카톡 글 보내기(처음 연 화면에서 SDK 없이 바로 복사로 빠지던 것) · [무손] 그 밖 v0.3 전부
+ * ★ 현재 버전 ▶ lf/send.js · v0.5 · 261219 · 총괄 · LFSend.feed(그림 카드 · 단톡방용) 더함 · [무손] 그 밖 v0.4 전부
+ * (이전) lf/send.js · v0.4 · 2026-12-19 · 총괄 · [대표 13:47 「여러분께 단체로 카톡을 눌러도 복사만 됨」] 카카오 SDK 가 없으면 불러온 뒤 카톡 글 보내기(처음 연 화면에서 SDK 없이 바로 복사로 빠지던 것) · [무손] 그 밖 v0.3 전부
  * (이전) lf/send.js · v0.3 · 2026-12-19 · 총괄 · [대표 11:56 「공유 2번 뜨지 않는지」 · 크로스 체크] text · many 를 한 번 누르면 5초 안 다시 눌러도 한 번 · [무손] 그 밖 v0.2 전부
  * (이전) lf/send.js · v0.2 · 2026-12-18 · 상품 공사 · [대표 12/18 16:59 「여러 명 · 한 명 차이를 설명해 줘야 사람들이 안다」] · 17:05 「밑에 길게 쓰지 말고 단추 속에 짧게」 → 17:12 작은 글자는 금빛 갈색 · 조금 작게 · 「한 명에게」 단추는 바탕을 살짝 다르게 · 단추 안 작은 글자 한 줄: 여러 명 「링크로 · 바로 열림」 · 한 명 「봉투에 담아」 (LFSend.two 를 쓰는 모든 화면 · o.why === false 면 없음)
  * (이전) v0.1 · 2026-12-17 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14]
@@ -61,5 +62,12 @@
     el.appendChild(w);
     return w;
   }
-  window.LFSend = { two: two, many: many, text: text, hello: hello, copy: copy };
+  function feed(o) {   /* v0.5 그림 카드(단톡방 · 봉투 아님) — 대표 14:40 「글만은 옹색 · 선물권 그림이 따라 붙게」 · SDK 를 불러 보내고 못 하면 글+주소 복사 */
+    if (busy()) { return; }
+    kready(function (ok) {
+      if (ok) { try { if (!Kakao.isInitialized()) { Kakao.init(KEY); } Kakao.Share.sendDefault({ objectType: 'feed', content: { title: o.title, description: String(o.desc || '').slice(0, 190), imageUrl: o.img, imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: o.url, webUrl: o.url } }, buttons: [{ title: o.b || '열어 보기', link: { mobileWebUrl: o.url, webUrl: o.url } }] }); return; } catch (e) { } }
+      copy((o.desc ? o.desc + '\n' : '') + o.url);
+    });
+  }
+  window.LFSend = { two: two, many: many, text: text, feed: feed, hello: hello, copy: copy };
 })();
