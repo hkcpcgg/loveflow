@@ -50,7 +50,7 @@
     { t: '🧸 귀여운 · 아이', k: ['pb13','pb15','pb18','pa12','crayon'] },
     { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','candle'] },
     /* 대표 12/15 20:53 · 12/17 10:38 새해 카드는 12월 20일에 엶 — 그때까지 갈래와 그림을 안 보임(여는 일은 유료 안내와 함께) */
-    { off: !window.LF_NYON, ny: 1, t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','pn12','pn13','pn14','pn15','pn16','pn17','pn18','pn19','pn20','pn21','pn22','pn23','pn24','pn25','sunrise','bok'] }
+    { off: !window.LF_NYON, ny: 1, t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','pn12','pn13','pn14','pn15','pn16','pn17','pn18','pn19','pn20','pn21','pn22','pn23','pn24','pn25','pn26','pn27','pn28','pn29','pn30','pn31','pn32','pn33','pn34','pn35','pn36','sunrise','bok'] }
   ];
   var OPEN = {}, MORE = {}, STEP = 4;   /* v4.6 넷씩 · 「그림 더 보기」 */   /* v2.2 갈래마다 여섯 장씩 · 「더 보기」로 여섯 장 더 */
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
