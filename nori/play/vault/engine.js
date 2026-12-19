@@ -1,5 +1,6 @@
-/* ★ 현재 버전 ▶ nori/play/vault/index.html 의 engine.js · v1.1 · 261219 · 스포츠 일곱째 「뜀틀 넘기」(시안 아티팩트 v0.3 그대로)
-   (이전) v1.0 · 대표 19:02 「올려」 · 시안 v0.2
+/* ★ 현재 버전 ▶ nori/play/vault/index.html 의 engine.js · v1.2 · 261219 · 스포츠 일곱째 「뜀틀 넘기」(시안 아티팩트 v0.4 그대로)
+   대표 19:49 「너무 과장 · 학교 건물보다 높고 매트 끝에 떨어짐 · 가운데에 떨어지게 거꾸로 셈」 → 구름판 힘 = 뜀틀 가운데에서 짚는 데 드는 힘에서 거꾸로 셈 · 짚은 뒤 높이 = 땅에서 170 ~ 220(건물보다 낮게) · 떨어지는 곳 = 매트 가운데(구름판이 어긋날수록 조금 앞) · 앞돌기는 한 바퀴까지
+   (이전) v1.1 = 시안 v0.3(19:15 「잘 튀게」) · v1.0 · 대표 19:02 「올려」 · 시안 v0.2
    대표 말씀: 18:35 다리는 옆모습(두 발 앞 · 두 무릎 앞으로 굽음) / 19:15 「구름판에서 너무 안 튀어 · 잘 맞출 수가 없어 · 박진감」
      → 구름판 판정 넓힘(가운데 ±25 만점 · 앞 180 ~ 뒤 50 까지 넘음) · 구름판 출렁 크게 · 짚고 크게 튀어 오름(약 5 ~ 8m) · 「통」 · 「탁」 때 잠깐 느리게 + 화면 흔들림 · 두 바퀴도 됨
    놀이: 학교 운동장 · 달리기 › 구름판(🟡 통 · 너무 일찍 / 못 누름 = 뜀틀 위에 걸터앉음 0점) › 뜀틀 3 · 4 · 5단을 「탁!」 짚고 › 🌀 빙글 = 누르는 동안 앞돌기 › 푹신 매트
@@ -16,7 +17,7 @@ const TAU=Math.PI*2;
 /* 뜀틀 마당: 달리는 길 › 구름판 › 뜀틀(3 · 4 · 5단) › 두꺼운 매트 */
 const GND=62,START=-1150,BX=-230,BW=46,BOX0=-120,BOX1=120,MAT0=170,MAT1=770,MATH=40,GRAV=1700,RUN=560;
 const DAN=[3,4,5],boxH=d=>30+d*24;
-const SPIN=TAU/0.55,FIN=TAU/0.6;
+const SPIN=TAU/0.45,FIN=TAU/0.5;
 const ORDER=['me','db','me','db','me','db'];
 
 /* 소리 */
@@ -99,7 +100,7 @@ function press(R){
   setGo();
 }
 function takeoff(R,early){
-  R.ph='jump';R.t=0;R.vy=-(early?560:760+380*R.q);R.vx=RUN;if(!early){G.slow=0.18;G.shake=0.25}
+  R.ph='jump';R.t=0;R.vx=RUN;{const t=Math.max(0.2,(-10-R.x)/RUN),need=(boxH(G.dan)+46+0.5*GRAV*t*t)/t;R.vy=-(early?560:need*(0.8+0.3*R.q))}if(!early){G.slow=0.18;G.shake=0.25}
   if(!early){G.bd=1;sBoing();for(let i=0;i<14;i++)G.parts.push({x:R.x,y:GND-14,vx:(Math.random()-0.5)*160,vy:-80-Math.random()*80,l:0.35,s:3,col:'#FFD23F'});
     popText(R.q>0.9?'멋진 구름판! 통!!':R.q>0.6?'통!!':'통!')}
   else{noise(0.2,400,200,1,0.15,'lowpass');popText('앗, 너무 일찍!')}
@@ -127,12 +128,12 @@ function step(dt){
     if(G.frame%3===0)setGo();
   }else if(R.ph==='jump'){
     R.t+=dt;R.vy+=GRAV*dt;R.x+=R.vx*dt;R.y+=R.vy*dt;R.tuck+=(0.6-R.tuck)*Math.min(1,dt*8);R.th=Math.min(0.5,R.th+dt*1.2);
-    if(!R.cleared&&R.x>=BOX0){if(R.y>top+30){perch(R,R.who==='me'?(R.q<0.3&&R.pressX!=null?'구름판 가운데에서 누르면 더 높이 떠요':'조금 더 높이!'):'아쉬워요');return}R.cleared=true}
+    if(!R.cleared&&R.x>=BOX0){if(R.y>top+50){perch(R,R.who==='me'?(R.q<0.3&&R.pressX!=null?'구름판 가운데에서 누르면 더 높이 떠요':'조금 더 높이!'):'아쉬워요');return}R.cleared=true}
     if(R.cleared&&R.x>=-10){R.ph='hands';R.t=0;sTak();popText('탁!')}
     if(R.y>=GND&&R.vy>0){R.y=GND;R.x=Math.min(R.x,BOX0-30);perch(R,'조금 더 높이!');return}
   }else if(R.ph==='hands'){
     R.t+=dt;R.x+=200*dt;R.th+=(0.9-R.th)*Math.min(1,dt*10);R.y+=((top-46)-R.y)*Math.min(1,dt*25);G.bxs=1;
-    if(R.t>=0.12){R.ph='fly';R.t=0;R.vy=-(900+350*R.q);R.vx=430;G.slow=0.35;G.shake=0.2;tone(330,0.3,0.25);R.spin=0;R.tgt=null;R.lastK=0;R.th=0;R.aiSet=0;R.held=R.who==='me'?R.held:false;sWhoosh();setGo()}
+    if(R.t>=0.12){R.ph='fly';R.t=0;{const y0=R.y,pk=Math.min(GND-(170+50*R.q),y0-60),up=Math.sqrt(2*GRAV*(y0-pk)),T=up/GRAV+Math.sqrt(2*((GND-MATH)-pk)/GRAV),tx=(MAT0+MAT1)/2-(1-R.q)*90;R.vy=-up;R.vx=(tx-R.x)/T;R.tAll=T}G.slow=0.35;G.shake=0.2;tone(330,0.3,0.25);R.spin=0;R.tgt=null;R.lastK=0;R.th=0;R.aiSet=0;R.held=R.who==='me'?R.held:false;sWhoosh();setGo()}
   }else if(R.ph==='fly'){
     if(R.who==='db'&&!R.aiSet){R.aiSet=1;const tn=[0,1,1,1,1,2][Math.floor(Math.random()*6)],gr=Math.random()<0.12;R.aiRel=Math.max(0,tn*TAU-(0.15+Math.random()*0.25)*TAU)+(gr?0.7*TAU:0)}
     if(R.who==='db')R.held=R.spin<R.aiRel;
