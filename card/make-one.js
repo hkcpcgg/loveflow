@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v2.4 · 261218 · [대표 17:18 최종 검토] 7번 작은 봉투에서 「고객님께」가 「고객님 / 께」로 갈리던 것 — 작게 줄일 때 폭을 줄이지 않고 봉투 전체를 그대로 줄임(zoom .6) — 받는 분 글 · 보내는 분 이름이 봉투 밖으로 나가지 않음
+/* ★ 현재 버전 ▶ card/make-one.js · v2.5 · 261219 · 상품 공사 · [대표 13:50 · 총괄-1219-22 ㄱ ㄴ · 총괄-1219-25] 선물권으로 들어왔는데 만들던 카드가 있으면 먼저 물음(「지어 둔 카드로 보내기 · 새로 만들어 보내기」 · 그림 작게) · 6. 봉투 보기에도 「✎ 카드 수정하기」(1번부터 다시 열림 · 같은 카드에 저장) · 7번 담는 동안 뛰는 하트(make.html hWait)를 7번 안에 · [무손] 그 밖 v2.4 전부
+   (이전) card/make-one.js · v2.4 · 261218 · [대표 17:18 최종 검토] 7번 작은 봉투에서 「고객님께」가 「고객님 / 께」로 갈리던 것 — 작게 줄일 때 폭을 줄이지 않고 봉투 전체를 그대로 줄임(zoom .6) — 받는 분 글 · 보내는 분 이름이 봉투 밖으로 나가지 않음
    (이전) card/make-one.js · v2.3 · 261218 · [대표 15:30] 6. 봉투 보기에서 봉투 소리가 다시 남(들어올 때 · 누를 때 · 봉투 바꾸기) — 봉투는 그대로 안 열림
    (이전) ★ 현재 버전 ▶ card/make-one.js · v2.2 · 261218 · [대표 12/18 10:02 · 10:04] 5번 설명 글 · 6번 봉투 보기는 봉투만(열지 않음) · 휴대폰 뒤로 가기는 앞 줄로 · 「만들던 카드를 이어서 만들어요」 · (이전) v2.1 · 261217 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 그림 고르는 자리에서 값 먼저 · 선물권은 크리스마스 그림만 · (이전) v2.0 · 261217 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14] 보내기 단추 둘 「여러 명에게 보내기」(글과 링크만 · 열면 봉투 없이 카드) · 「한 명에게 보내기」(봉투에 담아) · 아이콘 여덟은 걷음
    (이전) v1.9 · 261215 · 상품 공사 · [대표 20:37 · 총괄-1215-66] 처음부터 끝까지 「선물권으로 만들어요」 한 줄 · 이미 쓴 휴대폰에는 처음부터 값을 알림 · 인스타그램은 휴대폰에서 공유 목록으로 바로(복사 없이)
@@ -198,7 +199,8 @@
 
   /* 6. 봉투 보기 */
   var b6 = body('env'), e2 = el('div', 'oC'), pr = el('p', 'oPr'), again = pill('봉투 다시 보기', function () { opened = false; all(); top1(); }), EH = [], EI = 0;
-  e2.appendChild(again); e2.appendChild(pr); e2.style.alignItems = 'center'; b6.appendChild(e2);
+  var fix6 = pill('✎ 카드 수정하기', function () { open('art'); });   /* v2.5 대표 13:50 · 총괄-1219-22 ㄴ 6번(마지막 앞)에서도 고칠 길 — 1. 카드 그림부터 다시 열림 · 보내면 같은 카드에 저장 */
+  e2.appendChild(again); e2.appendChild(fix6); e2.appendChild(pr); e2.style.alignItems = 'center'; e2.style.justifyContent = 'center'; b6.appendChild(e2);
   function turn(d) { if (!EH.length) { EH = [ST.pack]; EI = 0; } EI += d; if (EI < 0) { EI = 0; EH.unshift(packRand()); } if (EI >= EH.length) { EH.push(packRand()); } ST.pack = EH[EI]; tick(); env(); all(); snd(); }
   var ec = el('div', 'oEc', '봉투 바꾸기'); $('oE').appendChild(arrow('‹', '앞 봉투로 바꾸기', function () { turn(-1); })); $('oE').appendChild(arrow('›', '다음 봉투로 바꾸기', function () { turn(1); })); $('oE').insertBefore(ec, $('oE').firstChild); ec.onclick = function (e) { e.stopPropagation(); turn(1); };
   function snd() { try { if (window.LFPack && ST.pack && !ST.mute) { LFPack.sound(ST.pack.sound); } } catch (x) { } }   /* v2.3 대표 12/18 15:30 「소리가 없어졌다」 — 6. 봉투 보기에 들어올 때 · 봉투를 누를 때 · 봉투 바꾸기 때 그 봉투 소리(받는 분이 열 때 듣는 소리) */
@@ -216,7 +218,7 @@
   /* 보내기 — 같은 화면에서 */
   var b7 = body('send'), wt = el('div', 'oWt', '<span></span>'), rt = el('button', 'oN', '다시 하기 ›'), busy7 = false, sigOf = ''; rt.type = 'button'; rt.onclick = function () { sigOf = ''; goSend(); }; wt.appendChild(rt);
   var bk = el('div', 'oBk'), k1 = pill('‹ 봉투 다시 보기', function () { open('env'); }), k2 = pill('✎ 카드 수정하기', function () { toast('고칠 줄의 「수정」을 눌러 주세요'); place('art'); }); bk.appendChild(k1); bk.appendChild(k2); b7.appendChild(bk);
-  b7.appendChild(wt); b7.appendChild($('sendp')); $('sendp').classList.remove('on'); $('sendp').scrollIntoView = function () { place('send'); };
+  b7.appendChild(wt); b7.appendChild($('hWait')); b7.appendChild($('sendp'));   /* v2.5 총괄-1219-25 담는 동안 뛰는 하트(make.html hWait) 를 7번 안에 */ $('sendp').classList.remove('on'); $('sendp').scrollIntoView = function () { place('send'); };
   function say7(t, bad) { wt.hidden = !t; wt.firstChild.textContent = t || ''; rt.hidden = !bad; }
   function mark7() { var R = recipients()[0] || {}; try { var c = JSON.parse(JSON.stringify(cardOut(R))); return JSON.stringify([c, ST.hw.sig, (MX.photo || '').length, (MX.voice || '').length, (MX.face || '').length, (MX.cover || '').length]); } catch (e) { return String(Date.now()); } }
   function goSend() {   /* 봉투 보기 다음 바로 — 담기 · 선물권(결제) · 보내기가 모두 7번 안에서 */
@@ -224,7 +226,7 @@
     var need = ST.cover == null ? 'art' : !wmOk() ? 'who' : !hasSig() ? 'sig' : ''; if (need) { toast(name(need) + '부터 해 주세요'); open(need); return; }
     var m = attMiss(); if (m) { toast('「' + m + '」 칸을 채워 주세요. 넣지 않으려면 체크를 풀어 주세요'); at.hidden = false; open('biz'); return; }
     var g = mark7(); if (sent && g === sigOf) { open('send'); return; }
-    sigOf = g; sent = false; busy7 = true; done.env = 1; $('sendp').classList.remove('on'); say7('카드를 담는 중이에요…'); open('send'); $('sendBtn').disabled = false; $('sendBtn').click();
+    sigOf = g; sent = false; busy7 = true; done.env = 1; $('sendp').classList.remove('on'); say7(''); open('send'); $('sendBtn').disabled = false; $('sendBtn').click();
   }
   function look7() {
     var on = $('sendp').classList.contains('on'), ok = window.SENT && SENT.length;
@@ -282,7 +284,7 @@
     $('oNow').textContent = name(step); each(one.querySelectorAll('.oSeg i'), function (e, i) { var sk = S[i] ? S[i][0] : 'send'; e.className = sk === step ? 'c' : done[sk] ? 'd' : ''; });
     each(wc.children, function (b, i) { b.classList.toggle('sel', ST.whoI === i); });
     again.hidden = !opened; var nk = nextK(), go = ready(); each(one.querySelectorAll('.oS'), function (r) { var x = r.dataset.s === nk && go; r.classList.toggle('nx', x); if (x && step === 'biz' && !done.biz) { r.querySelector('.oH').children[1].textContent = '건너뛰기'; } });
-    if (step === 'env' && !opened && !pr.textContent) { b6.hidden = true; } $('oE').classList.toggle('ch', step === 'env');
+    $('oE').classList.toggle('ch', step === 'env');
     $('oE').querySelector('.oh').textContent = '';
     one.classList.toggle('big', step === 'env'); one.classList.toggle('snd', step === 'send');
     try { if (window.LFX_crumb) { LFX_crumb('마음 카드 만들기', name(step)); } } catch (e) { }
@@ -340,9 +342,19 @@
         var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); return; }
         try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : (o.step === 'send' ? 'env' : o.step || 'art'));
-        if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
+        if (!busy && Q.get('ev') === 'gift26') { ask(); }
+        else if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
       }; } catch (e) { start(); }
     });
+  }
+  /* v2.5 대표 13:50 · 총괄-1219-22 ㄱ 선물권으로 들어왔는데 만들던 카드가 있으면 바로 넘기지 않고 먼저 물음(그림 작게 · 단추 둘) */
+  function ask() {
+    var a = ST.cover === 'photo' ? (MX.photo || '') : (ART[ST.cover] ? (ART[ST.cover].th || ART[ST.cover].img) : ''), to = ''; try { to = an.value.trim() ? RCP().to : ''; } catch (e) { }
+    var st = el('style', null, '.oAsk{position:fixed;inset:0;z-index:80;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:20px}.oAsk .oAb{background:#fff;border-radius:16px;padding:22px 18px 18px;width:100%;max-width:320px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.oAsk img{width:104px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.2)}.oAsk b{display:block;margin:8px 0 12px;font-size:15px;color:#1B2C47}.oAsk button{display:block;width:100%;padding:13px 10px;border-radius:12px;font-size:15.5px;font-weight:700;margin-top:8px;cursor:pointer}.oAsk .y{background:#1B2C47;color:#fff;border:0}.oAsk .n{background:#fff;color:#1B2C47;border:1.5px solid #1B2C47}');
+    var w = el('div', 'oAsk', '<div class="oAb" role="dialog" aria-modal="true">' + (a ? '<img alt="만들던 카드 그림" src="' + esc(a) + '">' : '') + (to ? '<b>' + esc(to) + '</b>' : '<b></b>') + '<button type="button" class="y">지어 둔 카드로 보내기</button><button type="button" class="n">새로 만들어 보내기</button></div>');
+    D.head.appendChild(st); D.body.appendChild(w);
+    w.querySelector('.y').onclick = function () { w.remove(); place(step); };
+    w.querySelector('.n').onclick = function () { wipe(); w.remove(); setTimeout(function () { location.replace(location.href); }, 200); };
   }
   function size() { var r = D.documentElement.style; r.setProperty('--ot', bar() + 'px'); var b = D.querySelector('.lfx-tab'); r.setProperty('--ob', (b && innerWidth > 760 ? Math.round(b.getBoundingClientRect().height) : 0) + 'px'); }
   addEventListener('resize', size); addEventListener('load', function () { size(); rows(); }); size(); boot();
