@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v23 · 261219 · 총괄 · [대표 12:44 「내가 지은 문장이 아니다 · 삭제」] 한 분께 「링크 복사」에 무작위로 붙던 지은 말(NEW · MADE) 걷음 — 받는 분 · 보내는 분 · 링크만 · [무손] 그 밖 v22 전부
+ * ★ 현재 버전 ▶ lf/gift-share.js · v24 · 261219 · 총괄(D-09) · [6마케 13:17 · 대표 13:17] ① 받는 분 이름 뒤 말 고르기 「님께 · 에게 · 직접 입력」(이름 칸 빈 칸 그대로 · 카톡 제목 · 봉투 겉면 · 링크 복사 글에 같이) ③가 카톡 봉투 카드 단추 둘 「봉투 열기」 + 「나도 선물하기」(→ /card/gift/?from=pass) · env.js?v=3.15 · [무손] 그 밖 v23 전부
+ * (이전) lf/gift-share.js · v23 · 261219 · 총괄 · [대표 12:44 「내가 지은 문장이 아니다 · 삭제」] 한 분께 「링크 복사」에 무작위로 붙던 지은 말(NEW · MADE) 걷음 — 받는 분 · 보내는 분 · 링크만 · [무손] 그 밖 v22 전부
  * (이전) lf/gift-share.js · v22 · 261219 · 총괄 · [대표 09:55 「컬러 다 바꾸세요」] 선물권 상자 색 = 선물권 금빛 · 구리색(테두리 2px 금빛 · 바탕 #fff8e6 · 한 분 / 여러분 · 링크 복사 = 구리색 #a7683d) · 선물권 상자를 쓰는 모든 화면에 · [무손] 그 밖 v21 전부
  * (이전) lf/gift-share.js · v21 · 261219 · 총괄 · [대표 09:40 「위는 선물권 보내기임을 분명히」] 머리 「이 선물권을 다른 분께 보내기 / 받으신 분도 크리스마스 카드를 무료로 만들 수 있어요」 · [무손] 그 밖 v20 전부
  * (이전) lf/gift-share.js · v20 · 261219 · 2상품 · [대표 12/19 09:02] 카톡 봉투 그림에 크기 800×600(카톡이 1:1로 양옆을 잘라 「여러분께」 · 「드림」이 잘리던 것) · 카톡 단추를 누르면 카톡이 열릴 때까지 도는 동그라미(기다림 표시 · 대표 09:17) · 봉투 카톡 글은 그대로(대표 09:10 「그 자리 아님」)
@@ -41,14 +42,14 @@
   function env1(u, from, to) {
     from = cut(from); to = cut(to);
     var c = { what: '선물권', rcv: to || '고마운 분께', paid: true, pk: { env: 'gift-1', stamp: 'tree', seal: 'gold', chop: 'lf', sound: 'bell' },
-      kt: (to ? to.replace(/(께|에게)$/, '') + '께' : '고마운 분께') + '\n따뜻한 마음을 함께 전해요', ds: '모바일 마음카드 선물권 · 사랑흐름', bt: '봉투 열기' };
+      kt: (to || '고마운 분께') + '\n따뜻한 마음을 함께 전해요', ds: '모바일 마음카드 선물권 · 사랑흐름', bt: '봉투 열기', bt2: { t: '나도 선물하기', u: LF + '/card/gift/?from=pass' } };   /* v24 to 는 이미 「○○ 님께 · ○○에게 · 직접」 꼴 · 카톡 카드 단추 둘(6마케 13:17 ③가) */
     if (from) { c.name = from; } else { c.nn = true; }   /* 비우면 이름 없이 받는 분만 */
     try { window.LF_CONFIG = window.LF_CONFIG || {}; if (!LF_CONFIG.kakaoJs) { LF_CONFIG.kakaoJs = '0c7493c2a8668712a43ccb9cf17387c8'; } } catch (e) { }
     function go() { var K = window.Kakao && Kakao.Share, sd = K && K.sendDefault;   /* v20 봉투 그림(800×600)에 크기를 붙여 카톡이 양옆을 자르지 않게 */
       if (sd && !sd._lf) { K.sendDefault = function (o) { try { var ct = o && o.content; if (ct && ct.imageUrl && !ct.imageWidth && ct.imageUrl.indexOf('og.jpg') < 0) { ct.imageWidth = 800; ct.imageHeight = 600; } } catch (e) { } return sd.apply(K, arguments); }; K.sendDefault._lf = 1; }
       try { CardEnv.kakao(c, u, function () { old1(u); }, LF + '/card/gift/og.jpg?v=6'); } catch (e) { old1(u); } }
     if (window.CardEnv && CardEnv.kakao) { go(); return; }
-    var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.13'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.15'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
   }
   function url(w, f, t) { f = cut(f); t = cut(t); return LF + '/card/gift/?from=' + w + (f ? '&f=' + encodeURIComponent(f) : '') + (t ? '&t=' + encodeURIComponent(t) : ''); }   /* v11 적은 이름은 주소에 붙어 여는 봉투에 나옴 */
   function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
@@ -71,6 +72,7 @@
       + '.lfg .sh2{margin:16px 0 8px;font-size:14.5px;font-weight:700;color:#1D2433}'
       + '.lfg .n{margin:8px 0 0;font-size:14px;color:#5c5348}'
       + '.lfg .ch2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .c1{min-height:48px;border:1.5px solid #a7683d;border-radius:12px;background:#fff;color:#8a5426;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.lfg .c1.on{background:#a7683d;border-color:#a7683d;color:#fff}'
+      + '.lfg .sf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.lfg .sf button{min-height:40px;border:1.5px solid #E6DDCF;border-radius:10px;background:#fff;font:inherit;font-size:14.5px;font-weight:700;color:#5c5348;cursor:pointer}.lfg .sf button.on{border-color:#a7683d;background:#a7683d;color:#fff}'
       + '.lfg .pn{margin:10px 0 0;text-align:left}.lfg .pn[hidden]{display:none}.lfg .hn{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#5c5348;text-align:center}.lfg .sh2 small{display:block;font-size:13px;font-weight:600;color:#5c5348;margin-top:2px}.lfg .lb{display:block;font-size:13.5px;font-weight:700;color:#1D2433;margin:0 0 2px}.lfg .hf{margin:8px 0 0;font-size:13px;color:#5c5348;text-align:center}.lfg .pn textarea{display:block;width:100%;box-sizing:border-box;margin:4px 0 8px;padding:10px 12px;border:1px solid #d9cdb6;border-radius:10px;background:#fff;font:inherit;font-size:16px;line-height:1.5;resize:vertical}.lfg .ev2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:#1D2433}.lfg .pn .ev2 input{display:inline-block;flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;padding:0}.lfg .pn input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:4px 0 8px;padding:0 12px;border:1px solid #d9cdb6;border-radius:10px;background:#fff;font:inherit;font-size:16px}.lfg .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .ac .b{margin:0}.lfg .cp{background:#fff;color:#8a5426;border:1.5px solid #a7683d}'
       + '#lfgT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:88vw;background:rgba(30,42,58,.94);color:#fff;padding:11px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99999}#lfgT.on{opacity:1}';
     document.head.appendChild(s);
@@ -93,7 +95,7 @@
       + '<p class="sh2">이 선물권을 다른 분께 보내기<small>받으신 분도 크리스마스 카드를 무료로 만들 수 있어요</small></p>'
       + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분 한 분께</button><button type="button" class="c1" data-m="many">👥 여러분께 단체로</button></div>'
       + '<div class="pn" hidden><p class="hn"></p>'
-      + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">올해 고마웠던 분들께 크리스마스 카드 보내보세요</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
+      + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><div class="sf" role="group" aria-label="이름 뒤 말"><button type="button" data-s="님께" class="on">님께</button><button type="button" data-s="에게">에게</button><button type="button" data-s="">직접 입력</button></div><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">올해 고마웠던 분들께 크리스마스 카드 보내보세요</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
       + '<label class="ev2"><input type="checkbox" class="eb"> 봉투에 담아 보내기</label>'
       + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
@@ -102,12 +104,14 @@
     /* v17 결정 원장 D-06(대표 21:34 · 총괄-1218-36) — 한 분 한 분께 = 봉투(그대로) · 여러분께 단체로 = 기본은 봉투 · 그림 없이 「내 말 + 링크」(/card/gift/open/ · 열면 봉투 없이 바로) · 「봉투에 담아 보내기」를 켜면 「여러분께」 봉투 · 이름 · 글 기본값 없음(D-03) */
     var M = '', pn = el.querySelector('.pn'), to = el.querySelector('.to'), ms = el.querySelector('.ms'), eb = el.querySelector('.eb'), hn = el.querySelector('.hn'), hf = el.querySelector('.hf');
     var HN = { one: '한 분 한 분의 성함을 적어 보내세요', many: '단톡방 · 밴드 · 단체 문자로 여러분께 한 번에 보내요' };
+    var SF = '님께'; function who(t) { t = cut(t); if (!t) { return ''; } if (!SF) { return t; } var b = t.replace(/\s*(님께|께|에게)$/, ''); return SF === '님께' ? b + ' 님께' : b + '에게'; }   /* v24 이름 뒤 말(6마케 13:17 ①) · 이름 칸은 빈 칸 그대로(D-03) */
+    [].forEach.call(el.querySelectorAll('.sf button'), function (b) { b.onclick = function () { SF = b.getAttribute('data-s'); [].forEach.call(el.querySelectorAll('.sf button'), function (x) { x.classList.toggle('on', x === b); }); hint(); }; });
     function hint() { hf.style.color = ''; var f = cut(el.querySelector('.fr').value), t = cut(to.value), D = f ? f + ' 드림' : '보내는 분 이름 드림';
-      hf.textContent = M === 'one' ? '카톡을 누르면 받는 분 카톡에 「' + (t ? t.replace(/(께|에게)$/, '') + '께' : '받는 분 성함께') + ' · ' + D + '」 봉투가 떠요'
+      hf.textContent = M === 'one' ? '카톡을 누르면 받는 분 카톡에 「' + (who(t) || '받는 분 성함 님께') + ' · ' + D + '」 봉투가 떠요'
         : (eb.checked ? '카톡을 누르면 단톡방에 「여러분께 · ' + D + '」 봉투가 떠요'
           : '카톡을 누르면 단톡방에 내 말과 선물권 링크가 올라가요 · 링크를 누르면 봉투 없이 바로 선물권이 열려요'); }
     [].forEach.call(el.querySelectorAll('.c1'), function (c) { c.onclick = function () { M = c.getAttribute('data-m'); [].forEach.call(el.querySelectorAll('.c1'), function (x) { x.classList.toggle('on', x === c); }); pn.hidden = false;
-      el.querySelector('.lt').style.display = M === 'one' ? '' : 'none'; el.querySelector('.lm').style.display = el.querySelector('.ev2').style.display = M === 'many' ? '' : 'none'; hn.textContent = HN[M]; hint(); }; });
+      el.querySelector('.lt').style.display = el.querySelector('.sf').style.display = M === 'one' ? '' : 'none'; el.querySelector('.lm').style.display = el.querySelector('.ev2').style.display = M === 'many' ? '' : 'none'; hn.textContent = HN[M]; hint(); }; });
     eb.onchange = hint; to.oninput = hint; el.querySelector('.fr').oninput = hint;
     function F() { return cut(el.querySelector('.fr').value); }
     function O() { return LF + '/card/gift/open/?from=' + w; }
@@ -117,11 +121,11 @@
     function wt(on) { clearTimeout(WT); SK.classList.toggle('wt', !!on); if (on) { WT = setTimeout(function () { wt(0); }, 12000); } else { BZ = 0; } }
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { wt(0); } }); window.addEventListener('pagehide', function () { wt(0); }); window.addEventListener('pageshow', function () { wt(0); });
     SK.onclick = function () { if (BZ) { return; } BZ = Date.now(); wt(1); var f = F();
-      if (M === 'one') { var t = cut(to.value); ev(w, 'one-kakao'); env1(url(w, f, t), f, t); return; }
+      if (M === 'one') { var t = who(to.value); ev(w, 'one-kakao'); env1(url(w, f, t), f, t); return; }
       if (eb.checked) { ev(w, 'many-env-kakao'); env1(url(w, f, '여러분'), f, '여러분'); return; }
       if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.text(msg(f), O(), '선물권 보기'); };
     el.querySelector('.sc').onclick = function () { var f = F();
-      if (M === 'one') { var t = cut(to.value); ev(w, 'one-link'); LFSend.copy((t ? t.replace(/(께|에게)$/, '') + '께' : '') + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
+      if (M === 'one') { var t = who(to.value); ev(w, 'one-link'); LFSend.copy(t + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
       if (eb.checked) { ev(w, 'many-env-link'); LFSend.copy((String(ms.value || '').trim() ? msg(f) + '\n' : (f ? '— ' + f + ' 드림\n' : '')) + url(w, f, '여러분')); return; }
       if (need()) { return; } ev(w, 'many-link'); LFSend.copy(msg(f) + '\n' + O()); };
     return true;
