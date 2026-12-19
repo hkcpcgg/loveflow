@@ -47,7 +47,8 @@
       only: 'xmas'   /* v1.6 총괄-1219-34 무료가 되는 카드 갈래(크리스마스만 · 새해 그림을 고르면 같은 길이라도 결제) · 다음 행사는 여기 갈래만 바꿔 끼움 */
     }
   };
-  var NOW = 'xmas26';   /* 261219 총괄-1219-34 대표 16:19 「유료 길은 없애지 말 것」 — 무료(선물권)는 아래 FREE 문으로만 · 그 밖 문은 결제(유료). xmas26 은 12/10 닫힘이라 저절로 결제 */
+  var NOW = 'gift26';   /* 261219 총괄-1219-35 대표 16:39 「지금 나가는 것(메인 · 선물권 · 공유)은 다 무료로 퍼지게 · 판매용으로 연 길만 유료」 — 크리스마스는 어느 문이든 12/25까지 무료(only xmas) · 판매용 주소(?sale=)와 새해 그림만 결제 · 길 표 std/routes.md */
+  //(이전) var NOW = 'xmas26';
   var FREE = 'gift26';   /* 무료 문: ① 주소 ?ev=gift26(선물권 화면) ② 이 휴대폰에 선물권 표시 ③ 받은 카드에서 옴(?from=card · from=recv · 앞 화면이 받은 카드 · 선물권) — 길 표 std/routes.md */   /* ★v1.1 지금 여는 행사 · 표시 없이 온 분도 이 행사로(서버가 열려 있다고 할 때만) · 행사가 없으면 '' */
   var API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';   /* 마음 카드 서버(19 버전부터 행사 틀) */
   var CHAN = 'https://pf.kakao.com/_ExndxfX/chat';   /* 말 · 주소 표준 261212 */   /* 사랑흐름 카카오톡 채널 · 「채널 추가」 */
@@ -59,6 +60,9 @@
   (function () {   /* ★v1.2 주소 ?ev= 로 온 분도 행사 표시(카톡 안 › 바깥 브라우저로 넘어가면 기억이 없으므로) */
     try { var q = new URLSearchParams(location.search).get('ev') || ''; if (q && EV[q]) { var o0 = null; try { o0 = JSON.parse(ls(KEY) || 'null'); } catch (e0) { o0 = null; } if (!o0 || o0.ev !== q) { ls(KEY, JSON.stringify({ ev: q, ch: q === 'gift26' ? 'gift' : 'etc', t: Date.now() })); } } } catch (e) { }
   })();
+  /* v1.7 총괄-1219-35 판매용 문(쇼핑몰 · 유료 블로그 · 유료 밴드 글 주소 ?sale=채널) = 결제 · 이 창에서 이어짐(카드 홈 › 만들기) */
+  var SALE = ''; try { var sm = location.search.match(/[?&]sale=([A-Za-z0-9_-]+)/); if (sm) { SALE = sm[1]; sessionStorage.setItem('lf_sale', SALE); } else { SALE = sessionStorage.getItem('lf_sale') || ''; } } catch (eS) { }
+  if (SALE) { return; }
   var N = mine();   /* 행사 주소로 들어온 분 */
   if (!N) {   /* v1.6 총괄-1219-34 받은 카드에서 온 분 = 무료 문(카드 미리 보기 「받으신 분도 무료」 약속) · 표시를 남겨 카톡 안에서도 이어지게 · 그 밖은 결제 */
     var fromCard = /[?&]from=(card|recv)\b/.test(location.search) || /\/card\/(index\.html)?\?c=|\/c\/\?|\/card\/open\/|\/card\/gift\//.test(document.referrer || '');
