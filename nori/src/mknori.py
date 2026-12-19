@@ -5,7 +5,8 @@ API='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTa
 OUT='loveflow/nori'
 os.makedirs(OUT,exist_ok=True)
 h=open('그때그놀이-017_다복손님용놀이입구_261121.html',encoding='utf-8').read()
-head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.52 · 261219 · 대표 14:08 「올리시고」 : 「스포츠」 둘째 「스키 점프」(/nori/play/ski/) — 스노보드 옆 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=5 · 공용 푸터 ?v=18 원본에도(총괄 ac79328) -->
+head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.53 · 261219 · 대표 14:49 「갑시다」 : 「스포츠」 셋째 「하프파이프」(/nori/play/pipe/) — 스키 점프 옆 · 놀이 창 안에서 열림 · card.js ?v=6 -->
+<!-- (이전) nori/index.html · v3.52 · 261219 · 대표 14:08 「올리시고」 : 「스포츠」 둘째 「스키 점프」(/nori/play/ski/) — 스노보드 옆 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=5 · 공용 푸터 ?v=18 원본에도(총괄 ac79328) -->
 <!-- (이전) nori/index.html · v3.51 · 261219 · 대표 11:57 「올리세요」 : 새 칸 「스포츠」 첫째 「스노보드 하늘 돌기」(/nori/play/board/) — 골목 놀이 칸 아래 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=4 -->
 <!-- (이전) v3.50 · 261219 · 대표 09:58 OK : 골목 놀이 열째 「연날리기」(/nori/play/kite/) — 첫 화면 골목 놀이 칸 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=3 -->
 <!-- (이전) v3.49 · 261218 · 대표 19:57 OK : 골목 놀이 아홉째 「나무 탑 뽑기」(/nori/play/tower/) — 첫 화면 골목 놀이 칸 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=2 -->
