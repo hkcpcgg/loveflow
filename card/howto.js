@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/howto.js · v3 · 261219 · 총괄 · [대표 15:30 「소리 단추 한 자리 · 일관성」] 소리 단추 = 영상 왼쪽 위 「🔊 소리 켜기」(우리 다른 영상 부품과 같은 자리 · 같은 꼴) · 아래 조작 줄 없앰 · 누르면 멈춤/이어서 · LFHowto.snd(video) 로 다른 화면도 같게 · [무손] 그 밖 v2 전부
+/* ★ 현재 버전 ▶ card/howto.js · v4 · 261219 · 총괄-1219-44 · [마케-1219-23 ② ③] 영상 창을 열면 다른 영상 멈춤 · 휴대폰 뒤로 가기 = 창 닫기 · [무손] 그 밖 v3 전부
+   (이전) ★ 현재 버전 ▶ card/howto.js · v3 · 261219 · 총괄 · [대표 15:30 「소리 단추 한 자리 · 일관성」] 소리 단추 = 영상 왼쪽 위 「🔊 소리 켜기」(우리 다른 영상 부품과 같은 자리 · 같은 꼴) · 아래 조작 줄 없앰 · 누르면 멈춤/이어서 · LFHowto.snd(video) 로 다른 화면도 같게 · [무손] 그 밖 v2 전부
    (이전) card/howto.js · v2 · 261219 · 총괄 · [대표 15:03 · 15:14 · 15:18] 새 영상(지금 화면 7단계 · 42초 · 손가락 누름 · 작은 소리 — 처음엔 소리 꺼짐) · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · 옛 영상은 card/video/store/old19_* · [무손] 그 밖 v1 전부
    (이전) card/howto.js · v1 · 261202 · [대표 12월 2일 17시 11분 「카드 영상 잘 만들어 놓은 거 … 카드 쪽에도 붙일 자리 만들고 … 만드는 법 미리 보게」]
    카드 만드는 법 1분 영상(소리 없음 · 큰 자막) 을 띄우는 작은 창.
@@ -45,11 +46,17 @@
       + '<a class="yt" href="/card/howto/#share">퍼가기</a><button type="button" class="x">닫기</button></div>';
     document.body.appendChild(w);
     var v = w.querySelector('video'); snd(v);
+    /* v4 총괄-1219-44 마케-1219-23 ② 이 창을 열면 화면의 다른 영상은 멈춤(소리 겹침) · 닫으면 그대로 둠 */
+    var stop = []; try { document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) { o.pause(); stop.push(o); } }); } catch (eP) { }
+    /* ③ 휴대폰 뒤로 가기 = 이 창 닫기(밖으로 나가지 않음) */
+    var hs = false; try { history.pushState({ lfht: 1 }, '', location.href); hs = true; } catch (eH) { }
+    function onPop() { close(true); }
+    addEventListener('popstate', onPop);
     v.addEventListener('ended', function () { tag('howto_end', from); });
-    function close() { try { v.pause(); } catch (e) {} w.remove(); document.removeEventListener('keydown', esc); }
+    function close(fromPop) { if (!w.parentNode) { return; } try { v.pause(); } catch (e) {} w.remove(); document.removeEventListener('keydown', esc); removeEventListener('popstate', onPop); if (hs && fromPop !== true) { try { history.back(); } catch (eB) { } } }
     function esc(e) { if (e.key === 'Escape') close(); }
-    w.querySelector('.x').onclick = close;
-    w.onclick = function (e) { if (e.target === w) close(); };
+    w.querySelector('.x').onclick = function () { close(); };
+    w.onclick = function (e) { if (e.target === w) { close(); } };
     document.addEventListener('keydown', esc);
   }
   window.LFHowto = { open: open, snd: snd, poster: P, shorts: function () { return SHORTS; } };

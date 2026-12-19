@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.0 · 261219 · 총괄-1219-40 · [대표 17:19 「무료 버전에서 왜 돈 얘기가 나오냐」 · D-15] 무료 길이면 금액 말 없음 · 「선물권은 이미 쓰셨어요 · 새 카드는 29,900원」 걷음(몇 번이든 무료) · 판정 = lf/route.js · [무손] 그 밖 v2.9 전부
+/* ★ 현재 버전 ▶ card/make-one.js · v3.1 · 261219 · 총괄-1219-44 · 위 「로그인」 감춤 · [무손] 그 밖 v3.0 전부
+   (이전) card/make-one.js · v3.0 · 261219 · 총괄-1219-40 · [대표 17:19 「무료 버전에서 왜 돈 얘기가 나오냐」 · D-15] 무료 길이면 금액 말 없음 · 「선물권은 이미 쓰셨어요 · 새 카드는 29,900원」 걷음(몇 번이든 무료) · 판정 = lf/route.js · [무손] 그 밖 v2.9 전부
    (이전) card/make-one.js · v2.9 · 261219 · 총괄 · [마케-1219-17] 여러 명에게 보내는 주소를 짧게 www.loveflow.ai.kr/c/?카드번호 · [무손] 그 밖 v2.8 전부
    (이전) card/make-one.js · v2.8 · 261219 · 총괄 · [대표 15:43 · 15:49 OK] 「여러 명에게 보내기」에 그림이 따라감 — 카톡 안에서는 그림 카드(card/open/og.jpg) · 다른 앱은 링크 미리 보기 그림 · [무손] 그 밖 v2.7 전부
    (이전) card/make-one.js · v2.7 · 261219 · 총괄 · [대표 15:36 한 바퀴 점검] 다 보낸 뒤 선물권으로 다시 들어오면 물음이 안 뜨고 1번부터 — 이 휴대폰에서 만든 카드가 있으면 「내가 만든 카드로 보내기(→ 내 카드) · 새로 만들어 보내기」 · [무손] 그 밖 v2.6 전부
@@ -92,7 +93,9 @@
     + S.map(function (s) { return '<div class="oS" data-s="' + s[0] + '"><button type="button" class="oH"><b>' + s[1] + '</b><span></span><em class="oP" style="font-style:normal">수정</em></button><div class="oB"></div></div>'; }).join('')
     + '<div class="oS" data-s="send"><button type="button" class="oH"><b>7. 카드 보내기</b><span></span><em class="oP" style="font-style:normal">열기</em></button><div class="oB"></div></div></section>';
   var first = D.querySelector('.step'), wrap = first.parentNode; wrap.parentNode.insertBefore(one, wrap);
-  D.body.classList.add('one'); D.body.setAttribute('data-lf-crumb', '마음 카드 만들기'); D.body.setAttribute('data-lf-title', S[0][1]);
+  D.body.classList.add('one');
+  try { fetch('https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec?a=ping&t=' + Date.now(), { mode: 'no-cors' })['catch'](function () { }); } catch (eWk) { }   /* v3.1 총괄-1219-44 마케-1219-23 ⑥ 만들기를 여는 순간 마음 카드 서버를 깨워 둠 — 7번 「담고 있어요」 기다림 줄임 */
+  (function hideLogin(n) { var m = D.querySelector('.lfx-me'); if (m && m.textContent.trim() === '로그인') { m.style.display = 'none'; return; } if (n < 20) { setTimeout(function () { hideLogin(n + 1); }, 300); } })(0);   /* v3.1 총괄-1219-44 마케-1219-23 ⑦ 만들기 화면 위 「로그인」 감춤(무료 카드에 로그인 필요 없음 · 로그인한 분의 「내 서비스」는 그대로) */ D.body.setAttribute('data-lf-crumb', '마음 카드 만들기'); D.body.setAttribute('data-lf-title', S[0][1]);
   function row(k) { return one.querySelector('[data-s="' + k + '"]'); }
   function body(k) { return row(k).querySelector('.oB'); }
   function nextK() { var on = false, K = S.map(function (x) { return x[0]; }).concat('send'); for (var i = 0; i < K.length; i++) { if (on && !done[K[i]]) { return K[i]; } if (K[i] === step) { on = true; } } return step === 'send' ? '' : 'send'; }   /* 다음에 누를 줄 = 손가락이 가리키는 줄(단추를 따로 두지 않음) */
