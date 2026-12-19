@@ -125,12 +125,12 @@ html='''<!DOCTYPE html>
     try{ history.pushState({nori:k},''); }catch(e){}
   }
   /* v3.45 골목 놀이 여덟도 놀이 창 안에서(총괄-1217-15): 그 쪽 글을 읽어 사업장 이름으로 바꾸고 결과 카드 부품을 끼워 넣음 · 못 읽으면 전처럼 그 쪽으로 감 */
-  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕',tower:'나무 탑 뽑기'}, plB=0;
+  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕',tower:'나무 탑 뽑기',kite:'연날리기',board:'스노보드'}, plB=0;
   function play(k,href){ if(plB) return; plB=1; fetch('/nori/play/'+k+'/').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){ plB=0;
       var s=(((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim())||'다복', cut='</bo'+'dy>';
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
       h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').split('다복').join(s);
-      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=2"><\/script>'+cut; });
+      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=4"><\/script>'+cut; });
       fr.srcdoc=h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
     }).catch(function(){ plB=0; location.href=href; }); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });

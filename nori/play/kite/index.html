@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ nori/play/kite/index.html · v1.0 · 261219 · 대표 09:58 OK(시안 아티팩트 v0.5) · 골목 놀이 열째 · 풀기 · 감기 단추 · 하늘을 눌러 고개 돌리기 · 줄 싸움 판 · 2분 시계 · 걸기 · 마당 식구 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>연날리기 · 연싸움 게임 · 그때 그 놀이</title>
+<meta name="claude:search" content="휴대폰으로 하는 연날리기 연싸움 놀이입니다. 풀기 단추로 연줄을 풀어 연을 높이 띄우고, 가고 싶은 쪽 하늘을 누른 채 감기 단추로 연을 달려가게 해 상대 연줄에 겁니다. 줄이 걸리면 풀거나 감아 움직이는 줄이 가만히 있는 줄을 끊습니다. 파란 하늘과 풀밭, 방패연과 가오리연, 줄 깃발과 흰 강아지가 나오는 그림입니다. 다복과 겨루거나 친구와 폰 하나로 왼쪽 오른쪽 단추를 나눠 동시에 합니다.">
+
+<meta name="description" content="연날리기 연싸움 게임. 바람 따라 얼레를 꾹 눌러 연줄을 감고, 떼어 풀어 연을 높이 띄워요. 다복이나 친구와 연줄을 걸어 먼저 끊는 쪽이 이기는 옛 놀이를 휴대폰에서 즐겨요.">
+<link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/kite/">
+<style>
+:root{--navy:#1E4A76;--blue:#2F64E0;--red:#D6333F;--ink:#1D2433;--sub:#5b6470;--bg:#FFFDF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;right:10px;top:8px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px;font-family:inherit}
+.top a.back{position:absolute;left:8px;top:8px;height:36px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;text-decoration:none}
+.chips{flex:none;display:flex;gap:6px;justify-content:center;padding:8px 10px 4px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
+.chips span.warn{background:#FDE7D8;color:#B4410C}.chips span.bad{background:#FBD5D8;color:#B3261E}
+.score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
+.score>div{flex:1;border-radius:12px;padding:6px 9px;font-size:13.5px;font-weight:700;border:2px solid transparent}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red)}
+.score .ln{display:flex;align-items:center;gap:5px;white-space:nowrap}.score .op .ln{justify-content:flex-end}
+.score b{font-size:20px}.score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
+.bar{height:7px;border-radius:9px;background:rgba(0,0,0,.08);margin-top:4px;overflow:hidden}.bar u{display:block;height:100%;width:100%;background:currentColor;border-radius:9px;transition:width .15s}
+.score .op .bar u{margin-left:auto}
+.score .hot{border-color:currentColor}
+#say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
+#board{position:relative;flex:1;touch-action:none}
+canvas{display:block;position:absolute;inset:0}
+.panel{position:absolute;z-index:3;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:100%;overflow:auto}
+.panel h3{margin:0 0 8px;font-size:21px;text-align:center}
+.story{background:#FFF6E4;border-radius:14px;padding:10px 12px;text-align:center;font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.story b{color:#8A4A12}
+.go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
+.go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+#pEnd,#pIntro{inset:0 0 auto 0;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding-bottom:16px}
+.hidden{display:none}
+#tbox{flex:none;display:flex;align-items:center;gap:8px;padding:2px 12px 4px}#tbox b{font-size:17px;font-weight:900;color:#1E4A76;white-space:nowrap;min-width:92px}
+#tbox .tb{flex:1;height:9px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden}#tbox u{display:block;height:100%;width:100%;background:#2E9E5B;border-radius:9px;transition:width .3s}
+#tbox.warn b{color:#B4410C}#tbox.warn u{background:#F29C38}#tbox.bad b{color:#C62828}#tbox.bad u{background:#D6333F}
+.fight{position:absolute;z-index:2;left:8px;right:8px;top:auto;bottom:110px;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:7px 10px;pointer-events:none}
+.fight .fs{display:flex;justify-content:space-between;white-space:nowrap;gap:6px;font-size:13.5px;font-weight:700}.fight .fs b{font-weight:900}
+.fight #fMe{color:#1E4A76}.fight #fOp{color:#B3261E}.fight .st b{color:#6b7280}
+.fight #fMsg{margin-top:4px;text-align:center;font-size:15px;font-weight:900;color:#1D2433;line-height:1.35}.fight #fMsg.win{color:#1E7A4C}.fight #fMsg.lose{color:#C62828}
+#ctl{flex:none;display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#7CB342}
+#ctl .grp{flex:1;display:flex;gap:6px}#ctl .grp.hidden{display:none}
+#ctl button{flex:1;min-height:68px;border:0;border-radius:18px;font-family:inherit;font-weight:900;font-size:19px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .06s}
+#ctl button small{font-size:11.5px;font-weight:700;opacity:.9}
+#ctl button.in{background:#1E4A76}#ctl button.out{background:#2F8F6B}
+#ctl .op button.in{background:#B3261E}#ctl .op button.out{background:#C76A1A}
+#ctl button.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22);filter:brightness(1.15)}
+#ctl button.call{animation:cl .5s ease-in-out infinite}
+@keyframes cl{0%,100%{outline:0 solid #FFD23F}50%{outline:5px solid #FFD23F}}
+#ctl.two button{min-height:60px;font-size:16px}
+.steps{display:grid;gap:7px;margin:4px 0 2px}.steps div{display:flex;align-items:center;gap:10px;background:#F4F7FB;border-radius:12px;padding:8px 10px;font-size:14.5px;line-height:1.45;text-align:left}
+.steps i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{color:#8A4A12}
+.boom{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);font-size:30px;font-weight:900;color:#fff;background:#D6333F;border-radius:18px;padding:8px 18px;opacity:0;pointer-events:none;transition:all .15s;z-index:2;white-space:nowrap}
+.boom.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(29,36,51,.9);color:#fff;border-radius:14px;padding:9px 14px;font-size:14.5px;font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.toast.on{opacity:1}
+.finger{position:absolute;pointer-events:none;font-size:34px;animation:fp 1.6s ease-in-out infinite;z-index:2}
+@keyframes fp{0%,100%{transform:translateY(0) scale(1)}40%,70%{transform:translateY(6px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.finger{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a class="back" id="bk" href="/nori/">‹ 놀이판</a>연날리기<button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"><span id="chW">바람 살랑</span><span id="chT" class="hidden">띄우는 중</span></div>
+  <div id="tbox"><b id="clk">⏱ 2분</b><div class="tb"><u id="tbar"></u></div></div>
+  <div class="score">
+    <div class="me" id="scMe"><div class="ln"><span id="meN">나</span> <b id="hMe">0</b><i>m</i></div><div class="bar" aria-label="내 연줄 튼튼"><u id="sMe"></u></div></div>
+    <div class="op" id="scOp"><div class="ln"><span id="opN">다복</span> <b id="hOp">0</b><i>m</i></div><div class="bar" aria-label="상대 연줄 튼튼"><u id="sOp"></u></div></div>
+  </div>
+  <div id="say">풀기로 띄우고 · 줄을 걸어 감기로 끊어요</div>
+  <div id="board"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="finger hidden" id="finger">👆</div><div class="fight hidden" id="fight"><div class="fs"><span id="fMe"></span><span style="color:#8A4A12">줄 싸움</span><span id="fOp"></span></div><div id="fMsg"></div></div><div class="boom" id="boom">걸렸다! 감기 꾹!</div>
+    <div class="panel" id="pIntro">
+      <div class="story">🪁 <b>연날리기 · 연싸움</b> · 상대 연줄을 먼저 끊으면 이겨요<br>한 판 <b>2분</b> · 시간이 다 되면 더 높이 뜬 연이 이겨요</div>
+      <div class="steps">
+        <div><i>1</i><span><b>풀기</b>를 꾹 누르면 줄이 풀려 연이 바람 따라 <b>높이</b> 올라가요</span></div>
+        <div><i>2</i><span>가고 싶은 쪽 하늘을 <b>누르고 있으면</b> 연이 그쪽으로 고개를 돌려요 · 그때 <b>감기</b>를 꾹! 연이 쌩 달려가요</span></div>
+        <div><i>3</i><span>줄이 걸리면 <b>계속</b> 풀거나 감아요 · 3~4초면 상대 줄이 끊겨요<br>멈추면 내 줄이 닳아요 · 위험하면 <b>다른 쪽 하늘을 눌러 빠져나와요</b><br>위에 누가 이기는 중인지 보여 줘요</span></div>
+      </div>
+      <button class="go" id="btnStart" type="button">👆 다복과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 · 왼쪽 오른쪽</button>
+    <div data-lf-cr></div></div>
+    <div class="panel hidden" id="pEnd">
+      <h3 id="endTitle">툭!</h3>
+      <div class="story" id="endSub"></div>
+      <button class="go" id="btnAgain" type="button">다시 하기</button>
+      <a class="go sub" href="/nori/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">놀이판으로</a>
+    </div>
+  </div>
+  <div id="ctl"><div class="grp me"><button class="out" id="bOut0" type="button">풀기<small>꾹 · 높이 올라가요</small></button><button class="in" id="bIn0" type="button">감기<small>꾹 · 연이 달려가요</small></button></div><div class="grp op hidden"><button class="in" id="bIn1" type="button">감기<small>꾹</small></button><button class="out" id="bOut1" type="button">풀기<small>꾹</small></button></div></div>
+</div>
+<script src="/nori/play/kite/engine.js?v=1"></script>
+<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=55.3"></script>
+<script src="/nori/play/bet.js?v=2"></script><script src="/nori/play/madang.js?v=1"></script>
+</body>
+</html>
