@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/issue.html · v1.3 · 261219 · 총괄 · [대표 12:50] 인계된 줄 = 「📦 포장해서 보내기」(hq/pack.html · 마케팅 글 · 발송 대장) · [무손] 그 밖 v1.2 전부 -->
+<!-- ★ 현재 버전 ▶ hq/issue.html · v1.4 · 261219 · 총괄-1219-48 · [우리-1219-28 ⑤ · 29 · 30 · 대표 19:08 · 19:13 · 19:16] 거르기 「📇 지어 둔 명함」 — 원장 전에 지어 둔 명함 전부(서버 issueBuilt · 보기 전용) · 대표 본인 = 미리 보기 · 명함 수정 · 보내기 · 남을 위해 지은 것 = 선물로 발급(새로 발급 길) · [무손] 그 밖 v1.3 전부 -->
+<!-- (이전) hq/issue.html · v1.3 · 261219 · 총괄 · [대표 12:50] 인계된 줄 = 「📦 포장해서 보내기」(hq/pack.html · 마케팅 글 · 발송 대장) · [무손] 그 밖 v1.2 전부 -->
 <!-- (이전) hq/issue.html · v1.2 · 261219 · 총괄 · [D-12 대표 11:54 · 11:56] 출고 줄 단추 둘 — 「바로 보내기」(대표가 한 분께 · 발송 대장에 「바로 보내기」) · 「마케팅에 넘기기」(인계 · 이때부터 보내는 책임 마케팅 · 24시간 안 보냄 없으면 5운영 [급]) · 「인계」 거르기 · [무손] 그 밖 v1.1 전부 -->
 <!-- (이전) hq/issue.html · v1.1 · 261219 · 총괄 · [우리-1219-07 · 대표 11:18 「발송은 어디서?」] 출고 뒤 「보내기」 = uriyagi.kr/send/one.html(1우리 보내는 창 CardGive 그대로 · 봉투에 넣어서 / 명함만 · 문자 · 카톡 · 링크 복사) 새 창 + 저절로 「보냄」 · 「미리 보기」 = 받는 링크 &view=1(보기 전용 · 우리-1219-05) · 링크 복사는 「⋯」 옆 작은 단추로 · [무손] 그 밖 v1.0 전부 -->
 <!-- (이전) hq/issue.html · v1.0 · 261219 · 총괄 · 본부 「발급 원장」 — 결정 원장 D-08(회사 발급은 본부에서) · D-10(판매 · 선물 · 체험 1~12개월 · 검수 › 출고 승인 › 출고 잠금 › 보냄 · 되돌림 · 거둠) · D-11(일곱 상품 색) · 서버 우리 이야기 v본부 46(act issueList · issueAdd · issueCheck · issueShip · issueSent · issueBack)
@@ -58,7 +59,7 @@ h1{font-size:20px;margin:0 0 2px}.lead{font-size:13.5px;color:var(--sub);margin:
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'';
 var PROD=[['card','①','명함','#2C6E91',1],['home','②','모바일 홈','#2F7D4F',0],['page','③','홍보 페이지','#D46A1C',0],['mcard','④','마음 카드','#B3261E',0],['room','⑤','우리 이야기 방','#B8860B',0],['nori','⑥','놀이','#B5307A',0],['work','⑦','업무 플랫폼','#4A5563',0]];   /* D-11 */
-var STF=[['wait','할 일',['만듦','검수 통과']],['out','출고',['출고']],['hand','인계',['인계']],['sent','보냄',['보냄']],['got','받으심',['받으심']],['drop','거둠',['거둠']],['all','모두',null]];
+var STF=[['wait','할 일',['만듦','검수 통과']],['built','📇 지어 둔 명함',null],['out','출고',['출고']],['hand','인계',['인계']],['sent','보냄',['보냄']],['got','받으심',['받으심']],['drop','거둠',['거둠']],['all','모두',null]];   /* v1.4 총괄-1219-48 「지어 둔 명함」은 둘째 자리 */
 var S={rows:[],prod:'',flt:'wait',canShip:0,kind:'선물',fprod:'card'};
 function $(i){ return document.getElementById(i); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -75,6 +76,7 @@ function draw(){
   var c=function(a){ return rs.filter(function(o){ return a.indexOf(o['상태'])>-1; }).length; };
   $('num').innerHTML='<div><b>'+c(['만듦','검수 통과'])+'</b><span>할 일</span></div><div><b>'+c(['출고'])+'</b><span>출고</span></div><div><b>'+c(['보냄'])+'</b><span>보냄</span></div><div><b>'+c(['받으심'])+'</b><span>받으심</span></div>';
   $('filt').innerHTML=STF.map(function(f){ return '<button type="button" data-f="'+f[0]+'" class="'+(S.flt===f[0]?'on':'')+'">'+f[1]+'</button>'; }).join('');
+  if(S.flt==='built'){ built(); return; }
   var fl=STF.filter(function(f){ return f[0]===S.flt; })[0][2]; var show=rs.filter(function(o){ return !fl||fl.indexOf(o['상태'])>-1; });
   $('list').innerHTML=show.length?show.map(row).join(''):'<p class="empty">여기에는 아직 없습니다</p>';
 }
@@ -90,7 +92,18 @@ function row(o){ var p=pOf(o['상품']), st=o['상태'], id=esc(o['발급 번호
   if(S.canShip&&st!=='받으심'&&st!=='거둠'){ b+='<button type="button" class="mo" data-a="more" data-id="'+id+'" aria-label="되돌림 · 거두기">⋯</button>'; }
   var chk=/^걸림/.test(o['검수']||'')?'<div class="r3">'+esc(o['검수'])+'</div>':'';
   return '<div class="row" style="--c:'+p[3]+'"><div class="r1"><span class="dot">'+p[1]+'</span><span class="nm">'+esc(o['받는 분'])+' 님</span><span class="st '+stCls(st)+'">'+esc(st)+'</span></div><div class="r2">'+esc(p[2]+' · '+kind+' · '+when+' · '+(o['만든 본부']||''))+'</div>'+(o['출고 승인']?'<div class="r2">출고 승인 · '+esc(o['출고 승인'])+'</div>':'')+chk+'<div class="bt">'+b+'</div></div>'; }
+/* v1.4 총괄-1219-48 · 우리-1219-28 ⑤ · 29 · 30 · 대표 19:08 · 19:13 · 19:16 「과거에 지어 놓은 명함을 이리 다 가져와」 — 지어 둔 명함은 보기 전용 줄(서버 명함 줄은 안 고침)
+   대표 본인 명함 = 미리 보기 · 명함 수정 · 보내기(잠금 · 출고 없음 · 대표가 계속 고침) / 남을 위해 지은 명함 = 「선물로 발급」(새로 발급과 같은 길 · 검수 › 출고) */
+function built(){ if(S.bt){ drawB(); return; } $('list').innerHTML='<p class="empty">지어 둔 명함을 불러오는 중입니다</p>';
+  api({act:'issueBuilt'},function(d){ if(d.status!=='ok'){ $('list').innerHTML='<p class="empty">'+esc(d.msg||'불러오지 못했습니다')+'</p>'; return; } S.bt=d.rows||[]; if(S.flt==='built'){ drawB(); } }); }
+function drawB(){ var U='https://uriyagi.kr/card/';
+  $('list').innerHTML='<p class="lead" style="margin:2px 0 8px">원장 전에 지어 둔 명함 '+S.bt.length+'장 · 대표 본인 명함은 여기서 바로 고치고 보냅니다</p>'+(S.bt.length?S.bt.map(function(c){ var no=encodeURIComponent(c.no), off=c.st&&c.st!=='열림'; var ed=/패키지|홈/.test(c.grade||'')?U+'pkg/edit/?no='+no:U+'my/?m=1&c='+no+'&edit=1';   /* 패키지 · 홈 등급은 1우리 패키지 수정 화면 */
+    var b='<a href="'+U+no+'/" target="_blank" rel="noopener">미리 보기</a>';
+    b+=c.self?'<a class="pri" href="'+ed+'" target="_blank" rel="noopener">명함 수정 · 보내기</a>':'<button type="button" class="pri" data-a="giftB" data-no="'+esc(c.no)+'" data-to="'+esc(c.name)+'">선물로 발급</button><a href="'+ed+'" target="_blank" rel="noopener">명함 수정</a>';
+    return '<div class="row" style="--c:#2C6E91"><div class="r1"><span class="dot">①</span><span class="nm">'+esc(c.no)+' · '+esc(c.name||'(이름 없음)')+'</span><span class="st '+(off?'s4':'s2')+'">'+esc(c.st||'—')+'</span></div><div class="r2">'+esc([c.co,c.title].filter(Boolean).join(' · ')+(c.co||c.title?' · ':'')+(c.grade||'명함')+' · '+(c.self?'대표 본인':'남을 위해 지음')+' · '+(c.at||''))+'</div><div class="bt">'+b+'</div></div>'; }).join(''):'<p class="empty">원장 밖에 남은 명함이 없습니다</p>'); }
 document.addEventListener('click',function(e){
+  var g0=e.target.closest('button[data-a="giftB"]'); if(g0){ $('fMsg').textContent=''; $('fNo').value=g0.dataset.no; $('fTo').value=g0.dataset.to||''; S.kind='선물'; kindDraw(); $('sh').classList.add('on'); S.bt=null; return; }   /* 남을 위해 지은 명함만 · 대표 본인 명함에는 선물 열쇠를 붙이지 않음(우리-1219-30 ⑤) */
+
   var t=e.target.closest('button'); if(!t){ return; }
   if(t.dataset.p!==undefined&&t.parentNode.id==='chips'){ S.prod=t.dataset.p; draw(); return; }
   if(t.dataset.f){ S.flt=t.dataset.f; draw(); return; }
