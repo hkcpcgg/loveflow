@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
-<!-- ★ 현재 버전 ▶ card/make.html · v7.3 · 261219 · 총괄 · [대표 14:20 「보내기 누르면 「다 보냈어요」가 떠서 헷갈림」] 맨 아래 단추 「다 보냈어요」 → 「보내기 마치기」 · 카톡 · 문자 · 메일 · 복사 중 하나라도 누른 뒤에만 보임 · [무손] 그 밖 v7.2 전부 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.4 · 261219 · 총괄 · [대표 14:24 「역할 없는 단추는 빼고 · 기다릴 땐 사랑으로 기다리는 표시」] 「다 보냈어요/보내기 마치기」 단추 걷음 — 한 분께라도 보내면 끝인사 글이 저절로 · 카드 담는 동안 뛰는 하트 ♥ 「카드를 사랑으로 담고 있어요」 + 10초 · 25초 뒤 안내 · [무손] 그 밖 v7.3 전부 -->
+<!-- (이전) card/make.html · v7.3 · 261219 · 총괄 · [대표 14:20 「보내기 누르면 「다 보냈어요」가 떠서 헷갈림」] 맨 아래 단추 「다 보냈어요」 → 「보내기 마치기」 · 카톡 · 문자 · 메일 · 복사 중 하나라도 누른 뒤에만 보임 · [무손] 그 밖 v7.2 전부 -->
 <!-- (이전) card/make.html · v7.2 · 261208 · [소통 650 · 대표 12/8 14:59] make-wiz.js ?v=18(v4.0 일반 6단계 · 더 꾸미기) · 애널리틱스 lf_make 단계 이름을 새 6단계에 맞춤(0 열림 › 1 그림 › 2 봉투 › 3 받는 분 › 4 인사말 › 5 보내는 분 › 6 다 됐어요 › 7 저장 › 8 보냄 · 더 꾸미기 사업장 · 목소리 · 봉투) · [무손] 그 밖 v7.1 전부 -->
 <!-- (이전) ★ card/make.html · v7.1 · 261208 · [소통 645 · 우리 이야기 · 대표 12/7 16:45 「얼굴 아이콘과 바탕에 같은 사진 · 거북」] 같은 사진(이름 · 크기 · 찍은 때가 같은 파일)을 「얼굴 · 로고」 · 「사업장 사진」 · 카드 그림 「내 사진」 가운데 두 곳에 넣으면 막고 안내 한 줄 · 한 사진은 한 곳에만 · [무손] 그 밖 v7.0 전부 -->
 <!-- (이전) ★ card/make.html · v7.0 · 261208 · [소통 648 · 총괄 · 대표 12/8 14:20 「접속 · 만든 사람 확인」] 애널리틱스(G-DWCSSE71NS) 붙임 · 단계마다 lf_make 이벤트(1 열림 › 2 그림 화면 › 3 그림 고름 › 4 인사 고름 › 5 인사 씀 › 6 보내는 분 › 7 다 됐어요 › 8 저장 › 10 보냄 · 나눔 완성은 event.js lf_event) · 한 화면에 한 번씩 · [무손] 그 밖 v6.9 전부 -->
@@ -296,6 +297,7 @@ canvas{display:block;width:100%;height:160px;touch-action:none}
 .srec.done{opacity:.6}
 .srec.done .nm::after{content:" · 보냄 ✓";color:#2F7D4F;font-size:12.5px}
 .ovx{position:fixed;top:12px;right:12px;z-index:1600;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+.hwait{display:none;text-align:center;margin:10px 16px 0;color:#7a2a2f}.hwait.on{display:block}.hwait .hb{display:block;font-size:34px;color:#C8202F;animation:hbt 1.1s ease-in-out infinite}.hwait b{display:block;font-size:15px;margin-top:4px}.hwait small{display:block;font-size:12.5px;color:#8a6a6c;margin-top:3px;line-height:1.5}@keyframes hbt{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 .fin{display:none;margin-top:14px;text-align:center}.fin.on{display:block}.fin .fh{font-weight:800;font-size:16px;margin-bottom:10px}.fin .go{margin-top:8px;display:block;text-decoration:none;text-align:center}
 .lres{display:none;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#F5F1E8;font-size:13px;line-height:1.7;color:#4a4438}.lres.on{display:block}.lres b{color:var(--navy)}.lres button{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}
 
@@ -420,13 +422,14 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
   <div class="full" id="full"></div>
   <div class="cbar" id="cbar"><button id="again" type="button">한 번 더 열어 보기</button><button id="edit" type="button">수정</button><button id="mute" type="button">소리 끄기</button></div>
   <div class="cbar" id="cbar2"><button class="send" id="sendBtn" type="button">💌 카드 만들기</button></div>
+  <div class="hwait" id="hWait" role="status" aria-live="polite"><span class="hb">♥</span><b class="ht"></b><small class="hs"></small></div>
   <div class="sendp" id="sendp">
     <h3 id="sendH">카드가 준비됐어요 🎉</h3>
     <p class="hint" id="sendSub"></p>
     <div id="kpv"></div><div id="payOne"></div>
     <div class="sendlist" id="sendList"></div>
     <p class="hint" style="margin-top:12px">고쳐서 다시 보내도 주소는 그대로예요. <a href="/card/move.html" style="color:var(--navy);font-weight:700">다른 기기로 옮기기 ›</a></p>
-    <button class="go" type="button" id="allDone" style="margin-top:12px">보내기 마치기</button>
+    <span id="allDone" hidden></span><!-- v7.4 대표 14:24 「역할 없는 단추는 빼라」 — 「다 보냈어요」 단추 걷음(한 일: 끝인사 상자 열기 · 만들던 카드 지우기 → 한 분께라도 보내면 저절로) -->
     <div class="fin" id="fin"><div class="fh">마음이 잘 전해질 거예요 💌</div><a class="go" id="goHome" href="/card/make.html">홈으로</a></div>
   </div>
 </div></div>
@@ -819,7 +822,8 @@ $('done').onclick=function(){var miss=attMiss();if(miss){toast('「'+miss+'」 �
 function attMiss(){var v=ST.av,m='';ST.att.forEach(function(k){if(m)return;var ok=k==='talk'?v.talk:k==='book'?v.book:k==='tel'?v.tel:k==='card'?v.url:k==='map'?(v.place||v.shop):k==='link'?v.url2:1;if(!ok){var a=ATT.filter(function(x){return x.k===k})[0];m=a?a.n:k}});return m}$('openBtn').onclick=openIt;$('env').onclick=function(){if(!$('env').classList.contains('open'))openIt()};
 $('again').onclick=show;
 $('ovx').onclick=function(){$('ov').classList.remove('on')};
-$('allDone').onclick=function(){$('fin').classList.add('on');this.style.display='none';cheer();setTimeout(function(){$('fin').scrollIntoView({block:'center',behavior:'smooth'})},50)};
+function finOn(){var f=$('fin');if(f.classList.contains('on'))return;f.classList.add('on');try{if(window.LFWiz)LFWiz.clear()}catch(e){}}   /* v7.4 「다 보냈어요」 단추 대신 — 한 분께라도 보내면 끝인사 글이 저절로 · 만들던 카드 기록 지움 */
+var HW=null;function hWait(on,t){var h=$('hWait');clearTimeout(HW);if(!on){h.classList.remove('on');return}h.classList.add('on');h.querySelector('.ht').textContent=t||'카드를 사랑으로 담고 있어요';h.querySelector('.hs').textContent='잠시만 기다려 주세요';HW=setTimeout(function(){h.querySelector('.hs').textContent='조금 더 걸리고 있어요. 이 화면을 그대로 두세요';HW=setTimeout(function(){h.querySelector('.hs').textContent='인터넷이 느린 것 같아요. 1분이 넘으면 화면을 닫지 말고 와이파이 · 데이터를 확인해 주세요'},15000)},10000)}   /* v7.4 대표 14:24 「기다리면 사랑으로 기다리는 표시 · 막연하게 기다리게 하지 말 것」 */
 $('edit').onclick=function(){$('ov').classList.remove('on');go(3)};
 $('mute').onclick=function(){ST.mute=!ST.mute;$('mute').textContent=ST.mute?'소리 켜기':'소리 끄기'};
 
@@ -837,16 +841,16 @@ $('sendBtn').onclick=function(){var b=this;if(b.disabled)return;
  var RS=recipients();if(!RS.length){toast('받으실 분을 먼저 넣어 주세요');return}
  b.disabled=true;var i=0,out=[];if(ST.pack)ST.pack.post=LFPack.today();
  var PW=null;if(!DEMO&&window.LFPayOne){var pr={done:false,cb:null};try{sessionStorage.removeItem('lfPayPrice')}catch(e){}LFPayOne.price('card',function(n){PAYON=n>0;pr.done=true;if(pr.cb){var f=pr.cb;pr.cb=null;f()}});PW=function(f){if(pr.done)f();else pr.cb=f}}   /* v4.12 판매 스위치는 담기 직전에 새로 묻되(v4.3 그대로) 카드 담기와 같이 감 · 담기가 끝나면 답을 기다렸다 보여 줌 · 전에는 묻고 나서야 담기 시작 */
- function next(){if(i>=RS.length){var fin=function(){b.disabled=false;b.textContent='💌 다시 보내기 (주소 그대로)';SENT=out;drawSent();cheer()};if(PW)PW(fin);else fin();return}
-  b.textContent='카드를 담는 중이에요… ('+(i+1)+'/'+RS.length+')';
+ function next(){if(i>=RS.length){var fin=function(){hWait(0);b.disabled=false;b.textContent='💌 다시 보내기 (주소 그대로)';SENT=out;drawSent();cheer()};if(PW)PW(fin);else fin();return}
+  b.textContent='카드를 담는 중이에요… ('+(i+1)+'/'+RS.length+')';hWait(1,RS.length>1?'카드를 사랑으로 담고 있어요 ('+(i+1)+'/'+RS.length+')':'카드를 사랑으로 담고 있어요');
   saveOne(RS[i],SENT[i]).then(function(d){if(!d||!d.ok){var x=new Error(d&&d.msg||'');x.lf=1;throw x}var url=d.url||LF+'/card/?c='+d.c;keep(d.c,d.k);out.push({nm:RS[i].nm,to:RS[i].to,c:d.c,k:d.k,url:url});i++;next()})
-  .catch(function(e){b.disabled=false;b.textContent='💌 이어서 보내기';SENT=out;drawSent();var em=e&&e.lf&&e.message;toast(em?em:'저장하지 못했어요. 쓰던 내용은 이 화면에 그대로 있어요. 인터넷 연결을 확인한 뒤 다시 해 주세요.')})}   /* v4.1 서버 안내 말(멈춤 · 하루 선)은 그대로 */
+  .catch(function(e){hWait(0);b.disabled=false;b.textContent='💌 이어서 보내기';SENT=out;drawSent();var em=e&&e.lf&&e.message;toast(em?em:'저장하지 못했어요. 쓰던 내용은 이 화면에 그대로 있어요. 인터넷 연결을 확인한 뒤 다시 해 주세요.')})}   /* v4.1 서버 안내 말(멈춤 · 하루 선)은 그대로 */
  next()};
 function smsHref(t){return (/iPhone|iPad|iPod/.test(navigator.userAgent)?'sms:&body=':'sms:?body=')+encodeURIComponent(t)}
 function paidAll(){if(!PAYON||DEMO)return true;var P=window.LFPayOne?LFPayOne.paidIds():{};return SENT.length&&SENT.every(function(s){return !!P[s.c]})}
 function drawSent(){var fr=($('from').value||'').trim();$('sendp').classList.add('on');$('cbar2').style.display=(PAYON&&!DEMO)?'none':'flex';   /* v4.9 판매 중이면 결제 전 · 결제 뒤 모두 위 보내기 단추를 감춤(결제 상자 · 결제 끝 상자만) · 「고치기」 뒤 다시 보임 */
  if(!paidAll()){$('sendH').textContent='';$('sendSub').textContent='';$('sendList').innerHTML='';$('allDone').style.display='none';$('sendList').nextElementSibling.style.display='none';payBox();setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100);return}
- $('allDone').style.display=SENT.some(function(x){return x.done})?'':'none';$('sendList').nextElementSibling.style.display='';   /* v5.5 대표 14:20 「보내기도 전에 「다 보냈어요」가 떠서 헷갈림」 → 한 분께라도 보낸 뒤에만 「보내기 마치기」 */
+ $('sendList').nextElementSibling.style.display='';if(SENT.some(function(x){return x.done}))finOn();
  if(PAYON&&!DEMO&&SENT.length){var s0=SENT[0],url0=s0.url;$('payOne').innerHTML='';$('sendH').textContent='';$('sendSub').textContent='';$('allDone').style.display='none';$('sendList').nextElementSibling.style.display='none';
   /* v5.4 완성 뒤 보내기 상자 = 공통 부품 lf/done.js(카카오톡 · 문자 · 링크 · 내 카드 보기 · 다른 기기로 옮기기) */
   var kk=function(u){if(window.CardEnv&&ST.pack){CardEnv.kakao(envC(),u,function(){toast('카카오톡을 열지 못했어요. 링크 복사로 보내 주세요')},LF+'/card/og.jpg?v=1');return}
@@ -864,7 +868,7 @@ function drawSent(){var fr=($('from').value||'').trim();$('sendp').classList.add
    if(w==='kko'){if(DEMO){toast('시안이에요. 실제 화면에서는 카카오톡이 열려요');}else if(!window.Kakao||!Kakao.Share){toast('카카오톡 여는 중이에요. 잠시 뒤에 다시 눌러 주세요');return}else{try{Kakao.Share.sendDefault({objectType:'feed',content:{title:s.to+', 마음 카드가 도착했어요',description:fr?fr+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:LF+'/card/og.jpg?v=1',link:{mobileWebUrl:s.url,webUrl:s.url}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:s.url,webUrl:s.url}}]})}catch(e){toast('카카오톡을 열지 못했어요. 문자나 링크 복사로 보내 주세요')}}}
    if(w==='copy'){var u=s.url;var ok=function(){toast('주소를 복사했어요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){toast(u)});else toast(u)}
    if(DEMO&&(w==='sms'||w==='mail')){ev.preventDefault();toast('시안이에요. 실제 화면에서는 '+(w==='sms'?'문자':'메일')+' 앱이 열려요')}
-   row.classList.add('done');s.done=1;$('allDone').style.display='';try{sessionStorage.setItem('lf_card_sent',JSON.stringify(SENT))}catch(e){}})})});
+   row.classList.add('done');s.done=1;finOn();try{sessionStorage.setItem('lf_card_sent',JSON.stringify(SENT))}catch(e){}})})});
  payBox();
  setTimeout(function(){$('sendp').scrollIntoView({behavior:'smooth',block:'start'})},100)}
 /* ── 유료 결제 (판매 스위치: 결제 서버에 값이 있을 때만 보임 · /lf/pay-one.js) ── */
