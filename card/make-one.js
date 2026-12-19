@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.3 · 261219 · 총괄-1219-46 · 합침 = 총괄 v3.2(가족 · 지인) + 2상품 v3.1(새해 ?art= 인사말 · 선물권 물음 두 번 걷음) · [무손] 둘 다 전부
+/* ★ 현재 버전 ▶ card/make-one.js · v3.4 · 261219 · 상품 공사 · [시안 · 대표 OK 전] 12월 26일 0시부터 새해 그림을 테마 갈래 여섯(설 놀이 · 아이들 · 세배 · 시골 겨울 · 설날 집안 · 해돋이 · 복 · 양띠)으로 · 크리스마스 갈래 대신 · ?nygrp=1 로 미리 보기 · [무손] 그 밖 v3.3
+   (이전) card/make-one.js · v3.3 · 261219 · 총괄-1219-46 · 합침 = 총괄 v3.2(가족 · 지인) + 2상품 v3.1(새해 ?art= 인사말 · 선물권 물음 두 번 걷음) · [무손] 둘 다 전부
    (이전) card/make-one.js · v3.2 · 261219 · 총괄-1219-45 · [대표 18:30 「지인이나 가족에게는 간단하게 하나씩만 · 직접 지을 수 있게」] 2번 받는 분에 「가족 · 지인께」 · 3번 인사말 한 줄 · 5번 「가족 · 지인께는 건너뛰기」 한 줄 · [무손] 그 밖 v3.1 전부
    (이전) card/make-one.js · v3.1(2상품 가지 ny-all-1219) · 261219 · 상품 공사 · ?art= 로 새해 그림을 들고 와도 인사말이 새해 말로(autoShape 먼저) · 선물권 물음에서 「새로 만들어 보내기」 뒤 한 번 더 묻던 것 걷음 · [무손] 그 밖 v3.0
    (이전) card/make-one.js · v3.1 · 261219 · 총괄-1219-44 · 위 「로그인」 감춤 · [무손] 그 밖 v3.0 전부
@@ -36,9 +37,18 @@
     ['동양풍', 'pa01 pb16 pa03 pa06 pa09 pa14 pa16 pb14 pb17'],
     ['귀여운', 'pb15 pb13 pb18 pa12 crayon']
   ].concat(window.LF_NYON ? [['새해', 'pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn11 pn12 pn13 pn14 pn15 pn16 pn17 pn18 pn19 pn20 pn21 pn22 pn23 pn24 pn25 pn26 pn27 pn28 pn29 pn30 pn31 pn32 pn33 pn34 pn35 pn36 pn37 pn38 pn39 pn40 pn41 pn42 pn43 pn44 pn45 pn46 pn47 sunrise bok']] : []), OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 20일 0시에 저절로 열림(대표 12/15 20:53) */
+  /* v3.4 시안 261219 2상품 · 12월 26일 0시(한국)부터(또는 ?nygrp=1) 새해 그림을 테마별 갈래로 — 크리스마스 갈래 대신 · 대표 OK 전 시안 */
+  try { if (window.LF_NYON && (Date.now() >= Date.UTC(2026, 11, 25, 15, 0, 0) || Q.get('nygrp') === '1')) { GRP = [
+    ['설 놀이', 'pn12 pn13 pn14 pn15 pn16 pn17 pn18 pn19 pn46 pn01 pn05'],
+    ['아이들 · 세배', 'pn20 pn25 pn21 pn22 pn23 pn24'],
+    ['시골 겨울', 'pn26 pn27 pn28 pn29 pn30 pn31 pn32 pn33 pn34 pn35 pn36'],
+    ['설날 집안', 'pn37 pn38 pn39 pn40 pn41 pn42 pn43 pn44 pn06'],
+    ['해돋이', 'pn45 pn47 pn11 sunrise pn07'],
+    ['복 · 양띠', 'pn02 pn03 pn04 pn09 pn10 pn08 bok']
+  ]; GRP.forEach(function (g) { g.ny = 1; }); } } catch (eG) { }
   var KX = {}, used = {}; ART.forEach(function (a, i) { KX[a.k] = i; });
-  GRP = GRP.map(function (g) { return [g[0], g[1].split(' ').map(function (k) { used[k] = 1; return KX[k]; }).filter(function (i) { return i != null; })]; });
-  ART.forEach(function (a, i) { if (!used[a.k] && !OFF.test(' ' + a.k + ' ')) { GRP[0][1].push(i); } });
+  GRP = GRP.map(function (g) { var r = [g[0], g[1].split(' ').map(function (k) { used[k] = 1; return KX[k]; }).filter(function (i) { return i != null; })]; r.ny = g.ny; return r; });
+  if (!GRP[0].ny) { ART.forEach(function (a, i) { if (!used[a.k] && !OFF.test(' ' + a.k + ' ')) { GRP[0][1].push(i); } }); }
   var WHO1 = [['고객님께', '고객님', '고객께'], ['회원 여러분께', '회원 여러분', '모임 회원'], ['거래처 대표님께', '거래처 대표님', '거래처'], ['직원 여러분께', '직원 여러분', '직원 · 동료'], ['부모님께', '부모님', '부모님'], ['가족 · 지인께', '가족 · 지인', '가족 · 지인']];   /* v3.2 총괄-1219-45 대표 18:30 가족 · 지인 보기 하나 */
   function greOf(k) { return GRE.filter(function (g) { return g[0].slice(0, g[0].lastIndexOf(' · ')) === k; }).map(function (g) { return g[1]; }); }
 
@@ -109,14 +119,15 @@
 
   /* 1. 카드 그림 — 갈래를 누르고 옆으로 넘김 */
   var b1 = body('art'), gc = el('div', 'oC'), oa = el('div'); oa.id = 'oA';
+  if (GRP[0].ny) { gc.style.flexWrap = 'wrap'; gc.style.justifyContent = 'center'; gc.style.overflow = 'visible'; }   /* v3.4 새해 갈래 여럿은 두 줄로 다 보이게 */
   GRP.forEach(function (g, i) { var b = el('button', '', g[0]); b.type = 'button'; b.onclick = function () { artG = i; tick(); arts(true); guide(); }; gc.appendChild(b); });
   function slide(d) { return function () { oa.scrollBy({ left: d * oa.clientWidth, behavior: 'smooth' }); }; }
   var aw = el('div', 'oSl'), aL = arrow('‹', '앞 그림', slide(-1)), aR = arrow('›', '다음 그림', slide(1));
-  var my = el('button', '', '📷 내 사진'); my.type = 'button'; my.onclick = function () { $('fileP').click(); }; gc.appendChild(my); gc.classList.add('one1');
+  var my = el('button', '', '📷 내 사진'); my.type = 'button'; my.onclick = function () { $('fileP').click(); }; gc.appendChild(my); if (!GRP[0].ny) { gc.classList.add('one1'); }
   aw.appendChild(oa); aw.appendChild(aL); aw.appendChild(aR); b1.appendChild(gc); var np = el('p', 'oNy'); np.hidden = true; b1.appendChild(np); b1.appendChild(aw); oa.addEventListener('scroll', arrows);
   function arrows() { aL.hidden = oa.scrollLeft < 8; aR.hidden = oa.scrollLeft + oa.clientWidth > oa.scrollWidth - 8; }
   function arts(top) {
-    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } }); np.hidden = !(GRP[artG][0] === '새해' && np.textContent);
+    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } }); np.hidden = !((GRP[artG][0] === '새해' || GRP[artG].ny) && np.textContent);
     if (oa.__g !== artG) { oa.__g = artG; oa.innerHTML = GRP[artG][1].map(function (i) { var a = ART[i]; return '<button type="button" data-i="' + i + '" aria-label="' + esc(a.n) + '">' + (isImg(a) ? '<img alt="" loading="lazy" src="' + a.th + '">' : '<div class="sv" style="background:' + a.bg + '">' + art(a.k, a.a) + '</div>') + '</button>'; }).join(''); if (top) { oa.scrollLeft = 0; }
       each(oa.children, function (b) { b.onclick = function () { ST.cover = +b.dataset.i; done.art = 1; tick(); autoShape(); tell(); all(); }; }); }
     each(oa.children, function (b) { b.classList.toggle('sel', String(ST.cover) === b.dataset.i); }); my.classList.toggle('sel', ST.cover === 'photo'); setTimeout(arrows, 60);
