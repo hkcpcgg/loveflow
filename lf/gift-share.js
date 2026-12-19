@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v24 · 261219 · 총괄(D-09) · [6마케 13:17 · 대표 13:17] ① 받는 분 이름 뒤 말 고르기 「님께 · 에게 · 직접 입력」(이름 칸 빈 칸 그대로 · 카톡 제목 · 봉투 겉면 · 링크 복사 글에 같이) ③가 카톡 봉투 카드 단추 둘 「봉투 열기」 + 「나도 선물하기」(→ /card/gift/?from=pass) · env.js?v=3.15 · [무손] 그 밖 v23 전부
+ * ★ 현재 버전 ▶ lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
+ * (이전) lf/gift-share.js · v24 · 261219 · 총괄(D-09) · [6마케 13:17 · 대표 13:17] ① 받는 분 이름 뒤 말 고르기 「님께 · 에게 · 직접 입력」(이름 칸 빈 칸 그대로 · 카톡 제목 · 봉투 겉면 · 링크 복사 글에 같이) ③가 카톡 봉투 카드 단추 둘 「봉투 열기」 + 「나도 선물하기」(→ /card/gift/?from=pass) · env.js?v=3.15 · [무손] 그 밖 v23 전부
  * (이전) lf/gift-share.js · v23 · 261219 · 총괄 · [대표 12:44 「내가 지은 문장이 아니다 · 삭제」] 한 분께 「링크 복사」에 무작위로 붙던 지은 말(NEW · MADE) 걷음 — 받는 분 · 보내는 분 · 링크만 · [무손] 그 밖 v22 전부
  * (이전) lf/gift-share.js · v22 · 261219 · 총괄 · [대표 09:55 「컬러 다 바꾸세요」] 선물권 상자 색 = 선물권 금빛 · 구리색(테두리 2px 금빛 · 바탕 #fff8e6 · 한 분 / 여러분 · 링크 복사 = 구리색 #a7683d) · 선물권 상자를 쓰는 모든 화면에 · [무손] 그 밖 v21 전부
  * (이전) lf/gift-share.js · v21 · 261219 · 총괄 · [대표 09:40 「위는 선물권 보내기임을 분명히」] 머리 「이 선물권을 다른 분께 보내기 / 받으신 분도 크리스마스 카드를 무료로 만들 수 있어요」 · [무손] 그 밖 v20 전부
@@ -42,7 +43,7 @@
   function env1(u, from, to) {
     from = cut(from); to = cut(to);
     var c = { what: '선물권', rcv: to || '고마운 분께', paid: true, pk: { env: 'gift-1', stamp: 'tree', seal: 'gold', chop: 'lf', sound: 'bell' },
-      kt: (to || '고마운 분께') + '\n따뜻한 마음을 함께 전해요', ds: '모바일 마음카드 선물권 · 사랑흐름', bt: '봉투 열기', bt2: { t: '나도 선물하기', u: LF + '/card/gift/?from=pass' } };   /* v24 to 는 이미 「○○ 님께 · ○○에게 · 직접」 꼴 · 카톡 카드 단추 둘(6마케 13:17 ③가) */
+      kt: (to || '고마운 분께') + '\n따뜻한 마음을 함께 전해요', ds: '모바일 마음카드 선물권 · 사랑흐름', bt: '봉투 열기', bt2: { t: '나도 선물하기', u: LF + '/card/gift/?from=pass&open=1&go=send' } };   /* v24 to 는 이미 「○○ 님께 · ○○에게 · 직접」 꼴 · 카톡 카드 단추 둘(6마케 13:17 ③가) */
     if (from) { c.name = from; } else { c.nn = true; }   /* 비우면 이름 없이 받는 분만 */
     try { window.LF_CONFIG = window.LF_CONFIG || {}; if (!LF_CONFIG.kakaoJs) { LF_CONFIG.kakaoJs = '0c7493c2a8668712a43ccb9cf17387c8'; } } catch (e) { }
     function go() { var K = window.Kakao && Kakao.Share, sd = K && K.sendDefault;   /* v20 봉투 그림(800×600)에 크기를 붙여 카톡이 양옆을 자르지 않게 */
@@ -118,7 +119,7 @@
     function msg(f) { return String(ms.value || '').trim() + (f ? '\n— ' + f + ' 드림' : ''); }
     function need() { if (String(ms.value || '').trim()) { return false; } hf.textContent = '보낼 글을 적어 주세요'; hf.style.color = '#b3242c'; ms.focus(); return true; }
     var BZ = 0, SK = el.querySelector('.sk'), WT = 0;   /* v20 누르면 카톡이 열릴 때까지 단추에 도는 동그라미(대표 09:17 「기다릴 때는 기다림 표시」) · 그동안 다시 눌리지 않음 */
-    function wt(on) { clearTimeout(WT); SK.classList.toggle('wt', !!on); if (on) { WT = setTimeout(function () { wt(0); }, 12000); } else { BZ = 0; } }
+    function wt(on) { clearTimeout(WT); SK.classList.toggle('wt', !!on); if (on) { WT = setTimeout(function () { wt(0); hf.style.color = '#b3242c'; hf.textContent = '카톡이 열리지 않으면 「링크 복사」로 보내 주세요'; }, 8000); } else { BZ = 0; } }   /* v25 기다림 8초 · 안 열리면 안내(대표 13:47 「계속 돌아가기만」) */
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { wt(0); } }); window.addEventListener('pagehide', function () { wt(0); }); window.addEventListener('pageshow', function () { wt(0); });
     SK.onclick = function () { if (BZ) { return; } BZ = Date.now(); wt(1); var f = F();
       if (M === 'one') { var t = who(to.value); ev(w, 'one-kakao'); env1(url(w, f, t), f, t); return; }

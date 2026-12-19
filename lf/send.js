@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 보내기 단추 둘 (lf/send.js)
- * ★ 현재 버전 ▶ lf/send.js · v0.3 · 2026-12-19 · 총괄 · [대표 11:56 「공유 2번 뜨지 않는지」 · 크로스 체크] text · many 를 한 번 누르면 5초 안 다시 눌러도 한 번 · [무손] 그 밖 v0.2 전부
+ * ★ 현재 버전 ▶ lf/send.js · v0.4 · 2026-12-19 · 총괄 · [대표 13:47 「여러분께 단체로 카톡을 눌러도 복사만 됨」] 카카오 SDK 가 없으면 불러온 뒤 카톡 글 보내기(처음 연 화면에서 SDK 없이 바로 복사로 빠지던 것) · [무손] 그 밖 v0.3 전부
+ * (이전) lf/send.js · v0.3 · 2026-12-19 · 총괄 · [대표 11:56 「공유 2번 뜨지 않는지」 · 크로스 체크] text · many 를 한 번 누르면 5초 안 다시 눌러도 한 번 · [무손] 그 밖 v0.2 전부
  * (이전) lf/send.js · v0.2 · 2026-12-18 · 상품 공사 · [대표 12/18 16:59 「여러 명 · 한 명 차이를 설명해 줘야 사람들이 안다」] · 17:05 「밑에 길게 쓰지 말고 단추 속에 짧게」 → 17:12 작은 글자는 금빛 갈색 · 조금 작게 · 「한 명에게」 단추는 바탕을 살짝 다르게 · 단추 안 작은 글자 한 줄: 여러 명 「링크로 · 바로 열림」 · 한 명 「봉투에 담아」 (LFSend.two 를 쓰는 모든 화면 · o.why === false 면 없음)
  * (이전) v0.1 · 2026-12-17 · 상품 공사 · [대표 12/17 16:36 · 16:41 · 총괄-1217-12 · 14]
  *   「여러 명에게 보내기」 = 글과 링크만(그림 없음) · 열면 봉투 없이 바로
@@ -21,9 +22,18 @@
   function sdk() { if (window.Kakao || document.getElementById('lfsK') || document.getElementById('lfgK')) { return; } var s = document.createElement('script'); s.id = 'lfsK'; s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js'; document.head.appendChild(s); }
   var LB = 0; function busy() { var n = Date.now(); if (n - LB < 5000) { return true; } LB = n; return false; }   /* v0.3 한 번 누르면 5초 안 다시 눌러도 한 번(크로스 체크 12/19 · 공유 두 번 뜸) */
   function text(t, u, b) { if (busy()) { return; } text0(t, u, b); }
+  function kready(cb) {   /* v0.4 카카오 SDK 가 아직 안 불렸으면 불러서 보냄(대표 13:47 「여러분께 카톡이 복사만 됨」 — 처음 연 화면엔 SDK 가 없었음) */
+    if (window.Kakao) { cb(true); return; }   /* SDK 2.x 는 init 뒤에 Share 가 생김 */
+    var done = false, s = document.getElementById('lfsK') || document.getElementById('lfgK'); function fin(ok) { if (done) { return; } done = true; cb(ok); }
+    if (!s) { s = document.createElement('script'); s.id = 'lfsK'; s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js'; document.head.appendChild(s); }
+    s.addEventListener('load', function () { fin(!!window.Kakao); }); s.addEventListener('error', function () { fin(false); });
+    var n = 0, iv = setInterval(function () { if (window.Kakao) { clearInterval(iv); fin(true); } else if (++n > 40) { clearInterval(iv); fin(false); } }, 150);
+  }
   function text0(t, u, b) {
-    try { if (window.Kakao) { if (!Kakao.isInitialized()) { Kakao.init(KEY); } Kakao.Share.sendDefault({ objectType: 'text', text: t.slice(0, 190), link: { mobileWebUrl: u, webUrl: u }, buttonTitle: b || '열어 보기' }); return; } } catch (e) { }
-    copy(t + '\n' + u);
+    kready(function (ok) {
+      if (ok) { try { if (!Kakao.isInitialized()) { Kakao.init(KEY); } Kakao.Share.sendDefault({ objectType: 'text', text: t.slice(0, 190), link: { mobileWebUrl: u, webUrl: u }, buttonTitle: b || '열어 보기' }); return; } catch (e) { } }
+      copy(t + '\n' + u);
+    });
   }
   function many(t, u, b) {
     if (busy()) { return; }
