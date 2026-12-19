@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ certificate.html · v12 · 261219 · 상품 공사 · 서버가 받지 못했는데 「여행지도가 저장됐어요」라고 하던 것 — 응답을 보고 실패면 「전송 오류」 · [무손] 그 밖 v11 -->
 <!-- ★ 현재 버전 ▶ certificate.html · v11 · 261129 · [상품 공사 1번 · 대표 OK 261129] 띵 소리(880Hz 2초 등)와 틀림 소리를 공용 소리 lf/fx.js v4 로(중저음 · 크기 중하 · 스며들 듯). [무손] 그 밖 v10 전부.
    (이전) certificate.html · v10 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) certificate.html · v9 · 261121 · [883 · 이사회 110차 GPT 6-5] 방문 통계(GA4)에 주소 뒤 꼬리(?id=사랑흐름 여권번호 · ?no=주문번호 · paymentKey · ?t=선물 열쇠 · ?k= 등)가 함께 가던 것 — 주소는 앞부분(경로)만 보내게. gtag config. [무손] 그 밖 전부. -->
@@ -2387,7 +2388,9 @@ async function saveEmail(){
   };
   try{
     showToast('여행지도를 저장하고 있어요... 💛');
-    await fetch(DB_URL,{method:'POST',body:JSON.stringify(payload)});
+    var r=await fetch(DB_URL,{method:'POST',body:JSON.stringify(payload)}),j=null;   /* 261219 2상품 · 서버가 받지 못했는데 「저장됐어요」라고 하던 것 */
+    try{ j=await r.json(); }catch(e2){}
+    if(!r.ok||(j&&j.ok===false)){ throw new Error('save'); }
     showToast('✦ 여행지도가 저장됐어요! 💛');
   }catch(e){
     showToast('전송 오류가 생겼어요. 다시 시도해 주세요.');
