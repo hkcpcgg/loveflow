@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.1 · 261219 · 총괄-1219-44 · 위 「로그인」 감춤 · [무손] 그 밖 v3.0 전부
+/* ★ 현재 버전 ▶ card/make-one.js · v3.2 · 261219 · 총괄-1219-45 · [대표 18:30 「지인이나 가족에게는 간단하게 하나씩만 · 직접 지을 수 있게」] 2번 받는 분에 「가족 · 지인께」 · 3번 인사말 한 줄 · 5번 「가족 · 지인께는 건너뛰기」 한 줄 · [무손] 그 밖 v3.1 전부
+   (이전) card/make-one.js · v3.1 · 261219 · 총괄-1219-44 · 위 「로그인」 감춤 · [무손] 그 밖 v3.0 전부
    (이전) card/make-one.js · v3.0 · 261219 · 총괄-1219-40 · [대표 17:19 「무료 버전에서 왜 돈 얘기가 나오냐」 · D-15] 무료 길이면 금액 말 없음 · 「선물권은 이미 쓰셨어요 · 새 카드는 29,900원」 걷음(몇 번이든 무료) · 판정 = lf/route.js · [무손] 그 밖 v2.9 전부
    (이전) card/make-one.js · v2.9 · 261219 · 총괄 · [마케-1219-17] 여러 명에게 보내는 주소를 짧게 www.loveflow.ai.kr/c/?카드번호 · [무손] 그 밖 v2.8 전부
    (이전) card/make-one.js · v2.8 · 261219 · 총괄 · [대표 15:43 · 15:49 OK] 「여러 명에게 보내기」에 그림이 따라감 — 카톡 안에서는 그림 카드(card/open/og.jpg) · 다른 앱은 링크 미리 보기 그림 · [무손] 그 밖 v2.7 전부
@@ -36,7 +37,7 @@
   var KX = {}, used = {}; ART.forEach(function (a, i) { KX[a.k] = i; });
   GRP = GRP.map(function (g) { return [g[0], g[1].split(' ').map(function (k) { used[k] = 1; return KX[k]; }).filter(function (i) { return i != null; })]; });
   ART.forEach(function (a, i) { if (!used[a.k] && !OFF.test(' ' + a.k + ' ')) { GRP[0][1].push(i); } });
-  var WHO1 = [['고객님께', '고객님', '고객께'], ['회원 여러분께', '회원 여러분', '모임 회원'], ['거래처 대표님께', '거래처 대표님', '거래처'], ['직원 여러분께', '직원 여러분', '직원 · 동료'], ['부모님께', '부모님', '부모님']];
+  var WHO1 = [['고객님께', '고객님', '고객께'], ['회원 여러분께', '회원 여러분', '모임 회원'], ['거래처 대표님께', '거래처 대표님', '거래처'], ['직원 여러분께', '직원 여러분', '직원 · 동료'], ['부모님께', '부모님', '부모님'], ['가족 · 지인께', '가족 · 지인', '가족 · 지인']];   /* v3.2 총괄-1219-45 대표 18:30 가족 · 지인 보기 하나 */
   function greOf(k) { return GRE.filter(function (g) { return g[0].slice(0, g[0].lastIndexOf(' · ')) === k; }).map(function (g) { return g[1]; }); }
 
   /* ── 모양 ── */
@@ -123,7 +124,7 @@
 
   /* 2. 받는 분 */
   var b2 = body('who'), wc = el('div', 'oC');
-  WHO1.slice(0, 2).forEach(function (w, i) { var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); ST.whoI = i; $('allName').value = w[1]; done.who = 1; gk = w[2]; if (!done.msg) { pick(0); } tick(); all(); }; wc.appendChild(b); });
+  [0, 1, WHO1.length - 1].map(function (j) { return [WHO1[j], j]; }).forEach(function (wj) { var w = wj[0], i = wj[1]; var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); if (i === WHO1.length - 1) { ST.whoI = null; ST.fam = 1; gk = w[2]; var a0 = $('allName'); a0.value = ''; a0.placeholder = '받는 분을 적어 주세요  예) 어머니께 · 민수에게'; done.who = 0; if (!done.msg) { pick(0); } tick(); all(); setTimeout(function () { a0.focus(); }, 60); return; } ST.fam = 0; ST.whoI = i; $('allName').value = w[1]; done.who = 1; gk = w[2]; if (!done.msg) { pick(0); } tick(); all(); };   /* v3.2 가족 · 지인 = 이름은 직접 · 인사말만 가족 · 지인용 */ wc.appendChild(b); });
   b2.appendChild(wc); var an = $('allName'); b2.appendChild(an);
   an.placeholder = '직접 적기  예) 홍길동 님께';
   /* 적은 그대로 — 끝에 붙인 님께 · 께 · 에게를 살림 · 안 붙이면 「께」 */
@@ -132,8 +133,8 @@
   window.RCP = function () { var t = toW(), n = window.gName() || '여러분'; return { to: t, call: n, hon: !/에게$/.test(t), biz: false }; };
   window.opGroup = function () { return '늘 고마운 ' + toW(); };
   an.oninput = function () {   /* 적은 말에 맞는 인사말 갈래 */
-    ST.whoI = null; var t = an.value.trim(), k = /부모|어머|아버|엄마|아빠/.test(t) ? '부모님' : /직원|동료|팀/.test(t) ? '직원 · 동료' : /회원|동창|모임/.test(t) ? '모임 회원' : /거래처|대표님/.test(t) ? '거래처' : '고객께';
-    if (k !== gk && !done.msg) { gk = k; pick(0); } done.who = t ? 1 : 0; all();
+    ST.whoI = null; var t = an.value.trim(), k = /부모|어머|아버|엄마|아빠/.test(t) ? '부모님' : /가족|지인|친구|형|누나|언니|오빠|동생|이모|삼촌|고모/.test(t) ? '가족 · 지인' : /직원|동료|팀/.test(t) ? '직원 · 동료' : /회원|동창|모임/.test(t) ? '모임 회원' : /거래처|대표님/.test(t) ? '거래처' : (ST.fam ? '가족 · 지인' : '고객께');
+    if (k !== gk && !done.msg) { gk = k; pick(0); } else if (ST.fam && !done.msg) { pick(gi || 0); }   /* v3.2 가족 · 지인: 적은 이름이 첫 줄에 따라감 */ done.who = t ? 1 : 0; all();
   };
   function mode(m) { var b = $('rmode').querySelector('[data-r="' + m + '"]'); if (b && ST.rmode !== m) { b.click(); } ST.rmode = m; }
 
@@ -181,6 +182,7 @@
 
   /* 5. 모바일로 연결하기 — 왜 › 채우기 셋(lf/biz.js) › 더 넣기 */
   var b5 = body('biz'), at = $('att'), ph = D.querySelector('.photos2'); at.hidden = true; ph.hidden = true;
+  b5.appendChild(el('p', 'oW', '가게 · 사무실을 알리실 때만 넣어요. 가족 · 지인께 보내실 때는 「건너뛰기」를 누르세요.'));   /* v3.2 총괄-1219-45 마케-1219-23 ⑤ */
   b5.appendChild(el('p', 'oW', '전화번호와 주소를 넣으면, 받는 분이 카드에서 바로 전화를 걸고 길을 찾아요.'));
   b5.appendChild($('lfBiz')); $('lfBiz').addEventListener('click', function () { setTimeout(guide, 80); });
   b5.appendChild(pill('예약 · 카톡 · 사진 더 넣기', function () { at.hidden = ph.hidden = !at.hidden; })); b5.appendChild(at); b5.appendChild(ph);
