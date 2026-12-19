@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v1.5 · 261217 · 선물권은 크리스마스 그림만(대표 12/15 20:53) · (이전) v1.4 · 261214 · 상품 공사 · [총괄-1214-62 ⓑ · 63 · 65 · 대표 22:10 · 22:15] gift26 이름 「모바일 마음카드 선물권」 · 결제 상자 자리 = 결제 서버 값(얇은 빨간 두 줄로 지움) › 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 › 작은 줄 「12월 25일까지」 › 단추 「선물권 사용하기」(한 줄 · 「0원」 · 「한 장」 안 씀) · [무손] 그 밖 v1.3.1 전부
+   현재 버전 ▶ lf/event.js · v1.9 · 261219 · 총괄-1219-36 · 40 · 판정 = lf/route.js · 무료 상자에 금액(지운 값) 안 그림 · 몇 번이든 무료(D-15) · [무손] 그 밖 v1.5 전부
+   (이전) lf/event.js · v1.5 · 261217 · 선물권은 크리스마스 그림만(대표 12/15 20:53) · (이전) v1.4 · 261214 · 상품 공사 · [총괄-1214-62 ⓑ · 63 · 65 · 대표 22:10 · 22:15] gift26 이름 「모바일 마음카드 선물권」 · 결제 상자 자리 = 결제 서버 값(얇은 빨간 두 줄로 지움) › 「모바일 마음카드 선물권을 받으신 분은 무료입니다」 › 작은 줄 「12월 25일까지」 › 단추 「선물권 사용하기」(한 줄 · 「0원」 · 「한 장」 안 씀) · [무손] 그 밖 v1.3.1 전부
    (이전) lf/event.js · v1.3.1 · 261212 · [총괄 · 대표 06:29 「카카오 채널로 문의하라면서 링크 단추가 없다 · 전수로 다 붙여」] 당첨 안내 글 아래 「카카오톡 채널 열기 ›」 단추 · 그 밖 v1.3 그대로
    (이전)    현재 버전 ▶ lf/event.js · v1.3 · 261210 · [소통 727 · 대표 「권고대로 오케이」 20:04] gift26 만들기 맨 위 한 줄 「🎁 디지털 마음카드 선물권으로 만들어요」만(line) · 결제 상자 자리 큰 줄(big) 뺌 · [무손] 그 밖 v1.2 전부
    (이전) lf/event.js · v1.2 · 261210 · 상품 공사 · [소통 719 · 대표 「ok」 12월 10일 18시 27분] 행사 gift26 「디지털 마음카드 선물권」 한 칸(선물권 주소 /card/gift/ 에서 표시 · 마감 12월 25일 밤 12시 · 서버 21) · 주소 ?ev=gift26 으로 와도 표시(카톡 › 바깥 브라우저로 넘어가도 이어지게) · 의견 단추 없는 행사(nofb)는 응모 칸을 그리지 않음 · 화면 말에 값 · 「무료」 · 「휴대폰 하나에 한 장」 없음 · [무손] xmas26 · 그 밖 v1.1 전부
@@ -121,11 +122,11 @@
       + (E.big ? '<div class="lfev-big">' + E.big + '</div>' : '')
       + '<div class="s">' + esc(E.note) + '</div>'
       + '<button type="button" class="go" id="lfevGo">' + (E.noIcon ? '' : E.icon + ' ') + esc(E.go) + '</button></div>';
-    try { var xx = document.getElementById('lfevX'); if (xx && window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (n > 0) { xx.textContent = Number(n).toLocaleString('ko-KR') + '원'; } }); } } catch (eX) { }   /* v1.4 지운 값은 결제 서버 값 그대로(지어내지 않음) */
+    /* v1.9 총괄-1219-40 대표 17:19 「무료 버전에 돈 얘기 금지」 — 지운 값(빨간 두 줄 29,900원)도 그리지 않음 */   /* v1.4 지운 값은 결제 서버 값 그대로(지어내지 않음) */
     document.getElementById('lfevGo').onclick = function () {
       var b = this; if (b.disabled) { return; } b.disabled = true; b.textContent = E.busy;
       var s = SENT[0];
-      post({ a: 'evtake', ev: N.ev, id: s.c, k: s.k, ch: N.ch, dv: dv() }, function (d) {
+      post({ a: 'evtake', ev: N.ev, id: s.c, k: s.k, ch: N.ch, dv: dv() + '-' + s.c }   /* v1.9 D-15 몇 번이든 무료 — 서버 「휴대폰 하나에 한 장」(code dv)에 걸리지 않게 카드마다 다른 표시 */, function (d) {
         if (d && d.ok) {
           var o = {}; try { o = JSON.parse(ls(PAID) || '{}'); } catch (e) { o = {}; }
           SENT.forEach(function (x) { o[x.c] = 'ev:' + N.ev; }); ls(PAID, JSON.stringify(o));
