@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v22 · 261219 · 총괄 · [대표 09:55 「컬러 다 바꾸세요」] 선물권 상자 색 = 선물권 금빛 · 구리색(테두리 2px 금빛 · 바탕 #fff8e6 · 한 분 / 여러분 · 링크 복사 = 구리색 #a7683d) · 선물권 상자를 쓰는 모든 화면에 · [무손] 그 밖 v21 전부
+ * ★ 현재 버전 ▶ lf/gift-share.js · v23 · 261219 · 총괄 · [대표 12:44 「내가 지은 문장이 아니다 · 삭제」] 한 분께 「링크 복사」에 무작위로 붙던 지은 말(NEW · MADE) 걷음 — 받는 분 · 보내는 분 · 링크만 · [무손] 그 밖 v22 전부
+ * (이전) lf/gift-share.js · v22 · 261219 · 총괄 · [대표 09:55 「컬러 다 바꾸세요」] 선물권 상자 색 = 선물권 금빛 · 구리색(테두리 2px 금빛 · 바탕 #fff8e6 · 한 분 / 여러분 · 링크 복사 = 구리색 #a7683d) · 선물권 상자를 쓰는 모든 화면에 · [무손] 그 밖 v21 전부
  * (이전) lf/gift-share.js · v21 · 261219 · 총괄 · [대표 09:40 「위는 선물권 보내기임을 분명히」] 머리 「이 선물권을 다른 분께 보내기 / 받으신 분도 크리스마스 카드를 무료로 만들 수 있어요」 · [무손] 그 밖 v20 전부
  * (이전) lf/gift-share.js · v20 · 261219 · 2상품 · [대표 12/19 09:02] 카톡 봉투 그림에 크기 800×600(카톡이 1:1로 양옆을 잘라 「여러분께」 · 「드림」이 잘리던 것) · 카톡 단추를 누르면 카톡이 열릴 때까지 도는 동그라미(기다림 표시 · 대표 09:17) · 봉투 카톡 글은 그대로(대표 09:10 「그 자리 아님」)
  * (이전) lf/gift-share.js · v19 · 261219 · 2상품 · [대표 12/19 08:25 「단톡방에 올릴 내 말 = 지어낸 말」 · 08:26 「예문을 넣어줘 · 크리스마스 카드 한 장 빼고 보내보세요」 · 08:28 「한 장을 빼란 말」] 단체 칸 이름 걷고 「예문 · 고쳐 쓰셔도 돼요」 · 칸 예문 「올해 고마웠던 분들께 크리스마스 카드 보내보세요」(대표 08:30 말 그대로)
@@ -120,7 +121,7 @@
       if (eb.checked) { ev(w, 'many-env-kakao'); env1(url(w, f, '여러분'), f, '여러분'); return; }
       if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.text(msg(f), O(), '선물권 보기'); };
     el.querySelector('.sc').onclick = function () { var f = F();
-      if (M === 'one') { var t = cut(to.value); ev(w, 'one-link'); LFSend.copy((t ? t.replace(/(께|에게)$/, '') + '께\n' : '') + line(u) + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
+      if (M === 'one') { var t = cut(to.value); ev(w, 'one-link'); LFSend.copy((t ? t.replace(/(께|에게)$/, '') + '께' : '') + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
       if (eb.checked) { ev(w, 'many-env-link'); LFSend.copy((String(ms.value || '').trim() ? msg(f) + '\n' : (f ? '— ' + f + ' 드림\n' : '')) + url(w, f, '여러분')); return; }
       if (need()) { return; } ev(w, 'many-link'); LFSend.copy(msg(f) + '\n' + O()); };
     return true;
