@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.5 · 261219 · 상품 공사 · 새해 그림 인사말(산타 문장 뺌 · 끝은 늘 「새해 복 많이 받으세요.」) · 사랑흐름 선물 담기 · 결제하러 가기 동안 뛰는 하트 · make-one ?v=24 · art.js ?v=8 · [무손] 그 밖 앞 판 -->
 <!-- ★ 현재 버전 ▶ card/make.html · v7.4 · 261219 · 총괄 · [대표 14:24 「역할 없는 단추는 빼고 · 기다릴 땐 사랑으로 기다리는 표시」] 「다 보냈어요/보내기 마치기」 단추 걷음 — 한 분께라도 보내면 끝인사 글이 저절로 · 카드 담는 동안 뛰는 하트 ♥ 「카드를 사랑으로 담고 있어요」 + 10초 · 25초 뒤 안내 · [무손] 그 밖 v7.3 전부 -->
 <!-- (이전) card/make.html · v7.3 · 261219 · 총괄 · [대표 14:20 「보내기 누르면 「다 보냈어요」가 떠서 헷갈림」] 맨 아래 단추 「다 보냈어요」 → 「보내기 마치기」 · 카톡 · 문자 · 메일 · 복사 중 하나라도 누른 뒤에만 보임 · [무손] 그 밖 v7.2 전부 -->
 <!-- (이전) card/make.html · v7.2 · 261208 · [소통 650 · 대표 12/8 14:59] make-wiz.js ?v=18(v4.0 일반 6단계 · 더 꾸미기) · 애널리틱스 lf_make 단계 이름을 새 6단계에 맞춤(0 열림 › 1 그림 › 2 봉투 › 3 받는 분 › 4 인사말 › 5 보내는 분 › 6 다 됐어요 › 7 저장 › 8 보냄 · 더 꾸미기 사업장 · 목소리 · 봉투) · [무손] 그 밖 v7.1 전부 -->
@@ -437,7 +438,7 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
 <div class="gleave" id="gLeave"><div class="bx"><h3>결제 창으로 잠시 이동해요</h3><p>카드 결제는 토스 결제 창에서 해요.<br>만들던 카드는 이 휴대폰에 그대로 담아 둘게요.<br>결제를 마치시면 이 자리로 돌아와요.</p><div class="row"><button type="button" class="no" id="gLeaveNo">취소</button><button type="button" class="yes" id="gLeaveGo">결제하러 가기</button></div></div></div>
 <script src="/lf-foot.js?v=18" defer></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
-<script src="art.js?v=7"></script>
+<script src="art.js?v=12"></script>
 <script src="/lf/fx.js?v=5"></script>
 <script src="pack.js?v=7"></script>
 <script src="icons.js?v=2"></script><script src="env-sign.js?v=2"></script>
@@ -508,7 +509,7 @@ function coverInner(h){var a=coverArt();if(!a)return '<img alt="" src="'+MX.phot
 window.LF_NYON=Date.now()>=Date.UTC(2026,11,19,15,0,0);
 function nyArt(){var a=ST.cover==null||ST.cover==='photo'?null:ART[ST.cover];return !!(a&&(a.ny||a.k==='sunrise'||a.k==='bok'))}
 var GRE0=null,NYG=false;
-function nyText(t){var r=t.split(/(?<=[.!])\s+/).map(function(x){if(!/성탄|크리스마스|연말/.test(x))return x;var i=x.indexOf(', ');return i>0&&!/성탄|크리스마스|연말/.test(x.slice(i+2))&&/새해/.test(x)?x.slice(i+2):''}).filter(Boolean);return r.concat('새해 복 많이 받으세요.').join(' ')}
+function nyText(t){var r=t.split(/(?<=[.!])\s+/).map(function(x){if(!/성탄|크리스마스|연말|산타/.test(x))return x;var i=x.indexOf(', ');return i>0&&!/성탄|크리스마스|연말|산타/.test(x.slice(i+2))&&/새해/.test(x)?x.slice(i+2):''}).filter(Boolean);return r.concat('새해 복 많이 받으세요.').join(' ')}   /* v7.5 261219 2상품 · 새해 그림 인사말: 산타 문장도 뺌 · 끝은 늘 「새해 복 많이 받으세요.」(대표 17:24 「받아는 없는 거야」) */
 function nyGre(){var on=nyArt();if(on===NYG)return;NYG=on;if(!GRE0)GRE0=GRE.map(function(g){return g[1]});var m=$('msg');GRE.forEach(function(g,i){var o=g[1],n=on?nyText(GRE0[i]):GRE0[i];if(o!==n&&m.value.indexOf(o)>=0)m.value=m.value.replace(o,n);g[1]=n;var b=$('gre').children[i];if(b)b.innerHTML='<small>'+g[0]+'</small>'+n})}
 function autoShape(){nyGre();var a=coverArt();if(a&&a.ny){ST.shape='basic';return}   /* v4.13 새해 그림은 크리스마스 줄무늬 테두리 없이 */
  ST.shape=((a&&(a.k.charAt(0)==='x'||isImg(a)))||(ST.m!=null&&MOOD[ST.m].k==='xmas'))?'stripe':'basic'}
@@ -910,7 +911,7 @@ function drawGift(){var w=$('gWrap'),grp=ST.rmode!=='list',n=named().length,on=!
  if($('gOff'))$('gOff').onclick=function(){ST.gift=false;ST.gno=ST.gk=ST.gway=ST.gname='';ST.gkeys=[];drawGift()};
  if(on&&!ST.gno&&!grp){if(!n){$('gPanel').innerHTML='<div class="gn">받는 분 이름을 먼저 적어 주세요.</div>';return}
   var fr=($('from').value||'').trim();$('gFrame').src='/pay.html?mode=gift&in=card&count='+n+'&giver='+encodeURIComponent(fr)+'&names='+encodeURIComponent(JSON.stringify(giftNames()))}}
-function giftTake(no,k,way){ST.gift=true;ST.gno=no;ST.gk=k;ST.gway=way||'';$('gWrap').innerHTML='<div class="attc on"><div class="h"><i>🎁</i><span>선물을 담는 중이에요…</span></div></div>';
+function giftTake(no,k,way){ST.gift=true;ST.gno=no;ST.gk=k;ST.gway=way||'';$('gWrap').innerHTML='<div class="attc on"><div class="hwait on" style="margin:6px 0"><span class="hb">♥</span><b>선물을 사랑으로 담고 있어요</b><small>잠시만 기다려 주세요</small></div></div>';
  jsonp(GPAY,{action:'giftBox',no:no,k:k},function(r){if(!r||r.status!=='ok'){ST.gno='';toast('선물을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요');drawGift();return}
   var rows=(r.rows||[]).slice().sort(function(a,b){return a.n-b.n});ST.gkeys=rows.map(function(x){return x.key||''});ST.gname=r.gus||r.itemName||'';if(r.state==='확정')ST.gway='';drawGift();cheer();toast('카드에 선물을 담았어요')})}
 window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data||{};
@@ -918,10 +919,10 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin)retu
  if(d.t==='lfGiftOk')giftTake(d.no,d.k,d.way);
  if(d.t==='lfGiftToss'){GTOSS=d;$('gLeave').classList.add('on')}});
 $('gLeaveNo').onclick=function(){$('gLeave').classList.remove('on');GTOSS=null};
-$('gLeaveGo').onclick=function(){var d=GTOSS;if(!d)return;var b=this;b.disabled=true;b.textContent='카드를 담는 중이에요…';
- draftSave(function(ok){if(!ok){b.disabled=false;b.textContent='결제하러 가기';toast('카드를 담아 두지 못했어요. 잠시 뒤 다시 눌러 주세요');return}
+$('gLeaveGo').onclick=function(){var d=GTOSS;if(!d)return;var b=this;b.disabled=true;b.textContent='카드를 담는 중이에요…';try{hWait(1,'카드를 사랑으로 담고 있어요')}catch(eH){}
+ draftSave(function(ok){if(!ok){try{hWait(0)}catch(eH){}b.disabled=false;b.textContent='결제하러 가기';toast('카드를 담아 두지 못했어요. 잠시 뒤 다시 눌러 주세요');return}
   b.textContent='결제 창을 여는 중이에요…';
-  loadToss(function(){try{TossPayments(TOSS_CK).payment({customerKey:d.ck}).requestPayment((function(o){if(d.m==='TRANSFER'){o.transfer={cashReceipt:{type:'소득공제'},useEscrow:false}}else{o.card={useEscrow:false,flowMode:'DEFAULT'}}return o})({method:d.m==='TRANSFER'?'TRANSFER':'CARD',amount:{currency:'KRW',value:d.amount},orderId:d.orderId,orderName:d.orderName,successUrl:d.success,failUrl:d.fail}))['catch'](function(){b.disabled=false;b.textContent='결제하러 가기';$('gLeave').classList.remove('on')})}
+  loadToss(function(){try{TossPayments(TOSS_CK).payment({customerKey:d.ck}).requestPayment((function(o){if(d.m==='TRANSFER'){o.transfer={cashReceipt:{type:'소득공제'},useEscrow:false}}else{o.card={useEscrow:false,flowMode:'DEFAULT'}}return o})({method:d.m==='TRANSFER'?'TRANSFER':'CARD',amount:{currency:'KRW',value:d.amount},orderId:d.orderId,orderName:d.orderName,successUrl:d.success,failUrl:d.fail}))['catch'](function(){try{hWait(0)}catch(eH){}b.disabled=false;b.textContent='결제하러 가기';$('gLeave').classList.remove('on')})}
    catch(e){b.disabled=false;b.textContent='결제하러 가기';toast('결제 창을 열지 못했어요')}})})};
 function loadToss(cb){if(window.TossPayments)return cb();var sc=document.createElement('script');sc.src='https://js.tosspayments.com/v2/standard';sc.onload=cb;sc.onerror=function(){toast('결제 창을 불러오지 못했어요');$('gLeaveGo').disabled=false;$('gLeaveGo').textContent='결제하러 가기'};document.head.appendChild(sc)}
 /* 만들던 카드 담아 두기 — 이 기기(IndexedDB) */
@@ -944,7 +945,7 @@ dots();
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=8"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=23':'make-wiz.js?v=35')+'"><\/script>')})();</script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=28':'make-wiz.js?v=38')+'"><\/script>')})();</script>
 <script src="make-edit.js?v=5"></script>
 <script src="/lf/route.js?v=1"></script><script src="/lf/event.js?v=10"></script>
 <script>

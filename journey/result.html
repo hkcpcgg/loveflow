@@ -1,3 +1,4 @@
+<!-- ★ 현재 버전 ▶ journey/result.html · v1-28 · 261219 · 상품 공사 · 여행 도장 — 보내기가 끝난 뒤에만 「도장이 찍혔어요」 · 못 보내면 상자 안에 한 줄 · 다시 누를 수 있음 · [무손] 그 밖 v1-27 -->
 <!-- ★ 현재 버전 ▶ journey/result.html · v1-27 · 261129 · [상품 공사 1번 · 대표 OK 261129] 소리 tone() 을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v1-26 전부. -->
 <!-- (이전) journey/result.html · v1-26 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 전달 · 여권 발급 · 저장 · 불러오는 중 안내 「~요」. 여행자 유형 · 결과 글은 그대로. [무손] 그 밖 v1-25 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ journey/result.html · v1-25 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
@@ -437,22 +438,14 @@ function confirmJourney(){
   try{ tone(587.33, 0.2, 0.08, 'triangle'); setTimeout(function(){ tone(440.00, 0.35, 0.07, 'triangle'); }, 230); }catch(e){}
 
   var pp = myPassport();
-  if (pp) {
-    try{
-      fetch(GAS_M1A, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify({ action: 'markViewed', passport: pp })
-      });
-    }catch(e){}
-  }
-
   var box = document.getElementById('stampBox');
-  if (box) {
-    box.classList.add('done');
-    box.innerHTML = '<div class="sb-done">🌸 여행 도장이 찍혔어요'
-                  + '<small>오늘의 기록이 잘 전달된 것으로 남겨두었어요</small></div>';
-  }
+  function stamped(){ if (box) { box.classList.add('done'); box.innerHTML = '<div class="sb-done">🌸 여행 도장이 찍혔어요' + '<small>오늘의 기록이 잘 전달된 것으로 남겨두었어요</small></div>'; } }
+  if (!pp) { stamped(); return; }
+  /* 261219 2상품 · 전달이 안 됐는데 「잘 전달된 것으로 남겨두었어요」라고 하던 것 — 보내기가 끝난 뒤에만 도장 */
+  try{
+    fetch(GAS_M1A, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'markViewed', passport: pp }) })
+      .then(stamped)['catch'](function(){ _stamped = false; var n = box && box.querySelector('.sbFail'); if (box && !n) { n = document.createElement('small'); n.className = 'sbFail'; n.style.cssText = 'display:block;color:#b3261e;margin-top:6px'; box.appendChild(n); } if (n) { n.textContent = '도장을 찍지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요'; } });
+  }catch(e){ stamped(); }
 }
 
 function render(D){
