@@ -1,3 +1,4 @@
+/* 현재 ▶ lf/fold.js · v0.4 · 261219 · 총괄-1219-49 · 펼치기 · 접기 글을 화면 말에 맞춤(한국어 · English · 中文) · [무손] v0.3 전부 */
 /* ★loveflow lf/fold.js · 261212 11:40 · 총괄이 uriyagi lf/fold.js v0.3(우리 이야기 · 펼치면 그 칸이 화면 안으로 · 하나씩 펼침)을 글자 그대로 옮김 · 지금까지 loveflow 는 v0.1 에 멈춰 두 사이트가 달랐음(대표 11:07 「어디는 옛판 · 어디는 새판」) · 원본 하나 규칙: 앞으로 이 파일이 원본 · uriyagi 는 https://www.loveflow.ai.kr/lf/fold.js 를 부름 */
 /* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.3 · 261212 (펼치면 그 칸이 화면 안으로 부드럽게 · 손님 길 표준 v1 단추 규칙 1 · 총괄 지침 3-1 ④) · v0.2 · 261210 (하나씩 펼침 · 펼치면 재생) · v0.1 · 261203
  * 받는 분 화면 「대표 창 하나 + 나머지는 누르면 펼침」 (대표님 12월 3일 13시 46분 · 소통 대장 510 · 512번)
@@ -33,23 +34,28 @@
     try { window.dispatchEvent(new Event('resize')); } catch (x) {}
   }
   /* v0.2 · 261210 · 대표 「하나씩 펼치고 닫고」: body 에 data-fold-one 이 있으면 하나를 펼칠 때 나머지는 닫힘 · data-fold-play 칸은 펼치는 순간 영상 재생 · 닫히면 영상 멈춤 */
+  /* ★v0.4 · 261219 · 총괄-1219-49 · 우리-1219-23 ③ — 「펼치기 · 접기」를 화면 말(html lang)에 맞춤 · English · 中文 을 고르면 접힌 칸 글도 바로 바뀜 */
+  var WD = { ko: ['펼치기 ▾', '접기 ▴'], en: ['Show ▾', 'Hide ▴'], zh: ['展开 ▾', '收起 ▴'] };
+  function W(on) { var l = (document.documentElement.lang || 'ko').slice(0, 2); return (WD[l] || WD.ko)[on ? 1 : 0]; }
+  function relabel() { [].forEach.call(document.querySelectorAll('.lff>button>i'), function (i) { var t = W(i.parentNode.parentNode.classList.contains('on')); if (i.textContent !== t) i.textContent = t; }); }
+  try { new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
   function stop(box) { [].forEach.call(box.querySelectorAll('video'), function (v) { try { v.pause(); } catch (x) {} }); }
-  function shut(o) { o.classList.remove('on'); var bb = o.firstChild; bb.setAttribute('aria-expanded', 'false'); bb.lastChild.textContent = '펼치기 ▾'; stop(o); }
+  function shut(o) { o.classList.remove('on'); var bb = o.firstChild; bb.setAttribute('aria-expanded', 'false'); bb.lastChild.textContent = W(false); stop(o); }
   function fold(el) {
     if (el.getAttribute('data-fold-done')) return;
     el.setAttribute('data-fold-done', '1');
     var t = el.getAttribute('data-fold') || '더 보기', sub = el.getAttribute('data-fold-sub') || '', open = el.hasAttribute('data-fold-open');
     var w = document.createElement('section'); w.className = 'lff' + (open ? ' on' : '');
-    w.innerHTML = '<button type="button" aria-expanded="' + (open ? 'true' : 'false') + '"><b>' + esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</b><i>' + (open ? '접기 ▴' : '펼치기 ▾') + '</i></button><div></div>';
+    w.innerHTML = '<button type="button" aria-expanded="' + (open ? 'true' : 'false') + '"><b>' + esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</b><i>' + W(open) + '</i></button><div></div>';
     el.parentNode.insertBefore(w, el); w.lastChild.appendChild(el);
     var b = w.firstChild;
     b.onclick = function () { var on = !w.classList.contains('on');
       if (on && document.body.hasAttribute('data-fold-one')) { [].forEach.call(document.querySelectorAll('.lff.on'), function (o) { if (o !== w) shut(o); }); }
-      w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = on ? '접기 ▴' : '펼치기 ▾';
+      w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = W(on);
       if (on) { wake(w); setTimeout(function () { var r = w.getBoundingClientRect(), H = window.innerHeight || 700; if (r.top < 60 || r.bottom > H) { try { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { w.scrollIntoView(); } } }, 60); if (el.hasAttribute('data-fold-play')) { var p = w.querySelector('.play'); if (p) { try { p.click(); } catch (x) {} } } } else { stop(w); } };
     if (open) wake(w);
   }
   function run() { css(); [].forEach.call(document.querySelectorAll('[data-fold]'), fold); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  window.LFFold = { run: run, ver: '0.3' };
+  window.LFFold = { run: run, ver: '0.4' };
 })();
