@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/howto.js · v1 · 261202 · [대표 12월 2일 17시 11분 「카드 영상 잘 만들어 놓은 거 … 카드 쪽에도 붙일 자리 만들고 … 만드는 법 미리 보게」]
+/* ★ 현재 버전 ▶ card/howto.js · v2 · 261219 · 총괄 · [대표 15:03 · 15:14 · 15:18] 새 영상(지금 화면 7단계 · 42초 · 손가락 누름 · 작은 소리 — 처음엔 소리 꺼짐) · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · 옛 영상은 card/video/store/old19_* · [무손] 그 밖 v1 전부
+   (이전) card/howto.js · v1 · 261202 · [대표 12월 2일 17시 11분 「카드 영상 잘 만들어 놓은 거 … 카드 쪽에도 붙일 자리 만들고 … 만드는 법 미리 보게」]
    카드 만드는 법 1분 영상(소리 없음 · 큰 자막) 을 띄우는 작은 창.
    쓰는 법: <script src="/card/howto.js?v=1"></script> 뒤 LFHowto.open()
      · 영상: /card/video/howto.mp4 (720×1280 · 62초 · 소리 없음) · 첫 그림 /card/video/howto.jpg
@@ -8,7 +9,7 @@
    © 2026 사랑흐름 · LFRI™ */
 (function () {
   var SHORTS = '';
-  var V = '/card/video/howto.mp4?v=1', P = '/card/video/howto.jpg?v=1';
+  var V = '/card/video/howto.mp4?v=2', P = '/card/video/howto.jpg?v=2';   /* v2 · 261219 새 7단계 영상(대표 15:14 · 15:18) · 옛 19단계는 card/video/store/ */
   function tag(n, from) { try { if (window.gtag) gtag('event', n, { from: from || '' }); } catch (e) {} }
   function css() {
     if (document.getElementById('lfhtCss')) return;
@@ -23,7 +24,7 @@
   }
   function open(from, goHref) {
     css(); tag('howto_open', from);
-    var w = document.createElement('div'); w.className = 'lfht'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '카드 만드는 법 영상');
+    var w = document.createElement('div'); w.className = 'lfht'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '마음 나눔 카드 만들기 영상');
     w.innerHTML = '<p class="t">▶ 마음 나눔 카드 만들기</p>'
       + '<video src="' + V + '" poster="' + P + '" controls playsinline muted autoplay preload="metadata"></video>'
       + '<div class="b">' + (goHref ? '<a class="go" href="' + goHref + '">카드 만들기</a>' : '')
