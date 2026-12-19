@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261219 · [총괄 · 대표 09:13 · 10:31 · D-08 · D-10] ③ 판매 · 발급 칩 「🎁 일곱 상품 발급」(시험판 give.html) → 「📋 발급 원장」(hq/issue.html · 서버 본부 v46 issue*) · [무손] 그 밖 전부 -->
 <!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261214 · [총괄 · 운영-1213-07 크로스 점검 ①] 본부 주소로 그냥 들어오면 늘 ?hq=1 본부 입구로(손님 모드 · 다복 이야기방이 뜨던 것 막음) · [무손] 그 밖 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261206 · [총괄 · 대표 12월 6일 15시 49분 「무슨 말인지 모르겠어」] ④ 서비스 › 화면 목록 말 고침: 「게시물에 아직 안 넣은 화면」 › 「아직 묶음을 안 정한 새 화면」 · 「화면을 올리면 저절로 바뀝니다」 › 「누가 화면을 새로 올리면 이 목록이 저절로 다시 만들어져요」 · REC_VER 181 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261205 · [총괄 · 대표 12월 5일 「공통 마케팅 틀 · 계획대로」] ③ 판매 · 발급 칩 줄에 「📣 홍보 꾸러미」(/hq/promo.html 을 본부 틀 안에서 엶 · 양식 lf/promo.js) · REC_VER 179 › 180. [무손] 그 밖 전부. -->
@@ -6776,13 +6777,13 @@ function slsPaint(){
   var h=dkHead('판매 · 발급',mm+'월 · 카드 결제 · 주문 · 환불됨 표시 · 입금 · 발급 — 연락처는 싣지 않습니다 · 입금자명 · 성명은 「입금 · 발급」에서 입금 확인용으로만');
   var CN=[['card',N.card,'카드 결제 · '+mm+'월',slsWon(N.cardSum),0],['card',N.cancel,'결제취소 · '+mm+'월','토스에서 취소 → 30분 안에 막힘',0],['card',N.miss,'여권 안 받음','결제했는데 발급 전에 나감',1],['wait',N.wait,'발급 기다림','오픈마켓 · 계좌이체 확인',1]];
   h+='<div class="dk-cards">'+CN.map(function(c){ return '<button type="button" class="dk-n'+(c[4]&&c[1]?' hot':(c[1]?'':' zero'))+'" data-sn="'+c[0]+'"><b>'+(c[1]||0)+'</b><span>'+esc(c[2])+'</span><span style="font-size:12px">'+esc(c[3])+'</span></button>'; }).join('')+'</div>';
-  h+='<div class="chipline" style="margin-bottom:8px">'+[['card','카드 결제'],['order','주문 · 환불됨 표시'],['pay','입금 · 발급'],['bulk','대량 발급'],['issued','발급 목록'],['gift','🎁 선물 발급'],['give','🎁 일곱 상품 발급'],['map','🗺 안내도 · 누가 어디'],['promo','📣 홍보 꾸러미'],['sum','갈래별 합계']].map(function(c){ return '<button type="button" class="chip s'+(c[0]===tab?' on':'')+'" data-st="'+c[0]+'">'+esc(c[1])+'</button>'; }).join('')+'</div>';
+  h+='<div class="chipline" style="margin-bottom:8px">'+[['card','카드 결제'],['order','주문 · 환불됨 표시'],['pay','입금 · 발급'],['bulk','대량 발급'],['issued','발급 목록'],['gift','🎁 선물 발급'],['give','📋 발급 원장'],['map','🗺 안내도 · 누가 어디'],['promo','📣 홍보 꾸러미'],['sum','갈래별 합계']].map(function(c){ return '<button type="button" class="chip s'+(c[0]===tab?' on':'')+'" data-st="'+c[0]+'">'+esc(c[1])+'</button>'; }).join('')+'</div>';
   if(tab==='promo'){   /* ★261205 총괄 · 홍보 꾸러미 v0.1(계획 261205_1430 5장) · 양식 lf/promo.js */
     h+='<iframe class="dk-fr" src="/hq/promo.html?in=hq&v=1" title="홍보 꾸러미"></iframe>';
   } else if(tab==='map'){   /* ★261203 15시 · 대표 「몇 호실에 누가 있는지 경로를 정확히」 · 상품 원장 lf/products.js 를 그대로 보임 */
     h+='<iframe class="dk-fr" src="/hq/map.html?in=hq&v=1" title="안내도"></iframe>';
   } else if(tab==='give'){   /* ★261203 일곱 상품 결제 없이 발급 · 시험판 */
-    h+='<iframe class="dk-fr" src="/hq/give.html?in=hq&v=1" title="일곱 상품 발급"></iframe>';
+    h+='<iframe class="dk-fr" src="/hq/issue.html?in=hq&v=1" title="발급 원장"></iframe>';   /* ★261219 총괄 · D-08 · D-10 본부 발급 원장(시험판 give.html 갈음 · 파일은 남김) */
   } else if(SLS_FR[tab]){   /* ★v95 칸 3-나 — 예전 관리 화면(admin)을 본부 틀 안에 · 같은 본부 로그인 */
     h+='<iframe class="dk-fr" src="/admin.html?in=hq&tab='+tab+'&v=22" title="'+esc(SLS_FR[tab])+'"></iframe>';
   } else if(tab==='card'){

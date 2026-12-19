@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ hq/issue.html · v1.0 · 261219 · 총괄 · 본부 「발급 원장」 — 결정 원장 D-08(회사 발급은 본부에서) · D-10(판매 · 선물 · 체험 1~12개월 · 검수 › 출고 승인 › 출고 잠금 › 보냄 · 되돌림 · 거둠) · D-11(일곱 상품 색) · 서버 우리 이야기 v본부 46(act issueList · issueAdd · issueCheck · issueShip · issueSent · issueBack)
+     본부 틀(hq/index.html ③ 판매 · 발급 › 「📋 발급 원장」) 안에서 엶 · 본부 로그인(lf_rec_ht) 그대로 · 지금은 ① 명함부터(나머지 여섯은 각 방 답 뒤 · 칩은 「준비 중」) · noindex
+     © 2026 사랑흐름 · LFRI™ -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>발급 원장 · 사랑흐름 본부</title>
+<style>
+:root{--bg:#FFFCF7;--ink:#2E3A46;--sub:#4A525C;--line:#E6DDCF;--navy:#1E4A76;--ok:#14593A;--okb:#E3EFE7;--wa:#5C4300;--wab:#FFF1BF;--er:#8E1B14;--erb:#F8E4E1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",-apple-system,sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:12px 14px 60px}
+h1{font-size:20px;margin:0 0 2px}.lead{font-size:13.5px;color:var(--sub);margin:0 0 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--c,#ccc);background:#fff;color:var(--c,#555);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;font-weight:800}
+.chips button.on{background:var(--c,var(--navy));color:#fff}.chips button:disabled{opacity:.45}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.num div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 2px;text-align:center}.num b{display:block;font-size:21px}.num span{font-size:12px;color:var(--sub)}
+.new{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:800;margin:0 0 12px;cursor:pointer}
+.filt{display:flex;gap:4px;margin:0 0 8px;overflow-x:auto}.filt button{flex:none;border:0;background:transparent;font:inherit;font-size:14px;color:var(--sub);padding:5px 9px;border-radius:8px;cursor:pointer}.filt button.on{background:#ECE4D6;color:var(--ink);font-weight:800}
+.row{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,#999);border-radius:12px;padding:11px 12px;margin:0 0 8px}
+.r1{display:flex;align-items:center;gap:8px}.dot{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.nm{font-weight:800;font-size:16px;flex:1}.st{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.st.s1{background:var(--wab);color:var(--wa)}.st.s2{background:#E3EEFB;color:var(--navy)}.st.s3{background:var(--okb);color:var(--ok)}.st.s4{background:#eee;color:#777}
+.r2{font-size:13px;color:var(--sub);margin:4px 0 0}.r3{font-size:12.5px;margin:4px 0 0;padding:6px 8px;border-radius:8px;background:var(--erb);color:var(--er)}
+.bt{display:flex;gap:6px;margin:8px 0 0;flex-wrap:wrap}.bt button,.bt a{flex:1 1 auto;min-height:40px;border-radius:10px;font:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--navy);background:#fff;color:var(--navy);text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 10px;cursor:pointer}
+.bt .pri{background:var(--navy);color:#fff}.bt .mo{flex:0 0 44px}
+.empty{text-align:center;color:var(--sub);padding:24px 0}
+.sh{position:fixed;inset:0;background:rgba(20,24,30,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}.sh.on{display:flex}
+.sh .in{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 16px 22px;max-height:92vh;overflow:auto}
+.sh h2{font-size:17px;margin:0 0 6px}.sh label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 4px}
+.sh input,.sh select,.sh textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;background:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.seg button.on{border-color:var(--navy);color:var(--navy);background:#EEF4FB}
+.hint{font-size:12.5px;color:var(--sub);margin:4px 0 0}.msg{font-size:13.5px;color:var(--er);margin:8px 0 0;min-height:1em}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(30,42,58,.94);color:#fff;padding:10px 16px;border-radius:18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}#toast.on{opacity:1}
+</style></head><body>
+<main>
+<h1>발급 원장</h1><p class="lead">회사가 내주는 것 · 판매 · 선물 · 체험 — 검수 › 출고 승인 › 출고 뒤에는 고치지 않음</p>
+<div class="chips" id="chips"></div>
+<div class="num" id="num"></div>
+<button class="new" id="newB" type="button">＋ 새로 발급</button>
+<div class="filt" id="filt"></div>
+<div id="list"><p class="empty">불러오는 중입니다</p></div>
+</main>
+<div class="sh" id="sh"><div class="in">
+<h2>새로 발급</h2><p class="hint">지금은 ① 명함부터 · 명함은 만들기 화면에서 지어 둔 번호를 잇습니다</p>
+<label>상품</label><div class="seg" id="fProd"></div>
+<label for="fNo">명함 번호</label><input id="fNo" placeholder="C-0000" maxlength="6" autocomplete="off">
+<label for="fTo">받는 분 성함</label><input id="fTo" maxlength="20" autocomplete="off">
+<label>갈래</label><div class="seg" id="fKind"><button type="button" data-k="판매">판매</button><button type="button" data-k="선물">선물</button><button type="button" data-k="체험">체험</button></div>
+<div id="fMw" hidden><label for="fM">체험 기간</label><select id="fM"></select></div>
+<p class="msg" id="fMsg"></p>
+<div class="bt"><button type="button" id="fGo" class="pri">발급(만듦)</button><button type="button" id="fX">닫기</button></div>
+</div></div>
+<div id="toast"></div>
+<script src="/lf/config.js?v=5"></script>
+<script>
+(function(){
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'';
+var PROD=[['card','①','명함','#2C6E91',1],['home','②','모바일 홈','#2F7D4F',0],['page','③','홍보 페이지','#D46A1C',0],['mcard','④','마음 카드','#B3261E',0],['room','⑤','우리 이야기 방','#B8860B',0],['nori','⑥','놀이','#B5307A',0],['work','⑦','업무 플랫폼','#4A5563',0]];   /* D-11 */
+var STF=[['wait','할 일',['만듦','검수 통과']],['out','출고',['출고']],['sent','보냄',['보냄']],['got','받으심',['받으심']],['drop','거둠',['거둠']],['all','모두',null]];
+var S={rows:[],prod:'',flt:'wait',canShip:0,kind:'선물',fprod:'card'};
+function $(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('on'); },2200); }
+function ht(){ var k='lf_rec_ht',v=null; try{ v=sessionStorage.getItem(k)||localStorage.getItem(k); }catch(e){} try{ var o=JSON.parse(v||'null'); return o&&o.v&&o.e>Date.now()?o.v:''; }catch(e2){ return ''; } }
+function api(p,cb){ var h=ht(); if(!h){ $('list').innerHTML='<p class="empty">본부로 다시 들어와 주십시오</p>'; return; } p.action='recHq'; p.ht=h;
+  fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.reason==='NO_HQ'){ $('list').innerHTML='<p class="empty">본부로 다시 들어와 주십시오</p>'; return; } cb(d||{status:'err',msg:'연결되지 않습니다'}); }).catch(function(){ cb({status:'err',msg:'지금은 연결되지 않습니다. 잠시 후 다시 눌러 주십시오.'}); }); }
+function pOf(name){ for(var i=0;i<PROD.length;i++){ if(name.indexOf(PROD[i][2])>-1){ return PROD[i]; } } return PROD[0]; }
+function stCls(s){ return s==='만듦'||s==='검수 통과'?'s1':s==='출고'||s==='보냄'?'s2':s==='받으심'?'s3':'s4'; }
+function load(){ api({act:'issueList'},function(d){ if(d.status!=='ok'){ $('list').innerHTML='<p class="empty">'+esc(d.msg||'불러오지 못했습니다')+'</p>'; return; } S.rows=d.rows||[]; S.canShip=d.canShip; draw(); }); }
+function draw(){
+  $('chips').innerHTML='<button type="button" data-p="" class="'+(S.prod===''?'on':'')+'" style="--c:#1E4A76">전체</button>'+PROD.map(function(p){ return '<button type="button" data-p="'+p[2]+'" style="--c:'+p[3]+'" class="'+(S.prod===p[2]?'on':'')+'"'+(p[4]?'':' disabled title="준비 중"')+'>'+p[1]+' '+p[2]+(p[4]?'':' · 준비 중')+'</button>'; }).join('');
+  var rs=S.rows.filter(function(o){ return !S.prod||o['상품'].indexOf(S.prod)>-1; });
+  var c=function(a){ return rs.filter(function(o){ return a.indexOf(o['상태'])>-1; }).length; };
+  $('num').innerHTML='<div><b>'+c(['만듦','검수 통과'])+'</b><span>할 일</span></div><div><b>'+c(['출고'])+'</b><span>출고</span></div><div><b>'+c(['보냄'])+'</b><span>보냄</span></div><div><b>'+c(['받으심'])+'</b><span>받으심</span></div>';
+  $('filt').innerHTML=STF.map(function(f){ return '<button type="button" data-f="'+f[0]+'" class="'+(S.flt===f[0]?'on':'')+'">'+f[1]+'</button>'; }).join('');
+  var fl=STF.filter(function(f){ return f[0]===S.flt; })[0][2]; var show=rs.filter(function(o){ return !fl||fl.indexOf(o['상태'])>-1; });
+  $('list').innerHTML=show.length?show.map(row).join(''):'<p class="empty">여기에는 아직 없습니다</p>';
+}
+function row(o){ var p=pOf(o['상품']), st=o['상태'], id=esc(o['발급 번호']), b='';
+  var kind=o['갈래']+(o['갈래']==='체험'&&o['체험 개월']?' '+o['체험 개월']+'개월':'');
+  var when=st==='받으심'?o['받은 때']+' 받으심':st==='보냄'?o['보낸 때']+' 보냄':st==='출고'?o['출고 때']+' 출고':o['만든 때']+' 만듦';
+  var pv=o['상품'].indexOf('명함')>-1&&o['대상 번호']?'https://uriyagi.kr/card/'+encodeURIComponent(o['대상 번호'])+'/':'';
+  if(st==='만듦'){ b='<button type="button" class="pri" data-a="issueCheck" data-id="'+id+'">검수</button>'; }
+  else if(st==='검수 통과'){ b=S.canShip?'<button type="button" class="pri" data-a="issueShip" data-id="'+id+'">출고 승인</button>':'<button type="button" disabled>출고 승인 기다림</button>'; }
+  else if(st==='출고'||st==='보냄'){ b='<button type="button" class="pri" data-a="copy" data-l="'+esc(o.link||'')+'" data-id="'+id+'">받는 링크 복사</button>'+(st==='출고'?'<button type="button" data-a="issueSent" data-id="'+id+'">보냈어요</button>':''); }
+  if(pv){ b+='<a href="'+pv+'" target="_blank" rel="noopener">미리 보기</a>'; }
+  if(S.canShip&&st!=='받으심'&&st!=='거둠'){ b+='<button type="button" class="mo" data-a="more" data-id="'+id+'" aria-label="되돌림 · 거두기">⋯</button>'; }
+  var chk=/^걸림/.test(o['검수']||'')?'<div class="r3">'+esc(o['검수'])+'</div>':'';
+  return '<div class="row" style="--c:'+p[3]+'"><div class="r1"><span class="dot">'+p[1]+'</span><span class="nm">'+esc(o['받는 분'])+' 님</span><span class="st '+stCls(st)+'">'+esc(st)+'</span></div><div class="r2">'+esc(p[2]+' · '+kind+' · '+when+' · '+(o['만든 본부']||''))+'</div>'+(o['출고 승인']?'<div class="r2">출고 승인 · '+esc(o['출고 승인'])+'</div>':'')+chk+'<div class="bt">'+b+'</div></div>'; }
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button'); if(!t){ return; }
+  if(t.dataset.p!==undefined&&t.parentNode.id==='chips'){ S.prod=t.dataset.p; draw(); return; }
+  if(t.dataset.f){ S.flt=t.dataset.f; draw(); return; }
+  var a=t.dataset.a, id=t.dataset.id; if(!a){ return; }
+  if(a==='copy'){ var l=t.dataset.l; if(!l){ toast('링크가 없습니다 · 새로 고쳐 주세요'); return; } (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){ toast('받는 링크를 복사했어요'); },function(){ window.prompt('받는 링크',l); }); return; }
+  if(a==='more'){ var why=window.prompt('되돌림 · 거두기 까닭을 적어 주세요\n(옛 링크는 막히고 새 링크가 생깁니다)'); if(!why){ return; } var drop=window.confirm('아예 거둘까요?\n[확인] 거둠 · [취소] 만듦으로 되돌림'); go('issueBack',{id:id,why:why,drop:drop?1:0},t); return; }
+  if(a==='issueShip'){ var vo=window.prompt('출고 승인합니다.\n대표님 구두 승인이면 적어 주세요(예: 대표 구두 OK 11:05) · 없으면 비워 두고 확인',''); if(vo===null){ return; } go(a,{id:id,voice:vo},t); return; }
+  go(a,{id:id},t);
+});
+function go(a,p,btn){ p.act=a; if(btn){ btn.disabled=true; } api(p,function(d){ if(btn){ btn.disabled=false; } if(d.status!=='ok'){ toast(d.msg||'되지 않았습니다'); return; }
+  if(a==='issueCheck'){ toast(d.pass?(d.auto?'검수 통과 · 결제 확인되어 바로 출고':'검수 통과'):'검수 걸림: '+(d.bad||[]).join(' · ')); }
+  else if(a==='issueShip'){ toast('출고했어요 · 받는 링크가 생겼어요'); S.flt='out'; }
+  else if(a==='issueSent'){ toast('보냄으로 적었어요'); } else if(a==='issueBack'){ toast('적었어요'); }
+  load(); }); }
+/* 새로 발급 */
+var fM=$('fM'); for(var m=1;m<=12;m++){ var op=document.createElement('option'); op.value=m; op.textContent=m+'개월'; fM.appendChild(op); }
+$('fProd').innerHTML=PROD.slice(0,3).map(function(p){ return '<button type="button" data-fp="'+p[0]+'"'+(p[4]?' class="on"':' disabled')+' style="color:'+p[3]+'">'+p[1]+' '+p[2]+'</button>'; }).join('');
+function kindDraw(){ [].forEach.call($('fKind').children,function(b){ b.classList.toggle('on',b.dataset.k===S.kind); }); $('fMw').hidden=S.kind!=='체험'; }
+$('fKind').onclick=function(e){ var b=e.target.closest('button'); if(b){ S.kind=b.dataset.k; kindDraw(); } };
+$('newB').onclick=function(){ $('fMsg').textContent=''; $('fNo').value=''; $('fTo').value=''; S.kind='선물'; kindDraw(); $('sh').classList.add('on'); };
+$('fX').onclick=function(){ $('sh').classList.remove('on'); };
+$('fGo').onclick=function(){ var no=$('fNo').value.trim().toUpperCase(), to=$('fTo').value.trim(); if(!/^C-\d{4}$/.test(no)){ $('fMsg').textContent='명함 번호를 C-0000 꼴로 적어 주세요'; return; } if(!to){ $('fMsg').textContent='받는 분 성함을 적어 주세요'; return; }
+  var b=this; b.disabled=true; api({act:'issueAdd',prod:'card',no:no,to:to,kind:S.kind,months:S.kind==='체험'?fM.value:''},function(d){ b.disabled=false; if(d.status!=='ok'){ $('fMsg').textContent=d.msg||'되지 않았습니다'; return; } $('sh').classList.remove('on'); toast('만들었어요 · 다음은 검수'); S.flt='wait'; load(); }); };
+load();
+})();
+</script>
+</body></html>
