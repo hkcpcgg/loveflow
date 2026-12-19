@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v2.6 · 261219 · 상품 공사 + 총괄 합침 · [대표 13:50 · 총괄-1219-22 ㄱ ㄴ · 총괄-1219-25] 선물권으로 들어왔는데 만들던 카드가 있으면 먼저 물음(「내가 만든 카드로 보내기 · 새로 만들어 보내기」 · 그림 작게) · 6. 봉투 보기에도 「✎ 카드 수정하기」(1번부터 다시 열림 · 같은 카드에 저장) · 7번 담는 동안 뛰는 하트(make.html hWait)를 7번 안에 · [무손] 그 밖 v2.4 전부
+/* ★ 현재 버전 ▶ card/make-one.js · v2.7 · 261219 · 총괄 · [대표 15:36 한 바퀴 점검] 다 보낸 뒤 선물권으로 다시 들어오면 물음이 안 뜨고 1번부터 — 이 휴대폰에서 만든 카드가 있으면 「내가 만든 카드로 보내기(→ 내 카드) · 새로 만들어 보내기」 · [무손] 그 밖 v2.6 전부
+   (이전) card/make-one.js · v2.6 · 261219 · 상품 공사 + 총괄 합침 · [대표 13:50 · 총괄-1219-22 ㄱ ㄴ · 총괄-1219-25] 선물권으로 들어왔는데 만들던 카드가 있으면 먼저 물음(「내가 만든 카드로 보내기 · 새로 만들어 보내기」 · 그림 작게) · 6. 봉투 보기에도 「✎ 카드 수정하기」(1번부터 다시 열림 · 같은 카드에 저장) · 7번 담는 동안 뛰는 하트(make.html hWait)를 7번 안에 · [무손] 그 밖 v2.4 전부
    (합침) card/make-one.js · 총괄 e3c2659 · · [대표 14:20 · 14:24] 7번 「카드를 담는 중이에요…」 글만(밑에 「카드가 준비됐어요 🎉」가 같이 떠 헷갈림) → 뛰는 하트 ♥ 「카드를 사랑으로 담고 있어요」 + 「잠시만 기다려 주세요」 · 10초 · 25초 뒤 안내 · 「다 보냈어요」 단추는 make.html v7.4 에서 걷음 · [무손] 그 밖 v2.4 전부
    (이전) card/make-one.js · v2.4 · 261218 · [대표 17:18 최종 검토] 7번 작은 봉투에서 「고객님께」가 「고객님 / 께」로 갈리던 것 — 작게 줄일 때 폭을 줄이지 않고 봉투 전체를 그대로 줄임(zoom .6) — 받는 분 글 · 보내는 분 이름이 봉투 밖으로 나가지 않음
    (이전) card/make-one.js · v2.3 · 261218 · [대표 15:30] 6. 봉투 보기에서 봉투 소리가 다시 남(들어올 때 · 누를 때 · 봉투 바꾸기) — 봉투는 그대로 안 열림
@@ -342,7 +343,7 @@
     idb(function (db) {
       if (!db) { start(); return; }
       try { var q = db.transaction('d').objectStore('d').get('one'); q.onerror = start; q.onsuccess = function () {
-        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); return; }
+        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); if (!busy && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }
         try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : (o.step === 'send' ? 'env' : o.step || 'art'));
         if (!busy && Q.get('ev') === 'gift26') { ask(); }
@@ -351,13 +352,15 @@
     });
   }
   /* v2.5 대표 13:50 · 총괄-1219-22 ㄱ 선물권으로 들어왔는데 만들던 카드가 있으면 바로 넘기지 않고 먼저 물음(그림 작게 · 단추 둘) */
-  function ask() {
+  function mine0() { try { return Object.keys(JSON.parse(localStorage.getItem('lfCardKeys') || '{}') || {}).length > 0; } catch (e) { return false; } }   /* v2.7 총괄 · 다 보낸 카드는 만들던 기록이 지워져 물음 없이 1번부터 시작하던 것(대표 13:50 「지어 놓은 카드가 있으면 먼저 물어야」) — 이 휴대폰에서 만든 카드가 있으면 물음 · 「내가 만든 카드로 보내기」 = 내 카드(card/mine.html) */
+  function ask(fin) {
     var a = ST.cover === 'photo' ? (MX.photo || '') : (ART[ST.cover] ? (ART[ST.cover].th || ART[ST.cover].img) : ''), to = ''; try { to = an.value.trim() ? RCP().to : ''; } catch (e) { }
     var st = el('style', null, '.oAsk{position:fixed;inset:0;z-index:80;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:20px}.oAsk .oAb{background:#fff;border-radius:16px;padding:22px 18px 18px;width:100%;max-width:320px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.oAsk img{width:104px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.2)}.oAsk b{display:block;margin:8px 0 12px;font-size:15px;color:#1B2C47}.oAsk button{display:block;width:100%;padding:13px 10px;border-radius:12px;font-size:15.5px;font-weight:700;margin-top:8px;cursor:pointer}.oAsk .y{background:#1B2C47;color:#fff;border:0}.oAsk .n{background:#fff;color:#1B2C47;border:1.5px solid #1B2C47}');
     var w = el('div', 'oAsk', '<div class="oAb" role="dialog" aria-modal="true">' + (a ? '<img alt="내가 만든 카드 그림" src="' + esc(a) + '">' : '') + (to ? '<b>' + esc(to) + '</b>' : '<b></b>') + '<button type="button" class="y">내가 만든 카드로 보내기</button><button type="button" class="n">새로 만들어 보내기</button></div>');
     D.head.appendChild(st); D.body.appendChild(w);
-    w.querySelector('.y').onclick = function () { w.remove(); place(step); };
-    w.querySelector('.n').onclick = function () { wipe(); w.remove(); setTimeout(function () { location.replace(location.href); }, 200); };
+    if (fin) { w.querySelector('b').textContent = '이 휴대폰에서 만든 카드가 있어요'; var im0 = w.querySelector('img'); if (im0) { im0.remove(); } }
+    w.querySelector('.y').onclick = function () { w.remove(); if (fin) { location.href = '/card/mine.html'; return; } place(step); };
+    w.querySelector('.n').onclick = function () { w.remove(); if (fin) { return; } wipe(); setTimeout(function () { location.replace(location.href); }, 200); };
   }
   function size() { var r = D.documentElement.style; r.setProperty('--ot', bar() + 'px'); var b = D.querySelector('.lfx-tab'); r.setProperty('--ob', (b && innerWidth > 760 ? Math.round(b.getBoundingClientRect().height) : 0) + 'px'); }
   addEventListener('resize', size); addEventListener('load', function () { size(); rows(); }); size(); boot();
