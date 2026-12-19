@@ -58,7 +58,7 @@ function startTurn(){
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
   say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'꾹 누르는 동안 빙글빙글 · 떼면 바르게 서요<br>언제 누를지는 내가 골라요':OPN+' 차례예요');
   setGo();
-  setTimeout(()=>{G.R.ph='ride';hideSay()},1300);
+  setTimeout(()=>{G.R.ph='ride';hideSay();setGo()},1300);
 }
 const msgB=document.getElementById('msgB'),pop=document.getElementById('pop'),hud=document.getElementById('hud'),go=document.getElementById('go');
 function say(a,b){msgB.innerHTML=a+(b?'<small>'+b+'</small>':'');msgB.style.opacity=1}
