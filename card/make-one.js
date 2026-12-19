@@ -1,3 +1,4 @@
+/* ★ 현재 버전 ▶ card/make-one.js · v3.5 · 261219 · 총괄-1219-50 · 보내기 칸이 열릴 때 카톡 봉투 그림 미리 올림(CardEnv.kakaoPrep) · [무손] v3.4 전부 */
 /* ★ 현재 버전 ▶ card/make-one.js · v3.4 · 261219 · 총괄-1219-47 · [마케-1219-26 · 대표 18:56 흔들림] 손가락 안내는 단계마다 세 번만 · 누르거나 적으면 없앰 · 다음 칸으로 안 뛰어감 · 손가락은 칸 오른쪽 끝 작게 · 단계 넘길 때 스크롤 하나(휴대폰 = 화면만 · 미리 보기는 한 번에 · 이미 제자리면 안 움직임) · 칸 누를 때 보이는 칸은 안 옮김 · [무손] 그 밖 v3.3 전부
    (이전) card/make-one.js · v3.3 · 261219 · 총괄-1219-46 · 합침 = 총괄 v3.2(가족 · 지인) + 2상품 v3.1(새해 ?art= 인사말 · 선물권 물음 두 번 걷음) · [무손] 둘 다 전부
    (이전) card/make-one.js · v3.2 · 261219 · 총괄-1219-45 · [대표 18:30 「지인이나 가족에게는 간단하게 하나씩만 · 직접 지을 수 있게」] 2번 받는 분에 「가족 · 지인께」 · 3번 인사말 한 줄 · 5번 「가족 · 지인께는 건너뛰기」 한 줄 · [무손] 그 밖 v3.1 전부
@@ -257,6 +258,7 @@
     var U = SENT[0].url, kb = d.querySelector('[data-w=kko]'), w = el('div', 'oSh'), T = LFSend.hello(($('from').value || ''), cardOut(recipients()[0] || {}).greeting);
     d.querySelector('.ways').style.display = 'none'; d.querySelector('.mine').style.display = 'none';
     LFSend.two(w, { many: function () { cnt('many'); var u0 = LF + '/c/?' + SENT[0].c;   /* v2.9 짧은 주소(마케-1219-17) */ if (/KAKAOTALK/i.test(navigator.userAgent) && LFSend.feed) { LFSend.feed({ title: '💌 마음 카드가 도착했어요', desc: T, img: LF + '/card/open/og.jpg?v=1', url: u0, b: '카드 보기' }); return; } LFSend.many(T, u0, '카드 보기'); }   /* v2.8 대표 15:43 · 15:49 — 단체로 보낼 때 그림이 따라감(카톡 안 = 그림 카드 · 그 밖 = 링크 미리 보기 그림 card/open/og.jpg) */, one: function () { cnt('one'); if (window.CardEnv && ST.pack && !DEMO) { CardEnv.kakao(envC(), U, function () { LFSend.copy(T + '\n' + U); }, LF + '/card/og.jpg?v=1'); } else { kb.click(); } } });
+    try { if (window.CardEnv && CardEnv.kakaoPrep && ST.pack && !DEMO) { CardEnv.kakaoPrep(envC()); } } catch (eP) { }   /* v3.5 총괄-1219-50 카톡 봉투 그림을 미리 올려 「한 명에게 보내기」가 누르자마자 열림 */
     d.appendChild(w); var lb = el('div', 'oMl'); lb.hidden = true; var mb = pill('내 카드 보기', function () { lb.hidden = !lb.hidden; if (!lb.hidden && !lb.firstChild) { cards(lb); } if (!lb.hidden) { setTimeout(function () { mb.scrollIntoView({ block: innerWidth > 760 ? 'nearest' : 'center', behavior: 'smooth' }); }, 250); } }); mb.style.width = '100%'; mb.style.marginTop = '12px'; d.appendChild(mb); d.appendChild(lb);
   }
   /* 내 카드 보기 — 이 휴대폰에서 만든 카드를 새것부터 · 골라 보기 · 수정(card/mine.html 과 같은 자리 lfCardKeys · 같은 서버 길) */
