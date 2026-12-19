@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.3 · 261219 · 총괄-1219-46 · 합침 = 총괄 v3.2(가족 · 지인) + 2상품 v3.1(새해 ?art= 인사말 · 선물권 물음 두 번 걷음) · [무손] 둘 다 전부
+/* ★ 현재 버전 ▶ card/make-one.js · v3.4 · 261219 · 총괄-1219-47 · [마케-1219-26 · 대표 18:56 흔들림] 손가락 안내는 단계마다 세 번만 · 누르거나 적으면 없앰 · 다음 칸으로 안 뛰어감 · 손가락은 칸 오른쪽 끝 작게 · 단계 넘길 때 스크롤 하나(휴대폰 = 화면만 · 미리 보기는 한 번에 · 이미 제자리면 안 움직임) · 칸 누를 때 보이는 칸은 안 옮김 · [무손] 그 밖 v3.3 전부
+   (이전) card/make-one.js · v3.3 · 261219 · 총괄-1219-46 · 합침 = 총괄 v3.2(가족 · 지인) + 2상품 v3.1(새해 ?art= 인사말 · 선물권 물음 두 번 걷음) · [무손] 둘 다 전부
    (이전) card/make-one.js · v3.2 · 261219 · 총괄-1219-45 · [대표 18:30 「지인이나 가족에게는 간단하게 하나씩만 · 직접 지을 수 있게」] 2번 받는 분에 「가족 · 지인께」 · 3번 인사말 한 줄 · 5번 「가족 · 지인께는 건너뛰기」 한 줄 · [무손] 그 밖 v3.1 전부
    (이전) card/make-one.js · v3.1(2상품 가지 ny-all-1219) · 261219 · 상품 공사 · ?art= 로 새해 그림을 들고 와도 인사말이 새해 말로(autoShape 먼저) · 선물권 물음에서 「새로 만들어 보내기」 뒤 한 번 더 묻던 것 걷음 · [무손] 그 밖 v3.0
    (이전) card/make-one.js · v3.1 · 261219 · 총괄-1219-44 · 위 「로그인」 감춤 · [무손] 그 밖 v3.0 전부
@@ -80,8 +81,8 @@
     + '.oBk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#oR .oBk .oLn{border-color:var(--ok);color:var(--ok)}'
     + '.oNy{margin:0 0 8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.45;color:#7D1F2A;word-break:keep-all}#oG{position:relative;z-index:3;margin:-4px 0 14px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4;color:#7D1F2A}'
     + '.oT b{display:none}.oSeg{max-width:none}'
-    + '.oF{position:relative!important;animation:oPu 1.1s ease-in-out infinite}.oF::after{content:"👆";position:absolute;left:62%;bottom:-24px;font-size:38px;line-height:1;z-index:8;pointer-events:none;animation:oTa 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oPu{0%,100%{box-shadow:0 0 0 0 rgba(227,190,116,0)}50%{box-shadow:0 0 0 9px rgba(240,180,40,.75)}}@keyframes oTa{0%,100%{transform:translateY(10px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}'
-    + '#oA .oF{overflow:visible}#oA .oF::after{bottom:4px;left:30%}#oE.oF::after{left:48%;bottom:35%;font-size:40px}'
+    + '.oF{position:relative!important;animation:oPu 1.1s ease-in-out 3}.oF::after{content:"👆";position:absolute;left:auto;right:6px;top:50%;bottom:auto;margin-top:-15px;font-size:28px;line-height:1;z-index:8;pointer-events:none;opacity:0;animation:oTa 1.1s ease-in-out 3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oPu{0%,100%{box-shadow:0 0 0 0 rgba(227,190,116,0)}50%{box-shadow:0 0 0 9px rgba(240,180,40,.75)}}@keyframes oTa{0%,100%{transform:translateY(10px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}'
+    + '#oA .oF{overflow:visible}#oA .oF::after{top:auto;bottom:4px;margin-top:0}#oE.oF::after{left:48%;right:auto;top:auto;bottom:35%;margin-top:0;font-size:34px}'
     + '.oOld{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}.oPr{margin:0;text-align:center;font-size:15px}'
     + '#one .sendp{display:block;max-width:none;margin:0;padding:4px 0;box-shadow:none;border-radius:0}'
     + '@media(min-width:761px){#oR{height:calc(100vh - var(--ot,52px) - var(--ob,0px));height:calc(100dvh - var(--ot,52px) - var(--ob,0px));overflow:auto;scroll-padding-top:8px}.oS{scroll-margin-top:8px}}'
@@ -126,7 +127,7 @@
 
   /* 2. 받는 분 */
   var b2 = body('who'), wc = el('div', 'oC');
-  [0, 1, WHO1.length - 1].map(function (j) { return [WHO1[j], j]; }).forEach(function (wj) { var w = wj[0], i = wj[1]; var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); if (i === WHO1.length - 1) { ST.whoI = null; ST.fam = 1; gk = w[2]; var a0 = $('allName'); a0.value = ''; a0.placeholder = '받는 분을 적어 주세요  예) 어머니께 · 민수에게'; done.who = 0; if (!done.msg) { pick(0); } tick(); all(); setTimeout(function () { a0.focus(); }, 60); return; } ST.fam = 0; ST.whoI = i; $('allName').value = w[1]; done.who = 1; gk = w[2]; if (!done.msg) { pick(0); } tick(); all(); };   /* v3.2 가족 · 지인 = 이름은 직접 · 인사말만 가족 · 지인용 */ wc.appendChild(b); });
+  [0, 1, WHO1.length - 1].map(function (j) { return [WHO1[j], j]; }).forEach(function (wj) { var w = wj[0], i = wj[1]; var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); if (i === WHO1.length - 1) { ST.whoI = null; ST.fam = 1; gk = w[2]; var a0 = $('allName'); a0.value = ''; a0.placeholder = '받는 분을 적어 주세요  예) 어머니께 · 민수에게'; done.who = 0; if (!done.msg) { pick(0); } tick(); all(); setTimeout(function () { try { a0.focus({ preventScroll: true }); } catch (eF) { a0.focus(); } }, 60); return; } ST.fam = 0; ST.whoI = i; $('allName').value = w[1]; done.who = 1; gk = w[2]; if (!done.msg) { pick(0); } tick(); all(); };   /* v3.2 가족 · 지인 = 이름은 직접 · 인사말만 가족 · 지인용 */ wc.appendChild(b); });
   b2.appendChild(wc); var an = $('allName'); b2.appendChild(an);
   an.placeholder = '직접 적기  예) 홍길동 님께';
   /* 적은 그대로 — 끝에 붙인 님께 · 께 · 에게를 살림 · 안 붙이면 「께」 */
@@ -288,7 +289,7 @@
     var v = f.querySelector('.vbtn'); if (v) { v.onclick = function () { new Audio(MX.voice).play()['catch'](function () { }); }; }
     tag({ art: f.querySelector('.pic'), msg: f.querySelector('p'), sig: f.querySelector('.meta'), biz: f.querySelector('.oBt') }[step], name(step));
   }
-  function focus1() { var v = $('oV'), m = $('full').querySelector('.oM'); if (step === 'art' || !m) { v.scrollTo({ top: 0, behavior: 'smooth' }); return; } v.scrollTo({ top: m.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 44, behavior: 'smooth' }); }
+  function focus1() { var v = $('oV'), m = $('full').querySelector('.oM'), bh = innerWidth <= 760 ? 'auto' : 'smooth';   /* v3.4 휴대폰: 화면이 움직일 때 미리 보기는 소리 없이 한 번에(두 스크롤 동시 금지) */ if (step === 'art' || !m) { v.scrollTo({ top: 0, behavior: bh }); return; } v.scrollTo({ top: m.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 44, behavior: bh }); }
 
   /* ── 오른쪽 그리기 ── */
   function rows() {
@@ -305,8 +306,9 @@
     try { if (window.LFX_crumb) { LFX_crumb('마음 카드 만들기', name(step)); } } catch (e) { }
   }
   /* 손가락 — 지금 누를 곳 하나에만 */
+  var HUSH = false;   /* v3.4 총괄-1219-47 마케-1219-26 · 누르거나 적으면 그 단계 안내 없앰 */
   function guide() {
-    each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); var t = null, b = step !== 'send' && body(step);
+    each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); if (HUSH) { return; } var t = null, b = step !== 'send' && body(step);
     if (step === 'env') { t = row('send').querySelector('.oH'); }
     else if (step === 'send') { t = wt.hidden ? $('lfevGo') : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
     else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], msg: gl.children[0], sig: nf, biz: [].filter.call($('lfBiz').querySelectorAll('button,input'), function (x) { return x.offsetParent && !x.value; })[0] }[step]; } }
@@ -316,10 +318,10 @@
   function all() { arts(); gres(); rows(); if (step === 'who' || step === 'send' || (step === 'env' && !opened)) { see('env'); env(); } else { see('card'); card(); } guide(); keep(); }
   function top1() { if (innerWidth <= 760) { window.scrollTo({ top: 0, behavior: 'smooth' }); } }
   function place(k) {
-    setTimeout(function () { focus1(); if (k === 'env' && innerWidth <= 760) { top1(); } else { var r = row(k); D.documentElement.style.setProperty('--st', ((innerWidth <= 760 ? $('oL').getBoundingClientRect().height : 0) + bar()) + 'px'); if (innerWidth > 760) { window.scrollTo(0, 0); var R = $('oR'); R.scrollTo({ top: r.getBoundingClientRect().top - R.getBoundingClientRect().top + R.scrollTop - 10, behavior: 'smooth' }); } else { r.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } }, k === 'send' ? 260 : 60);
+    setTimeout(function () { focus1(); if (k === 'env' && innerWidth <= 760) { top1(); } else { var r = row(k); D.documentElement.style.setProperty('--st', ((innerWidth <= 760 ? $('oL').getBoundingClientRect().height : 0) + bar()) + 'px'); if (innerWidth > 760) { window.scrollTo(0, 0); var R = $('oR'); R.scrollTo({ top: r.getBoundingClientRect().top - R.getBoundingClientRect().top + R.scrollTop - 10, behavior: 'smooth' }); } else { var y = r.getBoundingClientRect().top, lt = $('oL').getBoundingClientRect().bottom; if (Math.abs(y - lt) > 24) { r.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } } }, k === 'send' ? 260 : 60);   /* v3.4 이미 제자리면 안 움직임 */
   }
   function open(k) {
-    if (edit) { edit = false; } step = k; if (k === 'env') { opened = false; done.env = 1; snd(); }
+    HUSH = false; if (edit) { edit = false; } step = k; if (k === 'env') { opened = false; done.env = 1; snd(); }
     if (k === 'send') { one.classList.remove('big'); }
     all(); if (k === 'sig') { HT = 'sig'; setTimeout(function () { fit(); loadHW('sig'); }, 30); }
     if (k === 'biz') { mountBiz(); photoBoxes(); drawAtt(); guide(); }
@@ -375,5 +377,9 @@
     w.querySelector('.n').onclick = function () { w.remove(); if (fin) { return; } wipe(); try { sessionStorage.setItem('lfAskNo', '1'); } catch (eN) { } setTimeout(function () { location.replace(location.href); }, 200); };
   }
   function size() { var r = D.documentElement.style; r.setProperty('--ot', bar() + 'px'); var b = D.querySelector('.lfx-tab'); r.setProperty('--ob', (b && innerWidth > 760 ? Math.round(b.getBoundingClientRect().height) : 0) + 'px'); }
+  /* v3.4 총괄-1219-47 · 누르거나 적으면 안내 없앰 · 칸을 눌렀을 때 보이는 칸이면 공통 띠(frame)의 「가운데로」 스크롤을 건너뜀(자판에 가릴 때만 옮김) */
+  function hush() { if (!HUSH) { HUSH = true; each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); } }
+  one.addEventListener('pointerdown', function (e) { if (!(e.target.closest && e.target.closest('.oH'))) { hush(); } }, true); one.addEventListener('input', hush, true);
+  one.addEventListener('focusin', function (e) { var t = e.target; if (!/^(INPUT|TEXTAREA)$/.test(t.tagName) || t.__lfC) { return; } t.__lfC = 1; var o = t.scrollIntoView; t.scrollIntoView = function (a) { if (a && a.block === 'center') { var vv = window.visualViewport, h = vv ? vv.height : innerHeight, r = t.getBoundingClientRect(); if (r.top >= 0 && r.bottom <= h - 8) { return; } } return o.apply(t, arguments); }; }, true);
   addEventListener('resize', size); addEventListener('load', function () { size(); rows(); }); size(); boot();
 })();
