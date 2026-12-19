@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ nori/play/board/index.html 의 engine.js · v1.0 · 261219 · 스포츠 첫째 「스노보드 하늘 돌기」(대표 11:57 「생각보다 훌륭해요 · 올리세요」 · 시안 아티팩트 v0.5 그대로)
+/* ★ 현재 버전 ▶ nori/play/board/index.html 의 engine.js · v1.0.1 · 261219 · 대표 12:06 「한 바퀴 돌았는데 세 바퀴?」 → 손을 뗄 때 막 넘긴 바퀴(0.22바퀴 안)는 거기서 멈춤(전엔 한 바퀴를 더 돌았음) · 「○ 바퀴!」 글이 사라진 뒤 다시 보이던 흠 고침
+   (이전) v1.0 · 261219 · 스포츠 첫째 「스노보드 하늘 돌기」(대표 11:57 「생각보다 훌륭해요 · 올리세요」 · 시안 아티팩트 v0.5 그대로)
    대표 말씀 차례(12/19 11:19 ~ 11:51):
    - 11:19 스키 · 스노보드처럼 공중에서 휙 도는 것 · 박진감 / 11:25 다치는 모습은 빼고 안전하게 안착 · 높이 떠올랐다 휙 · 쉽게 · 분류는 「스포츠」
    - 11:36 삼각형 눈 언덕을 둥글게 · 착지 뒤 당구알처럼 쭉 미끄러짐(넘어져도 미끄러지며) · 언제 · 어떻게 누르는지 알게 · 빨간 경고 지움
@@ -62,7 +63,7 @@ function startTurn(){
 const msgB=document.getElementById('msgB'),pop=document.getElementById('pop'),hud=document.getElementById('hud'),go=document.getElementById('go');
 function say(a,b){msgB.innerHTML=a+(b?'<small>'+b+'</small>':'');msgB.style.opacity=1}
 function hideSay(){msgB.style.opacity=0}
-function popText(t){pop.textContent=t;pop.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.3},{transform:'scale(1)',opacity:1,offset:.7},{opacity:0}],{duration:900})}
+function popText(t){pop.textContent=t;pop.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.3},{transform:'scale(1)',opacity:1,offset:.7},{opacity:0}],{duration:900,fill:'forwards'})}
 function setGo(){const R=G.R;
   if(!R||R.who==='db'){go.className='wait';go.innerHTML=OPN+' 차례<small>보고 있어요</small>';return}
   if(R.ph==='air'&&R.held){go.className='on';go.innerHTML='빙글빙글 도는 중<small>손을 떼면 바르게 서요</small>'}
@@ -110,10 +111,10 @@ function step(dt){
     R.t+=d;R.x+=R.vx*d;R.vy+=500*d;R.y+=R.vy*d;
     const prog=Math.min(1,R.x/783);const base=R.base0+(LAND-R.base0)*prog;
     if(R.who==='db'){R.held=R.spin<R.ai.rel&&(R.pop||R.t>0.15)}
-    if(R.held){R.spin+=SPIN*d;R.fin=false}
-    if(R.who==='me'&&G.frame%6===0)setGo();
-    else if(R.spin>0.25){const tgt=Math.ceil((R.spin-0.25)/TAU)*TAU;if(R.spin<tgt){R.spin=Math.min(tgt,R.spin+FIN*d);R.fin=true}else R.fin=false}
-    else if(R.spin>0){R.spin=Math.max(0,R.spin-2*d)}
+    if(R.held){R.spin+=SPIN*d;R.fin=false;R.tgt=null}
+    else{ /* 손을 떼는 순간 갈 곳을 한 번 정함: 한 바퀴를 막 넘긴 정도(0.22바퀴 안)면 그 바퀴에서 멈춤 · 아니면 다음 바퀴까지 */
+      if(R.tgt==null){const k=Math.floor(R.spin/TAU),f=R.spin/TAU-k;R.tgt=(f<0.22?k:k+1)*TAU}
+      const dd=R.tgt-R.spin;if(Math.abs(dd)>0.001){R.spin+=Math.sign(dd)*Math.min(Math.abs(dd),FIN*d);R.fin=true}else R.fin=false}
     const k=Math.floor((R.spin+0.15)/TAU);
     if(k>R.lastK){R.lastK=k;popText(['','한 바퀴!','두 바퀴!!','세 바퀴!!!','네 바퀴!!!!'][Math.min(4,k)]);tone(520+k*140,0.25,0.25)}
     R.th=base-R.spin;
