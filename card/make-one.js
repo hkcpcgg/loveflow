@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.1 · 261219 · 상품 공사 · ?art= 로 새해 그림을 들고 와도 인사말이 새해 말로(autoShape 먼저) · [무손] 그 밖 v3.0
+/* ★ 현재 버전 ▶ card/make-one.js · v3.1 · 261219 · 상품 공사 · ?art= 로 새해 그림을 들고 와도 인사말이 새해 말로(autoShape 먼저) · 선물권 물음에서 「새로 만들어 보내기」 뒤 한 번 더 묻던 것 걷음 · [무손] 그 밖 v3.0
    (이전) card/make-one.js · v3.0 · 261219 · 총괄-1219-40 · [대표 17:19 「무료 버전에서 왜 돈 얘기가 나오냐」 · D-15] 무료 길이면 금액 말 없음 · 「선물권은 이미 쓰셨어요 · 새 카드는 29,900원」 걷음(몇 번이든 무료) · 판정 = lf/route.js · [무손] 그 밖 v2.9 전부
    (이전) card/make-one.js · v2.9 · 261219 · 총괄 · [마케-1219-17] 여러 명에게 보내는 주소를 짧게 www.loveflow.ai.kr/c/?카드번호 · [무손] 그 밖 v2.8 전부
    (이전) card/make-one.js · v2.8 · 261219 · 총괄 · [대표 15:43 · 15:49 OK] 「여러 명에게 보내기」에 그림이 따라감 — 카톡 안에서는 그림 카드(card/open/og.jpg) · 다른 앱은 링크 미리 보기 그림 · [무손] 그 밖 v2.7 전부
@@ -349,7 +349,7 @@
     idb(function (db) {
       if (!db) { start(); return; }
       try { var q = db.transaction('d').objectStore('d').get('one'); q.onerror = start; q.onsuccess = function () {
-        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); if (!busy && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }
+        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
         try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : (o.step === 'send' ? 'env' : o.step || 'art'));
         if (!busy && Q.get('ev') === 'gift26') { ask(); }
@@ -366,7 +366,7 @@
     D.head.appendChild(st); D.body.appendChild(w);
     if (fin) { w.querySelector('b').textContent = '이 휴대폰에서 만든 카드가 있어요'; var im0 = w.querySelector('img'); if (im0) { im0.remove(); } }
     w.querySelector('.y').onclick = function () { w.remove(); if (fin) { location.href = '/card/mine.html'; return; } place(step); };
-    w.querySelector('.n').onclick = function () { w.remove(); if (fin) { return; } wipe(); setTimeout(function () { location.replace(location.href); }, 200); };
+    w.querySelector('.n').onclick = function () { w.remove(); if (fin) { return; } wipe(); try { sessionStorage.setItem('lfAskNo', '1'); } catch (eN) { } setTimeout(function () { location.replace(location.href); }, 200); };
   }
   function size() { var r = D.documentElement.style; r.setProperty('--ot', bar() + 'px'); var b = D.querySelector('.lfx-tab'); r.setProperty('--ob', (b && innerWidth > 760 ? Math.round(b.getBoundingClientRect().height) : 0) + 'px'); }
   addEventListener('resize', size); addEventListener('load', function () { size(); rows(); }); size(); boot();
