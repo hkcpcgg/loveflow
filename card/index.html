@@ -377,7 +377,9 @@ function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://ww
   try { if (window.Kakao && Kakao.Share) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
     Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:cc.from?cc.from.replace(/\s*드림$/,'')+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]}); return true; } } catch (e2) { }
   cp(); return true; }
-function manyGo(){ var c=(window.__card&&window.__card.card)||{}; LFSend.many(LFSend.hello(c.from, c.greeting), 'https://www.loveflow.ai.kr/card/open/?c='+encodeURIComponent(CID), '카드 보기'); return true; }
+function manyGo(){ var c=(window.__card&&window.__card.card)||{}, T=LFSend.hello(c.from, c.greeting), u0='https://www.loveflow.ai.kr/c/?'+encodeURIComponent(CID);   /* 261219 총괄-1219-33 만들기(make-one v2.9)와 같게 — 카톡 안 = 그림 카드 · 짧은 주소 */
+  if (/KAKAOTALK/i.test(navigator.userAgent) && LFSend.feed) { LFSend.feed({ title:'💌 마음 카드가 도착했어요', desc:T, img:'https://www.loveflow.ai.kr/card/open/og.jpg?v=1', url:u0, b:'카드 보기' }); return true; }
+  LFSend.many(T, u0, '카드 보기'); return true; }
 window.LF_SHARE = function(){ if (!CID) { return false; } return OPEN1 ? manyGo() : cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
 
 function artOf(){ var k=(window.__card&&window.__card.card&&window.__card.card.art)||''; for(var i=0;i<ART.length;i++){ if(ART[i].k===k) return ART[i]; } return null; }
