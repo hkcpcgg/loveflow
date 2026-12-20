@@ -61,7 +61,7 @@
   ART.forEach(function (a, i) { if (!seen[i]) { GRP[0].i.push(i); } });   /* 빠진 그림은 첫 갈래로 */
   function grpOf(i) { for (var g = 0; g < GRP.length; g++) { if (GRP[g].i.indexOf(i) >= 0) { return g; } } return -1; }
   function artBtn(i) { var a = ART[i]; return '<button class="art' + (String(ST.cover) === String(i) ? ' on' : '') + '" type="button" data-i="' + i + '"><div class="pic" style="background:' + a.bg + '">' + (isImg(a) ? '<img class="artimg" alt="" loading="lazy" src="' + a.th + '">' : art(a.k, a.a)) + '</div><b>' + a.n + '</b></button>'; }
-  var NYP = ''; try { LFPayOne.price('card', function (n) { if (n > 0) { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } NYP = '새해 카드는 ' + Number(n).toLocaleString('ko-KR') + '원' + (o && o.ev === 'gift26' ? ' · 선물권은 크리스마스 그림만' : '이에요'); drawArts(); } }); } catch (eP) { }
+  var NYP = '';   /* v4.15 261220 상품 공사 · D-14 · routes 원칙 1 — 그림 고르는 자리의 값 줄 걷음(값은 끝 상자에서만 · 대표 19:15) */
   window.drawArts = function () {
     var h = '';   /* v4.1 내 사진 단추는 맨 아래로 */
     try { $('cover').style.display = ST.cover == null ? 'none' : ''; } catch (eC) { }   /* v4.1 고르기 전에는 빈 큰 칸 감춤 */
