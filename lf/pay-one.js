@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.5 · 261219 · 총괄-1219-36 · 공통 부품 「길」(lf/route.js)을 스스로 불러 꽂음 — 결제 상자를 쓰는 모든 상품이 같은 무료 · 유료 판정 · render 에 free(상자, 판정) 를 주면 무료 길일 때 그 상자를 대신 그림 · 판매용 주소(?sale=)는 결제 줄 「들어온 길」에 남음 · [무손] 그 밖 v6.4 전부
+   현재 버전 ▶ lf/pay-one.js · v6.6 · 261220 · 총괄 · 상품-1220-03 — 결제 단추를 크리스마스 7번 보내기 단추(lf/send.js .lfs2) 값 그대로: 큰 단추 높이 54 · 둥글기 12 · 17 · 고르기 단추 = .lfs2.s(48 · 테두리 1.5 감색 · 12 · 14.5) · 고른 것은 감색 채움 · 새로 지은 꼴 없음
+   (이전) lf/pay-one.js · v6.5 · 261219 · 총괄-1219-36 · 공통 부품 「길」(lf/route.js)을 스스로 불러 꽂음 — 결제 상자를 쓰는 모든 상품이 같은 무료 · 유료 판정 · render 에 free(상자, 판정) 를 주면 무료 길일 때 그 상자를 대신 그림 · 판매용 주소(?sale=)는 결제 줄 「들어온 길」에 남음 · [무손] 그 밖 v6.4 전부
    (이전) lf/pay-one.js · v6.4 · 261214 · [총괄-1214-03 ⑫ · AI-1213-07 크로스 점검] 마음 카드 · 홍보 페이지 결제 상자에도 「결제 · 환불 안내를 보내 드릴 이메일」 한 칸(lf/email.js v1.1 · 결제 화면 pay.html 과 같은 부품) · 결제하기 누를 때 확인 · 주문(pend.em)에 담았다가 돌아와 결제 서버 tossConfirm 요청에 &email=(서버 v10 이 주문 줄 이메일 칸에 적음). [무손] 그 밖 v6.3 전부.
    (이전) lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
    (이전) lf/pay-one.js · v6.2 · 261212 · [대표 12:20 「빨강은 경계 · 부정의 색 · 결제를 빨강으로 유도하는 곳은 없음」 · 12:24 「A로 OK」] 결제 단추 빨강 #C8202F › 표준 남색 #1E4A76(깜빡임도 남색) · 고른 결제 방법 칸은 남색 테두리 · 옅은 바탕(누를 곳은 결제 단추 하나만 진하게) · [무손] 그 밖 v6.1 전부
@@ -104,7 +105,7 @@
     + '.lfpo label{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer;min-height:44px;padding-top:6px}'
     + '.lfpo label input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#1E4A76}'
     + '.lfpo .s{font-size:12.5px;color:#667085;line-height:1.6;margin:2px 0 10px}.lfpo .s a{color:#667085}'
-    + '.lfpo button.go{width:100%;min-height:50px;border:0;border-radius:14px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}'
+    + '.lfpo button.go{width:100%;min-height:54px;border:0;border-radius:12px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}'
     + '.lfpo button.go:disabled{opacity:.5;cursor:default}'
     + '.lfpo.ok{text-align:center}.lfpo.ok h4{color:#1E4A76}.lfpo .msg{font-size:14px;color:#667085;line-height:1.6;margin:4px 0 0}'
     + '.lfpo-lv{position:fixed;inset:0;z-index:3000;background:rgba(15,20,30,.55);display:none;align-items:flex-end;justify-content:center}'
@@ -116,8 +117,8 @@
     + '.lfpo ul.cf{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.75}.lfpo ul.cf b{font-size:17px}'
     + '.lfpo .pwq{margin:12px 0 0;font-weight:800;font-size:14.5px;color:#1D2433}.lfpo .agt{margin:8px 0 0}.lfpo .wcard .go{background:#1E4A76!important;color:#fff!important}@keyframes lfpoB{0%,100%{box-shadow:0 0 0 0 rgba(30,74,118,0)}50%{box-shadow:0 0 0 6px rgba(30,74,118,.35)}}.lfpo-blink{animation:lfpoB .5s ease 3}'
     + '.lfpo .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}'
-    + '.lfpo .pw button{min-height:52px;border:1.5px solid #D8D2C6;background:#fff;border-radius:14px;font:inherit;font-weight:800;font-size:15.5px;color:#1D2433;cursor:pointer}'
-    + '.lfpo .pw button.on{border:2px solid #1E4A76;background:#EEF2F8;color:#1E4A76}'
+    + '.lfpo .pw button{min-height:48px;border:1.5px solid #1E4A76;background:#fff;border-radius:12px;font:inherit;font-weight:800;font-size:14.5px;color:#1E4A76;cursor:pointer}'
+    + '.lfpo .pw button.on{border:1.5px solid #1E4A76;background:#1E4A76;color:#fff}'
     + '.lfpo .acct{background:#F6F2EA;border:1px solid #E4DCCB;border-radius:14px;padding:12px 14px;margin:8px 0 10px}'
     + '.lfpo .acct .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.9}.lfpo .acct .r span{color:#667085}.lfpo .acct .r b{font-size:15.5px;text-align:right}'
     + '.lfpo .acct .no{font-size:18px;letter-spacing:.3px}'
