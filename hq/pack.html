@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/pack.html · v1 · 261219 · 총괄(그릇) · 글 주인 6마케 · [D-12 · 대표 12:50 「마케팅에 준비해 둔 것으로 포장해서 보내기」] 본부 포장대
+<!-- ★ 현재 버전 ▶ hq/pack.html · v1.1 · 261220 · 총괄 · 대표 16:32 한 분께 봉투 칸에 받는 짧은 주소 · 「QR 보기 · 내려받기」(lf/qrcard.js) · [무손] v1 전부 -->
+<!-- (이전) hq/pack.html · v1 · 261219 · 총괄(그릇) · 글 주인 6마케 · [D-12 · 대표 12:50 「마케팅에 준비해 둔 것으로 포장해서 보내기」] 본부 포장대
      ① 발급 원장에서 넘어온 것(?id=발급 번호&l=받는 링크&to=받는 분) = 한 분께 봉투(명-00 · 보내는 창 그대로) · 보내면 원장 「보냄」 + 발송 대장
      ② 홍보(선물권) = 문구 선-01 · 선-02 × 채널 — 「글 복사」 누르면 꼬리표(?from=채널) 붙은 글이 복사되고 발송 대장에 한 줄(때 · 채널 · 문구 · 보낸 사람)
      글은 lf/pack-texts.js(드라이브 판매·마케팅 42) · 서버 본부 v48 act packSent · issueSent · noindex · © 2026 사랑흐름 · LFRI™ -->
@@ -18,7 +19,7 @@ pre{white-space:pre-wrap;font:inherit;font-size:14px;background:#FBF8F2;border:1
 <h1>📦 포장대</h1><p class="lead">알맹이(받는 링크)에 마케팅이 지어 둔 글을 입혀 보냅니다 · 보내면 발송 대장에 저절로 적힘</p>
 <div id="one"></div><div id="list"></div>
 </main><div id="toast"></div>
-<script src="/lf/config.js?v=5"></script><script src="/lf/pack-texts.js?v=2"></script>
+<script src="/lf/config.js?v=5"></script><script src="/lf/qrcard.js?v=1"></script><script src="/lf/pack-texts.js?v=2"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', T=window.LFPackTexts, q=new URLSearchParams(location.search);
@@ -32,7 +33,7 @@ if(!ht()){ $('list').innerHTML='<p class="lead">본부로 다시 들어와 주�
 /* ① 원장에서 넘어온 한 분 */
 var id=q.get('id')||'', L=q.get('l')||'', to=(q.get('to')||'').slice(0,20);
 if(id&&/^https:\/\/uriyagi\.kr\/card\/gift\/\?c=C-\d{4}&g=[a-f0-9]{32}$/.test(L)){
-  $('one').innerHTML='<div class="box one"><h2>① 명함 · '+esc(to)+' 님께</h2><p class="meta">'+esc(T.one.no)+' · '+esc(T.one.note)+'</p><button type="button" class="go" id="oneGo">봉투에 넣어 보내기</button></div>';
+  $('one').innerHTML='<div class="box one"><h2>① 명함 · '+esc(to)+' 님께</h2><p class="meta">'+esc(T.one.no)+' · '+esc(T.one.note)+'</p><button type="button" class="go" id="oneGo">봉투에 넣어 보내기</button><button type="button" id="oneQr" style="display:block;width:100%;min-height:44px;margin-top:8px">QR 보기 · 내려받기</button><p class="meta" style="margin-top:8px">받는 주소 · '+esc(LFQrCard.url(L,''))+'</p></div>'; $('oneQr').onclick=function(){ LFQrCard.show(L,(L.match(/c=(C-\d{4})/)||[])[1]||'',to,toast); };
   $('oneGo').onclick=function(){ window.open('https://uriyagi.kr/send/one.html?u='+encodeURIComponent(L)+'&to='+encodeURIComponent(to)+'&w=gift','_blank','noopener'); api({act:'issueSent',id:id,ch:'포장대 · 한 분께',tx:T.one.no},function(d){ toast(d.status==='ok'?'보냄 · 발송 대장에 적었어요':(d.msg||'적지 못했어요')); }); };
 }
 /* ② 홍보 글 */
