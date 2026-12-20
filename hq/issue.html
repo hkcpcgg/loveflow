@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/issue.html · v1.4 · 261219 · 총괄-1219-48 · [우리-1219-28 ⑤ · 29 · 30 · 대표 19:08 · 19:13 · 19:16] 거르기 「📇 지어 둔 명함」 — 원장 전에 지어 둔 명함 전부(서버 issueBuilt · 보기 전용) · 대표 본인 = 미리 보기 · 명함 수정 · 보내기 · 남을 위해 지은 것 = 선물로 발급(새로 발급 길) · [무손] 그 밖 v1.3 전부 -->
+<!-- ★ 현재 버전 ▶ hq/issue.html · v1.5 · 261220 · 총괄 · 대표 16:32 출고 · 보냄 · 인계 줄 「QR 보기 · 내려받기」(받는 짧은 주소 · 이름 그림) · 받으심 뒤 명함 주소 QR · [무손] v1.4 전부 -->
+<!-- (이전) hq/issue.html · v1.4 · 261219 · 총괄-1219-48 · [우리-1219-28 ⑤ · 29 · 30 · 대표 19:08 · 19:13 · 19:16] 거르기 「📇 지어 둔 명함」 — 원장 전에 지어 둔 명함 전부(서버 issueBuilt · 보기 전용) · 대표 본인 = 미리 보기 · 명함 수정 · 보내기 · 남을 위해 지은 것 = 선물로 발급(새로 발급 길) · [무손] 그 밖 v1.3 전부 -->
 <!-- (이전) hq/issue.html · v1.3 · 261219 · 총괄 · [대표 12:50] 인계된 줄 = 「📦 포장해서 보내기」(hq/pack.html · 마케팅 글 · 발송 대장) · [무손] 그 밖 v1.2 전부 -->
 <!-- (이전) hq/issue.html · v1.2 · 261219 · 총괄 · [D-12 대표 11:54 · 11:56] 출고 줄 단추 둘 — 「바로 보내기」(대표가 한 분께 · 발송 대장에 「바로 보내기」) · 「마케팅에 넘기기」(인계 · 이때부터 보내는 책임 마케팅 · 24시간 안 보냄 없으면 5운영 [급]) · 「인계」 거르기 · [무손] 그 밖 v1.1 전부 -->
 <!-- (이전) hq/issue.html · v1.1 · 261219 · 총괄 · [우리-1219-07 · 대표 11:18 「발송은 어디서?」] 출고 뒤 「보내기」 = uriyagi.kr/send/one.html(1우리 보내는 창 CardGive 그대로 · 봉투에 넣어서 / 명함만 · 문자 · 카톡 · 링크 복사) 새 창 + 저절로 「보냄」 · 「미리 보기」 = 받는 링크 &view=1(보기 전용 · 우리-1219-05) · 링크 복사는 「⋯」 옆 작은 단추로 · [무손] 그 밖 v1.0 전부 -->
@@ -88,6 +89,7 @@ function row(o){ var p=pOf(o['상품']), st=o['상태'], id=esc(o['발급 번호
   else if(st==='검수 통과'){ b=S.canShip?'<button type="button" class="pri" data-a="issueShip" data-id="'+id+'">출고 승인</button>':'<button type="button" disabled>출고 승인 기다림</button>'; }
   else if(st==='출고'||st==='보냄'||st==='인계'){ b='<button type="button" class="pri" data-a="send" data-l="'+esc(o.link||'')+'" data-to="'+esc(o['받는 분'])+'" data-w="'+(o['갈래']==='판매'?'order':'gift')+'" data-st="'+esc(st)+'" data-id="'+id+'">'+(st==='보냄'?'다시 보내기':'바로 보내기')+'</button>'+(st==='출고'?'<button type="button" data-a="issueHand" data-id="'+id+'">마케팅에 넘기기</button>':'')+(st==='인계'?'<a href="/hq/pack.html?id='+encodeURIComponent(o['발급 번호'])+'&l='+encodeURIComponent(o.link||'')+'&to='+encodeURIComponent(o['받는 분'])+'" target="_blank" rel="noopener">📦 포장해서 보내기</a>':'')+'<button type="button" data-a="copy" data-l="'+esc(o.link||'')+'">링크 복사</button>'; }
   if(o.link){ pv=o.link+'&view=1'; }   /* 보기 전용(받기 · 수정 단추 없음) */
+  if(o['상품'].indexOf('명함')>-1&&o['대상 번호']&&(o.link||st==='받으심')){ b+='<button type="button" data-a="qr" data-l="'+esc(st==='받으심'?'':(o.link||''))+'" data-no="'+esc(o['대상 번호'])+'" data-to="'+esc(o['받는 분'])+'">QR 보기 · 내려받기</button>'; }   /* v1.5 대표 16:32 출고 줄 QR(받는 링크 · 받으심 뒤엔 명함 주소) */
   if(pv){ b+='<a href="'+pv+'" target="_blank" rel="noopener">미리 보기</a>'; }
   if(S.canShip&&st!=='받으심'&&st!=='거둠'){ b+='<button type="button" class="mo" data-a="more" data-id="'+id+'" aria-label="되돌림 · 거두기">⋯</button>'; }
   var chk=/^걸림/.test(o['검수']||'')?'<div class="r3">'+esc(o['검수'])+'</div>':'';
@@ -109,6 +111,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.f){ S.flt=t.dataset.f; draw(); return; }
   var a=t.dataset.a, id=t.dataset.id; if(!a){ return; }
   if(a==='send'){ var L=t.dataset.l; if(!L){ toast('링크가 없습니다 · 새로 고쳐 주세요'); return; } window.open('https://uriyagi.kr/send/one.html?u='+encodeURIComponent(L)+'&to='+encodeURIComponent(t.dataset.to||'')+'&w='+(t.dataset.w||'gift'),'_blank','noopener'); if(t.dataset.st==='출고'||t.dataset.st==='인계'){ go('issueSent',{id:id,ch:t.dataset.st==='인계'?'마케팅 · 보내는 창':'바로 보내기',tx:'보내는 창 기본 글'},null); } return; }   /* 보내는 창은 1우리 CardGive 그대로 · 연 때 「보냄」 */
+  if(a==='qr'){ qrShow(t.dataset.l,t.dataset.no,t.dataset.to); return; }
   if(a==='copy'){ var l=t.dataset.l; if(!l){ toast('링크가 없습니다 · 새로 고쳐 주세요'); return; } (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){ toast('받는 링크를 복사했어요'); },function(){ window.prompt('받는 링크',l); }); return; }
   if(a==='more'){ var why=window.prompt('되돌림 · 거두기 까닭을 적어 주세요\n(옛 링크는 막히고 새 링크가 생깁니다)'); if(!why){ return; } var drop=window.confirm('아예 거둘까요?\n[확인] 거둠 · [취소] 만듦으로 되돌림'); go('issueBack',{id:id,why:why,drop:drop?1:0},t); return; }
   if(a==='issueShip'){ var vo=window.prompt('출고 승인합니다.\n대표님 구두 승인이면 적어 주세요(예: 대표 구두 OK 11:05) · 없으면 비워 두고 확인',''); if(vo===null){ return; } go(a,{id:id,voice:vo},t); return; }
@@ -130,5 +133,23 @@ $('fGo').onclick=function(){ var no=$('fNo').value.trim().toUpperCase(), to=$('f
   var b=this; b.disabled=true; api({act:'issueAdd',prod:'card',no:no,to:to,kind:S.kind,months:S.kind==='체험'?fM.value:''},function(d){ b.disabled=false; if(d.status!=='ok'){ $('fMsg').textContent=d.msg||'되지 않았습니다'; return; } $('sh').classList.remove('on'); toast('만들었어요 · 다음은 검수'); S.flt='wait'; load(); }); };
 load();
 })();
+
+/* v1.5 · 261220 · 총괄 · 대표 16:32 「출고 줄마다 QR 보기 · 내려받기 · 받는 링크로 · 이름 적힌 그림 · 받으심 뒤엔 명함 주소」 — QR 부품은 uriyagi card/qrcode.js 그대로 */
+function qrUrl(L,no){ var m=String(L||'').match(/[?&]c=(C-\d{4})&g=([a-f0-9]{32})/); if(m){ return 'https://uriyagi.kr/g/'+m[1].slice(2)+'/?'+m[2].slice(0,8); } return no?'https://uriyagi.kr/card/'+no+'/':''; }
+function qrLib(cb){ if(window.qrcode){ cb(); return; } var sc=document.createElement('script'); sc.src='https://uriyagi.kr/card/qrcode.js'; sc.onload=function(){ cb(); }; sc.onerror=function(){ cb(); }; document.head.appendChild(sc); }
+function qrShow(L,no,to){ var u=qrUrl(L,no); if(!u){ toast('주소가 없습니다 · 새로 고쳐 주세요'); return; } var gift=!!L;
+  qrLib(function(){ if(!window.qrcode){ toast('QR을 그리지 못했습니다'); return; }
+    var q=qrcode(0,'M'); q.addData(u); q.make(); var n=q.getModuleCount(), W=640, H=820, cs=Math.floor(480/n), qw=cs*n, ox=(W-qw)/2, oy=150, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var x=cv.getContext('2d');
+    x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.fillStyle='#1E4A76'; x.fillRect(0,0,W,10); x.textAlign='center';
+    x.fillStyle='#1E4A76'; x.font='800 34px sans-serif'; x.fillText(gift?(to||'')+' 님께 드리는 디지털 명함':(to||'')+' 님 디지털 명함',W/2,70,W-60);
+    x.fillStyle='#5C636B'; x.font='500 22px sans-serif'; x.fillText(gift?'휴대폰 카메라로 비춰 받아 보세요':'휴대폰 카메라로 비춰 보세요',W/2,112,W-60);
+    x.fillStyle='#000'; for(var r=0;r<n;r++){ for(var c=0;c<n;c++){ if(q.isDark(r,c)){ x.fillRect(ox+c*cs,oy+r*cs,cs,cs); } } }
+    x.fillStyle='#2E3A46'; x.font='600 20px sans-serif'; x.fillText(u.replace(/^https:\/\//,''),W/2,oy+qw+50,W-60); x.fillStyle='#8A8F96'; x.font='500 18px sans-serif'; x.fillText('사랑흐름 · '+(no||''),W/2,H-30);
+    var w=document.createElement('div'); w.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(20,28,40,.55);display:grid;place-items:center;padding:16px';
+    var bx=document.createElement('div'); bx.style.cssText='background:#fff;border-radius:16px;padding:16px;max-width:360px;width:100%;text-align:center'; var im=new Image(); im.src=cv.toDataURL('image/png'); im.alt='QR'; im.style.cssText='width:100%;height:auto;border-radius:8px;border:1px solid #E6DDCF';
+    var dl=document.createElement('button'); dl.type='button'; dl.className='pri'; dl.textContent='내려받기'; dl.style.cssText='display:block;width:100%;min-height:48px;margin-top:12px';
+    dl.onclick=function(){ var a=document.createElement('a'); a.href=im.src; a.download='QR_'+(to||'명함')+'_'+(no||'')+'.png'; document.body.appendChild(a); a.click(); a.remove(); toast('QR 그림을 내려받았어요'); };
+    var cl=document.createElement('button'); cl.type='button'; cl.textContent='닫기'; cl.style.cssText='display:block;width:100%;min-height:44px;margin-top:8px'; cl.onclick=function(){ w.remove(); }; w.onclick=function(e){ if(e.target===w){ w.remove(); } };
+    bx.appendChild(im); bx.appendChild(dl); bx.appendChild(cl); w.appendChild(bx); document.body.appendChild(w); }); }
 </script>
 </body></html>
