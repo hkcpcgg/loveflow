@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 261213 총괄 손질(대표 11:12 「권고대로」 · 표준 v2 4장): 「처음이세요? 안내 보기」를 만들기 · 신청 단추 위로(차례 = 안내 › 실행 맨 끝) -->
-<!-- ★ 현재 버전 ▶ nori/all/index.html · v1.6 · 261220 · 「스포츠」 장에 긴 줄넘기 · 봅슬레이(대표 15:57) -->
+<!-- ★ 현재 버전 ▶ nori/all/index.html · v1.7 · 261220 · 넘기는 점(●)을 장 수만큼 저절로 그림(장 아홉 · 점 여덟이라 넘길 때마다 오류 나던 것 고침) -->
+<!-- (이전) nori/all/index.html · v1.6 · 261220 · 「스포츠」 장에 긴 줄넘기 · 봅슬레이(대표 15:57) -->
 <!-- (이전) nori/all/index.html · v1.5 · 261220 · 「스포츠」 장에 눈썰매 언덕(대표 13:41 「ok」) -->
 <!-- (이전) nori/all/index.html · v1.4 · 261219 · 「스포츠」 장에 뜀틀 넘기(대표 19:02 「올려」) -->
 <!-- (이전) nori/all/index.html · v1.3 · 261219 · 「스포츠」 장에 그네 방울 차기(대표 17:28 「올리세요」) -->
@@ -101,7 +102,7 @@ h2 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
   <a class="make" href="https://pf.kakao.com/_ExndxfX/chat">그때 그 놀이 신청 상담 ›</a>
 </div>
 <script>
-(function(){ var w=document.getElementById('pgs'), ps=w.children, ds=document.getElementById('dots').children, pv=document.getElementById('pv'), nx=document.getElementById('nx'), n=ps.length, cur=0;
+(function(){ var w=document.getElementById('pgs'), ps=w.children, dw=document.getElementById('dots'); dw.innerHTML=new Array(ps.length+1).join('<i></i>'); var ds=dw.children, pv=document.getElementById('pv'), nx=document.getElementById('nx'), n=ps.length, cur=0;
   function at(){ return Math.round(w.scrollLeft/(ps[0].offsetWidth+12)); }
   function paint(){ cur=Math.max(0,Math.min(n-1,at())); for(var i=0;i<n;i++) ds[i].className=i===cur?'on':''; pv.disabled=cur===0; nx.textContent=cur===n-1?'처음 장으로 ›':'다음 여섯 가지 ›'; }
   function go(i){ w.scrollTo({left:i*(ps[0].offsetWidth+12),behavior:'smooth'}); }
