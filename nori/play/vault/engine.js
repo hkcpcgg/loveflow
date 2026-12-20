@@ -199,7 +199,7 @@ function nextTurn(){hideSay();G.turn++;
 /* 그리기 */
 function rider(x,y,th,tuck,who,alpha,sit,runPh,arms){
   const zs=Math.max(1,0.6/((G&&G.cam&&G.cam.z)||1))*1.35;cx.save();cx.translate(x,y);cx.rotate(th);cx.scale(zs,zs);cx.globalAlpha=alpha;
-  const girl=who==='me',jk=girl?'#D9488B':'#2F8F5B',pt=girl?'#5B4A8A':'#2B3A55';
+  const girl=who==='me',jk=girl?'#D9488B':'#E8692A',pt=girl?'#5B4A8A':'#2B3A55';
   const hipY=sit?-8:-22+tuck*9,shY=hipY-(sit?18:22-tuck*8),lean=sit?-6:tuck*7+(runPh!=null?6:0);
   /* 다리(옆에서 본 모습): 두 발 모두 앞(오른쪽)을 보고 · 두 무릎 모두 앞으로 굽음 */
   const LL=11.5;
@@ -289,8 +289,8 @@ function medic(M){
 }
 function bird(x,y,t,i,s){const f=Math.sin(t*14+i)*5;cx.strokeStyle='#3a3a4a';cx.lineWidth=2.2*s;cx.lineCap='round';cx.beginPath();cx.moveTo(x-8*s,y-f*s);cx.quadraticCurveTo(x-3*s,y-2*s,x,y);cx.quadraticCurveTo(x+3*s,y-2*s,x+8*s,y-f*s);cx.stroke()}
 /* 구경꾼: 왼쪽(x<0) = 나 응원단 · 오른쪽 = 다복 응원단 */
-const FANS=[[-1060,'#3E7CB1','#E04B4B',1],[-1010,'#F2A541','#3E7CB1',0],[-940,'#8E5BB5','#F6E7A8',1],[-880,'#E04B4B','#2F8F5B',0],[-700,'#2F8F5B','#E04B4B',1],[-640,'#F2A541','#8E5BB5',0],[-420,'#3E7CB1','#F2A541',1],[-360,'#D9488B','#3E7CB1',0],
-            [300,'#F2A541','#8E5BB5',0],[360,'#3E7CB1','#F2A541',1],[560,'#5B4A8A','#F2A541',1],[620,'#E04B4B','#F6E7A8',0],[860,'#8E5BB5','#3E7CB1',1],[920,'#2F8F5B','#F2A541',0],[1000,'#3E7CB1','#E04B4B',1]];
+const FANS=[[-1060,'#3E7CB1','#E04B4B',1],[-1010,'#F2A541','#3E7CB1',0],[-940,'#8E5BB5','#F6E7A8',1],[-880,'#E04B4B','#E8692A',0],[-700,'#E8692A','#E04B4B',1],[-640,'#F2A541','#8E5BB5',0],[-420,'#3E7CB1','#F2A541',1],[-360,'#D9488B','#3E7CB1',0],
+            [300,'#F2A541','#8E5BB5',0],[360,'#3E7CB1','#F2A541',1],[560,'#5B4A8A','#F2A541',1],[620,'#E04B4B','#F6E7A8',0],[860,'#8E5BB5','#3E7CB1',1],[920,'#E8692A','#F2A541',0],[1000,'#3E7CB1','#E04B4B',1]];
 function draw(){
   const R=G.R,cam=G.cam;
   cx.setTransform(DPR,0,0,DPR,0,0);
@@ -316,7 +316,7 @@ function draw(){
   /* 구경꾼: 편 가르지 않음(대표 12/20) — 선수가 있는 동안 모두 내내 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
   const fall=G.mood&&G.mood.k==='oh',msOK=G.medics&&(G.medics[0].st==='ok'||G.medics[0].st==='done');
   const aw=G.mood&&G.mood.k==='aw'&&T-G.mood.t0<2.2;
-  const good=(G.mood&&G.mood.k==='yay')||(G.cheer&&T-G.cheer.t0<1.3),ccol=G.R&&G.R.who==='db'?'#2F8F5B':'#D9488B';
+  const good=(G.mood&&G.mood.k==='yay')||(G.cheer&&T-G.cheer.t0<1.3),ccol=G.R&&G.R.who==='db'?'#E8692A':'#D9488B';
   const fm=(f,i)=>{if(fall)return msOK?'clap':'oh';if(aw)return 'aw';return G.R?(i%3===0?'clap':'yay'):''};
   FANS.forEach((f,i)=>fan(f[0],GND-2,f[1],f[2],f[3],T,fm(f,i),i));
   cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
@@ -367,7 +367,7 @@ function draw(){
       for(let i=0;i<4;i++){const a=T*5+i*TAU/4,sx=cxh+Math.cos(a)*30*zs,sy=cyh-6+Math.sin(a)*8*zs,dep=Math.sin(a)>0?1:0.6;star(sx,sy,8*zs*dep,'#FFD23F')}}
     {const nm=R.who==='me'?'나':OPN,z=G.cam.z,y0=-ny*z-16;cx.save();cx.translate(R.x,R.y);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
-      cx.fillStyle=R.who==='me'?'#D9488B':'#2F8F5B';cx.beginPath();cx.roundRect(-tw/2,y0-17,tw,24,12);cx.fill();
+      cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,y0-17,tw,24,12);cx.fill();
       cx.beginPath();cx.moveTo(-5,y0+7);cx.lineTo(5,y0+7);cx.lineTo(0,y0+13);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,y0+1);cx.restore()}
   }
   for(const p of G.parts){cx.fillStyle=p.col||'#fff';cx.globalAlpha=Math.min(1,p.l*1.5);cx.beginPath();cx.arc(p.x,p.y,p.s,0,TAU);cx.fill();cx.globalAlpha=1}
@@ -384,7 +384,7 @@ function draw(){
     cx.font='900 22px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E3A5F';cx.fillText(turns+'바퀴',gx,gy2);
     cx.font='800 13px "Noto Sans KR",sans-serif';
     const msg=!R.held&&R.spin<0.3?'🌀 누르면 빙글':R.held?(late?'이제 떼요!':'돌아가는 중'):'떼었어요 · 착지 준비';
-    cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#2F8F5B';cx.fillText(msg,gx,gy2+46);
+    cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#E8692A';cx.fillText(msg,gx,gy2+46);
     cx.fillStyle='#e5e9ef';cx.beginPath();cx.roundRect(gx-48,gy2+58,96,10,5);cx.fill();
     cx.fillStyle=late?'#F08C00':'#4DA3FF';cx.beginPath();cx.roundRect(gx-48,gy2+58,96*Math.max(0,Math.min(1,tl/Math.max(0.3,R.tAll))),10,5);cx.fill();
     cx.font='600 11px "Noto Sans KR",sans-serif';cx.fillStyle='#667';cx.fillText('매트까지',gx,gy2+82);cx.restore()}
