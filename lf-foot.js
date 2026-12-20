@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf-foot.js · v19 · 261219 · 총괄-1219-36 · 모든 화면에 공통 길 부품(lf/route.js)을 붙임 — 판매용 주소(?sale=)로 어느 입구에 들어와도 그 창에서 결제 길이 이어짐 · [무손] 그 밖 v18 전부
+   현재 버전 ▶ lf-foot.js · v20 · 261219 · 총괄-1219-49 · 우리-1219-25 ④ㄴ 바닥 글자 흐림 — 글자색 #9d8f80 → #6b5e50(옅은 바탕 대비 2.75 → 5.5) · 굵은 글 #7d6f60 → #4f4438 · 글자 크기 · 자리는 그대로(표준 v2.1)
+  (이전) lf-foot.js · v19 · 261219 · 총괄-1219-36 · 모든 화면에 공통 길 부품(lf/route.js)을 붙임 — 판매용 주소(?sale=)로 어느 입구에 들어와도 그 창에서 결제 길이 이어짐 · [무손] 그 밖 v18 전부
   (이전) lf-foot.js · v18 · 261219 · [총괄 · 대표 13:54] 맨 아래 「패밀리 사이트 ▾」를 모든 화면에서 뺌 — 「서비스 고르기」 하나만(같은 이야기 두 개 · 광고처럼 보임) · [무손] 그 밖 v17 전부
   (이전) lf-foot.js · v17 · 261203 · [총괄 · 대표 14:25 「일곱 아이템 수정이 모든 링크에 반영 · 독립된 창으로 넘어가 낭떠러지」] 「패밀리 사이트」 목록을 상품 원장(lf/products.js)에서 읽음 · 사랑흐름 + 일곱 상품 · 같은 창으로 감(새 창 걷음) · 원장을 못 부르면 아래 FAM 그대로
   (이전) lf-foot.js · v16 · 261201 · [소통 대장 311번 공지 · 다섯 방 받음 뒤 · 총괄 지음] ① 서비스 띠(data-lf-svc)가 붙은 화면은 「패밀리 사이트 ▾」를 저절로 뺌(띠와 같은 내용 · 307번) ② 메뉴 줄 「문의」를 카카오 노랑 바탕으로(307번 · 대표님 17시 12분) ③ uriyagi.kr 에서 부르면 「이용약관 · 개인정보처리방침」이 우리 이야기 약관(uriyagi.kr/terms/ · /privacy/)으로(303 · 312번) ④ 다시 그리기 window.LFFoot.paint()(302번 · 앱). [무손] 사업자 정보 · © 줄 · 글자 크기 맞춤 · 그 밖 v15 전부.
@@ -45,26 +46,26 @@
   };
 
   var CSS = ""
-    + ".lfft{padding:12px 16px 14px;margin:18px 0 0;border-top:1px solid #EFE7DA;font-family:inherit;color:#9d8f80}"
+    + ".lfft{padding:12px 16px 14px;margin:18px 0 0;border-top:1px solid #EFE7DA;font-family:inherit;color:#6b5e50}"
     + ".lfft-links{font-size:11px;line-height:1.8;text-align:center}"
-    + ".lfft-links a{color:#9d8f80;text-decoration:none;cursor:pointer;margin:0 5px;white-space:nowrap}"
-    + ".lfft-links a.pv{font-weight:700;color:#7d6f60}"
+    + ".lfft-links a{color:#6b5e50;text-decoration:none;cursor:pointer;margin:0 5px;white-space:nowrap}"
+    + ".lfft-links a.pv{font-weight:700;color:#4f4438}"
     + ".lfft-links a:hover{text-decoration:underline}"
     + ".lfft-links a.kk{background:#FEE500;color:#191919;font-weight:700;border-radius:999px;padding:2px 9px}"   /* ★v16 ② 카카오 노랑 */
     + ".lfft-biz{font-size:8.6px;line-height:1.75;margin-top:4px;text-align:left;word-break:keep-all}"
     + ".lfft-biz span{white-space:nowrap}"
-    + ".lfft-biz a{color:#9d8f80;text-decoration:none}"
+    + ".lfft-biz a{color:#6b5e50;text-decoration:none}"
     + ".lfft-c{font-size:8.6px;line-height:1.75;margin-top:1px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:clip}"
-    + ".lfft-links button.fam{border:0;background:none;font:inherit;font-size:11px;color:#7d6f60;font-weight:700;cursor:pointer;margin:0 5px;padding:0;white-space:nowrap}"
+    + ".lfft-links button.fam{border:0;background:none;font:inherit;font-size:11px;color:#4f4438;font-weight:700;cursor:pointer;margin:0 5px;padding:0;white-space:nowrap}"
     + ".lfft-fam{display:none;max-width:360px;margin:8px auto 6px;background:#fff;border:1px solid #E6DCCB;border-radius:12px;overflow:hidden;text-align:left}"
     + ".lfft-fam.on{display:block}"
     + ".lfft-fam a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #F3EDE3;text-decoration:none;color:#2b2321}"
     + ".lfft-fam a:first-child{border-top:0}"
     + ".lfft-fam .lfam-i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex-shrink:0}"
     + ".lfft-fam .lfam-n{font-size:13px;font-weight:700;display:block}"
-    + ".lfft-fam .lfam-d{font-size:11px;color:#9d8f80;display:block}"
+    + ".lfft-fam .lfam-d{font-size:11px;color:#6b5e50;display:block}"
     + ".lfft-fam .lfam-t{flex:1;min-width:0}.lfft-fam .lfam-g{margin-left:auto;flex-shrink:0;font-size:14px;color:#b5a796;background:none;border:0;padding:0;width:auto;height:auto;border-radius:0;box-shadow:none}"
-    + ".lfft-fam a.here{background:#F8F3EA}.lfft-fam a.here .lfam-g,.lfft-fam a.soon .lfam-g{font-size:10.5px;font-weight:700;background:#ECE3D4;color:#7d6f60;border-radius:999px;padding:2px 8px}"
+    + ".lfft-fam a.here{background:#F8F3EA}.lfft-fam a.here .lfam-g,.lfft-fam a.soon .lfam-g{font-size:10.5px;font-weight:700;background:#ECE3D4;color:#4f4438;border-radius:999px;padding:2px 8px}"
     + ".lfft-fam a.soon{opacity:.55;pointer-events:none}";
   /* ★v12 패밀리 사이트 — 이 목록 하나만 고치면 모든 화면이 같이 바뀜 */
   /* ★v15 · 261126 · [대표 261126 17:53 「위에도 걸려 있고 밑에도 걸려 있으니 고쳐」] 사랑흐름 메인(/)과 서비스 이용(/use/)에서는 패밀리 사이트 단추와 목록을 뺌. 메인 위 「사랑흐름 서비스」 · 「사랑흐름 즐기기」에 다 있음. 다른 화면은 그대로. */
