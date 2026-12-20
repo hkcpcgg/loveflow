@@ -5,7 +5,8 @@ API='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTa
 OUT='loveflow/nori'
 os.makedirs(OUT,exist_ok=True)
 h=open('그때그놀이-017_다복손님용놀이입구_261121.html',encoding='utf-8').read()
-head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.57 · 261219 · 대표 19:02 「올려」 : 「스포츠」 일곱째 「뜀틀 넘기」(/nori/play/vault/) — 그네 옆 · 놀이 창 안에서 열림 · card.js ?v=10 -->
+head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.58 · 261220 · 대표 13:41 「ok」 : 「스포츠」 여덟째 「눈썰매 언덕」(/nori/play/sled/) — 뜀틀 옆 · 놀이 창 안에서 열림 · card.js ?v=11 -->
+<!-- (이전) nori/index.html · v3.57 · 261219 · 대표 19:02 「올려」 : 「스포츠」 일곱째 「뜀틀 넘기」(/nori/play/vault/) — 그네 옆 · 놀이 창 안에서 열림 · card.js ?v=10 -->
 <!-- (이전) nori/index.html · v3.56 · 261219 · 대표 17:28 「올리세요」 : 「스포츠」 여섯째 「그네 방울 차기」(/nori/play/swing/) — 널뛰기 옆 · 놀이 창 안에서 열림 · card.js ?v=9 -->
 <!-- (이전) nori/index.html · v3.55 · 261219 · 대표 16:13 「올리세요」 : 「스포츠」 다섯째 「널뛰기」(/nori/play/neol/) — 트램펄린 옆 · 놀이 창 안에서 열림 · card.js ?v=8 -->
 <!-- (이전) nori/index.html · v3.54 · 261219 · 대표 15:26 「올리세요」 : 「스포츠」 넷째 「트램펄린」(/nori/play/tramp/) — 하프파이프 옆 · 놀이 창 안에서 열림 · card.js ?v=7 -->
