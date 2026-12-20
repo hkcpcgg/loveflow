@@ -171,7 +171,7 @@ function nextTurn(){
 /* 그리기 */
 function rider(x,y,th,tuck,who,alpha,sit,face){face=face||1;
   const zs=Math.max(1,0.6/((G&&G.cam&&G.cam.z)||1))*1.35;cx.save();cx.translate(x,y);cx.rotate(th);cx.scale(zs*face,zs);cx.globalAlpha=alpha;
-  const girl=who==='me',jk=girl?'#D9488B':'#2F8F5B',pt=girl?'#5B4A8A':'#2B3A55';
+  const girl=who==='me',jk=girl?'#D9488B':'#E8692A',pt=girl?'#5B4A8A':'#2B3A55';
   /* 보드 */
   cx.fillStyle='#2B3A55';cx.beginPath();cx.roundRect(-16,-5,13,6,3);cx.roundRect(3,-5,13,6,3);cx.fill();
   /* 무릎 보호대 */
@@ -262,7 +262,7 @@ function tree(x,y,s){cx.fillStyle='#6b4a2e';cx.fillRect(x-2*s,y-8*s,4*s,8*s);cx.
   cx.fillStyle='#fff';cx.beginPath();cx.moveTo(x,y-38*s);cx.lineTo(x-4*s,y-32*s);cx.lineTo(x+4*s,y-32*s);cx.fill()}
 function gy(x){return GND}
 function gang(x){return 0}
-const FANS=[[-TW-25,'#3E7CB1','#E04B4B',1],[-TW-62,'#F2A541','#3E7CB1',0],[-TW-100,'#8E5BB5','#F6E7A8',1],[-TW-138,'#E04B4B','#2F8F5B',0],[-TW-176,'#2F8F5B','#E04B4B',1],
+const FANS=[[-TW-25,'#3E7CB1','#E04B4B',1],[-TW-62,'#F2A541','#3E7CB1',0],[-TW-100,'#8E5BB5','#F6E7A8',1],[-TW-138,'#E04B4B','#E8692A',0],[-TW-176,'#E8692A','#E04B4B',1],
             [TW+25,'#F2A541','#8E5BB5',0],[TW+62,'#3E7CB1','#F2A541',1],[TW+100,'#D9488B','#3E7CB1',0],[TW+138,'#5B4A8A','#F2A541',1],[TW+176,'#E04B4B','#F6E7A8',0]];
 function draw(){
   const R=G.R,cam=G.cam;
@@ -282,7 +282,7 @@ function draw(){
   if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=GND-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
-      cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
+      cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#E8692A':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
   /* 강아지 · 새 */
   for(const d of G.dogs||[])dog(d.x,GND+2,d.col,T,d.run,d.dir);
   for(let i=0;i<4;i++){const px=((T*70+i*160)%2400)-1200,py=-640-i*18+Math.sin(T*1.3+i)*12;bird(px,py,T,i,1.1)}
@@ -309,7 +309,7 @@ function draw(){
     { const nm=R.who==='me'?'나':OPN,z=G.cam.z,ny=-(R.dizzy?110:R.ph==='sit'?62:R.ph==='roll'?70:92)*z-16;
       cx.save();cx.translate(R.x,R.y);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
-      cx.fillStyle=R.who==='me'?'#D9488B':'#2F8F5B';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
+      cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
       cx.beginPath();cx.moveTo(-5,ny+7);cx.lineTo(5,ny+7);cx.lineTo(0,ny+13);cx.fill();
       cx.fillStyle='#fff';cx.fillText(nm,0,ny+1);cx.restore() }
   }
@@ -328,7 +328,7 @@ function draw(){
     cx.font='900 22px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E3A5F';cx.fillText(turns+'바퀴',gx,gy2);
     cx.font='800 13px "Noto Sans KR",sans-serif';
     const msg=!R.held&&R.spin<0.3?'🌀 누르면 빙글':R.held?(late?'이제 떼요!':'돌아가는 중'):'떼었어요 · 착지 준비';
-    cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#2F8F5B';cx.fillText(msg,gx,gy2+46);
+    cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#E8692A';cx.fillText(msg,gx,gy2+46);
     cx.fillStyle='#e5e9ef';cx.beginPath();cx.roundRect(gx-48,gy2+58,96,10,5);cx.fill();
     cx.fillStyle=late?'#F08C00':'#4DA3FF';cx.beginPath();cx.roundRect(gx-48,gy2+58,96*Math.max(0,Math.min(1,tl/Math.max(0.3,R.tAir||tl))),10,5);cx.fill();
     cx.font='600 11px "Noto Sans KR",sans-serif';cx.fillStyle='#667';cx.fillText('내려올 때까지',gx,gy2+82);

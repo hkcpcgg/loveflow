@@ -178,7 +178,7 @@ function nextTurn(){
 /* 그리기 */
 function rider(x,y,th,tuck,who,alpha,sit,face){face=face||1;
   const zs=Math.max(1,0.6/((G&&G.cam&&G.cam.z)||1))*1.35;cx.save();cx.translate(x,y);cx.rotate(th);cx.scale(zs*face,zs);cx.globalAlpha=alpha;
-  const girl=who==='me',jk=girl?'#D9488B':'#2F8F5B',pt=girl?'#5B4A8A':'#2B3A55';
+  const girl=who==='me',jk=girl?'#D9488B':'#E8692A',pt=girl?'#5B4A8A':'#2B3A55';
   /* 보드 */
   cx.fillStyle=girl?'#7FC8E8':'#1E3A5F';cx.beginPath();cx.roundRect(-26,-6,52,6,3);cx.fill();
   cx.fillStyle='#F2C14E';for(const wx of [-16,16]){cx.beginPath();cx.arc(wx,2,3.6,0,TAU);cx.fill()}
@@ -271,7 +271,7 @@ function tree(x,y,s){cx.fillStyle='#6b4a2e';cx.fillRect(x-2*s,y-8*s,4*s,8*s);cx.
 /* 파이프 겉면 높이(강아지 · 안전요원 · 친구 자리) */
 function gy(x){const ax=Math.abs(x);if(ax<=PF)return 0;if(ax<=PF+PR){const u=ax-PF;return -PR+Math.sqrt(PR*PR-u*u)}return LIPY}
 function gang(x){const d=1;return Math.atan2(gy(x+d)-gy(x-d),2*d)}
-const FANS=[[LXL-90,'#3E7CB1','#E04B4B',1],[LXL-160,'#F2A541','#3E7CB1',0],[LXL-230,'#8E5BB5','#F6E7A8',1],[LXL-300,'#E04B4B','#2F8F5B',0],[LXL-380,'#2F8F5B','#E04B4B',1],
+const FANS=[[LXL-90,'#3E7CB1','#E04B4B',1],[LXL-160,'#F2A541','#3E7CB1',0],[LXL-230,'#8E5BB5','#F6E7A8',1],[LXL-300,'#E04B4B','#E8692A',0],[LXL-380,'#E8692A','#E04B4B',1],
             [LXR+90,'#F2A541','#8E5BB5',0],[LXR+165,'#3E7CB1','#F2A541',1],[LXR+240,'#D9488B','#3E7CB1',0],[LXR+310,'#5B4A8A','#F2A541',1],[LXR+390,'#E04B4B','#F6E7A8',0]];
 function draw(){
   const R=G.R,cam=G.cam;
@@ -291,7 +291,7 @@ function draw(){
   if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=LIPY-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
-      cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
+      cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#E8692A':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
   /* 파이프 몸통(나무판) */
   cx.fillStyle='#C9A26B';cx.beginPath();cx.moveTo(-EX,LIPY);cx.lineTo(LXL,LIPY);
   for(let s2=0;s2<=LTOT;s2+=8){const P=pp(s2);cx.lineTo(P.x,P.y)}
@@ -325,7 +325,7 @@ function draw(){
     { const nm=R.who==='me'?'나':OPN,z=G.cam.z,ny=-(R.dizzy?110:R.ph==='sit'?62:R.ph==='roll'?70:92)*z-16;
       cx.save();cx.translate(R.x,R.y);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
-      cx.fillStyle=R.who==='me'?'#D9488B':'#2F8F5B';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
+      cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
       cx.beginPath();cx.moveTo(-5,ny+7);cx.lineTo(5,ny+7);cx.lineTo(0,ny+13);cx.fill();
       cx.fillStyle='#fff';cx.fillText(nm,0,ny+1);cx.restore() }
   }
@@ -344,7 +344,7 @@ function draw(){
     cx.font='900 22px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E3A5F';cx.fillText(turns+'바퀴',gx,gy2);
     cx.font='800 13px "Noto Sans KR",sans-serif';
     const msg=!R.held&&R.spin<0.3?'꾹 누르면 빙글':R.held?(late?'이제 떼요!':'돌아가는 중'):'떼었어요 · 착지 준비';
-    cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#2F8F5B';cx.fillText(msg,gx,gy2+46);
+    cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#E8692A';cx.fillText(msg,gx,gy2+46);
     cx.fillStyle='#e5e9ef';cx.beginPath();cx.roundRect(gx-48,gy2+58,96,10,5);cx.fill();
     cx.fillStyle=late?'#F08C00':'#4DA3FF';cx.beginPath();cx.roundRect(gx-48,gy2+58,96*Math.max(0,Math.min(1,tl/Math.max(0.3,R.tAir||tl))),10,5);cx.fill();
     cx.font='600 11px "Noto Sans KR",sans-serif';cx.fillStyle='#667';cx.fillText('내려올 때까지',gx,gy2+82);
