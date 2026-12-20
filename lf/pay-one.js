@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.6 · 261220 · 총괄 · 상품-1220-03 — 결제 단추를 크리스마스 7번 보내기 단추(lf/send.js .lfs2) 값 그대로: 큰 단추 높이 54 · 둥글기 12 · 17 · 고르기 단추 = .lfs2.s(48 · 테두리 1.5 감색 · 12 · 14.5) · 고른 것은 감색 채움 · 새로 지은 꼴 없음
+   현재 버전 ▶ lf/pay-one.js · v6.7 · 261220 · 상품-1220-04 ① 큰 단추 글 「동의하고 결제하기 · 금액」 — 360 한 줄
+   (이전) lf/pay-one.js · v6.6 · 261220 · 총괄 · 상품-1220-03 — 결제 단추를 크리스마스 7번 보내기 단추(lf/send.js .lfs2) 값 그대로: 큰 단추 높이 54 · 둥글기 12 · 17 · 고르기 단추 = .lfs2.s(48 · 테두리 1.5 감색 · 12 · 14.5) · 고른 것은 감색 채움 · 새로 지은 꼴 없음
    (이전) lf/pay-one.js · v6.5 · 261219 · 총괄-1219-36 · 공통 부품 「길」(lf/route.js)을 스스로 불러 꽂음 — 결제 상자를 쓰는 모든 상품이 같은 무료 · 유료 판정 · render 에 free(상자, 판정) 를 주면 무료 길일 때 그 상자를 대신 그림 · 판매용 주소(?sale=)는 결제 줄 「들어온 길」에 남음 · [무손] 그 밖 v6.4 전부
    (이전) lf/pay-one.js · v6.4 · 261214 · [총괄-1214-03 ⑫ · AI-1213-07 크로스 점검] 마음 카드 · 홍보 페이지 결제 상자에도 「결제 · 환불 안내를 보내 드릴 이메일」 한 칸(lf/email.js v1.1 · 결제 화면 pay.html 과 같은 부품) · 결제하기 누를 때 확인 · 주문(pend.em)에 담았다가 돌아와 결제 서버 tossConfirm 요청에 &email=(서버 v10 이 주문 줄 이메일 칸에 적음). [무손] 그 밖 v6.3 전부.
    (이전) lf/pay-one.js · v6.3 · 261212 · [운영-1212-04 ③ 카카오 로그인 하나] 결제가 끝나면(승인 이음 성공) 주문번호를 lf/acct.js 로 넘김 — 로그인한 손님이면 마음 카드 서버 22 계정 장부에 주문번호 ↔ 회원번호 · 아니면 휴대폰에 기억만 · [무손] 그 밖 v6.2 전부
@@ -307,7 +308,7 @@
           + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
           + wayHtml(W)
           + '<div class="lfpoEm"></div>'
-          + '<div class="wcard">' + (o.kind === 'card' ? '<input type="checkbox" class="ag" checked hidden><p class="s agt">주문 내용과 <a href="/trust.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a> · <a href="/trust.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했고, 결제에 동의합니다</p><button type="button" class="go" style="margin-top:6px">동의하고 카드로 결제하기 · ' + won(n) + '</button>'
+          + '<div class="wcard">' + (o.kind === 'card' ? '<input type="checkbox" class="ag" checked hidden><p class="s agt">주문 내용과 <a href="/trust.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a> · <a href="/trust.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했고, 결제에 동의합니다</p><button type="button" class="go" style="margin-top:6px">동의하고 결제하기 · ' + won(n) + '</button>'
           : '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label><button type="button" class="go" style="margin-top:8px">구매하기</button>') + '</div>'
           + grpHtml(W) + '</div>';
       } else
@@ -330,7 +331,7 @@
         mth = tr ? 'TRANSFER' : 'CARD';
         Array.prototype.forEach.call(el.querySelectorAll('.pw button'), function(x){ x.classList.toggle('on', x === b); });
         var t = el.querySelector('.trn'); if (t) { t.hidden = !tr; }
-        if (o.confirm) { var g = el.querySelector('.go'); if (g) { g.textContent = '동의하고 ' + (tr ? '계좌이체로' : '카드로') + ' 결제하기 · ' + won(n); } }
+        if (o.confirm) { var g = el.querySelector('.go'); if (g) { g.textContent = '동의하고 결제하기 · ' + won(n);   /* v6.7 360 한 줄(결제 방법은 위 고르기 단추가 보여 줌) */ } }
         tip(el, '');
       }; });
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
