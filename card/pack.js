@@ -1,4 +1,5 @@
-/* ★ card/pack.js · v2.1 · 261218 18:10 · 총괄 · [대표 17:50 「하얀 꽃 · 꽃말 어디 갔지」] 12/14 대표 OK 흰 포인세티아 + 두 줄을 선물 빨강 봉투(gift)에 붙임 · LFPack.orn(t) · ornLines(t) 로 카톡 그림도 같게 · [무손] v2.0 전부 */
+/* ★ card/pack.js · v2.2 · 261220 · 상품 공사 · [대표 12/20 15:02 「새해는 새해 우표 · 사랑흐름 도장 원형 · 디테일 · 福은 뭐야」] 새해 우표 넷(붉은 양 · 해돋이 · 방패연 · 정미년 · ny) — random(true)일 때만 · 크리스마스 무작위에는 안 섞임 · 사랑흐름(lf) 동그란 도장을 겹 테 · 둘레 글(LOVE FLOW · 사랑흐름) · 인주 결로 · [무손] 그 밖 v2.1 */
+/* (이전) ★ card/pack.js · v2.1 · 261218 18:10 · 총괄 · [대표 17:50 「하얀 꽃 · 꽃말 어디 갔지」] 12/14 대표 OK 흰 포인세티아 + 두 줄을 선물 빨강 봉투(gift)에 붙임 · LFPack.orn(t) · ornLines(t) 로 카톡 그림도 같게 · [무손] v2.0 전부 */
 /* (이전) ★ card/pack.js · v2.0 · 261218 17:50 · 총괄 · [대표 17:43 「며칠 전 지어 놓은 빨간 봉투 어디 갔지」] 대표 선물권 빨간 봉투(gift-1)와 금빛 하트 봉인(gold)을 원본에 넣음 · 다른 화면도 이 이름으로 꺼내 씀 · [무손] 그 밖 v1.9 전부 */
 /* (이전) ★ card/pack.js · v1.9 · 261218 · 총괄 · [대표 17:16] 보딩 패스 · 옛 우체국 봉투의 덮개 밑 글(끝만 비침) 걷음 · [무손] 그 밖 v1.8 전부 */
 /* ★ 현재 버전 ▶ card/pack.js · v1.8 · 261218 · [대표 15:30] 봉투 위 덮개(삼각형)를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게 — 밝은 봉투에서 덮개만 회색으로 보이던 것
@@ -97,7 +98,8 @@
     { k: 'magpie', n: '까치', bg: '#DCE8F0' }, { k: 'pine', n: '소나무', bg: '#E6EDDA' }, { k: 'snowman', n: '눈사람', bg: '#DDE6F3' },
     { k: 'tree', n: '트리', bg: '#F3E1D9' }, { k: 'yeontan', n: '연탄', bg: '#EDE4D6' }, { k: 'bungeo', n: '붕어빵', bg: '#F4E7CF' },
     { k: 'gyul', n: '귤', bg: '#E7EED9' }, { k: 'bell', n: '종', bg: '#F1E3D3' }, { k: 'candle', n: '촛불', bg: '#E9DDE6' },
-    { k: 'sled', n: '썰매', bg: '#E1EAF1' }, { k: 'hanok', n: '한옥 지붕', bg: '#EFE6D8' }, { k: 'dongbaek', n: '동백', bg: '#E6EEE2' }];
+    { k: 'sled', n: '썰매', bg: '#E1EAF1' }, { k: 'hanok', n: '한옥 지붕', bg: '#EFE6D8' }, { k: 'dongbaek', n: '동백', bg: '#E6EEE2' },
+    { k: 'nysheep', n: '붉은 양', bg: '#F5E6DA', ny: 1 }, { k: 'nysun', n: '해돋이', bg: '#F4E9D6', ny: 1 }, { k: 'nyyeon', n: '방패연', bg: '#E3ECF3', ny: 1 }, { k: 'nyjeongmi', n: '정미년', bg: '#F3E0D6', ny: 1 }];   /* v2.2 새해 우표 넷(ny) — 새해 그림일 때만 나옴 */
   function stampOf(k) { for (var i = 0; i < STAMP.length; i++) { if (STAMP[i].k === k) { return STAMP[i]; } } return STAMP[0]; }
   function perf(w, h, r) {   /* 톱니 테두리 — 가장자리를 반원으로 깎은 모양 */
     var d = 'M0 0', s = r * 2, i;
@@ -124,11 +126,33 @@
     if (k === 'hanok') { return '<path d="M6 30q26-14 52 0l-4 4q-22-10-44 0z" fill="#3B3F4A"/><path d="M8 30q-2-6-4-6M56 30q2-6 4-6" stroke="#3B3F4A" stroke-width="3" fill="none"/><rect x="14" y="34" width="36" height="18" fill="#E8D9BE"/><rect x="20" y="38" width="8" height="10" fill="#8E6B45"/><rect x="36" y="38" width="8" height="10" fill="#8E6B45"/><path d="M8 30q24-10 48 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>'; }
     return '<path d="M16 46q6-14 16-12" stroke="#1F5B3A" stroke-width="3" fill="none"/><path d="M14 44c-4-8 6-12 10-6" fill="#2F7D4F"/><g fill="#C8202F"><circle cx="34" cy="24" r="8"/><circle cx="44" cy="30" r="8"/><circle cx="40" cy="42" r="8"/><circle cx="28" cy="40" r="8"/><circle cx="26" cy="30" r="7"/></g><circle cx="35" cy="33" r="5" fill="#F5C842"/>';
   }
+  function nyMotif(k) {   /* v2.2 새해 우표 그림 */
+    if (k === 'nysheep') { return '<circle cx="14" cy="14" r="5" fill="#E8A13A" opacity=".85"/>'
+      + '<g fill="#C9443B"><circle cx="24" cy="30" r="7"/><circle cx="33" cy="27" r="7"/><circle cx="42" cy="30" r="7"/><circle cx="21" cy="38" r="7"/><circle cx="30" cy="40" r="8"/><circle cx="40" cy="39" r="7"/></g>'
+      + '<g fill="#E06A5C"><circle cx="27" cy="29" r="2.4"/><circle cx="36" cy="27" r="2.4"/><circle cx="33" cy="37" r="2.4"/><circle cx="24" cy="37" r="2.2"/></g>'
+      + '<path d="M44 26q8-4 10 4t-4 10q-6 2-8-4z" fill="#3A2A26"/><circle cx="50" cy="31" r="1.2" fill="#fff"/>'
+      + '<path d="M47 27q-5-1-5 3t4 3q2-1 1-3" fill="none" stroke="#D9A63A" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M24 46v7M30 47v7M37 47v7M42 46v7" stroke="#3A2A26" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<path d="M8 56h48" stroke="#B9A184" stroke-width="1.5"/>'; }
+    if (k === 'nysun') { return '<rect x="5" y="5" width="54" height="40" fill="#F8DCC0"/>'
+      + '<circle cx="32" cy="36" r="12" fill="#D23A2E"/><circle cx="32" cy="36" r="16" fill="#E8743A" opacity=".25"/>'
+      + '<path d="M5 42l12-12 9 8 8-10 12 12 8-6 5 4v10H5z" fill="#2D4E6E"/><path d="M5 46l14-10 10 8 10-8 12 9 8-4v7H5z" fill="#1F3A55"/>'
+      + '<path d="M5 52q6-3 12 0t12 0 12 0 12 0 6 0M5 56q6-3 12 0t12 0 12 0 12 0 6 0" fill="none" stroke="#7FA6C6" stroke-width="1.4"/>'
+      + '<text x="32" y="16" text-anchor="middle" font-size="8" font-weight="800" fill="#8A2A1F" font-family="serif" letter-spacing="1">2027</text>'; }
+    if (k === 'nyyeon') { return '<g transform="rotate(-8 30 28)"><rect x="14" y="10" width="32" height="38" rx="1.5" fill="#FBF6EC" stroke="#5A4A3A" stroke-width="1"/>'
+      + '<path d="M14 10h32v7H14z" fill="#C8202F"/><path d="M14 17h32v3H14z" fill="#2F5FA8"/><circle cx="30" cy="31" r="6.5" fill="' + '#E3ECF3' + '" stroke="#5A4A3A" stroke-width="1"/>'
+      + '<path d="M22 48q-2 4 0 8M38 48q2 4 0 8" stroke="#C8202F" stroke-width="1.6" fill="none"/></g>'
+      + '<path d="M44 44q6 4 12 12" stroke="#5A4A3A" stroke-width=".9" fill="none"/>'; }
+    return '<circle cx="32" cy="30" r="21" fill="none" stroke="#B3242C" stroke-width="1.4"/>'
+      + '<text x="32" y="29" text-anchor="middle" font-size="17" font-weight="800" fill="#B3242C" font-family="serif">丁未</text>'
+      + '<text x="32" y="43" text-anchor="middle" font-size="9" font-weight="800" fill="#1F3A55" font-family="serif" letter-spacing="1">2027</text>'
+      + '<path d="M14 52q18-6 36 0" stroke="#D9A63A" stroke-width="1.4" fill="none"/>';
+  }
   function stampSvg(k) {
     var s = stampOf(k);
     return svg('-4 -4 72 84', '<path d="' + perf(64, 76, 2) + '" fill="#FBF7EE" stroke="rgba(0,0,0,.12)" stroke-width=".6"/>'
       + '<rect x="5" y="5" width="54" height="66" fill="' + s.bg + '"/><rect x="5" y="5" width="54" height="66" fill="none" stroke="#8E7B62" stroke-width=".8"/>'
-      + '<g transform="translate(0 2)">' + motif(s.k) + '</g>'
+      + '<g transform="translate(0 2)">' + (s.ny ? nyMotif(s.k) : motif(s.k)) + '</g>'
       + '<text x="32" y="67" text-anchor="middle" font-size="7.5" font-weight="700" fill="#5A4A3A" font-family="serif">사랑흐름</text>', ' width="100%" height="100%"');
   }
 
@@ -182,7 +206,14 @@
     if (k === 'chuk') { return svg('0 0 100 100', '<circle cx="50" cy="50" r="44" fill="none" stroke="' + RED + '" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="700" fill="' + RED + '" font-family="serif">축</text>', ' width="100%" height="100%"'); }
     if (k === 'name') { return sq(nameOf(from)); }
     if (k === 'post') { return svg('0 0 200 60', '<rect x="3" y="3" width="194" height="54" rx="8" fill="none" stroke="' + RED + '" stroke-width="4"/><text x="100" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="' + RED + '" font-family="serif">사랑흐름 우체국</text><text x="100" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="' + RED + '" font-family="serif" letter-spacing="4">정성 배달</text>', ' width="100%" height="100%"'); }
-    return svg('0 0 100 100', '<circle cx="50" cy="50" r="46" fill="' + RED + '"/><circle cx="50" cy="50" r="39" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="serif">사랑</text><text x="50" y="72" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="serif">흐름</text>', ' width="100%" height="100%"');
+    return svg('0 0 100 100', '<defs><filter id="lfpkInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45"/><feComposite in="SourceGraphic" operator="in"/></filter>'
+      + '<path id="lfpkTop" d="M20 50a30 30 0 0 1 60 0"/><path id="lfpkBot" d="M17 50a33 33 0 0 0 66 0"/></defs>'
+      + '<g filter="url(#lfpkInk)"><circle cx="50" cy="50" r="47" fill="' + RED + '"/>'
+      + '<circle cx="50" cy="50" r="42.5" fill="none" stroke="#FBF3EA" stroke-width="1.6"/><circle cx="50" cy="50" r="27" fill="none" stroke="#FBF3EA" stroke-width="1.2"/>'
+      + '<text font-size="8.6" font-weight="800" fill="#FBF3EA" font-family="sans-serif" letter-spacing="2.2"><textPath href="#lfpkTop" startOffset="50%" text-anchor="middle">LOVE FLOW</textPath></text>'
+      + '<text font-size="8" font-weight="800" fill="#FBF3EA" font-family="serif" letter-spacing="3"><textPath href="#lfpkBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">· 사랑흐름 ·</textPath></text>'
+      + '<text x="50" y="48" text-anchor="middle" font-size="17" font-weight="900" fill="#FBF3EA" font-family="serif">사랑</text><text x="50" y="66" text-anchor="middle" font-size="17" font-weight="900" fill="#FBF3EA" font-family="serif">흐름</text>'
+      + '<path d="M38 52h24" stroke="#FBF3EA" stroke-width=".9"/></g>', ' width="100%" height="100%"');   /* v2.2 대표 12/20 15:02 「사랑흐름 도장 원형 · 디테일」 — 겹 테 · 둘레 글 · 인주 결 */
   }
 
   /* ── 봉인 넷 ── */
@@ -203,7 +234,10 @@
   function sound(k) { try { if (window.LFFx && LFFx.sfx) { LFFx.sfx(k || 'dingdong'); } } catch (e) { } }
 
   function keys(a) { return a.map(function (x) { return x.k; }); }
-  function random() { return { env: pickOne(keys(ENV)), stamp: pickOne(keys(STAMP)), post: today(), chop: pickOne(keys(CHOP)), seal: pickOne(keys(SEAL)), sound: pickOne(keys(SOUND)) }; }
+  function nyKeys() { return keys(STAMP.filter(function (x) { return x.ny; })); }
+  var NYX = ['gift', 'holly', 'check'];   /* v2.2 새해에 안 쓰는 크리스마스 봉투(포인세티아 · 호랑가시 · 초록 체크) */
+  function nyEnv(k) { var e = envOf(k); return NYX.indexOf(e.t) < 0; }
+  function random(ny) { return { env: pickOne(ny ? keys(ENV.filter(function (e) { return NYX.indexOf(e.t) < 0; })) : keys(ENV)), stamp: pickOne(ny ? nyKeys() : keys(STAMP.filter(function (x) { return !x.ny; }))), post: today(), chop: pickOne(keys(CHOP)), seal: pickOne(keys(SEAL)), sound: pickOne(keys(SOUND)) }; }
   function fix(p) {   /* 빠지거나 모르는 값은 무작위로 채움(옛 카드 · 다른 기기) */
     var r = random(); p = p || {};
     function ok(list, v) { return keys(list).indexOf(v) >= 0; }
@@ -313,5 +347,5 @@
   }
 
   window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopHtml: chopHtml, txtCode: txtCode, txtOf: txtOf, txtRound: txtRound,
-    envSvg: envSvg, orn: orn, ornLines: ornLines, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
+    envSvg: envSvg, nyEnv: nyEnv, orn: orn, ornLines: ornLines, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
 })();
