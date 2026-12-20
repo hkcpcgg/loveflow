@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/board/index.html 의 engine.js · v1.0.1 · 261219 · 대표 12:06 「한 바퀴 돌았는데 세 바퀴?」 → 손을 뗄 때 막 넘긴 바퀴(0.22바퀴 안)는 거기서 멈춤(전엔 한 바퀴를 더 돌았음) · 「○ 바퀴!」 글이 사라진 뒤 다시 보이던 흠 고침
    (이전) v1.0 · 261219 · 스포츠 첫째 「스노보드 하늘 돌기」(대표 11:57 「생각보다 훌륭해요 · 올리세요」 · 시안 아티팩트 v0.5 그대로)
    대표 말씀 차례(12/19 11:19 ~ 11:51):
@@ -178,7 +179,7 @@ function nextTurn(){
 /* 그리기 */
 function rider(x,y,th,tuck,who,alpha,sit){
   cx.save();cx.translate(x,y);cx.rotate(th);cx.scale(1.35,1.35);cx.globalAlpha=alpha;
-  const girl=who==='me',jk=girl?'#D9488B':'#2F8F5B',pt=girl?'#5B4A8A':'#2B3A55';
+  const girl=who==='me',jk=girl?'#D9488B':'#E8692A',pt=girl?'#5B4A8A':'#2B3A55';
   /* 보드 */
   cx.fillStyle=girl?'#7FC8E8':'#1E3A5F';cx.beginPath();cx.roundRect(-32,-4,64,7,4);cx.fill();
   cx.fillStyle='#fff';cx.fillRect(-14,-3,28,2);
@@ -212,7 +213,7 @@ function rider(x,y,th,tuck,who,alpha,sit){
   cx.fillStyle='#8fd3ff';cx.beginPath();cx.roundRect(hx+3,hy-2,7,4,2);cx.fill();
   cx.restore();
 }
-const FANS=[[1680,'#3E7CB1','#E04B4B',1],[1735,'#F2A541','#3E7CB1',0],[1800,'#8E5BB5','#F6E7A8',1],[1870,'#E04B4B','#2F8F5B',0],[1935,'#2F8F5B','#E04B4B',1],[2010,'#F2A541','#8E5BB5',0],[2085,'#3E7CB1','#F2A541',1],[2160,'#D9488B','#3E7CB1',0],[2240,'#5B4A8A','#F2A541',1],[2320,'#E04B4B','#F6E7A8',0],[2400,'#2F8F5B','#D9488B',1]];
+const FANS=[[1680,'#3E7CB1','#E04B4B',1],[1735,'#F2A541','#3E7CB1',0],[1800,'#8E5BB5','#F6E7A8',1],[1870,'#E04B4B','#E8692A',0],[1935,'#E8692A','#E04B4B',1],[2010,'#F2A541','#8E5BB5',0],[2085,'#3E7CB1','#F2A541',1],[2160,'#D9488B','#3E7CB1',0],[2240,'#5B4A8A','#F2A541',1],[2320,'#E04B4B','#F6E7A8',0],[2400,'#E8692A','#D9488B',1]];
 function fan(x,y,jk,hat,girl,t,mood,i){
   const bob=mood==='yay'?-Math.abs(Math.sin(t*9+i))*10:Math.sin(t*2+i)*1.2;
   cx.save();cx.translate(x,y+bob);cx.scale(1.15,1.15);
@@ -276,13 +277,13 @@ function draw(){
   for(const [fx,c] of [[620,'#B5307A'],[900,'#1E3A5F']]){cx.strokeStyle='#666';cx.lineWidth=2;cx.beginPath();cx.moveTo(fx,gy(fx));cx.lineTo(fx,gy(fx)-46);cx.stroke();cx.fillStyle=c;cx.beginPath();cx.moveTo(fx,gy(fx)-46);cx.lineTo(fx+22,gy(fx)-40);cx.lineTo(fx,gy(fx)-34);cx.fill()}
   cx.fillStyle='#B5307A33';for(let x=500;x<1000;x+=40){cx.fillRect(x,gy(x)-1,20,3)}
   /* 구경꾼(펜스 뒤) */
-  const T=G.clock||0,mood=!G.mood?'':(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
+  const T=G.clock||0,mood=!G.mood?(G.R?'yay':''):(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
   FANS.forEach((f,i)=>fan(f[0],gy(f[0])-4,f[1],f[2],f[3],T,mood,i));
   /* 응원 말풍선: 다음 차례 화면까지 계속 */
-  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=ok?['와아!','잘한다!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
+  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=gy(f[0])-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
-      cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
+      cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#E8692A':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
   /* 구경꾼 펜스 */
   cx.fillStyle='#e8742a';for(let x=1600;x<2600;x+=14){cx.fillRect(x,gy(x)-20,3,20)}for(let x=1600;x<2600;x+=14)cx.fillRect(x,gy(x)-18,14,3);
   /* 흰둥이 · 누렁이 */
@@ -299,7 +300,7 @@ function draw(){
     { const nm=R.who==='me'?'나':OPN,z=G.cam.z,ny=-(R.ph==='sit'?62:R.ph==='roll'?70:92)*z-16;
       cx.save();cx.translate(R.x,R.y);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
-      cx.fillStyle=R.who==='me'?'#D9488B':'#2F8F5B';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
+      cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
       cx.beginPath();cx.moveTo(-5,ny+7);cx.lineTo(5,ny+7);cx.lineTo(0,ny+13);cx.fill();
       cx.fillStyle='#fff';cx.fillText(nm,0,ny+1);cx.restore() }
     if(R.ph==='ride'&&R.v>300){cx.strokeStyle='#ffffffaa';cx.lineWidth=2;for(let i=0;i<5;i++){const yy=R.y-10-i*9;cx.beginPath();cx.moveTo(R.x-50-i*12,yy);cx.lineTo(R.x-90-i*12,yy);cx.stroke()}}

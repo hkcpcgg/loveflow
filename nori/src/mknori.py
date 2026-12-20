@@ -5,7 +5,15 @@ API='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTa
 OUT='loveflow/nori'
 os.makedirs(OUT,exist_ok=True)
 h=open('그때그놀이-017_다복손님용놀이입구_261121.html',encoding='utf-8').read()
-head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.51 · 261219 · 대표 11:57 「올리세요」 : 새 칸 「스포츠」 첫째 「스노보드 하늘 돌기」(/nori/play/board/) — 골목 놀이 칸 아래 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=4 -->
+head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.59 · 261220 · 대표 15:57 「다 한꺼번에」 : 「스포츠」 아홉째 「긴 줄넘기」(/nori/play/rope/) · 열째 「봅슬레이」(/nori/play/bob/) · card.js ?v=12 -->
+<!-- (이전) nori/index.html · v3.58 · 261220 · 대표 13:41 「ok」 : 「스포츠」 여덟째 「눈썰매 언덕」(/nori/play/sled/) — 뜀틀 옆 · 놀이 창 안에서 열림 · card.js ?v=11 -->
+<!-- (이전) nori/index.html · v3.57 · 261219 · 대표 19:02 「올려」 : 「스포츠」 일곱째 「뜀틀 넘기」(/nori/play/vault/) — 그네 옆 · 놀이 창 안에서 열림 · card.js ?v=10 -->
+<!-- (이전) nori/index.html · v3.56 · 261219 · 대표 17:28 「올리세요」 : 「스포츠」 여섯째 「그네 방울 차기」(/nori/play/swing/) — 널뛰기 옆 · 놀이 창 안에서 열림 · card.js ?v=9 -->
+<!-- (이전) nori/index.html · v3.55 · 261219 · 대표 16:13 「올리세요」 : 「스포츠」 다섯째 「널뛰기」(/nori/play/neol/) — 트램펄린 옆 · 놀이 창 안에서 열림 · card.js ?v=8 -->
+<!-- (이전) nori/index.html · v3.54 · 261219 · 대표 15:26 「올리세요」 : 「스포츠」 넷째 「트램펄린」(/nori/play/tramp/) — 하프파이프 옆 · 놀이 창 안에서 열림 · card.js ?v=7 -->
+<!-- (이전) nori/index.html · v3.53 · 261219 · 대표 14:49 「갑시다」 : 「스포츠」 셋째 「하프파이프」(/nori/play/pipe/) — 스키 점프 옆 · 놀이 창 안에서 열림 · card.js ?v=6 -->
+<!-- (이전) nori/index.html · v3.52 · 261219 · 대표 14:08 「올리시고」 : 「스포츠」 둘째 「스키 점프」(/nori/play/ski/) — 스노보드 옆 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=5 · 공용 푸터 ?v=18 원본에도(총괄 ac79328) -->
+<!-- (이전) nori/index.html · v3.51 · 261219 · 대표 11:57 「올리세요」 : 새 칸 「스포츠」 첫째 「스노보드 하늘 돌기」(/nori/play/board/) — 골목 놀이 칸 아래 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=4 -->
 <!-- (이전) v3.50 · 261219 · 대표 09:58 OK : 골목 놀이 열째 「연날리기」(/nori/play/kite/) — 첫 화면 골목 놀이 칸 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=3 -->
 <!-- (이전) v3.49 · 261218 · 대표 19:57 OK : 골목 놀이 아홉째 「나무 탑 뽑기」(/nori/play/tower/) — 첫 화면 골목 놀이 칸 · 놀이 창 안에서 열림(결과 카드 · 선물 · 판 기록) · card.js ?v=2 -->
 <!-- (이전) v3.48 · 261218 · 대표 13:25 · 13:53 · 14:59 : 첫 화면 청소 — 「○○에서 즐기는 옛 놀이 · 게임 · 푸짐한 선물」 줄 걷음(띠에서 돎) · 놀이 수 · 앱 설치 줄 걷음 · 한 문장 「혼자서도 · 둘이서도 · 여럿이 함께 옛 놀이 · 게임을 즐겨요」 · 「집에서 하기 · 링크 복사」는 만들지 않음(대표 15:23 · 아래 「공유하기」가 사업장 번호 붙은 링크를 보내고 · 복사함 · 「홈 화면에 추가」 그대로) -->
@@ -38,7 +46,7 @@ head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.51 · 261219 · 대표 
 assert h.count('<head>')==1
 h=h.replace('<meta name="robots" content="noindex">\n','').replace('<meta name="robots" content="noindex">','')  # 원본 시험판 검색 제외 줄은 손님 화면에서 뺌(총괄 335번 ④)
 h=h.replace('<head>','<head>\n'+head,1)
-h=h.replace('<script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>','<script src="/lf-foot.js" defer></script>')
+h=h.replace('<script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>','<script src="/lf-foot.js?v=18" defer></script>')  # 총괄 ac79328(12/19 13:55) 의 ?v=18 을 원본에도
 h=h.replace('<script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>','<script src="/lf/svc-strip.js" defer></script>')  # 서비스 띠(대표 「띠 올려」 12월 2일 16시 33분)
 # 표준 사전 v1(825번): 점검기가 주석 속 옛 말도 세므로 주석 안의 「한 판」 · 「사장님」만 바꿈(보이는 말은 src 에서 고침)
 import re as _re
