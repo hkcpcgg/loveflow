@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/swing/index.html 의 engine.js · v1.0 · 261219 · 스포츠 여섯째 「그네 방울 차기」(대표 17:28 「올리세요」 · 시안 아티팩트 v0.4 그대로)
    대표 말씀 차례(16:30 ~ 16:44): 차기가 안 먹힘 → 발을 뻗는 0.42초 동안 계속 판정 · 헛발질이면 곧 다시 차기 · 까닭 알림 / 한 번 찼는데 두 번 울림 → 쇠종 「띵~」 한 번 / 다복이 한 번 오를 때 두 번 침 → 앞으로 한 번 오를 때 방울은 한 번
    놀이: 나무 그네 틀 · 서서 타기 · 🟡 통 = 맨 아래 빛나는 곳에서(밖에서 누르면 힘이 빠짐) · 🔔 차기 = 앞으로 올라 방울에 닿을 때 · 방울 셋 100 · 200 · 300점(딱 맞으면 +50) · 한 차례 20초 · 넘어짐 없음
@@ -238,14 +239,18 @@ function draw(){
   cx.fillStyle='#bfe0b4';cx.beginPath();cx.moveTo(-EX,GND);for(let x=-EX;x<=EX;x+=40)cx.lineTo(x,GND-150-50*Math.abs(Math.sin(x*0.004)));cx.lineTo(EX,GND);cx.fill();
   cx.fillStyle='#d9b77e';for(let x=-EX;x<EX;x+=34){cx.beginPath();cx.roundRect(x,GND-70,22,70,8);cx.fill()}cx.fillRect(-EX,GND-50,EX*2,10);
   cx.fillStyle='#8fc77c';cx.fillRect(-EX,GND,EX*2,1200);
-  /* 구경꾼: 왼쪽 = 나 응원단 · 오른쪽 = 다복 응원단 · 방울을 울리면 그 쪽만 환호 */
-  const hot=(G.mood&&G.mood.k==='yay')?G.mood.who:(G.cheer&&T-G.cheer.t0<1.3)?G.cheer.who:null;
-  const fm=f=>(hot===(f[0]<0?'me':'db'))?'yay':'';
-  FANS.forEach((f,i)=>fan(f[0],GND-2,f[1],f[2],f[3],T,fm(f),i));
+  /* 구경꾼: 편 가르지 않음(대표 12/20) — 선수가 있는 동안 모두 내내 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
+  const fall=false,msOK=false;
+  const aw=false;
+  const good=(G.mood&&G.mood.k==='yay')||(G.cheer&&T-G.cheer.t0<1.3),ccol=G.R&&G.R.who==='db'?'#2F8F5B':'#D9488B';
+  const fm=(f,i)=>{if(fall)return msOK?'clap':'oh';if(aw)return 'aw';return G.R?(i%3===0?'clap':'yay'):''};
+  FANS.forEach((f,i)=>fan(f[0],GND-2,f[1],f[2],f[3],T,fm(f,i),i));
   cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
-  FANS.forEach((f,i)=>{if(!fm(f))return;const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const W2=['띵~!','잘한다!','와아!','최고!'],w=W2[(i+Math.floor(T*0.9+i*0.37))%4],y=GND-78-ph*12;
+  FANS.forEach((f,i)=>{const m=fm(f,i);if(!m)return;const ph=(T*0.9+i*0.37)%2;if(ph>1)return;
+    const W2=m==='oh'?['괜찮아?','어떡해…','조심!']:(fall&&m==='clap')?['괜찮대!','힘내!','다음엔 된다!']:m==='aw'?['아쉬워!','다시 해 봐!','괜찮아!']:good?['띵~!','잘했어!','최고!','멋져!','짝짝짝!']:['힘내!','와아!','잘한다!','할 수 있어!'];
+    const y=GND-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
     cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();
-    cx.fillStyle=f[0]<0?'#D9488B':'#2F8F5B';cx.fillText(w,f[0],y);cx.globalAlpha=1});
+    cx.fillStyle=(m==='oh'||m==='aw')?'#5b6470':ccol;cx.fillText(w,f[0],y);cx.globalAlpha=1});
   /* 새: 높이 · 낮게 */
   for(let i=0;i<3;i++){const px=((T*70+i*160)%2600)-1300,py=-820-i*18+Math.sin(T*1.3+i)*12;bird(px,py,T,i,1.3)}
   for(let i=0;i<3;i++){const sp2=55+i*12,px=1400-((T*sp2+i*700)%2800),py=GND-210-i*60+Math.sin(T*1.7+i*2)*14;bird(px,py,T,i+5,2.2)}

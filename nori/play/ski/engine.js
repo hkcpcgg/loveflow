@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/ski/index.html 의 engine.js · v1.0 · 261219 · 스포츠 둘째 「스키 점프」(대표 14:08 「좋습니다 · 올리시고」 · 시안 아티팩트 v0.8 그대로)
    대표 말씀 차례(12/19 12:51 ~ 13:57): 까마득한 높이 · 활강 → 끝에서 하늘로 치솟았다 떨어짐 → 끝을 더 치켜 올림 · 실수 더 → 넘어지면 별 빙글빙글 + 안전요원
    → 활주로 아래 바닥 넉넉하게 · 점프대 길게 → 날카로운 곳 모두 둥글게 · 활주로 위에서는 안 넘어짐 · 안전요원 둘이 아래에서(위에서 내려오면 부딪침) · 들것 없음
@@ -343,10 +344,10 @@ function draw(){
   const fz=Math.round(13/Math.max(0.3,G.cam.z));cx.font='800 '+fz+'px sans-serif';cx.textAlign='center';cx.fillStyle='#7a8aa0';
   for(let m=80;m<=230;m+=10){const x=m*PX;cx.fillText(m+'',x,gy(x)+fz*1.3);cx.fillRect(x-2,gy(x)-1,4,fz*0.4)}
   /* 구경꾼(펜스 뒤) */
-  const T=G.clock||0,mood=!G.mood?'':(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
+  const T=G.clock||0,mood=!G.mood?(G.R?'yay':''):(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
   FANS.forEach((f,i)=>fan(f[0],gy(f[0])-4,f[1],f[2],f[3],T,mood,i));
   /* 응원 말풍선: 다음 차례 화면까지 계속 */
-  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=ok?['와아!','잘한다!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
+  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=gy(f[0])-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
       cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
