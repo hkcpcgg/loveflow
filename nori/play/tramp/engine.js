@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/tramp/index.html 의 engine.js · v1.0 · 261219 · 스포츠 넷째 「트램펄린」(대표 15:26 「반영해서 올리세요」 · 시안 아티팩트 v0.5 그대로)
    대표 말씀 차례(12/19 15:09 ~ 15:26): 판을 친구들 눈높이로 낮춤 → 판 위에 서서 시작 · 안전 그물 걷음 · 판 넓힘(반폭 300)
    → 단추 둘: 왼쪽 🟡 통(판에 닿을 때 = 더 높이) · 오른쪽 🌀 빙글(3m 넘게 뜨면 열림 · 하늘에서 누르는 동안 돌기) · 처음은 몸 풀기(세지 않음)
@@ -270,7 +271,7 @@ function draw(){
   cx.fillStyle=sky;cx.fillRect(0,0,W,H);
   cx.fillStyle='#fff8d8';cx.beginPath();cx.arc(W*0.82,H*0.16,24,0,TAU);cx.fill();
   cx.save();cx.translate(W/2,H*0.42);cx.scale(cam.z,cam.z);cx.translate(-cam.x,-cam.y);
-  const T=G.clock||0,mood=!G.mood?'':(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay',EX=1600;
+  const T=G.clock||0,mood=!G.mood?(G.R?'yay':''):(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay',EX=1600;
   /* 먼 언덕 · 나무 울타리 */
   cx.fillStyle='#bfe0b4';cx.beginPath();cx.moveTo(-EX,GND);for(let x=-EX;x<=EX;x+=40)cx.lineTo(x,GND-150-50*Math.abs(Math.sin(x*0.004)));cx.lineTo(EX,GND);cx.fill();
   cx.fillStyle='#d9b77e';for(let x=-EX;x<EX;x+=34){cx.beginPath();cx.roundRect(x,GND-70,22,70,8);cx.fill()}cx.fillRect(-EX,GND-50,EX*2,10);
@@ -278,7 +279,7 @@ function draw(){
   cx.fillStyle='#8fc77c';cx.fillRect(-EX,GND,EX*2,1200);
   /* 구경꾼 */
   FANS.forEach((f,i)=>fan(f[0],GND-2,f[1],f[2],f[3],T,mood,i));
-  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=ok?['와아!','잘한다!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
+  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=GND-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
       cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}

@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/board/index.html 의 engine.js · v1.0.1 · 261219 · 대표 12:06 「한 바퀴 돌았는데 세 바퀴?」 → 손을 뗄 때 막 넘긴 바퀴(0.22바퀴 안)는 거기서 멈춤(전엔 한 바퀴를 더 돌았음) · 「○ 바퀴!」 글이 사라진 뒤 다시 보이던 흠 고침
    (이전) v1.0 · 261219 · 스포츠 첫째 「스노보드 하늘 돌기」(대표 11:57 「생각보다 훌륭해요 · 올리세요」 · 시안 아티팩트 v0.5 그대로)
    대표 말씀 차례(12/19 11:19 ~ 11:51):
@@ -276,10 +277,10 @@ function draw(){
   for(const [fx,c] of [[620,'#B5307A'],[900,'#1E3A5F']]){cx.strokeStyle='#666';cx.lineWidth=2;cx.beginPath();cx.moveTo(fx,gy(fx));cx.lineTo(fx,gy(fx)-46);cx.stroke();cx.fillStyle=c;cx.beginPath();cx.moveTo(fx,gy(fx)-46);cx.lineTo(fx+22,gy(fx)-40);cx.lineTo(fx,gy(fx)-34);cx.fill()}
   cx.fillStyle='#B5307A33';for(let x=500;x<1000;x+=40){cx.fillRect(x,gy(x)-1,20,3)}
   /* 구경꾼(펜스 뒤) */
-  const T=G.clock||0,mood=!G.mood?'':(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
+  const T=G.clock||0,mood=!G.mood?(G.R?'yay':''):(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
   FANS.forEach((f,i)=>fan(f[0],gy(f[0])-4,f[1],f[2],f[3],T,mood,i));
   /* 응원 말풍선: 다음 차례 화면까지 계속 */
-  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=ok?['와아!','잘한다!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
+  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=gy(f[0])-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
       cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}

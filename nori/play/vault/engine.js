@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/vault/index.html 의 engine.js · v1.2 · 261219 · 스포츠 일곱째 「뜀틀 넘기」(시안 아티팩트 v0.4 그대로)
    대표 19:49 「너무 과장 · 학교 건물보다 높고 매트 끝에 떨어짐 · 가운데에 떨어지게 거꾸로 셈」 → 구름판 힘 = 뜀틀 가운데에서 짚는 데 드는 힘에서 거꾸로 셈 · 짚은 뒤 높이 = 땅에서 170 ~ 220(건물보다 낮게) · 떨어지는 곳 = 매트 가운데(구름판이 어긋날수록 조금 앞) · 앞돌기는 한 바퀴까지
    (이전) v1.1 = 시안 v0.3(19:15 「잘 튀게」) · v1.0 · 대표 19:02 「올려」 · 시안 v0.2
@@ -312,17 +313,18 @@ function draw(){
   /* 운동장 흙 · 흰 줄 */
   cx.fillStyle='#e6cd9e';cx.fillRect(-EX,GND,EX*2,1200);
   cx.strokeStyle='#fff';cx.lineWidth=6;cx.beginPath();cx.moveTo(-EX,GND+46);cx.lineTo(EX,GND+46);cx.stroke();
-  /* 구경꾼 마음: 잘하면 그 쪽만 환호 · 넘어지면 모두 걱정 → 안전요원이 괜찮대면 모두 박수 · 걸터앉으면 모두 「아쉬워!」 */
-  const fall=G.mood&&G.mood.k==='oh',aw=G.mood&&G.mood.k==='aw'&&T-G.mood.t0<2.2,msOK=G.medics&&(G.medics[0].st==='ok'||G.medics[0].st==='done');
-  const hot=(fall||aw)?null:(G.mood&&G.mood.k==='yay')?G.mood.who:null;
-  const fm=f=>{const side=f[0]<0?'me':'db';if(fall)return msOK?'clap':'oh';if(aw)return 'aw';return hot===side?'yay':''};
-  FANS.forEach((f,i)=>fan(f[0],GND-2,f[1],f[2],f[3],T,fm(f),i));
+  /* 구경꾼: 편 가르지 않음(대표 12/20) — 선수가 있는 동안 모두 내내 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
+  const fall=G.mood&&G.mood.k==='oh',msOK=G.medics&&(G.medics[0].st==='ok'||G.medics[0].st==='done');
+  const aw=G.mood&&G.mood.k==='aw'&&T-G.mood.t0<2.2;
+  const good=(G.mood&&G.mood.k==='yay')||(G.cheer&&T-G.cheer.t0<1.3),ccol=G.R&&G.R.who==='db'?'#2F8F5B':'#D9488B';
+  const fm=(f,i)=>{if(fall)return msOK?'clap':'oh';if(aw)return 'aw';return G.R?(i%3===0?'clap':'yay'):''};
+  FANS.forEach((f,i)=>fan(f[0],GND-2,f[1],f[2],f[3],T,fm(f,i),i));
   cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
-  FANS.forEach((f,i)=>{const m=fm(f);if(!m)return;const ph=(T*0.9+i*0.37)%2;if(ph>1)return;
-    const W2=m==='oh'?['괜찮아?','어떡해…','조심!']:m==='clap'?['괜찮대!','힘내!','다음엔 된다!']:m==='aw'?['아쉬워!','다시 해 봐!','괜찮아!']:['와아!','잘한다!','최고!','멋져!'];
+  FANS.forEach((f,i)=>{const m=fm(f,i);if(!m)return;const ph=(T*0.9+i*0.37)%2;if(ph>1)return;
+    const W2=m==='oh'?['괜찮아?','어떡해…','조심!']:(fall&&m==='clap')?['괜찮대!','힘내!','다음엔 된다!']:m==='aw'?['아쉬워!','다시 해 봐!','괜찮아!']:good?['잘했어!','최고!','멋져!','짝짝짝!']:['힘내!','와아!','잘한다!','할 수 있어!'];
     const y=GND-100-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
     cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();
-    cx.fillStyle=(m==='oh'||m==='aw')?'#5b6470':f[0]<0?'#D9488B':'#2F8F5B';cx.fillText(w,f[0],y);cx.globalAlpha=1});
+    cx.fillStyle=(m==='oh'||m==='aw')?'#5b6470':ccol;cx.fillText(w,f[0],y);cx.globalAlpha=1});
   /* 새: 높이 · 낮게 */
   for(let i=0;i<3;i++){const px=((T*70+i*160)%2600)-1300,py=-760-i*18+Math.sin(T*1.3+i)*12;bird(px,py,T,i,1.2)}
   for(let i=0;i<3;i++){const s2=55+i*12,px=1300-((T*s2+i*700)%2600),py=GND-230-i*55+Math.sin(T*1.7+i*2)*14;bird(px,py,T,i+5,2.1)}

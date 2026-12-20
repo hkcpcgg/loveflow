@@ -1,3 +1,4 @@
+/* 12/20 대표 「응원은 편 가르지 않고 내내」: 선수가 있는 동안 친구들 모두 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
 /* ★ 현재 버전 ▶ nori/play/pipe/index.html 의 engine.js · v1.0 · 261219 · 스포츠 셋째 「하프파이프」(대표 14:49 「오케이 · 갑시다」 · 시안 아티팩트 v0.4 그대로)
    대표 말씀 차례(12/19 14:28 ~ 14:34): 되돌아올 때도 머리는 위(파이프 안쪽) · 가는 쪽으로 얼굴만 → 힘 주는 곳을 알게(① 빛나는 노란 띠 · 힘 막대 · 몇 번째 날기)
    → 공중 돌기 안내(② 하늘에서 사람 옆 동그라미가 한 바퀴 차면 떼기 · 「내려올 때까지」 막대 · 「이제 떼요!」)
@@ -281,13 +282,13 @@ function draw(){
   /* 먼 나무 언덕 */
   cx.fillStyle='#b7dcb0';cx.beginPath();cx.moveTo(0,H);for(let i=0;i<=W+40;i+=40){const wx=i+cam.x*0.2;cx.lineTo(i,H*0.5-30*Math.abs(Math.sin(wx*0.006))-cam.y*0.05)}cx.lineTo(W,H);cx.fill();
   cx.save();cx.translate(W/2,H*0.42);cx.scale(cam.z,cam.z);cx.translate(-cam.x,-cam.y);
-  const T=G.clock||0,mood=!G.mood?'':(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
+  const T=G.clock||0,mood=!G.mood?(G.R?'yay':''):(G.mood.k==='oh'&&T-G.mood.t0<1.4)?'oh':'yay';
   const EX=LXR+700;
   /* 데크 아래 받침 · 잔디 */
   cx.fillStyle='#8fc77c';cx.fillRect(-EX,60,EX*2,900);
   /* 구경꾼(데크 위 · 난간 뒤) */
   FANS.forEach((f,i)=>fan(f[0],LIPY-4,f[1],f[2],f[3],T,mood,i));
-  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=ok?['와아!','잘한다!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
+  if(mood==='yay'){const ok=!G.mood||G.mood.k==='yay',W2=!G.mood?['힘내!','와아!','잘한다!','할 수 있어!']:ok?['잘했어!','와아!','최고!','멋져!','한 번 더!']:['괜찮아!','힘내!','다음엔 된다!','잘했어!'];
     cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';
     FANS.forEach((f,i)=>{const ph=(T*0.9+i*0.37)%2;if(ph>1)return;const y=LIPY-78-ph*12,w=W2[(i+Math.floor(T*0.9+i*0.37))%W2.length];
       cx.globalAlpha=Math.min(1,(1-ph)*2.5);cx.fillStyle='#fff';const tw=cx.measureText(w).width+14;cx.beginPath();cx.roundRect(f[0]-tw/2,y-17,tw,24,10);cx.fill();cx.fillStyle=G.mood&&G.mood.who==='db'?'#2F8F5B':'#D9488B';cx.fillText(w,f[0],y);cx.globalAlpha=1})}
