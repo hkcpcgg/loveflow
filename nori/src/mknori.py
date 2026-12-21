@@ -41,7 +41,7 @@ head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.59 · 261220 · 대표 
 <meta property="og:description" content="옛날 놀이로 겨뤄 봐요! 복요리 맛집 다복에서 준비한 푸짐한 선물 받아가세요">
 <meta property="og:image" content="https://www.loveflow.ai.kr/nori/icon-512.png">
 <script>/* 「그때 이야기」 손님 화면 켬 — v3.5 대표 승인 261125 17:44 · v3.6 261125 19:29 · v3.7 19:55 · v3.8 21:42 */window.NORI_API="'''+API+'''";window.NORI_URL="https://www.loveflow.ai.kr/nori/";try{localStorage.setItem('lf_home_x','1');}catch(e){}</script>
-<script src="/lf/frame.js?v=55.2"></script>
+<script src="/lf/frame.js?v=56.4"></script>
 '''
 assert h.count('<head>')==1
 h=h.replace('<meta name="robots" content="noindex">\n','').replace('<meta name="robots" content="noindex">','')  # 원본 시험판 검색 제외 줄은 손님 화면에서 뺌(총괄 335번 ④)

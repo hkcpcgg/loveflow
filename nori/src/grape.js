@@ -88,7 +88,7 @@ window.NORI_GRAPE=(function(){
   /* 우리 이야기가 「올라감」을 알려 주면 묻지 않고 바로 열림 */
   window.addEventListener('message',function(e){ if(e.origin!=='https://uriyagi.kr'||!e.data||e.data.uriyagi!=='posted'||!O||!pend) return; fin(0); });
   /* ② 공유하기: 사진 › 글 › 보낼 곳 (보내기가 맨 끝 · 한 번) */
-  function words(){ return ['밥 먹으러 왔다가 옛 놀이에 푹 빠졌어요. 다음엔 같이 와서 한 판 어때요?','어릴 적 하던 놀이를 '+O.shop+'에서 다시 만났어요. 생각나는 친구가 많네요.','오랜만에 한바탕 웃었어요. 여러분도 옛 놀이 · 게임 한 판 해 보세요!'].map(function(t){ return '🍇 '+O.shop+' 선물 이벤트 참여 중!\n'+t; }); }
+  function words(){ return ['밥 먹으러 왔다가 옛 놀이에 푹 빠졌어요. 다음엔 같이 와서 겨뤄 볼까요?','어릴 적 하던 놀이를 '+O.shop+'에서 다시 만났어요. 생각나는 친구가 많네요.','오랜만에 한바탕 웃었어요. 여러분도 옛 놀이 · 게임 한번 해 보세요!'].map(function(t){ return '🍇 '+O.shop+' 선물 이벤트 참여 중!\n'+t; }); }
   function kakao(text,cb){ function send(img){ window.LF_SHARE={url:O.url,title:O.shop+'에서 즐기는 옛 놀이 · 게임',desc:text.slice(0,180),img:img||undefined}; if(window.LFShare){ LFShare(); cb(true); } else cb(false); }
     if(!pf||!window.DataTransfer){ send(''); return; }
     function up(){ try{ if(!Kakao.isInitialized()||!Kakao.Share.uploadImage) throw 0; var d=new DataTransfer(); d.items.add(pf); var z=0,t=setTimeout(function(){ if(!z){ z=1; send(''); } },6000); Kakao.Share.uploadImage({file:d.files}).then(function(r){ if(z) return; z=1; clearTimeout(t); send(r&&r.infos&&r.infos.original&&r.infos.original.url); },function(){ if(z) return; z=1; clearTimeout(t); send(''); }); }catch(e){ send(''); } }
