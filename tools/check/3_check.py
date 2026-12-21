@@ -65,7 +65,7 @@ def check(ctx, base, path, inject, seen_parts):
     for f, v in re.findall(PARTS, raw): seen_parts.setdefault(f, []).append((path, v))
     # 4 금지 말(보이는 글)
     txt = pg.evaluate("()=>document.body.innerText")
-    bw = [w for w in BAN if w in txt]
+    bw = [w for w in BAN if re.search(r'(?<![가-힣])' + re.escape(w), txt)]  # 「납작한 판」 같은 낱말 속은 빼고
     (fail if bw else ok).append('금지 말' + (f'({",".join(bw)})' if bw else ' 0'))
     # 5 표준 밖 색(화면 틀 단추)
     cols = pg.evaluate("""(re)=>[...document.querySelectorAll('a,button')].filter(e=>{const r=e.getBoundingClientRect();return r.height>20&&new RegExp(re).test(e.innerText)&&!e.closest('#board,.ncard,canvas')}).map(e=>[e.innerText.trim().slice(0,14),getComputedStyle(e).backgroundColor])""", FRAME_BTN)
@@ -110,12 +110,12 @@ def run(paths, base=BASE, inject=False):
             try: rows.append(check(ctx, base, pa, inject, parts))
             except Exception as e: rows.append({'path': pa, 'url': base + pa, 'ok': [], 'fail': ['점검 못 함 ' + str(e)[:80]]})
         b.close()
-    for f, lst in parts.items():  # 부품 버전: 가장 높은 버전과 다른 화면은 실패
+    for f, lst in parts.items():  # 부품 버전(?v= 꼬리표): 놀이 화면들 가운데 가장 높은 것과 다르게 부르면 옛 것이 남을 수 있어 실패
         def key(v): return [int(x) if x.isdigit() else x for x in re.split(r'[.]', v)]
         top = max((v for _, v in lst), key=key)
         for pa, v in lst:
             r = next(x for x in rows if x['path'] == pa)
-            (r['ok'] if v == top else r['fail']).append(f'부품 {f.split("/")[-1]} v={v}' + ('' if v == top else f'(다른 화면은 v={top})'))
+            (r['ok'] if v == top else r['fail']).append(f'부품 {f.split("/")[-1]} v={v}' + ('' if v == top else f'(기준 v={top})'))
     return rows
 
 if __name__ == '__main__':
