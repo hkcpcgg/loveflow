@@ -44,7 +44,7 @@ details input{width:100%;font:inherit;font-size:12px;padding:6px;border:1px soli
 </head>
 <body>
 <main>
-<h1>사랑흐름 업무 지시 <span>v1.0</span></h1>
+<h1>사랑흐름 업무 지시 <span>v1.1</span></h1>
 <div class="g g4" id="types"></div>
 <div class="g g4" id="rooms"></div>
 <div class="desc" id="desc">담당 이사를 고르십시오.</div>
@@ -238,7 +238,12 @@ micB.onclick=()=>{if(!dic)return;
  base=$('task').value;if(base&&!/\s$/.test(base))base+=' ';
  dic.start().catch(e=>{setLive(false);if(e&&e.message==='not_granted')micB.style.display='none'});};
 $('clr').onclick=()=>{if(live&&dic)dic.stop().catch(()=>{});$('task').value='';base='';$('task').focus()};
-(async()=>{try{const c=window.claude&&window.claude.use?await window.claude.use('dictation'):null;if(!c)return;dic=c;micB.style.display='block';
+function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,fin=null,par=null,stt=null;
+ return{start(){return new Promise((ok,no)=>{try{rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal){fin&&fin({text:t})}else p+=t}par&&par({text:p})};
+  rec.onstart=()=>{stt&&stt({state:'listening'});ok()};rec.onend=()=>stt&&stt({state:'idle'});rec.onerror=ev=>{stt&&stt({state:'idle'});no(new Error(ev.error==='not-allowed'?'not_granted':ev.error))};rec.start()}catch(e){no(e)}})},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},onPartial(f){par=f},onFinal(f){fin=f},onState(f){stt=f}}}
+(async()=>{try{let c=window.claude&&window.claude.use?await window.claude.use('dictation'):null;if(!c)c=webSpeech();if(!c)return;dic=c;micB.style.display='block';
  dic.onPartial(({text})=>{$('task').value=base+text});
  dic.onFinal(({text})=>{base=base+text+' ';$('task').value=base});
  dic.onState(({state})=>setLive(state==='listening'));
