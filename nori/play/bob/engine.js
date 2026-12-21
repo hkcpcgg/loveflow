@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ nori/play/bob/index.html 의 engine.js · v1.0 · 261220 · 스포츠 열째 「봅슬레이」(대표 15:32 「아주 훌륭해 · 박진감」 · 15:57 「다 한꺼번에 붙이고」 · 시안 아티팩트 v0.5 그대로)
+/* ★ 현재 버전 ▶ nori/play/bob/index.html 의 engine.js · v1.1 · 261221 · 끝 글을 놀이판 결과 카드 꼴(「내가 이겼어요」 · 「나 ○점」)로 맞춤 · v1.0 261220 · 스포츠 열째 「봅슬레이」(대표 15:32 「아주 훌륭해 · 박진감」 · 15:57 「다 한꺼번에 붙이고」 · 시안 아티팩트 v0.5 그대로)
    대표 말씀 차례: 14:45 옆 그림 아님 · 좌우로 휘는 얼음 길 · 터널 · 밀 때 헬멧 없음 / 14:59 · 15:00 상체 · 좌우로 힘씀 · 썰매 ≠ 헬멧 색 · 한 단추 = 왼 · 오 · 한 단추 = 스피드 / 15:31 다복 주황 / 15:32 실제 소리
    놀이: 썰매 뒤 · 위에서 보는 얼음 길(굽은 곳 일곱 · 터널 둘) · 왼쪽 단추 하나 = ◀ | ▶ 꺾기 · 오른쪽 🟡 = 출발 때 박자 맞춰 밀기 · 타면 꾹 = 몸 낮춰 빨리 · 벽에 쿵 = 느려짐(넘어지지 않음)
    소리: 러너 덜덜 · 굽은 곳 우르릉(왼/오) · 바람 · 터널 울림 · 착착 · 쿵 · 소 방울 · 벽 쿵 · 결승 브레이크 · 🎧 소리 들어 보기 판 · 상대 이름은 #opN 글 */
@@ -323,8 +323,8 @@ function step(dt){
 }
 function nextTurn(){hideSay();G.turn++;hold={l:false,r:false};
   if(G.turn>=ORDER.length){const a=G.res.me.reduce((s,r)=>s+r.score,0),b=G.res.db.reduce((s,r)=>s+r.score,0);
-    $('endTitle').textContent=a>b?'우리 팀이 이겼어요!':a===b?'비겼어요':'아쉽게 졌어요';
-    document.getElementById('endSub').textContent='우리 '+a+'점 · 상대 '+b+'점';
+    $('endTitle').textContent=a>b?'내가 이겼어요! 🛷':a===b?'비겼어요':'아쉽게 졌어요';
+    document.getElementById('endSub').textContent='나 '+a+'점 · 상대 '+b+'점';
     $('pEnd').classList.remove('hidden');G.R=null;return}
   setTimeout(startTurn,300);
 }
