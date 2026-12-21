@@ -44,7 +44,7 @@ details input{width:100%;font:inherit;font-size:12px;padding:6px;border:1px soli
 </head>
 <body>
 <main>
-<h1>사랑흐름 업무 지시 <span>시안 v0.14</span></h1>
+<h1>사랑흐름 업무 지시 <span>v1.0</span></h1>
 <div class="g g4" id="types"></div>
 <div class="g g4" id="rooms"></div>
 <div class="desc" id="desc">담당 이사를 고르십시오.</div>
@@ -55,8 +55,9 @@ details input{width:100%;font:inherit;font-size:12px;padding:6px;border:1px soli
 <div class="cnt"><span>승인 대기 <b id="chairN">0</b></span><span>진행 중 <b id="runN">0</b></span></div>
 <div id="chair"></div><div id="list"></div>
 <div class="g more" style="grid-template-columns:repeat(3,1fr)"><button data-p="pFlow">업무 흐름</button><button data-p="pCats">공통 지침</button><button data-p="pBak">백업</button></div>
-<div class="pn" id="pFlow"><ol>
-<li>업무 지시 · 담당 이사 지정 (대표)</li><li>작업 · 시험 (담당 이사)</li><li>기술 검수 (5운영 이사)</li><li>출고 승인 (대표)</li><li>배포 · 실서버 확인 (담당 이사)</li></ol></div>
+<div class="pn" id="pFlow"><p><b>핵심</b> 지시 한 번이면 소통 대장 그 방 줄에 올라가고, 공통 지침 열 갈래가 지시 글에 붙습니다.</p><ol>
+<li>지시: 대표 · 이 화면</li><li>작업: 담당 방</li><li>점검: 담당 방 · 점검 스크립트 · 결과는 소통 대장 「점검 결과」 탭</li><li>검수: 5운영 · 통과 판정(만든 방은 판정 못 함)</li><li>승인: 대표 · 점검 결과 주소가 있을 때만</li><li>올림: 담당 방 · 배포 대장</li><li>매일 점검: 5운영 · 나간 결과물 전부 · 실패는 그 방 앞 대장 한 줄</li></ol>
+<p><b>보고</b> 첫 줄은 점검 결과 주소와 시각 · 【확인】 · 【확인 안 됨】 · 【대표 화면에서만】 세 칸 · 「된다」는 【확인】 칸에서만</p></div>
 <div class="pn" id="pCats"><div id="cats"></div></div>
 <div class="pn" id="pBak"><div class="g" style="grid-template-columns:1fr 1fr"><button id="exp">백업</button><button id="imp">복원</button></div></div>
 </main>
@@ -180,10 +181,12 @@ function text(r){const t=TYPES.find(x=>x.n===r.type)||TYPES[0];
  L.push('','보고는 이 번호로. 배포는 대표 승인 뒤 담당 이사가 합니다.');return L.join('\n')}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
  try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
-async function wake(r){const u=urls[r.to]||'';let w=null;if(u){try{w=window.open(u,'_blank')}catch(e){}}
+async function wake(r){const inPane=!!(window.claude&&window.claude.use);
+ if(inPane){show('<b>'+esc(r.id)+'</b> 저장했습니다. 소통 대장에 올리는 중입니다.');return}
+ const u=urls[r.to]||'';let w=null;if(u){try{w=window.open(u,'_blank')}catch(e){}}
  const ok=await copy(text(r));
  show((ok?'<b>'+esc(r.id)+'</b> 지시 글을 복사했습니다. ':'복사가 막혔습니다. 아래 글을 길게 눌러 복사하십시오.<textarea readonly>'+esc(text(r))+'</textarea>')+
- (u?(w?esc(r.to)+' 창에 붙여 넣고 보내십시오. ':'')+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(r.to)+' 창 열기</a>':esc(r.to)+' 창 주소가 등록되지 않았습니다.'))}
+ (u?(w?esc(r.to)+' 창에 붙여 넣고 보내십시오. ':'')+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(r.to)+' 창 열기</a>':''))}
 function render(){
  $('types').innerHTML=TYPES.map(t=>'<button data-t="'+t.n+'" class="'+(ty.n===t.n?'on':'')+'">'+t.n.replace('새 작업 지시','새 작업')+'</button>').join('');
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ty=TYPES.find(x=>x.n===b.dataset.t);render()});
@@ -202,7 +205,7 @@ function render(){
  $('cats').innerHTML=CATS.map(c=>'<p><b>'+esc(c[0])+'</b></p><ul>'+c[1].map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>').join('');
 }
 function act(a,id){const r=data.find(x=>x.id===id);if(!r)return;
- if(a==='w')return wake(r);
+ if(a==='w'){wake(r);if(window.claude&&window.claude.use)toLedger(r).then(n=>{if(n)show('<b>'+esc(r.id)+' · 소통 대장 '+n+'행</b>에 다시 올렸습니다.')}).catch(()=>show('소통 대장에 올리지 못했습니다.'));return}
  if(a==='r'){const res=$('res-'+id).value.trim();if(!res){show('담당 이사 보고를 붙여 넣으십시오.');return}r.result=res;r.ev=$('ev-'+id).value.trim();r.status='승인 대기'}
  if(a==='ok'){if(!r.ev&&r.type!=='문의')return;r.status='완료';r.done=stamp()}
  if(a==='no'){if(!confirm(r.id+' 반려합니다.'))return;r.status='진행';r.task+=' [반려 '+stamp()+']'}
@@ -211,7 +214,7 @@ $('send').onclick=()=>{if(live&&dic)dic.stop().catch(()=>{});if(!sel){show('담�
  const task=$('task').value.trim();if(!task){show('지시 내용을 적으십시오.');return}
  const h=ROOMS.find(x=>x.n===sel).h,d=new Date(),p=ty.p+'-'+h+'-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-';
  const r={id:p+String(data.filter(x=>x.id.indexOf(p)===0).length+1).padStart(2,'0'),type:ty.n,to:sel,task,link:'',status:'진행',at:stamp(),result:'',ev:''};
- data.push(r);save();$('task').value='';render();wake(r);toLedger(r).then(n=>{if(n){r.row=n;save();$('msg').insertAdjacentHTML('afterbegin','<b>소통 대장 '+n+'행</b>에 올렸습니다. '+esc(r.to)+' 창에 「대장 확인」 한 줄이면 됩니다.<br>')}}).catch(()=>{$('msg').insertAdjacentHTML('afterbegin','소통 대장에 올리지 못했습니다. 지시 글을 그 방 창에 붙여 주십시오.<br>')})};
+ data.push(r);save();$('task').value='';render();wake(r);toLedger(r).then(n=>{if(n){r.row=n;save();show('<b>'+esc(r.id)+' · 소통 대장 '+n+'행</b>에 올렸습니다. 열어 두신 '+esc(r.to)+' 창에 「대장 확인」 한 줄이면 됩니다.')}}).catch(()=>{show('소통 대장에 올리지 못했습니다. 아래 글을 '+esc(r.to)+' 창에 붙여 주십시오.<textarea readonly>'+esc(text(r))+'</textarea>')})};
 $('exp').onclick=async()=>{show(await copy(JSON.stringify({data}))?'백업 글을 복사했습니다.':'복사가 막혔습니다.')};
 $('imp').onclick=()=>{const t=prompt('백업 글을 붙여 넣으십시오.');if(!t)return;try{const o=JSON.parse(t);data=o.data||[];save();render()}catch(e){show('형식이 맞지 않습니다.')}};
 
