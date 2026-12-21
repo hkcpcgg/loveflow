@@ -44,7 +44,7 @@ details input{width:100%;font:inherit;font-size:12px;padding:6px;border:1px soli
 </head>
 <body>
 <main>
-<h1>사랑흐름 업무 지시 <span>시안 v0.12</span></h1>
+<h1>사랑흐름 업무 지시 <span>시안 v0.14</span></h1>
 <div class="g g4" id="types"></div>
 <div class="g g4" id="rooms"></div>
 <div class="desc" id="desc">담당 이사를 고르십시오.</div>
@@ -169,7 +169,8 @@ const FIXED={"0총괄":"https://claude.ai/project/019e150b-b845-751a-8520-b8bf2d
 let data=get(K,[]),urls=FIXED,sel='',ty=TYPES[0];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){put(K,data)}
+function save(){put(K,data);pushAll()}
+let DB=null;async function pushAll(){if(!DB)return;for(const r of data){try{await DB.doc('orders/'+r.id).set(Object.assign({},r,{text:text(r).slice(0,200)}))}catch(e){}}}
 function show(h){$('msg').innerHTML=h;$('msg').style.display='block'}
 function stamp(){return new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}
 function text(r){const t=TYPES.find(x=>x.n===r.type)||TYPES[0];
@@ -210,9 +211,21 @@ $('send').onclick=()=>{if(live&&dic)dic.stop().catch(()=>{});if(!sel){show('담�
  const task=$('task').value.trim();if(!task){show('지시 내용을 적으십시오.');return}
  const h=ROOMS.find(x=>x.n===sel).h,d=new Date(),p=ty.p+'-'+h+'-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-';
  const r={id:p+String(data.filter(x=>x.id.indexOf(p)===0).length+1).padStart(2,'0'),type:ty.n,to:sel,task,link:'',status:'진행',at:stamp(),result:'',ev:''};
- data.push(r);save();$('task').value='';render();wake(r)};
+ data.push(r);save();$('task').value='';render();wake(r);toLedger(r).then(n=>{if(n){r.row=n;save();$('msg').insertAdjacentHTML('afterbegin','<b>소통 대장 '+n+'행</b>에 올렸습니다. '+esc(r.to)+' 창에 「대장 확인」 한 줄이면 됩니다.<br>')}}).catch(()=>{$('msg').insertAdjacentHTML('afterbegin','소통 대장에 올리지 못했습니다. 지시 글을 그 방 창에 붙여 주십시오.<br>')})};
 $('exp').onclick=async()=>{show(await copy(JSON.stringify({data}))?'백업 글을 복사했습니다.':'복사가 막혔습니다.')};
 $('imp').onclick=()=>{const t=prompt('백업 글을 붙여 넣으십시오.');if(!t)return;try{const o=JSON.parse(t);data=o.data||[];save();render()}catch(e){show('형식이 맞지 않습니다.')}};
+
+(async()=>{try{const c=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!c)return;DB=c;pushAll()}catch(e){}})();
+const LNAME={'0총괄':'총괄','1우리':'1우리 (우리 이야기 · 명함)','2상품':'2상품 (상품 공사)','3놀이':'3놀이 (그때 그 놀이)','4협업':'4협업 (AI 협업)','5운영':'5운영 (운영 관리)','6마케':'6마케 (판매 마케팅)'};
+const SID='1-EFHk-wX8ZCsbUQ7mnDat6SvRiiOlwr6p4tyo2xvK48';let MCP=null;
+(async()=>{try{MCP=window.claude&&window.claude.use?await window.claude.use('mcp'):null}catch(e){MCP=null}})();
+function pay(res){if(!res)return null;if(res.payload)return res.payload;try{const c=(res.content||[]).find(x=>x.type==='text');return c?JSON.parse(c.text):null}catch(e){return null}}
+async function toLedger(r){if(!MCP)return null;
+ const g=pay(await MCP.callTool('Google Sheets','get_values',{spreadsheetId:SID,range:"'소통 대장'!A1:A5000"}));
+ const v=(g&&g.values)||[];let last=0;v.forEach((row,i)=>{if(row&&row[0]&&String(row[0]).trim())last=i+1});
+ const n=last+1,d=new Date(),t=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+ await MCP.callTool('Google Sheets','update_values',{spreadsheetId:SID,range:"'소통 대장'!A"+n+":H"+n,values:[[r.id,t,'대표',LNAME[r.to]||r.to,'[대표 '+r.type+'] '+r.task.slice(0,60),text(r),'업무 지시 화면',r.to+' 이사: 처리 뒤 이 번호로 보고']]});
+ return n}
 
 let dic=null,live=false,base='';
 const micB=$('mic');
