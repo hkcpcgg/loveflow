@@ -86,8 +86,10 @@ def run(nos, base=BASE, page_html=None, mutate=None):
                 try:
                     import numpy as np, cv2
                     q = pg.locator('.lk-qr, [class*=qr] canvas, [class*=qr] img').first
-                    im = cv2.imdecode(np.frombuffer(q.screenshot(), np.uint8), cv2.IMREAD_COLOR); im = cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
-                    t, _, _ = cv2.QRCodeDetector().detectAndDecode(im)
+                    im0 = cv2.imdecode(np.frombuffer(q.screenshot(), np.uint8), cv2.IMREAD_COLOR); t = ''
+                    for fx in (1, 2, 3):   # v1.1 261222 · 크기마다 읽히는 배율이 달라 셋을 해 봄(C-1005)
+                        t, _, _ = cv2.QRCodeDetector().detectAndDecode(im0 if fx == 1 else cv2.resize(im0, None, fx=fx, fy=fx, interpolation=cv2.INTER_NEAREST))
+                        if t: break
                     if not t: fails.append('QR 안 읽힘')
                     else: (ok if re.match(r'https?://(www\.)?(uriyagi\.kr|loveflow\.ai\.kr)/', t) else fails).append('QR 주소 ' + t[:40])
                 except Exception as e: fails.append('QR 읽기 오류 ' + str(e)[:40])
