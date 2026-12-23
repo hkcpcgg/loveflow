@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/art.js · v6.5 · 261219 · 상품 공사 · 새해 그림 셋 더함 pn45~47(해돋이) · [무손] 그 밖 v6.4
+/* ★ 현재 버전 ▶ card/art.js · v6.6 · 261223 · 상품 공사 · 새해 그림 서른 더함 pn48~77(갈래 1 · 2 남은 것 · 갈래 10 옛 장터 · 갈래 8 민화 넷 · 갈래 9 복 물건 · 글씨 넣은 판) · [무손] 그 밖 v6.5
+   (이전) card/art.js · v6.5 · 261219 · 상품 공사 · 새해 그림 셋 더함 pn45~47(해돋이) · [무손] 그 밖 v6.4
    (이전) card/art.js · v6.4 · 261219 · 상품 공사 · 새해 그림 여덟 더함 pn37~44(갈래 5 설날 집안) · [무손] 그 밖 v6.3
    (이전) card/art.js · v6.3 · 261219 · 상품 공사 · 새해 그림 열하나 더함 pn26~pn36(갈래 4 시골 겨울 풍경 · 글씨 넣은 판) · pn12~25 둘째 줄 글씨 또렷하게 · 그림 꼬리 ?v=3 · [무손] 그 밖 v6.2
    (이전) card/art.js · v6.2 · 261219 · 상품 공사 · [대표 15:31 ~ 16:14] pn12~25 그림에 글씨를 넣은 판으로 바꿈(2027 · 새해 복 많이 받으세요 · 丁未年 · 붉은 양의 해 · 정미(丁未)년 양띠 해 · 단기 4360년 · 붉은 福 여섯 · 오른쪽 아래 흐린 사랑흐름) · 그림 꼬리 ?v=2
@@ -164,7 +165,37 @@ var ARTI=[
    /* v6.5 261219 2상품 · 대표 18:15 첨부 셋(갈래 6 새해 하늘 · 해돋이) */
 {k:'pn45',n:'바닷가 해돋이',img:'/card/img/ny/ny_45.jpg?v=3',th:'/card/img/ny/thumb/ny_45_t.jpg?v=3',bg:'#CFD7ED',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
 {k:'pn46',n:'2027 연 해돋이',img:'/card/img/ny/ny_46.jpg?v=4',th:'/card/img/ny/thumb/ny_46_t.jpg?v=4',bg:'#BACEF7',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
-{k:'pn47',n:'설산 해돋이',img:'/card/img/ny/ny_47.jpg?v=3',th:'/card/img/ny/thumb/ny_47_t.jpg?v=3',bg:'#C6C7E2',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1}];
+{k:'pn47',n:'설산 해돋이',img:'/card/img/ny/ny_47.jpg?v=3',th:'/card/img/ny/thumb/ny_47_t.jpg?v=3',bg:'#C6C7E2',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn48',n:'투호 2027',img:'/card/img/ny/ny_48.jpg?v=3',th:'/card/img/ny/thumb/ny_48_t.jpg?v=3',bg:'#CBBCB7',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn49',n:'연 들고 새해 인사',img:'/card/img/ny/ny_49.jpg?v=3',th:'/card/img/ny/thumb/ny_49_t.jpg?v=3',bg:'#C6BBC0',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn50',n:'남매 큰절',img:'/card/img/ny/ny_50.jpg?v=3',th:'/card/img/ny/thumb/ny_50_t.jpg?v=3',bg:'#C7B7B2',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn51',n:'장독대 앞 아이',img:'/card/img/ny/ny_51.jpg?v=3',th:'/card/img/ny/thumb/ny_51_t.jpg?v=3',bg:'#CDB3B0',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn52',n:'강아지 안은 까까머리',img:'/card/img/ny/ny_52.jpg?v=3',th:'/card/img/ny/thumb/ny_52_t.jpg?v=3',bg:'#C9BCC1',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn53',n:'처마 고드름 아이',img:'/card/img/ny/ny_53.jpg?v=3',th:'/card/img/ny/thumb/ny_53_t.jpg?v=3',bg:'#C3B5B8',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn54',n:'설 장터 나들이',img:'/card/img/ny/ny_54.jpg?v=3',th:'/card/img/ny/thumb/ny_54_t.jpg?v=3',bg:'#CDABA6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn55',n:'엿장수',img:'/card/img/ny/ny_55.jpg?v=3',th:'/card/img/ny/thumb/ny_55_t.jpg?v=3',bg:'#C5A79A',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn56',n:'뻥튀기',img:'/card/img/ny/ny_56.jpg?v=3',th:'/card/img/ny/thumb/ny_56_t.jpg?v=3',bg:'#BFA59B',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn57',n:'군고구마',img:'/card/img/ny/ny_57.jpg?v=3',th:'/card/img/ny/thumb/ny_57_t.jpg?v=3',bg:'#C1A196',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn58',n:'시골 정류장',img:'/card/img/ny/ny_58.jpg?v=3',th:'/card/img/ny/thumb/ny_58_t.jpg?v=3',bg:'#C3A7A7',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn59',n:'소달구지',img:'/card/img/ny/ny_59.jpg?v=3',th:'/card/img/ny/thumb/ny_59_t.jpg?v=3',bg:'#CAAB9F',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn60',n:'물레방아 썰매',img:'/card/img/ny/ny_60.jpg?v=3',th:'/card/img/ny/thumb/ny_60_t.jpg?v=3',bg:'#C4AFB2',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn61',n:'디딜방아 참새',img:'/card/img/ny/ny_61.jpg?v=3',th:'/card/img/ny/thumb/ny_61_t.jpg?v=3',bg:'#CDAFA4',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn62',n:'짚더미 놀이',img:'/card/img/ny/ny_62.jpg?v=3',th:'/card/img/ny/thumb/ny_62_t.jpg?v=3',bg:'#D1AA8F',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn63',n:'귤 2027',img:'/card/img/ny/ny_63.jpg?v=3',th:'/card/img/ny/thumb/ny_63_t.jpg?v=3',bg:'#C7967A',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn64',n:'민화 모란',img:'/card/img/ny/ny_64.jpg?v=3',th:'/card/img/ny/thumb/ny_64_t.jpg?v=3',bg:'#C08B71',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn65',n:'민화 연꽃 원앙',img:'/card/img/ny/ny_65.jpg?v=3',th:'/card/img/ny/thumb/ny_65_t.jpg?v=3',bg:'#B5A189',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn66',n:'보자기 선물',img:'/card/img/ny/ny_66.jpg?v=3',th:'/card/img/ny/thumb/ny_66_t.jpg?v=3',bg:'#D6CEC4',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn67',n:'오색 노리개',img:'/card/img/ny/ny_67.jpg?v=3',th:'/card/img/ny/thumb/ny_67_t.jpg?v=3',bg:'#CFC1B6',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn68',n:'단청 풍경',img:'/card/img/ny/ny_68.jpg?v=3',th:'/card/img/ny/thumb/ny_68_t.jpg?v=3',bg:'#C2C1B9',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn69',n:'복주머니 2027',img:'/card/img/ny/ny_69.jpg?v=3',th:'/card/img/ny/thumb/ny_69_t.jpg?v=3',bg:'#C6B6A9',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn70',n:'나전칠기 함',img:'/card/img/ny/ny_70.jpg?v=3',th:'/card/img/ny/thumb/ny_70_t.jpg?v=3',bg:'#C7BDB3',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn71',n:'청사초롱',img:'/card/img/ny/ny_71.jpg?v=3',th:'/card/img/ny/thumb/ny_71_t.jpg?v=3',bg:'#CDC3B8',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn72',n:'창살 불빛',img:'/card/img/ny/ny_72.jpg?v=3',th:'/card/img/ny/thumb/ny_72_t.jpg?v=3',bg:'#C2B7A8',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn73',n:'구름무늬 비단',img:'/card/img/ny/ny_73.jpg?v=3',th:'/card/img/ny/thumb/ny_73_t.jpg?v=3',bg:'#B3ADA5',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn74',n:'엽전 꾸러미',img:'/card/img/ny/ny_74.jpg?v=3',th:'/card/img/ny/thumb/ny_74_t.jpg?v=3',bg:'#CEC3B5',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn75',n:'처마 곶감',img:'/card/img/ny/ny_75.jpg?v=3',th:'/card/img/ny/thumb/ny_75_t.jpg?v=3',bg:'#BBAE9F',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn76',n:'민화 소나무 까치',img:'/card/img/ny/ny_76.jpg?v=3',th:'/card/img/ny/thumb/ny_76_t.jpg?v=3',bg:'#B39E82',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1},
+{k:'pn77',n:'민화 십장생',img:'/card/img/ny/ny_77.jpg?v=3',th:'/card/img/ny/thumb/ny_77_t.jpg?v=3',bg:'#ADA284',a:'#C8202F',e:['#9E1420','#B81A27','#86101B'],ny:1}];
 ART=ART.concat(ARTI);
 function artImg(k){for(var i=0;i<ARTI.length;i++){if(ARTI[i].k===k)return ARTI[i]}return null}
 var artV2=art;

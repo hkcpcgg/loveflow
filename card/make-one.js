@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.7 · 261220 · 상품 공사 · [대표 16:01 OK] ② 새해 카드 「여러 명에게 보내기」 = 새해 미리 보기 문(/c/n/ · og-ny.jpg) ⑤ 12/26 0시부터 새해 갈래 먼저 ⑥ 선물권 손님이 새해 갈래를 보면 「선물권은 크리스마스 그림만 돼요」 한 줄(값 없음) · [무손] 그 밖 v3.6
+/* ★ 현재 버전 ▶ card/make-one.js · v3.8 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖 v3.7
+   (이전) card/make-one.js · v3.7 · 261220 · 상품 공사 · [대표 16:01 OK] ② 새해 카드 「여러 명에게 보내기」 = 새해 미리 보기 문(/c/n/ · og-ny.jpg) ⑤ 12/26 0시부터 새해 갈래 먼저 ⑥ 선물권 손님이 새해 갈래를 보면 「선물권은 크리스마스 그림만 돼요」 한 줄(값 없음) · [무손] 그 밖 v3.6
    (이전) card/make-one.js · v3.6 · 261220 · 상품 공사 · [대표 19:15 · D-14 · std/routes.md 원칙 1 「무료 · 유료는 7번 맨 끝 상자 하나만 다름」] 위 띠 「새해 카드 · 29,900원」 · 그림 갈래 밑 「새해 카드는 29,900원이에요」 · 6번 「보낼 때 29,900원이에요」 걷음 — 값은 7번 끝 결제 상자에서만 · [무손] 그 밖 v3.5
    (이전) card/make-one.js · v3.5 · 261219 · 총괄-1219-50 · 보내기 칸이 열릴 때 카톡 봉투 그림 미리 올림(CardEnv.kakaoPrep) · [무손] v3.4 전부 */
 /* ★ 현재 버전 ▶ card/make-one.js · v3.4 · 261219 · 총괄-1219-47 · [마케-1219-26 · 대표 18:56 흔들림] 손가락 안내는 단계마다 세 번만 · 누르거나 적으면 없앰 · 다음 칸으로 안 뛰어감 · 손가락은 칸 오른쪽 끝 작게 · 단계 넘길 때 스크롤 하나(휴대폰 = 화면만 · 미리 보기는 한 번에 · 이미 제자리면 안 움직임) · 칸 누를 때 보이는 칸은 안 옮김 · [무손] 그 밖 v3.3 전부
@@ -39,7 +40,7 @@
     ['크리스마스', 'pb07 pa08 pa19 pa18 pa02 pb06 pb01 pb02 pb03 pb04 pb05 pb08 pb09 pb10 pb11 pb12 pa04 pa05 pa07 pa10 pa11 pa13 pa15 pa17 pa20 pm01 pm02 pm03 pm04 pm05 pm06 pm07 pm08 pm09 pm10 pb19 pb20 pb21 pb22 pb23 xtree xsanta xdeer xwreath xsnowman village candle gyul bung yeon'],
     ['동양풍', 'pa01 pb16 pa03 pa06 pa09 pa14 pa16 pb14 pb17'],
     ['귀여운', 'pb15 pb13 pb18 pa12 crayon']
-  ].concat(window.LF_NYON ? [['새해', 'pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn11 pn12 pn13 pn14 pn15 pn16 pn17 pn18 pn19 pn20 pn21 pn22 pn23 pn24 pn25 pn26 pn27 pn28 pn29 pn30 pn31 pn32 pn33 pn34 pn35 pn36 pn37 pn38 pn39 pn40 pn41 pn42 pn43 pn44 pn45 pn46 pn47 sunrise bok']] : []), OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 20일 0시에 저절로 열림(대표 12/15 20:53) */
+  ].concat(window.LF_NYON ? [['새해', 'pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn11 pn12 pn13 pn14 pn15 pn16 pn17 pn18 pn19 pn20 pn21 pn22 pn23 pn24 pn25 pn26 pn27 pn28 pn29 pn30 pn31 pn32 pn33 pn34 pn35 pn36 pn37 pn38 pn39 pn40 pn41 pn42 pn43 pn44 pn45 pn46 pn47 pn48 pn49 pn50 pn51 pn52 pn53 pn54 pn55 pn56 pn57 pn58 pn59 pn60 pn61 pn62 pn63 pn64 pn65 pn66 pn67 pn68 pn69 pn70 pn71 pn72 pn73 pn74 pn75 pn76 pn77 sunrise bok']] : []), OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 20일 0시에 저절로 열림(대표 12/15 20:53) */
   var KX = {}, used = {}; ART.forEach(function (a, i) { KX[a.k] = i; });
   var NYF = window.LF_NYON && Date.now() >= Date.UTC(2026, 11, 25, 15, 0, 0);   /* v3.7 대표 16:01 OK ⑤ 12/26 0시(한국)부터 새해 갈래가 먼저 열림 */
   GRP = GRP.map(function (g) { return [g[0], g[1].split(' ').map(function (k) { used[k] = 1; return KX[k]; }).filter(function (i) { return i != null; })]; });
