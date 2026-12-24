@@ -17,6 +17,9 @@ ADDRS = ['/nori/', '/nori/?c=101', '/nori/about/', '/nori/all/', '/nori/sample/'
 BAN = ['고치기','한 판','나도 만들기','무료로 먼저','전단지','성함','최고급','다운로드','주소 복사','사탕 하나','음료 한 잔']
 # 표준 색(사전 2장): 남색 · 흰 · 투명 · 카카오 · 놀이 자홍 · 금 — 「신청 · 상담 · 시작 · 다시」 같은 화면 틀 단추에만 적용(놀이 판 안 단추 · 선수 옷 색은 놀이 그림이라 뺌)
 OKCOL = {'#1e4a76','#ffffff','#fffcf7','#fee500','#b5307a','#c9a96e','transparent'}
+try:   # 261224 · 5운영 · 총괄-1223-03 — 사전 2장 + 2-1 을 함께 읽음
+    from std_colors import palette as _pal; OKCOL |= {c.lower() for c in _pal()}
+except Exception: pass
 FRAME_BTN = r'신청|상담|시작하기|처음으로|놀이 직접|소개로|전체 보기'
 PARTS = r'(/(?:lf|nori/play)/[\w./-]+\.js)\?v=([\w.]+)'
 
