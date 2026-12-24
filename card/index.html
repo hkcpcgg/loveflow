@@ -365,7 +365,7 @@ function fillCard(d, again){
   /* v3.19 만드신 분 기기 · 결제 끝난 카드면 「카드가 완성됐어요 · 보내기」 상자(공통 부품 lf/done.js) · 받는 분에게는 안 보임 */
   try { var dn=$('lfDone'); if (d.mine && !d.unpaid && window.LFDone && dn) { var u0=location.origin+'/card/?c='+encodeURIComponent(CID); dn.style.display='block';
     LFDone.mount('lfDone',{what:'카드',url:u0,msg:(c.to?c.to+', ':'')+'마음 카드가 도착했어요.',kakao:cardKakao,move:'/card/move.html',mine:'/card/mine.html',noView:true,color:'#C8202F'}); var wy=dn.querySelector('.ways'); if (wy && window.LFSend) { ['.ways','.how','.u'].forEach(function(q){ var x=dn.querySelector(q); if(x){ x.style.display='none'; } }); var tb=document.createElement('div'); wy.parentNode.insertBefore(tb, wy); LFSend.two(tb, {many:manyGo, one:function(){ cardKakao(); }}); } } else if (dn) { dn.style.display='none'; } } catch (eD) { }
-  try { if (d.mine) { $('mineB').style.display='none'; } else if (window.LFGift && LFGift.box('giftBox','recv')) { $('mineB').style.display='none'; } } catch (eG) { }   /* v3.28 */
+  try { if (d.mine) { $('mineB').style.display='none'; } else if (!((artOf()||{}).ny) && window.LFGift && LFGift.box('giftBox','recv')) { $('mineB').style.display='none'; } } catch (eG) { }   /* v3.28 · 261224 2상품 점검 15: 새해 그림 카드엔 선물권 띠 안 띄움(선물권은 크리스마스 카드 몫) */
   if (d.mine) { mb.style.display='block'; mb.textContent = t('mineT')+' · '+(d.unpaid ? t('unpaidMine') : (d.opened ? t('opened')(d.opened) : t('notYet')))+(d.locked ? ' '+t('lockT') : ''); } else { mb.style.display='none'; }
 }
 
