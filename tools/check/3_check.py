@@ -3,7 +3,7 @@
 #   주소를 안 주면 실서버 놀이 주소 전부(아래 ADDRS)
 #   빨간 불 증명(12/21 16:50): 저장소 사본에 흠 여섯(금지 말 · og:image 지움 · 없는 쪽 링크 · bet.js 옛 v · frame.js 뺌(© 없음) · 빨간 「신청 상담」 단추)을 넣고
 #   사본을 python3 -m http.server 8802 로 띄워 --base=http://localhost:8802 로 돌림 → 여섯 모두 실패로 잡힘
-# 보는 것: 처음 열기 · 다시 열기(폰 390) · QR · 카톡 미리보기 그림 · 부품 버전 · 금지 말 · 표준 밖 색 · © 줄 · 단추가 가는 곳 · 화면 오류 · 가로 넘침
+# 보는 것: 단추 화면 안 · 처음 열기 · 다시 열기(폰 390 × 664 · 사파리 띠 있는 높이) · QR · 카톡 미리보기 그림 · 부품 버전 · 금지 말 · 표준 밖 색 · © 줄 · 단추가 가는 곳 · 화면 오류 · 가로 넘침
 import re, sys, json, time
 from collections import Counter
 from urllib.parse import urljoin, urlparse, unquote
@@ -19,6 +19,20 @@ BAN = ['고치기','한 판','나도 만들기','무료로 먼저','전단지','
 OKCOL = {'#1e4a76','#ffffff','#fffcf7','#fee500','#b5307a','#c9a96e','transparent'}
 FRAME_BTN = r'신청|상담|시작하기|처음으로|놀이 직접|소개로|전체 보기'
 PARTS = r'(/(?:lf|nori/play)/[\w./-]+\.js)\?v=([\w.]+)'
+
+FITJS="""()=>{const W=innerWidth,H=innerHeight,r=[];
+ const vis=e=>{const s=getComputedStyle(e);if(s.display=='none'||s.visibility=='hidden'||+s.opacity<.05)return false;const b=e.getBoundingClientRect();return b.width>4&&b.height>4};
+ let anc=e=>{for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(s.display=='none'||s.visibility=='hidden'||+s.opacity<.05)return false}return true};
+ document.querySelectorAll('button,[role=button],a.btn,.btn,input[type=button]').forEach(e=>{if(!vis(e)||!anc(e)||e.closest('[data-lf-cr],#lfOwnCr'))return;  /* © 줄 「사랑흐름 서비스」는 맨 끝 안내라 내려서 보는 것 */const b=e.getBoundingClientRect();
+   const gone=q=>q.bottom<=0||q.top>=H||q.right<=0||q.left>=W;
+   if(gone(b)){let p=e.parentElement,hid=false;while(p&&p!==document.body){const st=getComputedStyle(p);if((st.position=='fixed'||st.position=='absolute')&&gone(p.getBoundingClientRect())){hid=true;break}p=p.parentElement}if(hid)return}
+   const out=[];if(b.left<-2)out.push('왼'+Math.round(-b.left));if(b.right>W+2)out.push('오'+Math.round(b.right-W));
+   /* 아래 · 위: 쪽 전체가 내려 보는 쪽(첫 화면 · 목록)은 손가락으로 내리면 닿으므로 괜찮음 — 단추를 가두는 칸(overflow)이 자르면 실패 */
+   let clip=null;for(let q=e.parentElement;q&&q!==document.body&&q!==document.documentElement;q=q.parentElement){const st=getComputedStyle(q);if(st.overflowY!='visible'){const qr=q.getBoundingClientRect();if(b.bottom>qr.bottom+2||b.top<qr.top-2){clip=[q,qr];break}}}
+   if(clip){out.push((b.bottom>clip[1].bottom?'아래':'위')+Math.round(b.bottom>clip[1].bottom?b.bottom-clip[1].bottom:clip[1].top-b.top)+(getComputedStyle(clip[0]).overflowY=='hidden'?' 잘림':' 안쪽을 내려야 보임'))}
+   else{const pageScroll=document.documentElement.scrollHeight>H+2;if(!pageScroll){if(b.top<-2)out.push('위'+Math.round(-b.top));if(b.bottom>H+2)out.push('아래'+Math.round(b.bottom-H))}}
+   if(out.length)r.push((e.innerText||e.getAttribute('aria-label')||e.id||e.className||'').trim().replace(/\\s+/g,' ').slice(0,16)+'('+out.join(',')+')')});
+ return {bad:r,sw:document.documentElement.scrollWidth-W,sh:document.documentElement.scrollHeight-H}}"""
 
 def hexcol(c):
     m = re.match(r'rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)', c or '')
@@ -71,6 +85,9 @@ def check(ctx, base, path, inject, seen_parts):
     cols = pg.evaluate("""(re)=>[...document.querySelectorAll('a,button')].filter(e=>{const r=e.getBoundingClientRect();return r.height>20&&new RegExp(re).test(e.innerText)&&!e.closest('#board,.ncard,canvas')}).map(e=>[e.innerText.trim().slice(0,14),getComputedStyle(e).backgroundColor])""", FRAME_BTN)
     bad = [f'{n} {hexcol(c)}' for n, c in cols if hexcol(c) not in OKCOL]
     (fail if bad else ok).append('표준 밖 색' + (' ' + ' · '.join(bad) if bad else f' 0(틀 단추 {len(cols)})'))
+    # 5-2 단추가 화면 안(261224 대표 「휴대폰에서 단추가 안으로 안 들어옴」) · 닫혀 화면 밖으로 내려간 창은 빼고
+    fb = pg.evaluate(FITJS)['bad']
+    (fail if fb else ok).append('단추 화면 안' + (' 밖: ' + ' · '.join(fb[:4]) if fb else ''))
     # 6 © 줄
     cp = '©' in txt or 'LFRI' in txt
     (ok if cp else fail).append('© 줄' + ('' if cp else ' 없음'))
@@ -100,7 +117,7 @@ def run(paths, base=BASE, inject=False):
     rows = []; parts = {}
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True,
+        ctx = b.new_context(viewport={'width': 390, 'height': 664}, is_mobile=True, has_touch=True,
                             user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148')
         ctx.add_init_script("try{sessionStorage.setItem('lf_from_hq','1')}catch(e){}")  # 점검이 손님 기록을 남기지 않게
         def block(route):  # 놀이 서버(Apps Script)에는 쓰지 않음 · 읽기만도 막음(손님 기록 0)
