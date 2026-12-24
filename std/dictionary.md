@@ -107,10 +107,11 @@
 
 ### 2-1. 지금 쓰는 색 · 점검기가 모은 것(12/24 · 대표 결정 12/23 15:44 【확정】 · 총괄-1223-03)
 
-방별 점검기 넷이 실서버 73화면(12/24 9시)에서 읽은 위 2장 밖의 색 171가지를 그대로 넣었습니다. 지금 쓰는 색만 넣었고, 오늘 뒤 새로 생기는 색은 점검기가 계속 실패로 잡습니다. 점검기는 이 2장과 2-1을 함께 읽습니다(tools/check/std_colors.py). 다시 모으기: `python3 tools/check/colors_all.py`.
+방별 점검기 넷이 실서버 73화면(12/24 9시)에서 읽은 위 2장 밖의 색 176가지(4협업 점검기가 더 읽은 다섯 포함)를 그대로 넣었습니다. 지금 쓰는 색만 넣었고, 오늘 뒤 새로 생기는 색은 점검기가 계속 실패로 잡습니다. 점검기는 이 2장과 2-1을 함께 읽습니다(tools/check/std_colors.py). 다시 모으기: `python3 tools/check/colors_all.py`.
 
 | 쓰는 곳 | 색 |
 |---|---|
+| 4협업 · 실습판 · 협동조합 화면(4_check 가 읽은 것) | #1B4D30 #5F4200 #DDF2E3 #EADFCF #FFE69A |
 | 3놀이 | #1C1D21 #5F6670 #5B6470 #1B1A1F #F7F4EE #4B4F57 #F1EDE4 #F4F7FB #8A4A12 #2F64E0 #D6333F #D9488B #E8692A #FFFDF8 #B9C0CB #E1262D #F7F5F0 #CFE6F7 #E4E0D8 #E8F0F7 #E9F0FF #EEF5FB #FDECEE #FFF6E4 #D6D0C4 #F3EEE4 #6A4D00 #2F5FD0 #8796A8 #16181D #C23434 #FFC21A #FFF1C7 #2E9E5B #2F8F6B #6B4A2A #6B5A3A #7CB342 #8A5A12 #8A6A2F #9A8B70 #BBBBBB #C9C3B8 #E7E0D3 #EFEAE0 #F2C14E #FBF8F2 #FFF1D6 #FFFBEF |
 | 2상품 마음 카드 | #7D1520 #E4CFC2 #03C75A #5B6273 #C9D0D8 #DDD8CE #C08A2B #D5CFC3 #E3BE74 #14213D #2B211C #2B2321 #55606B #8A7A6A #B3242C #B5A796 #EADFCE #3C4A57 #EEF4FA #FFFAF2 #FFFDF7 #2F3645 #3A2700 #777777 #7A8194 #B2C7DA #D6E0EC #D8D2C6 #E8ECF1 #EEE9E1 #F0D2B4 #F3F7FB #FFF3E6 |
 | 1우리 명함 | #F4EFE7 #2E2D55 #F3E7CF #DCE6F2 #F4F7FA #1B2C47 #2A5C95 #3B3328 #0E1E33 #E7DFD3 #F1D79A #1B3550 #2B5C8C #2E7D4F #F0EBE3 #F3EBDD #16314F #F7F8FC #4E6CB4 #555555 #E9D3A4 |
