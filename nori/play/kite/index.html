@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-
 .score .op .bar u{margin-left:auto}
 .score .hot{border-color:currentColor}
 #say{flex:none;text-align:center;font-size:15px;font-weight:700;color:var(--navy);padding:2px 12px 6px;min-height:28px}
-#board{position:relative;flex:1;touch-action:none}
+#board{position:relative;flex:1;min-height:0;touch-action:none}
 canvas{display:block;position:absolute;inset:0}
 .panel{position:absolute;z-index:3;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:100%;overflow:auto}
 .panel h3{margin:0 0 8px;font-size:21px;text-align:center}
@@ -43,6 +43,7 @@ canvas{display:block;position:absolute;inset:0}
 .story b{color:#8A4A12}
 .go{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;font-family:inherit}
 .go.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:8px;font-size:16px;min-height:46px}
+.gobar{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:#fff;margin:0 -14px calc(-18px - env(safe-area-inset-bottom));padding:2px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 12px -8px rgba(0,0,0,.12)}  /* 261224 짧은 폰에서 시작 단추가 설명 아래로 숨던 것 · 늘 아래에 보이게 */
 #pEnd,#pIntro{inset:0 0 auto 0;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding-bottom:16px}
 .hidden{display:none}
 #tbox{flex:none;display:flex;align-items:center;gap:8px;padding:2px 12px 4px}#tbox b{font-size:17px;font-weight:900;color:#1E4A76;white-space:nowrap;min-width:92px}
@@ -92,8 +93,8 @@ canvas{display:block;position:absolute;inset:0}
         <div><i>2</i><span>가고 싶은 쪽 하늘을 <b>누르고 있으면</b> 연이 그쪽으로 고개를 돌려요 · 그때 <b>감기</b>를 꾹! 연이 쌩 달려가요</span></div>
         <div><i>3</i><span>줄이 걸리면 <b>계속</b> 풀거나 감아요 · 3~4초면 상대 줄이 끊겨요<br>멈추면 내 줄이 닳아요 · 위험하면 <b>다른 쪽 하늘을 눌러 빠져나와요</b><br>위에 누가 이기는 중인지 보여 줘요</span></div>
       </div>
-      <button class="go" id="btnStart" type="button">👆 다복과 겨루기</button>
-      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 · 왼쪽 오른쪽</button>
+      <div class="gobar"><button class="go" id="btnStart" type="button">👆 다복과 겨루기</button>
+      <button class="go sub" id="btnTwo" type="button">친구와 폰 하나로 · 왼쪽 오른쪽</button></div>
     <div data-lf-cr></div></div>
     <div class="panel hidden" id="pEnd">
       <h3 id="endTitle">툭!</h3>
