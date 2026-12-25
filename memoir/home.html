@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ memoir/home.html · v16 · 261124 · [합본 F 자서전 묶음] (글은 그대로 · kit.js 꼬리표만) kit.js 꼬리표 ?v=20. -->
+<!-- ★ 현재 버전 ▶ memoir/home.html · v17 · 261225 · 상품 공사 · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 전부 -->
+<!-- (이전) memoir/home.html · v16 · 261124 · [합본 F 자서전 묶음] (글은 그대로 · kit.js 꼬리표만) kit.js 꼬리표 ?v=20. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/home.html · v15 · 261124 · [통합 표준 v0.2 단추 말 · 대표 261124 21:04 「글은 그냥 고치시고」] 번호 확인. 모양 · 동작은 그대로.
    (이전) memoir/home.html · v14 · 261121 · [883 · 이사회 110차 GPT 6-5] 방문 통계(GA4)에 주소 뒤 꼬리(?id=사랑흐름 여권번호 · ?no=주문번호 · paymentKey · ?t=선물 열쇠 · ?k= 등)가 함께 가던 것 — 주소는 앞부분(경로)만 보내게. lf/step.js ?v=3. [무손] 그 밖 전부. -->
 <!-- (이전)  memoir/home.html · v13 · 261121 · [865 · 이사회 108차 8단계 사후] 아직 연 이야기가 없는 사랑흐름 여권번호(결제 · 발급 끝에서 바로 온 분)만 — 목록 위에 「✍️ 첫 이야기를 시작합니다」 상자: 메인 첫 화면과 같은 물음 · 단추(「그 기억이 묻어 있는 곳은 어디인가요?」 들과 산 · 바다와 섬 · 골목과 장터 → 「그 기억은 언제쯤인가요?」 50~2000년대) → 그 시절 이야기 한 편(eraOne · 반짝) → 「첫 이야기 쓰기 ›」(ritual ?open=new · 옛 질문지는 첫 차례). 메인에서 고른 곳 · 때(lf_era_pick)가 있으면 고르는 칸 없이 바로 이야기. 나이 · 사는 곳을 묻지 않음(대표 261121 17:13). 연 이야기가 하나라도 있으면 지금 그대로. lf/fx.js v2 · lf/step.js v2(first_story · first_start). [무손] 목록 · 포도송이 · 서버 getMemoir · 동의 · 그 밖 v12 전부. -->
@@ -20,7 +21,7 @@
 <title>사랑흐름 · 내 이야기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="/memoir/kit.js?v=20"></script>
+<script src="/memoir/kit.js?v=21"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#FDFBF5;color:#2b2b2b;font-family:'Noto Sans KR',system-ui,sans-serif;font-size:16px;line-height:1.6}
@@ -165,7 +166,7 @@ function hmLoad(pp){
     function fin(d){
       if(done){ return; } done=true; try{ delete window[cb]; }catch(e){} try{ if(sc.parentNode){ sc.parentNode.removeChild(sc); } }catch(e){}
       hmW('done');
-      if(d && d.status==='locked'){ hmDoor('이 번호에는 한 편의 기록이 없어요. 번호를 확인하시거나 구매해 주세요.', true); return; }
+      if(d && d.status==='locked'){ hmDoor(LFM.lock(d,'이 번호에는 한 편의 기록이 없어요. 번호를 확인하시거나 구매해 주세요.'), true); try{ var hb=LFM.lockBtn(d,pp); if(hb){ document.querySelector('.door').insertAdjacentHTML('beforeend', hb); } }catch(eL){}; return; }
       if(d && d.status==='ok'){ try{ LFM.youth(pp, !!d.youth); }catch(e){} }   /* ★v4 */
       if(!d || d.status!=='ok'){ document.getElementById('main').innerHTML='<div class="msg">지금은 불러올 수 없어요. 잠시 뒤 다시 열어 주세요.<br><br><button class="big line" style="max-width:240px;margin:0 auto" onclick="location.reload()">다시 열기</button></div>'; return; }
       hmDraw(d);
