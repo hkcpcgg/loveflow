@@ -83,7 +83,9 @@ async function other() {
 }
 async function sign() {
   const c = await phone(); const p = await open(c, '/memoir/ask.html?id=' + PP + '&trip=' + T1, 6000);
-  const way = await p.locator('text=이름 남기기 >> visible=true').count(); chk(way > 0, '16-0 서른 물음 전에도 이름 남기기로 갈 길이 있음', '쓴 글이 네 개일 때 첫 화면 · 쓴 글 보기에 「이름 남기기」 없음(서른 물음부터 나옴)');
+  await p.locator('text=쓴 글 보기 >> visible=true').first().click(); await p.waitForTimeout(900); const sb = p.locator('#a2sg'), way = await sb.count(); let went = false;
+  if (way) { await sb.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await shot(p, '이름남기기단추'); await sb.click(); await p.waitForURL(/sign\.html/, { timeout: 12000 }).then(() => { went = true; }, () => { }); }
+  chk(went && p.url().includes('trip=' + T1), '16-0 서른 물음 전에도 「쓴 글 보기」 › 「이름 남기기」 › 서명 화면', way ? '눌러도 ' + p.url() : '단추 없음(서른 물음부터 나옴)');
   const s = await open(c, '/memoir/sign.html?id=' + PP + '&trip=' + T1, 4000); await shot(s, '서명'); await common(s, '이름 남기기');
   if (await s.locator('.vskip:visible').count()) { await s.locator('.vskip:visible').first().click(); await s.waitForTimeout(400); }
   await s.check('#ckFact'); await s.fill('#nameIn', '김시험'); await s.locator('#sig').scrollIntoViewIfNeeded(); await s.waitForTimeout(1200); await s.locator('.lfhw-lock').click(); await s.waitForTimeout(300); const b = await s.locator('#sig').boundingBox();
