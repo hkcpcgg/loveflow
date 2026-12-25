@@ -55,6 +55,8 @@ window.GIFT=(function(){
     if(GSR){ var r=google.script.run.withSuccessHandler(ok||function(){}).withFailureHandler(bad); r[fn].apply(r,args||[]); return; }
     /* /nori/ 손님 화면 → Apps Script(뒤) — 사랑흐름-총괄-002 결정 ② */
     if(STOP&&(fn==='put'||fn==='play')) return;
+    /* v3.9c 261225 총괄-1225-25 ⑤: 본부에서 연 화면(lf_from_hq)은 판 기록 · 누름 셈을 서버로 안 보냄 — 방문 통계(lf/frame.js)와 같은 규칙 · 점검기도 이 표시를 씀 · 선물(put)은 그대로 */
+    if(fn==='play'){ try{ if(sessionStorage.getItem('lf_from_hq')) return; }catch(e){} }
     var ac=null; try{ ac=new AbortController(); setTimeout(function(){ try{ ac.abort(); }catch(e){} },9000); }catch(e){}
     fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args||[],c:C}),signal:ac?ac.signal:undefined}).then(function(x){ return x.json(); }).then(function(j){
       /* v7 서버: stop = 잘라내기 스위치 · full = 오늘 한도 — 다시 보내지 않음 */
