@@ -143,8 +143,10 @@ window.GIFT=(function(){
   function result(r){ r.id='r'+Date.now(); r.claimed=false; last=r; playLog(r); }
   /* 판 기록 (049 · 승률 보기용): 이기든 지든 모든 판을 짧게 남김 — 놀이 · 이김/짐 · 상대 · 매장 · 기기 · 시각 (이름 · 사진 없음).
      선물 장부와 따로(025 원칙). 대표 승인 261123 21:40 → 손님 화면에서는 서버 'play' 로도 보냄(서버에 play 가 없으면 조용히 넘어감 · 끄려면 window.NORI_PLAYLOG=0). 시험판(lab)은 서버 주소가 비어 안 보냄 */
+  /* v3.9a · 261225 · 그때-1225-02 ① 점검: 골목 · 스포츠 스무 놀이는 이름이 세 글자 넘어 서버(두 글자만 받음)가 판 기록을 버리던 것 → 보낼 때만 겹치지 않는 두 글자로 바꿈(화면 · 이야기 · 선물 쪽 이름은 그대로 · 서버 안 건드림) */
+  var PCODE={plane:'pp',skip:'sk',jachi:'jc',top:'tp',biseok:'bs',disc:'ds',ttang:'tt',jjim:'jj',tower:'tw',kite:'kt',board:'sn',ski:'sj',pipe:'hp',tramp:'tr',neol:'nl',swing:'sw',vault:'vt',sled:'sl',rope:'jl',bob:'bb'};
   function playLog(r){ if(window.NORI_EDU) return; /* 교육용 주소: 판 기록 안 남김 */ try{ var dev=load('nori-dev',''); if(!dev){ dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); save('nori-dev',dev); }
-    var vi=visit(), p={v:'nori3.9',t:Date.now(),g:r.game||'',o:r.out||'',vs:r.lv||'two',sc:(r.sc||[]).join(':'),shop:(load('nori-shop',{}).s||''),dev:dev,lv:(window.BOSS&&BOSS.cur)?Math.round(BOSS.cur*100)/100:'',from:FROM,nw:vi.nw,gap:vi.gap};
+    var vi=visit(), p={v:'nori3.9',t:Date.now(),g:PCODE[r.game]||r.game||'',o:r.out||'',vs:r.lv||'two',sc:(r.sc||[]).join(':'),shop:(load('nori-shop',{}).s||''),dev:dev,lv:(window.BOSS&&BOSS.cur)?Math.round(BOSS.cur*100)/100:'',from:FROM,nw:vi.nw,gap:vi.gap};
     var L=load('nori-plays',[]); L.push(p); if(L.length>300) L=L.slice(-300); save('nori-plays',L);
     if(window.NORI_PLAYLOG!==0&&CL){ run('play',[p],function(){},function(){}); } }catch(e){} }
 
@@ -317,7 +319,7 @@ window.GIFT=(function(){
       if(p===String(SET.adminPin)){ admin('rec'); } else { $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } });
   }
   /* v3.12 · 우리 사업장 숫자 (261129): 서버에 있는 셈(지난 7일 · 운영자와 놀이 한 판)을 보여 주기만 */
-  var GNAME={rp:'가위바위보',hj:'구슬 홀짝',mj:'묵찌빠',br:'쌀보리',dt:'원판 다트',th:'투호',tk:'딱지치기',mb:'구슬치기',pt:'골프',bw:'활쏘기',om:'오목',ak:'알까기',rd:'동그란 딱지',sb:'사방치기',sg:'수건돌리기',aw:'팔씨름',yt:'엿치기',jg:'제기차기',gg:'공기놀이',mg:'무궁화 꽃',yn:'윷놀이',bn:'번데기 돌림판',ru:'운동회 달리기',bk:'박 터뜨리기',gm:'고무줄놀이',gr:'굴렁쇠',gl:'공 굴리기',bc:'벽돌깨기',bm:'돌담 쌓기',cg:'칠교놀이'};
+  var GNAME={rp:'가위바위보',hj:'구슬 홀짝',mj:'묵찌빠',br:'쌀보리',dt:'원판 다트',th:'투호',tk:'딱지치기',mb:'구슬치기',pt:'골프',bw:'활쏘기',om:'오목',ak:'알까기',rd:'동그란 딱지',sb:'사방치기',sg:'수건돌리기',aw:'팔씨름',yt:'엿치기',jg:'제기차기',gg:'공기놀이',mg:'무궁화 꽃',yn:'윷놀이',bn:'번데기 돌림판',ru:'운동회 달리기',bk:'박 터뜨리기',gm:'고무줄놀이',gr:'굴렁쇠',gl:'공 굴리기',bc:'벽돌깨기',bm:'돌담 쌓기',cg:'칠교놀이',pp:'종이비행기',sk:'물수제비',jc:'자치기',tp:'팽이치기',bs:'비석치기',ds:'원반 던지기',tt:'땅따먹기',jj:'찜뽕',tw:'나무 탑 뽑기',kt:'연날리기',sn:'스노보드',sj:'스키 점프',hp:'하프파이프',tr:'트램펄린',nl:'널뛰기',sw:'그네 방울 차기',vt:'뜀틀 넘기',sl:'눈썰매 언덕',jl:'긴 줄넘기',bb:'봅슬레이'};
   function loadStats(){ var el=document.getElementById('nSt'); if(!el) return;
     run('stats',[apin,7],function(r){ el=document.getElementById('nSt'); if(!el) return; if(!r||!r.ok){ el.textContent='우리 사업장 숫자를 불러오지 못했어요'; return; }
       var g=r.games||{}, top=Object.keys(g).sort(function(a,b){ return g[b].n-g[a].n; }).slice(0,3), sm=r.sum||{n:0};
