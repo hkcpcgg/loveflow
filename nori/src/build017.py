@@ -138,7 +138,8 @@ html='''<!DOCTYPE html>
   /* 홈: 놀이 창을 바로 닫고 첫 화면 맨 위로. 놀이 안 주소 바뀜(#)이 뒤로가기 기록을 먹어 history.back 이 안 먹던 문제 고침 (261122) */
   function home(){ close(); try{ if(history.state&&history.state.nori){ history.replaceState(null,''); } }catch(x){} window.scrollTo(0,0); }
   document.getElementById('ovBack').addEventListener('click',home);
-  window.addEventListener('popstate',function(){ try{ var w=fr.contentWindow; if(ov.classList.contains('on')&&w&&w.__noriPlaying&&w.noriAskExit){ history.pushState({nori:cur},''); w.noriAskExit(); return; } }catch(e){} close(); });
+  window.__noriOvHook=1;   /* v3.9b 261225 그때-1218-05: 선물 · 메뉴 · 포도송이 창이 열려 있으면 뒤로 가기는 그 창만 닫음(gift.js noriShPop) */
+  window.addEventListener('popstate',function(){ if(window.noriShPop&&window.noriShPop()) return; try{ var w=fr.contentWindow; if(ov.classList.contains('on')&&w&&w.__noriPlaying&&w.noriAskExit){ history.pushState({nori:cur},''); w.noriAskExit(); return; } }catch(e){} close(); });
   /* 놀이 안 아래 막대가 보내는 말: 놀이 목록 / 다른 놀이로 */
   window.addEventListener('message',function(e){ var d=e.data; if(d==='nori-close'){ home(); } else if(d&&d.nori==='story'){ try{ if(window.NORI_ROOM) window.open(window.NORI_ROOM,'_blank'); }catch(x){} } else if(d&&d.nori==='go'&&d.k){ cur=''; open(d.k); } });
   var tt=0, toast=document.getElementById('toast');

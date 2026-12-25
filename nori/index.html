@@ -746,7 +746,8 @@ var SND=(function(){
   /* 홈: 놀이 창을 바로 닫고 첫 화면 맨 위로. 놀이 안 주소 바뀜(#)이 뒤로가기 기록을 먹어 history.back 이 안 먹던 문제 고침 (261122) */
   function home(){ close(); try{ if(history.state&&history.state.nori){ history.replaceState(null,''); } }catch(x){} window.scrollTo(0,0); }
   document.getElementById('ovBack').addEventListener('click',home);
-  window.addEventListener('popstate',function(){ try{ var w=fr.contentWindow; if(ov.classList.contains('on')&&w&&w.__noriPlaying&&w.noriAskExit){ history.pushState({nori:cur},''); w.noriAskExit(); return; } }catch(e){} close(); });
+  window.__noriOvHook=1;   /* v3.9b 261225 그때-1218-05: 선물 · 메뉴 · 포도송이 창이 열려 있으면 뒤로 가기는 그 창만 닫음(gift.js noriShPop) */
+  window.addEventListener('popstate',function(){ if(window.noriShPop&&window.noriShPop()) return; try{ var w=fr.contentWindow; if(ov.classList.contains('on')&&w&&w.__noriPlaying&&w.noriAskExit){ history.pushState({nori:cur},''); w.noriAskExit(); return; } }catch(e){} close(); });
   /* 놀이 안 아래 막대가 보내는 말: 놀이 목록 / 다른 놀이로 */
   window.addEventListener('message',function(e){ var d=e.data; if(d==='nori-close'){ home(); } else if(d&&d.nori==='story'){ try{ if(window.NORI_ROOM) window.open(window.NORI_ROOM,'_blank'); }catch(x){} } else if(d&&d.nori==='go'&&d.k){ cur=''; open(d.k); } });
   var tt=0, toast=document.getElementById('toast');
@@ -955,6 +956,8 @@ window.GIFT=(function(){
     if(GSR){ var r=google.script.run.withSuccessHandler(ok||function(){}).withFailureHandler(bad); r[fn].apply(r,args||[]); return; }
     /* /nori/ 손님 화면 → Apps Script(뒤) — 사랑흐름-총괄-002 결정 ② */
     if(STOP&&(fn==='put'||fn==='play')) return;
+    /* v3.9c 261225 총괄-1225-25 ⑤: 본부에서 연 화면(lf_from_hq)은 판 기록 · 누름 셈을 서버로 안 보냄 — 방문 통계(lf/frame.js)와 같은 규칙 · 점검기도 이 표시를 씀 · 선물(put)은 그대로 */
+    if(fn==='play'){ try{ if(sessionStorage.getItem('lf_from_hq')) return; }catch(e){} }
     var ac=null; try{ ac=new AbortController(); setTimeout(function(){ try{ ac.abort(); }catch(e){} },9000); }catch(e){}
     fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args||[],c:C}),signal:ac?ac.signal:undefined}).then(function(x){ return x.json(); }).then(function(j){
       /* v7 서버: stop = 잘라내기 스위치 · full = 오늘 한도 — 다시 보내지 않음 */
@@ -1433,6 +1436,22 @@ window.GIFT=(function(){
   function toast(t){ var el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ el.classList.remove('on'); },2400); }
 
   /* ── 연결 ── */
+  /* v3.9b · 261225 · 그때-1218-05 (대표 OK 12/21) 휴대폰 뒤로 가기: 선물 · 내 선물함 · 관리자 창 · 메뉴 · 포도송이가 열린 채 누르면 그 창만 닫힘(놀이 창 · 화면 밖으로 안 나감) · 단추로 닫으면 쌓은 한 칸을 조용히 걷음 · lf/stay.js guard 와 같은 꼴 */
+  (function(){ if(!window.MutationObserver||!history.pushState) return; var G=[], skip=0;
+    /* 놀이 창 뒤로 가기(build017)가 먼저 불리므로 그쪽이 window.noriShPop() 을 먼저 부름 · 그 처리가 없는 쪽이면 여기서 받음 */
+    function pop(){ if(skip>0){ skip--; return true; } var g=G.pop(); if(!g) return false; g.byBack=true; try{ g.close(); }catch(e){} return true; }
+    window.noriShPop=pop;
+    window.addEventListener('popstate',function(ev){ if(window.__noriOvHook) return; if(pop()) ev.stopImmediatePropagation(); },true);
+    function guard(el,cls,cl,late){ var g={close:cl,byBack:false}, was=late?false:el.classList.contains(cls);
+      function chk(){ var now=el.classList.contains(cls); if(now===was) return; was=now;
+        if(now){ g.byBack=false; try{ history.pushState({noriSh:1},'',location.href); G.push(g); }catch(e){} return; }
+        if(g.byBack){ g.byBack=false; return; }
+        var i=G.indexOf(g); if(i>-1){ G.splice(i,1); skip++; try{ history.back(); }catch(e){ skip--; } } }
+      new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['class']}); if(late) chk(); }
+    guard(gs,'on',close); guard(menu,'on',function(){ menu.classList.remove('on'); });
+    var gpD=0; function gpF(){ var r=gpD?null:document.querySelector('body > .gp[role=dialog]'); if(!r) return; gpD=1; gpW.disconnect(); guard(r,'on',function(){ if(window.NORI_GRAPE) NORI_GRAPE.close(); },true); }
+    var gpW=new MutationObserver(gpF); gpW.observe(document.body,{childList:true}); gpF();
+  })();
   window.addEventListener('message',function(e){ var d=e.data; if(!d||typeof d!=='object') return; if(d.nori==='result'&&d.r){ result(d.r); } if(d.nori==='gift'){ claim(); } });
   var bur=document.querySelector('.burger'); if(bur){ bur.style.cursor='pointer'; bur.setAttribute('role','button'); bur.setAttribute('aria-label','메뉴'); bur.setAttribute('tabindex','0');
     bur.addEventListener('click',function(e){ e.stopPropagation(); menu.classList.toggle('on'); }); }
