@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v26 · 261219 · 총괄(D-09) · [대표 14:40 · 마케-1219-10] 여러분께 단체로 · 봉투 끔 = 글만 → 선물권 그림 카드(card/gift/pass.jpg · 제목 「🎁 크리스마스 카드 무료 선물권」 + 내 말 + 「선물권 보기」) · 봉투 켬 = 봉투 그대로 · [무손] 그 밖 v25 전부
+ * ★ 현재 버전 ▶ lf/gift-share.js · v27 · 261225 · 총괄(D-09 · D-15) · [대표 12/25 11:15 「두 화면도 새로 만들 수 있게」] ① 받은 카드 화면(recv) = 이미 만든 휴대폰에서도 큰 단추 「크리스마스 카드 만들기」 · 그 밑에 작게 「내가 만든 카드 보기」 ② 만든 뒤 화면(done) = 보내기 단추들 아래에 「크리스마스 카드 또 만들기」 · 25일 밤 12시 뒤 저절로 안 보임 · [무손] 선물권 화면(gift) 상자와 그 밖 v26 전부
+ * (이전) lf/gift-share.js · v26 · 261219 · 총괄(D-09) · [대표 14:40 · 마케-1219-10] 여러분께 단체로 · 봉투 끔 = 글만 → 선물권 그림 카드(card/gift/pass.jpg · 제목 「🎁 크리스마스 카드 무료 선물권」 + 내 말 + 「선물권 보기」) · 봉투 켬 = 봉투 그대로 · [무손] 그 밖 v25 전부
  * (이전) lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
  * (이전) lf/gift-share.js · v24 · 261219 · 총괄(D-09) · [6마케 13:17 · 대표 13:17] ① 받는 분 이름 뒤 말 고르기 「님께 · 에게 · 직접 입력」(이름 칸 빈 칸 그대로 · 카톡 제목 · 봉투 겉면 · 링크 복사 글에 같이) ③가 카톡 봉투 카드 단추 둘 「봉투 열기」 + 「나도 선물하기」(→ /card/gift/?from=pass) · env.js?v=3.15 · [무손] 그 밖 v23 전부
  * (이전) lf/gift-share.js · v23 · 261219 · 총괄 · [대표 12:44 「내가 지은 문장이 아니다 · 삭제」] 한 분께 「링크 복사」에 무작위로 붙던 지은 말(NEW · MADE) 걷음 — 받는 분 · 보내는 분 · 링크만 · [무손] 그 밖 v22 전부
@@ -72,6 +73,7 @@
       + '.lfg .mk{background:#1E4A76;color:#fff}.lfg .kk{background:#FEE500;color:#191919}'
       + '.lfg .kk.wt{opacity:.75;pointer-events:none}.lfg .kk.wt::after{content:"";width:16px;height:16px;margin-left:8px;border:2.5px solid rgba(25,25,25,.25);border-top-color:#191919;border-radius:50%;animation:lfgSp .8s linear infinite}@keyframes lfgSp{to{transform:rotate(360deg)}}'   /* v20 기다림 표시(대표 09:17) */
       + '.lfg .sh2{margin:16px 0 8px;font-size:14.5px;font-weight:700;color:#1D2433}'
+      + '.lfg .my{display:block;margin:10px 0 0;min-height:44px;line-height:42px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font-size:15px;font-weight:700;text-decoration:none}.lfg.ag{margin:16px 0 0;padding-top:14px;border-top:1px dashed #E2D3B0}.lfg.ag p{margin:0}'   /* v27 */
       + '.lfg .n{margin:8px 0 0;font-size:14px;color:#5c5348}'
       + '.lfg .ch2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfg .c1{min-height:48px;border:1.5px solid #a7683d;border-radius:12px;background:#fff;color:#8a5426;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.lfg .c1.on{background:#a7683d;border-color:#a7683d;color:#fff}'
       + '.lfg .sf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.lfg .sf button{min-height:40px;border:1.5px solid #E6DDCF;border-radius:10px;background:#fff;font:inherit;font-size:14.5px;font-weight:700;color:#5c5348;cursor:pointer}.lfg .sf button.on{border-color:#a7683d;background:#a7683d;color:#fff}'
@@ -85,14 +87,23 @@
   /* el 안에 칸을 그림 · 기간이 지났으면 비우고 false */
   function used() { try { var o = JSON.parse(localStorage.getItem('lfPaidIds') || '{}'); return Object.keys(o).some(function (k) { return o[k] === 'ev:gift26'; }); } catch (e) { return false; } }
   function make(w) { return '/card/make.html?ev=gift26&one=1&way=' + w; }
+  function mkEv(w) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } }
+  /* v27 만든 뒤 화면 — 보내기가 먼저 · 그 아래에 한 장 더 만드는 길(대표 12/25 11:15) */
+  function again(el) {
+    var d = el.closest && el.closest('.lfd'), m = d && d.querySelector('.mine'); if (!m || d.querySelector('.ag')) { return; }
+    var a = document.createElement('div'); a.className = 'lfg ag';
+    a.innerHTML = '<p>몇 장이든 무료로 만들 수 있어요 · 12월 25일까지</p><a class="b mk" href="' + make('done') + '">🎄 크리스마스 카드 또 만들기 ›</a>';
+    m.parentNode.insertBefore(a, m); a.querySelector('.mk').addEventListener('click', function () { mkEv('done'); });
+  }
   function box(el, w) {
     el = typeof el === 'string' ? document.getElementById(el) : el; if (!el) { return false; }
     if (!on()) { el.innerHTML = ''; return false; }
-    css(); if (w === 'done') { el.innerHTML = '<div class="lfg in">' + TX.done.only + '</div>'; return true; }
+    css(); if (w === 'done') { el.innerHTML = '<div class="lfg in">' + TX.done.only + '</div>'; again(el); return true; }
     var u = used();
     /* 만나는 칸 — 두 길 모두 글 · 색 · 단추 차례가 같음. 카드를 받은 분은 선물권을 모르므로 머리 한 줄만 더함 */
     el.innerHTML = '<div class="lfg bx">' + (w === 'recv' ? '<p class="h0">🎁 카드와 함께 선물권이 왔어요</p>' : '')
-      + (u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
+      + (u && w === 'recv' ? '<h4>몇 장이든 무료로 만들 수 있어요</h4><p>12월 25일까지</p><a class="b mk" href="' + make(w) + '">🎄 크리스마스 카드 만들기 ›</a><a class="my" href="/card/mine.html">내가 만든 카드 보기 ›</a>'   /* v27 */
+        : u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
         : '<h4>이 선물권으로 마음 카드를<br>무료로 만들어 보내세요</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
       + '<p class="sh2">이 선물권을 다른 분께 보내기<small>받으신 분도 크리스마스 카드를 무료로 만들 수 있어요</small></p>'
       + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분 한 분께</button><button type="button" class="c1" data-m="many">👥 여러분께 단체로</button></div>'
@@ -100,7 +111,7 @@
       + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><div class="sf" role="group" aria-label="이름 뒤 말"><button type="button" data-s="님께" class="on">님께</button><button type="button" data-s="에게">에게</button><button type="button" data-s="">직접 입력</button></div><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">올해 고마웠던 분들께 크리스마스 카드 보내보세요</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
       + '<label class="ev2"><input type="checkbox" class="eb"> 봉투에 담아 보내기</label>'
       + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
-    el.querySelector('.mk').addEventListener('click', function () { try { if (window.gtag && !u) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } });
+    el.querySelector('.mk').addEventListener('click', function () { if (!u || w === 'recv') { mkEv(w); } });
     /* v10 총괄-1218-28 · 대표 19:22 — 이름 칸 · 받는 분 칸 · 카톡(봉투 그림) · 링크 복사 */
     /* v13 대표 20:02 — 「한 분께 · 여럿에게」 둘 중 하나를 누르면 그 길에 맞는 칸 · 한 줄 설명 · 카톡과 링크 복사 나란히 */
     /* v17 결정 원장 D-06(대표 21:34 · 총괄-1218-36) — 한 분 한 분께 = 봉투(그대로) · 여러분께 단체로 = 기본은 봉투 · 그림 없이 「내 말 + 링크」(/card/gift/open/ · 열면 봉투 없이 바로) · 「봉투에 담아 보내기」를 켜면 「여러분께」 봉투 · 이름 · 글 기본값 없음(D-03) */
