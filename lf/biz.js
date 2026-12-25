@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 「내 사업장 정보」 첫 화면 (lf/biz.js)
- * ★ 현재 버전 ▶ lf/biz.js · v0.7 · 2026-12-15 · 총괄 · 채우기 셋에 무엇을 해 주는지 한 줄씩(대표 12/15 14:13 「왜 하는 건지 설명」 · 우리-1215-10)
+ * ★ 현재 버전 ▶ lf/biz.js · v0.8 · 2026-12-25 · 총괄 · [상품-1225-05 ④] 명함 사진 창 「직접 적을게요」도 「직접 적기」와 같은 화면으로(O.onSelf) · 명함에서 읽은 홈페이지(web)를 onChange · get() 에 넘김(전에는 버림) · 그 밖 v0.7 그대로
+ *   (이전) lf/biz.js · v0.7 · 2026-12-15 · 총괄 · 채우기 셋에 무엇을 해 주는지 한 줄씩(대표 12/15 14:13 「왜 하는 건지 설명」 · 우리-1215-10)
  *   (이전) lf/biz.js · v0.6 · 2026-12-14 · 상품 공사 · [표준 사전 v1.2 1-1 「기본 정보 채우기 셋」 · 3장 biz.js(→v0.6 상품 공사) · 총괄-1214-47 ②]
  *   v0.6: 첫 고르기 = 셋(📷 명함으로 입력하기 · 📇 내 명함에서 불러오기 · ✏️ 직접 적기) · 같은 모양 단추 셋 · 「직접 적기」는 늘 보임(O.onSelf 가 있으면 그것을 부름)
  *         · 칸 하나 더: 카톡 문의 링크(kakao · 있으면) + 「카톡 문의 링크 만드는 법 ›」 접힌 세 줄(총괄-1214-47 ① 글 그대로) · 칸 안내 「길 찾기」→「내비」 · 「고쳐 쓰기」→「수정 · 관리」(사전 1-4) · get() 에 kakao
@@ -219,8 +220,9 @@
       UriParts.scan({ src: 'lfbiz', onDone: function (F) {
         var i = {}; for (var k in ST.info) { i[k] = ST.info[k]; }
         i.name = F.co || i.name || ''; i.owner = F.name || i.owner || ''; i.tel = F.tel || F.mobile || i.tel || ''; i.addr = F.addr || i.addr || '';
+        i.web = F.web || (i.name === (ST.info.name || '') ? i.web : '') || '';   /* v0.8 다른 가게 명함이면 앞 가게 홈페이지를 남기지 않음 */
         filled(i);
-      }, onSelf: function () { var f = EL.querySelector('input[data-k]'); f && f.focus(); } });
+      }, onSelf: function () { if (O.onSelf) { O.onSelf(); return; } var f = EL.querySelector('input[data-k]'); f && f.focus(); } });
     });
   }
   function mount(id, o) {
@@ -232,7 +234,7 @@
       srvPick(r.no, '', r.tok, function (info, j) { if (!info) { ST.look = 1; LK.msg = why(j); draw(); return; } filled(info); });
     }
   }
-  function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', kakao: i.kakao || '', addr: i.addr || '', book: i.book || '', card: i.card || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
+  function get() { var i = ST.info || {}; return { on: ST.on, name: i.name || '', owner: i.owner || '', tel: i.tel || '', kakao: i.kakao || '', addr: i.addr || '', book: i.book || '', card: i.card || '', web: i.web || '', logo: i.logo || '', photo: i.photo || '', cover: i.cover || '' }; }
   function set(on, info) { ST.on = on; if (info) { ST.info = info; } if (EL) { draw(); } }
-  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.7' };
+  window.LFBiz = { mount: mount, get: get, set: set, remembered: load, ver: '0.8' };
 })();

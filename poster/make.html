@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/make.html · v4.6 · 261225 · 상품 공사 · [총괄-1225-10 끝까지 점검] ① 예약 · 홈페이지 칸에 공유 글째 붙이면 링크만 골라 담음 · 링크가 아니면 그 자리에서 알림(전에는 만든 뒤 단추가 말없이 사라짐) ② 다시 들어왔을 때 위 띠 이름 = 지금 화면 ③ 미리 보기 그림을 홍보 페이지 것으로 · [무손] 그 밖 v4.5 -->
+<!-- ★ 현재 버전 ▶ poster/make.html · v4.7 · 261225 · 총괄 · [상품-1225-05 ④] 명함에서 읽은 홈페이지를 홈페이지 칸에 채움(lf/biz.js v0.8 · 꼬리표 ?v=9) · [무손] 그 밖 v4.6 -->
+<!-- (이전) poster/make.html · v4.6 · 261225 · 상품 공사 · [총괄-1225-10 끝까지 점검] ① 예약 · 홈페이지 칸에 공유 글째 붙이면 링크만 골라 담음 · 링크가 아니면 그 자리에서 알림(전에는 만든 뒤 단추가 말없이 사라짐) ② 다시 들어왔을 때 위 띠 이름 = 지금 화면 ③ 미리 보기 그림을 홍보 페이지 것으로 · [무손] 그 밖 v4.5 -->
 <!-- (이전) poster/make.html · v4.5 · 261219 · 상품 공사 · [총괄-1219-25] 만들기 · 저장 기다리는 동안 뛰는 하트 「홍보 페이지를 사랑으로 담고 있어요」 + 10초 · 25초 안내(마음 카드와 같은 꼴) · [무손] 그 밖 v4.4 -->
 <!-- ★ 현재 버전 ▶ poster/make.html · v4.4 · 261215 · 상품 공사 · [총괄-1215-20 ⑥ · 대표 12/15 14:13 「왜 하는 건지 먼저」] 기본 정보 화면 채우기 셋 앞에 「상호 · 전화 · 주소를 넣으면 홍보 페이지에 그대로 나와요」 · lf/biz.js 꼬리표 ?v=8(v0.7 설명 한 줄이 바로 보이게) · [무손] 그 밖 v4.3 전부 -->
 <!-- (이전) poster/make.html · v4.3 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 그림 화면에서 갈래를 또 고르던 것 → 고른 갈래 그림 하나가 크게 골라져 있고 「다른 그림 ›」을 눌러야 넷씩 펼침 · 그림 밑 갈래 이름 걷음 · 갈래를 바꾸면 그림도 따라 바뀜(직접 고른 그림은 그대로) · [무손] 그 밖 v4.2 전부 -->
@@ -232,7 +233,7 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 <script src="/poster/art.js?v=2.4"></script>
 <script src="/lf/fold.js?v=0.3"></script>
 <script src="/lf/kakao.js?v=1"></script>
-<script src="/lf/biz.js?v=8"></script>
+<script src="/lf/biz.js?v=9"></script>
 <script src="/lf/pay-one.js?v=15"></script>
 <script src="/lf/acct.js?v=1"></script>
 <script>
@@ -304,7 +305,7 @@ function bizMount(){
     onSelf:function(){ go(1); },
     onChange:function(on,info){ if(!info){ return; }
       function put(id,v){ var x=$(id); if(x&&v&&!x.value.trim()){ x.value=v; } }
-      put('f-host',info.name); put('f-tel',info.tel); put('f-addr',info.addr); put('f-applyUrl',info.book);
+      put('f-host',info.name); put('f-tel',info.tel); put('f-addr',info.addr); put('f-applyUrl',info.book); put('f-home',info.web);
       if(info.card){ S.p.bcard=/^https?:/.test(info.card)?info.card:'https://'+info.card; }
       readFields(); save();
       if(info.name||info.tel){ setTimeout(function(){ if(S.step==='biz'){ go(1); } },700); } }});
