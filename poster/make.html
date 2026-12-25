@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/make.html · v4.5 · 261219 · 상품 공사 · [총괄-1219-25] 만들기 · 저장 기다리는 동안 뛰는 하트 「홍보 페이지를 사랑으로 담고 있어요」 + 10초 · 25초 안내(마음 카드와 같은 꼴) · [무손] 그 밖 v4.4 -->
+<!-- ★ 현재 버전 ▶ poster/make.html · v4.6 · 261225 · 상품 공사 · [총괄-1225-10 끝까지 점검] ① 예약 · 홈페이지 칸에 공유 글째 붙이면 링크만 골라 담음 · 링크가 아니면 그 자리에서 알림(전에는 만든 뒤 단추가 말없이 사라짐) ② 다시 들어왔을 때 위 띠 이름 = 지금 화면 ③ 미리 보기 그림을 홍보 페이지 것으로 · [무손] 그 밖 v4.5 -->
+<!-- (이전) poster/make.html · v4.5 · 261219 · 상품 공사 · [총괄-1219-25] 만들기 · 저장 기다리는 동안 뛰는 하트 「홍보 페이지를 사랑으로 담고 있어요」 + 10초 · 25초 안내(마음 카드와 같은 꼴) · [무손] 그 밖 v4.4 -->
 <!-- ★ 현재 버전 ▶ poster/make.html · v4.4 · 261215 · 상품 공사 · [총괄-1215-20 ⑥ · 대표 12/15 14:13 「왜 하는 건지 먼저」] 기본 정보 화면 채우기 셋 앞에 「상호 · 전화 · 주소를 넣으면 홍보 페이지에 그대로 나와요」 · lf/biz.js 꼬리표 ?v=8(v0.7 설명 한 줄이 바로 보이게) · [무손] 그 밖 v4.3 전부 -->
 <!-- (이전) poster/make.html · v4.3 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 그림 화면에서 갈래를 또 고르던 것 → 고른 갈래 그림 하나가 크게 골라져 있고 「다른 그림 ›」을 눌러야 넷씩 펼침 · 그림 밑 갈래 이름 걷음 · 갈래를 바꾸면 그림도 따라 바뀜(직접 고른 그림은 그대로) · [무손] 그 밖 v4.2 전부 -->
 <!-- (이전) poster/make.html · v4.2 · 261215 · 상품 공사 · [크로스 점검 총괄-1215-11 · 대표 10:58 OK] 1-2 「현수막 · 인쇄물에 넣는 QR」 · 「한 장」 걷음 · 3-5 맨 끝 단추 한 줄 · 아래 띠 위 · 5-5 「어디서」 화면에 주소 칸 · [무손] 그 밖 v4.1 전부 -->
@@ -27,7 +28,7 @@
 <meta property="og:site_name" content="사랑흐름">
 <meta property="og:title" content="사랑흐름 모바일 홍보 페이지 만들기">
 <meta property="og:description" content="홍보 페이지 = 주소 하나 · 카톡으로 보내고 현수막 QR로도 열려요">
-<meta property="og:image" content="https://www.loveflow.ai.kr/card/og.jpg?v=1">
+<meta property="og:image" content="https://www.loveflow.ai.kr/poster/img/sample-shop.jpg">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -331,6 +332,7 @@ function show(n){
   var ld=document.getElementById('lead'); if(ld){ ld.style.display=n==='kind'?'':'none'; }
   [].forEach.call(document.querySelectorAll('#wiz section'),function(x){ x.hidden=(x.getAttribute('data-s')!==n); });
   var nm=n==='more'?L.kind(S.kind).more:NAME[n];
+  document.body.setAttribute('data-lf-title',nm);   /* v4.6 위 띠가 늦게 그려져도 지금 화면 이름 */
   if(window.LFX_crumb){ LFX_crumb('모바일 홍보 페이지 만들기',nm); $('path').style.display='none'; } else { $('path').textContent='모바일 홍보 페이지 만들기 › '+nm; }   /* v4.1 사전 v1.3 4장 3 위 띠 한 줄(frame.js LFX_crumb) */
   $('pbar').style.width=Math.round((i+1)/SCR.length*100)+'%';
   $('nav2').style.display=n==='kind'?'none':'flex';
@@ -346,7 +348,18 @@ function show(n){
   var fi=document.querySelector('#wiz section[data-s="'+n+'"] input[type=text],#wiz section[data-s="'+n+'"] textarea'); if(fi&&n!=='ok'&&!('ontouchstart' in window)){ try{ fi.focus(); }catch(x){} }
   window.scrollTo(0,0);
 }
+/* v4.6 링크 칸: 공유 글째 붙여 넣어도 링크만 담음 · 서버(posterClean_ url)가 버리는 꼴이면 false */
+function linkFix(id){
+  var x=$(id), v=x.value.trim(), m=/https?:\/\/[^\s"'<>]+/i.exec(v); if(!v){ return true; }
+  if(m){ v=m[0]; } else if(!/^https?:/i.test(v)){ v='https://'+v; }
+  if(!/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(v)){ return false; }
+  x.value=v; return true;
+}
 function go(d){
+  if(d>0&&S.step==='ok'){
+    if(!linkFix('f-applyUrl')){ toast('예약 링크를 다시 확인해 주세요'); $('f-applyUrl').focus(); return; }
+    if(!linkFix('f-home')){ toast('홈페이지 링크를 다시 확인해 주세요'); $('f-home').focus(); return; }
+  }
   readFields();
   var i=SCR.indexOf(S.step);
   if(d>0){
@@ -455,6 +468,7 @@ function drawMine(){
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('file'));</script>
 <script>window.LF_WAY={home:function(){location.href='/poster/make.html';return true}};</script>
 <script src="/lf/frame.js?v=56.2"></script>
-<script>if(window.LFX_crumb&&document.getElementById('wiz')){ var _n=S.step==="more"?L.kind(S.kind).more:NAME[S.step]; if(_n){ LFX_crumb('모바일 홍보 페이지 만들기',_n); } document.getElementById('path').style.display='none'; }</script>
+<script>if(window.LFX_crumb&&document.getElementById('wiz')){ var _n=S.step==="more"?L.kind(S.kind).more:NAME[S.step]; if(_n){ LFX_crumb('모바일 홍보 페이지 만들기',_n); } }
+if(document.getElementById('path')){ document.getElementById('path').style.display='none'; }</script>
 </body>
 </html>

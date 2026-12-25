@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/move.html · v1 · 261125 · [착수 차례 5-3 옮기기 번호] 로그인 없이 이 휴대폰의 마음 카드 · 디지털 포스터 고침열쇠를 다른 휴대폰 · 다른 앱(카카오톡 안 화면 · 기본 앱 · 컴퓨터)으로 옮김.
+<!-- ★ 현재 버전 ▶ card/move.html · v1.1 · 261225 · 상품 공사 · 화면 말 「포스터」 → 「홍보 페이지」(사전 · 점검 2_poster 23) · [무손] 동작 -->
+<!-- (이전) card/move.html · v1 · 261125 · [착수 차례 5-3 옮기기 번호] 로그인 없이 이 휴대폰의 마음 카드 · 디지털 포스터 고침열쇠를 다른 휴대폰 · 다른 앱(카카오톡 안 화면 · 기본 앱 · 컴퓨터)으로 옮김.
      보내기: 「옮기기 번호 받기」 › 여섯 자리 번호 + QR(10분 · 한 번만). 받기: 번호 넣고 「확인」 또는 QR로 열면 번호가 저절로 들어감.
      서버 = 마음 카드 서버 9 버전(a=mvput · a=mvget · 시트에 적지 않음). 이 휴대폰의 열쇠는 지우지 않고 더하기만 함. -->
 <html lang="ko">
@@ -26,7 +27,7 @@
 </head>
 <body data-lf-fab="off" data-lf-title="다른 기기로 옮기기">
 <main class="stage">
-  <p class="lead">만든 마음 카드 · 포스터를 다른 휴대폰이나 다른 앱에서도 이어서 볼 수 있게 옮겨요. 로그인은 없어요.</p>
+  <p class="lead">만든 마음 카드 · 홍보 페이지를 다른 휴대폰이나 다른 앱에서도 이어서 볼 수 있게 옮겨요. 로그인은 없어요.</p>
 
   <section class="box">
     <h3>이 기기에서 보내기</h3>
@@ -46,7 +47,7 @@
     <p class="hint">다른 기기에서 받은 옮기기 번호 여섯 자리를 넣어 주세요.</p>
     <div id="gotBox" style="display:none">
       <div class="note" style="background:var(--donebg);color:var(--done);font-weight:600;margin-top:10px" id="gotMsg"></div>
-      <div class="go2"><a class="btn sub" href="/card/make.html">마음 카드 만들기</a><a class="btn sub" href="/poster/make.html">포스터 만들기</a></div>
+      <div class="go2"><a class="btn sub" href="/card/make.html">마음 카드 만들기</a><a class="btn sub" href="/poster/make.html">홍보 페이지 만들기</a></div>
     </div>
   </section>
 </main>
@@ -65,7 +66,7 @@ function post(b){return fetch(API,{method:'POST',headers:{'Content-Type':'text/p
 
 function paintHave(){
   var c=Object.keys(rd('lfCardKeys')).length, p=Object.keys(rd('lfPosterKeys')).length;
-  $('have').textContent=(c||p)?('이 기기에 마음 카드 '+c+'장 · 포스터 '+p+'장이 있어요'):'이 기기에서 만든 마음 카드 · 포스터가 없어요';
+  $('have').textContent=(c||p)?('이 기기에 마음 카드 '+c+'장 · 홍보 페이지 '+p+'장이 있어요'):'이 기기에서 만든 마음 카드 · 홍보 페이지가 없어요';
   $('putBtn').disabled=!(c||p); $('putBtn').style.opacity=(c||p)?'':'.5';
 }
 
@@ -99,7 +100,7 @@ function take(){
     for(x in d.posters){ if(!pk[x]){np++;} pk[x]=d.posters[x]; }
     if(!wr('lfCardKeys',ck)||!wr('lfPosterKeys',pk)){ toast('이 기기에 담지 못했어요. 다른 앱에서 열어 주세요'); return; }
     $('gotBox').style.display='block';
-    $('gotMsg').textContent='옮겼어요 · 마음 카드 '+Object.keys(d.cards).length+'장 · 포스터 '+Object.keys(d.posters).length+'장';
+    $('gotMsg').textContent='옮겼어요 · 마음 카드 '+Object.keys(d.cards).length+'장 · 홍보 페이지 '+Object.keys(d.posters).length+'장';
     $('mIn').value=''; paintHave();
   }).catch(function(){ b.disabled=false; b.textContent='확인'; toast('받지 못했어요. 인터넷 연결을 확인해 주세요'); });
 }
