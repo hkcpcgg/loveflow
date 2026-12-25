@@ -533,6 +533,22 @@ window.GIFT=(function(){
   function toast(t){ var el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ el.classList.remove('on'); },2400); }
 
   /* ── 연결 ── */
+  /* v3.9b · 261225 · 그때-1218-05 (대표 OK 12/21) 휴대폰 뒤로 가기: 선물 · 내 선물함 · 관리자 창 · 메뉴 · 포도송이가 열린 채 누르면 그 창만 닫힘(놀이 창 · 화면 밖으로 안 나감) · 단추로 닫으면 쌓은 한 칸을 조용히 걷음 · lf/stay.js guard 와 같은 꼴 */
+  (function(){ if(!window.MutationObserver||!history.pushState) return; var G=[], skip=0;
+    /* 놀이 창 뒤로 가기(build017)가 먼저 불리므로 그쪽이 window.noriShPop() 을 먼저 부름 · 그 처리가 없는 쪽이면 여기서 받음 */
+    function pop(){ if(skip>0){ skip--; return true; } var g=G.pop(); if(!g) return false; g.byBack=true; try{ g.close(); }catch(e){} return true; }
+    window.noriShPop=pop;
+    window.addEventListener('popstate',function(ev){ if(window.__noriOvHook) return; if(pop()) ev.stopImmediatePropagation(); },true);
+    function guard(el,cls,cl,late){ var g={close:cl,byBack:false}, was=late?false:el.classList.contains(cls);
+      function chk(){ var now=el.classList.contains(cls); if(now===was) return; was=now;
+        if(now){ g.byBack=false; try{ history.pushState({noriSh:1},'',location.href); G.push(g); }catch(e){} return; }
+        if(g.byBack){ g.byBack=false; return; }
+        var i=G.indexOf(g); if(i>-1){ G.splice(i,1); skip++; try{ history.back(); }catch(e){ skip--; } } }
+      new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['class']}); if(late) chk(); }
+    guard(gs,'on',close); guard(menu,'on',function(){ menu.classList.remove('on'); });
+    var gpD=0; function gpF(){ var r=gpD?null:document.querySelector('body > .gp[role=dialog]'); if(!r) return; gpD=1; gpW.disconnect(); guard(r,'on',function(){ if(window.NORI_GRAPE) NORI_GRAPE.close(); },true); }
+    var gpW=new MutationObserver(gpF); gpW.observe(document.body,{childList:true}); gpF();
+  })();
   window.addEventListener('message',function(e){ var d=e.data; if(!d||typeof d!=='object') return; if(d.nori==='result'&&d.r){ result(d.r); } if(d.nori==='gift'){ claim(); } });
   var bur=document.querySelector('.burger'); if(bur){ bur.style.cursor='pointer'; bur.setAttribute('role','button'); bur.setAttribute('aria-label','메뉴'); bur.setAttribute('tabindex','0');
     bur.addEventListener('click',function(e){ e.stopPropagation(); menu.classList.toggle('on'); }); }
