@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/gift-pop.js · v1.0 · 261218 18:10 · 총괄 · [대표 17:58 「메인 홈에 팝업으로 · 거기서 사람들이 카드 받아갈 수 있게」]
+/* ★ 현재 버전 ▶ lf/gift-pop.js · v1.1 · 261225 · 총괄 · 12/26 0시부터 새해 영상(promo-ny) · 1월 31일 밤 12시 뒤 저절로 안 뜸 · [무손] 그 밖 v1.0 전부
+   (이전) lf/gift-pop.js · v1.0 · 261218 18:10 · 총괄 · [대표 17:58 「메인 홈에 팝업으로 · 거기서 사람들이 카드 받아갈 수 있게」]
    사랑흐름 첫 화면에 「모바일 마음카드 선물권」 홍보 영상(12월 14일 대표 OK · 12.5초 · 흰 포인세티아 봉투 · 종소리) 작은 창.
    + 가운데 작은 창 · 영상은 소리 없이 저절로 돎(휴대폰 규칙) · 「🔊 소리 켜기」를 누르면 처음부터 소리와 함께
    + 「🎁 선물권 받기 ›」 = /card/gift/?from=pop (들어온 곳 pop 으로 셈)
@@ -7,13 +8,13 @@
    © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 (function () {
   if (window.LFGiftPop) { return; }
-  var q = location.search, force = /[?&]gpop=1/.test(q), END = new Date('2026-12-26T00:00:00+09:00').getTime(), KEY = 'lf_gpop_day';
+  var q = location.search, force = /[?&]gpop=1/.test(q), NY = Date.now() >= new Date('2026-12-26T00:00:00+09:00').getTime(), END = new Date('2027-02-01T00:00:00+09:00').getTime(), KEY = 'lf_gpop_day';
   if (/[?&](xpop|gpop)=0/.test(q) || /[?&]xpop=1/.test(q)) { return; }
   if (!force) {
     if (Date.now() >= END) { return; }
     try { if (localStorage.getItem(KEY) === new Date().toDateString()) { return; } } catch (e) { }
   }
-  var V = '/card/gift/v/promo.mp4?v=1', P = '/card/gift/v/promo.jpg?v=1', GO = '/card/gift/?from=pop';
+  var V = NY ? '/card/gift/v/promo-ny.mp4?v=1' : '/card/gift/v/promo.mp4?v=1', P = NY ? '/card/gift/v/promo-ny.jpg?v=1' : '/card/gift/v/promo.jpg?v=1', GO = '/card/gift/?from=pop';
   function tag(s) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: s, from: 'pop' }); } } catch (e) { } }
   var CSS = '#lfgp{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(12,18,28,.55);opacity:0;transition:opacity .3s}'
     + '#lfgp.on{opacity:1}'
@@ -43,7 +44,7 @@
     o.querySelector('.sm').onclick = function () { try { localStorage.setItem(KEY, new Date().toDateString()); } catch (e) { } close(); };
     o.querySelector('.go').onclick = function () { tag('pop_go'); pushed = false; };
   }
-  window.LFGiftPop = { show: show, ver: '1.0' };
+  window.LFGiftPop = { show: show, ver: '1.1' };
   function start() { setTimeout(show, force ? 300 : 1200); }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();

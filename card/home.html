@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/home.html · v2.10 · 261212 · [상품 공사 · 손님 길 표준 v1.1 3-4 ② 「설명 창 글이 실제 기능과 다르면 고쳐도 됨」] 지금 만들기(make-wiz v4.1 여섯 단계)와 맞춤: 🎨 봉투 한 벌 · ✍️ 손글씨는 서명 · 목소리 · 사진은 더 꾸미기 · 준비물 「손글씨 서명」 · 접힘 「만드는 차례」 여섯 단계 · [무손] title · 설명(meta) · 그 밖 v2.9 전부 -->
+<!-- ★ 현재 버전 ▶ card/home.html · v2.11 · 261225 · 총괄 · 12/26 0시부터 저절로 새해 — 제목 · 견본 그림 · 만들기 단추 · 창 제목을 새해로 · 크리스마스 선물권 영상과 크리스마스 팝업 길은 내림(이 입구로 바로 온 분은 유료라 「무료」 영상을 걸지 않음) · [무손] 크리스마스 화면은 12/25 밤 12시까지 그대로 -->
+<!-- (이전) card/home.html · v2.10 · 261212 · [상품 공사 · 손님 길 표준 v1.1 3-4 ② 「설명 창 글이 실제 기능과 다르면 고쳐도 됨」] 지금 만들기(make-wiz v4.1 여섯 단계)와 맞춤: 🎨 봉투 한 벌 · ✍️ 손글씨는 서명 · 목소리 · 사진은 더 꾸미기 · 준비물 「손글씨 서명」 · 접힘 「만드는 차례」 여섯 단계 · [무손] title · 설명(meta) · 그 밖 v2.9 전부 -->
 <!-- ★ 현재 버전 ▶ card/home.html · 261215 · 상품 공사 · [크로스 점검 1-3 · 1-4] 견본 갈래 말 「고객님께 · 거래처 대표님께 · 회원 여러분께」 · 옛 만드는 법 영상 칸 감춤 -->
 <!-- (이전) ★ 현재 버전 ▶ card/home.html · v2.9 · 261212 · [총괄 · 손님 길 표준 v1 · 대표 08:42 OK] intro ?v=10(v0.8) · 자주 묻는 질문 셋 · 만들기 전에 준비하세요 · 사랑흐름 패키지 구매 상자 · key mcard. [무손] 그 밖 v2.8 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ card/home.html · v2.8 · 261212 · [총괄 · 대표 06:08 「만든 사람 관리 자리를 크게 · 차례가 맞냐」] intro ?v=9(v0.7) · 「이미 만드신 분」 상자 + 단추 둘(내 카드 보기 · 수정 · 관리) · 차례 = 설명(이어지는 인사 · 만드는 차례) › 만들기 › 이미 만드신 분 › 함께 쓰면 좋은 상품. [무손] 그 밖 v2.7 전부 -->
@@ -103,7 +104,7 @@ h1{font-size:23px;line-height:1.45;text-align:center;margin:10px 0 14px;font-fam
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
 var X='/card/img/xmas/';
-LFIntro.mount('lfIntro',{
+var HO={
   color:'#1E4A76',
   title:'크리스마스에 전한 마음,<br>새해에도 이어 가세요.',
   samples:[
@@ -150,7 +151,20 @@ LFIntro.mount('lfIntro',{
     {t:'이어지는 인사',html:'새해 · 설 인사도 같은 곳에서 만들 수 있어요. 받은 카드 아래 「카드 만들기」로 받은 분도 이어서 만들 수 있어요.'},
     {t:'만드는 차례',html:'1. 카드 그림 고르기 › 2. 봉투 고르기 › 3. 받는 분 적기 › 4. 인사말 고르고 수정하기 › 5. 보내는 분 이름 · 손글씨 서명 › 6. 다 됐어요 · 카톡 · 문자로 보내기<br>목소리 · 내 사진 · 사업장 홍보는 6번 아래 「✨ 더 꾸미기」에서 넣어요.'}
   ]
-});
+};
+/* v2.11 12/26 0시(한국)부터 새해 것으로 */
+if(Date.now()>=Date.UTC(2026,11,25,15,0,0)){
+  var Y='/card/img/ny/',DB='/card/?c=ynjsn2cmdc';
+  document.title='마음 카드 · 새해 · 사랑흐름';
+  HO.title='새해 첫 인사를<br>봉투에 담아 보내세요.';
+  HO.samples=[['20','가족 · 지인께','새해 인사 남매'],['46','회원 여러분께','2027 연 해돋이'],['64','거래처 대표님께','민화 모란'],['09','아이들에게','들꽃 언덕 아기 양'],['76','스승님께','민화 소나무 까치'],['06','고객님께','떡국 한 상'],['36','이웃께','청사초롱 밤']].map(function(a){return {img:Y+'ny_'+a[0]+'.jpg?v=3',tag:a[1],name:a[2],href:'/card/make.html?art=pn'+a[0]}});
+  HO.samples.push({img:X+'xmas_b06.jpg',tag:'고객님께 · 실제 카드',name:'복요리 맛집 다복',href:DB});
+  HO.watchTop=false; HO.watch=[{img:X+'xmas_b06.jpg',label:'다복 카드 · 받는 분 화면',short:'받는 분 화면 보기',href:DB}];
+  HO.can[0].ex={href:DB,name:'받는 분 화면 보기'}; HO.steps.items[2].href=DB;
+  HO.make.label='새해 카드 만들기';
+  HO.fold[0].html='설 인사도 같은 곳에서 만들 수 있어요. 받은 카드 아래 「카드 만들기」로 받은 분도 이어서 만들 수 있어요.';
+}
+LFIntro.mount('lfIntro',HO);
 </script>
 <script src="/lf/frame.js?v=17"></script>
 </body>

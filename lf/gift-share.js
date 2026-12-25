@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v27 · 261225 · 총괄(D-09 · D-15) · [대표 12/25 11:15 「두 화면도 새로 만들 수 있게」] ① 받은 카드 화면(recv) = 이미 만든 휴대폰에서도 큰 단추 「크리스마스 카드 만들기」 · 그 밑에 작게 「내가 만든 카드 보기」 ② 만든 뒤 화면(done) = 보내기 단추들 아래에 「크리스마스 카드 또 만들기」 · 25일 밤 12시 뒤 저절로 안 보임 · [무손] 선물권 화면(gift) 상자와 그 밖 v26 전부
+ * ★ 현재 버전 ▶ lf/gift-share.js · v28 · 261225 · 총괄(D-09) · [대표 12/25 「26일 0시부터 바로 새해 무료 · 부품 그대로 · 이미지만 갈아 끼움」] 말 · 날짜 · 봉투 · 그림을 표 하나(W)로 — 12/26 0시에 저절로 새해 것으로 · 1월 31일 밤 12시 뒤 저절로 닫힘 · 링크 복사는 새해 미리 보기 주소(/card/gift/ny/ · /card/gift/open/ny/) · 결제로 만든 분의 완성 화면에는 무료 말 안 보임 · [무손] 크리스마스 화면은 12/25 밤 12시까지 v27 그대로
+ * (이전) lf/gift-share.js · v27 · 261225 · 총괄(D-09 · D-15) · [대표 12/25 11:15 「두 화면도 새로 만들 수 있게」] ① 받은 카드 화면(recv) = 이미 만든 휴대폰에서도 큰 단추 「크리스마스 카드 만들기」 · 그 밑에 작게 「내가 만든 카드 보기」 ② 만든 뒤 화면(done) = 보내기 단추들 아래에 「크리스마스 카드 또 만들기」 · 25일 밤 12시 뒤 저절로 안 보임 · [무손] 선물권 화면(gift) 상자와 그 밖 v26 전부
  * (이전) lf/gift-share.js · v26 · 261219 · 총괄(D-09) · [대표 14:40 · 마케-1219-10] 여러분께 단체로 · 봉투 끔 = 글만 → 선물권 그림 카드(card/gift/pass.jpg · 제목 「🎁 크리스마스 카드 무료 선물권」 + 내 말 + 「선물권 보기」) · 봉투 켬 = 봉투 그대로 · [무손] 그 밖 v25 전부
  * (이전) lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
  * (이전) lf/gift-share.js · v24 · 261219 · 총괄(D-09) · [6마케 13:17 · 대표 13:17] ① 받는 분 이름 뒤 말 고르기 「님께 · 에게 · 직접 입력」(이름 칸 빈 칸 그대로 · 카톡 제목 · 봉투 겉면 · 링크 복사 글에 같이) ③가 카톡 봉투 카드 단추 둘 「봉투 열기」 + 「나도 선물하기」(→ /card/gift/?from=pass) · env.js?v=3.15 · [무손] 그 밖 v23 전부
@@ -29,37 +30,40 @@
  *   숫자: 애널리틱스 lf_gift step=share · from=자리(누가 보냈는지는 안 셈)
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 (function () {
-  var END = Date.UTC(2026, 11, 25, 15, 0, 0), LF = 'https://www.loveflow.ai.kr';
-  var T1 = '모바일 마음카드 선물권이 도착했어요', T2 = '이 선물권으로 마음 카드를 12월 25일까지 무료로 만들 수 있어요';
-  function on() { return Date.now() < END; }
+  var END = Date.UTC(2026, 11, 25, 15, 0, 0), END2 = Date.UTC(2027, 0, 31, 15, 0, 0), LF = 'https://www.loveflow.ai.kr';   /* END 크리스마스 닫힘 = 새해 열림(12/26 0시) · END2 새해 닫힘(2/1 0시) */
+  function on() { return Date.now() < END2; }
+  function ny() { return Date.now() >= END; }
+  /* v28 철마다 바꿔 끼우는 것은 이 표 하나 */
+  var WX = { till: '12월 25일까지', card: '크리스마스 카드', make: '🎄 크리스마스 카드 만들기 ›', again: '🎄 크리스마스 카드 또 만들기 ›', h4: '이 선물권으로 마음 카드를<br>무료로 만들어 보내세요',
+      ex: '올해 고마웠던 분들께 크리스마스 카드 보내보세요', pt: '🎁 크리스마스 카드 무료 선물권', pass: '/card/gift/pass.jpg?v=2', og: '/card/gift/og.jpg?v=6', pk: { env: 'gift-1', stamp: 'tree', seal: 'gold', chop: 'lf', sound: 'bell' }, one: '/card/gift/', open: '/card/gift/open/' };
+  var WN = { till: '1월 31일까지', card: '새해 카드', make: '🌅 새해 카드 만들기 ›', again: '🌅 새해 카드 또 만들기 ›', h4: '이 선물권으로 새해 카드를<br>무료로 만들어 보내세요',
+      ex: '고마운 분들께 새해 카드 보내보세요', pt: '🎁 새해 카드 무료 선물권', pass: '/card/gift/pass-ny.jpg?v=1', og: '/card/gift/og-ny.jpg?v=1', pk: { env: 'navy-1', stamp: 'nysheep', seal: 'gold', chop: 'lf', sound: 'bell' }, one: '/card/gift/ny/', open: '/card/gift/open/ny/' };
+  function W() { return ny() ? WN : WX; }
+  var T1 = '모바일 마음카드 선물권이 도착했어요'; function T2() { return '이 선물권으로 ' + (ny() ? '새해' : '마음') + ' 카드를 ' + W().till + ' 무료로 만들 수 있어요'; }
   /* ★v7 한 명에게 = 카카오톡에 빨간 봉투 그림 · 단추 「봉투 열기」 / 카카오톡이 안 되면 휴대폰 공유(주소의 미리 보기도 봉투) · 컴퓨터는 복사 */
   /* ★v9 총괄-1218-27 ④ 한 명에게 = 원본 봉투 엔진 CardEnv.kakao(uriyagi card/env.js v3.13) — 보내는 분 이름이 든 그 봉투 그림이 카톡에 뜸 · 안 되면 예전 길(og 그림 · 휴대폰 공유 · 복사) */
   var NMX = 14;   /* 이름은 14자까지(봉투 한 줄) · 기본 이름 없음(총괄-1218-28 · 대표 19:22) */
   function cut(t) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > NMX ? t.slice(0, NMX) : t; }
   function old1(u) {
     try { if (window.Kakao) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
-      Kakao.Share.sendDefault({ objectType: 'feed', content: { title: T1, description: T2, imageUrl: LF + '/card/gift/og.jpg?v=6', imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: u, webUrl: u } }, buttons: [{ title: '봉투 열기', link: { mobileWebUrl: u, webUrl: u } }] }); return; } } catch (e) { }
-    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && navigator.share) { navigator.share({ text: T1 + '\n' + T2, url: u })['catch'](function () { }); return; }
-    LFSend.copy(T1 + '\n' + T2 + '\n' + u);
+      Kakao.Share.sendDefault({ objectType: 'feed', content: { title: T1, description: T2(), imageUrl: LF + W().og, imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: u, webUrl: u } }, buttons: [{ title: '봉투 열기', link: { mobileWebUrl: u, webUrl: u } }] }); return; } } catch (e) { }
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && navigator.share) { navigator.share({ text: T1 + '\n' + T2(), url: u })['catch'](function () { }); return; }
+    LFSend.copy(T1 + '\n' + T2() + '\n' + u);
   }
   function env1(u, from, to) {
     from = cut(from); to = cut(to);
-    var c = { what: '선물권', rcv: to || '고마운 분께', paid: true, pk: { env: 'gift-1', stamp: 'tree', seal: 'gold', chop: 'lf', sound: 'bell' },
+    var c = { what: '선물권', rcv: to || '고마운 분께', paid: true, pk: W().pk,
       kt: (to || '고마운 분께') + '\n따뜻한 마음을 함께 전해요', ds: '모바일 마음카드 선물권 · 사랑흐름', bt: '봉투 열기', bt2: { t: '나도 선물하기', u: LF + '/card/gift/?from=pass&open=1&go=send' } };   /* v24 to 는 이미 「○○ 님께 · ○○에게 · 직접」 꼴 · 카톡 카드 단추 둘(6마케 13:17 ③가) */
     if (from) { c.name = from; } else { c.nn = true; }   /* 비우면 이름 없이 받는 분만 */
     try { window.LF_CONFIG = window.LF_CONFIG || {}; if (!LF_CONFIG.kakaoJs) { LF_CONFIG.kakaoJs = '0c7493c2a8668712a43ccb9cf17387c8'; } } catch (e) { }
     function go() { var K = window.Kakao && Kakao.Share, sd = K && K.sendDefault;   /* v20 봉투 그림(800×600)에 크기를 붙여 카톡이 양옆을 자르지 않게 */
       if (sd && !sd._lf) { K.sendDefault = function (o) { try { var ct = o && o.content; if (ct && ct.imageUrl && !ct.imageWidth && ct.imageUrl.indexOf('og.jpg') < 0) { ct.imageWidth = 800; ct.imageHeight = 600; } } catch (e) { } return sd.apply(K, arguments); }; K.sendDefault._lf = 1; }
-      try { CardEnv.kakao(c, u, function () { old1(u); }, LF + '/card/gift/og.jpg?v=6'); } catch (e) { old1(u); } }
+      try { CardEnv.kakao(c, u, function () { old1(u); }, LF + W().og); } catch (e) { old1(u); } }
     if (window.CardEnv && CardEnv.kakao) { go(); return; }
-    var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.15'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.19'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
   }
-  function url(w, f, t) { f = cut(f); t = cut(t); return LF + '/card/gift/?from=' + w + (f ? '&f=' + encodeURIComponent(f) : '') + (t ? '&t=' + encodeURIComponent(t) : ''); }   /* v11 적은 이름은 주소에 붙어 여는 봉투에 나옴 */
+  function url(w, f, t, pv) { f = cut(f); t = cut(t); return LF + (pv ? W().one : '/card/gift/') + '?from=' + w + (f ? '&f=' + encodeURIComponent(f) : '') + (t ? '&t=' + encodeURIComponent(t) : ''); }   /* v11 적은 이름은 주소에 붙어 여는 봉투에 나옴 */
   function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
-  /* 여러 명에게 — 6마케 37번 ㄴ 두 줄 글에서 높임말이고 누구에게나 맞는 다섯 · 누를 때마다 바뀜 */
-  var MADE = ['카드 그림 고르는 재미가 있어요.\n저는 한참 골랐어요. 25일까지 무료예요.', '못 나오신 분들 안부에 좋겠어요.\n제가 써 본 카드예요. 25일까지 무료예요.'];
-  var NEW = ['아이랑 할머니께 카드 써 보세요.\n같이 그림 골라요. 25일까지 무료래요.', '카드에 뭐라고 쓸지 막막하지요?\n인사말도 골라 써요. 25일까지 무료래요.', '단골손님께 감사 카드 어떠세요?\n전화 단추도 있대요. 25일까지 무료래요.'];
-  function line(made) { var a = made ? MADE : NEW; return a[Math.floor(Math.random() * a.length)]; }
   function css() {
     if (document.getElementById('lfgC')) { return; }
     var s = document.createElement('style'); s.id = 'lfgC';
@@ -81,9 +85,9 @@
       + '#lfgT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:88vw;background:rgba(30,42,58,.94);color:#fff;padding:11px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99999}#lfgT.on{opacity:1}';
     document.head.appendChild(s);
   }
-  var TX = {
-    done: { only: '<b>🎁 무료 선물권도 카드에 담겼어요</b>카드를 받으신 분도 12월 25일까지 무료로 만들 수 있어요' }
-  };
+  function doneTx() { return '<b>🎁 무료 선물권도 카드에 담겼어요</b>카드를 받으신 분도 ' + W().till + ' 무료로 만들 수 있어요'; }
+  /* v28 새해에는 무료가 선물권 문뿐이라, 결제로 만든 분(판매용 주소 포함)의 완성 화면에는 무료 말을 보이지 않음 */
+  function byGift() { if (!ny()) { return true; } try { var R = window.LFRoute; if (R && !R.sale() && R.door() === 'gift26') { return true; } var c = (location.search.match(/[?&]c=([a-z0-9]{6,20})/) || [])[1] || (window.SENT && SENT[0] && SENT[0].c) || ''; return !!c && JSON.parse(localStorage.getItem('lfPaidIds') || '{}')[c] === 'ev:gift26'; } catch (e) { return false; } }
   /* el 안에 칸을 그림 · 기간이 지났으면 비우고 false */
   function used() { try { var o = JSON.parse(localStorage.getItem('lfPaidIds') || '{}'); return Object.keys(o).some(function (k) { return o[k] === 'ev:gift26'; }); } catch (e) { return false; } }
   function make(w) { return '/card/make.html?ev=gift26&one=1&way=' + w; }
@@ -92,23 +96,24 @@
   function again(el) {
     var d = el.closest && el.closest('.lfd'), m = d && d.querySelector('.mine'); if (!m || d.querySelector('.ag')) { return; }
     var a = document.createElement('div'); a.className = 'lfg ag';
-    a.innerHTML = '<p>몇 장이든 무료로 만들 수 있어요 · 12월 25일까지</p><a class="b mk" href="' + make('done') + '">🎄 크리스마스 카드 또 만들기 ›</a>';
+    a.innerHTML = '<p>몇 장이든 무료로 만들 수 있어요 · ' + W().till + '</p><a class="b mk" href="' + make('done') + '">' + W().again + '</a>';
     m.parentNode.insertBefore(a, m); a.querySelector('.mk').addEventListener('click', function () { mkEv('done'); });
   }
   function box(el, w) {
     el = typeof el === 'string' ? document.getElementById(el) : el; if (!el) { return false; }
     if (!on()) { el.innerHTML = ''; return false; }
-    css(); if (w === 'done') { el.innerHTML = '<div class="lfg in">' + TX.done.only + '</div>'; again(el); return true; }
-    var u = used();
+    if (w === 'done' && !byGift()) { el.innerHTML = ''; return false; }
+    css(); if (w === 'done') { el.innerHTML = '<div class="lfg in">' + doneTx() + '</div>'; again(el); return true; }
+    var u = used(), S = W();
     /* 만나는 칸 — 두 길 모두 글 · 색 · 단추 차례가 같음. 카드를 받은 분은 선물권을 모르므로 머리 한 줄만 더함 */
     el.innerHTML = '<div class="lfg bx">' + (w === 'recv' ? '<p class="h0">🎁 카드와 함께 선물권이 왔어요</p>' : '')
-      + (u && w === 'recv' ? '<h4>몇 장이든 무료로 만들 수 있어요</h4><p>12월 25일까지</p><a class="b mk" href="' + make(w) + '">🎄 크리스마스 카드 만들기 ›</a><a class="my" href="/card/mine.html">내가 만든 카드 보기 ›</a>'   /* v27 */
+      + (u && w === 'recv' ? '<h4>몇 장이든 무료로 만들 수 있어요</h4><p>' + S.till + '</p><a class="b mk" href="' + make(w) + '">' + S.make + '</a><a class="my" href="/card/mine.html">내가 만든 카드 보기 ›</a>'   /* v27 */
         : u ? '<h4>선물권으로 카드를 만드셨어요</h4><p>만든 카드는 몇 분께든 보낼 수 있어요</p><a class="b mk" href="/card/mine.html">내가 만든 카드 보기</a>'
-        : '<h4>이 선물권으로 마음 카드를<br>무료로 만들어 보내세요</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>12월 25일까지</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
-      + '<p class="sh2">이 선물권을 다른 분께 보내기<small>받으신 분도 크리스마스 카드를 무료로 만들 수 있어요</small></p>'
+        : '<h4>' + S.h4 + '</h4><p class="lfgS"><b>그림 고르기</b> › <b>인사말 쓰기</b> › <b>보내기</b></p><p>' + S.till + '</p><a class="b mk fg" href="' + make(w) + '">선물권으로 내 카드 만들기</a>')
+      + '<p class="sh2">이 선물권을 다른 분께 보내기<small>받으신 분도 ' + S.card + '를 무료로 만들 수 있어요</small></p>'
       + '<div class="ch2"><button type="button" class="c1" data-m="one">👤 한 분 한 분께</button><button type="button" class="c1" data-m="many">👥 여러분께 단체로</button></div>'
       + '<div class="pn" hidden><p class="hn"></p>'
-      + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><div class="sf" role="group" aria-label="이름 뒤 말"><button type="button" data-s="님께" class="on">님께</button><button type="button" data-s="에게">에게</button><button type="button" data-s="">직접 입력</button></div><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">올해 고마웠던 분들께 크리스마스 카드 보내보세요</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
+      + '<label class="lb lt"><span class="ltx">받는 분 성함</span><input class="to" maxlength="14"></label><div class="sf" role="group" aria-label="이름 뒤 말"><button type="button" data-s="님께" class="on">님께</button><button type="button" data-s="에게">에게</button><button type="button" data-s="">직접 입력</button></div><label class="lb lm">예문 · 고쳐 쓰셔도 돼요<textarea class="ms" rows="3" maxlength="150">' + S.ex + '</textarea></label><label class="lb">보내는 분 이름<input class="fr" maxlength="14" autocomplete="name"></label>'
       + '<label class="ev2"><input type="checkbox" class="eb"> 봉투에 담아 보내기</label>'
       + '<div class="ac"><button type="button" class="b kk sk">💬 카톡</button><button type="button" class="b cp sc">🔗 링크 복사</button></div><p class="hf"></p></div></div>';
     el.querySelector('.mk').addEventListener('click', function () { if (!u || w === 'recv') { mkEv(w); } });
@@ -127,7 +132,7 @@
       el.querySelector('.lt').style.display = el.querySelector('.sf').style.display = M === 'one' ? '' : 'none'; el.querySelector('.lm').style.display = el.querySelector('.ev2').style.display = M === 'many' ? '' : 'none'; hn.textContent = HN[M]; hint(); }; });
     eb.onchange = hint; to.oninput = hint; el.querySelector('.fr').oninput = hint;
     function F() { return cut(el.querySelector('.fr').value); }
-    function O() { return LF + '/card/gift/open/?from=' + w; }
+    function O() { return LF + W().open + '?from=' + w; }
     function msg(f) { return String(ms.value || '').trim() + (f ? '\n— ' + f + ' 드림' : ''); }
     function need() { if (String(ms.value || '').trim()) { return false; } hf.textContent = '보낼 글을 적어 주세요'; hf.style.color = '#b3242c'; ms.focus(); return true; }
     var BZ = 0, SK = el.querySelector('.sk'), WT = 0;   /* v20 누르면 카톡이 열릴 때까지 단추에 도는 동그라미(대표 09:17 「기다릴 때는 기다림 표시」) · 그동안 다시 눌리지 않음 */
@@ -136,12 +141,12 @@
     SK.onclick = function () { if (BZ) { return; } BZ = Date.now(); wt(1); var f = F();
       if (M === 'one') { var t = who(to.value); ev(w, 'one-kakao'); env1(url(w, f, t), f, t); return; }
       if (eb.checked) { ev(w, 'many-env-kakao'); env1(url(w, f, '여러분'), f, '여러분'); return; }
-      if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.feed({ title: '🎁 크리스마스 카드 무료 선물권', desc: msg(f), img: LF + '/card/gift/pass.jpg?v=2', url: O(), b: '선물권 보기' }); };   /* v26 대표 14:40 · 마케-1219-10 — 봉투를 끄면 글만 대신 선물권 그림 카드 */
+      if (need()) { wt(0); return; } ev(w, 'many-kakao'); LFSend.feed({ title: W().pt, desc: msg(f), img: LF + W().pass, url: O(), b: '선물권 보기' }); };   /* v26 대표 14:40 · 마케-1219-10 — 봉투를 끄면 글만 대신 선물권 그림 카드 */
     el.querySelector('.sc').onclick = function () { var f = F();
-      if (M === 'one') { var t = who(to.value); ev(w, 'one-link'); LFSend.copy(t + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t)); return; }
-      if (eb.checked) { ev(w, 'many-env-link'); LFSend.copy((String(ms.value || '').trim() ? msg(f) + '\n' : (f ? '— ' + f + ' 드림\n' : '')) + url(w, f, '여러분')); return; }
+      if (M === 'one') { var t = who(to.value); ev(w, 'one-link'); LFSend.copy(t + (f ? '\n— ' + f + ' 드림' : '') + '\n' + url(w, f, t, 1)); return; }
+      if (eb.checked) { ev(w, 'many-env-link'); LFSend.copy((String(ms.value || '').trim() ? msg(f) + '\n' : (f ? '— ' + f + ' 드림\n' : '')) + url(w, f, '여러분', 1)); return; }
       if (need()) { return; } ev(w, 'many-link'); LFSend.copy(msg(f) + '\n' + O()); };
     return true;
   }
-  window.LFGift = { on: on, used: used, make: make, box: box, url: url };
+  window.LFGift = { on: on, ny: ny, words: W, used: used, make: make, box: box, url: url };
 })();
