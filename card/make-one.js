@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v3.9 · 261225 · 상품 공사 · [대표 12/25 「26일부터 새해 무료 · 크리스마스 부품 그대로 · 그림만 갈아 끼움」] 선물권 한 줄을 행사 표 갈래(only)에 맞춰 — 새해 행사면 크리스마스 갈래에서 「선물권은 새해 그림만 돼요」 · [무손] 그 밖 v3.8
+/* ★ 현재 버전 ▶ card/make-one.js · v4.0 · 261225 · 총괄 · [대표 12/25 17:57] 갈래를 안 가리는 행사면 「선물권은 ○○ 그림만」 없음 · 새해 그림도 무료 표시 · [무손] 그 밖 v3.9
+   (이전) card/make-one.js · v3.9 · 261225 · 상품 공사 · [대표 12/25 「26일부터 새해 무료 · 크리스마스 부품 그대로 · 그림만 갈아 끼움」] 선물권 한 줄을 행사 표 갈래(only)에 맞춰 — 새해 행사면 크리스마스 갈래에서 「선물권은 새해 그림만 돼요」 · [무손] 그 밖 v3.8
    (이전) card/make-one.js · v3.8 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖 v3.7
    (이전) card/make-one.js · v3.7 · 261220 · 상품 공사 · [대표 16:01 OK] ② 새해 카드 「여러 명에게 보내기」 = 새해 미리 보기 문(/c/n/ · og-ny.jpg) ⑤ 12/26 0시부터 새해 갈래 먼저 ⑥ 선물권 손님이 새해 갈래를 보면 「선물권은 크리스마스 그림만 돼요」 한 줄(값 없음) · [무손] 그 밖 v3.6
    (이전) card/make-one.js · v3.6 · 261220 · 상품 공사 · [대표 19:15 · D-14 · std/routes.md 원칙 1 「무료 · 유료는 7번 맨 끝 상자 하나만 다름」] 위 띠 「새해 카드 · 29,900원」 · 그림 갈래 밑 「새해 카드는 29,900원이에요」 · 6번 「보낼 때 29,900원이에요」 걷음 — 값은 7번 끝 결제 상자에서만 · [무손] 그 밖 v3.5
@@ -124,7 +125,7 @@
   aw.appendChild(oa); aw.appendChild(aL); aw.appendChild(aR); b1.appendChild(gc); var np = el('p', 'oNy'); np.hidden = true; b1.appendChild(np); b1.appendChild(aw); oa.addEventListener('scroll', arrows);
   function arrows() { aL.hidden = oa.scrollLeft < 8; aR.hidden = oa.scrollLeft + oa.clientWidth > oa.scrollWidth - 8; }
   function arts(top) {
-    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } }); var eo = evOnly(); np.textContent = gift7() ? (eo === 'ny' ? '선물권은 새해 그림만 돼요' : '선물권은 크리스마스 그림만 돼요') : ''; np.hidden = !((eo === 'ny' ? GRP[artG][0] !== '새해' : GRP[artG][0] === '새해') && np.textContent);   /* v3.9 261225 대표 「26일부터 새해로 · 크리스마스 부품 그대로」 — 행사 표(lf/route.js)의 갈래(only)를 따라 말 · 자리가 저절로 바뀜 */   /* v3.7 대표 16:01 OK ⑥ 선물권 손님에게 값 없이 한 줄 */
+    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } }); var eo = evOnly(); np.textContent = gift7() && eo ? (eo === 'ny' ? '선물권은 새해 그림만 돼요' : '선물권은 크리스마스 그림만 돼요') : ''; np.hidden = !((eo === 'ny' ? GRP[artG][0] !== '새해' : GRP[artG][0] === '새해') && np.textContent);   /* v3.9 261225 대표 「26일부터 새해로 · 크리스마스 부품 그대로」 — 행사 표(lf/route.js)의 갈래(only)를 따라 말 · 자리가 저절로 바뀜 */   /* v3.7 대표 16:01 OK ⑥ 선물권 손님에게 값 없이 한 줄 */
     if (oa.__g !== artG) { oa.__g = artG; oa.innerHTML = GRP[artG][1].map(function (i) { var a = ART[i]; return '<button type="button" data-i="' + i + '" aria-label="' + esc(a.n) + '">' + (isImg(a) ? '<img alt="" loading="lazy" src="' + a.th + '">' : '<div class="sv" style="background:' + a.bg + '">' + art(a.k, a.a) + '</div>') + '</button>'; }).join(''); if (top) { oa.scrollLeft = 0; }
       each(oa.children, function (b) { b.onclick = function () { ST.cover = +b.dataset.i; done.art = 1; tick(); autoShape(); tell(); all(); }; }); }
     each(oa.children, function (b) { b.classList.toggle('sel', String(ST.cover) === b.dataset.i); }); my.classList.toggle('sel', ST.cover === 'photo'); setTimeout(arrows, 60);
@@ -231,10 +232,10 @@
     setTimeout(function () { e.classList.remove('op'); if (step === 'env') { opened = true; done.env = 1; } all(); see('card'); $('full').classList.remove('pop'); void $('full').offsetWidth; $('full').classList.add('pop'); $('oV').scrollTop = 0; setTimeout(function () { $('oV').scrollTo({ top: $('oV').scrollHeight, behavior: 'smooth' }); }, 1700); }, 1200);
   }
   $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { snd(); toast('받는 분이 이 봉투를 열면 이 소리와 함께 카드가 나와요'); } };   /* 대표 12/18 10:04 봉투 보기는 봉투만 · 여는 것은 받는 분 */
-  function evOnly() { try { var e = window.LFRoute && LFRoute.ev('card'); return (e && e.only) || 'xmas'; } catch (e2) { return 'xmas'; } }   /* v3.9 지금 열린 마음 카드 행사의 갈래 */
+  function evOnly() { try { var e = window.LFRoute && LFRoute.ev('card'); return e ? (e.only || '') : 'xmas'; } catch (e2) { return 'xmas'; } }   /* v3.9 지금 열린 마음 카드 행사의 갈래 */
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
   function free7() { try { return !!(window.LFRoute && LFRoute.decide('card', nyArt() ? 'ny' : 'xmas').free); } catch (e) { return false; } }   /* v3.0 총괄-1219-40 D-15 12/25까지 크리스마스 무조건 무료 · 몇 번이든 — 판정은 공통 부품(lf/route.js) · 「이미 쓰셨어요」 · 무료 길의 금액 말 걷음(대표 17:19) */
-  function tell() { var g = $('oG'); if (nyArt()) { g.hidden = true; g.textContent = ''; return; }   /* v3.6 D-14 · routes 원칙 1 — 값은 7번 맨 끝 상자에서만(위 띠 · 그림 고르는 자리 · 6번에서 값 걷음) */ if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
+  function tell() { var g = $('oG'); if (nyArt() && !free7()) { g.hidden = true; g.textContent = ''; return; }   /* v3.6 D-14 · routes 원칙 1 — 값은 7번 맨 끝 상자에서만(위 띠 · 그림 고르는 자리 · 6번에서 값 걷음) */ if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
   try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); arts(); tell(); }); } } catch (e) { }
 
   /* 보내기 — 같은 화면에서 */

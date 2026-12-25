@@ -182,4 +182,4 @@
 })();
 
 /* v19 총괄-1219-36 공통 길 부품 */
-(function(){ if (window.LFRoute || document.querySelector('script[src*="/lf/route.js"]')) { return; } var r = document.createElement('script'); r.src = 'https://www.loveflow.ai.kr/lf/route.js?v=1'; document.head.appendChild(r); })();
+(function(){ if (window.LFRoute || document.querySelector('script[src*="/lf/route.js"]')) { return; } var r = document.createElement('script'); r.src = 'https://www.loveflow.ai.kr/lf/route.js?v=3'; document.head.appendChild(r); })();

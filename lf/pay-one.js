@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.7 · 261220 · 상품-1220-04 ① 큰 단추 글 「동의하고 결제하기 · 금액」 — 360 한 줄
+   현재 버전 ▶ lf/pay-one.js · v6.8 · 261225 · 총괄 · route.js 꼬리표만 ?v=3 · [무손] 그 밖 v6.7
+   (이전) lf/pay-one.js · v6.7 · 261220 · 상품-1220-04 ① 큰 단추 글 「동의하고 결제하기 · 금액」 — 360 한 줄
    (이전) lf/pay-one.js · v6.6 · 261220 · 총괄 · 상품-1220-03 — 결제 단추를 크리스마스 7번 보내기 단추(lf/send.js .lfs2) 값 그대로: 큰 단추 높이 54 · 둥글기 12 · 17 · 고르기 단추 = .lfs2.s(48 · 테두리 1.5 감색 · 12 · 14.5) · 고른 것은 감색 채움 · 새로 지은 꼴 없음
    (이전) lf/pay-one.js · v6.5 · 261219 · 총괄-1219-36 · 공통 부품 「길」(lf/route.js)을 스스로 불러 꽂음 — 결제 상자를 쓰는 모든 상품이 같은 무료 · 유료 판정 · render 에 free(상자, 판정) 를 주면 무료 길일 때 그 상자를 대신 그림 · 판매용 주소(?sale=)는 결제 줄 「들어온 길」에 남음 · [무손] 그 밖 v6.4 전부
    (이전) lf/pay-one.js · v6.4 · 261214 · [총괄-1214-03 ⑫ · AI-1213-07 크로스 점검] 마음 카드 · 홍보 페이지 결제 상자에도 「결제 · 환불 안내를 보내 드릴 이메일」 한 칸(lf/email.js v1.1 · 결제 화면 pay.html 과 같은 부품) · 결제하기 누를 때 확인 · 주문(pend.em)에 담았다가 돌아와 결제 서버 tossConfirm 요청에 &email=(서버 v10 이 주문 줄 이메일 칸에 적음). [무손] 그 밖 v6.3 전부.
@@ -28,7 +29,7 @@
    [원칙] 백틱 금지 · 문자열 연결(+)만
    ═══════════════════════════════════════════════════════════════ */
 (function(){
-  if (!window.LFRoute) { try { document.write('<script src="/lf/route.js?v=1"><\/script>'); } catch (eR) { } }   /* v6.5 공통 길 부품 */
+  if (!window.LFRoute) { try { document.write('<script src="/lf/route.js?v=3"><\/script>'); } catch (eR) { } }   /* v6.5 공통 길 부품 */
 })();
 (function(){
   var PAY = 'https://script.google.com/macros/s/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip_UurBfQ-53bxgq2T63dSre6YO9j4hxBZM1A/exec';

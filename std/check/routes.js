@@ -10,9 +10,9 @@ const T=[
  ['선물권 화면 › 만들기', '/card/make.html?ev=gift26&one=1&way=one', null, '무료'],
  ['받은 카드 › 아래 만들기', '/card/make.html?from=card', null, '무료'],
  ['받은 카드 › 나도 보내 보기 › 카드 홈 › 만들기', '/card/home.html?from=recv', 'x', '무료'],
- ['판매용 쇼핑몰 › 만들기 바로', '/card/make.html?sale=shop', null, '유료'],
- ['판매용 밴드 › 카드 홈 › 만들기', '/card/home.html?sale=band', 'x', '유료'],
- ['판매용 블로그 › 카드 홈 › 만들기', '/card/home.html?sale=blog', 'x', '유료'],
+ ['판매용 쇼핑몰 › 만들기 바로', '/card/make.html?sale=shop', null, '무료'],
+ ['판매용 밴드 › 카드 홈 › 만들기', '/card/home.html?sale=band', 'x', '무료'],
+ ['판매용 블로그 › 카드 홈 › 만들기', '/card/home.html?sale=blog', 'x', '무료'],
  ['새해 그림 고름(어느 문이든)', '/card/make.html?from=pop&art=pn12', null, '무료*'],
 ];
 (async()=>{const b=await chromium.launch(); let bad=0;
@@ -28,11 +28,11 @@ for(const [nm,u,click,want,ref] of T){
  await ctx.close();}
 
 // ── 공통 부품 판정(일곱 상품) — 아무 화면에서 LFRoute.decide ──
-const P=[['card','xmas','무료'],['card','ny','유료'],['namecard','','유료'],['home','','유료'],['poster','','유료'],['room','','유료'],['nori','','유료'],['work','','유료']];
+const P=[['card','xmas','무료'],['card','ny','무료'],['namecard','','유료'],['home','','유료'],['poster','','유료'],['room','','유료'],['nori','','유료'],['work','','유료']];
 for (const sale of ['', 'shop']) {
  const ctx=await b.newContext({userAgent:UA,serviceWorkers:'block'}); const p=await ctx.newPage();
  await p.route('**/*',r=>{const x0=r.request().url(); if(/^https?:\/\/www\.loveflow\.ai\.kr\//.test(x0)){let x=new URL(x0).pathname; if(x.endsWith('/'))x+='index.html'; return r.fulfill({path:path.join('/home/claude/loveflow',decodeURIComponent(x))}).catch(()=>r.abort());} return r.abort();});
  await p.goto(L+'/poster/home.html'+(sale?'?sale='+sale:''),{waitUntil:'domcontentloaded'}); await p.waitForFunction(()=>window.LFRoute,null,{timeout:15000}).catch(()=>{});
- for (const [k,c,w0] of P) { const w = sale ? '유료' : w0; const r=await p.evaluate(([k,c])=>window.LFRoute?LFRoute.decide(k,c):null,[k,c]); const got=r?(r.free?'무료':'유료'):'부품 없음'; const ok=got===w; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 부품 · '+(sale?'판매용 주소 sale='+sale:'일반 주소')+' · '+k+(c?'('+c+')':'')+' | 기대 '+w+' · 나옴 '+got+(r?' · '+r.why:'')); }
+ for (const [k,c,w0] of P) { const w = w0; const r=await p.evaluate(([k,c])=>window.LFRoute?LFRoute.decide(k,c):null,[k,c]); const got=r?(r.free?'무료':'유료'):'부품 없음'; const ok=got===w; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 부품 · '+(sale?'판매용 주소 sale='+sale:'일반 주소')+' · '+k+(c?'('+c+')':'')+' | 기대 '+w+' · 나옴 '+got+(r?' · '+r.why:'')); }
  await ctx.close(); }
 console.log('틀림',bad); await b.close();})();

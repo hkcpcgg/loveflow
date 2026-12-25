@@ -1,5 +1,6 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v28 · 261225 · 총괄(D-09) · [대표 12/25 「26일 0시부터 바로 새해 무료 · 부품 그대로 · 이미지만 갈아 끼움」] 말 · 날짜 · 봉투 · 그림을 표 하나(W)로 — 12/26 0시에 저절로 새해 것으로 · 1월 15일 밤 12시 뒤 저절로 닫힘 · 링크 복사는 새해 미리 보기 주소(/card/gift/ny/ · /card/gift/open/ny/) · 결제로 만든 분의 완성 화면에는 무료 말 안 보임 · [무손] 크리스마스 화면은 12/25 밤 12시까지 v27 그대로
+ * ★ 현재 버전 ▶ lf/gift-share.js · v29 · 261225 · 총괄 · 모든 문이 무료인 때는 어느 길로 만드신 분께나 만든 뒤 선물권 말 · [무손] 그 밖 v28
+ *   (이전) lf/gift-share.js · v28 · 261225 · 총괄(D-09) · [대표 12/25 「26일 0시부터 바로 새해 무료 · 부품 그대로 · 이미지만 갈아 끼움」] 말 · 날짜 · 봉투 · 그림을 표 하나(W)로 — 12/26 0시에 저절로 새해 것으로 · 1월 15일 밤 12시 뒤 저절로 닫힘 · 링크 복사는 새해 미리 보기 주소(/card/gift/ny/ · /card/gift/open/ny/) · 결제로 만든 분의 완성 화면에는 무료 말 안 보임 · [무손] 크리스마스 화면은 12/25 밤 12시까지 v27 그대로
  * (이전) lf/gift-share.js · v27 · 261225 · 총괄(D-09 · D-15) · [대표 12/25 11:15 「두 화면도 새로 만들 수 있게」] ① 받은 카드 화면(recv) = 이미 만든 휴대폰에서도 큰 단추 「크리스마스 카드 만들기」 · 그 밑에 작게 「내가 만든 카드 보기」 ② 만든 뒤 화면(done) = 보내기 단추들 아래에 「크리스마스 카드 또 만들기」 · 25일 밤 12시 뒤 저절로 안 보임 · [무손] 선물권 화면(gift) 상자와 그 밖 v26 전부
  * (이전) lf/gift-share.js · v26 · 261219 · 총괄(D-09) · [대표 14:40 · 마케-1219-10] 여러분께 단체로 · 봉투 끔 = 글만 → 선물권 그림 카드(card/gift/pass.jpg · 제목 「🎁 크리스마스 카드 무료 선물권」 + 내 말 + 「선물권 보기」) · 봉투 켬 = 봉투 그대로 · [무손] 그 밖 v25 전부
  * (이전) lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
@@ -87,7 +88,7 @@
   }
   function doneTx() { return '<b>🎁 무료 선물권도 카드에 담겼어요</b>카드를 받으신 분도 ' + W().till + ' 무료로 만들 수 있어요'; }
   /* v28 새해에는 무료가 선물권 문뿐이라, 결제로 만든 분(판매용 주소 포함)의 완성 화면에는 무료 말을 보이지 않음 */
-  function byGift() { if (!ny()) { return true; } try { var R = window.LFRoute; if (R && !R.sale() && R.door() === 'gift26') { return true; } var c = (location.search.match(/[?&]c=([a-z0-9]{6,20})/) || [])[1] || (window.SENT && SENT[0] && SENT[0].c) || ''; return !!c && JSON.parse(localStorage.getItem('lfPaidIds') || '{}')[c] === 'ev:gift26'; } catch (e) { return false; } }
+  function byGift() { if (!ny()) { return true; } try { var R = window.LFRoute, e0 = R && R.ev('card'); if (e0 && !e0.only && e0.doors !== 'ev') { return true; }   /* v29 모든 문이 무료인 때 */ if (R && !R.sale() && R.door() === 'gift26') { return true; } var c = (location.search.match(/[?&]c=([a-z0-9]{6,20})/) || [])[1] || (window.SENT && SENT[0] && SENT[0].c) || ''; return !!c && JSON.parse(localStorage.getItem('lfPaidIds') || '{}')[c] === 'ev:gift26'; } catch (e) { return false; } }
   /* el 안에 칸을 그림 · 기간이 지났으면 비우고 false */
   function used() { try { var o = JSON.parse(localStorage.getItem('lfPaidIds') || '{}'); return Object.keys(o).some(function (k) { return o[k] === 'ev:gift26'; }); } catch (e) { return false; } }
   function make(w) { return '/card/make.html?ev=gift26&one=1&way=' + w; }

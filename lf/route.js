@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/route.js · v1.2 · 261225 · 총괄 · [대표 12/25 11:38 「무료는 선물권으로 들어온 분만」 · 상품-1225-03] 마음 카드 행사 둘째 줄(12/26 0시부터 새해 그림 · 선물권 문만) · any(kind) = 문을 안 따지는 지금 열린 줄 · [무손] 그 밖 v1.1 전부
+   현재 버전 ▶ lf/route.js · v1.3 · 261225 · 총괄 · [대표 12/25 17:57 「어느 경로로 들어오든 지금은 무료로 열어 줘야지」] 마음 카드 = 1월 15일까지 모든 문 · 모든 그림 무료(판매용 주소 포함) · [무손] 다른 상품 판정 그대로
+   (이전) lf/route.js · v1.2 · 261225 · 총괄 · [대표 12/25 11:38 「무료는 선물권으로 들어온 분만」 · 상품-1225-03] 마음 카드 행사 둘째 줄(12/26 0시부터 새해 그림 · 선물권 문만) · any(kind) = 문을 안 따지는 지금 열린 줄 · [무손] 그 밖 v1.1 전부
    (이전) lf/route.js · v1.1 · 261220 · 총괄 · 행사 줄에 문(doors: all | ev) · 시작(start) · 행사 주소로 오면 판매 표시 지움 · [무손] v1 판정 그대로
    (이전) lf/route.js · v1 · 261219 · 총괄-1219-36 · 공통 부품 「길」 — 일곱 상품 무료 길 · 유료 길
    [대표 12/19 16:19 · 16:25 · 16:39 · 16:45 「부품을 만들어 일곱 상품에 같이 꽂아 · 또 손보고 또 손보면 안 됨」]
@@ -24,8 +25,7 @@
 
   /* ── 행사 표 · 여기만 고침 ── */
   var EV = {
-    card: [ { ev: 'gift26', name: '모바일 마음카드 선물권', end: '2026-12-26T00:00:00+09:00', only: 'xmas' },   /* 12/25까지 크리스마스 그림 무료 · 새해 그림은 결제 */
-            { ev: 'gift26', name: '새해 마음카드 선물권', start: '2026-12-26T00:00:00+09:00', end: '2027-01-16T00:00:00+09:00', only: 'ny', doors: 'ev' } ],   /* 12/26 0시 ~ 1/15 밤 12시 · 선물권으로 들어온 분만 새해 그림 무료 · 끝날을 바꾸면 lf/gift-share.js END2 · 서버 LF_EV_gift26_END 도 함께 */
+    card: [ { ev: 'gift26', name: '모바일 마음카드 선물권', end: '2027-01-16T00:00:00+09:00', sale: 'free' } ],   /* v1.3 1/15 밤 12시까지 모든 문 · 모든 그림 · 판매용 주소까지 무료 · 끝날을 바꾸면 lf/gift-share.js END2 · 서버 LF_EV_gift26_END 도 함께 · 다시 유료 길을 열 때는 sale 칸을 지움 */
     namecard: [], home: [], poster: [], room: [], nori: [], work: []
   };
   var HOSTS = /(^|\.)(loveflow\.ai\.kr|uriyagi\.kr)$/;
@@ -45,8 +45,8 @@
   if (EVIN && SALE) { var hit = false; for (var k in EV) { opens(k).forEach(function (x) { if (x.ev === EVIN) { hit = true; } }); } if (hit) { SALE = ''; try { sessionStorage.removeItem('lf_sale'); } catch (e3) { } } }
   function open1(kind) { var o = opens(kind); for (var i = 0; i < o.length; i++) { if (o[i].doors !== 'ev' || o[i].ev === EVIN) { return o[i]; } } return null; }
   function decide(kind, cat) {
-    if (SALE) { return { free: false, ev: '', why: 'sale', sale: SALE }; }
     var o = opens(kind), cut = null;
+    if (SALE) { o = o.filter(function (x) { return x.sale === 'free'; }); if (!o.length) { return { free: false, ev: '', why: 'sale', sale: SALE }; } }   /* v1.3 행사 줄에 sale: 'free' 가 있으면 판매용 주소로 와도 무료 */
     for (var i = 0; i < o.length; i++) { var e = o[i]; if (e.doors === 'ev' && e.ev !== EVIN) { continue; } if (e.only && cat && cat !== e.only) { cut = cut || e; continue; } return { free: true, ev: e.ev, why: 'event', sale: '' }; }
     if (cut) { return { free: false, ev: cut.ev, why: 'cat', sale: '' }; }
     return { free: false, ev: '', why: 'none', sale: '' };
