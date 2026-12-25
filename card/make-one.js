@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v4.0 · 261225 · 총괄 · [대표 12/25 17:57] 갈래를 안 가리는 행사면 「선물권은 ○○ 그림만」 없음 · 새해 그림도 무료 표시 · [무손] 그 밖 v3.9
+/* ★ 현재 버전 ▶ card/make-one.js · v4.1 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감) · 그림을 골라 들어오면(?art=) 받는 분을 적기 전까지 고른 그림이 보임(마케-1225-08 ⑤) · [무손] 그 밖 v4.0
+   (이전) card/make-one.js · v4.0 · 261225 · 총괄 · [대표 12/25 17:57] 갈래를 안 가리는 행사면 「선물권은 ○○ 그림만」 없음 · 새해 그림도 무료 표시 · [무손] 그 밖 v3.9
    (이전) card/make-one.js · v3.9 · 261225 · 상품 공사 · [대표 12/25 「26일부터 새해 무료 · 크리스마스 부품 그대로 · 그림만 갈아 끼움」] 선물권 한 줄을 행사 표 갈래(only)에 맞춰 — 새해 행사면 크리스마스 갈래에서 「선물권은 새해 그림만 돼요」 · [무손] 그 밖 v3.8
    (이전) card/make-one.js · v3.8 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖 v3.7
    (이전) card/make-one.js · v3.7 · 261220 · 상품 공사 · [대표 16:01 OK] ② 새해 카드 「여러 명에게 보내기」 = 새해 미리 보기 문(/c/n/ · og-ny.jpg) ⑤ 12/26 0시부터 새해 갈래 먼저 ⑥ 선물권 손님이 새해 갈래를 보면 「선물권은 크리스마스 그림만 돼요」 한 줄(값 없음) · [무손] 그 밖 v3.6
@@ -35,7 +36,7 @@
 (function () {
   'use strict';
   if (!window.LF_ONE || !window.ST) { return; }
-  var D = document, Q = new URLSearchParams(location.search), G = '#E3BE74', step = 'art', opened = false, sent = false, done = {}, edit = false, artG = 0, gk = '고객께', gi = 0, auto = '';
+  var D = document, Q = new URLSearchParams(location.search), G = '#E3BE74', step = 'art', opened = false, sent = false, done = {}, edit = false, artG = 0, artIn = false, gk = '고객께', gi = 0, auto = '';
   function el(t, c, h) { var e = D.createElement(t); if (c) { e.className = c; } if (h != null) { e.innerHTML = h; } return e; }
   var S = [['art', '1. 카드 그림'], ['who', '2. 받는 분'], ['msg', '3. 인사말'], ['sig', '4. 이름과 서명'], ['biz', '5. 모바일로 연결하기'], ['env', '6. 봉투 보기']];
   var GRP = [
@@ -152,8 +153,9 @@
   /* 3. 인사말 — 고른 글은 골드 · 그 칸에서 바로 수정(같은 글을 두 번 보이지 않음) */
   var b3 = body('msg'), gl = el('div'); gl.style.cssText = 'display:grid;gap:8px'; b3.appendChild(gl);
   function op() { return ((recipients()[0] || {}).op || RCP().call + ','); }
-  function mine() { var l = $('msg').value.split('\n'); if (isOp(l[0] || '')) { l.shift(); } return l.join('\n'); }
-  function pick(i) { gi = i; var g = greOf(gk)[i]; if (g) { $('msg').value = op() + '\n' + g; ST.mode = 'own'; ST.greInit = 1; } }
+  function mine() { var l = $('msg').value.split('\n'); if (isOp(l[0] || '') && (ST.opKeep == null || l[0] === ST.opKeep)) { l.shift(); } return l.join('\n'); }
+  function syncOp() { var l = $('msg').value.split('\n'), o = op(); if (ST.opKeep != null && l[0] === ST.opKeep && o !== l[0]) { l[0] = ST.opKeep = o; $('msg').value = l.join('\n'); } }   /* v4.0 받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감 · 손님이 고친 첫 줄은 그대로 */
+  function pick(i) { gi = i; var g = greOf(gk)[i]; if (g) { ST.opKeep = op(); $('msg').value = ST.opKeep + '\n' + g; ST.mode = 'own'; ST.greInit = 1; } }
   function gres() {
     if (edit) { return; }
     var ta = $('msg'); ta.__h = ta.__h || D.querySelector('.paper'); if (ta.parentNode !== ta.__h) { ta.__h.appendChild(ta); }
@@ -325,7 +327,7 @@
     if (step === 'sig' && named1() && !ST.hw.sig) { t = pad; }
     if (t) { if (t.tagName === 'INPUT') { t = t.parentNode; } t.classList.add('oF'); }
   }
-  function all() { arts(); gres(); rows(); if (step === 'who' || step === 'send' || (step === 'env' && !opened)) { see('env'); env(); } else { see('card'); card(); } guide(); keep(); }
+  function all() { syncOp(); arts(); gres(); rows(); if ((step === 'who' && !(artIn && !an.value.trim())) || step === 'send' || (step === 'env' && !opened)) { see('env'); env(); } else { see('card'); card(); } guide(); keep(); }
   function top1() { if (innerWidth <= 760) { window.scrollTo({ top: 0, behavior: 'smooth' }); } }
   function place(k) {
     setTimeout(function () { focus1(); if (k === 'env' && innerWidth <= 760) { top1(); } else { var r = row(k); D.documentElement.style.setProperty('--st', ((innerWidth <= 760 ? $('oL').getBoundingClientRect().height : 0) + bar()) + 'px'); if (innerWidth > 760) { window.scrollTo(0, 0); var R = $('oR'); R.scrollTo({ top: r.getBoundingClientRect().top - R.getBoundingClientRect().top + R.scrollTop - 10, behavior: 'smooth' }); } else { var y = r.getBoundingClientRect().top, lt = $('oL').getBoundingClientRect().bottom; if (Math.abs(y - lt) > 24) { r.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } } }, k === 'send' ? 260 : 60);   /* v3.4 이미 제자리면 안 움직임 */
@@ -356,7 +358,7 @@
   function keep() { if (NO || sent) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = { at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
   function wipe() { NO = true; clearTimeout(KT); idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
   function start() {
-    var a = Q.get('art'); if (a && KX[a] != null) { ST.cover = KX[a]; done.art = 1; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); }
+    var a = Q.get('art'); if (a && KX[a] != null) { ST.cover = KX[a]; done.art = 1; artIn = true; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); }
     if (ST.cover == null) { ST.cover = GRP[NYF ? artG : 0][1][0]; if (NYF) { try { autoShape(); } catch (eN) { } } }   /* v3.7 ⑤ 12/26부터 첫 그림도 새해 그림 */
     try { autoShape(); } catch (eA) { }   /* v2.6 ?art= 로 새해 그림을 들고 오면 인사말도 새해 말로(전에는 크리스마스 말이 남음) */
     window.cur = 2; mode('group'); pick(0); open(a && done.art ? 'who' : 'art'); window.scrollTo(0, 0);
