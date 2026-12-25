@@ -25,7 +25,7 @@
   /* ── 행사 표 · 여기만 고침 ── */
   var EV = {
     card: [ { ev: 'gift26', name: '모바일 마음카드 선물권', end: '2026-12-26T00:00:00+09:00', only: 'xmas' },   /* 12/25까지 크리스마스 그림 무료 · 새해 그림은 결제 */
-            { ev: 'gift26', name: '새해 마음카드 선물권', start: '2026-12-26T00:00:00+09:00', end: '2027-02-01T00:00:00+09:00', only: 'ny', doors: 'ev' } ],   /* 12/26 0시 ~ 1/31 밤 12시 · 선물권으로 들어온 분만 새해 그림 무료 · 끝날을 바꾸면 lf/gift-share.js END2 · 서버 LF_EV_gift26_END 도 함께 */
+            { ev: 'gift26', name: '새해 마음카드 선물권', start: '2026-12-26T00:00:00+09:00', end: '2027-01-29T00:00:00+09:00', only: 'ny', doors: 'ev' } ],   /* 12/26 0시 ~ 1/28 밤 12시 · 선물권으로 들어온 분만 새해 그림 무료 · 끝날을 바꾸면 lf/gift-share.js END2 · 서버 LF_EV_gift26_END 도 함께 */
     namecard: [], home: [], poster: [], room: [], nori: [], work: []
   };
   var HOSTS = /(^|\.)(loveflow\.ai\.kr|uriyagi\.kr)$/;
