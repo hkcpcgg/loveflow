@@ -143,8 +143,10 @@ def receive(b, base, res, cok):
     txt = pg.evaluate("document.body.innerText")
     mk = re.findall(r'[^\n]{0,8}카드 만들기[^\n]{0,4}', txt)
     (res['fail'] if ('나도' in txt or not mk) else res['ok']).append(f'14 끝 단추 {"「나도」 있음" if "나도" in txt else ("「카드 만들기」" if mk else "「카드 만들기」 못 찾음")}')
-    gx = ('선물권이 왔어요' in txt) or pg.evaluate("!!document.querySelector('.xpop,#xmasPop,[id*=xmas]')")
-    (res['fail'] if gx else res['ok']).append(f'15 선물권 띠 · 크리스마스 팝업 {"있음" if gx else "0"}')
+    want = pg.evaluate("((window.LFRoute&&(LFRoute.any?LFRoute.any('card'):LFRoute.ev('card')))||{}).only==='ny'")   # 새해 행사가 열려 있으면 새해 카드에 선물권 띠가 있어야 함
+    band = '선물권이 왔어요' in txt; xp = pg.evaluate("!!document.querySelector('.xpop,#xmasPop,[id*=xmas]')") or ('크리스마스' in pg.evaluate("(document.getElementById('giftBox')||{}).innerText||''"))
+    ok15 = (band == want) and not xp
+    (res['ok'] if ok15 else res['fail']).append(f'15 선물권 띠 {"있음" if band else "없음"}(새해 행사 {"열림" if want else "닫힘"}) · 크리스마스 말 · 팝업 {"있음" if xp else "0"}')
     page_common(pg, res, '받는 화면', cok, errs, [])
     if errs: res['fail'].append(f'21 JS 오류(받는 화면: {errs[0]})')
     ctx.close()
