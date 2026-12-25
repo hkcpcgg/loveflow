@@ -1,5 +1,5 @@
 /* 사랑흐름 공통 부품 · 무료 선물권을 사람에서 사람으로 (lf/gift-share.js)
- * ★ 현재 버전 ▶ lf/gift-share.js · v28 · 261225 · 총괄(D-09) · [대표 12/25 「26일 0시부터 바로 새해 무료 · 부품 그대로 · 이미지만 갈아 끼움」] 말 · 날짜 · 봉투 · 그림을 표 하나(W)로 — 12/26 0시에 저절로 새해 것으로 · 1월 31일 밤 12시 뒤 저절로 닫힘 · 링크 복사는 새해 미리 보기 주소(/card/gift/ny/ · /card/gift/open/ny/) · 결제로 만든 분의 완성 화면에는 무료 말 안 보임 · [무손] 크리스마스 화면은 12/25 밤 12시까지 v27 그대로
+ * ★ 현재 버전 ▶ lf/gift-share.js · v28 · 261225 · 총괄(D-09) · [대표 12/25 「26일 0시부터 바로 새해 무료 · 부품 그대로 · 이미지만 갈아 끼움」] 말 · 날짜 · 봉투 · 그림을 표 하나(W)로 — 12/26 0시에 저절로 새해 것으로 · 1월 28일 밤 12시 뒤 저절로 닫힘 · 링크 복사는 새해 미리 보기 주소(/card/gift/ny/ · /card/gift/open/ny/) · 결제로 만든 분의 완성 화면에는 무료 말 안 보임 · [무손] 크리스마스 화면은 12/25 밤 12시까지 v27 그대로
  * (이전) lf/gift-share.js · v27 · 261225 · 총괄(D-09 · D-15) · [대표 12/25 11:15 「두 화면도 새로 만들 수 있게」] ① 받은 카드 화면(recv) = 이미 만든 휴대폰에서도 큰 단추 「크리스마스 카드 만들기」 · 그 밑에 작게 「내가 만든 카드 보기」 ② 만든 뒤 화면(done) = 보내기 단추들 아래에 「크리스마스 카드 또 만들기」 · 25일 밤 12시 뒤 저절로 안 보임 · [무손] 선물권 화면(gift) 상자와 그 밖 v26 전부
  * (이전) lf/gift-share.js · v26 · 261219 · 총괄(D-09) · [대표 14:40 · 마케-1219-10] 여러분께 단체로 · 봉투 끔 = 글만 → 선물권 그림 카드(card/gift/pass.jpg · 제목 「🎁 크리스마스 카드 무료 선물권」 + 내 말 + 「선물권 보기」) · 봉투 켬 = 봉투 그대로 · [무손] 그 밖 v25 전부
  * (이전) lf/gift-share.js · v25 · 261219 · 총괄(D-09) · [대표 13:47] 「나도 선물하기」 = 봉투 없이 바로 보내기 칸으로(?open=1&go=send) · 카톡 기다림 8초 뒤 「링크 복사로」 안내 · 단체 카톡은 lf/send.js v0.4(SDK 불러 보냄) · [무손] 그 밖 v24 전부
@@ -30,13 +30,13 @@
  *   숫자: 애널리틱스 lf_gift step=share · from=자리(누가 보냈는지는 안 셈)
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 (function () {
-  var END = Date.UTC(2026, 11, 25, 15, 0, 0), END2 = Date.UTC(2027, 0, 31, 15, 0, 0), LF = 'https://www.loveflow.ai.kr';   /* END 크리스마스 닫힘 = 새해 열림(12/26 0시) · END2 새해 닫힘(2/1 0시) */
+  var END = Date.UTC(2026, 11, 25, 15, 0, 0), END2 = Date.UTC(2027, 0, 28, 15, 0, 0), LF = 'https://www.loveflow.ai.kr';   /* END 크리스마스 닫힘 = 새해 열림(12/26 0시) · END2 새해 닫힘(1/29 0시) */
   function on() { return Date.now() < END2; }
   function ny() { return Date.now() >= END; }
   /* v28 철마다 바꿔 끼우는 것은 이 표 하나 */
   var WX = { till: '12월 25일까지', card: '크리스마스 카드', make: '🎄 크리스마스 카드 만들기 ›', again: '🎄 크리스마스 카드 또 만들기 ›', h4: '이 선물권으로 마음 카드를<br>무료로 만들어 보내세요',
       ex: '올해 고마웠던 분들께 크리스마스 카드 보내보세요', pt: '🎁 크리스마스 카드 무료 선물권', pass: '/card/gift/pass.jpg?v=2', og: '/card/gift/og.jpg?v=6', pk: { env: 'gift-1', stamp: 'tree', seal: 'gold', chop: 'lf', sound: 'bell' }, one: '/card/gift/', open: '/card/gift/open/' };
-  var WN = { till: '1월 31일까지', card: '새해 카드', make: '🌅 새해 카드 만들기 ›', again: '🌅 새해 카드 또 만들기 ›', h4: '이 선물권으로 새해 카드를<br>무료로 만들어 보내세요',
+  var WN = { till: '1월 28일까지', card: '새해 카드', make: '🌅 새해 카드 만들기 ›', again: '🌅 새해 카드 또 만들기 ›', h4: '이 선물권으로 새해 카드를<br>무료로 만들어 보내세요',
       ex: '고마운 분들께 새해 카드 보내보세요', pt: '🎁 새해 카드 무료 선물권', pass: '/card/gift/pass-ny.jpg?v=1', og: '/card/gift/og-ny.jpg?v=1', pk: { env: 'navy-1', stamp: 'nysheep', seal: 'gold', chop: 'lf', sound: 'bell' }, one: '/card/gift/ny/', open: '/card/gift/open/ny/' };
   function W() { return ny() ? WN : WX; }
   var T1 = '모바일 마음카드 선물권이 도착했어요'; function T2() { return '이 선물권으로 ' + (ny() ? '새해' : '마음') + ' 카드를 ' + W().till + ' 무료로 만들 수 있어요'; }
