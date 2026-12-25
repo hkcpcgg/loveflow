@@ -38,10 +38,13 @@ async function phone(o) {
   }); return c;
 }
 async function open(c, u, w) { const p = await c.newPage(); p.E = []; p.B = []; p.on('pageerror', e => p.E.push(e.message.slice(0, 100))); p.on('dialog', d => { p.D = d.message(); d.accept(); }); p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) { p.B.push(r.status() + ' ' + r.url().slice(-50)); } }); await p.goto(BASE + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(w || 3000); return p; }
-const shot = async (p, n) => { if (SHOTS) { sn++; await p.screenshot({ path: SHOTS + '/' + String(sn).padStart(2, '0') + '_' + n + '.png' }); } };
+const FIT = process.argv.includes('--fit') ? fs.readFileSync(path.join(__dirname, '2_fit.js'), 'utf8').replace(/^\/\*[\s\S]*?\*\//, '').trim() : '', FITS = [];
+async function fit(p, n) { if (!FIT) { return; } const v0 = p.viewportSize(); for (const w of [360, 375, 390, 412, 430]) { await p.setViewportSize({ width: w, height: v0.height }); await p.waitForTimeout(250); for (const k of [1, 1.3, 2]) { const r = await p.evaluate('(' + FIT + ')(' + k + ',' + w + ')').catch(e => ['재지 못함 ' + e.message.slice(0, 60)]); FITS.push([n, w, k * 100 | 0, r]); if (SHOTS && w === 360 && k > 1) { await p.waitForTimeout(150); await p.screenshot({ path: SHOTS + '/글씨' + (k * 100 | 0) + '_' + n + '.png' }); } } await p.evaluate('(' + FIT + ')(0)').catch(() => { }); } await p.setViewportSize(v0); await p.waitForTimeout(300); }
+function fitSay() { if (!FIT) { return; } for (const k of [100, 130, 200]) { const M = {}; FITS.filter(x => x[2] === k).forEach(x => (x[3] || []).forEach(t => { const q = x[0] + ' › ' + t.replace(/ \d+/g, ''); (M[q] = M[q] || []).push(x[1]); })); const L = Object.keys(M); console.log('== 글씨 ' + k + '% · 화면 ' + new Set(FITS.map(x => x[0])).size + ' × 폭 5 · 걸린 것 ' + L.length); L.forEach(q => console.log('  ✗ ' + q + ' [' + (M[q].length === 5 ? '모든 폭' : M[q].join()) + ']')); } }
+const shot = async (p, n) => { await fit(p, n); if (SHOTS) { sn++; await p.screenshot({ path: SHOTS + '/' + String(sn).padStart(2, '0') + '_' + n + '.png' }); } };
 const body = p => p.evaluate(() => document.body.innerText);
 const BAN = ['포스터', '전단지', '성함', '최고급', '다운로드', '주소 복사', '무료로 먼저'];
-async function common(p, tag) { const t = await body(p), r = BAN.filter(w => t.includes(w)).map(w => '금지 말 「' + w + '」'); if (!t.includes('©')) { r.push('© 줄 없음'); } const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ov > 1) { r.push('옆 넘침 ' + ov); } if (p.E.length) { r.push('화면 오류 ' + p.E[0]); } if (p.B.length) { r.push('빠진 파일 ' + p.B[0]); } chk(!r.length, '20 화면 네 가지(금지 말 · © · 넘침 · 오류) ' + tag, r.join(' / ')); }
+async function common(p, tag) { const t = await body(p), r = BAN.filter(w => t.includes(w)).map(w => '금지 말 「' + w + '」'); if (!t.includes('©')) { r.push('© 줄 없음'); } const ov = await p.evaluate(() => document.documentElement.scrollWidth) - p.viewportSize().width; if (ov > 1) { r.push('옆 넘침 ' + ov); } if (p.E.length) { r.push('화면 오류 ' + p.E[0]); } if (p.B.length) { r.push('빠진 파일 ' + p.B[0]); } chk(!r.length, '20 화면 네 가지(금지 말 · © · 넘침 · 오류) ' + tag, r.join(' / ')); }
 const gather = t => R('a2Gather', { passport: PP, trip: t });
 const srvAns = t => { const o = {}; ((gather(t) || {}).stories || []).forEach(s => (s.items || []).forEach(x => { o[x.id] = x.a; })); return o; };
 let T1 = 0, T10 = 0, KEY = '';
@@ -70,7 +73,7 @@ async function write({ c, p }) {
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000); chk(lost && Object.values(srvAns(T1)).includes('인터넷이 끊겼을 때 쓴 글'), '7 인터넷이 끊긴 채 쓴 글 — 다시 들어오면 서버로 보냄');
   await shot(p, '다시들어옴'); chk(/이어 쓰기/.test(await body(p)), '8 다시 들어오면 「이어 쓰기」');
   // 말로 쓰기
-  await p.click('#a2v .b.pri'); await p.waitForTimeout(600); if (await p.locator('.ex button:has-text("나중에 하기")').isVisible().catch(() => false)) { await p.click('.ex button:has-text("나중에 하기")'); await p.waitForTimeout(900); }
+  await p.click('#a2v .b.pri'); await p.waitForTimeout(600); if (await p.locator('.ex button:has-text("나중에 하기")').isVisible().catch(() => false)) { await p.click('.ex button:has-text("나중에 하기")', { timeout: 3000 }).catch(() => { }); await p.waitForTimeout(900); }
   const q1 = await p.innerText('#q'); await p.click('#a2tk'); await p.waitForTimeout(2300); await shot(p, '녹음중'); await p.evaluate(() => window.__say('마당에 감나무가 있었어요')); await p.waitForTimeout(300); await p.click('#tkDone2'); await p.waitForTimeout(2500);
   const tv = await p.inputValue('#ans'), rows = g.run('talkTab_().rows.length'); chk(/마당에 감나무가 있었어요/.test(tv) && Object.values(srvAns(T1)).some(x => /마당에 감나무/.test(x)), '9 말로 쓰기 › 받아쓴 글이 그 물음 칸에 · 서버 저장', q1 + ' / ' + tv); chk(rows > 0, '10 녹음 목소리도 서버에(' + rows + '줄)'); await shot(p, '받아쓴글');
   await p.click('#rvbtn'); let tw = 0; while (tw < 12 && !/여덟 이야기 차례로/.test(await body(p))) { await p.waitForTimeout(500); tw++; } SEE.push('「쓴 글 보기」 누른 뒤 뜨기까지 ' + tw / 2 + '초'); const rv = await body(p); chk(/개울이 흐르던/.test(rv) && /마당에 감나무/.test(rv), '11 물음 화면 위 「쓴 글 보기」 단추 › 쓴 글 모두 보임', '6초를 기다려도 그대로 · 화면 오류 ' + (p.E[0] || '0') + ' · ' + rv.replace(/\s+/g, ' ').slice(60, 110)); await shot(p, '쓴글보기'); p.E = []; await common(p, '쓴 글 보기'); await c.close();
@@ -122,6 +125,6 @@ async function friends() {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   let st; for (const [n, f] of [['시작', async () => { st = await start_(); }], ['쓰기', () => write(st)], ['다른 휴대폰', other], ['서명 · 책', sign], ['초대 · 받기', friends]]) { try { await f(); } catch (e) { DOWN = null; BAD.push('「' + n + '」 도중 멈춤 — ' + String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 260)); } }
   await br.close(); const err = HIT.filter(x => x[1] !== 'ok' && x[1] !== 'DOWN').map(x => x.join(' ')); SEE.push('서버가 ok 아닌 답: ' + ([...new Set(err)].join(' · ') || '없음'), '막은 요청: ' + ([...BLOCK].join(' · ') || '없음'));
-  console.log('된다', OK.length, '· 안 된다', BAD.length); BAD.forEach(x => console.log('✗', x)); OK.forEach(x => console.log('○', x)); SEE.forEach(x => console.log('·', x));
+  fitSay(); console.log('된다', OK.length, '· 안 된다', BAD.length); BAD.forEach(x => console.log('✗', x)); OK.forEach(x => console.log('○', x)); SEE.forEach(x => console.log('·', x));
   if (arg('json')) { fs.writeFileSync(arg('json'), JSON.stringify({ ok: OK, fail: BAD, see: SEE }, null, 1)); }
 })();

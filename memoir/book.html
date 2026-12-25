@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ memoir/book.html · v72 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. 「아직 담긴 이야기가 없어요」 비교 줄도 같이 맞춤. kit.js 꼬리표 ?v=20. -->
+<!-- ★ 현재 버전 ▶ memoir/book.html · v73 · 261225 · 상품 공사 · [대표 12/25 19:47 OK 휴대폰 크기 점검] 손님 책이 휴대폰에서 왼쪽이 잘리던 것 → 종이째 화면에 맞춤(인쇄는 그대로) · [무손] 그 밖 v72 전부 -->
+<!-- (이전) memoir/book.html · v72 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. 「아직 담긴 이야기가 없어요」 비교 줄도 같이 맞춤. kit.js 꼬리표 ?v=20. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/book.html · v71 · 261124 · [통합 표준 v0.2 4장 4 · 대표 OK 21:37] 320 · 360 너비에서 맨 아래 띠가 화면 밖으로 넘치던 것(가운데 모음 배치라 저작권 한 줄 길이만큼 넓어짐) — 아래 띠만 화면 폭에 맞춤. 인쇄 · 본문 그대로.
    (이전) memoir/book.html · v70 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) memoir/book.html · v69 · 261120 · [출구 점검 ⑦ · 대표 OK 22:51] 맨 위 단추 줄에 「내 이야기 목록」(컴퓨터에서 ← ⌂ → 가 아래로 밀려 나갈 길이 안 보이던 것) · 「쓴 글 고치기」 → 「쓴 글 수정」(대표 말 사전). [무손] 그 밖 v68 전부. -->
@@ -217,7 +218,7 @@
    왼쪽 절반만 보셨습니다. ★mm 단위와 인쇄 설계는 한 글자도 건드리지 않습니다.
    화면에서만 배율(--bkzoom)을 걸고, 인쇄할 때는 반드시 1 로 되돌립니다. */
 :root{--bkzoom:1}
-.sheet, #bkBar, #bkTop, #bkUn{zoom:var(--bkzoom,1)}
+.sheet{zoom:var(--bkzoom,1)}   /* 261225 종이만 줄임 — 단추(#bkBar · #bkTop · #bkUn)는 누르기 좋은 크기 그대로 */
 @media print{ .sheet, #bkBar{zoom:1 !important} }
 
 @media print{body{background:#fff;padding:0;gap:0}.sheet{box-shadow:none}@page{size:A4;margin:0}
@@ -484,7 +485,8 @@ function bkFit(){
   try{
     var r = document.documentElement;
     r.style.setProperty('--bkzoom', '1');
-    var s = document.querySelector('.sheet');
+    var all = document.querySelectorAll('.sheet'), s = null;   /* 261225 2상품 · 맨 앞 종이는 감춘 견본이라 폭이 0 → 손님 책은 배율이 안 걸려 휴대폰에서 왼쪽이 잘리던 것 · 보이는 종이로 잼 */
+    for(var i = 0; i < all.length; i++){ if(all[i].offsetWidth){ s = all[i]; break; } }
     if(!s){ return; }
     var paper = s.offsetWidth;
     if(!paper){ return; }
@@ -807,6 +809,7 @@ function bkRender(d){
   try{ bkFit(); }catch(e){}
   document.getElementById('sampleWrap').style.display = 'none';
   document.getElementById('bookWrap').style.display = 'block';
+  try{ bkFit(); }catch(e){}   /* 보이게 한 뒤에 재야 폭이 나옴 */
   bkPagLater_();   /* ★v68 827 넘친 글 다음 쪽으로 — 보이게 한 뒤 잼 */
   var bar = document.getElementById('bkBar');
   if(bar){ bar.style.display = 'block'; }

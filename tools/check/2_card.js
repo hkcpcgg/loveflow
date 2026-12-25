@@ -1,5 +1,5 @@
 /* 마음 카드(card) 끝까지 점검 v1 · 2상품 · 2026-12-25 (대표 12/25 19:47 「ok」 1번)
-   쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_card.js --code=<마음카드 Code.gs 23판> [--base=https://www.loveflow.ai.kr] [--server=/home/claude/loveflow-server] [--shots=폴더] [--json=out.json] [--at=2026-12-26T01:00:00+09:00]
+   쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_card.js --code=<마음카드 Code.gs 23판> [--base=https://www.loveflow.ai.kr] [--server=/home/claude/loveflow-server] [--shots=폴더] [--json=out.json] [--at=2026-12-26T01:00:00+09:00] [--fit]
    · 화면 = 실서버(또는 --base) · 카드 서버 = 진짜 Code.gs 를 견본 시트 위에서 돌림(tools/gas.js) → 손님 자료 · 실서버 시트 · 선물권 수는 안 건드림
    · ★ 저장소 loveflow-server/card/Code.gs 는 10판이라 쓰지 않음 · 드라이브 「서버원본_①마음카드_v23_…」 을 받아 --code 로 줌
    · 결제 서버 값은 29,900 으로 흉내(판매 중) · 실제 결제 · 카톡 · 방문 통계 안 함 */
@@ -38,10 +38,13 @@ async function phone(o) {
   }); return c;
 }
 async function open(c, u, w) { const p = await c.newPage(); p.E = []; p.B = []; p.on('pageerror', e => p.E.push(e.message.slice(0, 120))); p.on('dialog', d => { p.D = d.message(); d.accept(); }); p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) { p.B.push(r.status() + ' ' + r.url().slice(-60)); } }); await p.goto(BASE + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(w || 3000); return p; }
-const shot = async (p, n) => { if (SHOTS) { sn++; await p.screenshot({ path: SHOTS + '/' + String(sn).padStart(2, '0') + '_' + n + '.png' }); } };
+const FIT = process.argv.includes('--fit') ? fs.readFileSync(path.join(__dirname, '2_fit.js'), 'utf8').replace(/^\/\*[\s\S]*?\*\//, '').trim() : '', FITS = [];
+async function fit(p, n) { if (!FIT) { return; } const v0 = p.viewportSize(); for (const w of [360, 375, 390, 412, 430]) { await p.setViewportSize({ width: w, height: v0.height }); await p.waitForTimeout(250); for (const k of [1, 1.3, 2]) { const r = await p.evaluate('(' + FIT + ')(' + k + ',' + w + ')').catch(e => ['재지 못함 ' + e.message.slice(0, 60)]); FITS.push([n, w, k * 100 | 0, r]); if (SHOTS && w === 360 && k > 1) { await p.waitForTimeout(150); await p.screenshot({ path: SHOTS + '/글씨' + (k * 100 | 0) + '_' + n + '.png' }); } } await p.evaluate('(' + FIT + ')(0)').catch(() => { }); } await p.setViewportSize(v0); await p.waitForTimeout(300); }
+function fitSay() { if (!FIT) { return; } for (const k of [100, 130, 200]) { const M = {}; FITS.filter(x => x[2] === k).forEach(x => (x[3] || []).forEach(t => { const q = x[0] + ' › ' + t.replace(/ \d+/g, ''); (M[q] = M[q] || []).push(x[1]); })); const L = Object.keys(M); console.log('== 글씨 ' + k + '% · 화면 ' + new Set(FITS.map(x => x[0])).size + ' × 폭 5 · 걸린 것 ' + L.length); L.forEach(q => console.log('  ✗ ' + q + ' [' + (M[q].length === 5 ? '모든 폭' : M[q].join()) + ']')); } }
+const shot = async (p, n) => { await fit(p, n); if (SHOTS) { sn++; await p.screenshot({ path: SHOTS + '/' + String(sn).padStart(2, '0') + '_' + n + '.png' }); } };
 const body = p => p.evaluate(() => document.body.innerText);
 const BAN = ['성함', '최고급', '다운로드', '주소 복사', '무료로 먼저', '고쳐 쓰기'];
-async function common(p, tag) { const t = await body(p), r = BAN.filter(w => t.includes(w)).map(w => '금지 말 「' + w + '」'); const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ov > 1) { r.push('옆 넘침 ' + ov); } if (p.E.length) { r.push('화면 오류 ' + p.E[0]); } if (p.B.length) { r.push('빠진 파일 ' + p.B[0]); } if (/undefined|NaN|\[object/.test(t)) { r.push('깨진 글자'); } chk(!r.length, '공통 ' + tag, r.join(' · ')); }
+async function common(p, tag) { const t = await body(p), r = BAN.filter(w => t.includes(w)).map(w => '금지 말 「' + w + '」'); const ov = await p.evaluate(() => document.documentElement.scrollWidth) - p.viewportSize().width; if (ov > 1) { r.push('옆 넘침 ' + ov); } if (p.E.length) { r.push('화면 오류 ' + p.E[0]); } if (p.B.length) { r.push('빠진 파일 ' + p.B[0]); } if (/undefined|NaN|\[object/.test(t)) { r.push('깨진 글자'); } chk(!r.length, '공통 ' + tag, r.join(' · ')); }
 const H = async (p, k) => { await p.click('#oR [data-s="' + k + '"] .oH'); await p.waitForTimeout(1100); };
 const keys = p => p.evaluate(() => JSON.parse(localStorage.getItem('lfCardKeys') || '{}'));
 async function part(n, f) { try { return await f(); } catch (e) { BAD.push(n + ' 도중 멈춤 — ' + String(e.message).split('\n')[0].slice(0, 200)); } }
@@ -150,5 +153,5 @@ async function full() {
   const c = await part('만들기', making); if (C1) { await part('받기', recv); if (c) { await part('다시 열기', () => again(c)); } await part('남', others); }
   await part('새해', newyear); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('다 참', full);
   await br.close(); console.log('== ' + BASE + (AT ? ' · 시계 ' + AT : '') + ' · 서버 ' + g.run('CARD_VER') + '판 견본'); BAD.forEach(x => console.log('✗ ' + x)); OK.forEach(x => console.log('○ ' + x)); SEE.forEach(x => console.log('· ' + x)); if (BLOCK.size) { console.log('· 막은 다른 서버 부름: ' + [...BLOCK].join(' , ')); }
-  console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); if (arg('json', '')) { fs.writeFileSync(arg('json'), JSON.stringify({ base: BASE, ok: OK, bad: BAD, see: SEE, hit: HIT }, null, 1)); } process.exit(BAD.length ? 1 : 0);
+  fitSay(); console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); if (arg('json', '')) { fs.writeFileSync(arg('json'), JSON.stringify({ base: BASE, ok: OK, bad: BAD, see: SEE, hit: HIT }, null, 1)); } process.exit(BAD.length ? 1 : 0);
 })();

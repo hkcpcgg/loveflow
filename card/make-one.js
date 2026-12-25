@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v4.1 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감) · 그림을 골라 들어오면(?art=) 받는 분을 적기 전까지 고른 그림이 보임(마케-1225-08 ⑤) · [무손] 그 밖 v4.0
+/* ★ 현재 버전 ▶ card/make-one.js · v4.1 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감) · 그림을 골라 들어오면(?art=) 받는 분을 적기 전까지 고른 그림이 보임(마케-1225-08 ⑤) · 큰 글씨(130 · 200%)에서 단추가 화면 밖으로 안 나감 · [무손] 그 밖 v4.0
    (이전) card/make-one.js · v4.0 · 261225 · 총괄 · [대표 12/25 17:57] 갈래를 안 가리는 행사면 「선물권은 ○○ 그림만」 없음 · 새해 그림도 무료 표시 · [무손] 그 밖 v3.9
    (이전) card/make-one.js · v3.9 · 261225 · 상품 공사 · [대표 12/25 「26일부터 새해 무료 · 크리스마스 부품 그대로 · 그림만 갈아 끼움」] 선물권 한 줄을 행사 표 갈래(only)에 맞춰 — 새해 행사면 크리스마스 갈래에서 「선물권은 새해 그림만 돼요」 · [무손] 그 밖 v3.8
    (이전) card/make-one.js · v3.8 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖 v3.7
@@ -96,6 +96,7 @@
     + '#one .sendp{display:block;max-width:none;margin:0;padding:4px 0;box-shadow:none;border-radius:0}'
     + '@media(min-width:761px){#oR{height:calc(100vh - var(--ot,52px) - var(--ob,0px));height:calc(100dvh - var(--ot,52px) - var(--ob,0px));overflow:auto;scroll-padding-top:8px}.oS{scroll-margin-top:8px}}'
     + '@media(max-width:760px){#one.big #oR{display:flex;flex-direction:column}#one.snd #oL{height:27vh;height:27dvh}#one.snd #oE{width:340px;max-width:none;padding:0;zoom:.6}#one.snd #oE .seal{width:42px;height:42px}#one.big .oS:not(.on):not(.nx){display:none}#one{grid-template-columns:minmax(0,1fr)}#oL{height:calc(44vh - 20px);height:calc(44dvh - 20px);padding:8px 10px;gap:6px}#one.big #oL{height:calc(62vh - 40px);height:calc(62dvh - 40px)}.oT b{font-size:15.5px;padding:3px 9px}#oE{width:min(100%,280px)}#one.big #oE{width:min(100%,360px)}#one .full{width:min(100%,320px)}#one.big .full{width:100%}#oE p.oh{margin-top:4px;font-size:15px}.oKey{font-size:13.5px;gap:4px 10px}}'
+    + '.one1{flex-wrap:wrap!important}.one1 button{padding:0 4px}.oBk{grid-template-columns:repeat(2,minmax(0,1fr))}#oR .oBk .oLn{white-space:normal;word-break:keep-all;line-height:1.25;padding:4px 6px}.oSig{grid-template-columns:minmax(0,1fr) fit-content(60%)}.oSg{min-width:98px}'   /* v4.1 휴대폰 「큰 글씨」에서 단추가 화면 밖으로 나가던 것 — 자리가 모자랄 때만 줄을 바꿈(보통 글씨는 그대로 한 줄) */
     + '@media(prefers-reduced-motion:reduce){.oF,.oF::after,#one .full.pop{animation:none}}';
   D.head.appendChild(css);
 

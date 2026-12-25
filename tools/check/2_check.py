@@ -57,7 +57,7 @@ def page_common(pg, res, tag, cok, errs, bad):
     for w in BAN:
         if w in txt: res['fail'].append(f'18 금지 말 「{w}」({tag})')
     if '©' not in txt and 'LFRI' not in txt: res['fail'].append(f'20 © 줄 없음({tag})')
-    ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
+    ov = pg.evaluate("document.documentElement.scrollWidth") - pg.viewport_size["width"]
     if ov > 1: res['fail'].append(f'21 가로 넘침 {ov}px({tag})')
     if cok is not None:
         cs = pg.evaluate("""()=>{const o=new Set();document.querySelectorAll('button,a,.btn,[role=button]').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return;const s=getComputedStyle(e);[s.backgroundColor,s.color].forEach(c=>{const m=c.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?/);if(m&&!(m[4]!==undefined&&+m[4]===0))o.add('#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''))})});return [...o]}""")
