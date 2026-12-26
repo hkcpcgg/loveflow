@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ★ 현재 버전 ▶ tools/gate/rollback.sh · v1 · 261226 · [0번 총괄창 · 대표 12/26 23:33 ok] 앞 판으로 되돌리는 변경안 하나를 냄
+# ★ 현재 버전 ▶ tools/gate/rollback.sh · v1.1 · 261226 · [5운영-1226-26] 판이 많은 저장소에서 앞 판을 거절하던 것 고침 · [0번 총괄창 · 대표 12/26 23:33 ok] 앞 판으로 되돌리는 변경안 하나를 냄
 #   사용: rollback.sh <되돌릴 판 번호>          변경안(bot/rollback-…) 가지를 냄
 #         rollback.sh --check <변경안 판 번호>   그 변경안이 「전에 main 에 있던 판 그대로」인지 봄(맞으면 0 · 아니면 1)
 #   고를 수 있는 판: main 의 큰 줄(first-parent)에 있던 판만 · 가지에만 있던 판 · 지금 판은 거절
@@ -8,7 +8,7 @@
 set -euo pipefail; shopt -s inherit_errexit
 KEEP=(.github tools/gate r)
 OUT="${GITHUB_OUTPUT:-/dev/null}"; MAIN="${MAIN_REF:-origin/main}"
-on_main() { git rev-list --first-parent "$MAIN" | grep -qx "$1"; }
+on_main() { git rev-list --first-parent "$MAIN" | grep -x "$1" >/dev/null; }   # -q 를 쓰면 판이 많을 때 앞 명령이 끊겨 멀쩡한 판도 거절함(5운영-1226-26)
 compose() { # $1 = 앞 판 · $2 = 남길 것을 가져올 판 → 트리 번호
   local ix; ix="$(mktemp -u)"
   GIT_INDEX_FILE="$ix" git read-tree "$1"

@@ -27,14 +27,8 @@ jobs:
       - name: 변경안 가지
         id: p
         run: bash tools/gate/propose.sh rooms r
-      - name: 변경안 내기(앞의 것은 닫음)
-        if: steps.p.outputs.branch != ''
+      - name: 변경안 내기(지금과 다른 앞의 것은 닫음 · 바뀐 것이 없으면 닫기만)
         env:
           GH_TOKEN: ${{ github.token }}
           B: ${{ steps.p.outputs.branch }}
-        run: |
-          gh pr list --state open --limit 50 --json number,headRefName -q '.[] | select(.headRefName | startswith("bot/rooms-")) | "\(.number) \(.headRefName)"' | while read -r N H; do
-            [ "$H" = "$B" ] || gh pr close "$N" -c "새 변경안으로 갈음: $B"
-          done
-          if [ -n "$(gh pr list --state open --head "$B" --json number -q '.[].number')" ]; then echo "이미 열려 있음"; exit 0; fi
-          gh pr create --base main --head "$B" --title "방 미리보기 카드 · 바뀐 방" --body "자동 작업이 만든 변경안 · r/ 폴더만 바뀜 · 대표 OK 뒤에 올라감 · 닫은 방이 들어 있으면 먼저"
+        run: bash tools/gate/pr.sh rooms "$B" "방 미리보기 카드 · 바뀐 방" "자동 작업이 만든 변경안 · r/ 폴더만 바뀜 · 대표 OK 뒤에 올라감 · 닫은 방이 들어 있으면 먼저"

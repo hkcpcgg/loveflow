@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ★ 현재 버전 ▶ tools/gate/test.sh · v1 · 261226 · [0번 총괄창] propose · rollback 이 막을 것을 막는지 가짜 저장소에서 봄(실제 저장소 안 건드림) · 돌리기: bash tools/gate/test.sh
+# ★ 현재 버전 ▶ tools/gate/test.sh · v1.1 · 261226 · [0번 총괄창] propose · rollback 이 막을 것을 막는지 가짜 저장소에서 봄(실제 저장소 안 건드림) · 돌리기: bash tools/gate/test.sh
 G="$(cd "$(dirname "$0")" && pwd)"; W=$(mktemp -d); cd $W; ok=0; ng=0
 t(){ if [ "$2" = "$3" ]; then ok=$((ok+1)); echo "된다    · $1"; else ng=$((ng+1)); echo "안 된다 · $1 (바람 $2 · 나옴 $3)"; fi; }
 git init -q --bare o.git; git init -q -b main w; cd w; git remote add origin ../o.git
@@ -38,4 +38,31 @@ git checkout -q -b fake origin/$RB; echo 몰래>index.html; git commit -qa --ame
 git checkout -q -b fake2 origin/$RB; echo 덧>z; git add -A; git commit -qm "되돌리기
 
 되돌릴 판: $V1"; t "변경안 위에 덧붙이면 거절" 1 "$(R --check fake2)"
+# 변경안을 늘 하나만 열어 둠(가짜 gh)
+mkdir -p $W/bin; cat > $W/bin/gh <<'G'
+#!/usr/bin/env bash
+case "$2" in list) cat "$PRS";; close) echo "close $3" >> "$LOG";; create) echo "create $6" >> "$LOG";; esac
+G
+chmod +x $W/bin/gh; export PRS=$W/prs LOG=$W/ghlog
+G2(){ : >$LOG; PATH="$W/bin:$PATH" bash $G/pr.sh "$@" >$W/log 2>&1; echo "$? $(tr '\n' ',' <$LOG)"; }
+printf '1 bot/rooms-a\n2 bot/rollback-b\n3 bot/roomsx-c\n4 top-1226\n' >$PRS
+t "OK 전에 방을 닫으면 앞 변경안을 닫음" "0 close 1," "$(G2 rooms '' t b)"
+t "바뀌면 앞의 것을 닫고 새로 냄" "0 close 1,create bot/rooms-z," "$(G2 rooms bot/rooms-z t b)"
+t "같은 것이 열려 있으면 그대로" "0 " "$(G2 rooms bot/rooms-a t b)"
+: >$PRS; t "열린 것이 없고 바뀐 것도 없으면 아무 일 없음" "0 " "$(G2 rooms '' t b)"
+# 방이 열렸다가 OK 전에 닫힘: propose 가 빈칸을 냄
+fresh; mkdir -p r/C-09; echo 9 >r/C-09/index.html; P rooms r >/dev/null; fresh; P rooms r >/dev/null; t "방을 도로 닫으면 가지 이름이 빈칸" "branch=" "$(tail -1 $W/out)"
+# 판이 많은 저장소(2,500판) — 같은 판을 다섯 번씩 되풀이
+cd $W; git init -q --bare big.git; git init -q -b main big; cd big; git remote add origin ../big.git
+python3 - <<'Y' | git fast-import --quiet
+import sys
+for i in range(1,2501):
+    d=f'v{i}\n'
+    print(f'commit refs/heads/main\nmark :{i}\ncommitter t <t@t> {1700000000+i} +0900\ndata {len(d)}\n{d}'+(f'from :{i-1}\n' if i>1 else '')+f'M 100644 inline index.html\ndata {len(d)}\n{d}')
+Y
+git push -q origin main; git fetch -q; f=0
+for n in 1 2 50 1200 2498; do for k in 1 2 3 4 5; do [ "$(R $(git rev-parse origin/main~$n))" = 0 ] || f=$((f+1)); done; done
+t "판이 2,500개여도 앞 판을 거절하지 않음(25번)" 0 $f
+B=$(tail -1 $W/out|cut -d= -f2); git fetch -q; t "그 되돌린 화면이 앞 판과 같음" v2 "$(git show origin/$B:index.html)"
+t "그 변경안을 다시 견줌: 맞음" 0 "$(R --check origin/$B)"
 echo "된다 $ok · 안 된다 $ng"; rm -rf $W; [ $ng = 0 ]
