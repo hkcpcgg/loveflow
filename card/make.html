@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
-<!-- ★ 현재 버전 ▶ card/make.html · v7.5 · 261219 · 상품 공사 · 새해 그림 인사말(산타 문장 뺌 · 끝은 늘 「새해 복 많이 받으세요.」) · 사랑흐름 선물 담기 · 결제하러 가기 동안 뛰는 하트 · make-one ?v=24 · art.js ?v=8 · [무손] 그 밖 앞 판 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.6 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(msgFor) · make-one ?v=37 · make-edit ?v=6 · make-wiz ?v=41 · 결제가 안 붙을 때 남는 상자(payHold) · [무손] 그 밖 v7.5 전부 -->
+<!-- (이전) card/make.html · v7.5 · 261219 · 상품 공사 · 새해 그림 인사말(산타 문장 뺌 · 끝은 늘 「새해 복 많이 받으세요.」) · 사랑흐름 선물 담기 · 결제하러 가기 동안 뛰는 하트 · make-one ?v=24 · art.js ?v=8 · [무손] 그 밖 앞 판 -->
 <!-- ★ 현재 버전 ▶ card/make.html · v7.4 · 261219 · 총괄 · [대표 14:24 「역할 없는 단추는 빼고 · 기다릴 땐 사랑으로 기다리는 표시」] 「다 보냈어요/보내기 마치기」 단추 걷음 — 한 분께라도 보내면 끝인사 글이 저절로 · 카드 담는 동안 뛰는 하트 ♥ 「카드를 사랑으로 담고 있어요」 + 10초 · 25초 뒤 안내 · [무손] 그 밖 v7.3 전부 -->
 <!-- (이전) card/make.html · v7.3 · 261219 · 총괄 · [대표 14:20 「보내기 누르면 「다 보냈어요」가 떠서 헷갈림」] 맨 아래 단추 「다 보냈어요」 → 「보내기 마치기」 · 카톡 · 문자 · 메일 · 복사 중 하나라도 누른 뒤에만 보임 · [무손] 그 밖 v7.2 전부 -->
 <!-- (이전) card/make.html · v7.2 · 261208 · [소통 650 · 대표 12/8 14:59] make-wiz.js ?v=18(v4.0 일반 6단계 · 더 꾸미기) · 애널리틱스 lf_make 단계 이름을 새 6단계에 맞춤(0 열림 › 1 그림 › 2 봉투 › 3 받는 분 › 4 인사말 › 5 보내는 분 › 6 다 됐어요 › 7 저장 › 8 보냄 · 더 꾸미기 사업장 · 목소리 · 봉투) · [무손] 그 밖 v7.1 전부 -->
@@ -445,7 +446,7 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=2"></script>
 <script src="/lf/pay-one.js?v=16"></script>
-<script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=29"></script><script src="/lf/done.js?v=7"></script>
+<script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=29"></script><script src="/lf/done.js?v=8"></script>
 <script>
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
@@ -795,7 +796,7 @@ function buttonsOut(R){var out=[],gl=R&&R.gl;if(ST.gift&&gl)out.push({type:'url'
 function GL(i){var k=ST.gkeys[i];return k?LF+'/g/?t='+k:''}
 function recipients(){if(ST.rmode==='list')return named().map(function(r,i){return {to:addr(r),call:callOf(r),op:opOf(r),nm:r.name,warm:isRel(r)&&!WHO[r.rel].biz||ST.tone2==='0',gl:GL(i)}});var w=RCP();return [{to:w.to,call:w.call,op:opGroup(),nm:w.call}]}
 function isOp(x){return x.length<40&&/(,|께|에게)$/.test(x)}
-function msgFor(R){var lines=$('msg').value.split('\n');if(isOp(lines[0]))lines[0]=R.op||R.call+',';return lines.join('\n')}
+function msgFor(R){var lines=$('msg').value.split('\n');if(isOp(lines[0])&&(ST.opKeep==null||ST.rmode==='list'||lines[0]===ST.opKeep))lines[0]=ST.opPre!=null&&ST.rmode!=='list'?ST.opPre+R.to:(R.op||R.call+',');return lines.join('\n')}   /* 261225 2상품 · 손님이 첫 줄을 직접 고쳤으면 그대로 둠(전에는 「늘 고마운 ○○께」로 되돌아감) */
 function picHtml(){var a=coverArt(),inner=coverInner();if(ST.shape==='polar')return '<div class="pic" style="position:relative">'+inner+'<div class="pcap">'+esc($('dt').value||'')+'</div></div>';
  if(ST.shape==='poster')return '<div class="pic" style="position:relative;background:'+(a?a.bg:'#fff')+'">'+inner+'<div class="ptop">'+esc(RCP().to)+'</div></div>';
  return '<div class="pic'+(a&&!isImg(a)?'':' hp')+'" style="background:'+(a?a.bg:'#fff')+'">'+inner+'</div>'}
@@ -889,9 +890,23 @@ function kpv(){var k=$('kpv');if(!k)return;if(paidAll()){k.innerHTML='';return}v
  k.innerHTML='<div class="kpv"><p class="cap">받는 분 카톡에 이렇게 도착해요</p><div class="bx" role="img" aria-label="받는 분 카톡 화면 미리 보기"><span class="pvtag">미리 보기 그림</span><img id="kpvImg" alt=""><div class="t">'+(nm?esc(nm)+' 님이 카드를 보냈습니다':'마음 카드가 도착했어요')+'</div><div class="d">눌러서 봉투를 열어 보세요</div><div class="b">봉투 열기</div></div><p class="cap2">☝️ 받는 분 화면을 보여 드리는 그림이에요(여기서는 눌러도 열리지 않아요).<br>'+((window.LFRoute&&LFRoute.decide('card',nyArt()?'ny':'xmas').free)?'아래 「선물권 사용하기」를 누르면 이 모양으로 보낼 수 있어요.':'아래에서 결제하시면 이 모양으로 보낼 수 있어요.')+'</p></div>';   /* 총괄-1219-43 무료 길엔 처음부터 결제 말 없음 */
  k.querySelector('.bx').onclick=function(){toast(document.getElementById('lfevGo')?'받는 분 화면을 보여 드리는 그림이에요 · 아래 「선물권 사용하기」를 누르면 이 모양으로 보낼 수 있어요 · 모바일 마음카드 선물권을 받으신 분은 무료입니다':'받는 분 화면을 보여 드리는 그림이에요 · 아래에서 결제하면 보낼 수 있어요');   /* v4.10 선물권으로 온 분(대표 12/15 01:17) */var p=$('payOne');if(p)p.scrollIntoView({block:'center',behavior:'smooth'})};   /* v6.3 대표 17:59 「진짜 눌러서 펴지는 줄 알고 계속 눌렀다」 */
  try{if(window.CardEnv&&CardEnv.png)CardEnv.png(c,function(b){var i=$('kpvImg');if(b&&i){i.src=URL.createObjectURL(b)}})}catch(e){}}
-function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent;if(r.pend)PAYON=true;
+/* v7.6 결제가 안 붙을 때 — 사라지는 알림 대신 남는 상자(주문번호 · 다시 해 보기 · 카카오톡으로 알리기) · 총괄-1225-25 ④ · 점검 결과 326행 */
+var PAYOID='';try{PAYOID=new URLSearchParams(location.search).get('orderId')||''}catch(eO){}
+function payHold(o){var h=$('payHold');if(!o){if(h)h.remove();return}
+ if(!h){h=document.createElement('div');h.id='payHold';h.setAttribute('role','alertdialog');h.setAttribute('aria-modal','true');h.style.cssText='position:fixed;inset:0;z-index:4000;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:20px';document.body.appendChild(h)}
+ var B='display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 10px;margin-top:9px;border-radius:13px;font:700 16px/1.4 Noto Sans KR,sans-serif;text-align:center;text-decoration:none;cursor:pointer;';
+ h.innerHTML='<div style="background:#fff;border-radius:18px;padding:22px 18px 18px;width:100%;max-width:340px;max-height:86vh;overflow:auto;text-align:center;color:#2E3A46;word-break:keep-all"><h3 style="margin:0 0 8px;font:800 19px/1.45 \'Noto Sans KR\',sans-serif;color:#1E4A76">'+esc(o.t)+'</h3><p style="margin:0;font-size:15.5px;line-height:1.6">'+esc(o.s)+'</p>'
+  +(o.oid?'<p style="margin:12px 0 4px;padding:10px;border-radius:11px;background:#F4F1EA;font-size:14.5px;line-height:1.5;word-break:break-all">주문번호<br><b id="payHoldNo" style="font-size:16px;color:#1D2433">'+esc(o.oid)+'</b></p>':'')
+  +(o.again?'<button type="button" data-a="again" style="'+B+'border:0;background:#1E4A76;color:#fff">다시 해 보기</button>':'')
+  +(o.ask?'<a data-a="ask" href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener" style="'+B+'background:#FEE500;color:#191919">카카오톡으로 알리기</a>':'')
+  +(o.close?'<button type="button" data-a="x" style="'+B+'border:1.5px solid #1E4A76;background:#fff;color:#1E4A76">닫기</button>':'')+'</div>';
+ var a=h.querySelector('[data-a=again]'),x=h.querySelector('[data-a=x]'),k=h.querySelector('[data-a=ask]');if(a)a.onclick=o.again;if(x)x.onclick=function(){payHold(null)};if(k)k.addEventListener('click',function(){try{navigator.clipboard.writeText('주문번호 '+o.oid)}catch(eC){}})}
+function payBack(r){if(!r)return;var p=r.pend||{},sent=p.extra&&p.extra.sent,oid=p.oid||PAYOID;if(r.pend)PAYON=true;
+ function link(){payHold({t:'결제가 완료됐어요',s:'카드를 준비하고 있어요. 이 화면을 그대로 두세요.',oid:oid});var tries=0;(function again(){if(++tries>3){payHold({t:'결제는 완료됐어요',s:'카드를 마무리하지 못했어요. 다시 결제하지 마시고 「다시 해 보기」를 눌러 주세요. 그래도 안 되면 주문번호를 카카오톡으로 알려 주세요.',oid:oid,again:link,ask:1,close:1});return}setTimeout(function(){LFPayOne.relink(p,function(x){if(x.state==='paid'){payHold(null);cheer();drawSent()}else again()})},4000)})()}
  function after(){if(r.state==='paid'){cheer();drawSent()}
-  else if(r.state==='linkfail'){toast('결제가 완료됐어요. 유료 카드로 바꾸는 중이에요');var tries=0;(function again(){if(++tries>3){toast('유료 카드로 바꾸지 못했어요. 카카오톡으로 알려 주세요');return}setTimeout(function(){LFPayOne.relink(p,function(x){if(x.state==='paid'){cheer();drawSent()}else again()})},4000)})()}
+  else if(r.state==='linkfail')link();
+  else if(r.wait)payHold({t:'결제 확인이 늦어지고 있어요',s:'다시 결제하지 마시고, 잠시 뒤 「다시 해 보기」를 눌러 주세요.',oid:oid,again:function(){location.reload()},ask:1,close:1});
+  else if(!r.pend||/맞지 않아요/.test(r.msg||''))payHold({t:'결제 정보를 찾지 못했어요',s:'카드에서 돈이 나갔다면 주문번호를 카카오톡으로 알려 주세요.',oid:oid,ask:1,close:1});
   else toast(r.msg||'결제가 끝나지 않았어요')}
  if(!sent||!sent.length){after();return}
  draftLoad(function(o){if(o&&o.ST){draftApply(o);idb(function(db){try{db.transaction('d','readwrite').objectStore('d').delete('draft')}catch(e){}})}
@@ -947,8 +962,8 @@ dots();
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=8"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=36':'make-wiz.js?v=40')+'"><\/script>')})();</script>
-<script src="make-edit.js?v=5"></script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=37':'make-wiz.js?v=41')+'"><\/script>')})();</script>
+<script src="make-edit.js?v=6"></script>
 <script src="/lf/route.js?v=4"></script><script src="/lf/event.js?v=14"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */

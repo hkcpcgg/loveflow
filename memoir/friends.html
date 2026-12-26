@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ memoir/friends.html · v20 · 261225 · 상품 공사 · [총괄-1225-18 끝까지 점검] 「이 칸 저장」이 서버가 못 담아도 「담았어요」라고 하던 것 → 서버 답을 읽고 말함(종이 글 올리기와 같은 길) · [무손] 그 밖 v19 -->
+<!-- ★ 현재 버전 ▶ memoir/friends.html · v21 · 261225 · 상품 공사 · 큰 글씨에서 단추 글이 화면 밖으로 나가던 것 → 단추 안에서 줄을 바꿈 · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 v20 -->
+<!-- (이전) memoir/friends.html · v20 · 261225 · 상품 공사 · [총괄-1225-18 끝까지 점검] 「이 칸 저장」이 서버가 못 담아도 「담았어요」라고 하던 것 → 서버 답을 읽고 말함(종이 글 올리기와 같은 길) · [무손] 그 밖 v19 -->
 <!-- (이전) memoir/friends.html · v19 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. kit.js 꼬리표 ?v=20. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/friends.html · v18 · 261122 · [대표 261122 16:06 「소리 중저음 · 볼륨 중하」] 이 화면이 따로 짓던 높은 소리를 공용 lf/fx.js v3 중저음(솔 바탕 · 크기 중하)으로 — LFFx.soft 로 같은 가락을 옥타브 내려 냄 · fx.js 못 부르면 소리 없이 넘어감. [무손] 그 밖 전부. -->
 <!-- (이전) memoir/friends.html · v17 · 261117 · [683 가-2 · 대표 OK 261117 12:50 「손글씨 받아들이기는 생략」] 「종이 불러오기」(물음지 사진 → 글자) 단추 둘 걷음 · 종이 칸 안내 「받으신 물음지를 보며 옮겨 적어 주세요.」 · 옮겨 적기 · 서버(scanImage)는 그대로. [무손] 그 밖 v16 전부. -->
@@ -21,7 +22,7 @@
 <title>사랑흐름 · 나를 기억하는 사람들</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="/memoir/kit.js?v=20"></script>
+<script src="/memoir/kit.js?v=21"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#FDFBF5;color:#2b2b2b;font-family:'Noto Sans KR',system-ui,sans-serif;font-size:16px;line-height:1.65}
@@ -181,7 +182,7 @@ function boot(){
     jsonp({ action:'openPlace', passport:PP, place:PLACE10 }, function(d){
       if(d && d.status==='ok' && d.trip){ TRIP=d.trip; try{ var u=new URL(location.href); u.searchParams.set('id',PP); u.searchParams.set('trip',TRIP); history.replaceState(null,'',u.pathname+u.search); localStorage.setItem('lf_memoir_trip',String(TRIP)); }catch(e){} W('step',2); load(); return; }
       if(d && d.status==='locked' && d.reason==='NO_LEFT'){ fail('남은 이야기가 없어요.<br>이야기를 더 남기시려면 한 편을 더 구매해 주세요.'); return; }
-      if(d && d.status==='locked'){ fail('이 번호에는 한 편의 기록이 없어요.'); return; }
+      if(d && d.status==='locked'){ fail(LFM.lock(d,'이 번호에는 한 편의 기록이 없어요.')+LFM.lockBtn(d,PP)); return; }
       fail('지금은 열째 이야기를 열 수 없어요. 잠시 뒤 다시 열어 주세요.');
     });
   };
@@ -541,7 +542,7 @@ boot();
 .ii svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .made b .ii{width:22px;height:22px}.made b .ii svg{width:18px;height:18px}
 .qq .ii{color:#C25B7C}
-.btn{white-space:nowrap}
+.btn{white-space:normal;word-break:keep-all}   /* 261225 큰 글씨에서 단추 글이 화면 밖으로 나가던 것 */
 .btn.gold{background:#1E4A76!important;border-color:#1E4A76!important;color:#fff}
 .parts{flex-direction:column;gap:4px}
 .parts span{display:flex;align-items:center;gap:9px;text-align:left;font-size:14px;padding:7px 12px;background:#FBF7F0}

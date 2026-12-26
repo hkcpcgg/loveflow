@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.16 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.17 · 261225 · 상품 공사 · 무료 기간 · 카드 수정 화면 끝의 「보낼 때 29,900원이에요」 뺌 · 수정할 때 손님이 쓴 인사말을 권하는 글로 덮지 않음 · 이름만 적은 카드도 수정을 끝까지 할 수 있음(서명에서 막히던 것) · [무손] 그 밖 v4.16 전부
+   (이전) card/make-wiz.js · v4.16 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖
    (이전) card/make-wiz.js · v4.14 · 261217 · 상품 공사 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 갈래를 펼치면 값이 먼저 · (이전) v4.13 · 261217 · 상품 공사 · [대표 12/15 20:53 · 총괄-1217-03 ⑦] 새해 그림 열셋(pn01~11 · 해돋이 · 복주머니)을 12월 19일까지 안 보임(갈래 · ?art= 모두). [무손] 그 밖 v4.12.
    (이전) card/make-wiz.js · v4.12 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 받는 분 화면 같은 말 세 번 → 제목 한 번(빈 봉투에 「받는 분」 안 씀 · 칸 예시는 「회원 여러분」) · 말없이 들어가던 기본값 「여러분」을 칸 · 봉투에 처음부터 보임 · 다 됐어요의 빈 줄(사업장 정보 — · 단추 0개 · 목소리 없음) 숨김(넣기는 「더 꾸미기」) · 「아래 빨간 짜잔」 → 「아래 짜잔」(단추가 남색) · [무손] 그 밖 v4.11 전부
    (이전) card/make-wiz.js · v4.11 · 261215 · 상품 공사 · [대표 01:44 「같은 설명 두세 번 · 두엇 장 줄이자」 · 총괄-1215-08 찬성] 서명 뒤 열 화면 → 여섯: 목소리 › 단추 왜 › 채우는 법(이 휴대폰에 기본 정보가 있으면 건너뜀) › 사업장 정보(상호 · 대표자 · 전화 · 주소 + 「예약 · 명함 · 카톡 · 내 링크 더 넣기 ›」 접힌 한 줄) › 사진 두 칸 › 다 됐어요(카드 맨 아래 단추 줄) · 단추 확인 화면 걷음 · [무손] 그 밖 v4.10 전부
@@ -128,7 +129,7 @@
     { s: 1, t: '봉투를 골라요', sub: '그림에 맞는 봉투 세트를 골라 두었어요. 그대로 「다음」을 눌러도 돼요.', show: ['#wzSets', '#packBox'], row: '세트', set: 1, ex: 'env', when: exOn('env') },   /* v4.5 기본 길에서 빼고 더 꾸미기로(대표 22:22 시안 OK) */
     { s: 2, t: '받는 분을 적어요', sub: '한 분 한 분 이름을 적거나, 「회원 여러분」처럼 부르는 말 하나로 보내요.', show: ['#menv2', '.pane'], who: 1, sub: '' },   /* v4.6 봉투 바로 아래 칸 하나 · 누르면 칸에 들어가는 말 · 여러 분 이름은 접힌 줄 */   /* v4.5 기본값으로 넘어감 */
     { s: 3, t: '인사말을 골라 수정해요', sub: '갈래를 누르고 글을 고르면 아래 칸에 들어가요. 바로 수정해도 돼요.', show: ['.paper', '#gre', '#manyNote'], gre: 1, sub: '' },   /* v4.6 글 칸 하나 · 받는 분에 맞는 글 · 권하는 인사말 › 누르면 글 셋 */   /* v4.5 분위기 · 말투 · 길이 · 저장 걷음 · 갈래 다섯 + 글 셋 */
-    { s: 4, t: '보내는 분 이름과 서명', sub: '', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn', '.meta2', '#tabs'], tab: 'sig', ok: function () { return !!(ST.hw && ST.hw.sig); }, need: '먼저 손으로 써 주세요', point: '.pad' },   /* v4.7 대표 23:29 — 이름 칸 걷음 · 손글씨 칸 하나(이름이든 서명이든) · 안 쓰면 「다음」 안 됨 */
+    { s: 4, t: '보내는 분 이름과 서명', sub: '', show: ['.pad', '#hwsave', '.btnrow'], hide: ['#recBtn', '.meta2', '#tabs'], tab: 'sig', ok: function () { return !!((ST.hw && ST.hw.sig) || (ST.edKeep && ($('from').value || '').trim())); }, need: '먼저 손으로 써 주세요', point: '.pad' },   /* v4.7 대표 23:29 — 이름 칸 걷음 · 손글씨 칸 하나(이름이든 서명이든) · 안 쓰면 「다음」 안 됨 */
     with2(VOI, { t: '목소리를 담아요', when: function () { return !BIZ1; } }),   /* v4.10 영상 다복 카드처럼 목소리 인사를 기본 길에(넣지 않아도 돼요 · 건너뛰기) */
     /* v4.9 대표 12/15 00:34 · 00:50 시안 OK — 카드 맨 아래 단추를 한 화면에 하나씩: ⓐ 왜(단추 그림 · 누르면 되는 일) › ⓑ 채우는 법 셋(건너뛰기) › ⓒ 상호 · 전화 › ⓓ 주소(내비) › ⓔ 예약 · 명함 · 내 링크 › ⓕ 단추 확인 */
     MB('why', '', ['#wzMob'], {}),
@@ -515,6 +516,7 @@
     var key = (ST.whoI != null && WHOM[ST.whoI]) ? WHOM[ST.whoI][2] : '고객께';
     var ix = []; each(g.children, function (b, i) { var L0 = (GRE[i] && GRE[i][0] || ''); ix.push(L0.lastIndexOf(' · ') > 0 ? L0.slice(0, L0.lastIndexOf(' · ')) : L0); });
     var n = 0; each(g.children, function (b, i) { var show = ix[i] === key && !NO.test(ix[i]) && n < 3; if (show) { n++; } b.style.display = show ? '' : 'none'; });
+    if (ST.edKeep && ($('msg').value || '').trim()) { ST.greK = key; }   /* v4.17 수정으로 연 카드 — 손님이 쓴 인사말을 권하는 글로 덮지 않음(「다음」만 눌러도 바뀌던 것) */
     if (ST.greK !== key || !($('msg').value || '').trim()) { var f0 = null; each(g.children, function (b) { if (!f0 && b.style.display !== 'none') { f0 = b; } }); if (f0) { f0.click(); } ST.greK = key; }
     var tg = $('wzGreT'); if (!tg) { tg = document.createElement('button'); tg.type = 'button'; tg.id = 'wzGreT'; tg.className = 'wzown'; tg.textContent = '권하는 인사말 ›'; g.parentNode.insertBefore(tg, g); tg.onclick = function () { g.classList.toggle('wzopen'); }; }
     tg.classList.remove('wzx'); var ol = $('wzGre'); if (ol) { ol.style.display = 'none'; } var ow = $('wzOwn'); if (ow) { ow.style.display = 'none'; }
@@ -540,7 +542,8 @@
     var d = $('done'); if (!d || $('wzHere')) { return; }
     var h = document.createElement('span'); h.id = 'wzHere'; h.className = 'wzhere'; h.textContent = '👇 여기를 누르세요'; d.parentNode.insertBefore(h, d);
     /* v4.3 값 앞에 한 줄(총괄-1214-03 ⑦) — 만들기 · 미리 보기는 무료 · 보낼 때 값 */
-    try { if (window.LFPayOne && LFPayOne.price && !/[?&]demo=1/.test(location.search)) { LFPayOne.price('card', function (n) { if (!(n > 0) || $('wzPrice')) { return; } var p = document.createElement('p'); p.id = 'wzPrice'; p.className = 'wzprice'; var gv = false; try { var eo = JSON.parse(localStorage.getItem('lf_event') || 'null'); gv = /[?&]ev=gift26/.test(location.search) || !!(eo && eo.ev === 'gift26'); } catch (eG) { }
+    var fr0 = /[?&]edit=/.test(location.search); try { fr0 = fr0 || !!(window.LFRoute && LFRoute.decide('card', window.nyArt && nyArt() ? 'ny' : 'xmas').free); } catch (eF) { }   /* v4.17 무료 기간 · 수정 화면에서는 값 말 없음(대표 12/19 17:19 「무료 버전에 돈 얘기 금지」) */
+    try { if (!fr0 && window.LFPayOne && LFPayOne.price && !/[?&]demo=1/.test(location.search)) { LFPayOne.price('card', function (n) { if (!(n > 0) || $('wzPrice')) { return; } var p = document.createElement('p'); p.id = 'wzPrice'; p.className = 'wzprice'; var gv = false; try { var eo = JSON.parse(localStorage.getItem('lf_event') || 'null'); gv = /[?&]ev=gift26/.test(location.search) || !!(eo && eo.ev === 'gift26'); } catch (eG) { }
       if (gv) { p.innerHTML = '<s style="display:block;color:#8A8F96;text-decoration:line-through;text-decoration-color:#D0021B;text-decoration-style:double;text-decoration-thickness:1px">' + Number(n).toLocaleString('ko-KR') + '원</s><b style="display:block;color:#1E4A76;word-break:keep-all">모바일 마음카드 선물권을 받으신 분은 무료입니다</b><small style="display:block;color:#4A525C">12월 25일까지</small>'; p.style.textAlign = 'center'; }   /* v4.4 대표 22:10 · 22:15 선물권 값 줄 */
       else { p.textContent = '만들기 · 미리 보기는 무료예요. 카드를 보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요.'; }   /* v4.4 「한 장」 뺌(대표 22:10) */ d.parentNode.insertBefore(p, d.nextSibling); }); } } catch (eP) { }
   }

@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ memoir/ask.html · v125 · 261225 · 상품 공사 · [대표 12/25 16:01 OK] 하나라도 쓰셨으면 「쓴 글 보기」 맨 아래에 「이름 남기기」 단추(전에는 서른 물음부터) · [무손] 그 밖 v124 -->
+<!-- ★ 현재 버전 ▶ memoir/ask.html · v126 · 261225 · 상품 공사 · [휴대폰 큰 글씨 점검] 물음 밑 「해당 없음 · 기억 안 남 · 나중에 하기 · 다른 질문 고르기」 줄이 화면을 옆으로 밀던 것 → 자리가 모자라면 줄을 바꿈 · 사진이 서버에 담기지 않던 것(시트 한 칸 5만 자) → 들어갈 만큼 줄여 보내고 서버 답을 읽어 말함 · 여덟 칸 화면 「지금 저장」이 서버에도 담음(전에는 이 휴대폰에만) · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 v125 -->
+<!-- (이전) memoir/ask.html · v125 · 261225 · 상품 공사 · [대표 12/25 16:01 OK] 하나라도 쓰셨으면 「쓴 글 보기」 맨 아래에 「이름 남기기」 단추(전에는 서른 물음부터) · [무손] 그 밖 v124 -->
 <!-- (이전) memoir/ask.html · v124 · 261225 · 상품 공사 · [총괄-1225-18 끝까지 점검] 「새 이야기」 물음 화면 위쪽 「쓴 글 보기」 단추가 눌러도 아무 일이 없던 것 → 쓴 글 보기로(다른 단추처럼 이 묶음 것으로 바꿔 끼움) · [무손] 그 밖 v123 -->
 <!-- (이전) memoir/ask.html · v123 · 261129 · [상품 공사 1번 · 대표 OK 261129 11:21] ①「말로 하기」 이야기 마침 종소리(880 · 1318Hz · 크기 0.25)를 공용 축하 소리 LFFx.cheer 로 ②질문 읽어 주기 크기 0.7 · 내 목소리 다시 듣기 0.8 ③이어 묻기: 입구마다 한 번에 더해, 답이 80자보다 짧으면 그 질문에서 한 번 더 ④fx.js ?v=4. [무손] 그 밖 v122 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/ask.html · v122 · 261125 · [대표 OK 16:17 · GPT · 총괄 협의] 질문 아래 조용한 글줄 둘 — 「그때 적은 기억 한 줄 가져오기」(같은 휴대폰에서 그때 그 놀이 뒤 적은 한 줄이 있을 때만 · 답 칸 끝에 붙임) · 「그 시절 놀이로 기억 떠올리기 ›」(/nori/?edu=1 새 창). 지금의 나 · 말씀하기 어려웠던 일 · 사진과 물건 · 이름 남긴 뒤는 감춤. [무손] 저장 · 게이트 · 그 밖 v121 전부. -->
@@ -104,7 +105,7 @@
 <script src="/lf/dk.js?v=1"></script><!-- ★[기기 열쇠 · 261010] 다른 스크립트보다 먼저 -->
 <!-- ★[260810] 문지기 — 번호 찾기·심기·링크에 번호 붙이기·부품 불러오기. -->
 <script src="/lf/pass.js"></script>
-<script src="/memoir/kit.js?v=20"></script>
+<script src="/memoir/kit.js?v=21"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>사랑흐름 · 자서전 「한 편의 기록」</title>
@@ -700,6 +701,17 @@ function freeSlot_(){
   for(var i=0;i<k.length;i++){ if(!photos[k[i]]) return i; }
   return -1;
 }
+/* ★v126 서버는 사진을 시트 한 칸에 담는데 한 칸은 5만 자까지 → 그보다 크면 담기지 않고 사라지던 것. 들어갈 만큼만 줄여 보냄 */
+function shrinkPhoto_(src, w, h){
+  var L=[[1000,.85],[1000,.7],[900,.65],[800,.6],[720,.58],[640,.55],[560,.52],[480,.5],[400,.45],[320,.4]], u='';
+  for(var i=0;i<L.length;i++){
+    var r=Math.min(L[i][0]/w, L[i][0]/h, 1), c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(w*r)); c.height=Math.max(1,Math.round(h*r));
+    var x=c.getContext("2d"); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(src,0,0,c.width,c.height);
+    u=c.toDataURL("image/jpeg",L[i][1]); if(u.length<=48000){ return u; }
+  }
+  return u;
+}
 function onPhotoFile(inp){
   var file=inp.files && inp.files[0];
   if(!file) return;
@@ -709,11 +721,7 @@ function onPhotoFile(inp){
       var im=new Image();
       im.onload=function(){
         try{
-          var r=Math.min(1000/im.width, 1000/im.height, 1);
-          var c=document.createElement("canvas");
-          c.width=Math.round(im.width*r); c.height=Math.round(im.height*r);
-          c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-          storePhoto_(ci, c.toDataURL("image/jpeg",0.85));
+          storePhoto_(ci, shrinkPhoto_(im, im.width, im.height));
         }catch(e2){ alert("이 사진은 올릴 수 없어요. 다른 사진으로 해 주세요."); }
       };
       im.onerror=function(){ alert("이 사진은 올릴 수 없어요. 다른 사진으로 해 주세요."); };
@@ -723,11 +731,7 @@ function onPhotoFile(inp){
   }
   if(window.createImageBitmap){
     createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bm){
-      var r=Math.min(1000/bm.width, 1000/bm.height, 1);
-      var c=document.createElement("canvas");
-      c.width=Math.round(bm.width*r); c.height=Math.round(bm.height*r);
-      c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
-      storePhoto_(ci, c.toDataURL("image/jpeg",0.85));
+      storePhoto_(ci, shrinkPhoto_(bm, bm.width, bm.height));
     }).catch(function(){ legacy(); });
   } else { legacy(); }
 }
@@ -751,15 +755,24 @@ function resendPhotos_(){
   }catch(e){}
   return n;
 }
+function photoSaid_(ok, msg){
+  var b=document.getElementById('pbtn'), m=document.getElementById('psaid'); if(!b){ return; }
+  if(!m){ m=document.createElement('div'); m.id='psaid'; m.setAttribute('role','status'); m.style.cssText='margin:8px 0 0;font-size:14px;line-height:1.5;text-align:center;font-weight:700'; b.parentNode.insertBefore(m, b.nextSibling); }
+  m.style.color=ok?'#1F5A2B':'#B0412E';
+  if(ok){ m.textContent='사진을 담았어요'; return; }
+  m.innerHTML=''; m.appendChild(document.createTextNode((msg||'사진을 아직 담지 못했어요. 인터넷 연결을 확인해 주세요.')+' '));
+  var g=document.createElement('button'); g.type='button'; g.textContent='사진 다시 보내기'; g.style.cssText='display:block;margin:8px auto 0;min-height:44px;padding:0 18px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:inherit;font-weight:700;cursor:pointer';
+  g.onclick=function(){ m.style.color='#55606B'; m.textContent='보내고 있어요…'; resendPhotos_(); }; m.appendChild(g);
+}
 function sendPhoto_(idx, dataUrl, slot){
   var pp = (typeof passport_==="function") ? passport_() : "";
   if(!pp || !dataUrl) return;
   try{
-    fetch(MEMOIR_GAS, { method:"POST", mode:"no-cors",
+    fetch(MEMOIR_GAS, { method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({ action:'savePhoto', passport:pp, trip:TRIPNO, place:(PLACE_BASE+idx), slot:(['시작','관계','상징'][slot||0]), slotNo:(slot||0), photo:dataUrl,
       photoTitle:((pmeta[ci+'_'+(slot||0)]||{}).t||''), photoDesc:((pmeta[ci+'_'+(slot||0)]||{}).d||''),
-      photoOk:'1', photoOkAt:(photoOkAt_()||''), photoKind:((window.LFM && LFM.YOUTH)?'noPerson':'') }) });   /* ★[v48] 함께 나온 분 확인 — 서버 기록은 칸 14 */
+      photoOk:'1', photoOkAt:(photoOkAt_()||''), photoKind:((window.LFM && LFM.YOUTH)?'noPerson':'') }) }).then(function(r){ return r.json(); }).then(function(d){ photoSaid_(!!(d && d.status==='ok'), d && d.reason==='STOP' && d.msg); }, function(){ photoSaid_(false); });   /* ★v126 서버 답을 읽음(전에는 답을 못 읽는 보내기라 담기지 않아도 몰랐음) */   /* ★[v48] 함께 나온 분 확인 — 서버 기록은 칸 14 */
   }catch(e){}
 }
 function nextQ(skip){
@@ -840,6 +853,8 @@ function goBook(){ location.href = GLINK.book || "/memoir/book.html"; }
 function manualSave(){
   if(cur().type!=="pick"){ answers[ci+"_"+qi]=document.getElementById("ans").value; }
   save();
+  /* ★v126 「지금 저장」이 이 휴대폰에만 담고 서버에는 안 보내던 것 — 물음마다 저장하는 길(partial)로 함께 보냄 · 못 보내면 줄에 쌓았다가 다음에 다시 보냄 */
+  try{ if(passport_() && cur() && String(answers[ci+"_"+qi]||"").trim()){ var pz=(typeof pzOn_==="function" && pzOn_()), k=ci+"_"+cur().sec, keep=(typeof ASK_SCAN!=="undefined")?ASK_SCAN[k]:null; window.ASK_PACK_PARTIAL=true; var job=packSection_(pz?0:ci, pz?qi:cur().sec); window.ASK_PACK_PARTIAL=false; if(keep){ ASK_SCAN[k]=keep; delete job.entry; delete job.confirmedAt; } job.partial="1"; send_(job); } }catch(e){ window.ASK_PACK_PARTIAL=false; }
   var sb=document.getElementById("savebtn");
   sb.classList.add("done");
   sb.innerHTML='<span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>저장됐어요';
@@ -917,7 +932,7 @@ function gateCheck_(pp){
     try{ if(t.parentNode) t.parentNode.removeChild(t); }catch(e){}
     if(d && d.status==='locked'){
       lfw_('done');
-      var m=document.getElementById('mlock'); if(m) m.style.display='flex';   /* 자서전 상품(MEMOIR) 아님 → 잠금 안내 */
+      var m=document.getElementById('mlock'); if(m){ lockWhy_(d, m.querySelector('.rstitle'), m.querySelector('.rssub')); m.style.display='flex'; }   /* 자서전 상품(MEMOIR) 아님 → 잠금 안내 */
     } else {
       lfw_('step',1); tripThenBoot_(pp, d);                  /* ★[v48] 이야기 번호를 정한 뒤 진입 */
     }
@@ -1080,7 +1095,7 @@ function qThenBoot_(){
       return;
     }
     if(r && r.status==='locked' && r.reason==='NOT_OPEN'){ fail(T.notOpen); setTimeout(function(){ location.href='/memoir/ritual.html?id='+encodeURIComponent(pp); }, 2500); return; }
-    if(r && r.status==='locked'){ noLeft_(); return; }
+    if(r && r.status==='locked'){ noLeft_(r); return; }
     fail(T.loadFail);
   }
   var c=qCacheGet_(pp,TRIPNO); if(c){ take(c,false); return; }
@@ -1241,7 +1256,7 @@ function tripThenBoot_(pp, d){
     try{ if(t.parentNode) t.parentNode.removeChild(t); }catch(e){}
     if(r && r.status==='ok' && r.trip){ retrip_(r.trip); qThenBoot_(); return; }
     if(r && r.status==='ok' && r.legacy){ retrip_(legacyTrip_(d)); qThenBoot_(); return; }
-    if(r && r.status==='locked'){ noLeft_(); return; }
+    if(r && r.status==='locked'){ noLeft_(r); return; }
     qThenBoot_();                                   /* 그 밖의 대답 — 막지 않음 */
   };
   t.onerror=function(){ if(!done){ done=true; qThenBoot_(); } };
@@ -1250,12 +1265,16 @@ function tripThenBoot_(pp, d){
   document.head.appendChild(t);
   setTimeout(function(){ if(!done){ done=true; qThenBoot_(); } }, 8000);
 }
-function noLeft_(){
+/* ★v126 까닭대로 말함(다른 휴대폰에 등록 · 결제 취소 등) */
+function lockWhy_(d, tt, sb){ var t=''; try{ t=LFM.lock(d,''); }catch(e){} if(!t){ return; } if(tt){ tt.textContent=(d.reason==='DEVICE')?'이 휴대폰을 등록해 주세요':'지금은 열 수 없어요'; } if(sb){ sb.textContent=t; }
+  if(d.reason==='DEVICE'){ var bt=document.querySelector('#mlock .btn.next'), gd=document.querySelector('#mlock .rsguide'); if(bt){ bt.textContent='이 휴대폰 등록'; bt.onclick=function(){ location.href=LFM.lockUrl(passport_()); }; } if(gd){ gd.style.display='none'; } } }
+function noLeft_(d){
   lfw_('done');
   var m=document.getElementById('mlock'); if(!m){ return; }
   var tt=m.querySelector('.rstitle'), sb=m.querySelector('.rssub');
   if(tt){ tt.textContent='남은 이야기가 없어요'; }
   if(sb){ sb.innerHTML='이야기를 더 남기시려면 한 편을 더 구매해 주세요.'; }
+  lockWhy_(d, tt, sb);
   m.style.display='flex';
 }
 
@@ -2057,6 +2076,7 @@ function askAi_(){
 }
 </script>
 <style>/* ★[v82 · 칸 27-3] 선 아이콘 동그라미 · 한 줄 단추 · 도움 넷 2×2 */
+.tools,.aids{flex-wrap:wrap}.tool,.aid{min-width:0}   /* ★v126 큰 글씨에서 줄을 바꿈 */
 .tool,.aid{white-space:nowrap;gap:8px;font-weight:700}
 .tool{padding:11px 8px}
 .tool .ic,.aid .ic{display:inline-grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;font-size:0;line-height:0}
@@ -2756,7 +2776,7 @@ body.tk-on .lfx-tab,body.tk-on #lfxFab{display:none!important}body.tk-on #tkDone
 #a2qf{max-width:440px;margin:0 auto;padding:0 18px 6px}
 #a2qf .b{display:block;width:100%;border:0;border-radius:13px;padding:14px;font-size:16px;font-family:inherit;cursor:pointer;background:#1E4A76;color:#fff}
 #a2qf .b:disabled{background:#B7C3D0;cursor:default}
-#a2qf .ex{display:flex;justify-content:center;flex-wrap:nowrap;gap:2px;margin-top:14px;overflow-x:auto}
+#a2qf .ex{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin-top:14px}
 #a2qf .ex button{background:none;border:0;color:#5f6f82;font-size:13px;padding:6px 7px;cursor:pointer;font-family:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c7d0da}
 #a2pop{position:fixed;inset:0;background:rgba(30,40,55,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
 #a2pop.on{display:flex}

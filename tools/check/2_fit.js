@@ -1,0 +1,26 @@
+/* 휴대폰 크기 · 큰 글씨 재기 v1 · 2상품 · 2026-12-25 (시험표 기능-5 · 폭 360 · 375 · 390 · 412 · 430 × 글씨 100 · 130 · 200%)
+   쓰는 법: 2_card.js · 2_memoir.js · 2_poster.py 를 --fit 으로 돌리면 화면 사진을 찍는 자리마다 이 함수로 잼 · W0 = 휴대폰 폭(옆으로 넘치면 innerWidth 가 함께 늘어 놓치던 것 막음) (이 파일 혼자 돌리지 않음)
+   글씨 키우기는 흉내 — 재기 앞에 앞의 흉내를 모두 걷고 한 번만 키움(두 번 키워지지 않게 · 그때-1225-09 ① 의 흠을 피함) · 실제 휴대폰 「큰 글씨」와 같은지는 【확인 안 됨】 */
+(k, W0) => {
+  const A = [...document.querySelectorAll('[data-fs0]')]; A.forEach(e => { const v = e.getAttribute('data-fs0'); e.style.removeProperty('font-size'); if (v) { e.style.fontSize = v; } e.removeAttribute('data-fs0'); });
+  if (k === 0) { return null; }
+  const vis = e => { if (!e.getClientRects().length) { return false; } for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .05) { return false; } } const b = e.getBoundingClientRect(); return b.width > 4 && b.height > 4; };
+  if (k !== 1) { const L = []; document.querySelectorAll('body *').forEach(e => { if (/^(SCRIPT|STYLE|SVG|PATH|CANVAS|IMG)$/i.test(e.tagName) || e.closest('svg')) { return; } const t = /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()); if (t || getComputedStyle(e).fontSize) { L.push([e, parseFloat(getComputedStyle(e).fontSize)]); } }); L.forEach(([e, f]) => { e.setAttribute('data-fs0', e.style.fontSize || ''); e.style.setProperty('font-size', (f * k) + 'px', 'important'); }); }
+  const gone = b => b.right <= 1 || b.left >= (W0 || innerWidth) - 1;
+  const shut = e => { for (let p = e; p && p !== document.body; p = p.parentElement) { if (/fixed|absolute/.test(getComputedStyle(p).position) && gone(p.getBoundingClientRect())) { return true; } } return false; };   /* 닫힌 옆 메뉴 · 화면 밖에 접어 둔 칸 */
+  const cut = e => { const L = [e, ...e.querySelectorAll('*')]; return L.some(x => getComputedStyle(x).textOverflow === 'ellipsis' && x.scrollWidth > x.clientWidth); };   /* 일부러 … 로 줄인 글 */
+  const W = W0 || innerWidth, H = innerHeight, r = [], y0 = scrollY, nm = e => (e.innerText || e.value || e.getAttribute('aria-label') || e.id || e.className || '').toString().trim().replace(/\s+/g, ' ').slice(0, 18);
+  const ov = document.documentElement.scrollWidth - W; if (ov > 1) { let w = null; document.querySelectorAll('body *').forEach(e => { if (!vis(e)) { return; } const b = e.getBoundingClientRect(); if (b.right > W + 1 && getComputedStyle(e).position !== 'fixed' && (!w || b.right > w[1])) { let q = e.parentElement, c = false; while (q && q !== document.body) { if (/auto|scroll|hidden/.test(getComputedStyle(q).overflowX)) { c = true; break; } q = q.parentElement; } if (!c) { w = [nm(e) || e.tagName, b.right]; } } }); r.push('옆 넘침 ' + ov + (w ? '(' + w[0] + ')' : '')); }
+  const top = document.querySelector('[aria-modal=true],#lfScan,#rtGate,.oAsk,.upt-sh,#cenv,.sheet-bg.on,.ov.on'), root = top && vis(top) ? top : document;
+  root.querySelectorAll('button,a.btn,.btn,a.oP,[role=button],.lfpo a,.ways a,.acts a,input[type=button]').forEach(e => {
+    if (!vis(e) || shut(e) || e.closest('.lfx-tab,.lfx-top,.lf-nav')) { return; } const b = e.getBoundingClientRect(), t = nm(e), o = [];
+    let q = e.parentElement, row = false; while (q && q !== document.body) { const s = getComputedStyle(q); if (/auto|scroll/.test(s.overflowX) && q.scrollWidth > q.clientWidth + 2) { row = true; break; } q = q.parentElement; }   /* 옆으로 넘기는 줄(그림 고르기)은 뺌 */
+    if (!row) { if (b.left < -2) { o.push('왼쪽 잘림 ' + Math.round(-b.left)); } if (b.right > W + 2) { o.push('오른쪽 잘림 ' + Math.round(b.right - W)); } }
+    if (t && !row) { const g = document.createRange(); g.selectNodeContents(e); const R = [...g.getClientRects()].filter(x => x.width > 2 && x.height > 2); if (R.length) { const l = Math.min(...R.map(x => x.left)), rr = Math.max(...R.map(x => x.right)), tt = Math.min(...R.map(x => x.top)), bb = Math.max(...R.map(x => x.bottom)); const s = getComputedStyle(e), hid = /hidden|clip/.test(s.overflow + s.overflowX + s.overflowY); if (cut(e)) { } else if (rr > W + 2) { o.push('글자가 화면 밖 ' + Math.round(rr - W)); } else if (rr - b.right > 5 || b.left - l > 5) { o.push('글자가 단추 밖(옆) ' + Math.round(Math.max(rr - b.right, b.left - l)) + (hid ? ' 잘림' : '')); } if (bb - b.bottom > 6 || b.top - tt > 6) { o.push('글자가 단추 밖(위아래) ' + Math.round(Math.max(bb - b.bottom, b.top - tt)) + (hid ? ' 잘림' : '')); } } }
+    if (!e.disabled && !row) {   /* 가운데로 옮겨 놓고도 다른 것에 덮여 못 누르는지 */
+      let bad = ''; for (const bl of ['center', 'end', 'start', 'nearest']) { e.scrollIntoView({ block: bl, behavior: 'instant' }); const c = e.getBoundingClientRect(), x = Math.min(W - 2, Math.max(1, c.left + c.width / 2)), y = c.top + c.height / 2; if (y < 0 || y > H) { bad = bad || '내려도 안 닿음'; continue; } const z = document.elementFromPoint(x, y), lb = z && z.closest('label'); if (z && (z === e || e.contains(z) || z.contains(e) || (lb && lb.contains(e)))) { bad = ''; break; } bad = '덮임: ' + (z ? (z.id || z.className || z.tagName) : '').toString().slice(0, 20); } if (bad) { o.push(bad); }
+    }
+    if (o.length) { r.push('「' + t + '」 ' + o.join(' · ')); }
+  });
+  scrollTo({ top: y0, behavior: 'instant' }); return [...new Set(r)];
+}
