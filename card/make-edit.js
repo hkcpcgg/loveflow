@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.3 · 261214 · [총괄-1214-03 ① · 그때-1213-06 크로스 점검] ?edit=번호&pay=1(「확인하고 보내기」) = 6/6 만들기 화면이 아니라 카드 미리보기(봉투 열림) + 바로 아래 결제 상자로. 결제가 끝난 카드면 보내기 상자. [무손] 그 밖 v1.2 전부.
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.4 · 261225 · 상품 공사 · 「○○님께」의 존칭이 떨어지지 않음 · 「다음」만 눌러 넘겨도 인사말이 권하는 글로 바뀌지 않음 · 저장한 인사말 첫 줄을 바꾸지 않음(받는 분을 바꾸면 이름만 따라감). [무손] 그 밖 v1.3 전부.
+/* (이전) card/make-edit.js · v1.3 · 261214 · [총괄-1214-03 ① · 그때-1213-06 크로스 점검] ?edit=번호&pay=1(「확인하고 보내기」) = 6/6 만들기 화면이 아니라 카드 미리보기(봉투 열림) + 바로 아래 결제 상자로. 결제가 끝난 카드면 보내기 상자. [무손] 그 밖 v1.2 전부.
 /* (이전) ★ card/make-edit.js · v1.2 · 261205 · [대표 12/5 10:30] ?edit=번호&pay=1 = 결제만 남은 카드 → 마지막 화면으로 바로(처음부터 다시 넘기지 않음). [무손] 그 밖 v1.1 전부.
 /* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1.1 · 261204 · 단추가 있던 카드는 첫 화면 「사업장 홍보 · 네」 + 가게 정보로 채움 */
 /* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1 · 261203 · [대표 13시 58분 · 13시 59분 「고쳐 쓰기 · 이어 쓰기 · 공통 부품으로」] 이미 만든 카드 고쳐 쓰기.
@@ -19,8 +20,11 @@
   /* 인사말 칸에 들어갈 때 권하는 글로 덮지 않음 · 손님이 주제 · 권하는 글 · 짧게/길게를 직접 누르면 그때부터 원래대로 */
   var EDLOCK = true, _em = window.enterMsg;
   window.enterMsg = enterMsg = function () { var v = $('msg').value; _em(); if (EDLOCK && v) { $('msg').value = v; } };
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#moods,#gre,#seg,#more')) { EDLOCK = false; } }, true);
+  document.addEventListener('click', function (e) { if (e.isTrusted && e.target.closest && e.target.closest('#moods,#gre,#seg,#more')) { EDLOCK = false; try { ST.opKeep = ST.opPre = null; } catch (eO) { } } }, true);
   var _vid = window.vidUrl; window.vidUrl = vidUrl = function () { return _vid() || EDV; };
+
+  /* v1.4 「고객님께」를 수정하면 「고객께」로 존칭이 떨어지던 것 — 끝의 께 · 에게만 걷음(make-one 과 같게) */
+  window.gName = gName = function () { return $('allName').value.trim().replace(/\s*(께|에게)$/, ''); };
 
   function api(p) { return fetch(CARD_API + '?' + Object.keys(p).map(function (k) { return k + '=' + encodeURIComponent(p[k]); }).join('&')).then(function (r) { return r.json(); }); }
   function media(m) { return api({ a: 'media', cid: C, m: m, k: K }).then(function (r) { return (r && r.ok && r.data) || ''; }, function () { return ''; }); }
@@ -55,13 +59,15 @@
         st.shape = c.way || st.shape;
         var mi = moodIdx(c.mood); st.m = mi; st.mf = mi == null ? (c.mood || '') : '';
         if (st.m == null && !st.mf) { st.m = 0; }
-        st.greInit = 1; st.mode = 'own'; st.picks = {}; st.att = []; st.av = {}; st.gift = '';
+        st.greInit = 1; st.edKeep = 1; st.whoI = null; st.mode = 'own'; st.picks = {}; st.att = []; st.av = {}; st.gift = '';
         st.msgFor = 'group||' + st.m + '|' + st.mf + '|' + st.tone2 + '|' + st.tone3;   /* 인사말 칸에 들어가도 권하는 글로 덮지 않음(make.html enterMsg 와 같은 열쇠) */
+        var g0 = String(c.greeting || '').split('\n')[0]; st.opKeep = ''; st.opPre = null;   /* v1.4 첫 줄은 저장한 그대로 · 받는 분 이름을 바꾸면 이름만 따라감 */
+        if (to && g0.slice(-to.length) === to) { st.opKeep = g0; st.opPre = g0.slice(0, -to.length); }
         btnsBack(c.buttons, st);
         st.hw = { to: h.to || '', line: h.end || '', sig: h.me || '' };
         st.bizOn = st.att.length > 0; st.bizInfo = st.bizOn ? { name: String(c.from || '').replace(/\s*드림$/, ''), tel: st.av.tel || '', addr: st.av.place || '', book: st.av.book || '', card: st.av.url || '' } : null;   /* v1.1 첫 화면 가게 정보(lf/biz.js) */
         var o = { v: 1, at: Date.now(), w: 0, ST: st, LIST: [], MX: { photo: M[0], voice: M[1], face: M[2], cover: M[3] },
-          msg: c.greeting || '', from: String(c.from || '').replace(/\s*드림$/, ''), dt: c.date || '', all: to.replace(/\s*(님께|께|에게)$/, '') };
+          msg: c.greeting || '', from: String(c.from || '').replace(/\s*드림$/, ''), dt: c.date || '', all: to.replace(/\s*(께|에게)$/, '') };
         draftApply(o);
         try { paintV(); } catch (e) { }
         SENT = [{ nm: o.all, to: to, c: C, k: K, url: LF + '/card/?c=' + C }];

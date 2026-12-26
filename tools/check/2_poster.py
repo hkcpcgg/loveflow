@@ -119,12 +119,34 @@ class T:
         pg.on('response', lambda r: pg.B.append(f'{r.status} {r.url[-50:]}') if r.status >= 400 and urlparse(r.url).netloc == urlparse(s.base).netloc else None)
         pg.goto(s.base + path, wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(wait); return pg
     def shot(s, pg, name, full=False):
+        if '--fit' in sys.argv: s.fit(pg, name)
         if s.shots: s.n += 1; pg.screenshot(path=f'{s.shots}/{s.n:02d}_{name}.png', full_page=full)
+    FITS = []
+    def fit(s, pg, name):   # 휴대폰 크기 · 큰 글씨(2_fit.js) — 폭 다섯 × 글씨 셋
+        J = re.sub(r'^/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '2_fit.js'), encoding='utf-8').read(), count=1, flags=re.S).strip(); v = pg.viewport_size
+        for w in (360, 375, 390, 412, 430):
+            pg.set_viewport_size({'width': w, 'height': v['height']}); pg.wait_for_timeout(250)
+            for k in (1, 1.3, 2):
+                try: r = pg.evaluate(f'({J})({k},{w})')
+                except Exception as e: r = ['재지 못함 ' + str(e)[:60]]
+                T.FITS.append((name, w, int(k * 100), r))
+                if s.shots and w == 360 and k > 1: pg.wait_for_timeout(150); pg.screenshot(path=f'{s.shots}/글씨{int(k * 100)}_{name}.png')
+            pg.evaluate(f'({J})(0)')
+        pg.set_viewport_size(v); pg.wait_for_timeout(300)
+    @staticmethod
+    def fit_say():
+        for k in (100, 130, 200):
+            M = {}
+            for n, w, kk, r in T.FITS:
+                if kk == k:
+                    for t in r or []: M.setdefault(n + ' › ' + re.sub(r' \d+', '', t), []).append(w)
+            print(f'== 글씨 {k}% · 화면 {len(set(x[0] for x in T.FITS))} × 폭 5 · 걸린 것 {len(M)}')
+            for q, L in M.items(): print('  ✗', q, '[모든 폭]' if len(set(L)) == 5 else sorted(set(L)))
     def common(s, pg, tag, foot=True):
         t = pg.evaluate('document.body.innerText'); r = []
         r += [f'금지 말 「{w}」' for w in BAN if w in t]
         if foot and '©' not in t: r.append('© 줄 없음')
-        ov = pg.evaluate('document.documentElement.scrollWidth-innerWidth')
+        ov = pg.evaluate('document.documentElement.scrollWidth') - pg.viewport_size['width']
         if ov > 1: r.append(f'옆 넘침 {ov}px')
         if pg.E: r.append(f'화면 오류 {pg.E[0]}')
         if pg.B: r.append(f'빠진 파일 {pg.B[0]}')
@@ -349,4 +371,5 @@ if __name__ == '__main__':
     for x in r['fail']: print('✗', x)
     for x in r['ok']: print('○', x)
     for x in r['see']: print('·', x)
+    if '--fit' in sys.argv: T.fit_say()
     if arg('json'): json.dump(r, open(arg('json'), 'w'), ensure_ascii=False, indent=1)

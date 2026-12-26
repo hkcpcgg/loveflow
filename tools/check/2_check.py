@@ -1,4 +1,5 @@
 # 마음 카드(2027 새해) 점검 21가지 v1 · 2상품 · 2026-12-24 (총괄-1224-02 · 틀은 3_check.py)
+#   v2 · 2026-12-25 · 무료 기준을 대표 12/25 17:57 「어느 경로로 들어오든 지금은 무료」(총괄-1225-21 · 22)로 — 1/15 밤 12시까지 모든 문 · 모든 그림 무료(12 · 15 · 17번)
 # 쓰는 법: python3 tools/check/2_check.py [--base=https://www.loveflow.ai.kr] [--json=out.json] [--arts=pn01,pn40,pn77]
 #   빨간 불 증명: --prove  (저장소 사본에 흠을 넣어 로컬로 띄우고 같은 점검을 돌림 → 흠마다 실패가 떠야 함)
 # 받는 화면(13~15)과 7번 상자(12)는 서버 저장을 흉내 냄(진짜 카드를 만들지 않음) — 카톡 안 열림 · 실제 결제창은 【대표 화면에서만】
@@ -12,6 +13,8 @@ XMAS = ['산타', '성탄', '크리스마스', '🎄']
 NYSTAMP = {'nysheep', 'nysun', 'nyyeon', 'nyjeongmi'}
 NYX = {'gift', 'holly', 'check'}
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+FREE_END = 1800025200000   # 2027-01-16 0시(한국) · 대표가 끝날을 바꾸면 여기도 — 화면 값이 아니라 이 날로 견줌(화면이 잘못 닫히면 실패가 떠야 함)
+NY_FROM = 1798210800000   # 2026-12-26 0시(한국)
 CLK = "Date.now=(()=>{const o=Date.now,d=%s-o();return()=>o()+d})();"
 
 
@@ -54,7 +57,7 @@ def page_common(pg, res, tag, cok, errs, bad):
     for w in BAN:
         if w in txt: res['fail'].append(f'18 금지 말 「{w}」({tag})')
     if '©' not in txt and 'LFRI' not in txt: res['fail'].append(f'20 © 줄 없음({tag})')
-    ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
+    ov = pg.evaluate("document.documentElement.scrollWidth") - pg.viewport_size["width"]
     if ov > 1: res['fail'].append(f'21 가로 넘침 {ov}px({tag})')
     if cok is not None:
         cs = pg.evaluate("""()=>{const o=new Set();document.querySelectorAll('button,a,.btn,[role=button]').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return;const s=getComputedStyle(e);[s.backgroundColor,s.color].forEach(c=>{const m=c.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?/);if(m&&!(m[4]!==undefined&&+m[4]===0))o.add('#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''))})});return [...o]}""")
@@ -114,8 +117,10 @@ def make_flow(b, base, art, res, cok):
     except Exception:
         ev = '?'
     (r['ok'] if ev == '3.19' else r['fail']).append(f'8 봉투 부품 원본 v{ev}({art})')
-    ok12 = '29,900원' in box['t'] and box['go'] and '\n' not in box['go'] and 50 <= box['h'] <= 58 and any('카드' in x for x in box['pw']) and any('계좌' in x for x in box['pw'])
-    (r['ok'] if ok12 else r['fail']).append(f'12 7번 상자 「{box["go"]}」 높이 {box["h"]} · {"/".join(box["pw"])}({art} · 저장 흉내)')
+    free = pg.evaluate("Date.now()") < FREE_END; won7 = re.search(r'[0-9,]{3,}\s*원', box['t'])
+    if free: ok12 = '선물권 사용하기' in box['go'] and not won7 and '\n' not in box['go'] and 50 <= box['h'] <= 58 and not box['pw']
+    else: ok12 = '29,900원' in box['t'] and box['go'] and '\n' not in box['go'] and 50 <= box['h'] <= 58 and any('카드' in x for x in box['pw']) and any('계좌' in x for x in box['pw'])
+    (r['ok'] if ok12 else r['fail']).append(f'12 7번 상자 {"무료" if free else "결제"} 「{box["go"]}」 높이 {box["h"]} · 값 말 {won7.group(0) if won7 else "0"}({art} · 저장 흉내)')
     try:
         mtxt = http(mo)[1]; (r['ok'] if "'/c/n/?'" in mtxt else r['fail']).append('11 새해 카드 여러 명 보내기 주소 = /c/n/ 짧은 주소 하나(코드)')
     except Exception:
@@ -143,32 +148,30 @@ def receive(b, base, res, cok):
     txt = pg.evaluate("document.body.innerText")
     mk = re.findall(r'[^\n]{0,8}카드 만들기[^\n]{0,4}', txt)
     (res['fail'] if ('나도' in txt or not mk) else res['ok']).append(f'14 끝 단추 {"「나도」 있음" if "나도" in txt else ("「카드 만들기」" if mk else "「카드 만들기」 못 찾음")}')
-    want = pg.evaluate("((window.LFRoute&&(LFRoute.any?LFRoute.any('card'):LFRoute.ev('card')))||{}).only==='ny'")   # 새해 행사가 열려 있으면 새해 카드에 선물권 띠가 있어야 함
-    band = '선물권이 왔어요' in txt; xp = pg.evaluate("!!document.querySelector('.xpop,#xmasPop,[id*=xmas]')") or ('크리스마스' in pg.evaluate("(document.getElementById('giftBox')||{}).innerText||''"))
-    ok15 = (band == want) and not xp
-    (res['ok'] if ok15 else res['fail']).append(f'15 선물권 띠 {"있음" if band else "없음"}(새해 행사 {"열림" if want else "닫힘"}) · 크리스마스 말 · 팝업 {"있음" if xp else "0"}')
+    now = pg.evaluate("Date.now()"); want = now < FREE_END   # 무료 기간이면 받은 카드에 선물권 띠
+    band = '선물권이 왔어요' in txt; xp = now >= NY_FROM and (pg.evaluate("!!document.querySelector('.xpop,#xmasPop,[id*=xmas]')") or ('크리스마스' in pg.evaluate("(document.getElementById('giftBox')||{}).innerText||''")))
+    (res['ok'] if (band == want) and not xp else res['fail']).append(f'15 받은 카드 선물권 띠 {"있음" if band else "없음"}(무료 기간 {"안" if want else "뒤"}) · 새해 기간 크리스마스 말 {"있음" if xp else "0"}')
     page_common(pg, res, '받는 화면', cok, errs, [])
     if errs: res['fail'].append(f'21 JS 오류(받는 화면: {errs[0]})')
     ctx.close()
 
 
 def switch1226(b, base, res):
-    for when, gift in (('Date.UTC(2026,11,26,1)', False), ('Date.UTC(2026,11,26,1)', True), ('Date.UTC(2026,11,24,5)', True)):
+    for when, q, tag in (('Date.UTC(2026,11,26,1)', '', '12/26 그냥 온 분'), ('Date.UTC(2026,11,26,1)', '&ev=gift26', '12/26 선물권'), ('Date.UTC(2026,11,26,1)', '&sale=shop', '12/26 판매 주소'), ('Date.UTC(2026,11,24,5)', '', '12/24 그냥 온 분'), ('Date.UTC(2027,0,15,16)', '', '1/16 그냥 온 분')):
         ctx = b.new_context(viewport={'width': 360, 'height': 740}, is_mobile=True, user_agent=UA, ignore_https_errors=True)
         ctx.add_init_script(CLK % when); pg = ctx.new_page()
-        pg.goto(f'{base}/card/make.html?one=1' + ('&ev=gift26' if gift else ''), wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
-        if not gift:
+        pg.goto(f'{base}/card/make.html?one=1{q}', wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
+        if tag == '12/26 그냥 온 분':
             sel = pg.evaluate("[...document.querySelectorAll('#oR [data-s=art] button.sel')].map(b=>b.innerText.trim()).join()")
             cov = pg.evaluate("(window.ART&&window.ST&&ART[ST.cover]||{}).k||''")
             okk = '새해' in sel and (cov.startswith('pn') or cov in ('sunrise', 'bok'))
             (res['ok'] if okk else res['fail']).append(f'16 12/26 첫 갈래 「{sel}」 · 첫 그림 {cov}')
-        elif '26' in when:
-            pg.wait_for_timeout(2500); t = pg.evaluate("(document.getElementById('oR')||document.body).innerText")
-            (res['fail'] if '선물권' in t else res['ok']).append(f'17 12/26 선물권 칸 {"남아 있음" if "선물권" in t else "내려감"}(?ev=gift26)')
-        else:
-            pg.click('#oR [data-s=art] button:has-text("새해")'); pg.wait_for_timeout(700)
-            ln = pg.evaluate("(document.querySelector('.oNy')&&!document.querySelector('.oNy').hidden)?document.querySelector('.oNy').innerText:''")
-            (res['ok'] if ln == '선물권은 크리스마스 그림만 돼요' else res['fail']).append(f'17 12/24 선물권 손님 새해 갈래 한 줄 「{ln}」')
+        want = '1/16' not in tag; got = []
+        for g in ('새해', '크리스마스'):
+            pg.click(f'#oR [data-s=art] button:has-text("{g}")'); pg.wait_for_timeout(400); pg.locator('#oA button').nth(1).click(); pg.wait_for_timeout(500)
+            line = pg.evaluate("(document.getElementById('oG')&&!document.getElementById('oG').hidden)?document.getElementById('oG').innerText:''"); no = pg.evaluate("(document.querySelector('.oNy')&&!document.querySelector('.oNy').hidden)?document.querySelector('.oNy').innerText:''")
+            if ('무료' in line) != want or (want and no): got.append(f'{g} 「{line}」 {no}')
+        (res['fail'] if got else res['ok']).append(f'17 {tag} › 새해 · 크리스마스 그림 {"무료 줄 있음" if want else "무료 줄 내려감"}' + (' 틀림 ' + ' / '.join(got) if got else ''))
         ctx.close()
 
 
@@ -214,18 +217,19 @@ def run(base=BASE, arts=ARTS):
 
 
 def prove():
-    # 저장소 사본에 흠 여덟을 넣고 로컬 8803 으로 띄워 같은 점검을 돌림 — 흠마다 실패가 떠야 함
+    # 저장소 사본에 흠 아홉을 넣고 로컬 8803 으로 띄워 같은 점검을 돌림 — 흠마다 실패가 떠야 함
     import shutil, subprocess
     src = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); dst = '/tmp/prove2'
     shutil.rmtree(dst, ignore_errors=True); shutil.copytree(src, dst, ignore=shutil.ignore_patterns('.git', 'node_modules'))
     def sub(f, a, b):
         t = open(os.path.join(dst, f), encoding='utf-8').read(); assert a in t, (f, a[:30]); open(os.path.join(dst, f), 'w', encoding='utf-8').write(t.replace(a, b, 1))
-    sub('card/make-one.js', "function tell() { var g = $('oG'); if (nyArt()) { g.hidden = true; g.textContent = '';", "function tell() { var g = $('oG'); if (nyArt()) { g.hidden = false; g.textContent = '새해 카드 · 29,900원';")   # 흠 1
+    sub('card/make-one.js', "if (nyArt() && !free7()) { g.hidden = true; g.textContent = '';", "if (nyArt() && !free7()) { g.hidden = false; g.textContent = '새해 카드 · 29,900원';")   # 흠 1(흠 12 와 함께 — 결제로 닫힌 때 값 띠)
     sub('card/make.html', "c:['새해 복 많이 받으세요','새해 복 많이 받으세요']", "c:['새해 복 많이 받으세요','새해 복 많이 받아']")   # 흠 3
     sub('card/make.html', 'var NYD=null;function nyPack(){', 'var NYD=null;function nyPack(){return;')   # 흠 7
     os.remove(os.path.join(dst, 'card/open/og-ny.jpg'))   # 흠 10
     os.remove(os.path.join(dst, 'card/img/ny/ny_50.jpg'))   # 흠 9
-    sub('card/index.html', "else if (!((artOf()||{}).ny) && window.LFGift", "else if (window.LFGift")   # 흠 15
+    sub('card/index.html', "&& window.LFGift && LFGift.box('giftBox','recv')", "&& false")   # 흠 15
+    sub('lf/route.js', "end: '2027-01-16T00:00:00+09:00', sale: 'free'", "end: '2026-12-20T00:00:00+09:00', sale: 'free'")   # 흠 12 · 17 행사가 일찍 닫힘
     sub('card/make-one.js', "var NYF = window.LF_NYON && Date.now()", "var NYF = false && Date.now()")   # 흠 16
     sub('card/make.html', '</body>', '<p style="display:none">x</p><div>전단지</div></body>')   # 흠 18
     srv = subprocess.Popen(['python3', '-m', 'http.server', '8803'], cwd=dst, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -234,7 +238,7 @@ def prove():
         r = run('http://localhost:8803', ['pn17'])
     finally:
         srv.terminate()
-    want = {'1': '흠1 값 띠', '3': '흠3 받아', '7': '흠7 봉투', '9': '흠9 그림 빠짐', '10': '흠10 og-ny 빠짐', '15': '흠15 선물권 띠', '16': '흠16 12/26 전환', '18': '흠18 금지 말'}
+    want = {'1': '흠1 값 띠', '3': '흠3 받아', '7': '흠7 봉투', '9': '흠9 그림 빠짐', '10': '흠10 og-ny 빠짐', '12': '흠12 무료가 일찍 닫힘', '17': '흠17 무료 줄', '15': '흠15 선물권 띠', '16': '흠16 12/26 전환', '18': '흠18 금지 말'}
     got = {x.split(' ')[0] for x in r['fail']}
     print('빨간 불 증명:', ' · '.join(f'{v} {"잡힘" if k in got else "놓침"}' for k, v in want.items()))
     return r

@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v56.4 · 261219 · 총괄-1219-43 · 무료 카드 기간(12/25까지) 카드 만들기 · 카드 홈 · 내 카드 · 짧은 주소는 카톡 안에서 그대로(바깥으로 안 튕김 · 판매용 ?sale= 만 넘김) · [무손] 그 밖 v56.3 전부
+   현재 버전 ▶ lf/frame.js · v56.5 · 261225 · 총괄 · [우리-1225-11 ③] 휴대폰 글씨를 크게 한 분(200%)의 좁은 화면에서 위 띠 「로그인」이 오른쪽으로 잘리던 것 → 자리에 맞게 두 단추를 함께 줄임(안 넘치면 그대로) · [무손] 그 밖 v56.4 전부
+   (이전) lf/frame.js · v56.4 · 261219 · 총괄-1219-43 · 무료 카드 기간(12/25까지) 카드 만들기 · 카드 홈 · 내 카드 · 짧은 주소는 카톡 안에서 그대로(바깥으로 안 튕김 · 판매용 ?sale= 만 넘김) · [무손] 그 밖 v56.3 전부
    (이전) lf/frame.js · v56.3 · 261218 13:10 · 총괄 · 손님 결과물 두 줄 밑에 「사랑흐름 서비스 ▾」(공통 부품 lf/svc-more.js · 우리-1218-06 · 07). [무손] 그 밖 전부.
    (이전) lf/frame.js · v55.8 · 261215 11:40 · 총괄 · 크로스 점검 6-4(대표 10:58 OK) 본부(/hq/) 위 띠에서 손님 단추(전체 서비스 · 로그인) 뺌 · [무손] v55.7 전부.
    (이전) lf/frame.js · v55.7 · 261214 11:20 · 견본 창 이름 .lfpk(peek.js v0.2)도 알아봄 · 소개 판(.lfi.lfp)은 견본 창으로 안 봄. [무손] v55.6 전부.
@@ -550,6 +551,20 @@ window.LFKakaoOut = function (u, auto) {
     }
     top.querySelector('.lfx-logo').onclick = function () { if (window.LF_LEAVE) { return; } window.LF_LEAVE = 1; this.style.opacity = '.5'; try { document.body.classList.add('lfgo'); } catch (e) {} location.href = LFO + '/'; };   /* ★v10 누르는 즉시 표시 · 두 번 눌림 막음 · 늦게 온 대답이 이동을 가로채지 않게 */
     if (top.querySelector('.lfx-burger')) { top.querySelector('.lfx-burger').onclick = openMenu; }
+    /* ★v56.5 위 띠 단추가 화면 밖으로 넘치면 맞을 때까지만 함께 줄임 */
+    var pas = top.querySelectorAll('.lfx-pa');
+    if (pas.length) {
+      var fitTop = function () {
+        var z = 1, i, last = pas[pas.length - 1];
+        for (i = 0; i < pas.length; i++) { pas[i].style.zoom = ''; }
+        while (z > 0.5 && last.getBoundingClientRect().right > top.getBoundingClientRect().right - 8) {
+          z -= 0.05; for (i = 0; i < pas.length; i++) { pas[i].style.zoom = z.toFixed(2); }
+        }
+      };
+      fitTop(); window.addEventListener('resize', fitTop);
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitTop); }
+      if (window.ResizeObserver) { var fo = new ResizeObserver(fitTop); for (var fi = 0; fi < pas.length; fi++) { fo.observe(pas[fi]); } }
+    }
     /* ★v12 본부에서 같은 창으로 연 화면 — 로고 자리에 「⌂ 본부로」 */
     try { if (sessionStorage.getItem('lf_from_hq') === '1' && !/[?&](hq|door)=1/.test(location.search)) { var lg = top.querySelector('.lfx-logo'), hp = document.createElement('a'); hp.id = 'lfHqPill'; hp.className = 'lfx-hq'; hp.href = '/hq/?hq=1'; hp.textContent = '⌂ 본부로'; lg.parentNode.replaceChild(hp, lg); } } catch (e) {}
     /* ★v4 위 띠 오른쪽 자리 — <button data-lfx-top> 를 ☰ 왼쪽으로 옮김 */
