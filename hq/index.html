@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261219 · [총괄 · 대표 09:13 · 10:31 · D-08 · D-10] ③ 판매 · 발급 칩 「🎁 일곱 상품 발급」(시험판 give.html) → 「📋 발급 원장」(hq/issue.html · 서버 본부 v46 issue*) · [무손] 그 밖 전부 -->
+<!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261226 · [총괄 · 대표 21:38 「본부 화면에서 확인할 수 있게」] ① 오늘 맨 위에 「✅ 검수 · 승인 · 게시 현황판」 링크 하나(대표에게만) · REC_VER 182 · [무손] 그 밖 전부 -->
+<!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261219 · [총괄 · 대표 09:13 · 10:31 · D-08 · D-10] ③ 판매 · 발급 칩 「🎁 일곱 상품 발급」(시험판 give.html) → 「📋 발급 원장」(hq/issue.html · 서버 본부 v46 issue*) · [무손] 그 밖 전부 -->
 <!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261214 · [총괄 · 운영-1213-07 크로스 점검 ①] 본부 주소로 그냥 들어오면 늘 ?hq=1 본부 입구로(손님 모드 · 다복 이야기방이 뜨던 것 막음) · [무손] 그 밖 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261206 · [총괄 · 대표 12월 6일 15시 49분 「무슨 말인지 모르겠어」] ④ 서비스 › 화면 목록 말 고침: 「게시물에 아직 안 넣은 화면」 › 「아직 묶음을 안 정한 새 화면」 · 「화면을 올리면 저절로 바뀝니다」 › 「누가 화면을 새로 올리면 이 목록이 저절로 다시 만들어져요」 · REC_VER 181 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261205 · [총괄 · 대표 12월 5일 「공통 마케팅 틀 · 계획대로」] ③ 판매 · 발급 칩 줄에 「📣 홍보 꾸러미」(/hq/promo.html 을 본부 틀 안에서 엶 · 양식 lf/promo.js) · REC_VER 179 › 180. [무손] 그 밖 전부. -->
@@ -6249,7 +6250,7 @@ window.addEventListener('appinstalled',function(){ PWA_EV=null; var b=$('pwaGo')
 try{ if('serviceWorker' in navigator){ /* ★S6 본부 사본 — 서비스워커 등록 뺌 */
   /* ★v62 375 새 화면 파일을 받아 오면 한 번 바꿔 엶 — 첫 화면 · 광장에서만(쓰는 중에는 기다렸다가 첫 화면으로 돌아올 때) */
   navigator.serviceWorker.addEventListener('message',function(ev){ if(!ev.data||ev.data.t!=='lf-new'){ return; } NEWV=1; newGo(); }); } }catch(e){}
-var NEWV=0, REC_VER=181;   /* ★v83 이 화면 버전 — 남겨 둔 화면이 이보다 새로우면 바꿔 엶 */
+var NEWV=0, REC_VER=182;   /* ★v83 이 화면 버전 — 남겨 둔 화면이 이보다 새로우면 바꿔 엶 */
 function newChk(){ try{ if(!window.caches){ return; } caches.open('lf-rec-shell-v2').then(function(c){ return c.match('/rec/'); }).then(function(r){ return r?r.text():''; }).then(function(t){ var m=/rec\/index\.html · v(\d+)/.exec(String(t).slice(0,600)); if(m&&parseInt(m[1],10)>REC_VER){ NEWV=1; newGo(); } })['catch'](function(){}); }catch(e){} }   /* ★v62 375 알림을 놓쳐도 남겨 둔 파일 버전을 직접 봄 */
 setTimeout(newChk,5000); setTimeout(newChk,15000);
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ setTimeout(newChk,1500); } });
@@ -6626,6 +6627,7 @@ function dkToday(){
     var h=dkHead('오늘',tot?'처리할 일 <b>'+tot+'</b>건 — 숫자를 누르면 바로 그 일로 갑니다':'오늘 처리할 일이 없습니다 ✓','<span class="dk-me">'+dkMeTx(d.me)+'</span>');
     h+='<form class="dk-find" id="dkTF"><input id="dkTQ" type="search" placeholder="방 이름 · 번호 · 관리자 이름으로 찾기" autocomplete="off"><button type="submit">찾기</button></form>';
     h+='<div class="dk-cards">'+CN.map(function(c){ return '<button type="button" class="dk-n'+(c[1]?' hot':' zero')+'" data-tn="'+c[0]+'"><b>'+c[1]+'</b><span>'+esc(c[2])+'</span></button>'; }).join('')+'</div>';   /* ★v85 446 「입금 확인」 카드는 바로 가기 「주문 · 발급」과 겹쳐 뺌 */
+    if(d.me&&d.me.boss){ h+='<div class="dk-go"><a class="sbtn" id="dkGuard" href="https://claude.ai/artifact/2FDyyLg7eQ5NLrypMapuWC" target="_blank" rel="noopener" style="text-decoration:none">✅ 검수 · 승인 · 게시 현황판 ↗</a></div>'; }   /* ★261226 총괄 · 대표 21:38 — GPT 이사 판을 잇기만 함 · 대표에게만 · 내용은 여기 싣지 않음 */
     h+='<div class="dk-go"><button type="button" class="sbtn pc" data-tp="pay">입금 · 발급</button><button type="button" class="sbtn pc" id="dkTsc">화면 목록</button><button type="button" class="sbtn" data-tg="rooms">방 찾기</button><button type="button" class="sbtn pc" data-tg="sales">판매 · 발급</button><button type="button" class="sbtn pc" data-tg="svc">서비스</button><button type="button" class="sbtn pc" data-tg="ppl">사람 · 권한</button><button type="button" class="sbtn pc" data-tg="ops">운영 · 설정</button></div>';
     h+='<p class="note dk-pcnote">판매 · 발급 · 사람 · 권한 · 운영 · 설정은 컴퓨터에서 엽니다.</p>';
     G.forEach(function(g){ var a=d[g[0]]||[]; if(!a.length){ return; }
