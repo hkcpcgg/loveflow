@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ memoir/book.html · v73 · 261225 · 상품 공사 · [대표 12/25 19:47 OK 휴대폰 크기 점검] 손님 책이 휴대폰에서 왼쪽이 잘리던 것 → 종이째 화면에 맞춤(인쇄는 그대로) · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 v72 전부 -->
+<!-- ★ 현재 버전 ▶ memoir/book.html · v74 · 261227 · 2번 상품창 · [자서전 사진 크게 담기] 책을 먼저 보여 드리고 큰 사진(서버 v56 getPhoto)이 오면 그 자리 사진을 바꿈 · 못 받으면 작은 사진 그대로 · 가운데 사진을 빼면 사진 이름이 한 칸씩 밀리던 것 · [무손] 그 밖 v73 -->
+<!-- (이전) memoir/book.html · v73 · 261225 · 상품 공사 · [대표 12/25 19:47 OK 휴대폰 크기 점검] 손님 책이 휴대폰에서 왼쪽이 잘리던 것 → 종이째 화면에 맞춤(인쇄는 그대로) · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 v72 전부 -->
 <!-- (이전) memoir/book.html · v72 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. 「아직 담긴 이야기가 없어요」 비교 줄도 같이 맞춤. kit.js 꼬리표 ?v=20. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/book.html · v71 · 261124 · [통합 표준 v0.2 4장 4 · 대표 OK 21:37] 320 · 360 너비에서 맨 아래 띠가 화면 밖으로 넘치던 것(가운데 모음 배치라 저작권 한 줄 길이만큼 넓어짐) — 아래 띠만 화면 폭에 맞춤. 인쇄 · 본문 그대로.
    (이전) memoir/book.html · v70 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
@@ -478,6 +479,18 @@ function bkFoot(pageNo){
     + '<div class="pg">&middot; ' + pageNo + ' &middot;</div>'
     + '</div></div>';
 }
+/* ★v74 큰 사진 — 책이 뜬 뒤 한 장씩 받아 바꿈. 못 받으면 작은 사진 그대로 */
+function bkBig_(pp){
+  var L = [].slice.call(document.querySelectorAll('#bookWrap img[data-big]'));
+  (function next(){
+    var im = L.shift(); if(!im){ return; }
+    var at = im.getAttribute('data-big').split('_');
+    fetch(BK_GAS, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'getPhoto', passport:pp, trip:at[0], slotNo:at[1] }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(d && d.status === 'ok' && /^data:image\/(jpeg|png);base64,/.test(d.photo||'')){ im.src = d.photo; im.removeAttribute('data-big'); } })
+      ['catch'](function(){}).then(next);
+  })();
+}
 /* ★[v32] 화면 폭에 종이를 맞춥니다. 인쇄에는 아무 영향이 없습니다.
    먼저 배율을 1 로 되돌려 종이의 참 폭을 재고, 그다음 들어갈 만큼만 줄입니다.
    1 보다 크게는 절대 키우지 않습니다 — 큰 화면에서는 지금 그대로입니다. */
@@ -676,10 +689,10 @@ function bkRender(d){
     var a2 = [], at = -1;
     for(var x=0;x<groups.length;x++){ if(groups[x].st && groups[x].st.place === '새 이야기'){ if(at<0){ at=x; } a2.push(groups[x]); } }
     if(a2.length < 2){ return; }
-    var order = [], byT = {}, names = [], ph = [], pt = [], pd = [], voice = '';
+    var order = [], byT = {}, names = [], ph = [], pt = [], pd = [], pb = [], voice = '';
     a2.forEach(function(g){
       if(g.name && names.indexOf(g.name) < 0){ names.push(g.name); }
-      var sx = g.st || {}; (sx.photos||[]).forEach(function(u, i){ if(u){ ph.push(u); pt.push((sx.photoTitles||[])[i]||''); pd.push((sx.photoDescs||[])[i]||''); } });
+      var sx = g.st || {}; (sx.photos||[]).forEach(function(u, i){ if(u){ ph.push(u); pt.push((sx.photoTitles||[])[i]||''); pd.push((sx.photoDescs||[])[i]||''); pb.push((sx.photoBig||[])[i] ? sx.trip + '_' + i : ''); } });
       if(!voice && sx.voice){ voice = sx.voice; }
       g.live.forEach(function(c){
         if(!byT[c.title]){ byT[c.title] = { title:c.title, paras:[] }; order.push(c.title); }
@@ -690,7 +703,7 @@ function bkRender(d){
     var N = (a2[0].st && a2[0].st.secTitles) || [];
     order.sort(function(p, q){ var i1 = N.indexOf(p), i2 = N.indexOf(q); return (i1<0?99:i1) - (i2<0?99:i2); });
     var live = order.map(function(t){ return byT[t]; });
-    var m = { name: names.join(' · '), live: live, st: { place:'새 이야기', photos:ph, photoTitles:pt, photoDescs:pd, voice:voice } };
+    var m = { name: names.join(' · '), live: live, st: { place:'새 이야기', photos:ph, photoTitles:pt, photoDescs:pd, bigAt:pb, voice:voice } };
     var keep = [];
     for(var y=0;y<groups.length;y++){ if(y === at){ keep.push(m); } else if(!(groups[y].st && groups[y].st.place === '새 이야기')){ keep.push(groups[y]); } }
     groups = keep;
@@ -722,7 +735,8 @@ function bkRender(d){
   var pageNo = pgAt + 1; chapNo = 0;
   for(var g2=0; g2<groups.length; g2++){
     var live2 = groups[g2].live, st2 = groups[g2].st;
-    var photos = (st2.photos || []).filter(function(x){ return x; });
+    var photos = [], phT = [], phD = [], phB = [];   /* ★v74 빈 자리를 뺄 때 이름 · 설명도 함께 */
+    (st2.photos || []).forEach(function(x, i){ if(!x){ return; } photos.push(x); phT.push((st2.photoTitles||[])[i]||''); phD.push((st2.photoDescs||[])[i]||''); phB.push(st2.bigAt ? (st2.bigAt[i]||'') : ((st2.photoBig||[])[i] ? st2.trip + '_' + i : '')); });
     var pAt = [0, Math.floor(live2.length/2), live2.length-1];
     var used = 0;
     for(var k=0;k<live2.length;k++){
@@ -751,8 +765,8 @@ function bkRender(d){
 
       if(photos[used] && pAt.indexOf(k) >= 0){
         /* ★[v23] 사진 아래에 제목과 설명. 안 적으셨으면 꼭지 이름이 들어가고, 설명은 아예 안 나옵니다. */
-        var pt = (st2.photoTitles && st2.photoTitles[used]) ? String(st2.photoTitles[used]).replace(/^\s+|\s+$/g,'') : '';
-        var pd = (st2.photoDescs  && st2.photoDescs[used])  ? String(st2.photoDescs[used]).replace(/^\s+|\s+$/g,'')  : '';
+        var pt = phT[used] ? String(phT[used]).replace(/^\s+|\s+$/g,'') : '';
+        var pd = phD[used] ? String(phD[used]).replace(/^\s+|\s+$/g,'')  : '';
         if(!pt){ pt = live2[k].title; }
         var pdHtml = '';
         if(pd){
@@ -765,7 +779,7 @@ function bkRender(d){
         }
         H.push('<div class="sheet">'
           + '<div class="z ch-body photo-page">'
-          +   '<div class="photoimg"><img src="' + photos[used] + '" alt="올리신 사진"></div>'
+          +   '<div class="photoimg"><img src="' + photos[used] + '"' + (phB[used] ? ' data-big="' + bkEsc(phB[used]) + '"' : '') + ' alt="올리신 사진"></div>'
           +   '<div class="ph-ttl">' + bkEsc(pt) + '</div>'
           +   '<div class="ph-rule"></div>'
           +   pdHtml
@@ -906,6 +920,7 @@ function bkLoad(pp){
     try{ LFM.wait.done(); }catch(e){}   /* ★v40 */
     try{ bkEditState_(d); }catch(e){}   /* ★v42 서명한 편 — 서명 풀고 고치기(남은 번) */
     bkRender(d);
+    try{ bkBig_(pp); }catch(e){}   /* ★v74 */
   };
   var s = document.createElement('script');
   s.src = BK_GAS + '?action=getBook&passport=' + encodeURIComponent(pp)
