@@ -1,5 +1,6 @@
 # 마음 카드(2027 새해) 점검 21가지 v1 · 2상품 · 2026-12-24 (총괄-1224-02 · 틀은 3_check.py)
 #   v2 · 2026-12-25 · 무료 기준을 대표 12/25 17:57 「어느 경로로 들어오든 지금은 무료」(총괄-1225-21 · 22)로 — 1/15 밤 12시까지 모든 문 · 모든 그림 무료(12 · 15 · 17번)
+#   v3 · 2026-12-26 · 새 무료 기준(대표 12/25 22:41 · 총괄-1225-29) — 선물 주소(?ev=gift26)만 무료 · 그냥 온 분 · 판매 주소는 결제(10 · 12 · 17번)
 # 쓰는 법: python3 tools/check/2_check.py [--base=https://www.loveflow.ai.kr] [--json=out.json] [--arts=pn01,pn40,pn77]
 #   빨간 불 증명: --prove  (저장소 사본에 흠을 넣어 로컬로 띄우고 같은 점검을 돌림 → 흠마다 실패가 떠야 함)
 # 받는 화면(13~15)과 7번 상자(12)는 서버 저장을 흉내 냄(진짜 카드를 만들지 않음) — 카톡 안 열림 · 실제 결제창은 【대표 화면에서만】
@@ -67,11 +68,11 @@ def page_common(pg, res, tag, cok, errs, bad):
 
 def make_flow(b, base, art, res, cok):
     ctx = b.new_context(viewport={'width': 360, 'height': 740}, is_mobile=True, user_agent=UA, ignore_https_errors=True)
-    ctx.add_init_script(CLK % 'Date.UTC(2026,11,24,5)'); ctx.route('**/script.google.com/**', fake_save)
+    ctx.add_init_script(CLK % 'Date.UTC(2026,11,26,1)'); ctx.route('**/script.google.com/**', fake_save)
     pg = ctx.new_page(); errs = []; bad = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:80]))
     pg.on('response', lambda r: bad.append(r.url) if r.status >= 400 and 'loveflow' in r.url else None)
-    pg.goto(f'{base}/card/make.html?one=1&art={art}', wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
+    pg.goto(f'{base}/card/make.html?one=1&ev=gift26&art={art}', wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
     def H(k): pg.click(f'#oR [data-s="{k}"] .oH'); pg.wait_for_timeout(900)
     won = []; xm = []; lines = []; inf = 0
     def look(step):
@@ -157,7 +158,7 @@ def receive(b, base, res, cok):
 
 
 def switch1226(b, base, res):
-    for when, q, tag in (('Date.UTC(2026,11,26,1)', '', '12/26 그냥 온 분'), ('Date.UTC(2026,11,26,1)', '&ev=gift26', '12/26 선물권'), ('Date.UTC(2026,11,26,1)', '&sale=shop', '12/26 판매 주소'), ('Date.UTC(2026,11,24,5)', '', '12/24 그냥 온 분'), ('Date.UTC(2027,0,15,16)', '', '1/16 그냥 온 분')):
+    for when, q, tag in (('Date.UTC(2026,11,26,1)', '', '12/26 그냥 온 분'), ('Date.UTC(2026,11,26,1)', '&ev=gift26', '12/26 선물권'), ('Date.UTC(2026,11,26,1)', '&sale=shop', '12/26 판매 주소'), ('Date.UTC(2026,11,24,5)', '', '12/24 그냥 온 분'), ('Date.UTC(2027,0,15,16)', '', '1/16 그냥 온 분'), ('Date.UTC(2027,0,15,16)', '&ev=gift26', '1/16 선물권')):
         ctx = b.new_context(viewport={'width': 360, 'height': 740}, is_mobile=True, user_agent=UA, ignore_https_errors=True)
         ctx.add_init_script(CLK % when); pg = ctx.new_page()
         pg.goto(f'{base}/card/make.html?one=1{q}', wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
@@ -166,12 +167,12 @@ def switch1226(b, base, res):
             cov = pg.evaluate("(window.ART&&window.ST&&ART[ST.cover]||{}).k||''")
             okk = '새해' in sel and (cov.startswith('pn') or cov in ('sunrise', 'bok'))
             (res['ok'] if okk else res['fail']).append(f'16 12/26 첫 갈래 「{sel}」 · 첫 그림 {cov}')
-        want = '1/16' not in tag; got = []
+        want = tag in ('12/26 선물권', '12/24 그냥 온 분'); got = []
         for g in ('새해', '크리스마스'):
             pg.click(f'#oR [data-s=art] button:has-text("{g}")'); pg.wait_for_timeout(400); pg.locator('#oA button').nth(1).click(); pg.wait_for_timeout(500)
             line = pg.evaluate("(document.getElementById('oG')&&!document.getElementById('oG').hidden)?document.getElementById('oG').innerText:''"); no = pg.evaluate("(document.querySelector('.oNy')&&!document.querySelector('.oNy').hidden)?document.querySelector('.oNy').innerText:''")
             if ('무료' in line) != want or (want and no): got.append(f'{g} 「{line}」 {no}')
-        (res['fail'] if got else res['ok']).append(f'17 {tag} › 새해 · 크리스마스 그림 {"무료 줄 있음" if want else "무료 줄 내려감"}' + (' 틀림 ' + ' / '.join(got) if got else ''))
+        (res['fail'] if got else res['ok']).append(f'17 {tag} › 새해 · 크리스마스 그림 {"무료 줄 있음" if want else "무료 줄 없음"}' + (' 틀림 ' + ' / '.join(got) if got else ''))
         ctx.close()
 
 
@@ -196,7 +197,7 @@ def static(base, res):
         h = http(base + '/c/n/?c=chk')[1]
         img = re.search(r'og:image" content="([^"]+)', h); d = re.search(r'og:description" content="([^"]+)', h)
         st = http(img.group(1).replace('https://www.loveflow.ai.kr', base), True)[0] if img else 0
-        hv = re.sub(r'<!--.*?-->', '', h, flags=re.S); badw = [w for w in ('무료', '12월 25일', '크리스마스') if w in hv]
+        hv = re.sub(r'<!--.*?-->', '', h, flags=re.S); badw = [w for w in ('12월 25일', '크리스마스') if w in hv]
         (res['ok'] if img and 'og-ny' in img.group(1) and st == 200 and not badw else res['fail']).append(f'10 /c/n/ 미리보기 {img.group(1)[-24:] if img else "없음"} {st} · 「{d.group(1) if d else ""}」{" · 말 " + ",".join(badw) if badw else ""}')
     except Exception as e:
         res['fail'].append(f'10 /c/n/ 못 읽음 {e}')
@@ -229,7 +230,7 @@ def prove():
     os.remove(os.path.join(dst, 'card/open/og-ny.jpg'))   # 흠 10
     os.remove(os.path.join(dst, 'card/img/ny/ny_50.jpg'))   # 흠 9
     sub('card/index.html', "&& window.LFGift && LFGift.box('giftBox','recv')", "&& false")   # 흠 15
-    sub('lf/route.js', "end: '2027-01-16T00:00:00+09:00', sale: 'free'", "end: '2026-12-20T00:00:00+09:00', sale: 'free'")   # 흠 12 · 17 행사가 일찍 닫힘
+    sub('lf/route.js', "end: '2027-01-16T00:00:00+09:00', doors: 'ev'", "end: '2026-12-26T00:00:01+09:00', doors: 'ev'")   # 흠 12 · 17 행사가 일찍 닫힘
     sub('card/make-one.js', "var NYF = window.LF_NYON && Date.now()", "var NYF = false && Date.now()")   # 흠 16
     sub('card/make.html', '</body>', '<p style="display:none">x</p><div>전단지</div></body>')   # 흠 18
     srv = subprocess.Popen(['python3', '-m', 'http.server', '8803'], cwd=dst, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
