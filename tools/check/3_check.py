@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = 'https://www.loveflow.ai.kr'
 PLAY = ['plane','skip','jachi','top','biseok','disc','ttang','jjim','tower','kite',
-        'board','ski','pipe','tramp','neol','swing','vault','sled','rope','bob']
+        'board','ski','pipe','tramp','neol','swing','vault','sled','rope','bob','srace','slalom']
 ADDRS = ['/nori/', '/nori/?c=101', '/nori/about/', '/nori/all/', '/nori/sample/', '/nori/guide/', '/nori/buy/'] + [f'/nori/play/{k}/' for k in PLAY]
 # 금지 말: card_check.py 와 같은 묶음(사전 1-4 · 실수 목록) — 「다복 사장님」은 견본 인물이라 뺌(총괄-1215-07 ⑤)
 BAN = ['고치기','한 판','나도 만들기','무료로 먼저','전단지','성함','최고급','다운로드','주소 복사','사탕 하나','음료 한 잔']
