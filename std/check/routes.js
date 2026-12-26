@@ -1,26 +1,27 @@
+/* v2 · 261225 총괄 · 시계를 12/26 1시로 고정 · 선물 주소 · 받은 카드만 무료(대표 22:41) */
 const { chromium } = require('playwright'); const path=require('path');
 const UA='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 KAKAOTALK 10.9.0';
 const L='https://www.loveflow.ai.kr';
 // [이름, 시작 주소, 누를 것(선택), 기대]
 const T=[
- ['메인 팝업 › 만들기', '/card/make.html?from=pop', null, '무료'],
- ['카드 홈(직접) › 만들기', '/card/home.html', 'x', '무료'],
- ['견본 그림 › 만들기', '/card/make.html?art=pb05', null, '무료'],
- ['그냥 공유된 주소 · 블로그 일반 글', '/card/make.html?from=blog', null, '무료'],
+ ['메인 팝업 › 만들기', '/card/make.html?from=pop', null, '유료'],
+ ['카드 홈(직접) › 만들기', '/card/home.html', 'x', '유료'],
+ ['견본 그림 › 만들기', '/card/make.html?art=pb05', null, '유료'],
+ ['그냥 공유된 주소 · 블로그 일반 글', '/card/make.html?from=blog', null, '유료'],
  ['선물권 화면 › 만들기', '/card/make.html?ev=gift26&one=1&way=one', null, '무료'],
  ['받은 카드 › 아래 만들기', '/card/make.html?from=card', null, '무료'],
  ['받은 카드 › 나도 보내 보기 › 카드 홈 › 만들기', '/card/home.html?from=recv', 'x', '무료'],
- ['판매용 쇼핑몰 › 만들기 바로', '/card/make.html?sale=shop', null, '무료'],
- ['판매용 밴드 › 카드 홈 › 만들기', '/card/home.html?sale=band', 'x', '무료'],
- ['판매용 블로그 › 카드 홈 › 만들기', '/card/home.html?sale=blog', 'x', '무료'],
- ['새해 그림 고름(어느 문이든)', '/card/make.html?from=pop&art=pn12', null, '무료*'],
+ ['판매용 쇼핑몰 › 만들기 바로', '/card/make.html?sale=shop', null, '유료'],
+ ['판매용 밴드 › 카드 홈 › 만들기', '/card/home.html?sale=band', 'x', '유료'],
+ ['판매용 블로그 › 카드 홈 › 만들기', '/card/home.html?sale=blog', 'x', '유료'],
+ ['새해 그림 고름(메인 문)', '/card/make.html?from=pop&art=pn12', null, '유료'],
 ];
 (async()=>{const b=await chromium.launch(); let bad=0;
 for(const [nm,u,click,want,ref] of T){
- const ctx=await b.newContext({userAgent:UA,viewport:{width:412,height:900},serviceWorkers:'block'}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); 
+ const ctx=await b.newContext({userAgent:UA,viewport:{width:412,height:900},serviceWorkers:'block'}); await ctx.addInitScript(()=>{const D=Date,d=D.parse('2026-12-26T01:00:00+09:00')-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); 
  await p.route('**/*',r=>{const x0=r.request().url(); if(/^https?:\/\/www\.loveflow\.ai\.kr\//.test(x0)){let x=new URL(x0).pathname; if(x.endsWith('/'))x+='index.html'; return r.fulfill({path:path.join('/home/claude/loveflow',decodeURIComponent(x))}).catch(()=>r.abort());} if(/script\.google|googleusercontent/.test(x0)) return r.continue(); return r.abort();});
  await p.goto(L+u,{referer:ref,waitUntil:'domcontentloaded'}); await p.waitForTimeout(3500);
- if(click){ await Promise.all([p.waitForNavigation({timeout:8000}).catch(()=>{}), p.evaluate(()=>{var a=[...document.querySelectorAll('a[href*="/card/make.html"]')].filter(x=>/크리스마스 카드 만들기/.test(x.textContent)).pop(); a.click();})]); }
+ if(click){ await Promise.all([p.waitForNavigation({timeout:8000}).catch(()=>{}), p.evaluate(()=>{var a=[...document.querySelectorAll('a[href*="/card/make.html"]')].filter(x=>/(크리스마스|새해) 카드 만들기/.test(x.textContent)).pop(); a.click();})]); }
  await p.waitForTimeout(7000);
  const r=await p.evaluate(()=>({flow:document.body.classList.contains('one')?'새 7단계':'옛 6단계', ev:!!document.querySelector('.lfev-top'), one:window.LF_ONE, src947:([...document.scripts].find(x=>/LF_ONE/.test(x.textContent))||{textContent:'없음'}).textContent.slice(330,420), ss:sessionStorage.getItem('lfOne'), scr:[...document.scripts].map(x=>x.src).filter(x=>/make-(one|wiz)/.test(x)).join(), url:location.pathname+location.search}));
  let got=r.ev?'무료':'유료'; if(want==='무료*'){ const c=await p.evaluate(()=>{try{return (window.nyArt&&nyArt())?'ny':'xmas'}catch(e){return '?'}}); got = c==='ny'?'무료*':'?'+c; console.log('   새해 그림 → 행사 갈래(only=xmas)와 다름 → 7번 결제 상자'); } const ok=got===want&&r.flow==='새 7단계'&&!errs.length; if(!ok)bad++;
@@ -28,9 +29,9 @@ for(const [nm,u,click,want,ref] of T){
  await ctx.close();}
 
 // ── 공통 부품 판정(일곱 상품) — 아무 화면에서 LFRoute.decide ──
-const P=[['card','xmas','무료'],['card','ny','무료'],['namecard','','유료'],['home','','유료'],['poster','','유료'],['room','','유료'],['nori','','유료'],['work','','유료']];
+const P=[['card','xmas','유료'],['card','ny','유료'],['namecard','','유료'],['home','','유료'],['poster','','유료'],['room','','유료'],['nori','','유료'],['work','','유료']];
 for (const sale of ['', 'shop']) {
- const ctx=await b.newContext({userAgent:UA,serviceWorkers:'block'}); const p=await ctx.newPage();
+ const ctx=await b.newContext({userAgent:UA,serviceWorkers:'block'}); await ctx.addInitScript(()=>{const D=Date,d=D.parse('2026-12-26T01:00:00+09:00')-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}}); const p=await ctx.newPage();
  await p.route('**/*',r=>{const x0=r.request().url(); if(/^https?:\/\/www\.loveflow\.ai\.kr\//.test(x0)){let x=new URL(x0).pathname; if(x.endsWith('/'))x+='index.html'; return r.fulfill({path:path.join('/home/claude/loveflow',decodeURIComponent(x))}).catch(()=>r.abort());} return r.abort();});
  await p.goto(L+'/poster/home.html'+(sale?'?sale='+sale:''),{waitUntil:'domcontentloaded'}); await p.waitForFunction(()=>window.LFRoute,null,{timeout:15000}).catch(()=>{});
  for (const [k,c,w0] of P) { const w = w0; const r=await p.evaluate(([k,c])=>window.LFRoute?LFRoute.decide(k,c):null,[k,c]); const got=r?(r.free?'무료':'유료'):'부품 없음'; const ok=got===w; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 부품 · '+(sale?'판매용 주소 sale='+sale:'일반 주소')+' · '+k+(c?'('+c+')':'')+' | 기대 '+w+' · 나옴 '+got+(r?' · '+r.why:'')); }

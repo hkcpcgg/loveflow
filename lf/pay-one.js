@@ -29,7 +29,7 @@
    [원칙] 백틱 금지 · 문자열 연결(+)만
    ═══════════════════════════════════════════════════════════════ */
 (function(){
-  if (!window.LFRoute) { try { document.write('<script src="/lf/route.js?v=3"><\/script>'); } catch (eR) { } }   /* v6.5 공통 길 부품 */
+  if (!window.LFRoute) { try { document.write('<script src="/lf/route.js?v=4"><\/script>'); } catch (eR) { } }   /* v6.5 공통 길 부품 */
 })();
 (function(){
   var PAY = 'https://script.google.com/macros/s/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip_UurBfQ-53bxgq2T63dSre6YO9j4hxBZM1A/exec';

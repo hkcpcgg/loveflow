@@ -249,7 +249,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 <script src="pack.js?v=8"></script>
 <script src="icons.js?v=2"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="/lf/route.js?v=3"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=29"></script><script src="/lf/done.js?v=7"></script>
+<script src="/lf/route.js?v=4"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=29"></script><script src="/lf/done.js?v=7"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -305,7 +305,7 @@ function showState(code){
 /* 보내는 분 기기에 남은 고침열쇠 (만들기 화면이 저장할 때 lfCardKeys 에 넣음) */
 function myKey(c){ try{ var o=JSON.parse(localStorage.getItem('lfCardKeys')||'{}'); return o[c]||''; }catch(e){ return ''; } }
 
-var Q = new URLSearchParams(location.search), CID = (Q.get('c')||'').trim(), PV = Q.get('pv')==='1', OPEN1 = Q.get('open')==='1';   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
+var Q = new URLSearchParams(location.search), CID = (Q.get('c')||'').trim(), PV = Q.get('pv')==='1', OPEN1 = Q.get('open')==='1', SMP = CID==='ynjsn2cmdc';   /* v3.31 우리가 메인에 걸어 둔 견본 카드 — 선물이 아니므로 선물권 띠 · 무료 문을 달지 않음(총괄 261225 · 대표 22:41) */   /* 여러 명에게 보낸 주소 = 봉투 없이 바로 */
 
 function api(params){
   var u = CARD_API + '?' + Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&');
@@ -365,7 +365,8 @@ function fillCard(d, again){
   /* v3.19 만드신 분 기기 · 결제 끝난 카드면 「카드가 완성됐어요 · 보내기」 상자(공통 부품 lf/done.js) · 받는 분에게는 안 보임 */
   try { var dn=$('lfDone'); if (d.mine && !d.unpaid && window.LFDone && dn) { var u0=location.origin+'/card/?c='+encodeURIComponent(CID); dn.style.display='block';
     LFDone.mount('lfDone',{what:'카드',url:u0,msg:(c.to?c.to+', ':'')+'마음 카드가 도착했어요.',kakao:cardKakao,move:'/card/move.html',mine:'/card/mine.html',noView:true,color:'#C8202F'}); var wy=dn.querySelector('.ways'); if (wy && window.LFSend) { ['.ways','.how','.u'].forEach(function(q){ var x=dn.querySelector(q); if(x){ x.style.display='none'; } }); var tb=document.createElement('div'); wy.parentNode.insertBefore(tb, wy); LFSend.two(tb, {many:manyGo, one:function(){ cardKakao(); }}); } } else if (dn) { dn.style.display='none'; } } catch (eD) { }
-  try { if (d.mine) { $('mineB').style.display='none'; } else if ((function (c) { var e = window.LFRoute && (LFRoute.any ? LFRoute.any('card') : LFRoute.ev('card')); return c === (e ? (e.only || c) : 'xmas'); })((artOf()||{}).ny ? 'ny' : 'xmas') && window.LFGift && LFGift.box('giftBox','recv')) { $('mineB').style.display='none'; } } catch (eG) { }   /* v3.28 · 261224 2상품 점검 15: 카드 그림 갈래가 지금 열린 행사 갈래(lf/route.js only)와 같을 때만 선물권 띠 — 12/26 새해 행사면 새해 카드에 띠 */
+  if (SMP) { $('mineB').href='/card/home.html'; }
+  try { if (d.mine) { $('mineB').style.display='none'; } else if ((function (c) { var e = window.LFRoute && (LFRoute.any ? LFRoute.any('card') : LFRoute.ev('card')); return c === (e ? (e.only || c) : 'xmas'); })((artOf()||{}).ny ? 'ny' : 'xmas') && !SMP && window.LFGift && LFGift.box('giftBox','recv')) { $('mineB').style.display='none'; } } catch (eG) { }   /* v3.28 · 261224 2상품 점검 15: 카드 그림 갈래가 지금 열린 행사 갈래(lf/route.js only)와 같을 때만 선물권 띠 — 12/26 새해 행사면 새해 카드에 띠 */
   if (d.mine) { mb.style.display='block'; mb.textContent = t('mineT')+' · '+(d.unpaid ? t('unpaidMine') : (d.opened ? t('opened')(d.opened) : t('notYet')))+(d.locked ? ' '+t('lockT') : ''); } else { mb.style.display='none'; }
 }
 
@@ -505,7 +506,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
 })();
 </script>
 <script src="/lf/fx.js?v=5" defer></script>
-<script>window.LF_WAY={home:function(){location.href='/card/make.html?from=card';return true}};   /* 261219 총괄-1219-34 받은 카드 › 만들기 = 무료 문 */</script>
+<script>window.LF_WAY={home:function(){location.href='/card/make.html'+(/[?&]c=ynjsn2cmdc\b/.test(location.search)?'':'?from=card');return true}};   /* 261219 총괄-1219-34 받은 카드 › 만들기 = 무료 문 */</script>
 <script src="/lf/frame.js?v=55"></script>
 </body>
 </html>
