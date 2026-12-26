@@ -38,7 +38,13 @@ class Look(HTMLParser):   # 화면이 「하는 일」만 모음: 스크립트 �
     def handle_data(self, x):
         if self.js is not None: self.js.append(x)
     def handle_endtag(self, tag):
-        if tag == 'script' and self.js is not None: self.add('글', ''.join(self.js)); self.js = None
+        if tag == 'script' and self.js is not None:
+            t = ''.join(self.js); self.js = None
+            m = re.fullmatch(r'\s*window\.(CARD_SEED|CARD_DATA|HOME_NO)\s*=\s*(.*?);?\s*', t, re.S)   # 손님 자료만 담은 줄 — 자료(JSON) 하나일 때만 이름으로 봄 · 뒤에 명령이 붙으면 안 됨
+            if m:
+                try: json.loads(m[2]); t = '자료:' + m[1]
+                except ValueError: pass
+            self.add('글', t)
 def scripts(t):
     k = Look(); k.feed(t); k.close()
     if k.js is not None: k.s.add('닫히지 않은 스크립트')
