@@ -1,4 +1,4 @@
-/* 마음 카드(card) 끝까지 점검 v1 · 2상품 · 2026-12-25 (대표 12/25 19:47 「ok」 1번)
+/* 마음 카드(card) 끝까지 점검 v1.1 · 2상품 · 2026-12-26 새 무료 기준(대표 12/25 22:41 · gift-door-1226) · v1 2026-12-25 (대표 12/25 19:47 「ok」 1번)
    쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_card.js --code=<마음카드 Code.gs 23판> [--base=https://www.loveflow.ai.kr] [--server=/home/claude/loveflow-server] [--shots=폴더] [--json=out.json] [--at=2026-12-26T01:00:00+09:00] [--fit]
    · 화면 = 실서버(또는 --base) · 카드 서버 = 진짜 Code.gs 를 견본 시트 위에서 돌림(tools/gas.js) → 손님 자료 · 실서버 시트 · 선물권 수는 안 건드림
    · ★ 저장소 loveflow-server/card/Code.gs 는 10판이라 쓰지 않음 · 드라이브 「서버원본_①마음카드_v23_…」 을 받아 --code 로 줌
@@ -37,7 +37,7 @@ async function phone(o) {
     HIT.push([a, String(out).slice(0, 90)]); return rt.fulfill({ contentType: /^\s*\{/.test(out) ? 'application/json' : 'application/javascript', headers: H, body: out });
   }); return c;
 }
-async function open(c, u, w) { const p = await c.newPage(); p.E = []; p.B = []; p.on('pageerror', e => p.E.push(e.message.slice(0, 120))); p.on('dialog', d => { p.D = d.message(); d.accept(); }); p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) { p.B.push(r.status() + ' ' + r.url().slice(-60)); } }); await p.goto(BASE + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(w || 3000); return p; }
+async function open(c, u, w) { if (/^\/card\/make\.html/.test(u) && !/[?&](edit|cpay|ev|sale|plain)=/.test(u)) { u += (u.includes('?') ? '&' : '?') + 'ev=gift26'; }   /* v1.1 새 기준(대표 12/25 22:41): 무료 점검은 선물 주소로 들어감 · ?plain=1 = 그냥 온 분 */ const p = await c.newPage(); p.E = []; p.B = []; p.on('pageerror', e => p.E.push(e.message.slice(0, 120))); p.on('dialog', d => { p.D = d.message(); d.accept(); }); p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) { p.B.push(r.status() + ' ' + r.url().slice(-60)); } }); await p.goto(BASE + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(w || 3000); return p; }
 const FIT = process.argv.includes('--fit') ? fs.readFileSync(path.join(__dirname, '2_fit.js'), 'utf8').replace(/^\/\*[\s\S]*?\*\//, '').trim() : '', FITS = [];
 async function fit(p, n) { if (!FIT) { return; } const v0 = p.viewportSize(); for (const w of [360, 375, 390, 412, 430]) { await p.setViewportSize({ width: w, height: v0.height }); await p.waitForTimeout(250); for (const k of [1, 1.3, 2]) { const r = await p.evaluate('(' + FIT + ')(' + k + ',' + w + ')').catch(e => ['재지 못함 ' + e.message.slice(0, 60)]); FITS.push([n, w, k * 100 | 0, r]); if (SHOTS && w === 360 && k > 1) { await p.waitForTimeout(150); await p.screenshot({ path: SHOTS + '/글씨' + (k * 100 | 0) + '_' + n + '.png' }); } } await p.evaluate('(' + FIT + ')(0)').catch(() => { }); } await p.setViewportSize(v0); await p.waitForTimeout(300); }
 function fitSay() { if (!FIT) { return; } for (const k of [100, 130, 200]) { const M = {}; FITS.filter(x => x[2] === k).forEach(x => (x[3] || []).forEach(t => { const q = x[0] + ' › ' + t.replace(/ \d+/g, ''); (M[q] = M[q] || []).push(x[1]); })); const L = Object.keys(M); console.log('== 글씨 ' + k + '% · 화면 ' + new Set(FITS.map(x => x[0])).size + ' × 폭 5 · 걸린 것 ' + L.length); L.forEach(q => console.log('  ✗ ' + q + ' [' + (M[q].length === 5 ? '모든 폭' : M[q].join()) + ']')); } }
@@ -141,7 +141,7 @@ async function buttons() {   /* 만들기 화면의 나머지 단추 */
   const bk = p.locator('#att .attc:has-text("예약")'); if (await bk.count()) { await bk.locator('.h').click(); await p.waitForTimeout(400); await p.click('#oR [data-s=env] .oH'); await p.waitForTimeout(900); await p.click('#oR [data-s=send] .oH'); await p.waitForTimeout(900); chk(/칸을 채워 주세요/.test(await V(() => (document.querySelector('.toast') || {}).innerText || '')), '98 고른 칸을 비우면 말없이 빠지지 않고 알려 줌'); await p.waitForTimeout(400); const iv = bk.locator('input:visible').first(); if (await iv.count()) { await iv.fill('naver.me/abcd'); await p.waitForTimeout(400); } }
   await p.click('#oR [data-s=env] .oH'); await p.waitForTimeout(900); const e0 = await V(() => JSON.stringify(ST.pack)); await p.click('#oE .oAn.r'); await p.waitForTimeout(500); const e1 = await V(() => JSON.stringify(ST.pack)); await p.click('#oE .oAn.l'); await p.waitForTimeout(500); chk(e0 !== e1 && (await V(() => JSON.stringify(ST.pack))) === e0, '99 봉투 바꾸기 › 다음 · 앞으로 되돌아옴');
   await p.goBack(); await p.waitForTimeout(900); chk(/make/.test(p.url()) && await V(() => document.querySelector('.oS.on').dataset.s) === 'biz', '100 휴대폰 뒤로 가기 = 앞 칸', p.url());
-  await p.reload(); await p.waitForTimeout(5000); chk(/만들던 카드를 이어서/.test(await p.innerText('#oOld')) && await V(() => $('allName').value) !== '', '101 나갔다 다시 들어오면 이어 만들기'); await shot(p, '이어만들기'); await H(p, 'env'); await H(p, 'send'); await p.waitForSelector('#lfevGo', { timeout: 15000 }).catch(() => { }); const id = Object.keys(await keys(p))[0], r = row(id) || {}; chk(/^사랑하는 우리 고객님께/.test(r['인사말'] || '') && /naver\.me/.test(r['단추'] || ''), '102 이어 만든 카드 저장 — 첫 줄 · 예약 단추 그대로', JSON.stringify([r['인사말'], r['단추']]));
+  await p.reload(); await p.waitForTimeout(5000); const ak = await p.locator('.oAsk .y').count(); if (ak) { await p.click('.oAsk .y'); await p.waitForTimeout(700); } chk((ak || /만들던 카드를 이어서/.test(await p.innerText('#oOld'))) && await V(() => $('allName').value) !== '', '101 나갔다 다시 들어오면 이어 만들기' + (ak ? '(선물 주소 › 「내가 만든 카드로 보내기」)' : '')); await shot(p, '이어만들기'); await H(p, 'env'); await H(p, 'send'); await p.waitForSelector('#lfevGo', { timeout: 15000 }).catch(() => { }); const id = Object.keys(await keys(p))[0], r = row(id) || {}; chk(/^사랑하는 우리 고객님께/.test(r['인사말'] || '') && /naver\.me/.test(r['단추'] || ''), '102 이어 만든 카드 저장 — 첫 줄 · 예약 단추 그대로', JSON.stringify([r['인사말'], r['단추']]));
   await p.click('#lfevGo'); await p.waitForTimeout(3000); const e = await open(c, '/card/make.html?edit=' + id, 6500); chk(/^사랑하는 우리 고객님께/.test(await e.evaluate(() => msgFor(recipients()[0]))), '103 직접 적은 첫 줄 — 수정으로 열어도 그대로', await e.evaluate(() => msgFor(recipients()[0]))); const b2 = await e.evaluate(() => { $('allName').value = '단골 손님'; return msgFor(recipients()[0]); }); SEE.push('수정에서 받는 분을 바꾸면 첫 줄: ' + b2.split('\n')[0]); await c.close();
 }
 async function payfail() {   /* 결제는 됐는데 카드가 안 붙을 때(돈 · 결제 창은 안 씀 · 흉내) */
@@ -152,12 +152,19 @@ async function payfail() {   /* 결제는 됐는데 카드가 안 붙을 때(돈
 }
 async function full() {
   g.run('PropertiesService.getScriptProperties().setProperty("LF_EV_gift26_MAX","' + g.run('evCount_(evTab_(),"gift26")') + '")'); const c = await phone(), p = await open(c, '/card/make.html', 4500); await make(p, { to: '고객님께', from: '시험' }); await H(p, 'send'); await p.waitForTimeout(6000); await shot(p, '선물권다참'); const t = await p.innerText('#oR [data-s=send]');
-  chk(!/29,900|카드 결제/.test(t), '80 선물권 수가 다 찼을 때 결제로 떨어지지 않음', '「모두 무료」 기간인데 결제 상자가 나옴: ' + t.replace(/\s+/g, ' ').slice(0, 160)); g.run('PropertiesService.getScriptProperties().deleteProperty("LF_EV_gift26_MAX")'); await c.close();
+  chk(!/29,900|카드 결제/.test(t), '80 선물권 수가 다 찼을 때 결제로 떨어지지 않음', '선물권으로 온 분인데 결제 상자가 나옴: ' + t.replace(/\s+/g, ' ').slice(0, 160)); g.run('PropertiesService.getScriptProperties().deleteProperty("LF_EV_gift26_MAX")'); await c.close();
+}
+async function paid() {   /* v1.1 그냥 온 분 · 판매 주소 = 결제 상자(누르지 않음) */
+  for (const [n, q] of [['그냥 온 분', '?plain=1'], ['판매 주소', '?sale=shop']]) {
+    const c = await phone(), p = await open(c, '/card/make.html' + q, 4500), t0 = await body(p); chk(!/선물권으로 만들어요/.test(t0), '110 ' + n + ' › 첫 화면에 「선물권으로 만들어요 · 무료」 없음');
+    await make(p, { to: '고객님께', from: '시험' }); await H(p, 'send'); await p.waitForTimeout(6000); await shot(p, '결제상자_' + n); const t = await p.innerText('#oR [data-s=send]');
+    chk(/29,900원/.test(t) && !/선물권 사용하기/.test(t), '111 ' + n + ' › 7번 상자 = 29,900원 결제', t.replace(/\s+/g, ' ').slice(0, 160)); await c.close();
+  }
 }
 (async () => {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined, args: ['--autoplay-policy=no-user-gesture-required'] });
   const c = await part('만들기', making); if (C1) { await part('받기', recv); if (c) { await part('다시 열기', () => again(c)); } await part('남', others); }
-  await part('새해', newyear); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('결제 안 붙음', payfail); await part('다 참', full);
+  await part('새해', newyear); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
   await br.close(); console.log('== ' + BASE + (AT ? ' · 시계 ' + AT : '') + ' · 서버 ' + g.run('CARD_VER') + '판 견본'); BAD.forEach(x => console.log('✗ ' + x)); OK.forEach(x => console.log('○ ' + x)); SEE.forEach(x => console.log('· ' + x)); if (BLOCK.size) { console.log('· 막은 다른 서버 부름: ' + [...BLOCK].join(' , ')); }
   fitSay(); console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); if (arg('json', '')) { fs.writeFileSync(arg('json'), JSON.stringify({ base: BASE, ok: OK, bad: BAD, see: SEE, hit: HIT }, null, 1)); } process.exit(BAD.length ? 1 : 0);
 })();
