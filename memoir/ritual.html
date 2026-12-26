@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ memoir/ritual.html · v62 · 261129 · [상품 공사 1번 · 대표 OK 261129] 질문 읽어 주기 크기 0.7. [무손] 그 밖 v61 전부. -->
+<!-- ★ 현재 버전 ▶ memoir/ritual.html · v63 · 261225 · 상품 공사 · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 전부 -->
+<!-- (이전) memoir/ritual.html · v62 · 261129 · [상품 공사 1번 · 대표 OK 261129] 질문 읽어 주기 크기 0.7. [무손] 그 밖 v61 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/ritual.html · v61 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. kit.js 꼬리표 ?v=20. -->
 <!-- (이전) ★ 현재 버전 ▶ memoir/ritual.html · v60 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
    (이전) memoir/ritual.html · v59 · 261120 · [대표 261120 20:37 「목소리 1번으로 고정」] 듣기 목소리 = 휴대폰의 첫째 한국어 목소리(목소리 1)로 고정(ask v112 와 같음). [무손] 그 밖 v58 전부. -->
@@ -31,7 +32,7 @@
 <script src="/lf/dk.js?v=1"></script><!-- ★[기기 열쇠 · 261010] 다른 스크립트보다 먼저 -->
 <!-- ★[260810] 문지기 — 번호 찾기·심기·링크에 번호 붙이기·부품 불러오기. -->
 <script src="/lf/pass.js"></script>
-<script src="/memoir/kit.js?v=20"></script>
+<script src="/memoir/kit.js?v=21"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>사랑흐름 · 한 편의 기록 — 기록을 엽니다</title>
@@ -390,9 +391,8 @@ function begin(place){
     RT_INFO = d;
     if(d && d.status === 'ok'){ try{ LFM.youth(pp, !!d.youth); }catch(eY){} }   /* ★v46 */
     if(d && d.status === 'locked'){                /* ★[v37] 서버가 「자서전 없음」이라고 답함 — 들여보내지 않습니다 */
-      rtNote('<div class="rt-g-t">이 번호로 열 수 있는 이야기가 없어요</div>'
-        + '<div class="rt-g-b">사랑흐름 여권번호 <b>' + pp + '</b>에는 아직 한 편의 기록이 없어요.<br>'
-        + '번호를 다시 확인하시거나, 한 편의 기록을 구매해 주세요.</div>', false, place, pp);
+      rtNote('<div class="rt-g-t">' + (d.reason==='DEVICE' ? '이 휴대폰을 등록해 주세요' : '이 번호로 열 수 있는 이야기가 없어요') + '</div>'
+        + '<div class="rt-g-b">' + LFM.lock(d, '사랑흐름 여권번호 <b>' + pp + '</b>에는 아직 한 편의 기록이 없어요.<br>번호를 다시 확인하시거나, 한 편의 기록을 구매해 주세요.') + LFM.lockBtn(d, pp) + '</div>', false, place, pp);
       return;
     }
     if(!d || d.status !== 'ok'){
@@ -495,9 +495,8 @@ function rtNew(){
 function rtNewGate_(pp, d){
   var nm = RT_A2_PLACE;
   if(d && d.status === 'locked'){
-    rtNote2_('<div class="rt-g-t">이 번호로 열 수 있는 이야기가 없어요</div>'
-      + '<div class="rt-g-b">사랑흐름 여권번호 <b>' + pp + '</b>에는 아직 한 편의 기록이 없어요.<br>'
-      + '번호를 다시 확인하시거나, 한 편의 기록을 구매해 주세요.</div>');
+    rtNote2_('<div class="rt-g-t">' + (d.reason==='DEVICE' ? '이 휴대폰을 등록해 주세요' : '이 번호로 열 수 있는 이야기가 없어요') + '</div>'
+      + '<div class="rt-g-b">' + LFM.lock(d, '사랑흐름 여권번호 <b>' + pp + '</b>에는 아직 한 편의 기록이 없어요.<br>번호를 다시 확인하시거나, 한 편의 기록을 구매해 주세요.') + LFM.lockBtn(d, pp) + '</div>');
     return;
   }
   if(!d || d.status !== 'ok'){ rtOpenNew_(pp); return; }   /* 답이 안 올 때만 막지 않음 — 서버 openPlace 가 최종 확인 */
@@ -536,7 +535,7 @@ function rtOpenNew_(pp){   /* 서버에서 새 편 번호를 받아 질문 화�
     try{ LFM.wait.done(); }catch(e){}
     if(r && r.status === 'ok' && r.trip){ goAsk(pp, null, r.trip); return; }
     if(r && r.status === 'locked'){
-      rtNote2_('<div class="rt-g-t">남은 이야기가 없어요</div><div class="rt-g-b">이야기를 더 남기시려면 한 편을 더 구매해 주세요.</div>');
+      rtNote2_(r.reason==='DEVICE' ? '<div class="rt-g-t">이 휴대폰을 등록해 주세요</div><div class="rt-g-b">' + LFM.lock(r,'') + LFM.lockBtn(r, pp) + '</div>' : '<div class="rt-g-t">남은 이야기가 없어요</div><div class="rt-g-b">이야기를 더 남기시려면 한 편을 더 구매해 주세요.</div>');
       return;
     }
     rtNote2_('<div class="rt-g-t">지금은 이야기를 열지 못했어요</div><div class="rt-g-b">잠시 뒤 다시 눌러 주세요.</div>', 'rtOpenNew_(\'' + pp + '\')', '다시 열기');

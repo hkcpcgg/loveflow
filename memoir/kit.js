@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ memoir/kit.js · v20 · 261124 — [통합 표준 v0.2 3장 1 · 합본 F] 안내 글 끝 「~요」 · 「지웠습니다」 › 「삭제했어요」. 확인 체크 문장 · AI 답 거르는 낱말은 그대로.
+   현재 버전 ▶ memoir/kit.js · v21 · 261225 · 상품 공사 — LFM.lock · lockUrl · lockBtn(서버가 잠김이라 한 까닭대로 말하고 「이 휴대폰 등록」 단추). 그 밖 무손.
+   (이전) memoir/kit.js · v20 · 261124 — [통합 표준 v0.2 3장 1 · 합본 F] 안내 글 끝 「~요」 · 「지웠습니다」 › 「삭제했어요」. 확인 체크 문장 · AI 답 거르는 낱말은 그대로.
    (이전) memoir/kit.js · v19 · 261121 — [대표 17:26 「문서 스캔」이 거부감] 창 제목 「문서 스캔」 → 「사진으로 옮기기」(ask v116 단추와 같은 말). 그 밖 무손.
    (이전) memoir/kit.js · v18 · 261115 — [대표 21:38 단추 말] 「종이 불러오기」 → 「문서 스캔」. 그 밖 무손.
    (이전) memoir/kit.js · v17 · 261112 — [612 · 대표 08:49 「확인한 대로 작업해」] 상품 · 결과물 이름 역할을 하던 「삶의 여정」 → 「자서전」 · 셈 기준 여덟 → 열(「열 이야기 가운데 ○ 이야기까지」 · 열 편을 마치면 「○○○ 선생님의 자서전」). 설명 문장 속 「삶의 여정」(초대장 · 친구 화면 · about)은 그대로. kit.js 꼬리표 ?v=17. [무손] 값 · 서버 · 그 밖 전부.
@@ -837,6 +838,15 @@
   }
   var aifix = { open: afOpen, close: function(){ scClose(); AF = null; }, _copy: afCopyAsk, _s1: afStep1, _s2: afStep2, _s3: afStep3, _s4: afStep4, _paste: afPaste, _tog: afTog, _use: afUse, _clean: afClean, _diff: afDiff, VID: LF_VID };
 
-  window.LFM = { story:story, nth:nth, title:title, consent:consent, wait:wait, grapes:grapes, scan:scan, aifix:aifix, HONOR:HONOR, YOUTH:YOUTH,
+  /* ★v21 서버가 「잠김」이라 할 때 까닭대로 말함 — 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것(261225 2상품) */
+  function lock(d, dflt){
+    var r = (d && d.reason) || '';
+    if (r === 'DEVICE') { return '이 사랑흐름 여권은 다른 휴대폰에 등록되어 있어요. 본인이시면 「이 휴대폰 등록」을 눌러 주세요.'; }
+    if (/^(CANCELED|DELETED|PERM|REVIEW|OWNER_ONLY)$/.test(r) && d.msg) { return String(d.msg); }
+    return dflt;
+  }
+  function lockUrl(pp){ return '/lf/device.html?pp=' + encodeURIComponent(pp || '') + '&back=' + encodeURIComponent(location.pathname + location.search); }
+  function lockBtn(d, pp){ return (d && d.reason === 'DEVICE') ? '<a href="' + scEsc(lockUrl(pp)) + '" style="display:block;margin:12px 0 0;padding:14px;border-radius:13px;background:#1E4A76;color:#fff;text-align:center;font-weight:700;font-size:16px;text-decoration:none">이 휴대폰 등록</a>' : ''; }
+  window.LFM = { lock:lock, lockUrl:lockUrl, lockBtn:lockBtn, story:story, nth:nth, title:title, consent:consent, wait:wait, grapes:grapes, scan:scan, aifix:aifix, HONOR:HONOR, YOUTH:YOUTH,
     youth:youth, REL:relBoard, relGroup:relGroup };   /* ★v11 */
 })();
