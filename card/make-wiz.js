@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.17 · 261225 · 상품 공사 · 무료 기간 · 카드 수정 화면 끝의 「보낼 때 29,900원이에요」 뺌 · 수정할 때 손님이 쓴 인사말을 권하는 글로 덮지 않음 · 이름만 적은 카드도 수정을 끝까지 할 수 있음(서명에서 막히던 것) · [무손] 그 밖 v4.16 전부
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.18 · 261227 · 총괄 · [마케-1227-14 ⑦] 선물권 값 줄의 「12월 25일까지」를 지금 기간으로 · [무손] 그 밖
+   (이전) card/make-wiz.js · v4.17 · 261225 · 상품 공사 · 무료 기간 · 카드 수정 화면 끝의 「보낼 때 29,900원이에요」 뺌 · 수정할 때 손님이 쓴 인사말을 권하는 글로 덮지 않음 · 이름만 적은 카드도 수정을 끝까지 할 수 있음(서명에서 막히던 것) · [무손] 그 밖 v4.16 전부
    (이전) card/make-wiz.js · v4.16 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖
    (이전) card/make-wiz.js · v4.14 · 261217 · 상품 공사 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 갈래를 펼치면 값이 먼저 · (이전) v4.13 · 261217 · 상품 공사 · [대표 12/15 20:53 · 총괄-1217-03 ⑦] 새해 그림 열셋(pn01~11 · 해돋이 · 복주머니)을 12월 19일까지 안 보임(갈래 · ?art= 모두). [무손] 그 밖 v4.12.
    (이전) card/make-wiz.js · v4.12 · 261215 · 상품 공사 · [크로스 점검 2-3 · 총괄-1215-14 ⑤ · 대표 10:58 OK] 받는 분 화면 같은 말 세 번 → 제목 한 번(빈 봉투에 「받는 분」 안 씀 · 칸 예시는 「회원 여러분」) · 말없이 들어가던 기본값 「여러분」을 칸 · 봉투에 처음부터 보임 · 다 됐어요의 빈 줄(사업장 정보 — · 단추 0개 · 목소리 없음) 숨김(넣기는 「더 꾸미기」) · 「아래 빨간 짜잔」 → 「아래 짜잔」(단추가 남색) · [무손] 그 밖 v4.11 전부
@@ -528,7 +529,7 @@
     var pad = document.querySelector('.pad'); if (!pad) { return; }
     var L = pad.querySelector('.wzlock'), D = $('wzPadDone');
     if (lock) {
-      if (!L) { L = document.createElement('div'); L.className = 'wzlock'; L.innerHTML = '✍️ 여기를 눌러 쓰기 시작<small>누른 뒤에 손가락으로 써 주세요</small>'; pad.appendChild(L); L.onclick = function () { padLock(false); }; }
+      if (!L) { L = document.createElement('div'); L.className = 'wzlock'; L.innerHTML = '✍️ 여기를 눌러 쓰기 시작<small>누른 뒤에 손글씨로 써 주세요</small>'; pad.appendChild(L); L.onclick = function () { padLock(false); }; }
       L.style.display = ''; if (D) { D.style.display = 'none'; }
     } else {
       if (L) { L.style.display = 'none'; }
@@ -544,7 +545,7 @@
     /* v4.3 값 앞에 한 줄(총괄-1214-03 ⑦) — 만들기 · 미리 보기는 무료 · 보낼 때 값 */
     var fr0 = /[?&]edit=/.test(location.search); try { fr0 = fr0 || !!(window.LFRoute && LFRoute.decide('card', window.nyArt && nyArt() ? 'ny' : 'xmas').free); } catch (eF) { }   /* v4.17 무료 기간 · 수정 화면에서는 값 말 없음(대표 12/19 17:19 「무료 버전에 돈 얘기 금지」) */
     try { if (!fr0 && window.LFPayOne && LFPayOne.price && !/[?&]demo=1/.test(location.search)) { LFPayOne.price('card', function (n) { if (!(n > 0) || $('wzPrice')) { return; } var p = document.createElement('p'); p.id = 'wzPrice'; p.className = 'wzprice'; var gv = false; try { var eo = JSON.parse(localStorage.getItem('lf_event') || 'null'); gv = /[?&]ev=gift26/.test(location.search) || !!(eo && eo.ev === 'gift26'); } catch (eG) { }
-      if (gv) { p.innerHTML = '<s style="display:block;color:#8A8F96;text-decoration:line-through;text-decoration-color:#D0021B;text-decoration-style:double;text-decoration-thickness:1px">' + Number(n).toLocaleString('ko-KR') + '원</s><b style="display:block;color:#1E4A76;word-break:keep-all">모바일 마음카드 선물권을 받으신 분은 무료입니다</b><small style="display:block;color:#4A525C">12월 25일까지</small>'; p.style.textAlign = 'center'; }   /* v4.4 대표 22:10 · 22:15 선물권 값 줄 */
+      if (gv) { p.innerHTML = '<s style="display:block;color:#8A8F96;text-decoration:line-through;text-decoration-color:#D0021B;text-decoration-style:double;text-decoration-thickness:1px">' + Number(n).toLocaleString('ko-KR') + '원</s><b style="display:block;color:#1E4A76;word-break:keep-all">모바일 마음카드 선물권을 받으신 분은 무료입니다</b><small style="display:block;color:#4A525C">' + (window.LFGift && LFGift.words ? LFGift.words().till : '1월 15일까지') + '</small>'; p.style.textAlign = 'center'; }   /* v4.4 대표 22:10 · 22:15 선물권 값 줄 */
       else { p.textContent = '만들기 · 미리 보기는 무료예요. 카드를 보낼 때 ' + Number(n).toLocaleString('ko-KR') + '원이에요.'; }   /* v4.4 「한 장」 뺌(대표 22:10) */ d.parentNode.insertBefore(p, d.nextSibling); }); } } catch (eP) { }
   }
   (function () {

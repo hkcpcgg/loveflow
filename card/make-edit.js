@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.4 · 261225 · 상품 공사 · 「○○님께」의 존칭이 떨어지지 않음 · 「다음」만 눌러 넘겨도 인사말이 권하는 글로 바뀌지 않음 · 저장한 인사말 첫 줄을 바꾸지 않음(받는 분을 바꾸면 이름만 따라감). [무손] 그 밖 v1.3 전부.
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.5 · 261227 · 2번 상품창 · 새해 우표가 붙은 사진 카드인지 적어 둠(phNy) — 수정 때 봉투가 저절로 안 바뀌게 · [무손] 그 밖 v1.4 전부. */
+/* (이전) card/make-edit.js · v1.4 · 261225 · 상품 공사 · 「○○님께」의 존칭이 떨어지지 않음 · 「다음」만 눌러 넘겨도 인사말이 권하는 글로 바뀌지 않음 · 저장한 인사말 첫 줄을 바꾸지 않음(받는 분을 바꾸면 이름만 따라감). [무손] 그 밖 v1.3 전부.
 /* (이전) card/make-edit.js · v1.3 · 261214 · [총괄-1214-03 ① · 그때-1213-06 크로스 점검] ?edit=번호&pay=1(「확인하고 보내기」) = 6/6 만들기 화면이 아니라 카드 미리보기(봉투 열림) + 바로 아래 결제 상자로. 결제가 끝난 카드면 보내기 상자. [무손] 그 밖 v1.2 전부.
 /* (이전) ★ card/make-edit.js · v1.2 · 261205 · [대표 12/5 10:30] ?edit=번호&pay=1 = 결제만 남은 카드 → 마지막 화면으로 바로(처음부터 다시 넘기지 않음). [무손] 그 밖 v1.1 전부.
 /* (이전) ★ 현재 버전 ▶ card/make-edit.js · v1.1 · 261204 · 단추가 있던 카드는 첫 화면 「사업장 홍보 · 네」 + 가게 정보로 채움 */
@@ -55,6 +56,7 @@
         st.rmode = 'group'; st.tone3 = /에게$/.test(to) ? '0' : (c.tone === '고객' ? 'b' : '1');
         st.cover = c.art === 'photo' ? 'photo' : artIdx(c.art);
         st.pack = c.pack && c.pack.env ? c.pack : null;
+        st.phNy = !!(st.cover === 'photo' && st.pack && window.LFPack && LFPack.STAMP.some(function (x) { return x.ny && x.k === st.pack.stamp; }));   /* v1.5 */
         st.chopTxt = (st.pack && window.LFPack && LFPack.txtOf && LFPack.txtOf(st.pack.chop)) ? st.pack.chop : null;   /* 직접 써넣은 직인 */
         st.shape = c.way || st.shape;
         var mi = moodIdx(c.mood); st.m = mi; st.mf = mi == null ? (c.mood || '') : '';

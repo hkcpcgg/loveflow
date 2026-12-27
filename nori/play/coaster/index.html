@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ nori/play/coaster/index.html · v1.0 · 261227 · 대표 13:37 「조정해서 올리세요 · 너무 재밌어요 · 좋습니다」(시안 아티팩트 v0.8) · 스포츠 열셋째 「청룡열차」 · 맨 앞자리 · 긴 길 한 번씩 · 왼쪽 단추 = ◀ | ▶ 굽는 쪽 꾹 · 오른쪽 = 🟡 꾹 만세 · 걸기 · 마당 식구 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>청룡열차 · 롤러코스터 게임 · 그때 그 놀이</title>
+<meta name="claude:search" content="휴대폰으로 하는 청룡열차 롤러코스터 게임입니다. 맨 앞자리에 앉아 덜컹덜컹 오르막을 올라 뚝 떨어지고, 큰 회전 두 바퀴와 트위스트 세 바퀴를 돌고, 숲길과 터널을 지나 도착합니다. 내리막과 회전에서 오른쪽 단추를 꾹 눌러 만세를 하고, 굽은 길에서는 굽는 쪽을 꾹 누릅니다. 누르고 있던 만큼 한 곳에 100점씩, 다복과 한 번씩 타고 점수를 겨룹니다.">
+<meta name="description" content="청룡열차 게임. 맨 앞자리에서 뚝 떨어지고 빙글빙글! 큰 회전 두 바퀴, 트위스트 세 바퀴, 터널까지. 꾹 누르고 있던 만큼 점수, 다복과 겨뤄요.">
+<link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/coaster/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사랑흐름">
+<meta property="og:title" content="청룡열차 · 롤러코스터 게임 · 그때 그 놀이">
+<meta property="og:description" content="청룡열차 게임. 맨 앞자리에서 뚝 떨어지고 빙글빙글! 큰 회전 두 바퀴, 트위스트 세 바퀴, 터널까지. 꾹 누르고 있던 만큼 점수, 다복과 겨뤄요.">
+<meta property="og:image" content="https://www.loveflow.ai.kr/nori/play/coaster/og.jpg">
+<meta property="og:url" content="https://www.loveflow.ai.kr/nori/play/coaster/">
+<style>
+:root{color-scheme:light;--navy:#1E4A76;--ink:#1D2433;--bg:#FFFDF8;--me:#D9488B;--db:#E8692A;--acc:#B5307A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;border:0;cursor:pointer}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:800}
+.top button{position:absolute;top:8px;height:36px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:0 12px}
+#snd{right:10px}#ear{right:84px;font-size:17px;padding:0 9px}
+.top a.back{position:absolute;left:8px;top:8px;height:36px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;text-decoration:none}
+.chips{flex:none;display:flex;justify-content:center;padding:6px 10px 0}.chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:3px 11px;color:#4b4f57}
+.go2.sub{background:#EEF2F7;color:var(--navy);margin-top:8px;font-size:16px;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.score{flex:none;padding:6px 12px;font-size:14px}
+.row{display:flex;align-items:center;gap:6px;line-height:1.75}
+.nm{width:52px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:22px;line-height:22px;font-style:normal;flex:1;max-width:80px;text-align:center;border-radius:8px;background:#eef2f7;font-size:13px;color:#667}
+.dots i.ok{font-weight:800;color:#fff}
+#dMe .ok{background:var(--me)}#dDb .ok{background:var(--db)}#dMe .now{background:#F8D3E4}#dDb .now{background:#FBDCC8}
+.sum{font-weight:900;min-width:48px;text-align:right}#sMe,#meN{color:var(--me)}#sDb,#opN{color:#C9500F}
+#board{position:relative;flex:1;touch-action:none;background:#8fcdf5;overflow:hidden}
+canvas{display:block;position:absolute;inset:0}
+#pop{position:absolute;left:0;right:0;top:60px;text-align:center;pointer-events:none;font-size:28px;font-weight:900;color:var(--acc);-webkit-text-stroke:6px #fff;paint-order:stroke fill;opacity:0}
+#skip{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;height:44px;padding:0 20px;border-radius:22px;background:#ffffffe6;color:#A8430C;white-space:nowrap;font-size:16px;font-weight:800;z-index:2}
+#ctl{flex:none;display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#E8F0F7;position:relative}
+#go,#sp{flex:1;height:74px;border-radius:38px;color:#fff;font-size:19px;font-weight:800;touch-action:none;padding:0;overflow:hidden}
+#ctl small{display:block;font-size:12.5px;font-weight:600}
+#go{background:#C93F82;display:flex}#sp{background:#9B2C6B}
+#go span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#go span.on{background:#7a1e51}#sp.on{background:#5e1640;transform:scale(.97)}
+#go span.now,#sp.now{animation:nw .35s infinite alternate}#go span.now{background:#E0559A}#sp.now{background:#C22C80}
+@keyframes nw{to{filter:brightness(1.25)}}
+#ctl.db #go{background:#C9561A}#ctl.db #sp{background:#B8480F}#ctl.db #go span.on,#ctl.db #sp.on{background:#7E3208}#ctl.db #go span.now,#ctl.db #sp.now{background:#E8692A}
+#go.wait,#sp.wait,#ctl.db #go.wait,#ctl.db #sp.wait{background:#7F8996}
+#fg{position:absolute;top:-46px;font-size:42px;opacity:.72;pointer-events:none;display:none;transform:translateX(-50%);animation:fg .5s infinite alternate}
+@keyframes fg{to{margin-top:12px}}
+.panel{position:absolute;z-index:3;inset:0 0 auto 0;background:#fff;border-radius:0 0 22px 22px;padding:14px;max-height:100%;overflow:auto}
+.panel h3{margin:2px 0 8px;font-size:22px;text-align:center;color:var(--navy)}
+.story{background:#EEF5FB;border-radius:14px;padding:10px 12px;text-align:center;font-size:14.5px;line-height:1.55;margin-bottom:7px}
+.story b,.steps b{color:var(--acc)}
+.steps{display:grid;gap:6px}.steps div{display:flex;align-items:center;gap:10px;background:#F4F7FB;border-radius:12px;padding:7px 10px;font-size:14.5px;line-height:1.4}
+.steps i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
+.go2{display:block;width:100%;margin-top:12px;min-height:52px;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800}
+#sndP button{margin:3px;border-radius:14px;padding:11px 12px;background:#eef2f7;font-size:14px;font-weight:700;color:var(--navy)}
+.hidden{display:none!important}
+button:focus-visible{outline:3px solid #FFD23F}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#endCat{display:flex;gap:6px;margin:10px 0}#endCat span{flex:1;background:#eef3f9;border-radius:12px;padding:8px 2px;font-size:13px;font-weight:700;color:#1E4A76;text-align:center;white-space:nowrap}#endCat small{display:block;font-size:12px;font-weight:600;color:#5b6b80}#endCat b{display:block;font-size:17px;color:#B5307A}</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a class="back" id="bk" href="/nori/">‹ 놀이판</a>청룡열차<button id="ear" type="button" aria-label="소리 들어 보기">🎧</button><button id="snd" type="button">소리 켬</button></div>
+  <div class="chips"></div>
+  <div class="score">
+    <div class="row"><span class="nm" id="meN">나</span><span class="dots" id="dMe"></span><span class="sum" id="sMe">0</span></div>
+    <div class="row"><span class="nm" id="opN">다복</span><span class="dots" id="dDb"></span><span class="sum" id="sDb">0</span></div>
+  </div>
+  <div id="board"><canvas id="cv"></canvas><div id="pop"></div><button id="skip" class="hidden" type="button">차례 넘기기 ›</button>
+    <div class="panel" id="pIntro">
+      <div class="story">🎢 <b>청룡열차</b> · 누르고 있던 만큼 점수 · <b>한 곳에 100점</b></div>
+      <div class="steps">
+        <div><i>1</i><span><b>내리막 · 회전</b> · 시작할 때 🟡 누르고 끝날 때까지 떼지 않기</span></div>
+        <div><i>2</i><span><b>굽은 길</b> · 왼쪽 길이면 ◀ · 오른쪽 길이면 ▶ 누르고 있기</span></div>
+      </div>
+      <button class="go2" id="btnStart" type="button">👆 다복과 겨루기</button>
+    <img src="/nori/play/coaster/coaster.jpg" width="1200" height="900" alt="청룡열차 게임 화면 · 맨 앞자리에서 내리막과 회전을 타는 놀이공원 롤러코스터 · 그때 그 놀이" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;margin:14px 0 0">
+    <div data-lf-cr></div></div>
+    <div class="panel hidden" id="pEnd"><h3 id="endTitle"></h3><div class="story" id="endSub"></div><button class="go2" id="btnAgain" type="button">다시 하기</button><div id="endCat"></div><a class="go2 sub" href="/nori/">놀이판으로</a></div>
+    <div class="panel hidden" id="sndP"><h3>🎧 소리 들어 보기</h3><div style="text-align:center"><button data-k="clack">덜컹덜컹</button><button data-k="drop">뚝 떨어질 때</button><button data-k="wheel">바퀴 소리</button><button data-k="tun">터널 울림</button><button data-k="cheer">응원</button><button data-k="bell">도착 종</button></div><button class="go2" data-k="x">닫기</button></div>
+  </div>
+  <div id="ctl"><button id="go" type="button" class="wait"></button><button id="sp" type="button" class="wait"></button><span id="fg" aria-hidden="true">👆</span></div>
+</div>
+<script src="/nori/play/coaster/engine.js?v=1"></script>
+<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
+(function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
+function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}
+new MutationObserver(put).observe(end,{attributes:true,attributeFilter:['class']});var n=0,t=setInterval(function(){put();if(document.getElementById('lfOwnCr')||++n>40)clearInterval(t);},250);})();</script>
+<script src="/lf/frame.js?v=56.4"></script>
+<script src="/nori/play/bet.js?v=2"></script><script src="/nori/play/madang.js?v=2"></script>
+</body>
+</html>
