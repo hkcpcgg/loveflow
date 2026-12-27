@@ -528,7 +528,7 @@
     var pad = document.querySelector('.pad'); if (!pad) { return; }
     var L = pad.querySelector('.wzlock'), D = $('wzPadDone');
     if (lock) {
-      if (!L) { L = document.createElement('div'); L.className = 'wzlock'; L.innerHTML = '✍️ 여기를 눌러 쓰기 시작<small>누른 뒤에 손가락으로 써 주세요</small>'; pad.appendChild(L); L.onclick = function () { padLock(false); }; }
+      if (!L) { L = document.createElement('div'); L.className = 'wzlock'; L.innerHTML = '✍️ 여기를 눌러 쓰기 시작<small>누른 뒤에 손글씨로 써 주세요</small>'; pad.appendChild(L); L.onclick = function () { padLock(false); }; }
       L.style.display = ''; if (D) { D.style.display = 'none'; }
     } else {
       if (L) { L.style.display = 'none'; }
