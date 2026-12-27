@@ -51,7 +51,7 @@
     { k: 'book', n: '한 편의 기록', one: '살아오신 이야기를 한 권의 기록으로.', entry: LF + '/item/memoir/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '사랑흐름 여행' },
     { k: 'life', ic: '🧳', n: '두 분의 여정', one: '여행지도 · 편지 · 기록을 두 분의 이야기로 묶어요.', entry: LF + '/item/life/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '사랑흐름 여행' },
     { k: 'word', ic: '💬', n: '마음 한마디', one: '전하고 싶은 한마디를 예쁘게 담아 보내요.', entry: LF + '/hanmadi/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' },
-    { k: 'draw', ic: '🎨', n: '마음 도화지', one: '손가락으로 그린 그림에 마음을 실어요.', entry: LF + '/draw/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' },
+    { k: 'draw', ic: '🎨', n: '마음 도화지', one: '손그림에 마음을 실어요.', entry: LF + '/draw/', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' },
     { k: 'comp', ic: '🧭', n: '관계 나침반', one: '나와 그분 사이를 가볍게 비춰 봐요.', entry: LF + '/compass.html', room: '상품 공사', repo: 'loveflow', who: 'p', grp: '마음 전하기 (무료)' },
     { k: 'plaza', ic: '🍇', n: '우리 이야기 마당 · 기록관', one: '모임 · 마을 · 기관의 사진과 이야기를 함께 남겨요.', entry: UR + '/?plaza=1', room: '우리 이야기', repo: 'uriyagi', who: 'ob', grp: '공동체 기록' }
   ];
