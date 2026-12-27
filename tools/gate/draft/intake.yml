@@ -1,0 +1,38 @@
+# 초안 · 안 돌아감(.github/workflows 에 두어야 돌아감) · v0.1 · 261227 · 0번 총괄창
+# 작업용 저장소의 「낼 것 목록」을 가져와 변경안을 냄 · 승인과 합치기는 대표만
+name: intake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,27,47 * * * *'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: intake
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SRC: https://github.com/hkcpcgg/loveflow-work.git
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! BR=$(python3 -I tools/gate/intake.py . "$SRC" /tmp/body.md 2>/tmp/err); then
+            tee -a "$GITHUB_STEP_SUMMARY" < /tmp/err; exit 1
+          fi
+          [ "$BR" != NOTHING ] || { echo "낼 것 없음" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          if [ -n "$(git ls-remote origin "refs/heads/$BR")" ]; then echo "이미 낸 것: $BR" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git push -q origin "$BR"
+          # 앞에 낸 것 가운데 아직 안 합친 것은 닫음(가지는 남음)
+          for n in $(gh pr list --state open --json number,headRefName --jq '.[]|select(.headRefName|startswith("bot/release-"))|.number'); do gh pr close "$n" --comment "새 묶음으로 갈음: $BR"; done
+          gh pr create --base main --head "$BR" --title "올릴 것 $(TZ=Asia/Seoul date '+%m월 %d일 %H:%M')" --body-file /tmp/body.md
+          cat /tmp/body.md >> "$GITHUB_STEP_SUMMARY"
