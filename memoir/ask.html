@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ memoir/ask.html · v129 · 261227 · 2번 상품창 · [개인정보 검수 AI-1227-04] 사진 빼기는 그 사진 담기가 끝난 뒤에 보냄 · 빼기 답을 읽어 못 뺐으면 알리고 「다시 빼기」 · 화면을 닫으셔도 다음에 여실 때 마저 뺌(서버 v57 짝) · [무손] 그 밖 v128 -->
+<!-- ★ 현재 버전 ▶ memoir/ask.html · v130 · 261227 · 2번 상품창 · [검수 운영-1227-04] 사진 빼기에 뺄 사진의 표시를 실음 → 다른 휴대폰으로 올리신 새 사진은 안 지우고 알림 · 「그 사진도 빼기」 · 원본 문서가 막혔으면 그렇게 알림(서버 v58 짝) · [무손] 그 밖 v129 -->
+<!-- (이전) memoir/ask.html · v129 · 261227 · 2번 상품창 · [개인정보 검수 AI-1227-04] 사진 빼기는 그 사진 담기가 끝난 뒤에 보냄 · 빼기 답을 읽어 못 뺐으면 알리고 「다시 빼기」 · 화면을 닫으셔도 다음에 여실 때 마저 뺌(서버 v57 짝) · [무손] 그 밖 v128 -->
 <!-- (이전) memoir/ask.html · v128 · 261227 · 2번 상품창 · [자서전 사진 크게 담기] 작은 사진과 함께 큰 사진(긴 쪽 1800)도 보냄(서버 v56 이 담음 · 옛 서버면 작은 사진만) · 큰 사진을 못 보내면 작은 사진만 바로 다시 보냄 · 화면에서 뺀 사진은 서버에서도 뺌 · [무손] 그 밖 v127 -->
 <!-- (이전) memoir/ask.html · v127 · 261227 · 2번 상품창 · [시험표 기능-5 · 큰 글씨] 물음 위 단추 셋 · 답 밑 단추 셋이 130% · 200%에서 단추 밖으로 넘치던 것 → 안 들어가면 다음 줄로 · 100%는 그대로 · [무손] 그 밖 v126 -->
 <!-- (이전) memoir/ask.html · v126 · 261225 · 상품 공사 · [휴대폰 큰 글씨 점검] 물음 밑 「해당 없음 · 기억 안 남 · 나중에 하기 · 다른 질문 고르기」 줄이 화면을 옆으로 밀던 것 → 자리가 모자라면 줄을 바꿈 · 사진이 서버에 담기지 않던 것(시트 한 칸 5만 자) → 들어갈 만큼 줄여 보내고 서버 답을 읽어 말함 · 여덟 칸 화면 「지금 저장」이 서버에도 담음(전에는 이 휴대폰에만) · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 v125 -->
@@ -700,7 +701,7 @@ function removePhoto(slot){
   delete pmeta[bk]; savePmeta();
   var f=document.getElementById("pfile"); if(f) f.value="";
   renderPhoto();
-  if(old.p){ dropPhoto_(bk, old); }   /* ★v128 서버에서도 뺌 */
+  if(old.p){ phAdd_(bk, old.p); dropPhoto_(bk, old); }   /* ★v128 서버에서도 뺌 */
 }
 /* ★v129 사진 담기 · 빼기 차례 — 한 자리의 일은 앞의 것이 끝난 뒤에 보냄. 서버도 cid · ord 로 늦게 닿은 담기를 가려냄(v57).
    아직 서버에서 못 뺀 사진은 PDROP(이 휴대폰에 번호만 적음 · 사진은 안 적음)에 남겨 다시 뺌 */
@@ -708,6 +709,18 @@ var PCID=Math.random().toString(36).slice(2)+Date.now().toString(36), PSEQ=0, PL
 function pdKey_(){ return "lf_memoir_pdrop_t"+TRIPNO; }
 function pdLoad_(){ try{ return JSON.parse(localStorage.getItem(pdKey_())||"{}")||{}; }catch(e){ return {}; } }
 function pdSave_(){ try{ if(Object.keys(PDROP).length){ localStorage.setItem(pdKey_(),JSON.stringify(PDROP)); }else{ localStorage.removeItem(pdKey_()); } }catch(e){} }
+/* ★v130 이 휴대폰이 그 자리에 올린 사진들의 표시(사진은 안 적음) — 서버 photoTag_ 와 같은 셈 */
+function pMark_(s){
+  s=String(s||''); var a=0xdeadbeef, b=0x41c6ce57;
+  for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); }
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909); b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+  return 't'+s.length+'_'+(4294967296*(2097151&b)+(a>>>0)).toString(36);
+}
+function phKey_(){ return "lf_memoir_phs_t"+TRIPNO; }
+function phAll_(){ try{ return JSON.parse(localStorage.getItem(phKey_())||"{}")||{}; }catch(e){ return {}; } }
+function phAdd_(bk, dataUrl){ try{ var o=phAll_(), h=pMark_(dataUrl), L=(o[bk]||[]).filter(function(x){ return x!==h; }); L.push(h); o[bk]=L.slice(-12); localStorage.setItem(phKey_(),JSON.stringify(o)); }catch(e){} }
+function phOff_(bk){ try{ var o=phAll_(); delete o[bk]; localStorage.setItem(phKey_(),JSON.stringify(o)); }catch(e){} }
+var POTHER={};   /* 다른 휴대폰의 사진이라 그대로 둔 자리 */
 function pOrd_(){ PSEQ=Math.max(Date.now(),PSEQ+1); return PSEQ; }
 function pLine_(slot, job){
   PLINE[slot]=(PLINE[slot]||Promise.resolve()).then(function(){
@@ -715,13 +728,13 @@ function pLine_(slot, job){
   })['catch'](function(){});
   return PLINE[slot];
 }
-function dropPhoto_(bk, old){
+function dropPhoto_(bk, old, ph){
   var pp = (typeof passport_==="function") ? passport_() : ""; if(!pp){ return; }
-  PDROP[bk]={ pp:pp, trip:TRIPNO, slot:parseInt(bk.split("_")[1],10)||0, cid:PCID, ord:pOrd_() }; pdSave_();
+  PDROP[bk]={ pp:pp, trip:TRIPNO, slot:parseInt(bk.split("_")[1],10)||0, cid:PCID, ord:pOrd_(), ph:ph||(phAll_()[bk]||[]).join(',')||(old&&old.p?pMark_(old.p):'') }; delete POTHER[bk]; pdSave_();
   photoPaint_('사진을 빼고 있어요…', true);
   dropGo_(bk, old);
 }
-function dropBody_(x){ return JSON.stringify({ action:'dropPhoto', passport:x.pp, trip:x.trip, slotNo:x.slot, cid:x.cid, ord:x.ord }); }
+function dropBody_(x){ return JSON.stringify({ action:'dropPhoto', passport:x.pp, trip:x.trip, slotNo:x.slot, cid:x.cid, ord:x.ord, ph:x.ph||undefined }); }
 function dropGo_(bk, old){
   var x=PDROP[bk]; if(!x){ return; }
   pLine_(x.slot, function(){
@@ -729,7 +742,12 @@ function dropGo_(bk, old){
     function bad(msg){ if(PDROP[bk]===x){ x.bad=msg||'인터넷 연결을 확인해 주세요.'; } photoPaint_(''); }
     return fetch(MEMOIR_GAS, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:dropBody_(x) }).then(function(r){ return r.json(); }).then(function(d){
       if(PDROP[bk]!==x){ return; }
-      if(d && d.status==='ok'){ delete PDROP[bk]; pdSave_(); photoPaint_(photos[bk] ? '' : '사진을 뺐어요', false, true); return; }
+      if(d && d.status==='ok'){
+        delete PDROP[bk]; pdSave_();
+        if(d.other && !photos[bk]){ POTHER[bk]=String(d.now||''); photoPaint_(''); return; }   /* ★v130 */
+        if(!photos[bk]){ phOff_(bk); }
+        photoPaint_(photos[bk] ? '' : (d.docWait ? '책에서 사진을 뺐어요. 보관용 원본 문서에 있던 사진은 새벽 정리 때 마저 지워요.' : '사진을 뺐어요'), false, true); return;
+      }
       if(d && d.reason==='SUBMITTED'){   /* 결과물을 내신 이야기 — 책에 그대로 있으므로 화면에도 되돌려 둠 */
         delete PDROP[bk]; pdSave_();
         if(old && old.p && !photos[bk]){ photos[bk]=old.p; savePhotos(); if(old.m){ pmeta[bk]=old.m; savePmeta(); } renderPhoto(); }
@@ -806,6 +824,7 @@ function onPhotoFile(inp){
 function storePhoto_(idx, dataUrl, big){
   var s=freeSlot_();
   if(s<0){ alert("사진은 세 장까지 올리실 수 있어요."); return; }
+  phAdd_(ci+"_"+s, dataUrl); delete POTHER[ci+"_"+s];
   photos[ci+"_"+s]=dataUrl; if(big){ BIGS[ci+"_"+s]=big; }else{ delete BIGS[ci+"_"+s]; } savePhotos(); renderPhoto(); sendPhoto_(ci, dataUrl, s);
 }
 /* ★[v24] 사진 전송 — 저장엔진(비콘) 안 건드리는 격리 POST. 자서전 GAS savePhoto 로 이미지만 보냄. */
@@ -836,11 +855,13 @@ function photoPaint_(say, dim, good){
     g.onclick=go; m.appendChild(g);
   }
   var bad='', drop='', k; for(k in PBAD){ bad=PBAD[k]; } for(k in PDROP){ if(PDROP[k].bad){ drop=PDROP[k].bad; } }
+  var oth=''; for(k in POTHER){ if(parseInt(k,10)===ci){ oth=k; } }
   m.innerHTML='';
-  if(bad || drop){
+  if(bad || drop || oth){
     m.style.color='#B0412E';
     if(bad){ row('사진을 아직 담지 못했어요. '+bad, '사진 다시 보내기', function(){ PBAD={}; photoPaint_('보내고 있어요…', true); resendPhotos_(); }); }
     if(drop){ row('빼신 사진이 아직 책에 남아 있어요. '+drop, '다시 빼기', function(){ dropRest_(); photoPaint_('사진을 빼고 있어요…', true); }); }
+    if(oth){ row('이 자리에는 다른 휴대폰에서 올리신 사진이 있어 책에 그대로 두었어요.', '그 사진도 빼기', function(){ var h=POTHER[oth]; delete POTHER[oth]; dropPhoto_(oth, null, h); }); }   /* ★v130 */
     return;
   }
   m.style.color=good?'#1F5A2B':'#55606B'; m.textContent=say||'';
@@ -1046,7 +1067,7 @@ function retrip_(n){
   n = parseInt(n,10); if(isNaN(n) || n<1){ return; }
   TRIPNO = n;
   KEY="lf_memoir_book_t"+TRIPNO; PKEY="lf_memoir_photos_t"+TRIPNO; PMKEY="lf_memoir_pmeta_t"+TRIPNO;
-  answers={}; picks={}; ci=0; qi=0; photos={}; pmeta={}; PDROP=pdLoad_(); PBAD={};
+  answers={}; picks={}; ci=0; qi=0; photos={}; pmeta={}; PDROP=pdLoad_(); PBAD={}; POTHER={};
   try{var s0=JSON.parse(localStorage.getItem(KEY)||"{}");answers=s0.answers||{};picks=s0.picks||{};ci=s0.ci||0;qi=s0.qi||0;}catch(e){}
   try{ photos=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}; }catch(e){ photos={}; }
   try{ pmeta=JSON.parse(localStorage.getItem(PMKEY)||"{}")||{}; }catch(e){ pmeta={}; }
