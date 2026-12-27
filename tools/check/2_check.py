@@ -117,7 +117,7 @@ def make_flow(b, base, art, res, cok):
         ev = re.search(r'card/env\.js · v([0-9.]+)', http(envsrc)[1]).group(1) if envsrc else '?'
     except Exception:
         ev = '?'
-    (r['ok'] if ev == '3.19' else r['fail']).append(f'8 봉투 부품 원본 v{ev}({art})')
+    (r['ok'] if ev in ('3.19', '3.20') else r['fail']).append(f'8 봉투 부품 원본 v{ev}({art})')
     free = pg.evaluate("Date.now()") < FREE_END; won7 = re.search(r'[0-9,]{3,}\s*원', box['t'])
     if free: ok12 = '선물권 사용하기' in box['go'] and not won7 and '\n' not in box['go'] and 50 <= box['h'] <= 58 and not box['pw']
     else: ok12 = '29,900원' in box['t'] and box['go'] and '\n' not in box['go'] and 50 <= box['h'] <= 58 and any('카드' in x for x in box['pw']) and any('계좌' in x for x in box['pw'])
