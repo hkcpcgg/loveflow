@@ -1,6 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf-foot.js · v21 · 261227 · 총괄-1227-02 · 저작권 해가 1월 1일에 저절로 바뀜(바닥 줄 · 화면에 박힌 「© 2026」) · [무손] 그 밖 v20 전부
-  (이전) lf-foot.js · v20 · 261219 · 총괄-1219-49 · 우리-1219-25 ④ㄴ 바닥 글자 흐림 — 글자색 #9d8f80 → #6b5e50(옅은 바탕 대비 2.75 → 5.5) · 굵은 글 #7d6f60 → #4f4438 · 글자 크기 · 자리는 그대로(표준 v2.1)
+   현재 버전 ▶ lf-foot.js · v20 · 261219 · 총괄-1219-49 · 우리-1219-25 ④ㄴ 바닥 글자 흐림 — 글자색 #9d8f80 → #6b5e50(옅은 바탕 대비 2.75 → 5.5) · 굵은 글 #7d6f60 → #4f4438 · 글자 크기 · 자리는 그대로(표준 v2.1)
   (이전) lf-foot.js · v19 · 261219 · 총괄-1219-36 · 모든 화면에 공통 길 부품(lf/route.js)을 붙임 — 판매용 주소(?sale=)로 어느 입구에 들어와도 그 창에서 결제 길이 이어짐 · [무손] 그 밖 v18 전부
   (이전) lf-foot.js · v18 · 261219 · [총괄 · 대표 13:54] 맨 아래 「패밀리 사이트 ▾」를 모든 화면에서 뺌 — 「서비스 고르기」 하나만(같은 이야기 두 개 · 광고처럼 보임) · [무손] 그 밖 v17 전부
   (이전) lf-foot.js · v17 · 261203 · [총괄 · 대표 14:25 「일곱 아이템 수정이 모든 링크에 반영 · 독립된 창으로 넘어가 낭떠러지」] 「패밀리 사이트」 목록을 상품 원장(lf/products.js)에서 읽음 · 사랑흐름 + 일곱 상품 · 같은 창으로 감(새 창 걷음) · 원장을 못 부르면 아래 FAM 그대로
@@ -35,12 +34,6 @@
 (function () {
 
   var KAKAO = "https://pf.kakao.com/_ExndxfX/chat";
-  /* ★ 저작권 해 · 한국 시간으로 해가 바뀌면 저절로 바뀜(2026보다 앞으로는 안 감) */
-  var YR = 2026; try { YR = Math.max(2026, new Date(Date.now() + 324e5).getUTCFullYear()); } catch (e) {}
-  function yearText() {   /* ★ 화면 안에 글자로 박힌 「© 2026」 도 같은 해로 · 보이는 글자만(명령 · 꾸밈 · 쓰는 칸은 안 건드림) */
-    if (YR === 2026 || !document.body) { return; }
-    try { var w = document.createTreeWalker(document.body, 4, null, false), n; while ((n = w.nextNode())) { if (n.nodeValue.indexOf("\u00a9 2026") > -1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) { n.nodeValue = n.nodeValue.replace(/\u00a9 2026/g, "\u00a9 " + YR); } } } catch (e) {}
-  }
   /* ★v8 다른 도메인에서 부를 때는 사랑흐름 주소를 앞에 붙임 */
   var O = "", URI = false;
   try { URI = /(^|\.)uriyagi\.kr$/.test(location.hostname || ""); } catch (e) {}   /* ★v16 ③ */
@@ -124,7 +117,7 @@
     +   '</div>'
     +   (NOFAM ? '' : '<div class="lfft-fam">' + famHtml() + '</div>')
     +   '<div class="lfft-biz"><span>' + BIZ_ITEMS.join('</span> &middot; <span>') + '</span></div>'
-    +   '<div class="lfft-c">&copy; ' + YR + ' 사랑흐름 &middot; LFRI&trade; &middot; 무단 복제 &middot; 상업적 이용 금지 &middot; Unauthorized use prohibited.</div>'
+    +   '<div class="lfft-c">&copy; 2026 사랑흐름 &middot; LFRI&trade; &middot; 무단 복제 &middot; 상업적 이용 금지 &middot; Unauthorized use prohibited.</div>'
     + '</div>'; }
 
   /* 폭에 맞춘 글자 크기 — 사업자 정보가 두 줄에 드는 가장 큰 글자(7~11px) · © 줄은 한 줄에 들게 */
@@ -175,7 +168,7 @@
   function ledger(cb){ var O = 'https://www.loveflow.ai.kr';
     function need(src, ok, n){ if (ok()) return n(); var sc = document.createElement('script'); sc.src = O + src; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); }
     need('/lf/icons.js?v=2', function(){ return !!window.LFIcon; }, function(){ need('/lf/products.js?v=4', function(){ return !!window.LFProd; }, function(){ famLedger(); cb(); }); }); }
-  function start() { ledger(function(){ paint(true); }); paint(); yearText(); setTimeout(yearText, 1200); window.addEventListener("load", yearText); setTimeout(hqBack, 400); setTimeout(fit, 300); window.addEventListener("resize", fit); window.addEventListener("load", fit); try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); } } catch (e) {} setTimeout(fit, 2500); }   /* ★v10 글꼴이 늦게 와도 다시 맞춤(실폰 3줄 · © 줄 잘림) */
+  function start() { ledger(function(){ paint(true); }); paint(); setTimeout(hqBack, 400); setTimeout(fit, 300); window.addEventListener("resize", fit); window.addEventListener("load", fit); try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); } } catch (e) {} setTimeout(fit, 2500); }   /* ★v10 글꼴이 늦게 와도 다시 맞춤(실폰 3줄 · © 줄 잘림) */
 
   /* ★v16 ④ 한 페이지 안에서 화면이 바뀌는 곳(앱)은 새 화면을 그린 뒤 window.LFFoot.paint() 한 번 · 띠 유무를 다시 보고 새로 그림 */
   window.LFFoot = { paint: function () { paint(true); }, ver: 16 };
