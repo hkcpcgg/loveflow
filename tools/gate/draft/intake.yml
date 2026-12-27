@@ -1,4 +1,4 @@
-# 초안 · 안 돌아감(.github/workflows 에 두어야 돌아감) · v0.1 · 261227 · 0번 총괄창
+# 초안 · 안 돌아감(.github/workflows 에 두어야 돌아감) · v0.2 · 261227 · 0번 총괄창
 # 작업용 저장소의 「낼 것 목록」을 가져와 변경안을 냄 · 승인과 합치기는 대표만
 name: intake
 on:
@@ -30,9 +30,11 @@ jobs:
             tee -a "$GITHUB_STEP_SUMMARY" < /tmp/err; exit 1
           fi
           [ "$BR" != NOTHING ] || { echo "낼 것 없음" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          if [ -n "$(git ls-remote origin "refs/heads/$BR")" ]; then echo "이미 낸 것: $BR" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          git push -q origin "$BR"
-          # 앞에 낸 것 가운데 아직 안 합친 것은 닫음(가지는 남음)
-          for n in $(gh pr list --state open --json number,headRefName --jq '.[]|select(.headRefName|startswith("bot/release-"))|.number'); do gh pr close "$n" --comment "새 묶음으로 갈음: $BR"; done
+          # 승인 요청이 있는지로 봄(가지만 있고 요청이 없으면 다시 냄). 대표가 닫은 것은 저절로 다시 안 냄
+          N=$(gh pr list --state all --head "$BR" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then echo "이미 낸 것: $BR · 변경안 $N" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          [ -n "$(git ls-remote origin "refs/heads/$BR")" ] || git push -q origin "$BR"
           gh pr create --base main --head "$BR" --title "올릴 것 $(TZ=Asia/Seoul date '+%m월 %d일 %H:%M')" --body-file /tmp/body.md
+          # 새것을 낸 뒤에, 앞에 낸 것 가운데 아직 안 합친 것을 닫음(가지는 남음)
+          for n in $(BR="$BR" gh pr list --state open --json number,headRefName --jq '.[]|select((.headRefName|startswith("bot/release-")) and .headRefName!=env.BR)|.number'); do gh pr close "$n" --comment "새 묶음으로 갈음: $BR"; done
           cat /tmp/body.md >> "$GITHUB_STEP_SUMMARY"
