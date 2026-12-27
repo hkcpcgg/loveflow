@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
-<!-- ★ 현재 버전 ▶ card/make.html · v7.9 · 261227 · 2번 상품창 · [운영-1227-10 ① · 급] 내 사진 카드가 성탄 인사말 · 크리스마스 우표와 줄무늬로 나가던 것 → 12/26부터 내 사진과 그림을 아직 안 고른 때도 새해로 봄 · 이미 만든 사진 카드를 수정할 때는 적어 둔 글 · 봉투를 저절로 안 바꾸고 권하는 말만 새해 말 · make-edit ?v=7 · [무손] 그 밖 v7.8 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.10 · 261227 · 2번 상품창 · [대장 상품-1227-10] 선물권으로 만든 새해 카드를 나중에 「내 카드 › 수정」으로 열어 저장하면 새 카드가 생기고 29,900원 상자가 나오던 것 → 같은 번호 · 같은 주소에 저장 · [무손] 그 밖 v7.9 -->
+<!-- (이전) card/make.html · v7.9 · 261227 · 2번 상품창 · [운영-1227-10 ① · 급] 내 사진 카드가 성탄 인사말 · 크리스마스 우표와 줄무늬로 나가던 것 → 12/26부터 내 사진과 그림을 아직 안 고른 때도 새해로 봄 · 이미 만든 사진 카드를 수정할 때는 적어 둔 글 · 봉투를 저절로 안 바꾸고 권하는 말만 새해 말 · make-edit ?v=7 · [무손] 그 밖 v7.8 -->
 <!-- (이전) card/make.html · v7.8 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 2027년 1월 1일 0시(한국)부터 새해 그림 인사말이 새해 첫인사로 저절로 바뀜(LF_NYDAY · NYJ) · 그 앞날과 크리스마스 그림은 그대로 · pack.js ?v=9 · make-wiz ?v=42(말 「손글씨」) · [무손] 그 밖 v7.7 -->
 <!-- (이전) card/make.html · v7.7 · 261227 · 2번 상품창 · make-one ?v=38(큰 글씨에서 넘기는 화살표가 동그라미 아래로 처지던 것) · [무손] 그 밖 v7.6 -->
 <!-- (이전) card/make.html · v7.6 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(msgFor) · make-one ?v=37 · make-edit ?v=6 · make-wiz ?v=41 · 결제가 안 붙을 때 남는 상자(payHold) · [무손] 그 밖 v7.5 전부 -->
@@ -909,7 +910,7 @@ function saveOne(R,prev){var body={a:'save',card:cardOut(R),hands:{to:one()?(ST.
  if(DEMO)return Promise.resolve({ok:true,c:'shian'+Math.random().toString(36).slice(2,7),k:'x',url:''});
  return fetch(CARD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 $('sendBtn').onclick=function(){var b=this;if(b.disabled)return;
- if(SENT.length&&window.LFPayOne&&LFPayOne.paidIds()[SENT[0].c]==='ev:gift26'&&(function(c){var e=window.LFRoute&&LFRoute.ev('card');return c!==(e?(e.only||c):'xmas')})(nyArt()?'ny':'xmas'))SENT=[];   /* 261225 2상품 · 행사 갈래(only)와 다른 그림으로 바꾸면 새 카드로 — 새해 행사 때도 그대로 */   /* 선물권으로 만든 카드를 새해 그림으로 바꾸면 새 카드로(선물권은 크리스마스 그림만) */
+ if(SENT.length&&window.LFPayOne&&LFPayOne.paidIds()[SENT[0].c]==='ev:gift26'&&(function(c){var e=window.LFRoute&&LFRoute.ev('card');return !!(e&&e.only&&e.only!==c)})(nyArt()?'ny':'xmas'))SENT=[];   /* v7.10 행사 주소 없이 수정으로 열면(내 카드 › 수정) 새해 카드가 새 카드 + 결제 상자로 가던 것 → 갈래를 가리는 행사가 열려 있을 때만 새 카드로 */   /* 261225 2상품 · 행사 갈래(only)와 다른 그림으로 바꾸면 새 카드로 — 새해 행사 때도 그대로 */   /* 선물권으로 만든 카드를 새해 그림으로 바꾸면 새 카드로(선물권은 크리스마스 그림만) */
  var RS=recipients();if(!RS.length){toast('받으실 분을 먼저 넣어 주세요');return}
  b.disabled=true;var i=0,out=[];if(ST.pack)ST.pack.post=LFPack.today();
  var PW=null;if(!DEMO&&window.LFPayOne){var pr={done:false,cb:null};try{sessionStorage.removeItem('lfPayPrice')}catch(e){}LFPayOne.price('card',function(n){PAYON=n>0;pr.done=true;if(pr.cb){var f=pr.cb;pr.cb=null;f()}});PW=function(f){if(pr.done)f();else pr.cb=f}}   /* v4.12 판매 스위치는 담기 직전에 새로 묻되(v4.3 그대로) 카드 담기와 같이 감 · 담기가 끝나면 답을 기다렸다 보여 줌 · 전에는 묻고 나서야 담기 시작 */
