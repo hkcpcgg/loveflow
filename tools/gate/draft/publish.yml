@@ -1,0 +1,21 @@
+# ★ 시험용 · 아직 안 돌아감(.github/workflows 밖) · v0.1 · 261227 · [0번 총괄창] main(대표 OK) + auto-pages(자동 낱장)를 합쳐 내보냄
+#   켜려면: 시험용 저장소에서 먼저 › 저장소 설정 Pages 를 「GitHub Actions」로 바꿈(대표 OK)
+name: publish
+on:
+  push: { branches: [main, auto-pages] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - name: 합치기 (어긋나면 여기서 멈춤 = 사이트는 앞 판 그대로)
+        run: python3 -I tools/gate/compose.py . origin/main origin/auto-pages tools/gate/rules.json "$RUNNER_TEMP/site" history
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: "${{ runner.temp }}/site" }
+      - id: d
+        uses: actions/deploy-pages@v4

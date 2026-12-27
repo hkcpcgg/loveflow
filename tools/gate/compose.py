@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ★ 현재 버전 ▶ tools/gate/compose.py · v0.2 시험판 · 261227 · [0번 총괄창] 사람이 고친 것(main · 대표 OK)과 자동 작업이 만든 낱장(auto-pages 가지)을 내보내기 직전에 합침
 #   까닭: main 을 잠가도 새 명함 미리보기 · 닫은 방 지우기가 멈추지 않게 · 자동 작업은 main 에 쓰지 않음(설계1호 1-4)
-#   사용: compose.py <저장소 폴더> <main 판> <자동 판> <규칙 json> <내보낼 폴더> [바로 앞에 내보낸 자동 판]     (어긋나면 1 로 끝나고 폴더를 만들지 않음 → 사이트는 앞 판 그대로)
+#   사용: compose.py <저장소 폴더> <main 판> <자동 판> <규칙 json> <내보낼 폴더> [history = 자동 판 가지의 지난 기록에서 앞 장을 찾음]     (어긋나면 1 로 끝나고 폴더를 만들지 않음 → 사이트는 앞 판 그대로)
 #   막는 것: 규칙에 없는 자리 · 사람이 지은 파일 덮기 · 표시 줄 없는 화면 · 그림이 아닌 그림 · 너무 큰 파일 · 갑자기 너무 많이 줄어듦
 #   붙드는 것: 처음 보는 명령(스크립트 · 창틀 · 보내는 칸 · 다른 곳으로 넘기기 · 그림 속 명령)이 든 장 → 그 한 장만 앞 장 그대로 두고 나머지는 나감 (v0.2 · 5운영-1227-07 · 모두 멈추면 대표 OK 받은 것까지 못 나가서)
 #   안 보는 것: 밖으로 가는 링크 · 꾸밈(style) · 글 내용
@@ -73,7 +73,7 @@ def scripts(t):   # 화면이 「하는 일」만 모음. 주석 · noscript · 
 
 def main(repo, mref, aref, rules, out, prev=None):
     R = json.load(open(rules, encoding='utf-8')); M = tree(repo, mref); A = tree(repo, aref); bad = []; hold = {}
-    Q = tree(repo, prev) if prev else {}
+    Q = tree(repo, prev) if prev and prev != 'history' else {}
     allow = [(re.compile(r['path']), r) for r in R['allow']]
     rule = lambda p: next((r for x, r in allow if x.fullmatch(p)), None)
     B = blobs(repo, [v[2] for v in A.values()] + [v[2] for v in Q.values()] + [v[2] for p, v in M.items() if rule(p)])
@@ -98,6 +98,12 @@ def main(repo, mref, aref, rules, out, prev=None):
             except UnicodeDecodeError: bad.append((p, '글자가 깨짐')); continue
             if r.get('mark') and not any(t.startswith(k) for k in r['mark']): bad.append((p, '표시 줄 없음')); continue
             if scripts(t) - known: hold[p] = Q.get(p) or (M.get(p) if not prev else None); continue   # 처음 보는 명령 → 이 한 장만 붙들어 둠(앞에 내보낸 장 그대로 · 없으면 안 내보냄)
+    if prev == 'history':   # 자동 판 가지의 지난 기록에서, 같은 잣대를 통과하는 가장 가까운 장을 찾음(붙든 채 여러 번 돌아도 앞 장이 안 사라짐)
+        for p in hold:
+            for c in git(repo, 'log', '-n', '40', '--format=%H', aref, '--', p).decode().split():
+                v = tree(repo, c).get(p)
+                if v and v[2] not in B: B.update(blobs(repo, [v[2]]))
+                if v and v[0] == '100644' and not scripts(B[v[2]].decode('utf-8', 'replace')) - known: hold[p] = v; break
     for p, v in hold.items():   # 붙든 장의 앞 판도 같은 잣대로 봄
         if v and (v[0] != '100644' or scripts(B[v[2]].decode('utf-8', 'replace')) - known): hold[p] = None
     A = {p: hold.get(p, v) for p, v in A.items() if hold.get(p, v)}
@@ -110,7 +116,9 @@ def main(repo, mref, aref, rules, out, prev=None):
     if os.path.exists(out): print('멈춤 · 폴더가 이미 있음'); return 1
     os.makedirs(out); tarfile.open(fileobj=io.BytesIO(git(repo, 'archive', mref))).extractall(out, filter='data')
     gone = [p for p in old if p not in A]
-    for p in gone: os.remove(os.path.join(out, p))
+    for p in gone:
+        q = os.path.join(out, p); os.remove(q)
+        while not os.listdir(os.path.dirname(q)): q = os.path.dirname(q); os.rmdir(q)   # 빈 폴더도 지움
     for p, v in A.items():
         q = os.path.join(out, p); os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'wb').write(B[v[2]])
     for d in ('.github',): shutil.rmtree(os.path.join(out, d), ignore_errors=True)
