@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v4.2 · 261227 · 2번 상품창 · 큰 글씨에서 화살표(.oAn) 가운데로 · 「선물권으로 만들어요」 줄이 두 줄이 되어 그림을 덮던 것 한 줄로 · [무손] 그 밖 v4.1
+/* ★ 현재 버전 ▶ card/make-one.js · v4.3 · 261227 · 2번 상품창 · 결제하고 돌아왔는데 이 파일이 늦게 뜨면 보내기 단추 대신 봉투 화면이 열리던 것 고침 · [무손] 그 밖 v4.2
+   (이전) card/make-one.js · v4.2 · 261227 · 2번 상품창 · 큰 글씨에서 화살표(.oAn) 가운데로 · 「선물권으로 만들어요」 줄이 두 줄이 되어 그림을 덮던 것 한 줄로 · [무손] 그 밖 v4.1
    (이전) card/make-one.js · v4.1 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감) · 그림을 골라 들어오면(?art=) 받는 분을 적기 전까지 고른 그림이 보임(마케-1225-08 ⑤) · 큰 글씨(130 · 200%)에서 단추가 화면 밖으로 안 나감 · [무손] 그 밖 v4.0
    (이전) card/make-one.js · v4.0 · 261225 · 총괄 · [대표 12/25 17:57] 갈래를 안 가리는 행사면 「선물권은 ○○ 그림만」 없음 · 새해 그림도 무료 표시 · [무손] 그 밖 v3.9
    (이전) card/make-one.js · v3.9 · 261225 · 상품 공사 · [대표 12/25 「26일부터 새해 무료 · 크리스마스 부품 그대로 · 그림만 갈아 끼움」] 선물권 한 줄을 행사 표 갈래(only)에 맞춰 — 새해 행사면 크리스마스 갈래에서 「선물권은 새해 그림만 돼요」 · [무손] 그 밖 v3.8
@@ -245,7 +246,8 @@
   /* 보내기 — 같은 화면에서 */
   var b7 = body('send'), wt = el('div', 'oWt', '<span></span>'), rt = el('button', 'oN', '다시 하기 ›'), busy7 = false, sigOf = ''; rt.type = 'button'; rt.onclick = function () { sigOf = ''; goSend(); }; wt.appendChild(rt);
   var bk = el('div', 'oBk'), k1 = pill('‹ 봉투 다시 보기', function () { open('env'); }), k2 = pill('✎ 카드 수정하기', function () { toast('고칠 줄의 「수정」을 눌러 주세요'); place('art'); }); bk.appendChild(k1); bk.appendChild(k2); b7.appendChild(bk);
-  b7.appendChild(wt); b7.appendChild($('sendp')); $('sendp').classList.remove('on'); $('sendp').scrollIntoView = function () { place('send'); };
+  var PD0 = !!(window.SENT && SENT.length && $('sendp').classList.contains('on'));   /* v4.3 이 파일보다 결제가 먼저 끝남 */
+  b7.appendChild(wt); b7.appendChild($('sendp')); if (!PD0) { $('sendp').classList.remove('on'); } $('sendp').scrollIntoView = function () { place('send'); };
   var HB = el('div', 'oHb', '♥'), HS = el('small', 'oHs', ''), HT = 0; wt.insertBefore(HB, wt.firstChild); wt.appendChild(HS);   /* v2.5 대표 14:24 「기다릴 땐 사랑으로 기다리는 표시 · 막연하게 기다리게 하지 말 것」 — 뛰는 하트 + 10초 · 25초 안내 */
   function say7(t, bad) { clearTimeout(HT); wt.hidden = !t; wt.children[1].textContent = t || ''; rt.hidden = !bad; var w = !!t && !bad; HB.hidden = !w; $('sendp').style.display = w ? 'none' : '';   /* 담는 동안 「카드가 준비됐어요」가 같이 뜨던 것 막음 */ HS.textContent = w ? '잠시만 기다려 주세요' : '';
     if (w) { HT = setTimeout(function () { HS.textContent = '조금 더 걸리고 있어요. 이 화면을 그대로 두세요'; HT = setTimeout(function () { HS.textContent = '인터넷이 느린 것 같아요. 화면을 닫지 말고 와이파이 · 데이터를 확인해 주세요'; }, 15000); }, 10000); } }
@@ -360,7 +362,7 @@
   function keep() { if (NO || sent) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = { at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
   function wipe() { NO = true; clearTimeout(KT); idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
   function start() {
-    if (sent || (window.SENT && SENT.length && $('sendp').classList.contains('on'))) { sent = true; done.env = 1; window.cur = 2; mode('group'); open('send'); return; }   /* v4.1 결제를 마치고 돌아온 분 — 보내기 단추가 이미 준비됐으면 1번으로 되돌리지 않음(뜨는 차례에 따라 1번으로 가 버리던 것) */
+    if (sent || (window.SENT && SENT.length && $('sendp').classList.contains('on'))) { sent = true; done.env = 1; window.cur = 2; mode('group'); open('send'); try { share(); } catch (eS) { } return; }   /* v4.1 결제를 마치고 돌아온 분 — 보내기 단추가 이미 준비됐으면 1번으로 되돌리지 않음(뜨는 차례에 따라 1번으로 가 버리던 것) */
     var a = Q.get('art'); if (a && KX[a] != null) { ST.cover = KX[a]; done.art = 1; artIn = true; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); }
     if (ST.cover == null) { ST.cover = GRP[NYF ? artG : 0][1][0]; if (NYF) { try { autoShape(); } catch (eN) { } } }   /* v3.7 ⑤ 12/26부터 첫 그림도 새해 그림 */
     try { autoShape(); } catch (eA) { }   /* v2.6 ?art= 로 새해 그림을 들고 오면 인사말도 새해 말로(전에는 크리스마스 말이 남음) */
@@ -372,6 +374,7 @@
     idb(function (db) {
       if (!db) { start(); return; }
       try { var q = db.transaction('d').objectStore('d').get('one'); q.onerror = start; q.onsuccess = function () {
+        if (PD0) { start(); return; }   /* v4.3 결제가 먼저 끝나 보내기 단추가 이미 준비됨 */
         var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
         try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : (o.step === 'send' ? 'env' : o.step || 'art'));

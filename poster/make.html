@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/make.html · v4.7 · 261225 · 총괄 · [상품-1225-05 ④] 명함에서 읽은 홈페이지를 홈페이지 칸에 채움(lf/biz.js v0.8 · 꼬리표 ?v=9) · [무손] 그 밖 v4.6 -->
+<!-- ★ 현재 버전 ▶ poster/make.html · v4.8 · 261227 · 2번 상품창 · [대표 12/27 22:47 유료 판매 준비 · 총괄-1214-60 ④ 「결제 뒤 공개」] 값이 켜져 있으면 결제 전에는 주소 · QR · 공유를 안 내주고 결제 상자를 먼저 보임 · 결제하면 그 자리에서 나옴 · 나중에 결제하러 오는 길(?pay=번호) · 이미 결제한 것은 다른 휴대폰에서 수정해도 결제 상자 안 나옴(카드 서버 v24 짝 · 옛 서버면 v4.7 그대로) · [무손] 그 밖 v4.7 -->
+<!-- (이전) poster/make.html · v4.7 · 261225 · 총괄 · [상품-1225-05 ④] 명함에서 읽은 홈페이지를 홈페이지 칸에 채움(lf/biz.js v0.8 · 꼬리표 ?v=9) · [무손] 그 밖 v4.6 -->
 <!-- (이전) poster/make.html · v4.6 · 261225 · 상품 공사 · [총괄-1225-10 끝까지 점검] ① 예약 · 홈페이지 칸에 공유 글째 붙이면 링크만 골라 담음 · 링크가 아니면 그 자리에서 알림(전에는 만든 뒤 단추가 말없이 사라짐) ② 다시 들어왔을 때 위 띠 이름 = 지금 화면 ③ 미리 보기 그림을 홍보 페이지 것으로 · [무손] 그 밖 v4.5 -->
 <!-- (이전) poster/make.html · v4.5 · 261219 · 상품 공사 · [총괄-1219-25] 만들기 · 저장 기다리는 동안 뛰는 하트 「홍보 페이지를 사랑으로 담고 있어요」 + 10초 · 25초 안내(마음 카드와 같은 꼴) · [무손] 그 밖 v4.4 -->
 <!-- ★ 현재 버전 ▶ poster/make.html · v4.4 · 261215 · 상품 공사 · [총괄-1215-20 ⑥ · 대표 12/15 14:13 「왜 하는 건지 먼저」] 기본 정보 화면 채우기 셋 앞에 「상호 · 전화 · 주소를 넣으면 홍보 페이지에 그대로 나와요」 · lf/biz.js 꼬리표 ?v=8(v0.7 설명 한 줄이 바로 보이게) · [무손] 그 밖 v4.3 전부 -->
@@ -208,14 +209,15 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 
   <!-- 다 만든 뒤 -->
   <div id="done" style="display:none">
-    <div class="note" style="background:var(--donebg);color:var(--done);font-weight:600">홍보 페이지를 만들었어요</div>
-    <div class="box" style="text-align:center">
+    <div class="note" id="doneNote" style="background:var(--donebg);color:var(--done);font-weight:600">홍보 페이지를 만들었어요</div>
+    <div class="box" id="lockBox" style="display:none;text-align:center"><h3>결제하면 주소와 QR이 나와요</h3><p class="willshow">지금은 이 휴대폰에서만 볼 수 있어요.</p><a class="btn sub" id="lockView" href="#" style="margin-top:12px">미리 보기</a><a class="btn sub" id="lockEdit" href="#" style="margin-top:8px">수정하기</a></div>
+    <div class="box" id="urlBox" style="text-align:center">
       <h3>이 홍보 페이지의 주소와 QR</h3>
       <div class="done-url" id="doneUrl"></div>
       <div class="bigqr" id="bigQr"></div>
       <p class="willshow">내용을 수정해도 주소와 QR은 그대로예요. 현수막 · 인쇄물에 이 QR을 찍어 쓰세요.</p>
     </div>
-    <div class="acts" style="margin-top:14px">
+    <div class="acts" id="doneActs" style="margin-top:14px">
       <a class="btn main" id="doneView" href="#">홍보 페이지 보기</a>
       <div class="row2"><button class="btn sub" type="button" onclick="shareIt()">공유하기</button><button class="btn sub" type="button" onclick="copyLink()">링크 복사</button></div>
       <button class="btn sub" type="button" onclick="qrDown()">QR 내려받기</button>
@@ -397,25 +399,27 @@ function submit(){
       if(!d||!d.ok){ btn.disabled=false; btn.textContent=EDIT?'저장':'모바일 홍보 페이지 만들기';
         toast(d&&d.msg?d.msg:d&&d.code==='key'?'이 휴대폰에서 만든 홍보 페이지만 수정할 수 있어요':'저장하지 못했어요. 쓰던 내용은 그대로 있어요. 잠시 뒤 다시 해 주세요.'); return; }
       keep(d.p,d.k,S.p.title); try{localStorage.removeItem(DKEY);}catch(x){}
-      showDone(d.p,d.k,S.p.title);
+      showDone(d.p,d.k,S.p.title,d);
     }).catch(function(){ hWait(0); btn.disabled=false; btn.textContent=EDIT?'저장':'모바일 홍보 페이지 만들기'; toast('저장하지 못했어요. 쓰던 내용은 그대로 있어요. 인터넷 연결을 확인한 뒤 다시 해 주세요.'); });
 }
-function showDone(p,k,title){
+function showDone(p,k,title,d){   /* v4.8 d = 서버 답(grade · unpaid) · 옛 서버면 없음 */
+  var lock=!!(d&&d.unpaid), g=d&&d.grade; $('lockBox').style.display=lock?'block':'none'; $('urlBox').style.display=$('doneActs').style.display=lock?'none':''; $('doneNote').textContent=lock?'홍보 페이지를 저장했어요':'홍보 페이지를 만들었어요'; $('lockView').href='/poster/?p='+p; $('lockEdit').href='/poster/make.html?p='+p;
   DONE=L.SITE+'?p='+p; $('wiz').style.display='none'; $('lead').style.display='none'; $('resumeNote').style.display='none';
   $('done').style.display='block'; $('doneUrl').textContent=DONE; $('bigQr').innerHTML=L.qr(DONE,4); $('doneView').href='/poster/?p='+p;
   if(title){ S.p.title=title; }
-  drawMine(); window.scrollTo(0,0);
+  drawMine(); window.scrollTo(0,0); try{ if(window.LFX_crumb){ LFX_crumb('모바일 홍보 페이지 만들기','다 됐어요'); } }catch(x){}
   /* 유료 결제 — 결제 서버에 값이 있을 때만 상자가 보임(/lf/pay-one.js) */
-  if(window.LFPayOne&&k){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'모바일 홍보 페이지',extra:{p:p,t:title||''}}); }
+  if(window.LFPayOne&&k&&(lock||!g||LFPayOne.paidIds()[p])){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'모바일 홍보 페이지',note:'홍보 페이지 공개 1건 · 부가세 포함 · 만들기와 미리 보기는 무료예요',extra:{p:p,t:title||''}}); }
+  else { $('payOne').innerHTML=''; }
 }
 function payBack(r){
-  if(!r){return;} var x=(r.pend&&r.pend.extra)||null, pk=function(){ return (keys()[x.p]||{}).k||((r.pend.items||[])[0]||{}).k||''; };
-  if(x&&x.p){ showDone(x.p,pk(),x.t); }
+  if(!r){return;} hWait(0); var x=(r.pend&&r.pend.extra)||null, pk=function(){ return (keys()[x.p]||{}).k||((r.pend.items||[])[0]||{}).k||''; };
+  if(x&&x.p){ showDone(x.p,pk(),x.t,r.state==='paid'?{grade:'유료'}:{grade:'결제 전',unpaid:true}); }
   if(r.state==='paid'){ toast('결제가 끝났어요. 유료 홍보 페이지가 됐어요'); }
-  else if(r.state==='linkfail'){ toast('결제는 끝났어요. 유료 홍보 페이지로 바꾸는 중이에요');
-    var n=0; (function again(){ if(++n>3){ toast('유료 홍보 페이지로 바꾸지 못했어요. 카카오톡으로 알려 주세요'); return; }
-      setTimeout(function(){ LFPayOne.relink(r.pend,function(y){ if(y.state==='paid'){ if(x&&x.p){ showDone(x.p,pk(),x.t); } toast('유료 홍보 페이지가 됐어요'); } else { again(); } }); },4000); })(); }
-  else { toast(r.msg||'결제가 끝나지 않았어요'); }
+  else if(r.state==='linkfail'){ toast('결제는 끝났어요. 유료 홍보 페이지로 바꾸는 중이에요'); $('payOne').innerHTML=''; $('doneNote').textContent='결제가 끝났어요. 공개하는 중이니 이 화면을 그대로 두세요';
+    var n=0; (function again(){ if(++n>3){ var lm='결제는 끝났는데 공개하지 못했어요. 다시 결제하지 마시고 카카오톡으로 주문번호를 알려 주세요 · '+((r.pend||{}).oid||''); toast(lm); $('doneNote').textContent=lm; $('payOne').innerHTML=''; return; }
+      setTimeout(function(){ LFPayOne.relink(r.pend,function(y){ if(y.state==='paid'){ if(x&&x.p){ showDone(x.p,pk(),x.t,{grade:'유료'}); } toast('유료 홍보 페이지가 됐어요'); } else { again(); } }); },4000); })(); }
+  else { toast(r.msg||'결제가 끝나지 않았어요'); if(r.wait||!r.pend){ $('doneNote').textContent=r.msg; } }   /* v4.8 사라지는 알림만으로 끝내지 않음 */
 }
 function copyLink(){
   function ok(){toast('링크를 복사했어요');} function fail(){toast('링크를 복사하지 못했어요');}
@@ -443,10 +447,16 @@ function drawMine(){
 
 /* ── 시작 ── */
 (function start(){
-  if(window.LFPayOne){ LFPayOne.resume('poster',payBack); }
+  if(window.LFPayOne){ (function(){ var w=/[?&]cpay=1/.test(location.search),p=null; try{ p=LFPayOne.pending(); }catch(x){} if(p&&p.kind==='poster'&&(w||p.pk||p.confirmed)){ hWait(1); $('hWait').querySelector('.ht').textContent='결제를 확인하고 있어요'; } })(); LFPayOne.resume('poster',payBack); }
   fetch(L.API+'?a=ping').then(function(r){return r.json();}).then(function(d){ SRV=!!(d&&d.poster); if(!SRV){ $('srvNote').style.display='block'; } if(S.step==='prev'){ $('nextBtn').disabled=!SRV; } })
     .catch(function(){ SRV=false; $('srvNote').style.display='block'; });
   var dr=null; try{ dr=JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(x){}
+  var PAYID=Q.get('pay')||'', pk0=(keys()[PAYID]||{}).k||'';   /* v4.8 저장만 해 둔 것을 나중에 결제하러 옴 */
+  if(PAYID&&!Q.get('cpay')){
+    if(!pk0){ $('wiz').innerHTML='<div class="state"><b>이 휴대폰에서 만든 홍보 페이지가 아니에요</b>만든 휴대폰에서 결제해 주세요.</div>'; return; }
+    fetch(L.API+'?a=pget&p='+encodeURIComponent(PAYID)+'&k='+encodeURIComponent(pk0)+'&pv=1').then(function(r){return r.json();}).then(function(d){ if(!d||!d.ok){ toast('홍보 페이지를 불러오지 못했어요'); return; } showDone(PAYID,pk0,d.poster.title,{grade:d.grade,unpaid:d.unpaid}); }).catch(function(){ toast('홍보 페이지를 불러오지 못했어요'); });
+    return;
+  }
   if(EDIT){
     $('lead').innerHTML='<b>홍보 페이지 수정</b> · 주소와 QR은 그대로예요.';
     var k=(keys()[EDIT]||{}).k;
@@ -456,7 +466,7 @@ function drawMine(){
       if(!d||!d.ok){ toast('홍보 페이지를 불러오지 못했어요'); show('kind'); return; }
       var p=d.poster; S.kind=p.kind; S.art=p.art||'none'; S.p={}; FIELDS.forEach(function(f){ S.p[f]=p[f]||''; }); S.p.telOn=p.telOn; S.p.smsOn=p.smsOn; S.p.mapOn=p.mapOn; S.p.bcard=p.bcard||'';
       fillFields(); show('title');
-      if(d.has&&d.has.photo){ fetch(L.API+'?a=pmedia&p='+encodeURIComponent(EDIT)).then(function(r){return r.json();}).then(function(m){ if(m&&m.ok){ S.photo=m.data; } }).catch(function(){}); }
+      if(d.has&&d.has.photo){ fetch(L.API+'?a=pmedia&p='+encodeURIComponent(EDIT)+'&k='+encodeURIComponent(k)).then(function(r){return r.json();}).then(function(m){ if(m&&m.ok){ S.photo=m.data; } }).catch(function(){}); }
     }).catch(function(){ toast('홍보 페이지를 불러오지 못했어요'); show('kind'); });
     return;
   }
@@ -469,7 +479,7 @@ function drawMine(){
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('file'));</script>
 <script>window.LF_WAY={home:function(){location.href='/poster/make.html';return true}};</script>
 <script src="/lf/frame.js?v=56.2"></script>
-<script>if(window.LFX_crumb&&document.getElementById('wiz')){ var _n=S.step==="more"?L.kind(S.kind).more:NAME[S.step]; if(_n){ LFX_crumb('모바일 홍보 페이지 만들기',_n); } }
+<script>if(window.LFX_crumb&&document.getElementById('wiz')){ var _n=$('done').style.display==='block'?'다 됐어요':S.step==="more"?L.kind(S.kind).more:NAME[S.step]; if(_n){ LFX_crumb('모바일 홍보 페이지 만들기',_n); } }
 if(document.getElementById('path')){ document.getElementById('path').style.display='none'; }</script>
 </body>
 </html>
