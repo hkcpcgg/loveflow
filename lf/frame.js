@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v56.6 · 261227 · 총괄-1227-02 · 손님 결과물 맨 아래 「© 해」가 1월 1일에 저절로 바뀜 · [무손] 그 밖 v56.5 전부
+   현재 버전 ▶ lf/frame.js · v56.7 · 261227 · 총괄-1227-03 · 「홈 화면에 추가」 띠가 「‹ 이전」 · 「구매하기」를 덮던 것 고침 · 큰 글씨에서 띠가 길어지던 것 고침 · 도화지 말 「손그림」(마케-1227-06) · [무손] 그 밖 v56.6 전부
+   (이전) lf/frame.js · v56.6 · 261227 · 총괄-1227-02 · 손님 결과물 맨 아래 「© 해」가 1월 1일에 저절로 바뀜 · [무손] 그 밖 v56.5 전부
    (이전) lf/frame.js · v56.5 · 261225 · 총괄 · [우리-1225-11 ③] 휴대폰 글씨를 크게 한 분(200%)의 좁은 화면에서 위 띠 「로그인」이 오른쪽으로 잘리던 것 → 자리에 맞게 두 단추를 함께 줄임(안 넘치면 그대로) · [무손] 그 밖 v56.4 전부
    (이전) lf/frame.js · v56.4 · 261219 · 총괄-1219-43 · 무료 카드 기간(12/25까지) 카드 만들기 · 카드 홈 · 내 카드 · 짧은 주소는 카톡 안에서 그대로(바깥으로 안 튕김 · 판매용 ?sale= 만 넘김) · [무손] 그 밖 v56.3 전부
    (이전) lf/frame.js · v56.3 · 261218 13:10 · 총괄 · 손님 결과물 두 줄 밑에 「사랑흐름 서비스 ▾」(공통 부품 lf/svc-more.js · 우리-1218-06 · 07). [무손] 그 밖 전부.
@@ -190,7 +191,7 @@ window.LFKakaoOut = function (u, auto) {
     ] },
     { k: 'taste', t: '마음 전하기', ic: 'spark', c: '#8A6FC9', sub: '무료', items: [   /* ★v15 71차 말 */
       { t: '마음 한마디', s: '오늘 마음을 한마디로', ic: 'word', c: '#E59273', u: '/hanmadi/' },
-      { t: '삐뚤빼뚤 마음 도화지', s: '손가락으로 그려 보내기', ic: 'draw', c: '#8A6FC9', u: '/draw/' },
+      { t: '삐뚤빼뚤 마음 도화지', s: '손그림으로 보내기', ic: 'draw', c: '#8A6FC9', u: '/draw/' },
       { t: '관계 나침반', s: '내 관계를 다섯 가지로 살펴봐요', ic: 'compass', c: '#1D9E75', u: '/compass.html' }
     ] },
     { k: 'buy', t: '사랑흐름 여행', ic: 'ticket', c: '#E58A5F', items: [
@@ -779,6 +780,7 @@ window.LFKakaoOut = function (u, auto) {
     + '#lfhBand .tx{flex:1 1 auto!important;min-width:0!important;font-size:14px!important;line-height:1.35!important;white-space:normal;word-break:keep-all;writing-mode:horizontal-tb}'
     + '#lfhBand .go{width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:8px 13px!important;font-size:13px!important;line-height:1!important;white-space:nowrap!important;flex:none!important;box-shadow:none!important}'
     + '#lfhBand .x{width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:4px 2px!important;font-size:17px!important;flex:none!important;background:none!important;color:#7A8796!important;box-shadow:none!important}'
+    + '#lfhBand.big{flex-wrap:wrap}#lfhBand.big .tx{flex:1 1 0!important}#lfhBand.big .x{order:2}#lfhBand.big .go{order:3;flex:1 1 100%!important;padding:10px 6px!important}'
     + '#lfhBand img{width:30px!important;height:30px!important;max-width:none!important}'
     + '.lfh-band .tx{flex:1;min-width:0;font-weight:600}'
     + '.lfh-band .go{flex:none;border:0;border-radius:18px;padding:8px 13px;background:#1E4A76;color:#fff;font:600 13px/1 inherit;font-family:inherit}'
@@ -821,7 +823,7 @@ window.LFKakaoOut = function (u, auto) {
     if (!isPhone || inApp || standalone() || closed() || document.getElementById('lfhBand')) { return; }
     if (document.documentElement.classList.contains('admm') || document.body.classList.contains('admm') || document.body.classList.contains('desk')) { return; }
     css();
-    var b = document.createElement('div'); b.className = 'lfh-band'; b.id = 'lfhBand';
+    var room = null, b = document.createElement('div'); b.className = 'lfh-band'; b.id = 'lfhBand';
     b.innerHTML = '<img src="/icon-192.png" alt=""><div class="tx">' + '홈 화면에 두고 바로 여세요</div>'
       + '<button type="button" class="go">홈 화면에 추가</button><button type="button" class="x" aria-label="닫기">✕</button>';
     var top = document.getElementById('lfxTop');
@@ -836,11 +838,20 @@ window.LFKakaoOut = function (u, auto) {
       var tb = 0; try { if (top) { var tr = top.getBoundingClientRect(); var tp = getComputedStyle(top).position; if (tp === 'fixed' || tp === 'sticky') { tb = Math.max(0, tr.bottom); } } } catch (e) {}
       b.style.cssText = 'position:fixed;left:0;right:0;top:' + tb + 'px;z-index:2147482000;box-shadow:0 4px 12px rgba(14,23,54,.15)';
       document.body.appendChild(b);
+      /* ★v56.7 떠 있는 띠가 화면 위쪽 단추(「‹ 이전」 · 큰 글씨의 「구매하기」)를 덮던 것 → 띠 높이만큼 본문을 내림 · 띠를 닫으면 되돌림 */
+      var own = document.body.style.paddingTop, base = 0; try { base = parseFloat(getComputedStyle(document.body).paddingTop) || 0; } catch (e) {}
+      var bbk = document.querySelector('.lfx-back');
+      room = function () { if (bbk && /fixed/.test(getComputedStyle(bbk).position)) { bbk.style.top = b.parentNode ? (tb + b.offsetHeight) + 'px' : ''; } document.body.style.setProperty('padding-top', (b.parentNode ? base + b.offsetHeight : base) + 'px', 'important'); if (!b.parentNode) { document.body.style.removeProperty('padding-top'); if (own) { document.body.style.paddingTop = own; } } };
+      room(); try { new ResizeObserver(function () { if (b.parentNode) { room(); } }).observe(b); } catch (e) {}
     } else if (topIn) { top.parentNode.insertBefore(b, top.nextSibling); } else { document.body.insertBefore(b, document.body.firstChild); }
+    /* ★v56.7 휴대폰 글씨를 크게 한 분: 띠 글이 한두 글자씩 세로로 서서 띠가 화면의 3분의 1을 넘던 것 → 단추를 아랫줄로 */
+    function big() { var tx = b.querySelector('.tx'); if (b.parentNode && !/ big/.test(b.className) && tx.offsetHeight > 3.2 * parseFloat(getComputedStyle(tx).lineHeight || 19)) { b.className += ' big'; } }
+    big(); try { new ResizeObserver(big).observe(b); } catch (e) {}
     b.querySelector('.go').onclick = add;
-    b.querySelector('.x').onclick = function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} b.parentNode.removeChild(b); };
+    b.querySelector('.x').onclick = function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} b.parentNode.removeChild(b); if (room) { room(); } };
+    b.lfRoom = function () { if (room) { room(); } };
   }
-  window.addEventListener('appinstalled', function () { EV = null; var b = document.getElementById('lfhBand'); if (b) { b.parentNode.removeChild(b); } });
+  window.addEventListener('appinstalled', function () { EV = null; var b = document.getElementById('lfhBand'); if (b) { b.parentNode.removeChild(b); if (b.lfRoom) { b.lfRoom(); } } });
   function start() { setTimeout(band, 300); }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
