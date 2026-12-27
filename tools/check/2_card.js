@@ -1,4 +1,4 @@
-/* 마음 카드(card) 끝까지 점검 v1.2 · 2상품 · 2026-12-27 선물권 카드를 나중에 수정해 저장(55 · 66) 더함 · v1.1 · 2026-12-26 새 무료 기준(대표 12/25 22:41 · gift-door-1226) · v1 2026-12-25 (대표 12/25 19:47 「ok」 1번)
+/* 마음 카드(card) 끝까지 점검 v1.3 · 2상품 · 2026-12-27 겨울 그림 열넷(68 · 69) 더함 · v1.2 · 2026-12-27 선물권 카드를 나중에 수정해 저장(55 · 66) 더함 · v1.1 · 2026-12-26 새 무료 기준(대표 12/25 22:41 · gift-door-1226) · v1 2026-12-25 (대표 12/25 19:47 「ok」 1번)
    쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_card.js --code=<마음카드 Code.gs 23판> [--base=https://www.loveflow.ai.kr] [--server=/home/claude/loveflow-server] [--shots=폴더] [--json=out.json] [--at=2026-12-26T01:00:00+09:00] [--fit]
    · 화면 = 실서버(또는 --base) · 카드 서버 = 진짜 Code.gs 를 견본 시트 위에서 돌림(tools/gas.js) → 손님 자료 · 실서버 시트 · 선물권 수는 안 건드림
    · ★ 저장소 loveflow-server/card/Code.gs 는 10판이라 쓰지 않음 · 드라이브 「서버원본_①마음카드_v23_…」 을 받아 --code 로 줌
@@ -122,6 +122,14 @@ async function newyear() {
   await p.click('#lfevGo'); await p.waitForTimeout(3000); const id = Object.keys(await keys(p))[0]; await p.locator('button:has-text("여러 명에게 보내기")').click(); await p.waitForTimeout(600); const sh = await p.evaluate(() => (window.__sh || [])[0]); chk(sh && sh.text.includes('/c/n/?' + id), '52 새해 카드 여러 명 주소 = /c/n/', JSON.stringify(sh)); const r = row(id); chk(!/크리스마스|성탄|메리/.test(r['인사말']) && /받으세요/.test(r['인사말']), '53 새해 인사말', r['인사말']);
   const q = await open(c, '/c/n/?' + id, 6000); chk(/시험 모임/.test(await body(q)), '54 /c/n/ 로 새해 카드 열림', q.url()); await resave(c, id, '55 새해 카드'); await c.close();
 }
+async function winter() {   /* v1.3 「동양풍」 · 「귀여운」 겨울 그림 — 새해 글 · 새해 카톡 문 · 줄무늬 없음 · 크리스마스 갈래는 성탄 글 그대로 */
+  const BADW = /성탄|크리스마스|메리|산타/, c = await phone(), p = await open(c, '/card/make.html', 4500); let n = 0; const bad = [];
+  for (const g of ['동양풍', '귀여운']) { await p.click('#oR .oC button:has-text("' + g + '")'); await p.waitForTimeout(500); const k = await p.locator('#oA button').count(); for (let i = 0; i < k; i++) { await p.locator('#oA button').nth(i).evaluate(x => x.click()); await p.waitForTimeout(80); n++; const r = await p.evaluate(() => [ART[ST.cover].k, GRE.map(x => x[1]).concat(msgFor(recipients()[0] || { to: '' }))]); if (r[1].some(x => BADW.test(x))) { bad.push(r[0]); } } }
+  chk(n >= 14 && !bad.length, '68 겨울 그림 ' + n + '장 › 인사말에 성탄 말 없음', bad.join()); await p.click('#oR .oC button:has-text("크리스마스")'); await p.waitForTimeout(500); await p.locator('#oA button').nth(1).click(); await p.waitForTimeout(300); chk(await p.evaluate(() => GRE.some(x => /성탄/.test(x[1]))), '69 크리스마스 갈래를 고르면 성탄 글 그대로');
+  await p.click('#oR .oC button:has-text("동양풍")'); await p.waitForTimeout(500); await p.locator('#oA button').nth(4).click(); await H(p, 'who'); await p.fill('#allName', '회원 여러분께'); await H(p, 'msg'); await H(p, 'sig'); await p.fill('#from', '시험 모임'); await H(p, 'biz'); await H(p, 'env'); await p.waitForTimeout(800); await H(p, 'send'); await p.waitForSelector('#lfevGo', { timeout: 20000 }).catch(() => { }); await p.click('#lfevGo'); await p.waitForTimeout(3000); const id = Object.keys(await keys(p))[0], r = row(id);
+  chk(!BADW.test(r['인사말']) && /새해 복/.test(r['인사말']) && !/holly|gift-1|check-|tree|santa/.test(r['꾸러미']), '68-1 저장된 글 · 봉투 · 우표도 새해', r['인사말'] + ' ' + r['꾸러미']); await p.locator('button:has-text("여러 명에게 보내기")').click(); await p.waitForTimeout(600); const sh = await p.evaluate(() => (window.__sh || [])[0]); chk(sh && sh.text.includes('/c/n/?' + id), '68-2 여러 명 주소 = 새해 미리 보기(/c/n/)', JSON.stringify(sh));
+  const c2 = await phone(), q = await open(c2, '/card/?c=' + id + '&open=1', 6000); await shot(q, '겨울그림받음'); chk(await q.evaluate(() => document.getElementById('frame').classList.contains('plain')), '68-3 받는 화면에 크리스마스 줄무늬 없음'); await c2.close(); await resave(c, id, '68-4 겨울 그림 카드'); await c.close();
+}
 async function photo() {
   const c = await phone(), p = await open(c, '/card/make.html', 4500), f = '/tmp/2card_photo.jpg'; if (!fs.existsSync(f)) { const s = await c.newPage(); await s.setContent('<div style="width:360px;height:500px;background:linear-gradient(#2a6,#fc6);font:40px sans-serif">시험</div>'); await s.screenshot({ path: f, type: 'jpeg' }); await s.close(); }
   await p.setInputFiles('#fileP', f); await p.waitForTimeout(2500); await shot(p, '내사진'); const cr = p.locator('button:visible', { hasText: /이대로|사용|확인|완료/ }); if (await cr.count()) { SEE.push('사진 고른 뒤 단추: ' + await cr.first().innerText()); }
@@ -170,7 +178,7 @@ async function paid() {   /* v1.1 그냥 온 분 · 판매 주소 = 결제 상�
 (async () => {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined, args: ['--autoplay-policy=no-user-gesture-required'] });
   const c = await part('만들기', making); if (C1) { await part('받기', recv); if (c) { await part('다시 열기', () => again(c)); } await part('남', others); }
-  await part('새해', newyear); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
+  await part('새해', newyear); await part('겨울 그림', winter); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
   await br.close(); console.log('== ' + BASE + (AT ? ' · 시계 ' + AT : '') + ' · 서버 ' + g.run('CARD_VER') + '판 견본'); BAD.forEach(x => console.log('✗ ' + x)); OK.forEach(x => console.log('○ ' + x)); SEE.forEach(x => console.log('· ' + x)); if (BLOCK.size) { console.log('· 막은 다른 서버 부름: ' + [...BLOCK].join(' , ')); }
   fitSay(); console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); if (arg('json', '')) { fs.writeFileSync(arg('json'), JSON.stringify({ base: BASE, ok: OK, bad: BAD, see: SEE, hit: HIT }, null, 1)); } process.exit(BAD.length ? 1 : 0);
 })();
