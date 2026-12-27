@@ -1,4 +1,5 @@
-/* ★ card/pack.js · v2.2 · 261220 · 상품 공사 · [대표 12/20 15:02 「새해는 새해 우표 · 사랑흐름 도장 원형 · 디테일 · 福은 뭐야」] 새해 우표 넷(붉은 양 · 해돋이 · 방패연 · 정미년 · ny) — random(true)일 때만 · 크리스마스 무작위에는 안 섞임 · 사랑흐름(lf) 동그란 도장을 겹 테 · 둘레 글(LOVE FLOW · 사랑흐름) · 인주 결로 · [무손] 그 밖 v2.1 */
+/* ★ card/pack.js · v2.3 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 짙은 봉투에서 이름 도장은 금빛 · 크라프트에서는 짙은 붉은빛(chopInk · chop 셋째 자리에 봉투 이름) · 크라프트 끈을 글씨 밖 왼쪽 · 아래로 · [무손] 그 밖 v2.2 */
+/* (이전) ★ card/pack.js · v2.2 · 261220 · 상품 공사 · [대표 12/20 15:02 「새해는 새해 우표 · 사랑흐름 도장 원형 · 디테일 · 福은 뭐야」] 새해 우표 넷(붉은 양 · 해돋이 · 방패연 · 정미년 · ny) — random(true)일 때만 · 크리스마스 무작위에는 안 섞임 · 사랑흐름(lf) 동그란 도장을 겹 테 · 둘레 글(LOVE FLOW · 사랑흐름) · 인주 결로 · [무손] 그 밖 v2.1 */
 /* (이전) ★ card/pack.js · v2.1 · 261218 18:10 · 총괄 · [대표 17:50 「하얀 꽃 · 꽃말 어디 갔지」] 12/14 대표 OK 흰 포인세티아 + 두 줄을 선물 빨강 봉투(gift)에 붙임 · LFPack.orn(t) · ornLines(t) 로 카톡 그림도 같게 · [무손] v2.0 전부 */
 /* (이전) ★ card/pack.js · v2.0 · 261218 17:50 · 총괄 · [대표 17:43 「며칠 전 지어 놓은 빨간 봉투 어디 갔지」] 대표 선물권 빨간 봉투(gift-1)와 금빛 하트 봉인(gold)을 원본에 넣음 · 다른 화면도 이 이름으로 꺼내 씀 · [무손] 그 밖 v1.9 전부 */
 /* (이전) ★ card/pack.js · v1.9 · 261218 · 총괄 · [대표 17:16] 보딩 패스 · 옛 우체국 봉투의 덮개 밑 글(끝만 비침) 걷음 · [무손] 그 밖 v1.8 전부 */
@@ -78,7 +79,7 @@
       /* v1.9 덮개 밑에 비치던 「사랑흐름 우체국 · 항공」 글 걷음(대표 12/18 17:16) */
     } else if (e.t === 'kraft') {
       for (var g = 0; g < 40; g++) { o += '<circle cx="' + ((g * 53) % 400) + '" cy="' + ((g * 37) % 300) + '" r="' + (1 + g % 2) + '" fill="' + m + '" opacity=".35"/>'; }
-      o += '<path d="M0 150H400M200 0V300" stroke="#F3E7CF" stroke-width="5" opacity=".85"/><path d="M188 138q12 -24 24 0q-12 10 -24 0zM188 162q12 24 24 0" fill="none" stroke="#F3E7CF" stroke-width="4"/>';
+      o += '<path d="M0 279H400M15 0V300" stroke="#F3E7CF" stroke-width="5" opacity=".85"/><path d="M15 279q-14 -16 -3 -19q9 0 3 19q14 -16 19 -6q1 9 -19 6" fill="none" stroke="#F3E7CF" stroke-width="3"/>';
     } else if (e.t === 'saek') {
       var band = ['#C8202F', '#F08A24', '#F5C842', '#2F7D4F', '#2F6FB5', '#8E3B8E'];
       band.forEach(function (col, i) { o += '<rect x="0" y="' + (i * 7) + '" width="400" height="7" fill="' + col + '"/><rect x="0" y="' + (282 + i * 3) + '" width="400" height="3" fill="' + col + '"/>'; });
@@ -199,7 +200,10 @@
     for (var i = 0; i < pos.length && i < c.length; i++) { t += '<text x="' + pos[i][0] + '" y="' + pos[i][1] + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="' + RED + '" font-family="serif">' + esc(c[i]) + '</text>'; }
     return svg('0 0 100 100', '<circle cx="50" cy="50" r="45" fill="none" stroke="' + RED + '" stroke-width="6"/>' + t, ' width="100%" height="100%"');
   }
-  function chop(k, from) {
+  /* v2.3 봉투 색에 맞춘 도장 빛 — 밝은 봉투는 붉은빛 그대로('') · 사랑흐름 동그란 도장(lf)은 바탕이 차 있어 그대로 */
+  function chopInk(env) { var e = env && envOf(env); return !e || e.k !== env ? '' : e.t === 'kraft' ? '#6E1019' : light(e.c[0]) ? '' : '#F2D08A'; }
+  function chop(k, from, env) { var s = chop0(k, from), i = s.indexOf('lfpkInk') < 0 ? chopInk(env) : ''; return i ? s.split(RED).join(i) : s; }
+  function chop0(k, from) {
     if (txtOf(k)) { return txtRound(k) ? circ(txtOf(k)) : sq(txtOf(k)); }   /* v1.5 직접 써넣은 글자 · v1.6 네모(t-) · 동그라미(o-) */
     if (k === 'maeum') { return sq('心'); }   /* v1.2 대표 15시 29분 「마음은 한자 心 으로」 */
     if (k === 'bok') { return sq('福'); }
@@ -252,6 +256,7 @@
     + '.lfpk-st .pm{position:absolute;right:22%;top:28%;width:100%;opacity:.95;transform:rotate(-8deg)}'
     + '.lfpk-sl{display:block;width:100%;height:100%}'
     + '.lfpk-chop{display:inline-block;width:46px;height:46px;vertical-align:middle;margin-left:6px;opacity:.88;transform:rotate(-4deg)}'
+    + ['dk', '#F2D08A', 'kr', '#6E1019'].reduce(function (a, x, i, L) { return i % 2 ? a : a + '.lfpk-' + x + ' .lfpk-chop [fill="' + RED + '"]:not(circle){fill:' + L[i + 1] + '}.lfpk-' + x + ' .lfpk-chop [stroke="' + RED + '"]{stroke:' + L[i + 1] + '}'; }, '')   /* v2.3 */
     + '.lfpk-chop.wide{width:96px;height:30px}'
     + '.lfpk-chop.hit{animation:lfpkHit .5s ease-out}@keyframes lfpkHit{0%{transform:scale(1.6) rotate(-4deg);opacity:0}60%{transform:scale(.94) rotate(-4deg);opacity:.95}100%{transform:scale(1) rotate(-4deg)}}'
     + '.lfpk{margin:14px 0 4px;text-align:left}.lfpk .row{margin:10px 0 0}.lfpk .lb{font-size:13.5px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:8px}'
@@ -285,6 +290,7 @@
     if (!el) { return; }
     css(); p = fix(p); info = info || {};
     var e = envOf(p.env), bg = uri(envSvg(p.env));
+    var ci = chopInk(p.env); el.classList.toggle('lfpk-dk', ci === '#F2D08A'); el.classList.toggle('lfpk-kr', ci === '#6E1019');   /* v2.3 이름 도장 빛 */
     var back = el.querySelector('.back'), flap = el.querySelector('.flap'), front = el.querySelector('.front'), seal = el.querySelector('.seal');
     if (back) { back.style.background = bg + ' center/cover no-repeat,' + e.c[0]; }
     if (front && info.pocket) { front.style.background = 'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06)),' + bg + ' center/cover no-repeat'; }
@@ -346,6 +352,6 @@
     return { get: function () { return p; }, set: function (x) { p = fix(x); draw(); }, redraw: draw };
   }
 
-  window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopHtml: chopHtml, txtCode: txtCode, txtOf: txtOf, txtRound: txtRound,
+  window.LFPack = { ENV: ENV, STAMP: STAMP, CHOP: CHOP, SEAL: SEAL, SOUND: SOUND, random: random, fix: fix, dress: dress, chop: chop, chopInk: chopInk, chopHtml: chopHtml, txtCode: txtCode, txtOf: txtOf, txtRound: txtRound,
     envSvg: envSvg, nyEnv: nyEnv, orn: orn, ornLines: ornLines, stampSvg: stampSvg, sealSvg: sealSvg, postSvg: postSvg, postDate: postDate, sound: sound, picker: picker, nameOf: nameOf, today: today };
 })();
