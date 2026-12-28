@@ -1,4 +1,4 @@
-# ★ 현재 버전 ▶ .github/workflows/nightly-check.yml · v1.1 · 261228 · [0번 총괄창 · 대표 12/28 22:21] 카카오톡 안 선물권 길 점검(std/check/kakao-gift.js)을 매일 밤 함께 돌림 · 5번 운영창 검수 전
+# ★ 현재 버전 ▶ .github/workflows/nightly-check.yml · v1.1 · 261228 · [0번 총괄창 · 대표 12/28 22:21] 상품 시험 셋(카카오톡 길 · 무료와 유료 · 이름 꼭)을 매일 밤 함께 돌림 · 5번 운영창 검수 전
 # (이전) v1 · 261213 · [총괄-1213-37 ④] 매일 밤 자동 전수 점검
 # 새벽 3시 41분(한국 시각)에 loveflow · uriyagi main 을 받아 tools/check/std21.py(표준 v2.1 전수)를 돌림
 # 결과: 실행 화면 「Summary」에 숫자 · 걸린 곳 · std21.json 은 내려받기(7일 보관) · 화면 오류가 있으면 빨간 표시(실패)
@@ -51,7 +51,7 @@ jobs:
           n=$(grep -m1 '^오류 ' out.txt | awk '{print $2}')
           echo "화면 오류 $n"
           test "${n:-1}" = "0"
-  kakao:   # 카카오톡 이름을 단 브라우저로 스무 길 + 끝나는 날 다섯 자리 · 하나라도 틀리면 빨간 표시(실패) · 실제 카카오톡은 아님
+  product:   # 카카오톡 이름을 단 브라우저로 길 서른넷 + 끝나는 날 여섯 자리 · 무료와 유료 · 이름 꼭 · 하나라도 틀리면 빨간 표시(실패) · 실제 카카오톡은 아님
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -67,8 +67,13 @@ jobs:
           npm init -y >/dev/null
           npm i playwright@1.48.2 >/dev/null
           npx playwright install --with-deps chromium
-      - name: 카카오톡 안 선물권 길
+      - name: 상품 시험 셋
         shell: bash   # 점검이 틀리면 tee 가 돼도 실패(pipefail)
         run: |
-          echo '## 카카오톡 안 선물권 길' >> "$GITHUB_STEP_SUMMARY"
-          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node std/check/kakao-gift.js | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '## 상품 시험' >> "$GITHUB_STEP_SUMMARY"
+          r=0   # 셋을 다 돌린 뒤 하나라도 틀리면 실패
+          for t in kakao-gift routes name-must; do
+            echo "### $t" >> "$GITHUB_STEP_SUMMARY"
+            NODE_PATH="$RUNNER_TEMP/pw/node_modules" node std/check/$t.js | tee -a "$GITHUB_STEP_SUMMARY" || r=1
+          done
+          exit $r
