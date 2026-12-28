@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.18 · 261227 · 총괄 · [마케-1227-14 ⑦] 선물권 값 줄의 「12월 25일까지」를 지금 기간으로 · [무손] 그 밖
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.21 · 261228 · 2번 상품창 · [대표 12/28 17:05] 새해 갈래와 「내 사진」 먼저 · 철 지난 그림은 뒤로(크리스마스 맨 끝)
+   (이전) card/make-wiz.js · v4.18 · 261227 · 총괄 · [마케-1227-14 ⑦] 선물권 값 줄의 「12월 25일까지」를 지금 기간으로 · [무손] 그 밖
    (이전) card/make-wiz.js · v4.17 · 261225 · 상품 공사 · 무료 기간 · 카드 수정 화면 끝의 「보낼 때 29,900원이에요」 뺌 · 수정할 때 손님이 쓴 인사말을 권하는 글로 덮지 않음 · 이름만 적은 카드도 수정을 끝까지 할 수 있음(서명에서 막히던 것) · [무손] 그 밖 v4.16 전부
    (이전) card/make-wiz.js · v4.16 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖
    (이전) card/make-wiz.js · v4.14 · 261217 · 상품 공사 · 새해 갈래가 12월 20일 0시에 저절로 열림 · 갈래를 펼치면 값이 먼저 · (이전) v4.13 · 261217 · 상품 공사 · [대표 12/15 20:53 · 총괄-1217-03 ⑦] 새해 그림 열셋(pn01~11 · 해돋이 · 복주머니)을 12월 19일까지 안 보임(갈래 · ?art= 모두). [무손] 그 밖 v4.12.
@@ -62,6 +63,8 @@
   var seen = {}; GRP.forEach(function (g) { g.i.forEach(function (i) { seen[i] = 1; }); });
   GRP = GRP.filter(function (g) { return !g.off; });
   ART.forEach(function (a, i) { if (!seen[i]) { GRP[0].i.push(i); } });   /* 빠진 그림은 첫 갈래로 */
+  var NYF = window.LF_NYON && Date.now() >= Date.UTC(2026, 11, 25, 15, 0, 0);
+  if (NYF) { var ny0 = GRP.filter(function (g) { return g.ny; }), xm0 = GRP.shift(); GRP = ny0.concat(GRP.filter(function (g) { return !g.ny; }).reverse(), xm0); }   /* v4.21 대표 12/28 17:05 철 지난 그림은 「내 사진」 뒤로 */
   function grpOf(i) { for (var g = 0; g < GRP.length; g++) { if (GRP[g].i.indexOf(i) >= 0) { return g; } } return -1; }
   function artBtn(i) { var a = ART[i]; return '<button class="art' + (String(ST.cover) === String(i) ? ' on' : '') + '" type="button" data-i="' + i + '"><div class="pic" style="background:' + a.bg + '">' + (isImg(a) ? '<img class="artimg" alt="" loading="lazy" src="' + a.th + '">' : art(a.k, a.a)) + '</div><b>' + a.n + '</b></button>'; }
   var NYP = '';   /* v4.15 261220 상품 공사 · D-14 · routes 원칙 1 — 그림 고르는 자리의 값 줄 걷음(값은 끝 상자에서만 · 대표 19:15) */
@@ -70,12 +73,14 @@
     try { $('cover').style.display = ST.cover == null ? 'none' : ''; } catch (eC) { }   /* v4.1 고르기 전에는 빈 큰 칸 감춤 */
     var sg = ST.cover === 'photo' || ST.cover == null ? -1 : grpOf(+ST.cover);
     if (ST.cover == null && !Object.keys(OPEN).length) { OPEN[0] = 1; }
+    var PB = '<button class="art mine wzmine wzmy' + (ST.cover === 'photo' ? ' on' : '') + '" type="button" data-i="photo"><div class="pic">' + (MX.photo ? '<img alt="" src="' + MX.photo + '">' : '📷') + '</div><span><b>' + (MX.photo ? '다른 사진 올리기' : '내 사진 · 내가 만든 카드 올리기') + '</b><small>직접 만든 카드나 사진이 있으면 여기로</small></span></button>';
     GRP.forEach(function (g, gi) {
+      if (NYF && gi === 1) { h += PB; }
       var on = !!OPEN[gi];
       var pos = sg === gi ? g.i.indexOf(+ST.cover) : -1, cnt = Math.max(MORE[gi] || STEP, pos >= 0 ? Math.ceil((pos + 1) / STEP) * STEP : 0), rest = g.i.length - cnt;
       h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + ' <small>' + g.i.length + '장</small></span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button>' + (on && g.ny && NYP ? '<p style="margin:8px 4px;font-size:14px;font-weight:700;color:#7D1F2A">' + NYP + '</p>' : '') + '<div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
     });
-    h += '<button class="art mine wzmine wzmy' + (ST.cover === 'photo' ? ' on' : '') + '" type="button" data-i="photo"><div class="pic">' + (MX.photo ? '<img alt="" src="' + MX.photo + '">' : '📷') + '</div><span><b>' + (MX.photo ? '다른 사진 올리기' : '내 사진 · 내가 만든 카드 올리기') + '</b><small>직접 만든 카드나 사진이 있으면 여기로</small></span></button>';
+    if (!NYF) { h += PB; }
     $('arts').innerHTML = h;
     each($('arts').querySelectorAll('.wzmore'), function (b) { b.onclick = function () { var gi = +b.dataset.g; MORE[gi] = (MORE[gi] || STEP) + STEP; drawArts(); } });
     each($('arts').querySelectorAll('.wzgh'), function (b) { b.onclick = function () { var gi = +b.dataset.g; if (OPEN[gi]) { delete OPEN[gi]; } else { OPEN[gi] = 1; } tick(); drawArts(); } });
