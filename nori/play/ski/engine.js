@@ -56,7 +56,7 @@ function startTurn(){
   if(who==='db'){G.R.ai={gap:Math.random()<0.15?-1:110+Math.random()*160,at:Math.random()<0.08?-420+Math.random()*200:Math.random()<0.5?-75+Math.random()*65:999}}
   drawBoard();
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
-  say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'까마득한 출발대예요 · 꾹 누르는 동안 몸을 숙여 바람을 타요<br>땅에 닿기 전에 떼야 바르게 내려요':OPN+' 차례예요');
+  say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'점프대 끝에서 버튼을 누르고 있기<br>땅에 닿기 전에 손 떼기':OPN+' 차례예요');
   setGo();
   setTimeout(()=>{G.R.ph='ride';hideSay();setGo()},2000);
 }
@@ -66,9 +66,9 @@ function hideSay(){msgB.style.opacity=0}
 function popText(t){pop.textContent=t;pop.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.3},{transform:'scale(1)',opacity:1,offset:.7},{opacity:0}],{duration:900,fill:'forwards'})}
 function setGo(){const R=G.R;
   if(!R||R.who==='db'){go.className='wait';go.innerHTML=OPN+' 차례<small>보고 있어요</small>';return}
-  if(R.ph==='air'&&R.held){go.className='on';go.innerHTML='몸을 숙여 바람 타는 중<small>떼면 착지 자세</small>'}
+  if(R.ph==='air'&&R.held){go.className='on';go.innerHTML='몸을 숙여 바람 타는 중<small>땅에 닿기 전에 손 떼기</small>'}
   else if(R.ph==='air'&&R.leaned){go.className='';go.innerHTML='착지 자세<small>다시 누르면 또 숙여요</small>'}
-  else if(R.ph==='air'||R.ph==='ride'){go.className='';go.innerHTML='꾹 누르면 몸을 숙여 멀리<small>떼면 착지 자세</small>'}
+  else if(R.ph==='air'||R.ph==='ride'){go.className='';go.innerHTML='점프대 끝에서 누르고 있기<small>땅에 닿기 전에 손 떼기</small>'}
   else if(R.ph==='wait'){go.className='wait';go.innerHTML='준비<small>곧 출발해요</small>'}
   else{go.className='wait';go.innerHTML='쭈욱 미끄러지는 중<small>잠깐 기다려요</small>'}}
 function drawBoard(){
