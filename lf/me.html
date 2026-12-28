@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- ★ 현재 버전 ▶ lf/me.html · v1.0 · 261228 · 총괄 · [대표 12/28 12:16 「허수를 제거해야」] 우리 기기 표시: 이 화면을 연 브라우저의 방문은 통계에서 「내부」로 따로 셈 · 손님께 알리지 않는 화면
+     © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>우리 기기 표시 · 사랑흐름</title>
+<style>body{margin:0;background:#FFFCF7;color:#2E3A46;font:20px/1.6 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;text-align:center}main{max-width:520px;margin:0 auto;padding:64px 20px}h1{font-size:26px;color:#1E4A76;margin:0 0 16px}#s{background:#E3EFE7;color:#14593A;border-radius:14px;padding:18px;font-weight:700}#s.off{background:#F4EEE4;color:#2E3A46}button{margin-top:22px;font:inherit;font-weight:700;color:#fff;background:#1E4A76;border:0;border-radius:99px;padding:13px 28px;min-height:52px}p{color:#4A525C;font-size:18px}</style></head>
+<body><main><h1>우리 기기 표시</h1><div id="s" role="status"></div><button id="b" type="button"></button>
+<p>손님 방문과 우리 점검을 갈라 세기 위한 표시예요.<br>휴대폰, 컴퓨터, 카카오톡에서 각각 한 번씩 열어 주세요.</p></main>
+<script>(function(){var s=document.getElementById('s'),b=document.getElementById('b');
+function get(){try{return localStorage.getItem('lf_me')==='1';}catch(e){return null;}}
+function set(v){try{v?localStorage.setItem('lf_me','1'):localStorage.removeItem('lf_me');}catch(e){}show();}
+function show(){var on=get();s.className=on?'':'off';s.textContent=on===null?'이 브라우저에는 표시를 남길 수 없어요':on?'이 기기는 우리 기기로 표시했어요':'이 기기는 손님으로 세고 있어요';b.textContent=on?'표시 지우기':'우리 기기로 표시하기';b.hidden=on===null;b.onclick=function(){set(!on);};}
+set(true);})();</script></body></html>
