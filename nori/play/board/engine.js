@@ -57,7 +57,7 @@ function startTurn(){
   if(who==='db'){const k=[1,2,2,3,3][Math.floor(Math.random()*5)];G.R.ai={k,rel:(k-0.55+Math.random()*0.25)*Math.PI*2,at:Math.random()<0.13?-260+Math.random()*120:Math.random()<0.5?-40+Math.random()*30:999}}
   drawBoard();
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
-  say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'꾹 누르는 동안 빙글빙글 · 떼면 바르게 서요<br>언제 누를지는 내가 골라요':OPN+' 차례예요');
+  say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'점프대 끝에서 버튼을 누르고 있기<br>손을 떼면 바르게 서요':OPN+' 차례예요');
   setGo();
   setTimeout(()=>{G.R.ph='ride';hideSay();setGo()},1300);
 }
@@ -69,7 +69,7 @@ function setGo(){const R=G.R;
   if(!R||R.who==='db'){go.className='wait';go.innerHTML=OPN+' 차례<small>보고 있어요</small>';return}
   if(R.ph==='air'&&R.held){go.className='on';go.innerHTML='빙글빙글 도는 중<small>손을 떼면 바르게 서요</small>'}
   else if(R.ph==='air'&&R.spin>=0.3){go.className='';go.innerHTML='착지 자세<small>다시 누르면 또 돌아요</small>'}
-  else if(R.ph==='air'||R.ph==='ride'){go.className='';go.innerHTML='꾹 누르면 빙글<small>떼면 바르게 서요</small>'}
+  else if(R.ph==='air'||R.ph==='ride'){go.className='';go.innerHTML='점프대 끝에서 누르고 있기<small>손을 떼면 바르게 서요</small>'}
   else if(R.ph==='wait'){go.className='wait';go.innerHTML='준비<small>곧 출발해요</small>'}
   else{go.className='wait';go.innerHTML='쭈욱 미끄러지는 중<small>잠깐 기다려요</small>'}}
 function drawBoard(){

@@ -19,7 +19,7 @@ function bmStart(){ Bm={gen:S.gen,who:0,ph:'wait',sc:[0,0],tleft:[BM.TIME,BM.TIM
   bd.innerHTML='<div class="bmclk" id="bmclk">1:00</div><div class="bmnext" id="bmnext"></div><div id="bmgrid"></div>';
   bmBind(bd); vs(null); bmTurn(0);
   try{ var lw=bd.clientWidth, lh=bd.clientHeight; new ResizeObserver(function(){ if(S.over||!Bm.b||(bd.clientWidth===lw&&bd.clientHeight===lh)) return; lw=bd.clientWidth; lh=bd.clientHeight; bmLay(); }).observe(bd); }catch(e){} }
-function bmBtns(on){ $('act').innerHTML='<div class="bmkeys"><button type="button" data-k="L" aria-label="왼쪽">◀</button><button type="button" data-k="R" aria-label="돌리기">↻</button><button type="button" data-k="D" aria-label="내리기">⬇</button><button type="button" data-k="Rt" aria-label="오른쪽">▶</button></div>';
+function bmBtns(on){ $('act').innerHTML='<div class="bmkeys"><button type="button" data-k="L" aria-label="왼쪽">◀<small>왼쪽</small></button><button type="button" data-k="R" aria-label="돌리기">↻<small>돌리기</small></button><button type="button" data-k="D" aria-label="내리기">⬇<small>내리기</small></button><button type="button" data-k="Rt" aria-label="오른쪽">▶<small>오른쪽</small></button></div>';
   [].forEach.call($('act').querySelectorAll('button'),function(b){ b.disabled=!on; b.addEventListener('pointerdown',function(e){ e.preventDefault(); bmKey(b.getAttribute('data-k')); }); }); }
 function bmTurn(p){ var g=S.gen; Bm.who=p; Bm.ph='wait'; Bm.sc[p]=0; Bm.tleft[p]=BM.TIME; Bm.qi=0; Bm.cur=null; vs(p);
   Bm.b=[]; for(var y=0;y<BM.R;y++){ Bm.b.push([]); for(var x=0;x<BM.C;x++) Bm.b[y].push(''); }
@@ -35,7 +35,7 @@ function bmSpawn(){ var q=Bm.seq[Bm.qi++%Bm.seq.length], c=BM.SH[q.s].c.map(func
   if(!bmFits(Bm.cur.c,Bm.cur.x,Bm.cur.y)){ Bm.cur=null; bmLay(); bmEnd('stuck'); return false; }
   Bm.plan=null; bmLay(); return true; }
 function bmGo(){ var g=S.gen; Bm.ph='go'; Bm.last=performance.now(); Bm.cpuAt=Bm.last+500; if(!bmSpawn()) return;
-  if(Bm.who===0&&Bm.tip<1){ Bm.tip++; var e=document.querySelector('#act .bmkeys button[data-k="D"]'); if(e) NA.point(e,'◀ ▶ 옮기고 ↻ 돌리고 ⬇ 내려요',.5,.5); setTimeout(function(){ NA.unpoint(); },3500); }
+  if(Bm.who===0&&Bm.tip<1){ Bm.tip++; var e=document.querySelector('#act .bmkeys button[data-k="D"]'); if(e) NA.point(e,'왼쪽 · 오른쪽 버튼으로 옮기고, 돌려서 내려요',.5,.5); setTimeout(function(){ NA.unpoint(); },3500); }
   cancelAnimationFrame(bmraf); (function lp(){ if(g!==S.gen||Bm.ph!=='go') return; var now=performance.now(), cpu=Bm.who===1&&!two(), k=cpu?BM.FAST:1, dt=Math.min(.05,(now-Bm.last)/1000)*k; Bm.last=now;
     Bm.tleft[Bm.who]-=dt; bmClock(); if(Bm.tleft[Bm.who]<=0){ bmEnd('time'); return; }
     if(cpu){ if(now>=Bm.cpuAt){ Bm.cpuAt=now+BM.CPU_DT*1000/BM.FAST*(.8+Math.random()*.4); bmCpu(); if(Bm.ph!=='go') return; } }

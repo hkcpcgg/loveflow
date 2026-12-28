@@ -128,7 +128,7 @@ function startTurn(){
   G.R={who,th:0,w:0,ph:'wait',t:0,left:TURN,pts:0,rings:0,jh:false,kick:0,kicked:false,best:0,ai:who==='db'?{pump:0.72+Math.random()*0.2,skill:0.55+Math.random()*0.3}:null,lastSide:0};
   BELLS.forEach(b=>b.sh=0);drawBoard();
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
-  say(who==='me'?'나의 '+n+' 그네':OPN+'의 '+n+' 그네',who==='me'?'🟡 왼쪽 「통」 = 그네가 맨 아래를 지날 때 눌러 더 높이<br>🔔 오른쪽 「차기」 = 앞으로 높이 올라 방울에 닿을 때 눌러 띵!':OPN+' 차례예요');
+  say(who==='me'?'나의 '+n+' 그네':OPN+'의 '+n+' 그네',who==='me'?'그네가 맨 아래를 지날 때 「구르기」 버튼<br>앞으로 올라 방울에 닿을 때 「차기」 버튼':OPN+' 차례예요');
   setGo();
   setTimeout(()=>{if(G.R&&G.R.ph==='wait'){G.R.ph='go';G.R.w=0.9;hideSay();setGo()}},1700);
 }
@@ -137,15 +137,15 @@ function nearBell(R,tol){ /* 지금 각도에서 닿을 수 있는 방울 */
   tol=tol||0.13;let best=null;for(let k=0;k<BELLS.length;k++){const d=Math.abs(R.th-BELLS[k].a);if(d<tol&&(!best||d<best.d))best={k,d}}return best}
 function setGo(){const R=G.R;
   const S=(c,a,b)=>{sp.className=c;sp.innerHTML=a+'<small>'+b+'</small>'},J=(c,a,b)=>{go.className=c;go.innerHTML=a+'<small>'+b+'</small>'};
-  if(!R){J('wait','🟡 통','');S('wait','🔔 차기','');return}
+  if(!R){J('wait','구르기','');S('wait','🔔 차기','');return}
   const db=R.who==='db'?'db ':'';
-  if(R.ph==='wait'){J(db+'wait','🟡 통',R.who==='db'?OPN+' 차례':'곧 타요');S(db+'wait','🔔 차기',R.who==='db'?'보고 배워요':'방울에 닿을 때');return}
+  if(R.ph==='wait'){J(db+'wait','구르기',R.who==='db'?OPN+' 차례':'곧 타요');S(db+'wait','🔔 차기',R.who==='db'?'보고 배워요':'방울에 닿을 때');return}
   if(R.ph!=='go'){J(db+'wait','잠깐','다음 차례로');S(db+'wait','🔔 차기','');return}
   const low=Math.abs(R.th)<0.24;
   if(R.who==='db'){
-    if(R.jh&&low)J('db on','🟡 통!',OPN+' · 눌렀어요');else J('db','🟡 통',OPN+' · 맨 아래에서');
+    if(R.jh&&low)J('db on','구르기!',OPN+' · 눌렀어요');else J('db','구르기',OPN+' · 맨 아래에서');
     if(R.kick>0)S('db on','🔔 차기!',OPN+' · 찼어요');else S('db','🔔 차기',OPN+' · 방울 가까이에서');return}
-  if(R.jh&&low)J('on','🟡 통!','힘 모으는 중');else if(R.jh)J('on','🟡 통','맨 아래에서만 힘이 붙어요');else if(Math.abs(R.th)<0.45&&Math.sign(R.w)===-Math.sign(R.th||1)||low)J('now','🟡 지금 통!','맨 아래를 지날 때');else J('','🟡 통','맨 아래를 지날 때');
+  if(R.jh&&low)J('on','구르기!','힘 모으는 중');else if(R.jh)J('on','구르기','맨 아래에서만 힘이 붙어요');else if(Math.abs(R.th)<0.45&&Math.sign(R.w)===-Math.sign(R.th||1)||low)J('now','지금 구르기!','맨 아래를 지날 때');else J('','구르기','맨 아래를 지날 때');
   const nb=nearBell(R);
   if(R.kick>0)S('on','🔔 차기!','');else if(nb&&R.th>0)S('now','🔔 지금 차기!',BELLS[nb.k].nm+' 가까이');else S('','🔔 차기',R.th>0&&R.w>0?'방울에 닿을 때':'앞으로 오를 때');
 }
@@ -174,7 +174,7 @@ function ringCheck(R){
 }
 function kickMiss(R){
   const lo=BELLS[0].a;let t='헛발질!';
-  if(R.kTh<=0)t='앞으로 오를 때 차요';else if(R.best<lo-0.1)t='조금 더 높이! 🟡 통으로';else if(R.kTh<lo-0.13)t='조금 빨랐어요';
+  if(R.kTh<=0)t='앞으로 오를 때 차요';else if(R.best<lo-0.1)t='조금 더 높이! 맨 아래에서 구르기';else if(R.kTh<lo-0.13)t='조금 빨랐어요';
   popText(t);noise(0.25,600,300,1,0.12);
 }
 
@@ -269,7 +269,7 @@ function draw(){
   /* 맨 아래 빛나는 곳(통) */
   {const al=0.3+0.25*Math.sin(T*7)+(R&&Math.abs(R.th)<0.3?0.35:0);cx.strokeStyle='rgba(255,210,63,'+Math.min(1,al)+')';cx.lineWidth=20;
     cx.beginPath();cx.arc(0,PY,L+8,Math.PI/2-0.24,Math.PI/2+0.24);cx.stroke();
-    cx.font='900 28px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#B5307A';cx.fillText('🟡 통',-150,PY+L+20)}
+    cx.font='900 28px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#B5307A';cx.fillText('구르기',-150,PY+L+20)}
   /* 강아지 */
   for(const d of G.dogs||[]){cx.save();cx.translate(d.x,GND+30);cx.scale(1.5,1.5);dog(0,0,d.col,T,false,d.dir);cx.restore()}
   /* 그네 · 사람 */

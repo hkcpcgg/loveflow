@@ -40,7 +40,7 @@ function startTurn(){
   if(who==='db')G.R.ai={pump:0.45+Math.random()*0.35};
   drawBoard();
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
-  say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'🟡 왼쪽 「통」 = 판에 닿을 때 눌러 더 높이<br>🌀 오른쪽 「빙글」 = 3m 넘게 뜨면 하늘에서 눌러 돌기':OPN+' 차례예요');
+  say(who==='me'?'나의 '+n+' 뛰기':OPN+'의 '+n+' 뛰기',who==='me'?'판에 닿을 때 「뛰기」 버튼<br>3m 넘게 뜨면 하늘에서 「돌기」 버튼':OPN+' 차례예요');
   setGo();
   setTimeout(()=>{G.R.ph='air';G.R.vy=-430;G.R.cnt=false;G.R.base=0;sWhoosh();G.R.side=1;G.R.tAir=1;hideSay();setGo()},1500);
 }
@@ -50,21 +50,21 @@ function hideSay(){msgB.style.opacity=0}
 function popText(t){pop.textContent=t;pop.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.3},{transform:'scale(1)',opacity:1,offset:.7},{opacity:0}],{duration:900,fill:'forwards'})}
 function setGo(){const R=G.R,sp=document.getElementById('sp');
   const S=(c,a,b)=>{sp.className=c;sp.innerHTML=a+'<small>'+b+'</small>'},J=(c,a,b)=>{go.className=c;go.innerHTML=a+'<small>'+b+'</small>'};
-  if(!R){J('wait','🟡 통','');S('wait','🌀 빙글','');return}
+  if(!R){J('wait','뛰기','');S('wait','🌀 돌기','');return}
   if(R.who==='db'){
-    if(R.ph==='wait'){J('db wait','🟡 통',OPN+' 차례');S('db wait','🌀 빙글','보고 배워요');return}
-    if(R.ph!=='air'&&R.ph!=='bed'){J('db wait','잠깐','다음 차례로');S('db wait','🌀 빙글','');return}
-    if(R.ph==='bed'&&R.jh)J('db on','🟡 통!',OPN+' · 눌렀어요');else J('db','🟡 통',OPN+' · 판에 닿을 때');
-    if(!R.cnt)S('db wait','🌀 빙글',OPN+' 몸 풀기');else if(R.held)S('db on','🌀 도는 중',OPN+' · 누르는 중');else S('db','🌀 빙글',R.spin>0.3?OPN+' · 뗐어요':'하늘에서 누를 거예요');
+    if(R.ph==='wait'){J('db wait','뛰기',OPN+' 차례');S('db wait','🌀 돌기','보고 배워요');return}
+    if(R.ph!=='air'&&R.ph!=='bed'){J('db wait','잠깐','다음 차례로');S('db wait','🌀 돌기','');return}
+    if(R.ph==='bed'&&R.jh)J('db on','뛰기!',OPN+' · 눌렀어요');else J('db','뛰기',OPN+' · 판에 닿을 때');
+    if(!R.cnt)S('db wait','🌀 돌기',OPN+' 몸 풀기');else if(R.held)S('db on','🌀 도는 중',OPN+' · 누르는 중');else S('db','🌀 돌기',R.spin>0.3?OPN+' · 뗐어요':'하늘에서 누를 거예요');
     return}
-  if(R.ph==='wait'){J('wait','🟡 통','곧 뛰어요');S('wait','🌀 빙글','3m 넘으면');return}
-  if(R.ph!=='air'&&R.ph!=='bed'){J('wait','잠깐','다음 차례로');S('wait','🌀 빙글','');return}
+  if(R.ph==='wait'){J('wait','뛰기','곧 뛰어요');S('wait','🌀 돌기','3m 넘게 뜨면 켜져요');return}
+  if(R.ph!=='air'&&R.ph!=='bed'){J('wait','잠깐','다음 차례로');S('wait','🌀 돌기','');return}
   const nearBed=R.ph==='bed'||(R.ph==='air'&&R.vy>0&&R.y>-110);
-  if(R.jh&&R.ph==='bed')J('on','🟡 통!','힘 모으는 중');else if(nearBed)J('now','🟡 지금 통!','판에 닿을 때 누르기');else J('','🟡 통','판에 닿을 때');
-  if(!R.cnt)S('wait','🌀 빙글','3m 넘으면 열려요');
-  else if(R.held)S('on','🌀 도는 중','한 바퀴 차면 떼요');
-  else if(R.ph==='air'&&R.vy<0&&R.spin<0.3)S('now','🌀 지금 빙글!','누르는 동안 돌아요');
-  else S('','🌀 빙글',R.spin>0.3?'착지 준비':'하늘에서 누르기');}
+  if(R.jh&&R.ph==='bed')J('on','뛰기!','힘 모으는 중');else if(nearBed)J('now','지금 뛰기!','판에 닿을 때 누르기');else J('','뛰기','판에 닿을 때');
+  if(!R.cnt)S('wait','🌀 돌기','3m 넘게 뜨면 켜져요');
+  else if(R.held)S('on','🌀 도는 중','한 바퀴 돌면 손 떼기');
+  else if(R.ph==='air'&&R.vy<0&&R.spin<0.3)S('now','🌀 지금 돌기!','누르고 있기');
+  else S('','🌀 돌기',R.spin>0.3?'착지 준비':'하늘에서 누르기');}
 function drawBoard(){
   for(const w of['me','db']){const el=document.getElementById(w==='me'?'dMe':'dDb');let h='';
     for(let i=0;i<3;i++){const r=G.res[w][i];const now=ORDER[G.turn]===w&&Math.floor(G.turn/2)===i&&!r;
@@ -115,7 +115,7 @@ function step(dt){
     if(R.jh)R.pumped=true;
     if(R.t>=0.22){R.ph='air';R.held=false;R.tuck=0;R.spin=0;R.tgt=null;R.lastK=0;R.maxH=0;R.aiSet=0;R.y=0;R.dip=0;
       const vout=R.pumped?Math.min(1500,R.vin*0.98+210):R.vin*0.82;R.vy=-Math.max(380,vout);R.tAir=2*Math.abs(R.vy)/GRAV;R.cnt=R.vy*R.vy/(2*GRAV)/40>=3;if(R.who==='db')R.jh=false;sWhoosh();
-      if(R.pumped&&R.who==='me')popText(R.cnt&&!R.wasCnt?'3m! 빙글 열림':'통!');R.wasCnt=R.cnt;setGo();}
+      if(R.pumped&&R.who==='me')popText(R.cnt&&!R.wasCnt?'3m! 돌기 버튼이 켜졌어요':'통!');R.wasCnt=R.cnt;setGo();}
   }else if(R.ph==='sit'||R.ph==='roll'){
     R.t+=dt;R.y=Math.min(0,R.y+R.vy*dt);R.vy=Math.min(0,R.vy+GRAV*dt);if(R.y>=0){R.y=0;R.vy=0}
     if(R.ph==='roll'&&R.t>0.7){R.ph='sit';R.tuck=0;R.th=0}
@@ -296,7 +296,7 @@ function draw(){
   /* 빛나는 고리 ① */
   {const near=R&&((R.ph==='air'&&R.vy>0&&R.y>-200&&!(R.who==='me'&&false))||R.ph==='bed'),al=0.35+0.25*Math.sin(T*7)+(near?0.4:0);
     cx.strokeStyle='rgba(255,210,63,'+Math.min(1,al)+')';cx.lineWidth=18;cx.beginPath();cx.ellipse(0,6+dip,150,20,0,0,TAU);cx.stroke();
-    cx.font='900 32px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#B5307A';cx.fillText('🟡 통',-TW+60,-26)}
+    cx.font='900 32px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#B5307A';cx.fillText('뛰기',-TW+60,-26)}
   cx.fillStyle='#2F7DD1';cx.beginPath();cx.roundRect(-TW-26,2,64,20,10);cx.roundRect(TW-38,2,64,20,10);cx.fill();
   cx.fillStyle='#2F7DD1';cx.beginPath();cx.roundRect(-TW-26,10,(TW+26)*2,14,7);cx.fill();
   if(R){
@@ -327,7 +327,7 @@ function draw(){
     cx.strokeStyle=R.held?'#B5307A':'#c9ced6';cx.beginPath();cx.arc(gx,gy2-8,36,-Math.PI/2,-Math.PI/2+frac*TAU);cx.stroke();
     cx.font='900 22px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E3A5F';cx.fillText(turns+'바퀴',gx,gy2);
     cx.font='800 13px "Noto Sans KR",sans-serif';
-    const msg=!R.held&&R.spin<0.3?'🌀 누르면 빙글':R.held?(late?'이제 떼요!':'돌아가는 중'):'떼었어요 · 착지 준비';
+    const msg=!R.held&&R.spin<0.3?'돌기 버튼을 누르세요':R.held?(late?'이제 손을 떼요!':'돌아가는 중'):'손을 뗐어요 · 내려앉아요';
     cx.fillStyle=late?'#D9480F':R.held?'#B5307A':'#E8692A';cx.fillText(msg,gx,gy2+46);
     cx.fillStyle='#e5e9ef';cx.beginPath();cx.roundRect(gx-48,gy2+58,96,10,5);cx.fill();
     cx.fillStyle=late?'#F08C00':'#4DA3FF';cx.beginPath();cx.roundRect(gx-48,gy2+58,96*Math.max(0,Math.min(1,tl/Math.max(0.3,R.tAir||tl))),10,5);cx.fill();

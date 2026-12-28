@@ -17,7 +17,7 @@ function blStart(){ Bl={gen:S.gen,pos:[0,0],shown:[0,0],x:[0,0],vx:[0,0],gv:[0,0
     +'<div class="blk" id="blKA">'+blKid('#2F64E0')+'</div><div class="blk" id="blKB">'+blKid('#FFFFFF')+'</div>'
     +'<div class="blb" id="blA">'+blBall('#2F64E0','rgba(255,255,255,.55)','blA')+'</div><div class="blb" id="blB">'+blBall('#FBF8F1','#D9C9A8','blB')+'</div>';
   var f=two();
-  $('act').innerHTML= f ? '<div class="feet four"><button type="button" data-p="0" data-s="-1">◀<small>나</small></button><button type="button" data-p="0" data-s="1">▶<small>나</small></button><button type="button" class="b" data-p="1" data-s="-1">◀<small>친구</small></button><button type="button" class="b" data-p="1" data-s="1">▶<small>친구</small></button></div>'
+  $('act').innerHTML= f ? '<div class="feet four"><button type="button" data-p="0" data-s="-1">◀<small>내 왼쪽</small></button><button type="button" data-p="0" data-s="1">▶<small>내 오른쪽</small></button><button type="button" class="b" data-p="1" data-s="-1">◀<small>친구 왼쪽</small></button><button type="button" class="b" data-p="1" data-s="1">▶<small>친구 오른쪽</small></button></div>'
     : '<div class="feet"><button type="button" data-p="0" data-s="-1">◀ 왼쪽</button><button type="button" data-p="0" data-s="1">오른쪽 ▶</button></div>';
   [].forEach.call($('act').querySelectorAll('.feet button'),function(btn){ btn.addEventListener('pointerdown',function(e){ e.preventDefault(); blTap(+btn.getAttribute('data-p'),+btn.getAttribute('data-s'),btn); }); });
   blLay(); vs(null); blSet(); }
