@@ -1,5 +1,5 @@
 /* 유료 길 끝까지 점검 v1 · 2번 상품창 · 2026-12-27 (대표 12/27 22:47 유료 판매 준비) — 마음 카드 · 모바일 홍보 페이지
-   쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_pay.js --code=<마음카드 Code.gs> --server=<loveflow-server> [--base=https://www.loveflow.ai.kr] [--poster=9900] [--shots=폴더]
+   쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_pay.js --code=<마음카드 Code.gs> --server=<loveflow-server> [--base=https://www.loveflow.ai.kr] [--poster=9900] [--shots=폴더] [--occ = 생일 · 축하 · 감사 카드만]
    · 화면 = 실제 사이트(또는 --base) · 카드 서버 = 진짜 Code.gs 를 견본 시트 위에서 · 토스 창과 결제 서버는 흉내(돈 안 나감 · 실제 자료 안 건드림)
    · 보는 것: 결제 전에는 남에게 안 열림 › 결제 창에 간 값 · 이름 › 돌아와 열림 › 수정해도 결제 상자 없음 › 취소하고 돌아옴 › 환불되면 다시 막힘 */
 'use strict';
@@ -80,8 +80,36 @@ async function poster() {
   const c3 = await phone(); await c3.addInitScript(x => localStorage.setItem('lfPosterKeys', x), await p.evaluate(() => localStorage.getItem('lfPosterKeys'))); const e = await open(c3, '/poster/make.html?p=' + id, 4000); await e.evaluate(() => { S.p.title = '다른 휴대폰에서 바꿈'; fillFields(); show('prev'); }); await e.waitForTimeout(800); await e.click('#nextBtn'); await e.waitForTimeout(4000); chk(await e.isVisible('#doneUrl') && !(await e.locator('#payOne button.go').count()), '홍보 11 결제한 것을 다른 휴대폰에서 수정해도 결제 상자 없음', (await body(e)).slice(0, 200)); await c3.close();
   PAID[rq.orderId].state = '결제취소'; g.run('payRecheck_()'); q = await see('/poster/?p=' + id, 4500); chk(/준비하고 있어요/.test(q.T), '홍보 12 환불되면 새벽 정리 뒤 다시 막힘', q.T); await q.context().close(); chk(!p.E.length, '홍보 13 화면 오류 없음', p.E.join()); await c.close();
 }
+/* 생일 · 축하 · 감사 카드(--occ 로 이것만) — 인사말 · 우표 · 봉투 · 저장된 마음 · 결제 이름 · 받은 카드 · 수정 */
+async function occs() {
+  const SEA = /새해|성탄|크리스마스|연말|한 해|올해|겨울/, c0 = await phone(), a = await open(c0, '/card/make.html', 4500), O = await a.evaluate(() => OCC), n = Object.values(O).reduce((s, x) => s + Object.values(x).reduce((t, y) => t + y.length, 0), 0); await c0.close();
+  chk(n === 55 && !SEA.test(JSON.stringify(O)), '때 1 인사말 55가지 · 철 말 없음', n);
+  for (const [k, nm, word] of [['bday', '생일', /생일|생신|뜻깊은 날/], ['joy', '축하', /축하/], ['grat', '감사', /감사|고맙|고마/]]) {
+    const c = await phone(), p = await open(c, '/card/make.html' + (k === 'joy' ? '?occ=joy' : ''), 4500);
+    await H(p, 'who'); await p.fill('#allName', '고객님께'); let bad = '';
+    await H(p, 'msg'); if (k !== 'joy') { const s0 = await p.innerText('#oOcc'); chk(/새해/.test(s0), '때 · ' + nm + ' 0 처음에는 새해가 골라져 있음', s0); await p.click('#oOcc [data-o="' + k + '"]'); await p.waitForTimeout(600); }
+    chk(await p.getAttribute('#oOcc [data-o="' + k + '"]', 'aria-pressed') === 'true', '때 · ' + nm + ' 1 고르면 표시됨'); await shot(p, '때_' + k + '_인사말'); chk(await over(p) <= 0, '때 · ' + nm + ' 1-1 옆 넘침 없음');
+    for (const w of ['고객님께', '회원 여러분께', '거래처 대표님께', '직원 여러분께', '부모님께', '친구 민수에게']) { await H(p, 'who'); await p.fill('#allName', w); await H(p, 'msg'); const m = await p.evaluate(() => document.getElementById('msg').value), L = await p.locator('#oR [data-s="msg"] .oGr').allInnerTexts(); if (L.length < 3 || L.some(x => SEA.test(x) || !word.test(x)) || SEA.test(m)) { bad += w + ': ' + L.join(' | ') + ' / '; } }
+    chk(!bad, '때 · ' + nm + ' 2 받는 분을 바꿔도 ' + nm + ' 말', bad);
+    chk(await p.isVisible('#oOccH') && /내 사진/.test(await p.innerText('#oOccH')), '때 · ' + nm + ' 3 새해 그림이면 내 사진을 권함');
+    await p.setInputFiles('#fileP', path.join(__dirname, '../../card/og.jpg')); await p.waitForTimeout(1500); await H(p, 'who'); await p.fill('#allName', '어머니께'); await H(p, 'msg'); chk(!(await p.isVisible('#oOccH')), '때 · ' + nm + ' 4 내 사진이면 권하는 줄 없음');
+    const ms = await p.evaluate(() => document.getElementById('msg').value); await H(p, 'sig'); await p.fill('#from', '다복'); await H(p, 'biz'); await H(p, 'env'); await p.waitForTimeout(800); await shot(p, '때_' + k + '_봉투'); await H(p, 'send'); await p.waitForSelector('#payOne button.go', { timeout: 20000 }); await shot(p, '때_' + k + '_결제');
+    const id = await cid(p), key = await p.evaluate(x => JSON.parse(localStorage.getItem('lfCardKeys'))[x], id), get = () => JSON.parse(GET({ a: 'get', cid: id, k: key, pv: '1' }).replace(/^[^({]*\(/, '').replace(/\);?$/, '')).card || {}, d = get();
+    chk(d.mood === k && d.way === 'basic' && d.pack && !/^ny|snowman|tree|bell|sled|candle|yeontan|bungeo/.test(d.pack.stamp), '때 · ' + nm + ' 5 저장된 마음 · 테두리 · 우표에 철 없음', JSON.stringify([d.mood, d.way, d.pack]));
+    const t = await p.innerText('#payOne'); chk(/29,900/.test(t) && !SEA.test(t), '때 · ' + nm + ' 6 값 그대로 · 결제 상자에 새해 말 없음', t.slice(0, 200));
+    if (k === 'bday') {
+      await pay(p, '#payOne', ''); const rq = c.RQ[c.RQ.length - 1] || {}; chk(rq.amount && rq.amount.value === 29900 && !SEA.test(rq.orderName || ''), '때 · 생일 7 결제 창 이름에 새해 없음', JSON.stringify(rq)); const q = await see('/card/?c=' + id + '&open=1'); await shot(q, '때_받은카드'); const body1 = ms.split('\n').pop(); chk(q.T.replace(/\s+/g, '').includes(body1.replace(/\s+/g, '').slice(0, 14)) && await q.evaluate(() => document.getElementById('frame').classList.contains('plain')), '때 · 생일 8 받은 카드에 생일 말 · 성탄 테두리 없음', q.T.slice(0, 260)); await q.context().close();
+      const e = await open(c, '/card/make.html?edit=' + id, 7000); chk(await e.evaluate(() => document.getElementById('msg').value) === ms, '때 · 생일 9 수정으로 열어도 글 그대로', await e.evaluate(() => document.getElementById('msg').value)); for (let i = 0; i < 14 && await e.isVisible('#wzNext'); i++) { await e.click('#wzNext'); await e.waitForTimeout(600); } await e.click('#done'); await e.waitForTimeout(3500); if (await e.isVisible('#pvOk').catch(() => false)) { await e.click('#pvOk'); await e.waitForTimeout(3000); }
+      const d2 = get(); chk(d2.mood === 'bday' && d2.greeting === d.greeting && d2.pack.stamp === d.pack.stamp && await cid(e) === id && !/29,900/.test(await e.innerText('#sendp').catch(() => '')), '때 · 생일 10 수정해 저장해도 생일 그대로 · 결제 상자 없음', JSON.stringify([d2.mood, d2.pack, d2.greeting])); chk(!e.E.length, '때 · 생일 11 수정 화면 오류 없음', e.E.join());
+    }
+    chk(!p.E.length, '때 · ' + nm + ' 12 화면 오류 없음', p.E.join()); await c.close();
+  }
+  const c5 = await phone(), b = await open(c5, '/card/make.html', 4500); await H(b, 'who'); await b.fill('#allName', '고객님께'); await H(b, 'msg'); await b.click('#oOcc [data-o="bday"]'); await b.waitForTimeout(400); await b.click('#oOcc [data-o=""]'); await b.waitForTimeout(500); chk(/새해/.test(await b.evaluate(() => document.getElementById('msg').value)), '때 13 다시 「새해」를 누르면 새해 말로 돌아옴', await b.evaluate(() => document.getElementById('msg').value)); await c5.close();
+}
 (async () => {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined });
-  if (!process.argv.includes('--only-poster')) { await part('카드', () => card('')); await part('카드 계좌이체', () => card('TRANSFER')); } await part('홍보', poster); if (!process.argv.includes('--only-poster')) { await part('늦음', slow); } await br.close();
+  if (process.argv.includes('--occ')) { await part('때', occs); } else {
+  if (!process.argv.includes('--only-poster')) { await part('카드', () => card('')); await part('카드 계좌이체', () => card('TRANSFER')); } await part('홍보', poster); if (!process.argv.includes('--only-poster')) { await part('늦음', slow); } }
+  await br.close();
   console.log('== ' + BASE + ' · 카드 서버 ' + g.run('CARD_VER') + '판 견본 · 홍보 값 ' + PP); BAD.forEach(x => console.log('✗ ' + x)); OK.forEach(x => console.log('○ ' + x)); SEE.forEach(x => console.log('· ' + x)); console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); process.exit(BAD.length ? 1 : 0);
 })();
