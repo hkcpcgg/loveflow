@@ -1,4 +1,4 @@
-<!-- ★ 현재 버전 ▶ memoir/book.html · v75 · 261228 · 2번 상품창 · 꼭지를 하나나 둘만 쓴 이야기에 사진이 여러 장이면 한두 장만 실리던 것 — 남은 사진을 마지막 꼭지 뒤에 모두 실음 · [무손] 그 밖 v74 -->
+<!-- ★ 현재 버전 ▶ memoir/book.html · v76 · 261228 · 2번 상품창 · 꼭지를 하나나 둘만 쓴 이야기에 사진이 여러 장이면 한두 장만 실리던 것 — 새 쓰기 화면으로 올린 사진은 마지막 꼭지 뒤에 모두 실음 · 그 앞에 올린 사진은 뺀 것인지 알 수 없어 전과 같은 장수 그대로 두고 장수만 알림(AI-1228-08 ⑦) · [무손] 그 밖 v74 -->
 <!-- (이전) memoir/book.html · v74 · 261227 · 2번 상품창 · [자서전 사진 크게 담기] 책을 먼저 보여 드리고 큰 사진(서버 v56 getPhoto)이 오면 그 자리 사진을 바꿈 · 못 받으면 작은 사진 그대로 · 가운데 사진을 빼면 사진 이름이 한 칸씩 밀리던 것 · [무손] 그 밖 v73 -->
 <!-- (이전) memoir/book.html · v73 · 261225 · 상품 공사 · [대표 12/25 19:47 OK 휴대폰 크기 점검] 손님 책이 휴대폰에서 왼쪽이 잘리던 것 → 종이째 화면에 맞춤(인쇄는 그대로) · 다른 휴대폰에 등록된 번호인데 「기록이 없어요 · 구매해 주세요」라고 하던 것 → 「이 휴대폰 등록」 안내와 단추(kit.js ?v=21) · [무손] 그 밖 v72 전부 -->
 <!-- (이전) memoir/book.html · v72 · 261124 · [통합 표준 v0.2 3장 1 · 대표 OK 261124 21:37 · 합본 F 자서전 묶음] 손님 안내 · 알림 · 상태 · 단추 글의 끝을 「~요」로(예: 저장했어요 · 다시 해 주세요 · 돼요). 「지우기」는 「삭제」로. 그대로 둔 것: 결과물 본문 · 견본 자서전 글 · 자서전 질문 · 본인 확인 체크 문장 · 친구에게 보내는 초대 글 · 종이 물음지 · 큰 제목. 「아직 담긴 이야기가 없어요」 비교 줄도 같이 맞춤. kit.js 꼬리표 ?v=20. -->
@@ -204,7 +204,8 @@
   #bkUn .bku-t{font-size:18px;color:#163a5e;font-weight:700}
   #bkUn .bku-s{font-size:14px;color:#7d7465;margin:6px 0 12px;line-height:1.55;word-break:keep-all}
   #bkUn .bku-b{display:grid;gap:8px}
-  @media print{ #bkTop,#bkUn{display:none !important} }
+  @media print{ #bkTop,#bkUn,#bkLeft{display:none !important} }
+  #bkLeft{width:calc(100% - 32px);max-width:420px;margin:16px auto;padding:12px 16px;box-sizing:border-box;border:1px solid #E6D9BC;border-radius:12px;background:#FFFBF1;color:#3A4350;font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.6;word-break:keep-all;text-align:center}
   #bkBar{max-width:210mm;margin:14px auto 40px;padding:0 8mm}
   #bkBar .bk-in{background:#FFFBF5;border:1px solid rgba(30,74,118,.22);border-radius:14px;padding:16px 16px 14px}
   #bkBar .bk-b{display:block;width:100%;margin-bottom:9px;padding:14px 12px;border-radius:24px;
@@ -623,7 +624,9 @@ function bkPagLater_(){   /* 글꼴(Noto Serif KR)을 받은 뒤 한 번만 잼 
     } else { go(); }
   }catch(e){ go(); }
 }
+var BK_LEFT = 0;   /* ★v76 책에 안 실린 사진 수 */
 function bkRender(d){
+  BK_LEFT = 0;
   var name = d.name || '';
   BK_WHO = name;
   /* ★[v36] 제목 두 갈래 — 여덟 이야기 완주면 「삶의 여정」, 아니면 「기록」 + 쓴 만큼 */
@@ -764,7 +767,10 @@ function bkRender(d){
         + bkFoot(pageNo) + '</div>');
       pageNo++;
 
-      for(var pn=0; photos[used] && ((pn===0 && pAt.indexOf(k) >= 0) || k===live2.length-1); pn++){   /* ★261228 자리(처음 · 가운데 · 끝)가 모자라 안 실리던 사진은 마지막 꼭지 뒤에 이어서 모두 실음 — 꼭지를 하나나 둘만 쓴 이야기 · 「새 이야기」를 여러 편 모은 묶음 */
+      /* ★v76 자리(처음 · 가운데 · 끝)가 모자라 안 실리던 사진은 마지막 꼭지 뒤에 이어 실음 — 단, 새 쓰기 화면(v128부터)으로 올린 것(큰 사진 표시 phB 있음)만.
+         그 앞 화면의 「빼기」는 휴대폰에서만 지워 서버에 남아 있으므로, 표시 없는 것을 새로 실으면 손님이 뺀 사진이 책에 나타남(AI-1228-08 ⑦) › 전과 같은 장수 그대로 두고 장수만 알림 */
+      if(k===live2.length-1){ for(var pz=photos.length-1; pz>used; pz--){ if(!phB[pz]){ photos.splice(pz,1); phT.splice(pz,1); phD.splice(pz,1); phB.splice(pz,1); BK_LEFT++; } } }
+      for(var pn=0; photos[used] && ((pn===0 && pAt.indexOf(k) >= 0) || k===live2.length-1); pn++){
         /* ★[v23] 사진 아래에 제목과 설명. 안 적으셨으면 꼭지 이름이 들어가고, 설명은 아예 안 나옵니다. */
         var pt = phT[used] ? String(phT[used]).replace(/^\s+|\s+$/g,'') : '';
         var pd = phD[used] ? String(phD[used]).replace(/^\s+|\s+$/g,'')  : '';
@@ -828,6 +834,8 @@ function bkRender(d){
   bkPagLater_();   /* ★v68 827 넘친 글 다음 쪽으로 — 보이게 한 뒤 잼 */
   var bar = document.getElementById('bkBar');
   if(bar){ bar.style.display = 'block'; }
+  var lf0 = document.getElementById('bkLeft'); if(lf0){ lf0.parentNode.removeChild(lf0); }
+  if(BK_LEFT){ var lf = document.createElement('p'), bw = document.getElementById('bkBar'); lf.id = 'bkLeft'; lf.textContent = '책에 실리지 않은 사진이 ' + BK_LEFT + '장 있어요. ' + (d.submitted ? '실으실 사진이 있으면 카카오톡 문의로 알려 주세요.' : '실으실 사진은 쓰기 화면에서 다시 올려 주세요.'); bw.parentNode.insertBefore(lf, bw); }
   document.title = T.who;   /* ★[v36] 제목 두 갈래 */
 }
 
