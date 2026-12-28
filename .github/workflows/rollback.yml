@@ -1,4 +1,4 @@
-# ★ 현재 버전 ▶ .github/workflows/rollback.yml · v1 · 261226 · [0번 총괄창 · 대표 12/26 23:33 ok] 급할 때 앞 판으로 되돌리기 — 판 번호를 넣고 돌리면 변경안(PR) 하나가 나옴 · main 에 바로 쓰지 않음 · 대표 승인과 합치기로 끝남
+# ★ 현재 버전 ▶ .github/workflows/rollback.yml · v1.1 · 261228 · 끝에 점검 붙이기(gate-check.yml)를 부름 · 261226 · [0번 총괄창 · 대표 12/26 23:33 ok] 급할 때 앞 판으로 되돌리기 — 판 번호를 넣고 돌리면 변경안(PR) 하나가 나옴 · main 에 바로 쓰지 않음 · 대표 승인과 합치기로 끝남
 #   전에 main 에 있던 판만 됨 · 자동 작업(.github) · 되돌리는 도구(tools/gate) · 방 미리보기(r)는 지금 것 그대로
 # 켜기 전에 필요한 것: 저장소 설정의 「자동 작업이 PR 만들기」 허용
 name: 앞 판으로 되돌리기
@@ -49,3 +49,10 @@ jobs:
         run: |
           if [ -n "$(gh pr list --state open --head "$B" --json number -q '.[].number')" ]; then echo "이미 열려 있음"; exit 0; fi
           gh pr create --base main --head "$B" --title "[급] 앞 판으로 되돌리기 · ${SHA:0:7}" --body "까닭: $WHY"$'\n\n'"전에 main 에 있던 판 그대로인지 견줌 · 맞음"
+  check:
+    needs: propose
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    uses: ./.github/workflows/gate-check.yml
