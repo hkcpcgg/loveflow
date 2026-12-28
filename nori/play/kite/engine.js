@@ -62,7 +62,7 @@ function step(dt){T+=dt;wind=windAt(T);if(lull>0)lull-=dt;else if(run&&T>TUP&&Ma
     p.dL=Math.abs(p.L-Lo)/Math.max(dt,1e-4);
     steer(p,dt,act);
     p.reel+=(p.L-Lo)*.6;if(act!==0&&p.dL>.5){p.click+=dt;if(p.click>.08){p.click=0;knock(act===1?1200:800,.04,.025,'square');}}
-    if(live&&p.e<15){warnT[p.k]+=dt;if(warnT[p.k]>.2&&(mode==='two'||p.k===0)){warnT[p.k]=-3;toast((mode==='two'?nm(p.k)+' · ':'')+'연이 처져요 · 감기를 꾹!');}}
+    if(live&&p.e<15){warnT[p.k]+=dt;if(warnT[p.k]>.2&&(mode==='two'||p.k===0)){warnT[p.k]=-3;toast((mode==='two'?nm(p.k)+' · ':'')+'연이 처져요 · 감기 버튼 누르기');}}
     if(live&&p.e<7){p.fell=true;p.fx=p.kx;p.fy=p.ky;p.vx=wdir*20;p.vy=30;knock(200,.2,.4);finish(1-p.k,'fell');}
   });
   place();P.forEach(function(p){if(!p.cut&&!p.fell)p.best=Math.max(p.best,p.h);});
@@ -148,7 +148,7 @@ function kite(p){var x=p.cut||p.fell?p.fx:p.kx,y=p.cut||p.fell?p.fy:p.ky,t=perfo
   cx.restore();
   if(p.ptr!=null&&run&&!over){cx.strokeStyle=p.k===0?'rgba(47,100,224,.55)':'rgba(214,51,63,.55)';cx.lineWidth=2;cx.setLineDash([4,4]);cx.beginPath();cx.arc(x,y,26,0,7);cx.stroke();cx.setLineDash([]);}}
 function hint(){if(!run||over||mode!=='two'||T>3.5)return;cx.fillStyle='rgba(30,74,118,.10)';cx.fillRect(0,0,W/2,GY);cx.fillStyle='rgba(214,51,63,.08)';cx.fillRect(W/2,0,W/2,GY);
-  cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E4A76';cx.fillText('나 · 이쪽 하늘을 눌러요',W*.25,H*.42);cx.fillStyle='#B3261E';cx.fillText('친구 · 이쪽 하늘',W*.75,H*.42);}
+  cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E4A76';cx.fillText('나는 이쪽 하늘을 눌러요',W*.25,H*.42);cx.fillStyle='#B3261E';cx.fillText('친구는 이쪽 하늘을 눌러요',W*.75,H*.42);}
 function draw(){cx.clearRect(0,0,W,H);sky();flags();straw(W*.13,true);straw(W*.87,true);straw(W*.22,false);straw(W*.78,false);doggy();P.forEach(line);P.forEach(kid);P.forEach(kite);P.forEach(bubble);
   if(cross&&run&&!over){var t=performance.now()/1000,hot=T>TUP;if(hot){var rub=P[0].act===1||P[1].act===1;cx.fillStyle='#FFB020';for(var i=0;i<(rub?6:2);i++){var an=Math.random()*7,d=4+Math.random()*(rub?14:6);cx.beginPath();cx.arc(cross.x+Math.cos(an)*d,cross.y+Math.sin(an)*d,1.6,0,7);cx.fill();}
       cx.strokeStyle='#D6333F';cx.lineWidth=3;cx.beginPath();cx.arc(cross.x,cross.y,9+Math.sin(t*14)*3,0,7);cx.stroke();}
@@ -164,14 +164,14 @@ var frozen=false,said30=false,said10=false;function ui(){if(frozen)return;if(ove
   var ch=$('chT');if(run&&T<TUP){ch.textContent='띄우는 중 '+Math.ceil(TUP-T);ch.classList.remove('hidden');}else ch.classList.add('hidden');
   if(run&&!over){if(left===30&&!said30){said30=true;toast('30초 남았어요');}if(left===10&&!said10){said10=true;toast('10초 남았어요 · 시간이 끝나면 높은 연이 이겨요');}}
   var say=$('say');if(!run)say.textContent='풀기로 띄우고 · 줄을 걸어 감기로 끊어요';else if(over)say.textContent='';
-  else if(T<TUP)say.textContent='풀기를 꾹! 연을 높이 띄워요';
-  else if(hot)say.textContent=a.dL>b.dL+1?'내 줄이 비비는 중! 멈추지 마요':b.dL>a.dL+1?'내 줄이 멈췄어요 · 풀거나 감아요!':'줄이 걸렸어요 · 풀거나 감아요!';
-  else say.textContent='가고 싶은 쪽 하늘을 누른 채 감기 꾹 · 연이 그쪽으로 달려요';
+  else if(T<TUP)say.textContent='풀기 버튼을 누르고 있기 · 연이 높이 떠요';
+  else if(hot)say.textContent=a.dL>b.dL+1?'내 줄이 비비는 중! 계속 누르기':b.dL>a.dL+1?'내 줄이 멈췄어요 · 풀기 또는 감기 누르기!':'줄이 걸렸어요 · 풀기 또는 감기 누르기!';
+  else say.textContent='가고 싶은 쪽 하늘을 누른 채 감기 버튼 누르기';
   var fp=$('fight');fp.classList.toggle('hidden',!hot);if(hot){var on=mode==='cpu'?'다복':'친구',lab=function(p){return p.act===1?'감는 중':p.act===-1?'푸는 중':'멈춤';};
     $('fMe').innerHTML='나 · <b>'+lab(a)+'</b>';$('fOp').innerHTML=on+' · <b>'+lab(b)+'</b>';$('fMe').className=a.act?'mv':'st';$('fOp').className=b.act?'mv':'st';fp.style.bottom=(H-GY+60)+'px';
     var ra=a.inRate||0,rb=b.inRate||0,m=$('fMsg');
     if(rb>ra+1){var s1=Math.max(1,Math.ceil(b.str/rb));m.className='win';m.textContent='내가 비비는 중! '+on+' 줄 '+s1+'초면 끊겨요 · 계속!';}
-    else if(ra>rb+1){var s2=Math.max(1,Math.ceil(a.str/ra));m.className='lose';m.textContent='내 줄이 닳아요! '+s2+'초면 끊겨요 · '+(a.act?'더 빨리 하거나':'풀거나 감거나')+' 다른 쪽 하늘을 눌러 빠져요';}
+    else if(ra>rb+1){var s2=Math.max(1,Math.ceil(a.str/ra));m.className='lose';m.textContent='내 줄이 닳아요! '+s2+'초면 끊겨요 · '+(a.act?'계속 누르거나':'풀기 또는 감기를 누르거나')+' 다른 쪽 하늘을 눌러 빠져요';}
     else {m.className='';m.textContent=a.act||b.act?'둘 다 비비는 중 · 더 높은 쪽이 유리해요':'둘 다 멈춤 · 먼저 움직이는 쪽이 끊어요';}}
   ['bIn0','bIn1','bOut0','bOut1'].forEach(function(id){var k=+id.slice(-1);$(id).classList.toggle('call',hot&&P[k].act===0);});}
 var tt=null;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on');},1500);}
@@ -193,10 +193,10 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 /* 판 */
 function start(m){mode=m;demo=false;reset();run=true;$('pIntro').classList.add('hidden');$('pEnd').classList.add('hidden');ac();windOn();windSet(wind);
   var two=m==='two';$('ctl').classList.toggle('two',two);document.querySelector('#ctl .op').classList.toggle('hidden',!two);
-  $('bOut0').innerHTML=two?'풀기<small>나 · 꾹</small>':'풀기<small>꾹 · 높이 올라가요</small>';$('bIn0').innerHTML=two?'감기<small>나 · 꾹</small>':'감기<small>꾹 · 연이 달려가요</small>';
-  $('bIn1').innerHTML='감기<small>친구 · 꾹</small>';$('bOut1').innerHTML='풀기<small>친구 · 꾹</small>';
+  $('bOut0').innerHTML=two?'내 풀기<small>누르고 있기</small>':'풀기<small>누르면 높이 올라가요</small>';$('bIn0').innerHTML=two?'내 감기<small>누르고 있기</small>':'감기<small>누르면 연이 달려가요</small>';
+  $('bIn1').innerHTML='친구 감기<small>누르고 있기</small>';$('bOut1').innerHTML='친구 풀기<small>누르고 있기</small>';
   size();var f=$('finger');if(!two){var r=$('bOut0').getBoundingClientRect(),q=bd.getBoundingClientRect();f.style.left=(r.left-q.left+r.width/2-17)+'px';f.style.top=(q.height-44)+'px';f.classList.remove('hidden');}else f.classList.add('hidden');
-  toast(two?'아래 단추 왼쪽 둘은 나 · 오른쪽 둘은 친구':'먼저 풀기를 꾹 눌러 연을 띄워요');paintBtns();ui();}
+  toast(two?'아래 버튼 왼쪽 둘은 나 · 오른쪽 둘은 친구':'먼저 풀기 버튼을 눌러 연을 띄워요');paintBtns();ui();}
 $('btnStart').onclick=function(){start('cpu');};$('btnTwo').onclick=function(){start('two');};$('btnAgain').onclick=function(){start(mode);};
 function loop(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;if(demo){T+=dt;wind=windAt(T);P.forEach(function(p){p.e+=(45+p.k*8-p.e)*dt;p.s=Math.sin(T*.4+p.k*2)*.25;});place();}else step(dt);
   draw();if(!demo)ui();requestAnimationFrame(loop);}

@@ -246,7 +246,7 @@ function startTurn(){
        ai:who==='db'?{sk:0.55+Math.random()*0.35,lag:0}:null};
   drawBoard();
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
-  say((who==='me'?'우리 팀 ':OPN+' 팀 ')+n+' 봅슬레이',who==='me'?'① 출발: 동그라미가 닿을 때 오른쪽 🟡 톡! 넷이 힘껏 밀어요<br>② 왼쪽 단추 = ◀ | ▶ 굽는 쪽을 꾹 · 오른쪽 🟡 꾹 = 몸 낮춰 빨리':OPN+' 팀 차례예요 · 단추를 보고 배워요');
+  say((who==='me'?'우리 팀 ':OPN+' 팀 ')+n+' 봅슬레이',who==='me'?'동그라미가 닿을 때마다 「밀기」 버튼<br>타면 굽는 쪽으로 「왼쪽」 또는 「오른쪽」 버튼 · 「속도」 버튼':OPN+' 팀 차례예요 · 버튼을 보고 배워요');
   setGo();
   setTimeout(()=>{if(G.R&&G.R.ph==='wait'){G.R.ph='push';G.R.t=0;hideSay();setGo()}},1800);
 }
@@ -256,14 +256,14 @@ document.head.insertAdjacentHTML('beforeend','<style>#go{display:flex;padding:0;
 function setGo(){const R=G.R;
   const half=(a,b,ca,cb,sa,sb)=>'<span class="h '+ca+'">'+a+'<small>'+sa+'</small></span><span class="h '+cb+'">'+b+'<small>'+sb+'</small></span>';
   const L=(c,inner)=>{go.className=c;go.innerHTML=inner},Rt=(c,a,b)=>{sp.className=c;sp.innerHTML=a+'<small>'+b+'</small>'};
-  if(!R){L('wait',half('◀','▶','','','',''));Rt('wait','🟡 빨리','');return}
+  if(!R){L('wait',half('◀ 왼쪽','오른쪽 ▶','','','',''));Rt('wait','속도','');return}
   const d=R.who==='db'?'db ':'';
-  if(R.ph==='wait'){L(d+'wait',half('◀ 왼쪽','오른쪽 ▶','','','꺾기','꺾기'));Rt(d+'wait','🟡 밀기',R.who==='db'?OPN+' 팀 차례':'곧 출발');return}
-  if(R.ph==='push'){const p=beatPh(R),near=p<0.12||p>0.88;L(d+'wait',half('◀ 왼쪽','오른쪽 ▶','','','타면 꺾기','타면 꺾기'));Rt(d+(R.pr>0?'on':near?'now':''),near?'🟡 지금 톡!':'🟡 밀기','동그라미가 닿을 때');return}
+  if(R.ph==='wait'){L(d+'wait',half('◀ 왼쪽','오른쪽 ▶','','','타면 누르기','타면 누르기'));Rt(d+'wait','밀기',R.who==='db'?OPN+' 팀 차례':'곧 출발');return}
+  if(R.ph==='push'){const p=beatPh(R),near=p<0.12||p>0.88;L(d+'wait',half('◀ 왼쪽','오른쪽 ▶','','','타면 누르기','타면 누르기'));Rt(d+(R.pr>0?'on':near?'now':''),near?'지금 밀기!':'밀기','동그라미가 닿을 때');return}
   if(R.ph==='ride'){const nb=nextBend(R),seg=curveOf(R.z),soon=nb&&(nb.s0*SEG-R.z<4200||seg.ci===nb.ci);const want=soon?nb.dir:0;
-    L(d,half('◀ 왼쪽','오른쪽 ▶',R.steer<0?'on':want<0?'now':'',R.steer>0?'on':want>0?'now':'',want<0?'왼쪽으로 굽어요!':'꾹',want>0?'오른쪽으로 굽어요!':'꾹'));
-    Rt(d+(R.tuck?'on':''),R.tuck?'🟡 쭉~ 빨리':'🟡 빨리',R.tuck?'몸을 낮췄어요':'꾹 = 몸 낮춰 빨리');return}
-  L(d+'wait',half('◀','▶','','','',''));Rt(d+'wait','잠깐','다음 차례로');
+    L(d,half('◀ 왼쪽','오른쪽 ▶',R.steer<0?'on':want<0?'now':'',R.steer>0?'on':want>0?'now':'',want<0?'지금 누르기':'누르고 있기',want>0?'지금 누르기':'누르고 있기'));
+    Rt(d+(R.tuck?'on':''),R.tuck?'속도':'속도',R.tuck?'몸을 낮췄어요':'누르고 있기');return}
+  L(d+'wait',half('◀ 왼쪽','오른쪽 ▶','','','',''));Rt(d+'wait','잠깐','다음 차례로');
 }
 function tapPush(R){const p=beatPh(R),off=Math.min(p,1-p);if(R.lastBeat===Math.round(R.t/BEAT))return;R.lastBeat=Math.round(R.t/BEAT);
   const good=off<0.14;R.v+=good?520:180;if(good)R.good++;R.pr=0.15;sPush();aeInit();if(R.who==='me'||Math.random()<0.6)spikes();popText(good?'영차!':'영…')}
@@ -431,7 +431,7 @@ function draw(){
   cx.restore();
   /* 출발 박자 동그라미 */
   if(R.ph==='push'){const p=beatPh(R),cxp=W/2,cyp=H*0.5,r=60*(1-p)+18;cx.strokeStyle='rgba(181,48,122,.9)';cx.lineWidth=6;cx.beginPath();cx.arc(cxp,cyp,r,0,TAU);cx.stroke();
-    cx.fillStyle=(p<0.12||p>0.88)?'#FFD23F':'#ffffffcc';cx.beginPath();cx.arc(cxp,cyp,18,0,TAU);cx.fill();cx.font='900 14px "Noto Sans KR",sans-serif';cx.fillStyle='#1E3A5F';cx.textAlign='center';cx.fillText('톡',cxp,cyp+5)}
+    cx.fillStyle=(p<0.12||p>0.88)?'#FFD23F':'#ffffffcc';cx.beginPath();cx.arc(cxp,cyp,18,0,TAU);cx.fill();cx.font='900 14px "Noto Sans KR",sans-serif';cx.fillStyle='#1E3A5F';cx.textAlign='center';cx.fillText('지금',cxp,cyp+5)}
   /* 속도 막대 */
   {const f=Math.max(0,Math.min(1,R.v/VMAX)),bx=14,by=H*0.30,bh=H*0.28;cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();cx.roundRect(bx-4,by-26,40,bh+52,14);cx.fill();
     cx.fillStyle='#e5e9ef';cx.beginPath();cx.roundRect(bx+6,by,20,bh,10);cx.fill();const g=cx.createLinearGradient(0,by+bh,0,by);g.addColorStop(0,'#4DA3FF');g.addColorStop(0.6,'#F2A541');g.addColorStop(1,'#D9488B');

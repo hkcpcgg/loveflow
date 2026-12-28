@@ -5,7 +5,7 @@ API='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTa
 OUT='loveflow/nori'
 os.makedirs(OUT,exist_ok=True)
 h=open('그때그놀이-017_다복손님용놀이입구_261121.html',encoding='utf-8').read()
-head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.64 · 261228 · 방문 세기 nori/count.js(총괄-1228-08 ⑦) · 우리 기기와 자동 점검은 따로 셈 -->
+head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.65 · 261228 · 대표 16:59 버튼 이름과 안내 말 전수조사(누르는 버튼을 이름으로) · v3.64 = 방문 세기 nori/count.js -->
 <!-- (이전) nori/index.html · v3.63 · 261227 · 대표 22:10 「올리시면 될 것 같아요. 좋습니다」 : 「통나무배」(/nori/play/flume/) — 바이킹 옆 · 놀이 창 안에서 열림 · card.js ?v=16 -->
 <!-- (이전) nori/index.html · v3.62 · 261227 · 대표 20:43 「이 상태로 올리고」 : 「바이킹」(/nori/play/viking/) — 청룡열차 옆 · 놀이 창 안에서 열림 · card.js ?v=15 -->
 <!-- (이전) nori/index.html · v3.61 · 261227 · 대표 13:37 「조정해서 올리세요」 : 「스포츠」 열셋째 「청룡열차」(/nori/play/coaster/) — 스키 활강 옆 · 놀이 창 안에서 열림 · card.js ?v=14 -->

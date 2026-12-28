@@ -134,7 +134,7 @@ function startTurn(){
   G.R={who,ph:'wait',t:0,phi:Math.PI,n:0,pts:0,h:0,jt:-1,big:false,spin:0,lastPhi:Math.PI,ai:who==='db'?{sk:0.55+Math.random()*0.35}:null,aiT:null};
   drawBoard();
   const n=['첫째','둘째','셋째'][Math.floor(G.turn/2)];
-  say((who==='me'?'나의 ':OPN+'의 ')+n+' 줄넘기',who==='me'?'🟡 왼쪽 「통」 = 줄이 발밑으로 올 때 콩 뛰기<br>🌀 오른쪽 「빙글」 = 5번 넘으면 · 높이 뛰며 한 바퀴 돌기(+30)':OPN+' 차례예요 · 단추를 보고 배워요');
+  say((who==='me'?'나의 ':OPN+'의 ')+n+' 줄넘기',who==='me'?'줄이 발밑으로 올 때 「뛰기」 버튼<br>5번 넘으면 「돌기」 버튼 · 높이 뛰며 한 바퀴 30점':OPN+' 차례예요 · 버튼을 보고 배워요');
   setGo();
   setTimeout(()=>{if(G.R&&G.R.ph==='wait'){G.R.ph='go';hideSay();setGo()}},1700);
 }
@@ -143,17 +143,17 @@ function tCross(R){const om=TAU/period(R.n),a=((R.phi%TAU)+TAU)%TAU;return (TAU-
 function nowJ(R,big){const tc=tCross(R),tj=big?TJ2:TJ;return R.ph==='go'&&R.jt<0&&tc>tj*0.5-0.13&&tc<tj*0.5+0.12}
 function setGo(){const R=G.R;
   const S=(c,a,b)=>{sp.className=c;sp.innerHTML=a+'<small>'+b+'</small>'},J=(c,a,b)=>{go.className=c;go.innerHTML=a+'<small>'+b+'</small>'};
-  if(!R){J('wait','🟡 통','');S('wait','🌀 빙글','');return}
+  if(!R){J('wait','뛰기','');S('wait','🌀 돌기','');return}
   const open=R.n>=5;
   if(R.who==='db'){
-    if(R.ph==='wait'){J('db wait','🟡 통',OPN+' 차례');S('db wait','🌀 빙글','보고 배워요');return}
-    if(R.ph!=='go'){J('db wait','🟡 통','');S('db wait','🌀 빙글','');return}
-    if(R.jt>=0&&!R.big)J('db on','🟡 통!',OPN+' · 뛰었어요');else J('db','🟡 통',OPN+' · 줄이 올 때');
-    if(R.jt>=0&&R.big)S('db on','🌀 빙글!',OPN+' · 돌아요');else S(open?'db':'db wait','🌀 빙글',open?OPN+' · 가끔 빙글':'5번 넘으면');return}
-  if(R.ph==='wait'){J('wait','🟡 통','곧 줄이 돌아요');S('wait','🌀 빙글','5번 넘으면 열려요');return}
-  if(R.ph!=='go'){J('wait','잠깐','다음 차례로');S('wait','🌀 빙글','');return}
-  if(R.jt>=0)J('on',R.big?'🟡 통':'🟡 통!','뛰는 중');else if(nowJ(R,false))J('now','🟡 지금 통!','줄이 발밑으로');else J('','🟡 통','줄이 발밑에 올 때');
-  if(!open)S('wait','🌀 빙글',(5-R.n)+'번 더 넘으면 열려요');else if(R.jt>=0)S(R.big?'on':'wait','🌀 빙글',R.big?'도는 중':'');else if(nowJ(R,true))S('now','🌀 지금 빙글!','조금 일찍 · 높이');else S('','🌀 빙글','조금 일찍 눌러요');
+    if(R.ph==='wait'){J('db wait','뛰기',OPN+' 차례');S('db wait','🌀 돌기','보고 배워요');return}
+    if(R.ph!=='go'){J('db wait','뛰기','');S('db wait','🌀 돌기','');return}
+    if(R.jt>=0&&!R.big)J('db on','뛰기!',OPN+' · 뛰었어요');else J('db','뛰기',OPN+' · 줄이 올 때');
+    if(R.jt>=0&&R.big)S('db on','🌀 돌기!',OPN+' · 돌아요');else S(open?'db':'db wait','🌀 돌기',open?OPN+' · 가끔 돌아요':'5번 넘으면');return}
+  if(R.ph==='wait'){J('wait','뛰기','곧 줄이 돌아요');S('wait','🌀 돌기','5번 넘으면 켜져요');return}
+  if(R.ph!=='go'){J('wait','잠깐','다음 차례로');S('wait','🌀 돌기','');return}
+  if(R.jt>=0)J('on',R.big?'뛰기':'뛰기!','뛰는 중');else if(nowJ(R,false))J('now','지금 뛰기!','줄이 발밑으로');else J('','뛰기','줄이 발밑에 올 때');
+  if(!open)S('wait','🌀 돌기',(5-R.n)+'번 더 넘으면 켜져요');else if(R.jt>=0)S(R.big?'on':'wait','🌀 돌기',R.big?'도는 중':'');else if(nowJ(R,true))S('now','🌀 지금 돌기!','줄이 오기 조금 전');else S('','🌀 돌기','줄이 오기 조금 전');
 }
 function jump(R,big){if(R.ph!=='go'||R.jt>=0)return;if(big&&R.n<5)return;R.jt=0;R.big=big;R.spin=0;sHop();setGo()}
 function pressJ(v){if(v){ac();if(G&&G.R&&G.R.who==='me')jump(G.R,false)}}
@@ -188,7 +188,7 @@ function step(dt){
       sRope();
       if(R.h<14){caught(R);return}
       R.n++;const pt=R.big?30:10;R.pts+=pt;R.aiT=null;
-      if(R.big){popText(R.n+'! 빙글 +30');G.cheer={who:R.who,t0:G.clock}}else popText(R.n+'!');
+      if(R.big){popText(R.n+'! 돌기 +30');G.cheer={who:R.who,t0:G.clock}}else popText(R.n+'!');
       if(R.n%10===0){G.cheer={who:R.who,t0:G.clock};sCheer()}
       if(R.n>=MAXN){finish(R);return}
       drawBoard();

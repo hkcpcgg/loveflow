@@ -146,7 +146,7 @@ function startRound(go){
   buildTrack(1000+G.round*37+Math.floor(Math.random()*9));
   G.me=racer('me',-0.33);G.db=racer('db',0.33);G.ph=go?'intro':'idle';G.t=0;G.cn=0;G.lead=null;G.bonkCD=0;G.after=0;hold={l:false,r:false};
   drawBoard();
-  if(go)say(['첫째','둘째','셋째'][G.round]+' 판 · '+jo(OPN,'과','와')+' 눈썰매 경주','「출발!」 하면 🟡 톡! · ◀ | ▶ 로 길 따라 · 🟡 꾹 = 몸 낮춰 빨리');
+  if(go)say(['첫째','둘째','셋째'][G.round]+' 판 · '+jo(OPN,'과','와')+' 눈썰매 경주','「출발!」 소리에 맞춰 「출발」 버튼<br>굽는 쪽으로 「왼쪽」 또는 「오른쪽」 버튼 · 「속도」 버튼');
   setGo();
 }
 const nextBend=R=>CURV.find(c=>c.s1*SEG>R.z);
@@ -154,13 +154,13 @@ document.head.insertAdjacentHTML('beforeend','<style>#go{display:flex;padding:0;
 function setGo(){const R=G&&G.me;
   const half=(a,b,ca,cb,sa,sb)=>'<span class="h '+ca+'">'+a+'<small>'+sa+'</small></span><span class="h '+cb+'">'+b+'<small>'+sb+'</small></span>';
   const Rt=(c,a,b)=>{sp.className=c;sp.innerHTML=a+'<small>'+b+'</small>'};
-  if(!R||G.ph==='intro'||G.ph==='idle'){go.className='wait';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶','','','꺾기','꺾기');Rt('wait','🟡 빨리','곧 출발');return}
-  if(G.ph==='count'){go.className='wait';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶','','','꺾기','꺾기');const now=G.t>=3;Rt(now?'now':'',now?'🟡 지금 톡!':'🟡 준비','「출발!」에 톡');return}
+  if(!R||G.ph==='intro'||G.ph==='idle'){go.className='wait';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶','','','타면 누르기','타면 누르기');Rt('wait','속도','곧 출발');return}
+  if(G.ph==='count'){go.className='wait';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶','','','타면 누르기','타면 누르기');const now=G.t>=3;Rt(now?'now':'',now?'지금 출발!':'출발','소리에 맞춰 누르기');return}
   if(R.ph==='ride'&&!R.fin){const nb=nextBend(R),s=seg(R.z),soon=nb&&(nb.s0*SEG-R.z<4000||s.ci===nb.ci),want=soon?nb.dir:0;
-    go.className='';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶',R.steer<0?'on':want<0?'now':'',R.steer>0?'on':want>0?'now':'',want<0?'왼쪽으로 굽어요!':'꾹',want>0?'오른쪽으로 굽어요!':'꾹');
+    go.className='';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶',R.steer<0?'on':want<0?'now':'',R.steer>0?'on':want>0?'now':'',want<0?'지금 누르기':'누르고 있기',want>0?'지금 누르기':'누르고 있기');
     const bmp=S.slice(Math.floor(R.z/SEG),Math.floor(R.z/SEG)+18).some(q=>q.crest);
-    Rt(R.tuck?'on':bmp?'now':'',R.tuck?'🟡 쭉~ 빨리':bmp?'🟡 둔덕! 꾹':'🟡 빨리',R.tuck?'몸을 낮췄어요':bmp?'꾹 누르면 더 멀리 붕':'꾹 = 몸 낮춰 빨리');return}
-  go.className='wait';go.innerHTML=half('◀','▶','','','','');Rt('wait','잠깐','다음 판으로');
+    Rt(R.tuck?'on':bmp?'now':'',R.tuck?'속도':bmp?'속도':'속도',R.tuck?'몸을 낮췄어요':bmp?'둔덕! 누르고 있기':'누르고 있기');return}
+  go.className='wait';go.innerHTML=half('◀ 왼쪽','오른쪽 ▶','','','','');Rt('wait','잠깐','다음 판으로');
 }
 let hold={l:false,r:false};
 function applySteer(){if(G&&G.me)G.me.steer=(hold.r?1:0)-(hold.l?1:0)}
