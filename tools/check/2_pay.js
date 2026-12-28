@@ -12,7 +12,7 @@ const g = require(path.join(SRV, 'tools/gas.js')).makeGas({ props: { LF_EV_gift2
 g.ctx.UrlFetchApp = { fetch: u => { const o = (/orderId=([A-Z0-9-]+)/.exec(u) || [])[1]; return { getResponseCode: () => 200, getContentText: () => /op=info/.test(u) ? 'cb(' + JSON.stringify(PAID[o] ? { status: 'ok', state: PAID[o].state, item: PAID[o].item } : { status: 'none' }) + ')' : PRICE() }; } };
 g.load([CODE]);
 const GET = q => { g.ctx.__e = { parameter: q }; return g.run('doGet(__e)').getContent(); }, POST = s => { g.ctx.__e = { postData: { contents: s } }; return g.run('doPost(__e)').getContent(); };
-const OK = [], BAD = [], SEE = []; let br, sn = 0, CANCEL = false, SLOWP = 0, DOWNPAY = false; const chk = (c, m, w) => { (c ? OK : BAD).push(m + (c || w === undefined ? '' : ' — ' + String(w).replace(/\s+/g, ' ').slice(0, 260))); return !!c; };
+const OK = [], BAD = [], SEE = []; let br, sn = 0, CANCEL = false, SLOWP = 0, NOANS = false, DOWNPAY = false; const chk = (c, m, w) => { (c ? OK : BAD).push(m + (c || w === undefined ? '' : ' — ' + String(w).replace(/\s+/g, ' ').slice(0, 260))); return !!c; };
 async function phone() {
   const c = await br.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, ignoreHTTPSErrors: true, serviceWorkers: 'block', locale: 'ko-KR', timezoneId: 'Asia/Seoul' }); c.RQ = [];
   await c.addInitScript(() => { navigator.share = x => { (window.__sh = window.__sh || []).push(x); return Promise.resolve(); }; });
@@ -23,6 +23,7 @@ async function phone() {
     const q = rt.request(), u = new URL(q.url()), H = { 'access-control-allow-origin': '*' };
     if (/AKfycbxLIG_LRAZD3AMJH26gPhefdkwLbXmA5ip/.test(u.pathname)) {
       const cb = u.searchParams.get('callback') || 'cb', o = u.searchParams.get('orderId'); let a = PRICE().slice(3, -1);
+      if (NOANS && u.searchParams.get('paymentKey')) { return rt.abort(); }
       if (u.searchParams.get('paymentKey')) { if (SLOWP) { await new Promise(z => setTimeout(z, SLOWP)); } const it = /POSTER/.test(o) ? 'poster' : 'card', want = it === 'card' ? 29900 : PP; if (+u.searchParams.get('amount') === want) { PAID[o] = { state: '승인', item: it }; a = '{"status":"ok"}'; } else { a = '{"status":"err","msg":"금액이 달라요"}'; } }
       return rt.fulfill({ contentType: 'application/javascript', headers: H, body: cb + '(' + a + ')' });
     }
@@ -40,6 +41,7 @@ const H = async (p, k) => { await p.click('#oR [data-s="' + k + '"] .oH'); await
 /* 결제 상자 채우고 누르기 */
 async function pay(p, box, way) {
   const b = p.locator(box); await b.locator('button.go').waitFor({ timeout: 20000 }); if (way) { await b.locator('.pw button[data-p="' + way + '"]').click(); await p.waitForTimeout(300); }
+  const lim = b.locator('.payLim'); chk(await lim.count() === 1 && await lim.isVisible() && /환불이 제한돼요/.test(await lim.innerText()), '결제 단추 위에 환불이 제한되는 때 한 줄', String(await lim.count()));
   const ag = b.locator('input.ag'); if (await ag.isVisible()) { await b.locator('button.go').click(); await p.waitForTimeout(300); chk(!(await p.locator('#lfpoLv.on').count()), '동의 안 하면 결제 창으로 안 감'); await ag.check(); }
   await b.locator('button.go').click(); await p.waitForTimeout(400); chk(/이메일/.test(await b.innerText()) && !(await p.locator('#lfpoLv.on').count()), '이메일이 비면 그 자리에서 알림');
   await b.locator('#lfemId').fill('test'); const s = b.locator('.lfem select'); if (await s.count()) { await s.selectOption({ index: 1 }); } await b.locator('button.go').click(); await p.waitForTimeout(500); await shot(p, '결제창가기전'); await p.click('#lfpoGo'); await p.waitForTimeout(9000);
@@ -58,7 +60,8 @@ async function card(way) {
 /* 결제 확인이 늦을 때 · 돈은 나갔는데 서버에 못 이었을 때 */
 async function slow() {
   const c = await phone(), p = await cardMake(c), b = p.locator('#payOne'); await b.locator('#lfemId').fill('test'); const s = b.locator('.lfem select'); if (await s.count()) { await s.selectOption({ index: 1 }); } SLOWP = 7000; await b.locator('button.go').click(); await p.waitForTimeout(500); await p.click('#lfpoGo'); await p.waitForTimeout(5500); chk(/결제를 확인하고 있어요/.test(await body(p)), '늦음 1 카드 › 확인하는 동안 「결제를 확인하고 있어요」', (await body(p)).slice(0, 160)); await shot(p, '카드_확인중'); await p.waitForTimeout(8000); SLOWP = 0; chk(/여러 명에게 보내기/.test(await body(p)) && !(await p.locator('#payHold').count()), '늦음 2 카드 › 끝나면 보내기 단추', (await body(p)).slice(0, 160)); await c.close();
-  if (!(PP > 0)) { return; } const c2 = await phone(), q = await open(c2, '/poster/make.html', 3500); await posterFill(q); DOWNPAY = true; await pay(q, '#payOne', ''); await q.waitForTimeout(16000); const t = await body(q); await shot(q, '홍보_못이음'); chk(/다시 결제하지 마시고/.test(t) && /LF-POSTER-/.test(t) && !(await q.locator('#payOne button.go').count()), '늦음 3 홍보 › 돈은 나갔는데 못 이었으면 주문번호가 남고 다시 결제 단추 없음', t.slice(0, 220)); DOWNPAY = false; await q.reload(); await q.waitForTimeout(6000); chk(await q.isVisible('#doneUrl'), '늦음 4 홍보 › 다시 열면 저절로 이어져 공개', (await body(q)).slice(0, 200)); await c2.close();
+  if (!(PP > 0)) { return; } const c2 = await phone(), q = await open(c2, '/poster/make.html', 3500); await posterFill(q); DOWNPAY = true; await pay(q, '#payOne', ''); await q.waitForTimeout(16000); const t = await body(q); await shot(q, '홍보_못이음'); chk(!(await q.locator('#lockT').isVisible()), '늦음 3-1 홍보 › 그때 「결제하면 주소와 QR이 나와요」가 안 보임'); chk(/다시 결제하지 마시고/.test(t) && /LF-POSTER-/.test(t) && !(await q.locator('#payOne button.go').count()), '늦음 3 홍보 › 돈은 나갔는데 못 이었으면 주문번호가 남고 다시 결제 단추 없음', t.slice(0, 220)); DOWNPAY = false; await q.reload(); await q.waitForTimeout(6000); chk(await q.isVisible('#doneUrl'), '늦음 4 홍보 › 다시 열면 저절로 이어져 공개', (await body(q)).slice(0, 200)); await c2.close();
+  const c4 = await phone(), w = await open(c4, '/poster/make.html', 3500); await posterFill(w); NOANS = true; await pay(w, '#payOne', ''); await w.waitForTimeout(4000); const tw = await body(w); await shot(w, '홍보_확인늦음'); chk(/결제 확인이 늦어지고 있어요/.test(tw) && !(await w.locator('#payOne button.go').count()) && !(await w.locator('#lockT').isVisible()), '늦음 5 홍보 › 확인이 늦으면 결제 단추 없음(두 번 결제 막기)', tw.slice(0, 260)); NOANS = false; await w.reload(); await w.waitForTimeout(7000); chk(await w.isVisible('#doneUrl'), '늦음 6 홍보 › 다시 열면 이어서 확인하고 공개', (await body(w)).slice(0, 200)); await c4.close();
 }
 async function posterFill(p) {
   await p.waitForTimeout(500); await p.evaluate(() => { S.kind = 'shop'; S.art = 'none'; S.p = { title: '새해맞이 떡국 잔치', intro: '함께 나눠요', host: '다복', tel: '031-123-4567', telOn: true }; fillFields(); show('prev'); }); await p.waitForTimeout(1200); await p.click('#nextBtn'); await p.waitForTimeout(3500);

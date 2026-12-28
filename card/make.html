@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
-<!-- ★ 현재 버전 ▶ card/make.html · v7.12 · 261227 · 2번 상품창 · [대표 12/27 22:47 유료 판매 준비] 결제하고 돌아온 바로 그때부터 「결제를 확인하고 있어요」를 띄움(전에는 몇 초 동안 봉투 화면만 보임) · make-one ?v=39 · [무손] 그 밖 v7.10 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.13 · 261228 · 2번 상품창 · [AI-1228-02 ③] 결제 단추 바로 위에 환불이 제한되는 때 한 줄 · [무손] 그 밖 v7.12 -->
+<!-- (이전) card/make.html · v7.12 · 261227 · 2번 상품창 · [대표 12/27 22:47 유료 판매 준비] 결제하고 돌아온 바로 그때부터 「결제를 확인하고 있어요」를 띄움(전에는 몇 초 동안 봉투 화면만 보임) · make-one ?v=39 · [무손] 그 밖 v7.10 -->
 <!-- (이전) card/make.html · v7.11 · 261227 · 2번 상품창 · [대표 12/27 21:20 「망신 안 당하게 봉투까지 전부 다」] 「동양풍」 · 「귀여운」 겨울 그림 열넷이 새해에도 성탄 인사말 · 크리스마스 카톡 그림으로 나가던 것 → 12/26부터 새해 글 · 크리스마스 갈래와 이미 만든 카드의 글은 그대로 -->
 <!-- (이전) card/make.html · v7.10 · 261227 · 2번 상품창 · [대장 상품-1227-10] 선물권으로 만든 새해 카드를 나중에 「내 카드 › 수정」으로 열어 저장하면 새 카드가 생기고 29,900원 상자가 나오던 것 → 같은 번호 · 같은 주소에 저장 · [무손] 그 밖 v7.9 -->
 <!-- (이전) card/make.html · v7.9 · 261227 · 2번 상품창 · [운영-1227-10 ① · 급] 내 사진 카드가 성탄 인사말 · 크리스마스 우표와 줄무늬로 나가던 것 → 12/26부터 내 사진과 그림을 아직 안 고른 때도 새해로 봄 · 이미 만든 사진 카드를 수정할 때는 적어 둔 글 · 봉투를 저절로 안 바꾸고 권하는 말만 새해 말 · make-edit ?v=7 · [무손] 그 밖 v7.8 -->
@@ -955,6 +956,9 @@ function paidUsed(){var u=[];if(ST.cover==='photo')u.push('내 사진');if(MX.vo
 function payTags(){if(!PAYON)return;[$('tabs').querySelector('[data-t="line"]'),$('tabs').querySelector('[data-t="sig"]'),$('recBtn')].forEach(function(b){if(b&&!b.querySelector('.paytag'))b.insertAdjacentHTML('beforeend',PT())});
  var g=$('rmode').querySelector('[data-r="group"] small');if(g&&!$('rmode').querySelector('.paytag'))g.insertAdjacentHTML('beforebegin',PT());drawArts();if(cur===5)drawAtt()}
 if(!DEMO&&window.LFPayOne)LFPayOne.price('card',function(n){PAYON=n>0});
+/* 결제 단추 바로 위에 환불이 제한되는 때 한 줄(환불정책 제2조 ② 「결제 전에 알림」 · AI-1228-02 ③) — 공통 결제 상자(lf/pay-one.js)가 그려질 때마다 이 화면이 제 글을 넣음 */
+function payLim(b,t){if(!b)return;function put(){var a=b.querySelector('input.ag'),n=a&&b.querySelector('button.go')&&(b.querySelector('.agt')||a.closest('label'));if(!n||b.querySelector('.payLim'))return;var e=document.createElement('p');e.className='payLim';e.style.cssText='margin:10px 0 6px;font-size:14.5px;line-height:1.55;color:#1D2433;word-break:keep-all';e.textContent=t;n.parentNode.insertBefore(e,n)}put();if(window.MutationObserver)new MutationObserver(put).observe(b,{childList:true,subtree:true})}
+if(!DEMO)payLim($('payOne'),'받는 분이 카드를 여신 뒤에는 환불이 제한돼요. 그 전에는 7일 안에 모두 돌려 드려요.');
 function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;try{if(window.LFWiz&&LFWiz.wait)LFWiz.wait(SENT.map(function(x){return x.c}),SENT.length>1?SENT.length+'장':SENT[0].to)}catch(eW){}kpv();
  LFPayOne.render($('payOne'),{kind:'card',ver:'3-8',confirm:true,name:'사랑흐름 마음 카드 · '+(nyArt()?'새해':'크리스마스'),back:'/card/make.html',items:SENT.map(function(s){return {id:s.c,k:s.k}}),extra:{sent:SENT},
   beforeLeave:function(done){draftSave(done)}})}   /* v4.3 결제 전 확인 상자(pay-one v4) · 결제가 끝나야 보내기 단추가 나옴 */
