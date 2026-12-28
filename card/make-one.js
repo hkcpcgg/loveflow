@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v4.3.1 · 261228 · 2번 상품창 · 완성 화면의 「새해 카드 또 만들기」를 보내기와 「내 카드 보기」 아래로 · [무손] 그 밖 v4.3
+/* ★ 현재 버전 ▶ card/make-one.js · v4.4 · 261228 · 0번 총괄창 · [대표 12/28 21:47] 보내는 분 이름을 꼭 적어야 넘어감 · 이름만 있으면 손글씨를 한 번 권하고 「손글씨 없이 계속하기」면 그대로 감 · [무손] 그 밖 v4.3.1
+   (이전) card/make-one.js · v4.3.1 · 261228 · 2번 상품창 · 완성 화면의 「새해 카드 또 만들기」를 보내기와 「내 카드 보기」 아래로 · [무손] 그 밖 v4.3
    (이전) card/make-one.js · v4.3 · 261228 · 2번 상품창 · [대표 12/28 17:05] 철 지난 갈래(귀여운 · 동양풍 · 크리스마스)를 「내 사진」 뒤로 · 그림은 그대로 고를 수 있음
    (이전) card/make-one.js · v4.2 · 261227 · 2번 상품창 · 큰 글씨에서 화살표(.oAn) 가운데로 · 「선물권으로 만들어요」 줄이 두 줄이 되어 그림을 덮던 것 한 줄로 · [무손] 그 밖 v4.1
    (이전) card/make-one.js · v4.1 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감) · 그림을 골라 들어오면(?art=) 받는 분을 적기 전까지 고른 그림이 보임(마케-1225-08 ⑤) · 큰 글씨(130 · 200%)에서 단추가 화면 밖으로 안 나감 · [무손] 그 밖 v4.0
@@ -176,9 +177,20 @@
 
   /* 4. 이름과 서명 · 목소리 */
   var b4 = body('sig'), pad = D.querySelector('.pad'), br = el('div', 'oSg'), sg = el('div', 'oSig'), vo = el('div'); vo.hidden = true;
-  var nf = $('from'); nf.placeholder = '이름 적기  예) 홍길동'; nf.setAttribute('aria-label', '이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(nfw); PH.sig = '여기에 손으로 서명'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
+  var nf = $('from'); nf.placeholder = '보내는 분 이름  예) 홍길동'; nf.setAttribute('aria-label', '보내는 분 이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(nfw); PH.sig = '여기에 손으로 서명'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
   function named1() { var t = nf.value.trim(); return t && t !== auto ? t : ''; }
-  function hasSig() { return !!(ST.hw.sig || named1()); }
+  function hasSig() { return !!nf.value.trim(); }   /* v4.4 이름은 꼭 · 서명은 권함 */
+  function noName() { toast('보내는 분 이름을 적어 주세요'); guide(); place('sig'); setTimeout(function () { nf.focus(); }, 420); }
+  /* v4.4 이름만 있고 손글씨가 없으면 한 번 권함 · 「손글씨 없이 계속하기」면 하던 길로 */
+  var sigAsked = false;
+  function askSig(go) {
+    sigAsked = true;
+    if (!$('oSqC')) { var st = el('style', null, '.oSq{position:fixed;inset:0;z-index:80;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:20px}.oSq>div{background:#fff;border-radius:16px;padding:24px 18px 18px;width:100%;max-width:330px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);word-break:keep-all;max-height:100%;overflow:auto}.oSq b{display:block;font-size:19px;line-height:1.4;color:#1B2C47}.oSq p{margin:10px 0 14px;font-size:16px;line-height:1.6;color:#333}.oSq button{display:block;width:100%;min-height:50px;padding:12px 10px;border-radius:12px;font-size:16.5px;font-weight:700;margin-top:8px;cursor:pointer}.oSq .y{background:#1B2C47;color:#fff;border:0}.oSq .n{background:#fff;color:#1B2C47;border:1.5px solid #1B2C47}'); st.id = 'oSqC'; D.head.appendChild(st); }
+    var w = el('div', 'oSq', '<div role="dialog" aria-modal="true" aria-labelledby="oSqT"><b id="oSqT">손글씨로도 이름을 남겨 보세요</b><p>받는 분께 더 정성스럽게 전해져요.<br>지금은 손글씨 없이 이름만 적혀 가요.</p><button type="button" class="y">손글씨로 이름 쓰기</button><button type="button" class="n">손글씨 없이 계속하기</button></div>');
+    D.body.appendChild(w); w.querySelector('.y').focus();
+    w.querySelector('.y').onclick = function () { w.remove(); open('sig'); };
+    w.querySelector('.n').onclick = function () { w.remove(); go(); };
+  }
   sg.appendChild(pad); br.appendChild($('undo')); br.appendChild($('clr')); sg.appendChild(br); b4.appendChild(sg); $('hwsave').hidden = true; b4.appendChild($('hwsave')); b4.appendChild(vo);
   ['recBtn', 'recOn', 'vHint', 'vBox'].forEach(function (i) { vo.appendChild($(i)); });
   ['undo', 'clr', 'recBtn'].forEach(function (i) { $(i).className = 'oLn'; });
@@ -255,7 +267,8 @@
   function mark7() { var R = recipients()[0] || {}; try { var c = JSON.parse(JSON.stringify(cardOut(R))); return JSON.stringify([c, ST.hw.sig, (MX.photo || '').length, (MX.voice || '').length, (MX.face || '').length, (MX.cover || '').length]); } catch (e) { return String(Date.now()); } }
   function goSend() {   /* 봉투 보기 다음 바로 — 담기 · 선물권(결제) · 보내기가 모두 7번 안에서 */
     if (busy7) { open('send'); return; }
-    var need = ST.cover == null ? 'art' : !wmOk() ? 'who' : !hasSig() ? 'sig' : ''; if (need) { toast(name(need) + '부터 해 주세요'); open(need); return; }
+    var need = ST.cover == null ? 'art' : !wmOk() ? 'who' : !hasSig() ? 'sig' : ''; if (need) { toast(name(need) + '부터 해 주세요'); open(need); if (need === 'sig') { noName(); } return; }
+    if (!ST.hw.sig && !sigAsked) { askSig(goSend); return; }
     var m = attMiss(); if (m) { toast('「' + m + '」 칸을 채워 주세요. 넣지 않으려면 체크를 풀어 주세요'); at.hidden = false; open('biz'); return; }
     var g = mark7(); if (sent && g === sigOf) { open('send'); return; }
     sigOf = g; sent = false; busy7 = true; done.env = 1; $('sendp').classList.remove('on'); say7('카드를 사랑으로 담고 있어요'); open('send'); $('sendBtn').disabled = false; $('sendBtn').click();
@@ -330,7 +343,7 @@
     if (step === 'env') { t = row('send').querySelector('.oH'); }
     else if (step === 'send') { t = wt.hidden ? $('lfevGo') : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
     else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], msg: gl.children[0], sig: nf, biz: [].filter.call($('lfBiz').querySelectorAll('button,input'), function (x) { return x.offsetParent && !x.value; })[0] }[step]; } }
-    if (step === 'sig' && named1() && !ST.hw.sig) { t = pad; }
+    if (step === 'sig' && hasSig() && !ST.hw.sig) { t = pad; }
     if (t) { if (t.tagName === 'INPUT') { t = t.parentNode; } t.classList.add('oF'); }
   }
   function all() { syncOp(); arts(); gres(); rows(); if ((step === 'who' && !(artIn && !an.value.trim())) || step === 'send' || (step === 'env' && !opened)) { see('env'); env(); } else { see('card'); card(); } guide(); keep(); }
@@ -348,10 +361,10 @@
   function leave(k, to) {
     if (k === 'art' && ST.cover == null) { toast('카드 그림을 먼저 골라 주세요'); place('art'); return; }
     if (k === 'who' && !wmOk()) { toast('받는 분을 적어 주세요'); guide(); place('who'); return; }
-    if (k === 'sig') { saveHW(); if (!hasSig()) { toast('이름을 적거나 서명해 주세요'); guide(); place('sig'); return; } }
+    if (k === 'sig') { saveHW(); if (!hasSig()) { noName(); return; } if (!ST.hw.sig && !sigAsked) { askSig(function () { leave(k, to); }); return; } }
     if (k !== 'biz') { done[k] = 1; } tick(); if (to === 'send') { goSend(); } else { open(to); }
   }
-  each(one.querySelectorAll('.oH'), function (h) { h.onclick = function () { var k = h.parentNode.dataset.s; if (k === step) { return; } if (k === nextK()) { leave(step, k); return; } if (k === 'send') { var q = ['art', 'who', 'msg', 'sig'].filter(function (x) { return !done[x]; })[0]; if (q) { toast(name(q) + '부터 해 주세요'); return; } goSend(); return; } { var ix = 0, me = 0; S.forEach(function (s, i) { if (s[0] === k) { me = i; } if (done[s[0]]) { ix = Math.max(ix, i + 1); } }); if (!done[k] && me > ix) { toast(name(S[Math.min(ix, 5)][0]) + '부터 해 주세요'); return; } if (k === 'env' && !hasSig()) { toast('이름을 적거나 서명해 주세요'); open('sig'); return; } } open(k); }; });
+  each(one.querySelectorAll('.oH'), function (h) { h.onclick = function () { var k = h.parentNode.dataset.s; if (k === step) { return; } if (k === nextK()) { leave(step, k); return; } if (k === 'send') { var q = ['art', 'who', 'msg', 'sig'].filter(function (x) { return !done[x]; })[0]; if (q) { toast(name(q) + '부터 해 주세요'); return; } goSend(); return; } { var ix = 0, me = 0; S.forEach(function (s, i) { if (s[0] === k) { me = i; } if (done[s[0]]) { ix = Math.max(ix, i + 1); } }); if (!done[k] && me > ix) { toast(name(S[Math.min(ix, 5)][0]) + '부터 해 주세요'); return; } if (k === 'env' && !hasSig()) { open('sig'); noName(); return; } } open(k); }; });
   function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); guide(); keep(); } }); if (m && (m.name || m.tel)) { biz(); all(); } }
   function bar() { var t = D.querySelector('.lfx-top'); return t ? Math.round(t.getBoundingClientRect().height) : 56; }
   window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { for (var i = 1; i < 6; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
