@@ -23,7 +23,7 @@ P
 chmod +x "$W/bin/gh"; export PRS=$W/prs LOG=$W/log GH_TOKEN=x GH_REPO=a/b SRC=$W/work.git ROOMS="C-01"
 run(){ # $1 가지 · $2 판 · $3 낸 이 · $4 bot · $5 다른 저장소
   printf '7\t%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "${3:-app/github-actions}" "${4:-true}" "${5:-false}" > $PRS; : > $LOG
-  PATH="$W/bin:$PATH" GITHUB_STEP_SUMMARY=$W/sum bash tools/gate/check.sh > "$W/o" 2>&1 || echo "멈춤"
+  env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=user.useConfigOnly GIT_CONFIG_VALUE_0=true PATH="$W/bin:$PATH" GITHUB_STEP_SUMMARY=$W/sum bash tools/gate/check.sh > "$W/o" 2>&1 || echo "멈춤"
   sed -n 's/.*state=\([a-z]*\).*/\1/p' $LOG; }
 push(){ git push -q origin "$1:refs/heads/$2"; }
 # 묶음

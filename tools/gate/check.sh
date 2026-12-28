@@ -8,6 +8,8 @@
 set -euo pipefail
 G="$(cd "$(dirname "$0")" && pwd)"; SUM="${GITHUB_STEP_SUMMARY:-/dev/stdout}"; T="$(mktemp -d)"; export MAIN_REF=origin/main
 M="$(git rev-parse origin/main)"
+export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"   # 다시 묶을 때 필요함(GitHub 에는 이름표가 없음 · 실행 27번에서 봄)
 quiet() { env -u GH_TOKEN -u GITHUB_TOKEN "$@"; }   # 다시 만드는 일에는 열쇠를 안 넘김
 judge() { # $1 = 가지 · $2 = 판 → 맞으면 0 · 까닭 한 줄을 찍음
   local b="$1" h="$2" r w
