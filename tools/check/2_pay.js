@@ -104,6 +104,9 @@ async function occs() {
     }
     chk(!p.E.length, '때 · ' + nm + ' 12 화면 오류 없음', p.E.join()); await c.close();
   }
+  /* 운영-1227-17 ③ — 크리스마스 화면의 단추로 들어가면 성탄 말(새해 말로 열리면 안 됨) */
+  const cx = await phone(), x = await open(cx, '/card/christmas/', 2500), LK = await x.evaluate(() => [...new Set([...document.querySelectorAll('a[href*="make.html"]')].map(a => a.getAttribute('href')))]); await cx.close(); chk(LK.length > 0, '크리스마스 화면에 만들기 단추 있음');
+  for (const l of LK) { const cy = await phone(), y = await open(cy, l, 4500), m = await y.evaluate(() => document.getElementById('msg').value); chk(/성탄|크리스마스/.test(m) && !/새해 복/.test(m), '크리스마스 화면 단추 ' + l + ' › 성탄 말', m); await cy.close(); }
   const c5 = await phone(), b = await open(c5, '/card/make.html', 4500); await H(b, 'who'); await b.fill('#allName', '고객님께'); await H(b, 'msg'); await b.click('#oOcc [data-o="bday"]'); await b.waitForTimeout(400); await b.click('#oOcc [data-o=""]'); await b.waitForTimeout(500); chk(/새해/.test(await b.evaluate(() => document.getElementById('msg').value)), '때 13 다시 「새해」를 누르면 새해 말로 돌아옴', await b.evaluate(() => document.getElementById('msg').value)); await c5.close();
 }
 (async () => {
