@@ -10,6 +10,7 @@
 + **메인 작은 창 · 카드 홈 · 검색 · 꼬리표 없는 `/newyear/` · 판매용 주소(?sale=) = 결제.** 메인에는 무료 · 선물권 말을 적지 않음.
 + 메인에 걸어 둔 견본 카드(`/card/?c=ynjsn2cmdc`)는 선물이 아니므로 무료 문을 달지 않음.
 + `/newyear/?from=fb · band · kakao …` 꼬리표로 온 분은 이미 나간 글의 약속을 지켜 무료. 앞으로 올리는 글에는 `?ev=gift26`을 붙임.
++ **카카오톡 안(261228 21:52 대표):** 무료로 온 분은 1월 15일 밤 12시까지 카카오톡 안에서 그대로 만듦 · 결제로 온 분만 휴대폰 기본 앱으로 넘김. 자리: lf/frame.js v56.8. **행사 끝날이나 무료 문을 바꾸면 lf/route.js 와 lf/frame.js 를 함께 고치고** `node std/check/kakao-gift.js` 가 「틀림 0」이어야 올림.
 + 휴대폰에 남은 옛 선물권 표시만으로는 무료가 되지 않음 — 받은 선물 주소로 다시 들어오면 무료.
 + **판정은 한 곳:** `LFRoute.decide(상품 열쇠, 갈래)` — 판매용 주소(?sale=) = 유료 · 행사 표에 열린 행사 + 갈래 맞음 = 무료 · 그 밖 = 유료.
 + **행사를 열고 닫는 곳은 lf/route.js 맨 위 행사 표(EV) 한 곳.** 상품 열쇠: namecard · home · poster · card · room · nori · work. 끝 날이 지나면 저절로 닫힘.
@@ -48,7 +49,7 @@
 | 카드 홈 · 만들기 바로 · 그냥 공유된 주소 | 유료 | 유료 |
 | 판매용 `?sale=채널` | 유료 | 유료 |
 
-+ 시각으로 저절로 바뀜. 끝날을 바꿀 때 함께 고칠 셋: lf/route.js 행사 표 end · lf/gift-share.js END2 와 글 · 서버 스크립트 속성 `LF_EV_gift26_END`(행사_보기로 마감 확인). lf/gift-pop.js END · lf/event.js note 도 같은 날로.
++ 시각으로 저절로 바뀜. 끝날을 바꿀 때 함께 고칠 넷(하나라도 빠지면 `node std/check/kakao-gift.js` 가 틀림): lf/route.js 행사 표 end · **lf/frame.js 카톡 안 끝날(12/25에 이 줄에서 빠져 사고)** · lf/gift-share.js END2 와 글 · 서버 스크립트 속성 `LF_EV_gift26_END`(행사_보기로 마감 확인). lf/gift-pop.js END · lf/event.js note 도 같은 날로.
 + 점검: `node std/check/ny27.js` 틀림 0. (routes.js · used.js · step7.js 는 크리스마스 표 기준)
 
 ## 3. 마케팅 주소 규칙
