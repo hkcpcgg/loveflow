@@ -49,7 +49,7 @@
 | 카드 홈 · 만들기 바로 · 그냥 공유된 주소 | 유료 | 유료 |
 | 판매용 `?sale=채널` | 유료 | 유료 |
 
-+ 시각으로 저절로 바뀜. 끝날을 바꿀 때 함께 고칠 셋: lf/route.js 행사 표 end · lf/gift-share.js END2 와 글 · 서버 스크립트 속성 `LF_EV_gift26_END`(행사_보기로 마감 확인). lf/gift-pop.js END · lf/event.js note 도 같은 날로.
++ 시각으로 저절로 바뀜. 끝날을 바꿀 때 함께 고칠 넷(하나라도 빠지면 `node std/check/kakao-gift.js` 가 틀림): lf/route.js 행사 표 end · **lf/frame.js 카톡 안 끝날(12/25에 이 줄에서 빠져 사고)** · lf/gift-share.js END2 와 글 · 서버 스크립트 속성 `LF_EV_gift26_END`(행사_보기로 마감 확인). lf/gift-pop.js END · lf/event.js note 도 같은 날로.
 + 점검: `node std/check/ny27.js` 틀림 0. (routes.js · used.js · step7.js 는 크리스마스 표 기준)
 
 ## 3. 마케팅 주소 규칙

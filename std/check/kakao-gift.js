@@ -27,7 +27,12 @@ const T=[
  ['선물 뒤 판매용 주소를 새로 엶',['/card/make.html?ev=gift26&one=1','/card/make.html?sale=shop'],OUT],
  ['다른 상품(자서전)은 전처럼',['/memoir/'],OUT],
 ];
+// 끝나는 날이 적힌 다섯 자리가 모두 같은가 — 한 곳만 바꾸고 다른 곳을 빠뜨린 것이 12/26 ~ 12/28 사고의 까닭
+function days(){ const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'), utc=s=>{const m=s&&s.match(/Date\.UTC\(([\d, ]+)\)/); return m?Date.UTC(...m[1].split(',').map(Number)):NaN;}, iso=s=>Date.parse((s&&s.match(/20\d\d-\d\d-\d\dT[\d:+]+/)||[])[0]||'');
+ const R=rd('lf/route.js').match(/ev: 'gift26'[^}]*doors: 'ev'/), F=rd('lf/frame.js').split('\n').filter(x=>/^\s*if \(Date\.now\(\) < Date\.UTC\(/.test(x)&&/newyear/.test(x)), S=rd('lf/gift-share.js').match(/END2 = Date\.UTC\([^)]*\)/), P=rd('lf/gift-pop.js').match(/END = new Date\('[^']+'/), N=rd('newyear/index.html').match(/Date\.now\(\)>=Date\.UTC\([^)]*\)/);
+ return {'lf/route.js(원본)':iso((R&&R[0]||'').replace(/start: '[^']*'/,'')),'lf/frame.js(카톡 안)':utc(F[0]),'lf/gift-share.js':utc(S&&S[0]),'lf/gift-pop.js':iso(P&&P[0]),'newyear':utc(N&&N[0])}; }
 (async()=>{const b=await chromium.launch(); let bad=0;
+ { const d=days(), v=Object.values(d), ok=v.every(x=>x===v[0]&&x>0); if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 끝나는 날 다섯 자리가 같음 | '+Object.keys(d).map(k=>k+' '+(d[k]?new Date(d[k]+324e5).toISOString().slice(0,16):'못 찾음')).join(' · ')); }
 for(const [nm,us,want,at] of T){
  const ctx=await b.newContext({userAgent:UA,viewport:{width:360,height:780},serviceWorkers:'block'});
  await ctx.addInitScript(t0=>{const D=Date,d=D.parse(t0)-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}},at||NOW);
