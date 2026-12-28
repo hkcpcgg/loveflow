@@ -1,9 +1,11 @@
-/* v1 · 261228 0번 총괄창 · 카카오톡 안에서 선물권으로 온 분께 「결제」 안내가 안 뜨는지 · 결제로 온 분은 전처럼 넘기는지
+/* v1.1 · 261228 0번 총괄창 · 만든 분이 나중에 새 창으로 내 카드 · 수정 · 손글씨 · 옮기기를 여는 길 열넷 더함(운영-1228-28 ②) */
+/* (이전) v1 · 261228 0번 총괄창 · 카카오톡 안에서 선물권으로 온 분께 「결제」 안내가 안 뜨는지 · 결제로 온 분은 전처럼 넘기는지
    쓰는 법: loveflow 폴더에서 node std/check/kakao-gift.js  (「틀림 0」 아니면 올리지 않음) */
 const { chromium } = require('playwright'); const path=require('path'), fs=require('fs');
 const ROOT=process.env.LF_ROOT||process.cwd();
 const UA='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 KAKAOTALK 10.9.0', L='https://www.loveflow.ai.kr';
 const IN='그대로', OUT='넘김', NOW='2026-12-28T22:00:00+09:00', LAST='2027-01-15T23:59:00+09:00', END='2027-01-16T00:01:00+09:00';
+const KEY={lfCardKeys:'{"abc123def0":"k"}'}, EVT={lf_event:'{"ev":"gift26","ch":"gift","t":1}'};
 // [이름, 차례로 여는 주소, 마지막 화면에서 기대, 때]
 const T=[
  ['선물권 화면 › 만들기',['/card/gift/?from=kakao','/card/make.html?ev=gift26&one=1'],IN],
@@ -26,16 +28,32 @@ const T=[
  ['판매용 만들기',['/card/make.html?sale=shop'],OUT],
  ['선물 뒤 판매용 주소를 새로 엶',['/card/make.html?ev=gift26&one=1','/card/make.html?sale=shop'],OUT],
  ['다른 상품(자서전)은 전처럼',['/memoir/'],OUT],
+ // 나중에 새 창으로 여는 길 — 이 카톡 안에 남은 것(넷째 · 다섯째 칸): KEY = 만든 카드 열쇠 · EVT = 선물권으로 만들던 흔적
+ ['새 창 · 내 카드(만든 카드 있음)',['/card/mine.html'],IN,,KEY],
+ ['새 창 · 내 카드(만들던 것만 있음)',['/card/mine.html'],IN,,EVT],
+ ['새 창 · 카드 수정',['/card/make.html?edit=abc123def0'],IN,,KEY],
+ ['새 창 · 확인하고 보내기',['/card/make.html?edit=abc123def0&pay=1'],IN,,KEY],
+ ['새 창 · 손글씨 이름',['/card/sign.html?c=abc123def0'],IN,,KEY],
+ ['새 창 · 옮기기 번호 받기',['/card/move.html'],IN,,KEY],
+ ['새 창 · 내 카드 › 수정',['/card/mine.html','/card/make.html?edit=abc123def0'],IN,,KEY],
+ ['행사가 끝난 뒤에도 내 카드',['/card/mine.html'],IN,END,KEY],
+ ['행사가 끝난 뒤에도 카드 수정',['/card/make.html?edit=abc123def0'],IN,END,KEY],
+ ['옮기기 번호를 들고 온 분은 전처럼 바깥에서 받음',['/card/move.html?m=123456'],OUT,,KEY],
+ ['내 카드 · 이 안에 카드가 없음(바깥에서 만든 분)',['/card/mine.html'],OUT],
+ ['남의 카드 수정 주소',['/card/make.html?edit=zzz999'],OUT,,KEY],
+ ['카드가 있어도 표시 없는 새로 만들기(결제)',['/card/make.html?one=1'],OUT,,KEY],
+ ['행사가 끝난 뒤 · 만들던 것만 있음',['/card/mine.html'],OUT,END,EVT],
 ];
-// 끝나는 날이 적힌 다섯 자리가 모두 같은가 — 한 곳만 바꾸고 다른 곳을 빠뜨린 것이 12/26 ~ 12/28 사고의 까닭
+// 끝나는 날이 적힌 여섯 자리가 모두 같은가 — 한 곳만 바꾸고 다른 곳을 빠뜨린 것이 12/26 ~ 12/28 사고의 까닭
 function days(){ const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'), utc=s=>{const m=s&&s.match(/Date\.UTC\(([\d, ]+)\)/); return m?Date.UTC(...m[1].split(',').map(Number)):NaN;}, iso=s=>Date.parse((s&&s.match(/20\d\d-\d\d-\d\dT[\d:+]+/)||[])[0]||'');
  const R=rd('lf/route.js').match(/ev: 'gift26'[^}]*doors: 'ev'/), F=rd('lf/frame.js').split('\n').filter(x=>/^\s*if \(Date\.now\(\) < Date\.UTC\(/.test(x)&&/newyear/.test(x)), S=rd('lf/gift-share.js').match(/END2 = Date\.UTC\([^)]*\)/), P=rd('lf/gift-pop.js').match(/END = new Date\('[^']+'/), N=rd('newyear/index.html').match(/Date\.now\(\)>=Date\.UTC\([^)]*\)/);
- return {'lf/route.js(원본)':iso((R&&R[0]||'').replace(/start: '[^']*'/,'')),'lf/frame.js(카톡 안)':utc(F[0]),'lf/gift-share.js':utc(S&&S[0]),'lf/gift-pop.js':iso(P&&P[0]),'newyear':utc(N&&N[0])}; }
+ return {'lf/route.js(원본)':iso((R&&R[0]||'').replace(/start: '[^']*'/,'')),'lf/frame.js(카톡 안)':utc(F[0]),'lf/frame.js(내 카드)':utc((rd('lf/frame.js').match(/mE\.ev === 'gift26' && Date\.now\(\) < Date\.UTC\([^)]*\)/)||[])[0]),'lf/gift-share.js':utc(S&&S[0]),'lf/gift-pop.js':iso(P&&P[0]),'newyear':utc(N&&N[0])}; }
 (async()=>{const b=await chromium.launch(); let bad=0;
- { const d=days(), v=Object.values(d), ok=v.every(x=>x===v[0]&&x>0); if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 끝나는 날 다섯 자리가 같음 | '+Object.keys(d).map(k=>k+' '+(d[k]?new Date(d[k]+324e5).toISOString().slice(0,16):'못 찾음')).join(' · ')); }
-for(const [nm,us,want,at] of T){
+ { const d=days(), v=Object.values(d), ok=v.every(x=>x===v[0]&&x>0); if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 끝나는 날 여섯 자리가 같음 | '+Object.keys(d).map(k=>k+' '+(d[k]?new Date(d[k]+324e5).toISOString().slice(0,16):'못 찾음')).join(' · ')); }
+for(const [nm,us,want,at,ls] of T){
  const ctx=await b.newContext({userAgent:UA,viewport:{width:360,height:780},serviceWorkers:'block'});
  await ctx.addInitScript(t0=>{const D=Date,d=D.parse(t0)-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}},at||NOW);
+ if(ls) await ctx.addInitScript(o=>{try{for(const k in o)localStorage.setItem(k,o[k])}catch(e){}},ls);
  const p=await ctx.newPage(), errs=[]; p.on('pageerror',e=>errs.push(e.message));
  await p.route('**/*',r=>{const u=new URL(r.request().url()); if(u.hostname!=='www.loveflow.ai.kr')return r.abort(); let x=decodeURIComponent(u.pathname); if(x.endsWith('/'))x+='index.html'; const f=path.join(ROOT,x); return fs.existsSync(f)?r.fulfill({path:f}).catch(()=>{}):r.fulfill({status:404,body:''}).catch(()=>{});});
  let got=IN;
