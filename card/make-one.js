@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v4.4 · 261228 · 2번 상품창 · 3번 인사말 맨 위에 「새해 · 생일 · 축하 · 감사」 고르기 · 주소 ?occ=bday|joy|grat 로도 열림 · [무손] 그 밖 v4.3
+/* ★ 현재 버전 ▶ card/make-one.js · v4.5 · 261228 · 2번 상품창 · [대표 12/28 17:05] 철 지난 갈래(귀여운 · 동양풍 · 크리스마스)를 「내 사진」 뒤로 · 그림은 그대로 고를 수 있음
+   (이전) card/make-one.js · v4.4 · 261228 · 2번 상품창 · 3번 인사말 맨 위에 「새해 · 생일 · 축하 · 감사」 고르기 · 주소 ?occ=bday|joy|grat 로도 열림 · [무손] 그 밖 v4.3
    (이전) card/make-one.js · v4.3 · 261227 · 2번 상품창 · 결제하고 돌아왔는데 이 파일이 늦게 뜨면 보내기 단추 대신 봉투 화면이 열리던 것 고침 · [무손] 그 밖 v4.2
    (이전) card/make-one.js · v4.2 · 261227 · 2번 상품창 · 큰 글씨에서 화살표(.oAn) 가운데로 · 「선물권으로 만들어요」 줄이 두 줄이 되어 그림을 덮던 것 한 줄로 · [무손] 그 밖 v4.1
    (이전) card/make-one.js · v4.1 · 261225 · 상품 공사 · 손님이 고친 인사말 첫 줄을 그대로 둠(받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감) · 그림을 골라 들어오면(?art=) 받는 분을 적기 전까지 고른 그림이 보임(마케-1225-08 ⑤) · 큰 글씨(130 · 200%)에서 단추가 화면 밖으로 안 나감 · [무손] 그 밖 v4.0
@@ -123,14 +124,15 @@
 
   /* 1. 카드 그림 — 갈래를 누르고 옆으로 넘김 */
   var b1 = body('art'), gc = el('div', 'oC'), oa = el('div'); oa.id = 'oA';
-  GRP.forEach(function (g, i) { var b = el('button', '', g[0]); b.type = 'button'; b.onclick = function () { artG = i; tick(); arts(true); guide(); }; gc.appendChild(b); });
+  GRP.forEach(function (g, i) { var b = el('button', '', g[0]); b.type = 'button'; b.onclick = function () { artG = i; tick(); arts(true); guide(); }; b.__g = i; gc.appendChild(b); });
   function slide(d) { return function () { oa.scrollBy({ left: d * oa.clientWidth, behavior: 'smooth' }); }; }
   var aw = el('div', 'oSl'), aL = arrow('‹', '앞 그림', slide(-1)), aR = arrow('›', '다음 그림', slide(1));
-  var my = el('button', '', '📷 내 사진'); my.type = 'button'; my.onclick = function () { $('fileP').click(); }; gc.appendChild(my); gc.classList.add('one1');
+  var late = [], my = el('button', '', '📷 내 사진'); my.type = 'button'; my.onclick = function () { $('fileP').click(); }; gc.appendChild(my); gc.classList.add('one1');
+  if (NYF) { ['귀여운', '동양풍', '크리스마스'].forEach(function (n) { each(gc.children, function (b) { if (b !== my && GRP[b.__g][0] === n) { late.push(b); } }); }); late.forEach(function (b) { gc.appendChild(b); }); var nb = [].slice.call(gc.children).filter(function (b) { return b !== my && GRP[b.__g][0] === '새해'; })[0]; if (nb) { gc.insertBefore(nb, gc.firstChild); } }   /* v4.3 대표 12/28 17:05 철 지난 그림은 「내 사진」 뒤로 — 새해 · 내 사진 · 귀여운 · 동양풍 · 크리스마스 */
   aw.appendChild(oa); aw.appendChild(aL); aw.appendChild(aR); b1.appendChild(gc); var np = el('p', 'oNy'); np.hidden = true; b1.appendChild(np); b1.appendChild(aw); oa.addEventListener('scroll', arrows);
   function arrows() { aL.hidden = oa.scrollLeft < 8; aR.hidden = oa.scrollLeft + oa.clientWidth > oa.scrollWidth - 8; }
   function arts(top) {
-    each(gc.children, function (b, i) { if (b !== my) { b.classList.toggle('sel', i === artG); } }); var eo = evOnly(); np.textContent = gift7() && eo ? (eo === 'ny' ? '선물권은 새해 그림만 돼요' : '선물권은 크리스마스 그림만 돼요') : ''; np.hidden = !((eo === 'ny' ? GRP[artG][0] !== '새해' : GRP[artG][0] === '새해') && np.textContent);   /* v3.9 261225 대표 「26일부터 새해로 · 크리스마스 부품 그대로」 — 행사 표(lf/route.js)의 갈래(only)를 따라 말 · 자리가 저절로 바뀜 */   /* v3.7 대표 16:01 OK ⑥ 선물권 손님에게 값 없이 한 줄 */
+    each(gc.children, function (b) { if (b !== my) { b.classList.toggle('sel', b.__g === artG); } }); var eo = evOnly(); np.textContent = gift7() && eo ? (eo === 'ny' ? '선물권은 새해 그림만 돼요' : '선물권은 크리스마스 그림만 돼요') : ''; np.hidden = !((eo === 'ny' ? GRP[artG][0] !== '새해' : GRP[artG][0] === '새해') && np.textContent);   /* v3.9 261225 대표 「26일부터 새해로 · 크리스마스 부품 그대로」 — 행사 표(lf/route.js)의 갈래(only)를 따라 말 · 자리가 저절로 바뀜 */   /* v3.7 대표 16:01 OK ⑥ 선물권 손님에게 값 없이 한 줄 */
     if (oa.__g !== artG) { oa.__g = artG; oa.innerHTML = GRP[artG][1].map(function (i) { var a = ART[i]; return '<button type="button" data-i="' + i + '" aria-label="' + esc(a.n) + '">' + (isImg(a) ? '<img alt="" loading="lazy" src="' + a.th + '">' : '<div class="sv" style="background:' + a.bg + '">' + art(a.k, a.a) + '</div>') + '</button>'; }).join(''); if (top) { oa.scrollLeft = 0; }
       each(oa.children, function (b) { b.onclick = function () { ST.cover = +b.dataset.i; done.art = 1; tick(); autoShape(); tell(); all(); }; }); }
     each(oa.children, function (b) { b.classList.toggle('sel', String(ST.cover) === b.dataset.i); }); my.classList.toggle('sel', ST.cover === 'photo'); setTimeout(arrows, 60);
