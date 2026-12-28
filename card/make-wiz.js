@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.21 · 261228 · 2번 상품창 · [대표 12/28 17:05] 새해 갈래와 「내 사진」 먼저 · 철 지난 그림은 뒤로(크리스마스 맨 끝)
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.22 · 261228 · 2번 상품창 · 갈래 옆 그림 수(○장)를 걷음(대표 12/28 18:21)
+   (이전) card/make-wiz.js · v4.21 · 261228 · 2번 상품창 · [대표 12/28 17:05] 새해 갈래와 「내 사진」 먼저 · 철 지난 그림은 뒤로(크리스마스 맨 끝)
    (이전) card/make-wiz.js · v4.18 · 261227 · 총괄 · [마케-1227-14 ⑦] 선물권 값 줄의 「12월 25일까지」를 지금 기간으로 · [무손] 그 밖
    (이전) card/make-wiz.js · v4.17 · 261225 · 상품 공사 · 무료 기간 · 카드 수정 화면 끝의 「보낼 때 29,900원이에요」 뺌 · 수정할 때 손님이 쓴 인사말을 권하는 글로 덮지 않음 · 이름만 적은 카드도 수정을 끝까지 할 수 있음(서명에서 막히던 것) · [무손] 그 밖 v4.16 전부
    (이전) card/make-wiz.js · v4.16 · 261223 · 상품 공사 · 새해 갈래에 pn48~77 더함 · [무손] 그 밖
@@ -78,7 +79,7 @@
       if (NYF && gi === 1) { h += PB; }
       var on = !!OPEN[gi];
       var pos = sg === gi ? g.i.indexOf(+ST.cover) : -1, cnt = Math.max(MORE[gi] || STEP, pos >= 0 ? Math.ceil((pos + 1) / STEP) * STEP : 0), rest = g.i.length - cnt;
-      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + ' <small>' + g.i.length + '장</small></span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button>' + (on && g.ny && NYP ? '<p style="margin:8px 4px;font-size:14px;font-weight:700;color:#7D1F2A">' + NYP + '</p>' : '') + '<div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
+      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + '</span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button>' + (on && g.ny && NYP ? '<p style="margin:8px 4px;font-size:14px;font-weight:700;color:#7D1F2A">' + NYP + '</p>' : '') + '<div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
     });
     if (!NYF) { h += PB; }
     $('arts').innerHTML = h;
