@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/howto.js · v4.1 · 261228 · 2번 상품창 · 영상 주소 뒤 번호만(새해 카드로 다시 찍은 영상 · 43초) · [무손] 그 밖 v4
+/* ★ 현재 버전 ▶ card/howto.js · v4.2 · 261228 · 2번 상품창 · 새해 카드로 다시 찍은 영상(43초 · 새해가 맨 앞인 지금 화면) · [무손] 그 밖 v4
    (이전) card/howto.js · v4 · 261219 · 총괄-1219-44 · [마케-1219-23 ② ③] 영상 창을 열면 다른 영상 멈춤 · 휴대폰 뒤로 가기 = 창 닫기 · [무손] 그 밖 v3 전부
    (이전) ★ 현재 버전 ▶ card/howto.js · v3 · 261219 · 총괄 · [대표 15:30 「소리 단추 한 자리 · 일관성」] 소리 단추 = 영상 왼쪽 위 「🔊 소리 켜기」(우리 다른 영상 부품과 같은 자리 · 같은 꼴) · 아래 조작 줄 없앰 · 누르면 멈춤/이어서 · LFHowto.snd(video) 로 다른 화면도 같게 · [무손] 그 밖 v2 전부
    (이전) card/howto.js · v2 · 261219 · 총괄 · [대표 15:03 · 15:14 · 15:18] 새 영상(지금 화면 7단계 · 42초 · 손가락 누름 · 작은 소리 — 처음엔 소리 꺼짐) · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · 옛 영상은 card/video/store/old19_* · [무손] 그 밖 v1 전부
@@ -12,7 +12,7 @@
    © 2026 사랑흐름 · LFRI™ */
 (function () {
   var SHORTS = '';
-  var V = '/card/video/howto.mp4?v=3', P = '/card/video/howto.jpg?v=3';   /* v2 · 261219 새 7단계 영상(대표 15:14 · 15:18) · 옛 19단계는 card/video/store/ */
+  var V = '/card/video/howto.mp4?v=4', P = '/card/video/howto.jpg?v=4';   /* v2 · 261219 새 7단계 영상(대표 15:14 · 15:18) · 옛 19단계는 card/video/store/ */
   function tag(n, from) { try { if (window.gtag) gtag('event', n, { from: from || '' }); } catch (e) {} }
   function css() {
     if (document.getElementById('lfhtCss')) return;

@@ -1,6 +1,6 @@
 // 진짜 화면을 걸으며 장면을 찍음 (서버는 견본 · 돈 안 나감)
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');const O='/home/claude/out/hv/s/';fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O,{recursive:true});
-const SRV='/home/claude/srvy',PP=9900,PAID={};const g=require(SRV+'/tools/gas.js').makeGas({props:{LF_EV_gift26_END:'2027-01-16T00:00:00+09:00'}});
+const SRV='/home/claude/srvreal',PP=9900,PAID={};const g=require(SRV+'/tools/gas.js').makeGas({props:{LF_EV_gift26_END:'2027-01-16T00:00:00+09:00'}});
 g.ctx.UrlFetchApp={fetch:()=>({getResponseCode:()=>200,getContentText:()=>'cb({"status":"ok","card":29900,"poster":9900})'})};g.load([SRV+'/card/Code.gs']);
 const GET=q=>{g.ctx.__e={parameter:q};return g.run('doGet(__e)').getContent()},POST=s=>{g.ctx.__e={postData:{contents:s}};return g.run('doPost(__e)').getContent()};
 (async()=>{const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}:undefined});
