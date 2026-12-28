@@ -143,6 +143,17 @@ async function youth() {   /* 청소년 질문지 · 사진 올리기(여덟 칸
     const c2 = await phone(), b = await open(c2, '/memoir/book.html?id=' + PY + '&trip=' + TY, 5500); await shot(b, '청소년책'); chk(await b.evaluate(() => [...document.querySelectorAll('#bookWrap .photoimg img')].some(i => i.naturalWidth > 100)), '65 다른 휴대폰에서 연 책에 사진이 실림'); if (/function bigSave_/.test(fs.readFileSync(path.join(SRV, 'memoir/Code.gs'), 'utf8'))) { const W = await b.evaluate(() => [...document.querySelectorAll('#bookWrap .photoimg img')].filter(i => i.offsetWidth || i.naturalWidth).map(i => i.naturalWidth)); SEE.push('책 사진 폭 ' + W.join()); chk(W.length >= 1 && W.every(x => x >= 1200), '65-1 책에 큰 사진이 실림(폭 1200 원본 그대로)', W.join()); chk(HIT.some(x => x[0] === 'getPhoto' && x[1] === 'ok'), '65-2 큰 사진은 기기 열쇠를 거쳐 받음'); await p.bringToFront(); await p.locator('#pprev button').first().click(); await p.waitForTimeout(1500); const b9 = R('getBook', { passport: PY, trip: TY }); chk(!b9.photos[0] && !!b9.photos[1] && b9.photoBig.join() === '0,1,0', '65-3 화면에서 뺀 사진은 서버에서도 빠짐', JSON.stringify(b9.photoBig)); DOWN = null; if (/function photoClear_/.test(fs.readFileSync(path.join(SRV, 'memoir/Code.gs'), 'utf8'))) { await drops(p, TY); } } const bt = await b.evaluate(() => { const w = document.getElementById('bookWrap'); return w ? w.textContent : ''; }); chk(/처음 골을 넣은 날/.test(bt) && !/선생님/.test(bt), '66 청소년 책 — 쓴 글 · 「선생님」 없음', (bt.match(/.{0,20}선생님.{0,20}/) || [''])[0]); await c2.close(); } else { SEE.push('사진 단추 안 보임'); }
   await c.close();
 }
+/* 책에 사진이 빠짐없이 실리나 — 쓴 꼭지 수 × 사진 수(책 화면의 짓는 함수에 견본 자료를 바로 넣음 · 서버 안 거침) */
+async function bookPics() {
+  const c = await phone(), p = await open(c, '/memoir/book.html?id=LF-ZZZZ9&trip=1', 4000), bad = await p.evaluate(() => {
+    const out = [], png = i => { const k = document.createElement('canvas'); k.width = 40 + i; k.height = 30; k.getContext('2d').fillRect(0, 0, 9 + i, 9); return k.toDataURL('image/png'); };
+    const mk = (n, m, place) => ({ place: place || '첫째 이야기', title: '견본', trip: 1, bodies: Array.from({ length: 8 }, (_, i) => i < n ? '쓴 글 ' + i : ''), secTitles: Array.from({ length: 8 }, (_, i) => '꼭지' + i), photos: Array.from({ length: m }, (_, i) => png(i)), photoTitles: [], photoDescs: [] });
+    const see = (nm, d, want) => { bkRender(Object.assign({ name: '김시험', passport: 'LF-ZZZZ9' }, d)); const g = [...document.querySelectorAll('#bookWrap .photo-page .photoimg img')].map(i => i.getAttribute('src')); if (g.length !== want.length || g.join() !== want.join()) { out.push(nm + ': ' + g.length + '/' + want.length); } };
+    for (const n of [1, 2, 3, 5, 8]) { for (const m of [0, 1, 2, 3, 5]) { const s = mk(n, m); see('꼭지 ' + n + ' · 사진 ' + m, s, s.photos); } }
+    const a = mk(1, 3, '새 이야기'), b = mk(1, 3, '새 이야기'); b.photos = [7, 8, 9].map(png); see('새 이야기 두 편', { stories: [a, b] }, a.photos.concat(b.photos)); return out;
+  });
+  chk(!bad.length, '67 책 › 쓴 꼭지가 하나여도 올린 사진이 모두 차례대로 실림', bad.join(' · ')); await c.close();
+}
 async function drops(p, TY) {   /* 사진 빼기 — 담기보다 빠른 빼기 · 못 뺐을 때 · 닫았다 다시 열 때(개인정보 검수 AI-1227-04) */
   const has = () => !!((R('getBook', { passport: PY, trip: TY }).photos || [])[0]), said = () => p.innerText('#psaid').catch(() => ''), acts = n => HIT.slice(n).map(x => x[0]).filter(x => /^(savePhoto|dropPhoto)$/.test(x)).join(' › ');
   const add = async w => { await p.setInputFiles('#pfile', []); await p.setInputFiles('#pfile', PIC); await p.waitForFunction(() => !!photos[ci + '_0'], null, { timeout: 8000 }); await p.waitForTimeout(w || 0); }, off = () => p.locator('#pprev button').first().click();
@@ -185,7 +196,7 @@ async function friends() {
 }
 (async () => {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
-  let st; for (const [n, f] of [['시작', async () => { st = await start_(); }], ['쓰기', () => write(st)], ['다른 휴대폰', other], ['종이 글', paper], ['서명 · 책', sign], ['목소리 · QR', voice], ['청소년 · 사진', youth], ['초대 · 받기', friends]]) { try { await f(); } catch (e) { DOWN = null; BAD.push('「' + n + '」 도중 멈춤 — ' + String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 260)); } }
+  let st; for (const [n, f] of [['시작', async () => { st = await start_(); }], ['쓰기', () => write(st)], ['다른 휴대폰', other], ['종이 글', paper], ['서명 · 책', sign], ['목소리 · QR', voice], ['청소년 · 사진', youth], ['책 사진', bookPics], ['초대 · 받기', friends]]) { try { await f(); } catch (e) { DOWN = null; BAD.push('「' + n + '」 도중 멈춤 — ' + String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 260)); } }
   await br.close(); const err = HIT.filter(x => x[1] !== 'ok' && x[1] !== 'DOWN').map(x => x.join(' ')); SEE.push('서버가 ok 아닌 답: ' + ([...new Set(err)].join(' · ') || '없음'), '막은 요청: ' + ([...BLOCK].join(' · ') || '없음'));
   colSay(); fitSay(); console.log('된다', OK.length, '· 안 된다', BAD.length); BAD.forEach(x => console.log('✗', x)); OK.forEach(x => console.log('○', x)); SEE.forEach(x => console.log('·', x));
   if (arg('json')) { fs.writeFileSync(arg('json'), JSON.stringify({ ok: OK, fail: BAD, see: SEE }, null, 1)); }
