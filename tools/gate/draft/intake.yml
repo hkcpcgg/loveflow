@@ -1,0 +1,27 @@
+# 초안 · 안 돌아감(.github/workflows 에 두어야 돌아감) · v0.3 · 261228 · 0번 총괄창
+# 작업용 저장소의 「낼 것 목록」을 가져와 변경안을 냄 · 승인과 합치기는 대표만
+# v0.3: 대표가 닫으신 목록 · 이미 합친 목록은 본판이 바뀌어도 다시 안 냄 · 목록이 비면 열린 묶음을 거둠 · 멈춤은 실패 메일 대신 실행 글에 적음
+name: intake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,27,47 * * * *'
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+concurrency: intake
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SRC: https://github.com/hkcpcgg/loveflow-work.git
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: bash tools/gate/intake.sh
