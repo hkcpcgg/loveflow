@@ -16,7 +16,7 @@
   if (!window.gtag) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date()); window.gtag('config', ID, { page_location: location.origin + location.pathname, page_referrer: String(document.referrer || '').split('?')[0] });   /* ★v3 883 주소 꼬리 안 보냄 */
+    try{if(localStorage.getItem('lf_me')==='1'||navigator.webdriver){window.gtag('set',{traffic_type:'internal'});}}catch(e){} window.gtag('js', new Date()); window.gtag('config', ID, { page_location: location.origin + location.pathname, page_referrer: String(document.referrer || '').split('?')[0] });   /* ★v3 883 주소 꼬리 안 보냄 */
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     (document.head || document.documentElement).appendChild(s);
   }
