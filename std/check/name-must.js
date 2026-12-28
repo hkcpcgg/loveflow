@@ -1,0 +1,25 @@
+/* v1 · 261228 0번 총괄창 · 보내는 분 이름이 비면 카드 만들기가 다음으로 못 넘어가는지(대표 12/28 21:45 「이름을 안 쓰면 안 넘어가게」) · 자물쇠가 저절로 돌림
+   쓰는 법: node std/check/name-must.js  (「틀림 0」 아니면 올리지 않음 · 저장 안 함 · 서버 답은 가짜) */
+const { chromium } = require('playwright'); const path=require('path'), fs=require('fs');
+const ROOT=process.env.LF_ROOT||path.resolve(__dirname,'../..'), L='https://www.loveflow.ai.kr';
+let bad=0; const ok=(c,m)=>{if(!c)bad++; console.log((c?'통과':'✗ 틀림')+' | '+m);};
+(async()=>{const b=await chromium.launch();
+for(const [nm,name,draw] of [['빈칸',''],['빈칸만 여러 개','   '],['서명만 하고 이름은 빈칸','',1],['이름 있음','홍길동']]){
+ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ await ctx.addInitScript(()=>{const D=Date,d=D.parse('2026-12-29T10:00:00+09:00')-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}});
+ const p=await ctx.newPage(), errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.route('**/*',r=>{const u=new URL(r.request().url()); if(/script\.google/.test(u.hostname)&&/a=evopen/.test(u.search))return r.fulfill({contentType:'text/javascript',body:u.searchParams.get('cb')+'({"ok":true,"open":true})'}); if(u.hostname!=='www.loveflow.ai.kr')return r.abort(); let x=decodeURIComponent(u.pathname); if(x.endsWith('/'))x+='index.html'; const f=path.join(ROOT,x); return fs.existsSync(f)?r.fulfill({path:f}).catch(()=>{}):r.fulfill({status:404,body:''}).catch(()=>{});});
+ await p.goto(L+'/card/make.html?ev=gift26&one=1&art=pn20',{waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-s="sig"] .oH',{state:'attached',timeout:15000}).catch(()=>{}); await p.waitForTimeout(2500);
+ const head=k=>p.evaluate(k=>{const h=document.querySelector('[data-s="'+k+'"] .oH'); if(h)h.click(); return !!h;},k);
+ const at=()=>p.evaluate(()=>{const s=document.querySelector('[data-s="sig"]'), n=document.getElementById('from'); return !!(s&&n&&n.offsetParent&&n.getBoundingClientRect().height);});   // 이름 칸이 펼쳐져 있으면 아직 이름 차례
+ await head('who'); await p.waitForTimeout(500); await p.evaluate(()=>{const a=document.querySelector('[data-s="who"] input'); a.value='어머니'; a.dispatchEvent(new Event('input',{bubbles:true}));}); await p.waitForTimeout(300);
+ await head('msg'); await p.waitForTimeout(600); await head('sig'); await p.waitForTimeout(900);
+ const a0=await at(); ok(a0,nm+' · 이름 차례까지 감');
+ await p.evaluate(v=>{const n=document.getElementById('from'); n.value=v; n.dispatchEvent(new Event('input',{bubbles:true}));},name);
+ if(draw){ const cv=p.locator('.oSig canvas').first(); await cv.scrollIntoViewIfNeeded(); const q=await cv.boundingBox(); await p.mouse.move(q.x+30,q.y+30); await p.mouse.down(); for(let i=1;i<9;i++)await p.mouse.move(q.x+30+i*15,q.y+30+(i%2)*25); await p.mouse.up(); await p.waitForTimeout(400); }
+ const nx=await p.evaluate(()=>{const L=[...document.querySelectorAll('[data-s]')].map(x=>x.dataset.s); return L[L.indexOf('sig')+1];});
+ await head(nx); await p.waitForTimeout(900);
+ if(!name.trim()){ ok(a0&&await at(),nm+' · 다음으로 안 넘어감'); await head('env'); await p.waitForTimeout(700); await head('send'); await p.waitForTimeout(700); ok(a0&&await at(),nm+' · 봉투 · 보내기를 바로 눌러도 안 넘어감'); }
+ else { const w=await p.$('.oSq .n'); ok(!!w,nm+' · 손글씨를 한 번 권함'); if(w)await w.click(); await p.waitForTimeout(900); ok(!(await at()),nm+' · 「손글씨 없이 계속하기」로 넘어감'); }
+ ok(!errs.length,nm+' · 화면 오류 0 '+(errs[0]||'')); await ctx.close();}
+console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();
