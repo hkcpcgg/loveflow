@@ -5,7 +5,8 @@ API='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTa
 OUT='loveflow/nori'
 os.makedirs(OUT,exist_ok=True)
 h=open('그때그놀이-017_다복손님용놀이입구_261121.html',encoding='utf-8').read()
-head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.63 · 261227 · 대표 22:10 「올리시면 될 것 같아요. 좋습니다」 : 「통나무배」(/nori/play/flume/) — 바이킹 옆 · 놀이 창 안에서 열림 · card.js ?v=16 -->
+head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.64 · 261228 · 방문 세기 nori/count.js(총괄-1228-08 ⑦) · 우리 기기와 자동 점검은 따로 셈 -->
+<!-- (이전) nori/index.html · v3.63 · 261227 · 대표 22:10 「올리시면 될 것 같아요. 좋습니다」 : 「통나무배」(/nori/play/flume/) — 바이킹 옆 · 놀이 창 안에서 열림 · card.js ?v=16 -->
 <!-- (이전) nori/index.html · v3.62 · 261227 · 대표 20:43 「이 상태로 올리고」 : 「바이킹」(/nori/play/viking/) — 청룡열차 옆 · 놀이 창 안에서 열림 · card.js ?v=15 -->
 <!-- (이전) nori/index.html · v3.61 · 261227 · 대표 13:37 「조정해서 올리세요」 : 「스포츠」 열셋째 「청룡열차」(/nori/play/coaster/) — 스키 활강 옆 · 놀이 창 안에서 열림 · card.js ?v=14 -->
 <!-- (이전) nori/index.html · v3.60 · 261226 · 대표 21:24 「두 개 다 좋아요」 : 「스포츠」 열한째 「눈썰매 경주」(/nori/play/srace/) · 열두째 「스키 활강」(/nori/play/slalom/) — 봅슬레이 옆 · 놀이 창 안에서 열림 · card.js ?v=13 -->
@@ -46,6 +47,7 @@ head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.63 · 261227 · 대표 
 <meta property="og:image" content="https://www.loveflow.ai.kr/nori/icon-512.png">
 <script>/* 「그때 이야기」 손님 화면 켬 — v3.5 대표 승인 261125 17:44 · v3.6 261125 19:29 · v3.7 19:55 · v3.8 21:42 */window.NORI_API="'''+API+'''";window.NORI_URL="https://www.loveflow.ai.kr/nori/";try{localStorage.setItem('lf_home_x','1');}catch(e){}</script>
 <script src="/lf/frame.js?v=56.4"></script>
+<script src="/nori/count.js?v=1" data-item="nori"></script>
 '''
 assert h.count('<head>')==1
 h=h.replace('<meta name="robots" content="noindex">\n','').replace('<meta name="robots" content="noindex">','')  # 원본 시험판 검색 제외 줄은 손님 화면에서 뺌(총괄 335번 ④)
