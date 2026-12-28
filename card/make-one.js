@@ -53,7 +53,9 @@
   ART.forEach(function (a, i) { if (!used[a.k] && !OFF.test(' ' + a.k + ' ')) { GRP[0][1].push(i); } });
   if (NYF) { GRP.forEach(function (g, i) { if (g[0] === '새해') { artG = i; } }); }
   var WHO1 = [['고객님께', '고객님', '고객께'], ['회원 여러분께', '회원 여러분', '모임 회원'], ['거래처 대표님께', '거래처 대표님', '거래처'], ['직원 여러분께', '직원 여러분', '직원 · 동료'], ['부모님께', '부모님', '부모님'], ['가족 · 지인께', '가족 · 지인', '가족 · 지인']];   /* v3.2 총괄-1219-45 대표 18:30 가족 · 지인 보기 하나 */
-  function greOf(k) { if (occOn()) { return OCC[ST.occ][k] || OCC[ST.occ]['가족 · 지인']; } return GRE.filter(function (g) { return g[0].slice(0, g[0].lastIndexOf(' · ')) === k; }).map(function (g) { return g[1]; }); }
+  function greOf(k) { if (occOn()) { var O = OCC[ST.occ], A = O['거래처'], C = O['고객께'], M = O['모임 회원'];
+      if (/^(은사|학부모)/.test(k)) { return ({ bday: [A[0], A[2], M[2]], joy: [C[0], C[1], A[2]], grat: [A[2], M[1], A[0]] })[ST.occ]; }   /* 선생님 · 학부모님께는 있는 글 가운데 높임말만 */
+      return (O[k] || O['가족 · 지인']).filter(function (x) { var n = $('allName').value; return k !== '부모님' || (/부모/.test(n) || !/부모님/.test(x)) && (/부모|어머|아버|엄마|아빠/.test(n) || !/낳아/.test(x)); }); } return GRE.filter(function (g) { return g[0].slice(0, g[0].lastIndexOf(' · ')) === k; }).map(function (g) { return g[1]; }); }
 
   /* ── 모양 ── */
   var css = el('style'); css.textContent =
