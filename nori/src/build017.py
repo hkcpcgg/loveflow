@@ -125,7 +125,7 @@ html='''<!DOCTYPE html>
     try{ history.pushState({nori:k},''); }catch(e){}
   }
   /* v3.45 골목 놀이 여덟도 놀이 창 안에서(총괄-1217-15): 그 쪽 글을 읽어 사업장 이름으로 바꾸고 결과 카드 부품을 끼워 넣음 · 못 읽으면 전처럼 그 쪽으로 감 */
-  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕',tower:'나무 탑 뽑기',kite:'연날리기',board:'스노보드',ski:'스키 점프',pipe:'하프파이프',tramp:'트램펄린',neol:'널뛰기',swing:'그네 방울 차기',vault:'뜀틀 넘기',sled:'눈썰매 언덕',rope:'긴 줄넘기',bob:'봅슬레이',srace:'눈썰매 경주',slalom:'스키 활강',coaster:'청룡열차',viking:'바이킹',flume:'통나무배'}, plB=0;
+  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕',tower:'나무 탑 뽑기',kite:'연날리기',board:'스노보드',ski:'스키 점프',pipe:'하프파이프',tramp:'트램펄린',neol:'널뛰기',swing:'그네 방울 차기',vault:'뜀틀 넘기',sled:'눈썰매 언덕',rope:'긴 줄넘기',bob:'봅슬레이',srace:'눈썰매 경주',slalom:'스키 활강',coaster:'청룡열차',viking:'바이킹',flume:'통나무배',bike:'산길 자전거'}, plB=0;
   function play(k,href){ if(plB) return; plB=1; fetch('/nori/play/'+k+'/').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){ plB=0;
       var s=(((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim())||'다복', cut='</bo'+'dy>';
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
