@@ -62,9 +62,16 @@ t('바뀐 것 없음', False, [it('emp', br('emp', lambda: None))], '바뀐 것'
 t('나쁜 것 하나가 섞이면 모두 멈춤', False, [it('fix-a', A), it('mk', g(S, 'rev-parse', 'mk'))], '자국')
 t('제목에 꾸밈과 부름', True, [it('fix-a', A, t='@hkcpcgg [x](http://a) <img> `| |` \n# 큰 글')], more=lambda R, b: not any(z in open(D + '/body').read().split('시작한')[0].replace('|---|---|---|---|---|', '') for z in '@[]<>`#'))
 hk = D + '/hook'; t('가져온 파일을 실행하지 않음', True, [it('ex', br('ex', lambda: (w(C, 'setup.py', 'open(%r,"w")' % hk), w(C, 'json.py', 'open(%r,"w")' % hk))))], more=lambda R, b: not os.path.exists(hk))
+def lid(items):
+    q(items); R = D + '/r2'; shutil.rmtree(R, ignore_errors=True); g(D, 'clone', '-q', M, R); r = sh([sys.executable, '-I', T, 'id', R, S], D); return r.stdout.strip() if r.returncode == 0 else 'X'
+def same(n, y):
+    global good, bad
+    good += y; bad += not y; print('된다' if y else '안 된다', '|', n)
+ID = lid([it('fix-a', A)]); same('목록 지문: 비면 NOTHING', lid([]) == 'NOTHING'); same('목록 지문: 제목만 바꾸면 그대로', len(ID) == 16 and lid([it('fix-a', A, t='다른 제목')]) == ID); same('목록 지문: 검수 번호가 바뀌면 새것', lid([it('fix-a', A, '5운영-1228-01')]) != ID)
 # main 이 앞서 간 뒤
 g(C, 'checkout', '-qf', 'main'); w(C, 'new.txt', 'n'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'm2'); g(C, 'push', '-q', M, 'main')
-t('main 이 앞서 갔어도 그 위에 얹음', True, [it('fix-a', A)], more=lambda R, b: tree(R, b, 'new.txt') == 'n' and 'ONE' in tree(R, b, 'index.html'))
+t('main 이 앞서 갔어도 그 위에 얹음', True, [it('fix-a', A)], more=lambda R, b: tree(R, b, 'new.txt') == 'n' and 'ONE' in tree(R, b, 'index.html') and '목록 지문: ' + ID in open(D + '/body').read())
+same('목록 지문: main 이 바뀌어도 그대로', lid([it('fix-a', A)]) == ID)
 g(C, 'checkout', '-qf', 'main'); w(C, 'index.html', H % 'UNO\n2\n3\n4\n5\n6\n7\n8\n9'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'm3'); g(C, 'push', '-q', M, 'main')
 t('main 이 같은 줄을 바꿨으면 멈춤', False, [it('fix-a', A)], '부딪침')
 shutil.rmtree(D); print('된다', good, '· 안 된다', bad); sys.exit(bool(bad))

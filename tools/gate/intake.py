@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/intake.py · v0.1 시험판 · 261227 · 0번 총괄창 · 막는 시험 3 · 5단계
+# ★ 현재 버전 ▶ tools/gate/intake.py · v0.2 시험판 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
 # 하는 일: 작업용 저장소에 올라온 것 가운데 「낼 것 목록」에 적힌 가지만 가져와, 지금 main 위에 하나로 묶어 변경안 가지를 만듦.
 # 안 하는 일: main 에 올리지 않음 · 가져온 파일을 실행하지 않음 · 허락 안 된 자리는 하나라도 있으면 통째로 멈춤.
 # 쓰는 법: intake.py <저장소 폴더> <작업용 저장소 주소> <내용 글을 적을 파일>     끝낸 뒤 가지 이름을 한 줄로 찍음
-import sys, subprocess, json, re, os
-REPO, SRC, BODY = sys.argv[1:4]
+#          intake.py id <저장소 폴더> <작업용 저장소 주소>     목록 지문만 찍음(비었으면 NOTHING)
+import sys, subprocess, json, re, os, hashlib
+ONLY_ID = sys.argv[1] == 'id'
+REPO, SRC, BODY = (sys.argv[2:4] + [None]) if ONLY_ID else sys.argv[1:4]
 MAXF, MAXB, MAXQ = 2000, 25 * 1024 * 1024, 12
 LOCK = ('.github/', 'tools/gate/', 'CNAME', '.gitmodules', '.gitattributes')   # 대표만 손으로 바꾸는 자리
 ENV = {**os.environ, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0', 'LC_ALL': 'C.UTF-8'}
@@ -56,6 +58,10 @@ def queue():
     return L
 
 
+def list_id(L):   # 가지 · 판 · 검수 번호로만 정함. 본판이 바뀌거나 제목만 고쳐도 그대로임
+    return hashlib.sha256(json.dumps(sorted([i['branch'], i['sha'], i['review']] for i in L)).encode()).hexdigest()[:16]
+
+
 def look(base, sha, name):   # 바뀐 파일만 봄
     out = git('diff-tree', '-r', '-z', '--no-renames', base, sha, raw=True).split(b'\0')
     ch = []
@@ -105,6 +111,8 @@ def main():
     L = queue()
     if not L:
         print('NOTHING'); return
+    if ONLY_ID:
+        print(list_id(L)); return
     head, rows, allp = main_sha, [], {}
     for i in L:
         b, s = i['branch'], i['sha']
@@ -141,7 +149,7 @@ def main():
         f.write('| 무엇 | 가지 | 판 | 검수 | 바뀐 파일 |\n|---|---|---|---|---|\n')
         for i, c, d in rows:
             f.write('| %s | %s | %s | %s | %d%s |\n' % (clean(i['title'], 80), clean(i['branch'], 80), i['sha'][:8], clean(i['review'], 24), c, ' (지움 %d)' % d if d else ''))
-        f.write('\n시작한 main: %s\n묶은 내용 지문: %s\n' % (main_sha[:12], git('rev-parse', head + '^{tree}')[:12]))
+        f.write('\n시작한 main: %s\n묶은 내용 지문: %s\n목록 지문: %s\n' % (main_sha[:12], git('rev-parse', head + '^{tree}')[:12], list_id(L)))
         gone = [p for p, st in sorted(allp.items()) if st == 'D']
         if gone:
             f.write('\n지워지는 파일: %s\n' % ', '.join(clean(p, 100) for p in gone[:30]))
