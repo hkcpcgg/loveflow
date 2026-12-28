@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v56.7 · 261227 · 총괄-1227-03 · 「홈 화면에 추가」 띠가 「‹ 이전」 · 「구매하기」를 덮던 것 고침 · 큰 글씨에서 띠가 길어지던 것 고침 · 도화지 말 「손그림」(마케-1227-06) · [무손] 그 밖 v56.5 전부
+   현재 버전 ▶ lf/frame.js · v56.9 · 261228 · 0번 총괄창 · [운영-1228-28 ② · 대표 12/28 23:18 · 23:21] 카톡 안에서 카드를 만든 분이 나중에 「내 카드」 · 카드 수정 · 손글씨 이름 · 옮기기를 새로 열어도 카톡 안에서 그대로(그 카드의 열쇠가 카톡 안에만 있어 바깥으로 넘기면 빈 화면이 됨) · [무손] 그 밖 v56.8 전부
+   (이전) lf/frame.js · v56.8 · 261228 · 0번 총괄창 · [대표 12/28 21:52 · 운영-1228-20 ①] 새해 선물권으로 온 분은 카톡 안에서 그대로 카드를 만듦(「결제」 안내와 바깥으로 넘김이 뜨던 것) · 결제로 온 분은 전처럼 · [무손] 그 밖 v56.7 전부
+   (이전) lf/frame.js · v56.7 · 261227 · 총괄-1227-03 · 「홈 화면에 추가」 띠가 「‹ 이전」 · 「구매하기」를 덮던 것 고침 · 큰 글씨에서 띠가 길어지던 것 고침 · 도화지 말 「손그림」(마케-1227-06) · [무손] 그 밖 v56.5 전부
    (이전) lf/frame.js · v56.5 · 261225 · 총괄 · [우리-1225-11 ③] 휴대폰 글씨를 크게 한 분(200%)의 좁은 화면에서 위 띠 「로그인」이 오른쪽으로 잘리던 것 → 자리에 맞게 두 단추를 함께 줄임(안 넘치면 그대로) · [무손] 그 밖 v56.4 전부
    (이전) lf/frame.js · v56.4 · 261219 · 총괄-1219-43 · 무료 카드 기간(12/25까지) 카드 만들기 · 카드 홈 · 내 카드 · 짧은 주소는 카톡 안에서 그대로(바깥으로 안 튕김 · 판매용 ?sale= 만 넘김) · [무손] 그 밖 v56.3 전부
    (이전) lf/frame.js · v56.3 · 261218 13:10 · 총괄 · 손님 결과물 두 줄 밑에 「사랑흐름 서비스 ▾」(공통 부품 lf/svc-more.js · 우리-1218-06 · 07). [무손] 그 밖 전부.
@@ -117,6 +119,21 @@ window.LFKakaoOut = function (u, auto) {
     if (Date.now() < Date.UTC(2026, 11, 10, 15, 0, 0) && /^\/card\/(nanum\/(index\.html)?|make\.html)$/.test(location.pathname)) { return; }
     /* ★v56 총괄-1219-43 D-15 무료 카드 기간(12월 26일 0시 한국 = 2026-12-25 15:00 UTC 까지) — 카드 만들기 · 카드 홈 · 내 카드 · 짧은 주소는 카톡 안에서 그대로(바깥으로 튕기면 기억이 따로라 옛 것 · 다른 방식으로 보임 · 대표 12/19 16:05) · 판매용 주소(?sale=)는 결제 때문에 그대로 넘김 */
     if (Date.now() < Date.UTC(2026, 11, 25, 15, 0, 0) && /^\/(card\/(make|home|mine)\.html|c\/(index\.html)?|card\/gift\/open\/(index\.html)?|s\/[a-z]\/(index\.html)?)$/.test(location.pathname) && !/[?&]sale=/.test(location.search) && !(function(){ try { return sessionStorage.getItem('lf_sale'); } catch (e) { return ''; } })()) { return; }
+    /* ★v56.8 새해 선물권(대표 12/28 21:52) — 선물 주소 · 받은 카드로 온 분(결제가 없는 분)은 1월 16일 0시(한국 = 2027-01-15 15:00 UTC)까지 카톡 안에서 그대로 만듦. 결제로 온 분과 ?sale= 은 전처럼 넘김. 무료인 분을 가르는 말은 lf/route.js(ev · from=card|recv) · newyear 화면의 꼬리표와 같게 · 끝날을 바꾸면 여기도 함께 */
+    if (Date.now() < Date.UTC(2027, 0, 15, 15, 0, 0) && /^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) && /^\/(card|newyear)\//.test(location.pathname)) {
+      var gQ = location.search, gU = /[?&]ev=gift26\b/.test(gQ) || /^\/card\//.test(location.pathname) && /[?&]from=(card|recv)\b/.test(gQ) || /^\/newyear\//.test(location.pathname) && /[?&]from=(fb|band|kakao|kprof|blog|bl|insta|ig|qr|gift)\b/.test(gQ), gS = '';
+      try { gS = sessionStorage.getItem('lf_ev') || ''; } catch (eG) {}
+      if (gU || gS === 'gift26' && !/[?&](sale|ev)=/.test(gQ)) { return; }
+    }
+    /* ★v56.9 내 카드 · 카드 수정 · 손글씨 이름 · 옮기기(번호 받기 앞) — 이 카톡 안에 그 카드의 열쇠(lfCardKeys)가 있으면 그대로. 열쇠가 없으면(바깥에서 만든 분) 전처럼 넘김. 선물권으로 만들던 분(lf_event)은 열쇠가 생기기 앞에도 1월 16일 0시까지 그대로 */
+    if (/^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) && /^\/card\/(mine|make|sign|move)\.html$/.test(location.pathname)) {
+      var mP = location.pathname, mQ = location.search, mK = {}, mE = null;
+      try { mK = JSON.parse(localStorage.getItem('lfCardKeys') || '{}') || {}; } catch (eK) {}
+      try { mE = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (eE) {}
+      var mC = (mQ.match(/[?&](?:edit|c)=([^&#]+)/) || [])[1] || '', mMine = /mine\.html$/.test(mP) || /move\.html$/.test(mP) && !/[?&]m=/.test(mQ);
+      if (mMine && (Object.keys(mK).length || mE && mE.ev === 'gift26' && Date.now() < Date.UTC(2027, 0, 15, 15, 0, 0))) { return; }
+      if (/(make|sign)\.html$/.test(mP) && mC && mK[decodeURIComponent(mC)]) { return; }
+    }
     /* ★v55.6 받는 화면 · 손님 결과물은 카톡 안에서 그대로 바로 보여 줌(크로스 점검 AI-1213-07 ① · 그때-1213-06 ②) — 넘기지 않음 */
     var kH = location.hostname, kP = location.pathname, kQ = location.search;
     if (/uriyagi\.kr$/.test(kH) && (/[?&]c=C-\d+/i.test(kQ) || /^\/(card|home|hall)\/C-\d+/i.test(kP)) || /^\/card\/(index\.html)?$/.test(kP) && /[?&]c=/.test(kQ) || /^\/(m|d|g)\/(index\.html)?$/.test(kP) || /^\/card\/gift\/(index\.html)?$/.test(kP) || /^\/poster\/(index\.html)?$/.test(kP) && /[?&]p=/.test(kQ) || /^\/nori\/(index\.html)?$/.test(kP) && /[?&]c=/.test(kQ) || /^\/nori\/play\//.test(kP)) { return; }

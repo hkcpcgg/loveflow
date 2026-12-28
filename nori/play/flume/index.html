@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>통나무배 · 놀이공원 게임 · 그때 그 놀이</title>
-<meta name="claude:search" content="휴대폰으로 타는 놀이공원 통나무배 게임입니다. 물길을 따라 왼쪽과 오른쪽으로 움직여 별을 줍고, 속도 단추를 꾹 눌러 더 빨리 달립니다. 큰 폭포 다섯을 떨어지며 길게 미끄러지고, 옆 물길의 다복과 앞서거니 뒤서거니 점수를 겨룹니다.">
+<meta name="claude:search" content="휴대폰으로 타는 놀이공원 통나무배 게임입니다. 물길을 따라 왼쪽과 오른쪽으로 움직여 별을 줍고, 속도 버튼을 꾹 눌러 더 빨리 달립니다. 큰 폭포 다섯을 떨어지며 길게 미끄러지고, 옆 물길의 다복과 앞서거니 뒤서거니 점수를 겨룹니다.">
 <meta name="description" content="통나무배 게임. 물길을 올라 큰 폭포 다섯을 쭈욱! 좌우로 별을 줍고 속도를 꾹 눌러 다복과 앞서거니 뒤서거니 겨뤄요.">
 <link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/flume/">
 <meta property="og:type" content="website">
@@ -57,6 +57,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sc>div{transition:none}.bump{animation:bp .42s cubic-bezier(.3,1.6,.5,1)}@keyframes bp{0%{transform:scale(1)}25%{transform:scale(1.05,1.24)}50%{transform:scale(.95,.92)}75%{transform:scale(1.02,1.07)}100%{transform:scale(1)}}.sc{position:relative;z-index:2}
 #pop{text-shadow:0 0 5px #143252,0 0 5px #143252,0 2px 3px #143252!important}#cat span:first-child{background:none}
 #endCat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0}#endCat span{background:#EEF2F7;border-radius:12px;padding:8px 4px;font-size:14px;text-align:center}#endCat span:first-child{background:none}#endCat b{display:block;font-size:18px;color:#1E4A76}</style>
+<script src="/nori/count.js?v=1" data-item="nori_flume"></script>
 </head>
 <body>
 <div id="app">
@@ -65,19 +66,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   <div class="sc"><div id="sMe">나 <b id="vMe">0</b></div><div id="hi">시속 0</div><div id="sDb"><span id="opN">다복</span> <b id="vDb">0</b></div></div>
   <div id="board"><canvas id="cv"></canvas><div id="tip" class="hidden"></div><div id="pop"></div>
     <div class="panel" id="pIntro">
-      <div class="story">🪵 <b>통나무배</b> · 별 <b>10점</b> · 속도 꾹이면 별이 끌려오고 <b>20점</b></div>
+      <div class="story">🪵 <b>통나무배</b> · 별 <b>10점</b> · 속도 버튼을 누르고 있으면 <b>20점</b></div>
       <div class="steps">
-        <div><i>1</i><span><b>◀ ▶ 와 🚀 속도</b>를 함께 눌러요 · 왼손은 별 쪽으로, 오른손은 속도 꾹</span></div>
-        <div><i>2</i><span><b>폭포 하나 300점까지</b> · 떨어질 때 속도 꾹 · 먼저 도착 100점</span></div>
+        <div><i>1</i><span>두 손으로 같이 눌러요 · 왼손은 <b>「왼쪽」 또는 「오른쪽」 버튼</b>으로 별 쪽으로, 오른손은 <b>「속도」 버튼</b></span></div>
+        <div><i>2</i><span>폭포에서 떨어질 때 <b>「속도」 버튼</b>을 누르고 있으면 폭포 하나에 <b>300점까지</b> · 먼저 도착하면 100점</span></div>
       </div>
       <button class="go2" id="btnStart" type="button">👆 다복과 겨루기</button>
     <img src="/nori/play/flume/flume.jpg" width="1200" height="900" alt="통나무배 게임 화면 · 강아지와 함께 큰 폭포를 떨어지는 놀이공원 배 · 그때 그 놀이" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;margin:14px 0 0">
     <div data-lf-cr></div></div>
     <div class="panel hidden" id="pEnd"><h3 id="endTitle"></h3><div class="story" id="endSub"></div><button class="go2" id="btnAgain" type="button">다시 하기</button><div id="endCat"></div><a class="go2 sub" href="/nori/">놀이판으로</a></div>
   </div>
-  <div class="bt" id="bt"><button class="a" id="L" type="button" aria-label="왼쪽">◀</button><button class="a" id="R" type="button" aria-label="오른쪽">▶</button><button id="st" type="button">🚀 속도<small>꾹 누르고 있기</small><i></i></button></div>
+  <div class="bt" id="bt"><button class="a" id="L" type="button" aria-label="왼쪽">◀<small>왼쪽</small></button><button class="a" id="R" type="button" aria-label="오른쪽">▶<small>오른쪽</small></button><button id="st" type="button">🚀 속도<small>누르고 있기</small><i></i></button></div>
 </div>
-<script src="/nori/play/flume/engine.js?v=1"></script>
+<script src="/nori/play/flume/engine.js?v=2"></script>
 <script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
 <script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
 (function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;

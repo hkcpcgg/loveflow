@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>긴 줄넘기 · 마당 줄넘기 게임 · 그때 그 놀이</title>
-<meta name="claude:search" content="휴대폰으로 하는 긴 줄넘기 게임입니다. 친구 둘이 돌리는 긴 줄이 발밑으로 올 때 왼쪽 통 단추로 콩 뛰고, 다섯 번 넘으면 오른쪽 빙글 단추로 높이 뛰며 제자리에서 한 바퀴 돕니다. 줄은 점점 빨라지고 서른 번을 다 넘으면 덤 점수를 받으며 다복이와 세 번씩 겨룹니다.">
+<meta name="claude:search" content="휴대폰으로 하는 긴 줄넘기 게임입니다. 친구 둘이 돌리는 긴 줄이 발밑으로 올 때 왼쪽 뛰기 버튼으로 콩 뛰고, 다섯 번 넘으면 오른쪽 돌기 버튼으로 높이 뛰며 제자리에서 한 바퀴 돕니다. 줄은 점점 빨라지고 서른 번을 다 넘으면 덤 점수를 받으며 다복이와 세 번씩 겨룹니다.">
 <meta name="description" content="긴 줄넘기 게임. 줄이 발밑으로 올 때 통! 다섯 번 넘으면 빙글 돌며 높이 뛰기. 점점 빨라지는 줄을 서른 번까지 넘으며 다복이나 친구와 세 번씩 겨뤄요.">
 <link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/rope/">
 <meta property="og:type" content="website">
@@ -68,6 +68,7 @@ canvas{display:block;position:absolute;inset:0}
 .hidden{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="/nori/count.js?v=1" data-item="nori_rope"></script>
 </head>
 <body>
 <div id="app">
@@ -81,9 +82,9 @@ canvas{display:block;position:absolute;inset:0}
     <div class="panel" id="pIntro">
       <div class="story">🪢 <b>긴 줄넘기</b> · 친구 둘이 돌리는 줄을 넘어요 · 세 번씩 번갈아 점수가 높은 쪽이 이겨요</div>
       <div class="steps">
-        <div><i>1</i><span>왼쪽 <b>🟡 통</b> · 줄이 발밑으로 올 때 콩 · 한 번에 10점</span></div>
-        <div><i>2</i><span>다섯 번 넘으면 오른쪽 <b>🌀 빙글</b> · 조금 일찍 눌러 높이 뛰며 한 바퀴 · 30점</span></div>
-        <div><i>3</i><span>줄은 점점 빨라져요 · <b>30번 다 넘으면 +50</b> · 걸려도 점수는 그대로</span></div>
+        <div><i>1</i><span>줄이 발밑으로 올 때 <b>「뛰기」 버튼</b>을 눌러요 · 한 번에 10점</span></div>
+        <div><i>2</i><span>다섯 번 넘으면 <b>「돌기」 버튼</b>이 켜져요 · 줄이 오기 조금 전에 누르면 높이 뛰며 한 바퀴 · 30점</span></div>
+        <div><i>3</i><span>줄은 점점 빨라져요 · <b>30번 다 넘으면 50점 더</b> · 걸려도 점수는 그대로</span></div>
       </div>
       <button class="go2" id="btnStart" type="button">👆 다복과 겨루기</button>
     <img src="/nori/play/rope/rope.jpg" width="1200" height="900" alt="긴 줄넘기 게임 화면 · 친구들이 돌리는 줄을 넘는 마당 놀이 · 그때 그 놀이" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;margin:14px 0 0">
@@ -95,9 +96,9 @@ canvas{display:block;position:absolute;inset:0}
       <a class="go2 sub" href="/nori/">놀이판으로</a>
     </div>
   </div>
-  <div id="ctl"><button id="go" type="button" class="wait">🟡 통<small>줄이 발밑에 올 때</small></button><button id="sp" type="button" class="wait">🌀 빙글<small>5번 넘으면</small></button></div>
+  <div id="ctl"><button id="go" type="button" class="wait">뛰기<small>줄이 발밑에 올 때</small></button><button id="sp" type="button" class="wait">🌀 돌기<small>5번 넘으면 켜져요</small></button></div>
 </div>
-<script src="/nori/play/rope/engine.js?v=1"></script>
+<script src="/nori/play/rope/engine.js?v=2"></script>
 <script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
 <script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
 (function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
