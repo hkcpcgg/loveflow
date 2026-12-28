@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/event.js · v2.4 · 261225 · 총괄 · [대표 12/25 22:41 「선물은 그 경로를 타고 온 사람에게만 · 메인은 카드만 홍보」] 판정은 lf/route.js 하나만 따름 · 끝 상자 글 · [무손] 그 밖 v2.3 전부
+   현재 버전 ▶ lf/event.js · v2.5 · 261228 · 2번 상품창 · 수가 찬 때는 결제로 넘기지 않음(기간이 끝난 때만 결제) · [무손] 그 밖 v2.4
+   (이전) lf/event.js · v2.4 · 261225 · 총괄 · [대표 12/25 22:41 「선물은 그 경로를 타고 온 사람에게만 · 메인은 카드만 홍보」] 판정은 lf/route.js 하나만 따름 · 끝 상자 글 · [무손] 그 밖 v2.3 전부
    (이전) lf/event.js · v2.3 · 261225 · 총괄 · [대표 12/25 17:57 「어느 경로로 들어오든 지금은 무료로 열어 줘야지」] 끝 상자 글 「받으신 분은」 걷음 · 갈래 안 가림 · [무손] 그 밖 v2.2 전부
    (이전) lf/event.js · v2.2 · 261225 · 총괄 · 12/26 0시부터 선물권 갈래 = 새해 그림 · 안내 「1월 15일까지」(시각으로 바뀜 · 여닫음은 lf/route.js 행사 표) · [무손] 그 밖 v2.1 전부
    (이전) lf/event.js · v2.1 · 261219 · 총괄-1219-43 · 행사 열림은 부품(lf/route.js) 먼저 · 서버를 못 닿아도 결제로 안 떨어짐 · [무손] 그 밖 v2.0 전부
@@ -112,7 +113,8 @@
   function whenOpen(f) { if (OPEN !== null) { f(OPEN); } else { waiters.push(f); } }
   var RFREE = !!(window.LFRoute && LFRoute.ev('card') && LFRoute.ev('card').ev === N.ev);   /* v2.1 총괄-1219-43 부품이 열렸다고 하면 서버 답을 기다리지 않고 열림 · 서버가 「닫힘」이라 분명히 답할 때만 닫음(느린 카톡 망 · 서버 못 닿음 = 결제로 떨어지던 것) */
   if (RFREE) { OPEN = true; }
-  jsonp('a=evopen&ev=' + encodeURIComponent(N.ev), function (d) { if (RFREE) { if (d && d.ok && d.open === false) { OPEN = false; } else { OPEN = true; } } else { OPEN = !!(d && d.ok && d.open); } var w = waiters; waiters = []; w.forEach(function (f) { f(OPEN); }); if (OPEN) { top(); } });
+  jsonp('a=evopen&ev=' + encodeURIComponent(N.ev), function (d) { if (RFREE) { if (d && d.ok && d.open === false && (d.over || !d.full)) { OPEN = false; }   /* v2.5 기간이 끝난 때만 결제 · 수가 찬 때(full)는 선물권 상자를 그대로 두고 누르면 서버 안내 글 — 선물권으로 온 분께 결제가 나오던 것(운영-1228-22 ①) */
+     else { OPEN = true; } } else { OPEN = !!(d && d.ok && d.open); } var w = waiters; waiters = []; w.forEach(function (f) { f(OPEN); }); if (OPEN) { top(); } });
   function top() {
     if (document.getElementById('lfevTop')) { return; }
     var w = document.querySelector('.wrap'); if (!w) { return; }

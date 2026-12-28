@@ -172,7 +172,7 @@ async function payfail() {   /* 결제는 됐는데 카드가 안 붙을 때(돈
 }
 async function full() {
   g.run('PropertiesService.getScriptProperties().setProperty("LF_EV_gift26_MAX","' + g.run('evCount_(evTab_(),"gift26")') + '")'); const c = await phone(), p = await open(c, '/card/make.html', 4500); await make(p, { to: '고객님께', from: '시험' }); await H(p, 'send'); await p.waitForTimeout(6000); await shot(p, '선물권다참'); const t = await p.innerText('#oR [data-s=send]');
-  chk(!/29,900|카드 결제/.test(t), '80 선물권 수가 다 찼을 때 결제로 떨어지지 않음', '선물권으로 온 분인데 결제 상자가 나옴: ' + t.replace(/\s+/g, ' ').slice(0, 160)); g.run('PropertiesService.getScriptProperties().deleteProperty("LF_EV_gift26_MAX")'); await c.close();
+  chk(!/29,900|카드 결제/.test(t), '80 선물권 수가 다 찼을 때 결제로 떨어지지 않음', '선물권으로 온 분인데 결제 상자가 나옴: ' + t.replace(/\s+/g, ' ').slice(0, 160)); if (await p.locator('#lfevGo').count()) { await p.click('#lfevGo'); let m = ''; for (let i = 0; i < 25 && !/마감/.test(m); i++) { await p.waitForTimeout(200); m = await p.evaluate(() => [...document.querySelectorAll('#toast,.toast')].map(x => x.textContent).join(' ')); } await p.waitForTimeout(1500); const t2 = await p.innerText('#oR [data-s=send]'); chk(/마감됐어요/.test(m) && !/29,900|카드 결제/.test(t2), '80-1 눌러도 안내 글만 나오고 결제 상자가 안 뜸', m + ' / ' + t2.replace(/\s+/g, ' ').slice(0, 120)); } else { chk(false, '80-1 선물권 상자가 없음'); } g.run('PropertiesService.getScriptProperties().deleteProperty("LF_EV_gift26_MAX")'); await c.close();
 }
 async function paid() {   /* v1.1 그냥 온 분 · 판매 주소 = 결제 상자(누르지 않음) */
   for (const [n, q] of [['그냥 온 분', '?plain=1'], ['판매 주소', '?sale=shop']]) {

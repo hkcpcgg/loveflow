@@ -28,6 +28,8 @@ var S=[[2.8,0,'마음 나눔 카드 만들기','일곱 단계면 끝나요'],
 [36,7,'카드 보내기','선물권을 받으신 분은 「선물권 사용하기」를 눌러요','누를 곳 「선물권 사용하기」','7b',1.8,'7b'],
 [40,7,'카드가 완성됐어요','한 명에게는 봉투에 담아, 여러 명에게는 링크로 보내요','누를 곳 「한 명에게 보내기」','7c',2,'7c'],
 [43,8,'마음이 잘 전해질 거예요','사랑흐름 마음 카드']];
+/* ?o=1 누구나 보는 곳에 거는 판 — 선물권 장면을 빼고 앞당김(대표 12/28 19:22) */
+if(/o=1/.test(location.search)){var ix=S.findIndex(function(x){return x[5]==='7b'}),dd=S[ix][0]-S[ix-1][0];S.splice(ix,1);for(var j=ix;j<S.length;j++)S[j][0]=+(S[j][0]-dd).toFixed(2)}
 var L=0;function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 function R(t){var i=0;while(i<S.length-1&&t>=S[i][0])i++;var s=S[i],a=i?S[i-1][0]:0,u=t-a,key=i+'|';
  if(s[4]===undefined){$('cv').style.display='flex';var o=i?ease(u/.45):1;$('cv').style.opacity=o;$('cv').querySelector('h1').textContent=s[2];$('cv').querySelector('p').textContent=s[3];if(i===0)return 'c0';if(o>=1)return 'cE'}else if(i===1&&u<.4){$('cv').style.display='flex';$('cv').style.opacity=1-ease(u/.4)}else $('cv').style.display='none';
