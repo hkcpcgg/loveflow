@@ -3,7 +3,7 @@
 #   쓰는 법: python3 tools/gate/who.py <내 창 번호> <고칠 파일> [파일 …]     내 몫이 아니면 1 로 끝남
 #   같은 표(owners.json)를 자물쇠(intake.py)도 봄
 # © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
-import json, os, subprocess, sys
+import json, os, subprocess, sys, time
 D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'owners.json'), encoding='utf-8'))
 WIN = {'0': '0번 총괄창', '1': '1번 우리창', '2': '2번 상품창', '3': '3번 놀이창', '4': '4번 협업창', '5': '5번 운영창', '6': '6번 마케창'}
 
@@ -21,7 +21,8 @@ if __name__ == '__main__':
     if me not in WIN or not files:
         sys.exit('쓰는 법: who.py <내 창 번호 0 ~ 6> <고칠 파일> …')
     git('fetch', '-q', 'origin')
-    live = git('for-each-ref', '--no-merged', 'origin/main', '--sort=-committerdate', '--count=40', '--format=%(refname:short)', 'refs/remotes/origin').split()
+    live = git('for-each-ref', '--no-merged', 'origin/main', '--sort=-committerdate', '--count=40', '--format=%(refname:short) %(committerdate:unix)', 'refs/remotes/origin').split('\n')
+    live = [x.split()[0] for x in live if x and time.time() - int(x.split()[1]) < 2 * 86400]   # 이틀 안에 만진 가지만
     busy = {b: set(git('diff', '--name-only', 'origin/main...' + b).split('\n')) for b in live}
     for f in files:
         w = owner(f)
