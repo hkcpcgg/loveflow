@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
+/* ★ 현재 버전 ▶ card/make-one.js · v5.2 · 261229 · 2번 상품창 · [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
+   (이전) card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
    (이전) card/make-one.js · v4.7 · 261229 · 2번 상품창 · 실제 사이트의 v4.4(이름 꼭 적기) · v4.5(직접 적은 받는 분에 맞는 인사말)와 아래 v4.6 을 합침
    (이전) card/make-one.js · v4.6 · 261228 · 2번 상품창 · 「새해 · 생일 · 축하 · 감사」 고르기(주소 ?occ=bday|joy|grat) · 결제하고 돌아왔을 때 봉투 화면이 열리던 것 고침 · 철 지난 갈래를 「내 사진」 뒤로 · 「새해 카드 또 만들기」를 보내기 아래로
    (이전) card/make-one.js · v4.2 · 261227 · 2번 상품창 · 큰 글씨에서 화살표(.oAn) 가운데로 · 「선물권으로 만들어요」 줄이 두 줄이 되어 그림을 덮던 것 한 줄로 · [무손] 그 밖 v4.1
@@ -42,7 +43,7 @@
   if (!window.LF_ONE || !window.ST) { return; }
   var D = document, Q = new URLSearchParams(location.search), G = '#E3BE74', step = 'art', opened = false, sent = false, done = {}, edit = false, artG = 0, artIn = false, gk = '고객께', gi = 0, auto = '';
   function el(t, c, h) { var e = D.createElement(t); if (c) { e.className = c; } if (h != null) { e.innerHTML = h; } return e; }
-  var S = [['art', '1. 카드 그림'], ['who', '2. 받는 분과 인사말'], ['sig', '3. 이름과 서명'], ['env', '4. 카드 보내기']];
+  var S = [['art', '1. 카드 그림'], ['who', '2. 받는 분과 인사말'], ['sig', '3. 이름과 서명'], ['env', '4. 확인하고 보내기']];
   var GRP = [
     ['크리스마스', 'pb07 pa08 pa19 pa18 pa02 pb06 pb01 pb02 pb03 pb04 pb05 pb08 pb09 pb10 pb11 pb12 pa04 pa05 pa07 pa10 pa11 pa13 pa15 pa17 pa20 pm01 pm02 pm03 pm04 pm05 pm06 pm07 pm08 pm09 pm10 pb19 pb20 pb21 pb22 pb23 xtree xsanta xdeer xwreath xsnowman village candle gyul bung yeon'],
     ['동양풍', 'pa01 pb16 pa03 pa06 pa09 pa14 pa16 pb14 pb17'],
@@ -104,6 +105,7 @@
     + '@media(max-width:760px){#one.big #oR{display:flex;flex-direction:column}#one.snd #oL{height:27vh;height:27dvh}#one.snd #oE{width:340px;max-width:none;padding:0;zoom:.6}#one.snd #oE .seal{width:42px;height:42px}#one.big .oS:not(.on):not(.nx){display:none}#one{grid-template-columns:minmax(0,1fr)}#oL{height:calc(44vh - 20px);height:calc(44dvh - 20px);padding:8px 10px;gap:6px}#one.big #oL{height:calc(62vh - 40px);height:calc(62dvh - 40px)}.oT b{font-size:15.5px;padding:3px 9px}#oE{width:min(100%,280px)}#one.big #oE{width:min(100%,360px)}#one .full{width:min(100%,320px)}#one.big .full{width:100%}#oE p.oh{margin-top:4px;font-size:15px}.oKey{font-size:13.5px;gap:4px 10px}}'
     + '.one1{flex-wrap:wrap!important}.one1 button{padding:0 4px}.oBk{grid-template-columns:repeat(2,minmax(0,1fr))}#oR .oBk .oLn{white-space:normal;word-break:keep-all;line-height:1.25;padding:4px 6px}.oSig{grid-template-columns:minmax(0,1fr) fit-content(60%)}.oSg{min-width:98px}'   /* v4.1 휴대폰 「큰 글씨」에서 단추가 화면 밖으로 나가던 것 — 자리가 모자랄 때만 줄을 바꿈(보통 글씨는 그대로 한 줄) */
     + '#one .oS[data-s=send]:not(.on),#one.snd .oS[data-s=env]{display:none!important}.oX{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#one .oX button{min-height:62px;border:1.5px solid #D5CFC3;border-radius:12px;background:#fff;color:#2E3A46;font-weight:700;font-size:14px;line-height:1.3;padding:6px 4px;cursor:pointer;word-break:keep-all}.oX button i{display:block;font-style:normal;font-size:20px;line-height:1.2}#one .oX button[aria-expanded=true]{border-color:#1E4A76;box-shadow:inset 0 0 0 1px #1E4A76}.oXp{display:grid;gap:9px;border:1.5px solid #E3DCCB;border-radius:12px;padding:12px 10px}.oLb{margin:0;font-weight:700;font-size:14.5px}@media(max-width:760px){#one.big #oL{height:calc(50vh - 20px);height:calc(50dvh - 20px)}#one.big #oE{width:min(100%,300px)}#one.big .full{width:min(100%,320px)}}'
+    + '#one .oNx{display:grid;gap:1px;place-items:center;align-content:center;min-height:60px;padding:7px 12px;line-height:1.25;position:sticky;bottom:10px;z-index:7;box-shadow:0 0 0 6px #fff}.oNx b{font-size:18px}.oNx small{font-size:13.5px;font-weight:600;opacity:.92}#one .oNx.wait{background:#DDE1E6;color:#3F4A57}html.lfx-typing #one .oNx,#one .oS[data-s=env] .oNx,#one .oS[data-s=env] .oNx.oF{position:relative!important;bottom:auto}'
     + '@media(prefers-reduced-motion:reduce){.oF,.oF::after,#one .full.pop{animation:none}}';
   D.head.appendChild(css);
 
@@ -112,7 +114,7 @@
   one.innerHTML = '<section id="oL" aria-label="보이는 카드"><div class="oT"><b id="oNow"></b><div class="oSeg">' + S.map(function () { return '<i></i>'; }).join('') + '</div></div><p id="oG" hidden></p><div id="oV"><div id="oE" role="button" tabindex="0" aria-label="봉투 열기"><p class="oh"></p></div></div></section>'
     + '<section id="oR"><div id="oOld"></div>'
     + S.map(function (s) { return '<div class="oS" data-s="' + s[0] + '"><button type="button" class="oH"><b>' + s[1] + '</b><span></span><em class="oP" style="font-style:normal">수정</em></button><div class="oB"></div></div>'; }).join('')
-    + '<div class="oS" data-s="send"><button type="button" class="oH"><b>4. 카드 보내기</b><span></span><em class="oP" style="font-style:normal">열기</em></button><div class="oB"></div></div></section>';
+    + '<div class="oS" data-s="send"><button type="button" class="oH"><b>4. 확인하고 보내기</b><span></span><em class="oP" style="font-style:normal">열기</em></button><div class="oB"></div></div></section>';
   var first = D.querySelector('.step'), wrap = first.parentNode; wrap.parentNode.insertBefore(one, wrap);
   D.body.classList.add('one');
   try { fetch('https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec?a=ping&t=' + Date.now(), { mode: 'no-cors' })['catch'](function () { }); } catch (eWk) { }   /* v3.1 총괄-1219-44 마케-1219-23 ⑥ 만들기를 여는 순간 마음 카드 서버를 깨워 둠 — 7번 「담고 있어요」 기다림 줄임 */
@@ -261,7 +263,11 @@
   vo.className = 'oXp'; vo.hidden = false; XS[2][3].appendChild(ph);
   XS.forEach(function (x) { var b = el('button', '', '<i aria-hidden="true">' + x[1] + '</i><span></span>'); b.type = 'button'; b.onclick = function () { extra(xOn === x[0] ? '' : x[0]); }; x.b = b; xb.appendChild(b); });
   b6.appendChild(el('p', 'oLb', '더 넣고 싶은 것만 고르세요')); b6.appendChild(xb); XS.forEach(function (x) { x[3].hidden = true; b6.appendChild(x[3]); });
-  var go6 = el('button', 'oN', '카드 보내기 ›'); go6.type = 'button'; go6.onclick = function () { if ($('recOn').classList.contains('on')) { toast('녹음하는 중이에요. 「녹음 마치기」를 먼저 눌러 주세요'); extra('voice'); return; } leave('env', 'send'); }; b6.appendChild(go6);
+  var go6 = el('button', 'oN oNx', '<b>카드 완성하기 ›</b><small>완성한 뒤에 보낼 수 있어요</small>'); go6.type = 'button'; go6.onclick = function () { if ($('recOn').classList.contains('on')) { toast('녹음하는 중이에요. 「녹음 마치기」를 먼저 눌러 주세요'); extra('voice'); return; } leave('env', 'send'); }; b6.appendChild(go6);
+  /* v5.2 하던 칸을 마치면 누르는 버튼 하나 — 누르면 무엇이 나오는지 버튼에 함께 적음 · 마치기 앞에는 흐리게 */
+  var NX = {}, NT = { who: '받는 분과 인사말 쓰기', sig: '이름과 서명 쓰기', env: '봉투와 카드 확인하기', send: '봉투와 카드 확인하기' }, NW = { art: '카드 그림을 먼저 골라 주세요', who: '받는 분을 먼저 적어 주세요', sig: '보내는 분 이름을 먼저 적어 주세요' };
+  ['art', 'who', 'sig'].forEach(function (k) { var b = el('button', 'oN oNx', '<b>다음 ›</b><small></small>'); b.type = 'button'; b.onclick = function () { var n = nextK(); leave(k, n === 'send' ? 'env' : n); }; NX[k] = b; body(k).appendChild(b); });
+  function nexts() { var b = NX[step]; if (!b) { return; } var g = ready(); b.classList.toggle('wait', !g); b.lastChild.textContent = g ? NT[nextK()] : NW[step]; }
   function extra(k) { xOn = k; if (k === 'shop') { mountBiz(); drawAtt(); } if (k === 'pic') { photoBoxes(); } if (k) { opened = true; } all(); if (k) { setTimeout(function () { $('oV').scrollTop = $('oV').scrollHeight; var x = XS.filter(function (z) { return z[0] === k; })[0][3]; x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 80); } }
   function extras() { var has = { voice: !!MX.voice, shop: !!buttonsOut(recipients()[0] || {}).length, pic: !!(MX.face || MX.cover) }; XS.forEach(function (x) { x[3].hidden = xOn !== x[0]; x.b.classList.toggle('sel', has[x[0]]); x.b.setAttribute('aria-expanded', xOn === x[0]); x.b.lastChild.textContent = (has[x[0]] ? '✓ ' : '') + x[2]; }); }
   function turn(d) { if (!EH.length) { EH = [ST.pack]; EI = 0; } EI += d; if (EI < 0) { EI = 0; EH.unshift(packRand()); } if (EI >= EH.length) { EH.push(packRand()); } ST.pack = EH[EI]; tick(); env(); all(); snd(); }
@@ -334,7 +340,7 @@
   function env() { window.cur = 2; env2(); }
   window.envName = function () { var e = $('menv2').querySelector('.env'); if (e && window.LFEnvSign) { LFEnvSign(e, { to: an.value.trim() ? toW() : '', name: nf.value.trim(), sig: ST.hw.sig || '' }); } };
   function tag(e, t) { if (!e) { return; } e.classList.add('oM'); e.appendChild(el('span', 'oTag', t)); }
-  function name(k) { for (var i = 0; i < S.length; i++) { if (S[i][0] === k) { return S[i][1]; } } return k === 'send' ? '4. 카드 보내기' : '다 됐어요'; }
+  function name(k) { for (var i = 0; i < S.length; i++) { if (S[i][0] === k) { return S[i][1]; } } return k === 'send' ? '4. 확인하고 보내기' : '다 됐어요'; }
   function card() {
     autoShape(); var f = $('full'), R = recipients()[0] || RCP(), fr = ($('from').value || '').trim(), hs = ST.hw.sig ? '<img class="hsig" alt="보내는 분 서명" src="' + ST.hw.sig + '">' : '', pop = f.classList.contains('pop');
     f.className = 'full f-' + ST.shape + (ST.shape === 'stripe' ? ' xmas' : '') + (pop ? ' pop' : '');
@@ -353,7 +359,7 @@
     each(one.querySelectorAll('.oS'), function (r) { var k = r.dataset.s, on = k === step; r.classList.toggle('on', on); r.classList.toggle('ok', !on && !!done[k] && !!V[k]); r.querySelector('.oB').hidden = !on; var h = r.querySelector('.oH'); h.setAttribute('aria-expanded', on); h.children[1].textContent = on ? '지금 여기' : (done[k] ? V[k] : ''); h.children[2].style.visibility = (k === 'send' ? sent : done[k]) ? '' : 'hidden'; });
     $('oNow').textContent = name(step); each(one.querySelectorAll('.oSeg i'), function (e, i) { var sk = S[i][0]; e.className = sk === step || (sk === 'env' && step === 'send') ? 'c' : done[sk] ? 'd' : ''; });
     each(wc.children, function (b, i) { b.classList.toggle('sel', ST.whoI === i); });
-    again.hidden = !opened; var nk = nextK(), go = ready(); each(one.querySelectorAll('.oS'), function (r) { var x = r.dataset.s === nk && go; r.classList.toggle('nx', x) }); look.hidden = opened; extras();
+    again.hidden = !opened; each(one.querySelectorAll('.oS'), function (r) { var k = r.dataset.s; r.hidden = !(k === step || (done[k] && k !== 'env' && k !== 'send')); }); nexts(); look.hidden = opened; extras();
     $('oE').classList.toggle('ch', step === 'env');
     $('oE').querySelector('.oh').textContent = '';
     one.classList.toggle('big', step === 'env'); one.classList.toggle('snd', step === 'send');
@@ -365,7 +371,7 @@
     each(one.querySelectorAll('.oF'), function (x) { x.classList.remove('oF'); }); if (HUSH) { return; } var t = null, b = step !== 'send' && body(step);
     if (step === 'env') { t = xOn ? null : go6; }
     else if (step === 'send') { t = wt.hidden ? $('lfevGo') : rt.hidden ? null : rt; if (t && t.disabled) { t = null; } }
-    else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = step === 'who' && !done.msg && gl.children[0] && !edit ? row(nextK()).querySelector('.oH') : edit ? gl.querySelector('.oP') : row(nextK()).querySelector('.oH'); } else { t = { art: oa.children[0], who: wc.children[0], sig: nf }[step]; } }
+    else if (b) { if (done[step] && !(step === 'who' && !wmOk())) { t = edit && step === 'who' ? gl.querySelector('.oP') : NX[step]; } else { t = { art: oa.children[0], who: wc.children[0], sig: nf }[step]; } }
     if (step === 'sig' && hasSig() && !ST.hw.sig) { t = pad; }
     if (t) { if (t.tagName === 'INPUT') { t = t.parentNode; } t.classList.add('oF'); }
   }

@@ -18,14 +18,14 @@ const fx=p.locator('#fxB');if(await fx.count()){await fx.click();await shot(p,'�
 await p.locator('#hwB').click();await p.waitForTimeout(3000);await shot(p,'영상창');await p.locator('.lfht .x').click();await p.waitForTimeout(800);
 await p.getByText('한 분 한 분께').first().click();await p.waitForTimeout(900);await shot(p,'선물_한분',true);await p.getByText('여러분께 단체로').first().click();await p.waitForTimeout(900);await shot(p,'선물_단체',true);
 await p.locator('#meGo').click();await p.waitForTimeout(5000);await shot(p,'1그림',true);
-const H=async k=>{await p.click('#oR [data-s="'+k+'"] .oH');await p.waitForTimeout(1300)};
+const H=async k=>{await p.click('.oS.on .oNx');await p.waitForTimeout(1300)};
 for(const t of ['귀여운','동양풍']){await p.click('#oR .oC button:has-text("'+t+'")');await shot(p,'1갈래_'+t)}await p.click('#oR .oC button:has-text("새해")');await p.locator('#oA button').nth(4).click();
 await H('who');await shot(p,'2받는분',true);await p.fill('#allName','어머니께');await p.evaluate(()=>document.activeElement.blur());await shot(p,'2받는분과인사말',true);
 await H('sig');await shot(p,'3이름',true);await p.fill('#from','황시험');await H('env');const ns=p.getByText('손글씨 없이 계속하기').first();if(await ns.isVisible().catch(()=>0)){await shot(p,'3손글씨창');await ns.click();await p.waitForTimeout(1300)}await shot(p,'4보내기앞');await shot(p,'4보내기앞_전체',true);
 const X=async(i,nm)=>{await p.locator('.oX button').nth(i).click();await p.waitForTimeout(1000);await shot(p,nm,true)};
 await X(0,'4목소리');await p.click('#recBtn');await p.waitForTimeout(2200);await p.click('#recBtn');await p.waitForTimeout(900);await shot(p,'4목소리녹음뒤',true);
 await X(1,'4가게');const I=p.locator('#lfBiz input:visible');await I.nth(0).fill('다복');await I.nth(1).fill('031-000-0000');await I.nth(2).fill('경기 파주시 탄현면');await p.evaluate(()=>document.activeElement.blur());await shot(p,'4가게적음',true);await X(2,'4사진');
-await p.locator('#oR [data-s=env] .oN').click();await p.waitForSelector('#lfevGo',{timeout:20000});await shot(p,'4상자',true);await p.click('#lfevGo');await p.waitForTimeout(6000);await shot(p,'4완성',true);
+await p.click('.oS.on .oNx');await p.waitForSelector('#lfevGo',{timeout:20000});await shot(p,'4상자',true);await p.click('#lfevGo');await p.waitForTimeout(6000);await shot(p,'4완성',true);
 const C=await p.evaluate(()=>SENT[0].c);
 const c2=await mk(),r=await c2.newPage();r.on('pageerror',e=>console.log('오류 받는',e.message));await r.goto(L+'/c/n/?'+C,{waitUntil:'domcontentloaded'});await r.waitForTimeout(6000);await shot(r,'받은봉투');const e=r.locator('.menv2, #env, .env').first();await e.click({timeout:4000}).catch(()=>r.mouse.click(180,360));await r.waitForTimeout(7000);await shot(r,'받은카드',true);
 const m=r.locator('a:visible',{hasText:'카드 만들기'}).last();console.log('받은 분 단추',await m.getAttribute('href').catch(()=>'-'));if(await m.count()){await m.click();await r.waitForTimeout(4500);await shot(r,'받은분_만들기');}
