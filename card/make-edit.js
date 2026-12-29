@@ -78,7 +78,7 @@
         draftApply(o);
         try { paintV(); } catch (e) { }
         SENT = [{ nm: o.all, to: to, c: C, k: K, url: LF + '/card/?c=' + C }];
-        if (window.LFOne) { LFOne.edit(to); toast('카드를 불러왔어요. 바꿀 곳의 「수정」을 누르고, 4번에서 저장하세요'); return; }   /* v1.9 네 칸 화면 */
+        if (window.LFOne) { LFOne.edit(to); toast('카드를 불러왔어요'); return; }   /* v1.9 네 칸 화면 */
         try { var sb = $('sendBtn'); if (sb) { sb.textContent = (/[?&]pay=1/.test(location.search) ? '💌 이 카드 보내기' : '💌 수정한 카드 저장하기 (주소 그대로)'); } } catch (e) { }
         var PAY1 = /[?&]pay=1/.test(location.search), NONAME = PAY1 && !!(window.LFWiz && LFWiz.name) && !$('from').value.trim();   /* v1.8 이름이 비면 결제 앞에 이름부터 */   /* v1.2 결제만 남은 카드(대표 12/5) — 처음부터 다시 넘기지 않고 마지막 「다 됐어요」 화면으로 */
         try { if (window.LFWiz) { if (NONAME) { LFWiz.name(); } else if (PAY1 && LFWiz.end) { LFWiz.end(); } else { LFWiz.go(0); } } } catch (e) { }
