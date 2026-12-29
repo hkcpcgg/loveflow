@@ -1,5 +1,5 @@
 /* 자서전(memoir) 끝까지 점검 v1 · 2상품 · 2026-12-25 (총괄-1225-10 · 18)
-   쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_memoir.js [--base=https://www.loveflow.ai.kr] [--server=/home/claude/loveflow-server] [--shots=폴더] [--json=out.json] [--fit] [--colors]
+   쓰는 법: NODE_PATH=$(npm root -g) node tools/check/2_memoir.js [--base=https://www.loveflow.ai.kr] [--server=loveflow-server 폴더] · --base 를 안 주면 이 폴더가 아니라 실제 사이트를 봄 · [--shots=폴더] [--json=out.json] [--fit] [--colors]
    · 화면 = 실서버(또는 --base) · 자서전 서버 = 진짜 Code.gs(loveflow-server/tools/gas.js 견본 시트 위에서 돌림) → 손님 자료 · 실서버 시트는 안 건드림
    · 물음 글은 견본(물음 1-1 …) · 받아쓰기 · 마이크는 가짜 · 방문 통계 막음 · 결제 안 봄 */
 'use strict';
@@ -7,7 +7,7 @@ const path = require('path'), fs = require('fs'), { chromium } = require('playwr
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const BASE = arg('base', 'https://www.loveflow.ai.kr'), SRV = arg('server', path.join(__dirname, '../../../loveflow-server')), SHOTS = arg('shots', '');
 if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); }
-const log = console.log; console.log = () => {}; const { g } = require(path.join(SRV, 'tools/memoir_a2_fixture.js'));
+console.log('보는 곳: ' + BASE); const log = console.log; console.log = () => {}; const { g } = require(path.join(SRV, 'tools/memoir_a2_fixture.js'));
 g.load([path.join(SRV, 'memoir/Era.gs'), path.join(SRV, 'memoir/EraData.gs')]);
 const PP = 'LF-CHK01', SEC = arg('sec', '막음');   /* 실서버 「보안 설정」 = 막음(12/25 21:40 봄) */
 g.run(`(function(){ var a=SpreadsheetApp.openById(QSHEET_ID).getSheetByName('A-01-ko');

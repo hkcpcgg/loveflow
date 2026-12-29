@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v4.4 · 261228 · 0번 총괄창 · [대표 12/28 21:47] 보내는 분 이름을 꼭 적어야 넘어감 · 이름만 있으면 손글씨를 한 번 권하고 「손글씨 없이 계속하기」면 그대로 감 · [무손] 그 밖 v4.3.1
+/* ★ 현재 버전 ▶ card/make-one.js · v4.5 · 261229 · 2번 상품창 · 받는 분을 직접 적으면 가게용 인사말이 나오던 것 고침 · 학부모님께에 부모님 글이 나오던 것 고침 · [무손] 그 밖 v4.4
+   (이전) card/make-one.js · v4.4 · 261228 · 0번 총괄창 · [대표 12/28 21:47] 보내는 분 이름을 꼭 적어야 넘어감 · 이름만 있으면 손글씨를 한 번 권하고 「손글씨 없이 계속하기」면 그대로 감 · [무손] 그 밖 v4.3.1
    (이전) card/make-one.js · v4.3.1 · 261228 · 2번 상품창 · 완성 화면의 「새해 카드 또 만들기」를 보내기와 「내 카드 보기」 아래로 · [무손] 그 밖 v4.3
    (이전) card/make-one.js · v4.3 · 261228 · 2번 상품창 · [대표 12/28 17:05] 철 지난 갈래(귀여운 · 동양풍 · 크리스마스)를 「내 사진」 뒤로 · 그림은 그대로 고를 수 있음
    (이전) card/make-one.js · v4.2 · 261227 · 2번 상품창 · 큰 글씨에서 화살표(.oAn) 가운데로 · 「선물권으로 만들어요」 줄이 두 줄이 되어 그림을 덮던 것 한 줄로 · [무손] 그 밖 v4.1
@@ -142,7 +143,7 @@
 
   /* 2. 받는 분 */
   var b2 = body('who'), wc = el('div', 'oC');
-  [0, 1, WHO1.length - 1].map(function (j) { return [WHO1[j], j]; }).forEach(function (wj) { var w = wj[0], i = wj[1]; var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); if (i === WHO1.length - 1) { ST.whoI = null; ST.fam = 1; gk = w[2]; var a0 = $('allName'); a0.value = ''; a0.placeholder = '받는 분을 적어 주세요  예) 어머니께 · 민수에게'; done.who = 0; if (!done.msg) { pick(0); } tick(); all(); setTimeout(function () { try { a0.focus({ preventScroll: true }); } catch (eF) { a0.focus(); } }, 60); return; } ST.fam = 0; ST.whoI = i; $('allName').value = w[1]; done.who = 1; gk = w[2]; if (!done.msg) { pick(0); } tick(); all(); };   /* v3.2 가족 · 지인 = 이름은 직접 · 인사말만 가족 · 지인용 */ wc.appendChild(b); });
+  [0, 1, WHO1.length - 1].map(function (j) { return [WHO1[j], j]; }).forEach(function (wj) { var w = wj[0], i = wj[1]; var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); if (i === WHO1.length - 1) { ST.whoI = null; ST.fam = 1; var a0 = $('allName'); a0.value = ''; regre(w[2]); a0.placeholder = '받는 분을 적어 주세요  예) 어머니께 · 민수에게'; done.who = 0; if (!done.msg) { pick(0); } tick(); all(); setTimeout(function () { try { a0.focus({ preventScroll: true }); } catch (eF) { a0.focus(); } }, 60); return; } ST.fam = 0; ST.whoI = i; $('allName').value = w[1]; done.who = 1; regre(w[2]); if (!done.msg) { pick(0); } tick(); all(); };   /* v3.2 가족 · 지인 = 이름은 직접 · 인사말만 가족 · 지인용 */ wc.appendChild(b); });
   b2.appendChild(wc); var an = $('allName'); b2.appendChild(an);
   an.placeholder = '직접 적기  예) 홍길동 님께';
   /* 적은 그대로 — 끝에 붙인 님께 · 께 · 에게를 살림 · 안 붙이면 「께」 */
@@ -150,9 +151,17 @@
   function toW() { var t = an.value.trim(); return !t ? '여러분께' : /(께|에게)$/.test(t) ? t : t + '께'; }
   window.RCP = function () { var t = toW(), n = window.gName() || '여러분'; return { to: t, call: n, hon: !/에게$/.test(t), biz: false }; };
   window.opGroup = function () { return '늘 고마운 ' + toW(); };
+  /* v4.5 직접 적으면 가족 · 지인 글이 기본 · 가게용 글은 「고객 · 손님 · 단골」이라 적었거나 「고객님께」를 누른 때만(운영-1228-29 ④ ⑤) */
+  function kindOf(t) {
+    return !t ? (ST.fam ? '가족 · 지인' : '고객께') : /고객|손님|단골/.test(t) ? '고객께' : /학부모/.test(t) ? '학부모 · 학생' : /선생|스승|은사|교수/.test(t) ? '은사 · 스승님'
+      : /부모|어머|아버|엄마|아빠|할머|할아|장모|장인/.test(t) ? '부모님' : /가족|지인|친구|형|누나|언니|오빠|동생|이모|삼촌|고모/.test(t) ? '가족 · 지인'
+      : /직원|동료|팀/.test(t) ? '직원 · 동료' : /회원|동창|모임/.test(t) ? '모임 회원' : /거래처|대표님|사장/.test(t) ? '거래처' : '가족 · 지인';
+  }
+  /* 갈래가 바뀌면 인사말도 바꿈 · 손님이 손수 고친 글은 그대로 둠 */
+  function regre(k) { if (k === gk || !greOf(k).length || (done.msg && mine() !== greOf(gk)[gi])) { return; } gk = k; pick(0); }
   an.oninput = function () {   /* 적은 말에 맞는 인사말 갈래 */
-    ST.whoI = null; var t = an.value.trim(), k = /부모|어머|아버|엄마|아빠/.test(t) ? '부모님' : /가족|지인|친구|형|누나|언니|오빠|동생|이모|삼촌|고모/.test(t) ? '가족 · 지인' : /직원|동료|팀/.test(t) ? '직원 · 동료' : /회원|동창|모임/.test(t) ? '모임 회원' : /거래처|대표님/.test(t) ? '거래처' : (ST.fam ? '가족 · 지인' : '고객께');
-    if (k !== gk && !done.msg) { gk = k; pick(0); } else if (ST.fam && !done.msg) { pick(gi || 0); }   /* v3.2 가족 · 지인: 적은 이름이 첫 줄에 따라감 */ done.who = t ? 1 : 0; all();
+    ST.whoI = null; var t = an.value.trim(); regre(kindOf(t));
+    if (ST.fam && !done.msg) { pick(gi || 0); }   /* v3.2 가족 · 지인: 적은 이름이 첫 줄에 따라감 */ done.who = t ? 1 : 0; all();
   };
   function mode(m) { var b = $('rmode').querySelector('[data-r="' + m + '"]'); if (b && ST.rmode !== m) { b.click(); } ST.rmode = m; }
 
