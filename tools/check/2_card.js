@@ -46,18 +46,18 @@ const shot = async (p, n) => { await fit(p, n); if (SHOTS) { sn++; await p.scree
 const body = p => p.evaluate(() => document.body.innerText);
 const BAN = ['성함', '최고급', '다운로드', '주소 복사', '무료로 먼저', '고쳐 쓰기'];
 async function common(p, tag) { const t = await body(p), r = BAN.filter(w => t.includes(w)).map(w => '금지 말 「' + w + '」'); const ov = await p.evaluate(() => document.documentElement.scrollWidth) - p.viewportSize().width; if (ov > 1) { r.push('옆 넘침 ' + ov); } if (p.E.length) { r.push('화면 오류 ' + p.E[0]); } if (p.B.length) { r.push('빠진 파일 ' + p.B[0]); } if (/undefined|NaN|\[object/.test(t)) { r.push('깨진 글자'); } chk(!r.length, '공통 ' + tag, r.join(' · ')); }
-const H = async (p, k) => { await p.click('#oR [data-s="' + k + '"] .oH'); await p.waitForTimeout(1100); const n = p.locator('.oSq .n'); if (await n.count()) { await n.click(); await p.waitForTimeout(1100); } };   /* 이름만 적으면 뜨는 손글씨 창은 「손글씨 없이 계속하기」 */
+const { at, next, go: H, more } = require('./2_step.js');   /* 칸 옮기기는 한곳에서(네 칸) */
 const keys = p => p.evaluate(() => JSON.parse(localStorage.getItem('lfCardKeys') || '{}'));
 async function part(n, f) { try { return await f(); } catch (e) { BAD.push(n + ' 도중 멈춤 — ' + String(e.message).split('\n')[0].slice(0, 200)); } }
 async function sigDraw(p) {
   const s = p.locator('#oR [data-s=sig] .pad'); await s.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); const lk = p.locator('.lfhw-lock:visible'); if (await lk.count()) { await lk.first().click(); await p.waitForTimeout(300); }
   const b = await s.locator('canvas').first().boundingBox(); await p.mouse.move(b.x + 30, b.y + 40); await p.mouse.down(); for (let i = 0; i < 12; i++) { await p.mouse.move(b.x + 30 + i * 12, b.y + 40 + (i % 2 ? 30 : 0)); } await p.mouse.up(); await p.waitForTimeout(500);
 }
-/* 만들기 — 7번 상자가 뜰 때까지 */
+/* 만들기 — 끝 상자가 뜰 때까지 */
 async function make(p, o) {
   if (o.art) { await p.click('#oR .oC button:has-text("' + o.group + '")'); await p.waitForTimeout(500); await p.locator('#oA button').nth(o.art).click(); await p.waitForTimeout(400); }
   await H(p, 'who'); await p.fill('#allName', o.to); await p.waitForTimeout(300); await H(p, 'msg');
-  if (o.msg) { await p.locator('#oR [data-s=msg] .oGr .oP').first().click(); await p.waitForTimeout(300); await p.fill('#msg', o.msg); await p.locator('#oR [data-s=msg] .oGr .oP:has-text("저장")').click(); await p.waitForTimeout(400); }
+  if (o.msg) { await p.locator('#oR [data-s=who] .oGr .oP').first().click(); await p.waitForTimeout(300); await p.fill('#msg', o.msg); await p.locator('#oR [data-s=who] .oGr .oP:has-text("저장")').click(); await p.waitForTimeout(400); }
   await H(p, 'sig'); if (o.from) { await p.fill('#from', o.from); } if (o.sig) { await sigDraw(p); }
   await H(p, 'biz'); if (o.biz) { await o.biz(p); } await H(p, 'env'); await p.waitForTimeout(900);
 }
@@ -67,12 +67,12 @@ async function making() {
   const c = await phone(), p = await open(c, '/card/make.html', 4500); await common(p, '만들기 1번'); await shot(p, '만들기1');
   await make(p, { group: '크리스마스', art: 2, to: '어머니께', msg: '어머니,\n' + MSG1, from: '황시험', sig: 1, biz: async q => { const f = q.locator('#lfBiz input:visible'); SEE.push('사업장 칸 ' + await f.count()); if (await f.count() >= 3) { await f.nth(0).fill('시험 꽃집'); await f.nth(1).fill('010-1234-5678'); await f.nth(2).fill('서울 중구 세종대로 110'); await q.waitForTimeout(500); } } });
   await shot(p, '봉투보기'); const before = count(); DOWN = /^save$/; await H(p, 'send'); await p.waitForTimeout(3000); chk(/저장하지 못했어요/.test(await body(p)) && count() === before, '1 인터넷이 끊기면 「저장하지 못했어요」 · 「다시 하기」 보임', (await p.innerText('#oR [data-s=send]')).slice(0, 80)); await shot(p, '저장실패'); DOWN = null;
-  await p.locator('#oR [data-s=send] button:has-text("다시 하기")').click(); await p.waitForSelector('#lfevGo', { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(800); await shot(p, '7번상자');
+  await p.locator('#oR [data-s=send] button:has-text("다시 하기")').click(); await p.waitForSelector('#lfevGo', { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(800); await shot(p, '끝상자');
   const k = await keys(p); C1 = Object.keys(k)[0]; K1 = k[C1]; const r = row(C1) || {}; ART1 = r['그림']; PK1 = r['꾸러미'];
   chk(count() === before + 1 && r['받는 분'] === '어머니께', '2 다시 하기 › 서버에 한 장 저장(' + r['그림'] + ')', JSON.stringify({ n: count(), to: r['받는 분'] }));
   chk(r['인사말'] === '어머니,\n' + MSG1, '3 인사말 글자 그대로(따옴표 · & · < >)', JSON.stringify(r['인사말'])); chk(r['보내는 분'] === '황시험 드림' && !!r['서명 손글씨'] || !!r['손글씨 내 이름'], '4 이름 · 서명 저장', JSON.stringify(Object.keys(r).filter(x => /손글씨|서명/.test(x)).map(x => [x, !!r[x]])));
   chk(/tel/.test(r['단추']) && /map/.test(r['단추']), '5 전화 · 내비 단추 저장', r['단추']);
-  const bx = await p.innerText('#oR [data-s=send]'); chk(/선물권 사용하기/.test(bx) && !/[0-9,]{3,}\s*원/.test(bx), '6 7번 상자 = 「선물권 사용하기」 · 값 말 없음', bx.slice(0, 120)); await common(p, '만들기 7번');
+  const bx = await p.innerText('#oR [data-s=send]'); chk(/선물권 사용하기/.test(bx) && !/[0-9,]{3,}\s*원/.test(bx), '6 끝 상자 = 「선물권 사용하기」 · 값 말 없음', bx.slice(0, 120)); await common(p, '만들기 끝');
   const s = await phone(), q0 = await open(s, '/card/?c=' + C1, 3500); chk(/카드를 준비하고 있어요/.test(await body(q0)), '7 보내기 전에는 받는 분께 「카드를 준비하고 있어요」'); await shot(q0, '보내기전받는분'); await s.close();
   await p.click('#lfevGo'); await p.waitForTimeout(3500); await shot(p, '보내기단추'); chk(row(C1)['등급'] === '유료', '8 「선물권 사용하기」 › 서버에 완성', row(C1)['등급']); chk(g.run('evCount_(evTab_(),"gift26")') === 1, '8-1 선물권 한 장으로 셈');
   const st = await p.innerText('#oR [data-s=send]'); chk(/여러 명에게 보내기/.test(st) && /한 명에게 보내기/.test(st), '9 보내기 단추 둘', st.slice(0, 120));
@@ -80,8 +80,8 @@ async function making() {
   await p.waitForTimeout(5200); await p.evaluate(() => window.__wrapK()); await p.locator('button:has-text("한 명에게 보내기")').click(); await p.waitForTimeout(5000); const kk = await p.evaluate(() => JSON.stringify(window.__kk || [])); chk(kk.includes('/card/?c=' + C1) , '11 한 명에게 보내기 › 카톡에 그 카드 주소', kk.slice(0, 200) || '안 열림');
   await p.locator('button:has-text("내 카드 보기")').click(); await p.waitForTimeout(1500); await shot(p, '내카드보기'); chk(/어머니께/.test(await p.innerText('.oMl')), '12 만든 화면의 「내 카드 보기」에 보임');
   // 만든 화면에서 바로 수정 → 같은 번호
-  const n1 = count(); await p.locator('.oBk button:has-text("카드 수정하기")').click(); await p.waitForTimeout(700); await p.click('#oR [data-s=msg] .oH'); await p.waitForTimeout(900); await p.locator('#oR [data-s=msg] .oGr .oP').first().click(); await p.waitForTimeout(300); await p.fill('#msg', '어머니,\n바로 고친 글'); await p.locator('#oR [data-s=msg] .oGr .oP:has-text("저장")').click(); await p.waitForTimeout(400);
-  await p.click('#oR [data-s=send] .oH'); await p.waitForTimeout(5000); await shot(p, '바로수정뒤'); chk(count() === n1 && row(C1)['인사말'] === '어머니,\n바로 고친 글', '13 보낸 뒤 바로 수정 › 같은 카드에 저장(새 카드 안 생김)', count() + '/' + n1 + ' ' + row(C1)['인사말']);
+  const n1 = count(); await p.locator('.oBk button:has-text("카드 수정하기")').click(); await p.waitForTimeout(700); await H(p, 'who'); await p.locator('#oR [data-s=who] .oGr .oP').first().click(); await p.waitForTimeout(300); await p.fill('#msg', '어머니,\n바로 고친 글'); await p.locator('#oR [data-s=who] .oGr .oP:has-text("저장")').click(); await p.waitForTimeout(400);
+  await H(p, 'send'); await p.waitForTimeout(5000); await shot(p, '바로수정뒤'); chk(count() === n1 && row(C1)['인사말'] === '어머니,\n바로 고친 글', '13 보낸 뒤 바로 수정 › 같은 카드에 저장(새 카드 안 생김)', count() + '/' + n1 + ' ' + row(C1)['인사말']);
   const s2 = await p.innerText('#oR [data-s=send]'); chk(/여러 명에게 보내기/.test(s2) && !/선물권 사용하기/.test(s2), '14 수정 뒤 다시 보내기 단추(선물권을 또 묻지 않음)', s2.slice(0, 120)); await common(p, '보낸 뒤'); return c;
 }
 async function recv() {
@@ -149,19 +149,19 @@ async function buttons() {   /* 만들기 화면의 나머지 단추 */
   const c = await phone(), p = await open(c, '/card/make.html', 4500); const V = f => p.evaluate(f);
   for (const t of ['동양풍', '귀여운', '새해', '크리스마스']) { await p.click('#oR .oC button:has-text("' + t + '")'); await p.waitForTimeout(500); if (!(await V(() => document.querySelectorAll('#oA button').length))) { chk(false, '90 갈래 「' + t + '」'); } } const wide = await V(() => [...document.querySelectorAll('#oA img')].length); chk(wide > 30, '90 갈래 넷 › 그림이 바뀜(크리스마스 ' + wide + '장)');
   const x0 = await V(() => oA.scrollLeft); await p.click('.oSl .oAn.r'); await p.waitForTimeout(900); chk(await V(() => oA.scrollLeft) > x0, '91 다음 그림 화살표');
-  await p.locator('#oA button').nth(1).click(); await p.waitForTimeout(300); await p.click('#oR [data-s="env"] .oH'); await p.waitForTimeout(500); chk(/부터 해 주세요/.test(await V(() => (document.querySelector('.toast') || {}).innerText || '')), '92 건너뛰어 누르면 먼저 할 것을 말해 줌');
+  await p.locator('#oA button').nth(1).click(); await p.waitForTimeout(300); await next(p); await next(p); chk(await at(p) === 'who' && /받는 분을 먼저 적어 주세요/.test(await p.innerText('.oS.on .oNx')), '92 받는 분을 안 적으면 안 넘어가고 버튼에 먼저 할 일이 적힘', await at(p) + ' ' + await p.innerText('.oS.on .oNx'));
   await H(p, 'who'); const wr = [];   /* 98 직접 적은 받는 분과 인사말이 맞는지(운영-1228-29 ④) */
   for (const [n, ok] of [['할머니께', /건강|고맙|감사/], ['장모님께', /고맙|건강/], ['어머니께', /고맙|건강/], ['아들에게', /곁에/], ['여보에게', /곁에/], ['민수에게', /곁에/], ['선생님께', /선생님, /], ['학부모님께', /학부모님/], ['고객님께', /저희를 찾아/]]) {
     await p.fill('#allName', n); await p.waitForTimeout(150); const m = await V(() => document.getElementById('msg').value.split('\n').slice(1).join(' ')); if (!ok.test(m) || (!/고객/.test(n) && /저희를 찾아/.test(m)) || /엄마 아빠/.test(m)) { wr.push(n + ' › ' + m); }
   }
   chk(!wr.length, '98 받는 분을 직접 적어도 인사말이 맞음', wr.join(' / '));
-  await p.click('#oR [data-s=who] button:has-text("고객님께")'); await p.waitForTimeout(400); await H(p, 'msg'); const g2 = p.locator('#oR [data-s=msg] .oGr'); const ng = await g2.count(); if (ng > 1) { await g2.nth(1).click(); await p.waitForTimeout(400); } SEE.push('고객께 인사말 ' + ng + '벌');
-  await p.locator('#oR [data-s=msg] .oGr.sel .oP').first().click(); await p.waitForTimeout(300); await p.fill('#msg', '사랑하는 우리 고객님께\n제가 직접 적은 첫 줄이에요.'); await p.locator('#oR [data-s=msg] .oGr .oP:has-text("저장")').click(); await p.waitForTimeout(500); chk(/^사랑하는 우리 고객님께/.test(await V(() => document.querySelector('#full .bd p').textContent)), '93 직접 적은 첫 줄이 카드에 그대로', await V(() => document.querySelector('#full .bd p').textContent)); await shot(p, '직접적은첫줄');
-  await H(p, 'sig'); await p.fill('#from', '가'); await sigDraw(p); chk(await V(() => !!ST.hw.sig), '94 서명 그려짐'); await p.click('#clr'); await p.waitForTimeout(400); chk(await V(() => !ST.hw.sig), '95 「지우기」'); await sigDraw(p); await p.click('#undo'); await p.waitForTimeout(700); SEE.push('한 획 지우기 뒤 서명 ' + await V(() => !!ST.hw.sig)); await p.click('#oR [data-s=sig] button:has-text("목소리")'); await p.waitForTimeout(400); chk(await p.isVisible('#recBtn'), '96 「목소리」 누르면 녹음 단추가 열림'); await shot(p, '서명칸');
-  await H(p, 'biz'); await p.click('button:has-text("예약 · 카톡 · 사진 더 넣기")'); await p.waitForTimeout(500); const at = await p.locator('#att .attc:visible').count(); SEE.push('더 넣기 칸 ' + at + ': ' + (await p.innerText('#att')).replace(/\s+/g, ' ').slice(0, 200)); chk(at > 0, '97 더 넣기 칸 열림'); await shot(p, '더넣기');
-  const bk = p.locator('#att .attc:has-text("예약")'); if (await bk.count()) { await bk.locator('.h').click(); await p.waitForTimeout(400); await p.click('#oR [data-s=env] .oH'); await p.waitForTimeout(900); await p.click('#oR [data-s=send] .oH'); await p.waitForTimeout(900); chk(/칸을 채워 주세요/.test(await V(() => (document.querySelector('.toast') || {}).innerText || '')), '98 고른 칸을 비우면 말없이 빠지지 않고 알려 줌'); await p.waitForTimeout(400); const iv = bk.locator('input:visible').first(); if (await iv.count()) { await iv.fill('naver.me/abcd'); await p.waitForTimeout(400); } }
-  await p.click('#oR [data-s=env] .oH'); await p.waitForTimeout(900); const e0 = await V(() => JSON.stringify(ST.pack)); await p.click('#oE .oAn.r'); await p.waitForTimeout(500); const e1 = await V(() => JSON.stringify(ST.pack)); await p.click('#oE .oAn.l'); await p.waitForTimeout(500); chk(e0 !== e1 && (await V(() => JSON.stringify(ST.pack))) === e0, '99 봉투 바꾸기 › 다음 · 앞으로 되돌아옴');
-  await p.goBack(); await p.waitForTimeout(900); chk(/make/.test(p.url()) && await V(() => document.querySelector('.oS.on').dataset.s) === 'biz', '100 휴대폰 뒤로 가기 = 앞 칸', p.url());
+  await p.click('#oR [data-s=who] button:has-text("고객님께")'); await p.waitForTimeout(400); await H(p, 'msg'); const g2 = p.locator('#oR [data-s=who] .oGr'); const ng = await g2.count(); if (ng > 1) { await g2.nth(1).click(); await p.waitForTimeout(400); } SEE.push('고객께 인사말 ' + ng + '벌');
+  await p.locator('#oR [data-s=who] .oGr.sel .oP').first().click(); await p.waitForTimeout(300); await p.fill('#msg', '사랑하는 우리 고객님께\n제가 직접 적은 첫 줄이에요.'); await p.locator('#oR [data-s=who] .oGr .oP:has-text("저장")').click(); await p.waitForTimeout(500); chk(/^사랑하는 우리 고객님께/.test(await V(() => document.querySelector('#full .bd p').textContent)), '93 직접 적은 첫 줄이 카드에 그대로', await V(() => document.querySelector('#full .bd p').textContent)); await shot(p, '직접적은첫줄');
+  await H(p, 'sig'); await p.fill('#from', '가'); await sigDraw(p); chk(await V(() => !!ST.hw.sig), '94 서명 그려짐'); await p.click('#clr'); await p.waitForTimeout(400); chk(await V(() => !ST.hw.sig), '95 「지우기」'); await sigDraw(p); await p.click('#undo'); await p.waitForTimeout(700); SEE.push('한 획 지우기 뒤 서명 ' + await V(() => !!ST.hw.sig)); await shot(p, '서명칸'); await H(p, 'env'); await more(p, 0); chk(await p.isVisible('#recBtn'), '96 「목소리」 누르면 녹음 단추가 열림');
+  await H(p, 'biz'); await p.click('button:has-text("예약 · 카톡 · 명함 더 넣기")'); await p.waitForTimeout(500); const nAtt = await p.locator('#att .attc:visible').count(); SEE.push('더 넣기 칸 ' + nAtt + ': ' + (await p.innerText('#att')).replace(/\s+/g, ' ').slice(0, 200)); chk(nAtt > 0, '97 더 넣기 칸 열림'); await shot(p, '더넣기');
+  const bk = p.locator('#att .attc:has-text("예약")'); if (await bk.count()) { await bk.locator('.h').click(); await p.waitForTimeout(400); await next(p); chk(/칸을 채워 주세요/.test(await V(() => (document.querySelector('.toast') || {}).innerText || '')), '98 고른 칸을 비우면 말없이 빠지지 않고 알려 줌'); await p.waitForTimeout(400); const iv = bk.locator('input:visible').first(); if (await iv.count()) { await iv.fill('naver.me/abcd'); await p.waitForTimeout(400); } }
+  await p.click('button:has-text("봉투 다시 보기")'); await p.waitForTimeout(900); const e0 = await V(() => JSON.stringify(ST.pack)); await p.click('#oE .oAn.r'); await p.waitForTimeout(500); const e1 = await V(() => JSON.stringify(ST.pack)); await p.click('#oE .oAn.l'); await p.waitForTimeout(500); chk(e0 !== e1 && (await V(() => JSON.stringify(ST.pack))) === e0, '99 봉투 바꾸기 › 다음 · 앞으로 되돌아옴');
+  await p.goBack(); await p.waitForTimeout(900); chk(/make/.test(p.url()) && await V(() => document.querySelector('.oS.on').dataset.s) === 'sig', '100 휴대폰 뒤로 가기 = 앞 칸', p.url());
   await p.reload(); await p.waitForTimeout(5000); const ak = await p.locator('.oAsk .y').count(); if (ak) { await p.click('.oAsk .y'); await p.waitForTimeout(700); } chk((ak || /만들던 카드를 이어서/.test(await p.innerText('#oOld'))) && await V(() => $('allName').value) !== '', '101 나갔다 다시 들어오면 이어 만들기' + (ak ? '(선물 주소 › 「내가 만든 카드로 보내기」)' : '')); await shot(p, '이어만들기'); await H(p, 'env'); await H(p, 'send'); await p.waitForSelector('#lfevGo', { timeout: 15000 }).catch(() => { }); const id = Object.keys(await keys(p))[0], r = row(id) || {}; chk(/^사랑하는 우리 고객님께/.test(r['인사말'] || '') && /naver\.me/.test(r['단추'] || ''), '102 이어 만든 카드 저장 — 첫 줄 · 예약 단추 그대로', JSON.stringify([r['인사말'], r['단추']]));
   await p.click('#lfevGo'); await p.waitForTimeout(3000); const e = await open(c, '/card/make.html?edit=' + id, 6500); chk(/^사랑하는 우리 고객님께/.test(await e.evaluate(() => msgFor(recipients()[0]))), '103 직접 적은 첫 줄 — 수정으로 열어도 그대로', await e.evaluate(() => msgFor(recipients()[0]))); const b2 = await e.evaluate(() => { $('allName').value = '단골 손님'; return msgFor(recipients()[0]); }); SEE.push('수정에서 받는 분을 바꾸면 첫 줄: ' + b2.split('\n')[0]); await c.close();
 }
@@ -173,13 +173,13 @@ async function payfail() {   /* 결제는 됐는데 카드가 안 붙을 때(돈
 }
 async function full() {
   g.run('PropertiesService.getScriptProperties().setProperty("LF_EV_gift26_MAX","' + g.run('evCount_(evTab_(),"gift26")') + '")'); const c = await phone(), p = await open(c, '/card/make.html', 4500); await make(p, { to: '고객님께', from: '시험' }); await H(p, 'send'); await p.waitForTimeout(6000); await shot(p, '선물권다참'); const t = await p.innerText('#oR [data-s=send]');
-  chk(!/29,900|카드 결제/.test(t), '80 선물권 수가 다 찼을 때 결제로 떨어지지 않음', '선물권으로 온 분인데 결제 상자가 나옴: ' + t.replace(/\s+/g, ' ').slice(0, 160)); g.run('PropertiesService.getScriptProperties().deleteProperty("LF_EV_gift26_MAX")'); await c.close();
+  chk(!/29,900|카드 결제/.test(t), '80 선물권 수가 다 찼을 때 결제로 떨어지지 않음', '선물권으로 온 분인데 결제 상자가 나옴: ' + t.replace(/\s+/g, ' ').slice(0, 160)); if (await p.locator('#lfevGo').count()) { await p.click('#lfevGo'); let m = ''; for (let i = 0; i < 25 && !/마감/.test(m); i++) { await p.waitForTimeout(200); m = await p.evaluate(() => [...document.querySelectorAll('#toast,.toast')].map(x => x.textContent).join(' ')); } await p.waitForTimeout(1500); const t2 = await p.innerText('#oR [data-s=send]'); chk(/마감됐어요/.test(m) && !/29,900|카드 결제/.test(t2), '80-1 눌러도 안내 글만 나오고 결제 상자가 안 뜸', m + ' / ' + t2.replace(/\s+/g, ' ').slice(0, 120)); } else { chk(false, '80-1 선물권 상자가 없음'); } g.run('PropertiesService.getScriptProperties().deleteProperty("LF_EV_gift26_MAX")'); await c.close();
 }
 async function paid() {   /* v1.1 그냥 온 분 · 판매 주소 = 결제 상자(누르지 않음) */
   for (const [n, q] of [['그냥 온 분', '?plain=1'], ['판매 주소', '?sale=shop']]) {
     const c = await phone(), p = await open(c, '/card/make.html' + q, 4500), t0 = await body(p); chk(!/선물권으로 만들어요/.test(t0), '110 ' + n + ' › 첫 화면에 「선물권으로 만들어요 · 무료」 없음');
     await make(p, { to: '고객님께', from: '시험' }); await H(p, 'send'); await p.waitForTimeout(6000); await shot(p, '결제상자_' + n); const t = await p.innerText('#oR [data-s=send]');
-    chk(/29,900원/.test(t) && !/선물권 사용하기/.test(t), '111 ' + n + ' › 7번 상자 = 29,900원 결제', t.replace(/\s+/g, ' ').slice(0, 160)); await c.close();
+    chk(/29,900원/.test(t) && !/선물권 사용하기/.test(t), '111 ' + n + ' › 끝 상자 = 29,900원 결제', t.replace(/\s+/g, ' ').slice(0, 160)); await c.close();
   }
 }
 (async () => {

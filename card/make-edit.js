@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.6.1 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v1.6 */
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.8 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v1.7 */
+/* (이전) card/make-edit.js · v1.7 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드를 수정해도 그대로 · [무손] 그 밖 v1.6 */
 /* (이전) card/make-edit.js · v1.6 · 261227 · 2번 상품창 · 겨울 그림 열넷도 사진 카드처럼 새해 우표로 가림 · [무손] 그 밖 v1.5 전부. */
 /* (이전) card/make-edit.js · v1.5 · 261227 · 2번 상품창 · 새해 우표가 붙은 사진 카드인지 적어 둠(phNy) — 수정 때 봉투가 저절로 안 바뀌게 · [무손] 그 밖 v1.4 전부. */
 /* (이전) card/make-edit.js · v1.4 · 261225 · 상품 공사 · 「○○님께」의 존칭이 떨어지지 않음 · 「다음」만 눌러 넘겨도 인사말이 권하는 글로 바뀌지 않음 · 저장한 인사말 첫 줄을 바꾸지 않음(받는 분을 바꾸면 이름만 따라감). [무손] 그 밖 v1.3 전부.
@@ -59,6 +60,7 @@
         st.cover = c.art === 'photo' ? 'photo' : artIdx(c.art);
         st.pack = c.pack && c.pack.env ? c.pack : null;
         st.phNy = !!((st.cover === 'photo' || (window.WNT && ART[st.cover] && WNT.indexOf(' ' + ART[st.cover].k + ' ') >= 0)) && st.pack && window.LFPack && LFPack.STAMP.some(function (x) { return x.ny && x.k === st.pack.stamp; }));   /* v1.5 */
+        st.occ = window.OCC && OCC[c.mood] ? c.mood : ''; if (st.occ && (st.cover === 'photo' || (window.WNT && ART[st.cover] && WNT.indexOf(' ' + ART[st.cover].k + ' ') >= 0))) { st.phNy = nyPhoto(); }   /* 261228 생일 · 축하 · 감사: 값 · 무료 판정은 만든 때와 같은 갈래로 */
         st.chopTxt = (st.pack && window.LFPack && LFPack.txtOf && LFPack.txtOf(st.pack.chop)) ? st.pack.chop : null;   /* 직접 써넣은 직인 */
         st.shape = c.way || st.shape;
         var mi = moodIdx(c.mood); st.m = mi; st.mf = mi == null ? (c.mood || '') : '';

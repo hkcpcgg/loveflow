@@ -272,7 +272,7 @@
   var hd = document.createElement('div'); hd.className = 'wzhd'; hd.innerHTML = '<div class="wzn"><div class="n" id="wzN"></div><button type="button" class="wzhow" id="wzHow">▶ 만드는 법 영상</button></div><h2 id="wzT"></h2><p id="wzS"></p><div id="wzOk"></div><div class="bar"><i id="wzBar"></i></div>';
   wrap.insertBefore(hd, wrap.firstChild);
   (function () { var nv = document.querySelector('.lf-nav'); if (nv) { document.documentElement.style.setProperty('--wztop', nv.offsetHeight + 'px'); } })();
-  (function () { var b = document.getElementById('wzHow'); if (!b) return; b.onclick = function () { if (window.LFHowto) { LFHowto.open('make'); return; } var sc = document.createElement('script'); sc.src = '/card/howto.js?v=1'; sc.onload = function () { if (window.LFHowto) LFHowto.open('make'); }; document.head.appendChild(sc); }; })();
+  (function () { var b = document.getElementById('wzHow'); if (!b) return; b.onclick = function () { if (window.LFHowto) { LFHowto.open('make'); return; } var sc = document.createElement('script'); sc.src = '/card/howto.js?v=10'; sc.onload = function () { if (window.LFHowto) LFHowto.open('make'); }; document.head.appendChild(sc); }; })();
   var ft = document.createElement('div'); ft.className = 'wzft'; ft.innerHTML = '<button type="button" class="pv" id="wzPrev">‹ 앞 화면</button><button type="button" class="nx" id="wzNext">다음 ›</button>';
   wrap.appendChild(ft);
 

@@ -1,4 +1,5 @@
-/* ★ card/pack.js · v2.4 · 261227 · 2번 상품창 · [대표 12/27 17:44 「봉투 컬러 좀 다양하게 바꿔봐. 더.」] 봉투 26 › 44 — 고운 색 8 · 비단 구름 6 · 물방울 4 더함 · 다른 봉투로 넘길 때 한 바퀴 돌기 전에는 같은 봉투가 안 나옴 · 이름 도장 빛을 봉투와의 대비로 고름 · 앞의 26가지는 그대로 */
+/* ★ card/pack.js · v2.5 · 261228 · 2번 상품창 · 짙은 갈색 크라프트 봉투(kraft-2)의 글씨를 옅은 색에서 먹색으로(대비 3.2 › 5.1) · [무손] 그 밖 v2.4 */
+/* (이전) ★ card/pack.js · v2.4 · 261227 · 2번 상품창 · [대표 12/27 17:44 「봉투 컬러 좀 다양하게 바꿔봐. 더.」] 봉투 26 › 44 — 고운 색 8 · 비단 구름 6 · 물방울 4 더함 · 다른 봉투로 넘길 때 한 바퀴 돌기 전에는 같은 봉투가 안 나옴 · 이름 도장 빛을 봉투와의 대비로 고름 · 앞의 26가지는 그대로 */
 /* (이전) ★ card/pack.js · v2.3 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 짙은 봉투에서 이름 도장은 금빛 · 크라프트에서는 짙은 붉은빛(chopInk · chop 셋째 자리에 봉투 이름) · 크라프트 끈을 글씨 밖 왼쪽 · 아래로 · [무손] 그 밖 v2.2 */
 /* (이전) ★ card/pack.js · v2.2 · 261220 · 상품 공사 · [대표 12/20 15:02 「새해는 새해 우표 · 사랑흐름 도장 원형 · 디테일 · 福은 뭐야」] 새해 우표 넷(붉은 양 · 해돋이 · 방패연 · 정미년 · ny) — random(true)일 때만 · 크리스마스 무작위에는 안 섞임 · 사랑흐름(lf) 동그란 도장을 겹 테 · 둘레 글(LOVE FLOW · 사랑흐름) · 인주 결로 · [무손] 그 밖 v2.1 */
 /* (이전) ★ card/pack.js · v2.1 · 261218 18:10 · 총괄 · [대표 17:50 「하얀 꽃 · 꽃말 어디 갔지」] 12/14 대표 OK 흰 포인세티아 + 두 줄을 선물 빨강 봉투(gift)에 붙임 · LFPack.orn(t) · ornLines(t) 로 카톡 그림도 같게 · [무손] v2.0 전부 */
@@ -39,7 +40,7 @@
     { k: 'window', n: '창문', cn: ['미색', '흰색'], v: [['#EFE7DA', '#B9A88C', '#3B3328'], ['#FFFFFF', '#C7CCD6', '#1D2433']] },
     { k: 'check', n: '체크', cn: ['빨강', '초록', '남색'], v: [['#B3242C', '#FFFFFF', '#FFFFFF'], ['#1F5B3A', '#FFFFFF', '#FFFFFF'], ['#1B2C47', '#FFFFFF', '#FFFFFF']] },
     { k: 'airmail', n: '옛 우체국', cn: ['파랑', '초록'], v: [['#FBF8F1', '#C8202F', '#1D2433', '#2F5FA8'], ['#FBF8F1', '#C8202F', '#1D2433', '#2F7D4F']] },
-    { k: 'kraft', n: '크라프트', cn: ['밝은 갈색', '짙은 갈색'], v: [['#C9A77C', '#8E6B45', '#2B1F18'], ['#A9845A', '#6E5230', '#FFF6E8']] },
+    { k: 'kraft', n: '크라프트', cn: ['밝은 갈색', '짙은 갈색'], v: [['#C9A77C', '#8E6B45', '#2B1F18'], ['#A9845A', '#6E5230', '#22170F']] },
     { k: 'saek', n: '색동', cn: ['흰색', '남색'], v: [['#FFFDF8', '#C8202F', '#1D2433'], ['#1B2C47', '#E6C17A', '#F3E7CF']] },
     { k: 'gift', n: '선물 빨강', v: [['#B52E2A', '#F4D58D', '#FFF4E0']] },   /* v2.0 대표 12/15 지은 선물권 빨간 봉투를 원본에 넣음(대표 12/18 17:43) */
     { k: 'holly', n: '호랑가시', cn: ['미색', '빨강', '초록'], v: [['#FBF6EE', '#1F7A43', '#3B3328'], ['#B3242C', '#1F7A43', '#FFFFFF'], ['#1F5B3A', '#C8202F', '#FFFFFF']] },
@@ -325,7 +326,7 @@
     try { ornDress(el, e); } catch (eO) { }   /* v2.1 */
     if (seal) { seal.innerHTML = '<span class="lfpk-sl">' + sealSvg(p.seal) + '</span>'; seal.style.background = 'none'; seal.style.boxShadow = 'none'; seal.style.fontSize = '0'; }
     var ink = e.c[2] || '#fff';
-    (info.ink ? [].concat(info.ink) : [front]).forEach(function (n) { if (n) { n.style.color = ink; n.style.textShadow = light(e.c[0]) ? 'none' : '0 1px 2px rgba(0,0,0,.3)'; } });
+    (info.ink ? [].concat(info.ink) : [front]).forEach(function (n) { if (n) { n.style.color = ink; n.style.textShadow = light(e.c[0]) || !light(ink) ? 'none' : '0 1px 2px rgba(0,0,0,.3)';   /* 261228 짙은 갈색 봉투는 글씨를 먹색으로(전에는 옅은 글씨라 잘 안 읽힘) */ } });
     var hint = el.querySelector('.hint'); if (hint && light(e.c[0])) { hint.style.color = ink; hint.style.background = 'rgba(0,0,0,.07)'; }
     var st = el.querySelector('.lfpk-st');
     if (!st) { st = document.createElement('div'); st.className = 'lfpk-st'; el.appendChild(st); }

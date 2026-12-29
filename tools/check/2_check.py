@@ -74,7 +74,7 @@ def make_flow(b, base, art, res, cok):
     pg.on('response', lambda r: bad.append(r.url) if r.status >= 400 and 'loveflow' in r.url else None)
     pg.goto(f'{base}/card/make.html?one=1&ev=gift26&art={art}', wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
     def H(k):
-        pg.click(f'#oR [data-s="{k}"] .oH'); pg.wait_for_timeout(900)
+        pg.click('.oS.on .oNx'); pg.wait_for_timeout(900)   # 하던 칸의 「다음」
         n = pg.locator('.oSq .n')   # 이름만 적으면 뜨는 손글씨 창은 「손글씨 없이 계속하기」
         if n.count(): n.click(); pg.wait_for_timeout(900)
     won = []; xm = []; lines = []; inf = 0
@@ -85,20 +85,20 @@ def make_flow(b, base, art, res, cok):
         body = pg.evaluate("[...document.querySelectorAll('#oR [data-s]')].filter(e=>e.dataset.s!=='art').map(e=>e.innerText).join(' ')")
         for w in XMAS:
             if w in body: xm.append(f'{step}:{w}')
-        two = pg.evaluate("""()=>[...document.querySelectorAll('#oR button, .lfpo button')].filter(b=>b.offsetParent&&b.offsetWidth&&!b.classList.contains('oH')).filter(b=>{const r=document.createRange();r.selectNodeContents(b);const ys=[...r.getClientRects()].filter(x=>x.width>1).map(x=>x.top+x.height/2).sort((a,b)=>a-b);const lh=parseFloat(getComputedStyle(b).fontSize)||14;return ys.length>1&&ys[ys.length-1]-ys[0]>lh*0.9}).map(b=>b.innerText.trim().slice(0,16))""")
+        two = pg.evaluate("""()=>[...document.querySelectorAll('#oR button, .lfpo button')].filter(b=>b.offsetParent&&b.offsetWidth&&!b.classList.contains('oH')&&!b.closest('.oNx,.oX')).filter(b=>{const r=document.createRange();r.selectNodeContents(b);const ys=[...r.getClientRects()].filter(x=>x.width>1).map(x=>x.top+x.height/2).sort((a,b)=>a-b);const lh=parseFloat(getComputedStyle(b).fontSize)||14;return ys.length>1&&ys[ys.length-1]-ys[0]>lh*0.9}).map(b=>b.innerText.trim().slice(0,16))""")
         lines.extend(two)
         inf = max(inf, pg.evaluate("[...document.querySelectorAll('*')].filter(e=>e.offsetParent&&getComputedStyle(e).animationIterationCount==='infinite').length"))
     look('1')
     H('who'); look('2')
     rc = pg.evaluate("(document.querySelector('#oR [data-s=who] input')||{}).value||''")
     pg.fill('#oR [data-s=who] input[placeholder*="홍길동"]', '김정훈 대표님께'); pg.wait_for_timeout(300)
-    H('msg'); look('3')
-    gr = pg.evaluate("[...document.querySelectorAll('#oR [data-s=msg] textarea')].map(e=>(e.value||'').trim()).filter(Boolean)")
+    look('3')
+    gr = pg.evaluate("[...document.querySelectorAll('#oR [data-s=who] textarea')].map(e=>(e.value||'').trim()).filter(Boolean)")
     gr += pg.evaluate("((window.MOOD||[]).find(m=>m.k==='newyear')||{c:[]}).c.map(x=>x+'.')")   # 말투마다 끝인사(편하게 · 공손)
     try: gr.append(pg.evaluate("nyText('메리 크리스마스! 늘 고마워요.')"))
     except Exception: pass
     H('sig'); fr = pg.evaluate("(document.getElementById('from')||{}).value||''"); look('4')
-    pg.fill('#from', '사랑흐름 대표 황규찬'); H('biz'); look('5'); H('env'); pg.wait_for_timeout(1200); look('6')
+    pg.fill('#from', '사랑흐름 대표 황규찬'); H('env'); pg.wait_for_timeout(1200); pg.locator('.oX button').nth(1).click(); pg.wait_for_timeout(600); look('5'); pg.locator('.oX button').nth(1).click(); look('6')
     pk = pg.evaluate("JSON.stringify(window.ST&&ST.pack||{})"); pk = json.loads(pk)
     envsrc = pg.evaluate("[...document.scripts].map(s=>s.src).filter(s=>/card\\/env\\.js/.test(s))[0]||''")
     mo = pg.evaluate("[...document.scripts].map(s=>s.src).filter(s=>/make-one\\.js/.test(s))[0]||''")
@@ -107,7 +107,7 @@ def make_flow(b, base, art, res, cok):
       return {t:s?s.innerText:'', go:go?go.innerText.trim():'', h:go?Math.round(go.getBoundingClientRect().height):0, pw:[...document.querySelectorAll('.lfpo .pw button')].map(b=>b.innerText.trim())}}""")
     page_common(pg, res, f'만들기 {art}', cok, errs, bad)
     r = res
-    (r['fail'] if won else r['ok']).append(f'1 1~6번 「원」 {"있음 " + ",".join(won) if won else "0"}({art})')
+    (r['fail'] if won else r['ok']).append(f'1 보내기 앞 「원」 {"있음 " + ",".join(won) if won else "0"}({art})')
     (r['fail'] if xm else r['ok']).append(f'2 크리스마스 말 {"있음 " + ",".join(xm) if xm else "0"}({art})')
     badg = [g for g in gr if ('복 많이 받' in g and not g.rstrip().endswith('새해 복 많이 받으세요.')) or '받아' in g]
     (r['fail'] if badg else r['ok']).append(f'3 인사말 끝 {"틀림 " + "|".join(x[-20:] for x in badg[:2]) if badg else "모두 받으세요."}({art})')
@@ -124,7 +124,7 @@ def make_flow(b, base, art, res, cok):
     free = pg.evaluate("Date.now()") < FREE_END; won7 = re.search(r'[0-9,]{3,}\s*원', box['t'])
     if free: ok12 = '선물권 사용하기' in box['go'] and not won7 and '\n' not in box['go'] and 50 <= box['h'] <= 58 and not box['pw']
     else: ok12 = '29,900원' in box['t'] and box['go'] and '\n' not in box['go'] and 50 <= box['h'] <= 58 and any('카드' in x for x in box['pw']) and any('계좌' in x for x in box['pw'])
-    (r['ok'] if ok12 else r['fail']).append(f'12 7번 상자 {"무료" if free else "결제"} 「{box["go"]}」 높이 {box["h"]} · 값 말 {won7.group(0) if won7 else "0"}({art} · 저장 흉내)')
+    (r['ok'] if ok12 else r['fail']).append(f'12 끝 상자 {"무료" if free else "결제"} 「{box["go"]}」 높이 {box["h"]} · 값 말 {won7.group(0) if won7 else "0"}({art} · 저장 흉내)')
     try:
         mtxt = http(mo)[1]; (r['ok'] if "'/c/n/?'" in mtxt else r['fail']).append('11 새해 카드 여러 명 보내기 주소 = /c/n/ 짧은 주소 하나(코드)')
     except Exception:
