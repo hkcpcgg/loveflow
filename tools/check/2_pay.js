@@ -37,7 +37,7 @@ async function open(c, u, w) { const p = await c.newPage(); p.E = []; p.on('page
 const body = p => p.evaluate(() => document.body.innerText), shot = async (p, n) => { if (SHOTS) { await p.screenshot({ path: SHOTS + '/' + String(++sn).padStart(2, '0') + '_' + n + '.png' }); } };
 const over = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 async function part(n, f) { try { return await f(); } catch (e) { BAD.push(n + ' 도중 멈춤 — ' + String(e.message).split('\n')[0].slice(0, 200)); } }
-const H = async (p, k) => { await p.click('#oR [data-s="' + k + '"] .oH'); await p.waitForTimeout(1100); };
+const H = async (p, k) => { await p.click('#oR [data-s="' + k + '"] .oH'); await p.waitForTimeout(1100); const n = p.locator('.oSq .n'); if (await n.count()) { await n.click(); await p.waitForTimeout(1100); } };
 /* 결제 상자 채우고 누르기 */
 async function pay(p, box, way) {
   const b = p.locator(box); await b.locator('button.go').waitFor({ timeout: 20000 }); if (way) { await b.locator('.pw button[data-p="' + way + '"]').click(); await p.waitForTimeout(300); }
