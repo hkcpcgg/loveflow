@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.23 · 261229 · 0번 총괄창 · [대표 12/29 09:55 「이름 쓰는 란이 없잖아」 · 12/28 21:47] 카드 수정 · 사업용 길에도 「보내는 분 이름」 칸 · 이름은 꼭 · 손글씨는 한 번 권함(make-one v4.4 와 같게) · [무손] 그 밖 v4.22
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.24 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v4.23
+   (이전) card/make-wiz.js · v4.23 · 261229 · 0번 총괄창 · [대표 12/29 09:55 「이름 쓰는 란이 없잖아」 · 12/28 21:47] 카드 수정 · 사업용 길에도 「보내는 분 이름」 칸 · 이름은 꼭 · 손글씨는 한 번 권함(make-one v4.4 와 같게) · [무손] 그 밖 v4.22
    (이전) card/make-wiz.js · v4.22 · 261228 · 2번 상품창 · 갈래 옆 그림 수(○장)를 걷음(대표 12/28 18:21)
    (이전) card/make-wiz.js · v4.21 · 261228 · 2번 상품창 · [대표 12/28 17:05] 새해 갈래와 「내 사진」 먼저 · 철 지난 그림은 뒤로(크리스마스 맨 끝)
    (이전) card/make-wiz.js · v4.18 · 261227 · 총괄 · [마케-1227-14 ⑦] 선물권 값 줄의 「12월 25일까지」를 지금 기간으로 · [무손] 그 밖
@@ -597,7 +598,8 @@
   if ($('allDone')) { $('allDone').addEventListener('click', clearResume); }
   function waitPay(list, to) { WAIT = list && list.length ? { c: list, to: to || '' } : null; save(); }
   function toEnd() { try { goIn(2); goIn(3); goIn(4); goIn(5); } catch (e) { } W = N - 1; apply(); }   /* v3.0.4 결제만 남은 카드 → 마지막 「다 됐어요」 화면으로 */
-  window.LFWiz = { end: toEnd, wait: waitPay, clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); while (W < N - 1 && WZ[W].when && !WZ[W].when()) { W++; } apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
+  function toName() { toEnd(); for (var q = 0; q < N; q++) { if (WZ[q].tab === 'sig') { RET = 1; W = q; apply(); break; } } setTimeout(function () { $('from').focus(); }, 420); }   /* v4.24 이름 없이 저장된 결제 전 카드 › 이름 칸부터 */
+  window.LFWiz = { end: toEnd, name: toName, wait: waitPay, clear: clearResume, go: function (i) { W = Math.max(0, Math.min(N - 1, i)); while (W < N - 1 && WZ[W].when && !WZ[W].when()) { W++; } apply(); }, n: N, mark: function () { try { wzMark(); } catch (e) { } } };
   function start() { drawArts(); W = firstVis(); apply(); }
   var busy = Q.get('gno') || Q.get('gfail') || /lfpay|paymentKey|orderId|cpay=|edit=/.test(location.search);
   if (busy || typeof idb !== 'function') { start(); return; }
