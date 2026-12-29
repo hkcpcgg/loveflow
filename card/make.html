@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
-<!-- ★ 현재 버전 ▶ card/make.html · v7.11 · 261227 · 2번 상품창 · [대표 12/27 21:20 「망신 안 당하게 봉투까지 전부 다」] 「동양풍」 · 「귀여운」 겨울 그림 열넷이 새해에도 성탄 인사말 · 크리스마스 카톡 그림으로 나가던 것 → 12/26부터 새해 글 · 크리스마스 갈래와 이미 만든 카드의 글은 그대로 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.11.1 · 261229 · 2번 상품창 · 저장한 카드를 수정으로 열 때 인사말이 다른 글로 바뀌던 것 고침(운영-1229-03 ⑥) · [무손] 그 밖 v7.11 -->
+<!-- (이전) card/make.html · v7.11 · 261227 · 2번 상품창 · [대표 12/27 21:20 「망신 안 당하게 봉투까지 전부 다」] 「동양풍」 · 「귀여운」 겨울 그림 열넷이 새해에도 성탄 인사말 · 크리스마스 카톡 그림으로 나가던 것 → 12/26부터 새해 글 · 크리스마스 갈래와 이미 만든 카드의 글은 그대로 -->
 <!-- (이전) card/make.html · v7.10 · 261227 · 2번 상품창 · [대장 상품-1227-10] 선물권으로 만든 새해 카드를 나중에 「내 카드 › 수정」으로 열어 저장하면 새 카드가 생기고 29,900원 상자가 나오던 것 → 같은 번호 · 같은 주소에 저장 · [무손] 그 밖 v7.9 -->
 <!-- (이전) card/make.html · v7.9 · 261227 · 2번 상품창 · [운영-1227-10 ① · 급] 내 사진 카드가 성탄 인사말 · 크리스마스 우표와 줄무늬로 나가던 것 → 12/26부터 내 사진과 그림을 아직 안 고른 때도 새해로 봄 · 이미 만든 사진 카드를 수정할 때는 적어 둔 글 · 봉투를 저절로 안 바꾸고 권하는 말만 새해 말 · make-edit ?v=7 · [무손] 그 밖 v7.8 -->
 <!-- (이전) card/make.html · v7.8 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 2027년 1월 1일 0시(한국)부터 새해 그림 인사말이 새해 첫인사로 저절로 바뀜(LF_NYDAY · NYJ) · 그 앞날과 크리스마스 그림은 그대로 · pack.js ?v=9 · make-wiz ?v=42(말 「손글씨」) · [무손] 그 밖 v7.7 -->
@@ -583,7 +584,7 @@ var NYJ={'고객께 · 짧게':'새해 인사드립니다. 지난 한 해 저희
  '후원자 · 봉사자 · 따뜻하게':'여러분의 손길이 많은 분께 큰 힘이 되었습니다. 올해도 따뜻한 한 해 보내세요.',
  '후원자 · 봉사자 · 새해까지':'올해도 함께 더 좋은 세상을 만들어 가길 바랍니다.'};
 function nyText(t){var r=t.split(/(?<=[.!])\s+/).map(function(x){if(!/성탄|크리스마스|연말|산타/.test(x))return x;var i=x.indexOf(', ');return i>0&&!/성탄|크리스마스|연말|산타/.test(x.slice(i+2))&&/새해/.test(x)?x.slice(i+2):''}).filter(Boolean);return r.concat('새해 복 많이 받으세요.').join(' ')}   /* v7.5 261219 2상품 · 새해 그림 인사말: 산타 문장도 뺌 · 끝은 늘 「새해 복 많이 받으세요.」(대표 17:24 「받아는 없는 거야」) */
-function nyGre(){if(!window.GRE||!$('msg'))return;var edp=EDQ&&nyFree(),on=nyArt()||(edp&&nyPhoto());if(on===NYG)return;NYG=on;if(!GRE0)GRE0=GRE.map(function(g){return g[1]});var m=$('msg');GRE.forEach(function(g,i){var o=g[1],n=on?nyText(window.LF_NYDAY&&NYJ[g[0]]||GRE0[i]):GRE0[i];if(o!==n&&!edp&&m.value.indexOf(o)>=0)m.value=m.value.replace(o,n);g[1]=n;var b=$('gre').children[i];if(b)b.innerHTML='<small>'+g[0]+'</small>'+n})}
+function nyGre(){if(!window.GRE||!$('msg'))return;var edp=EDQ&&nyFree(),on=nyArt()||(edp&&nyPhoto());if(on===NYG)return;NYG=on;if(!GRE0)GRE0=GRE.map(function(g){return g[1]});var m=$('msg');GRE.forEach(function(g,i){var o=g[1],n=on?nyText(window.LF_NYDAY&&NYJ[g[0]]||GRE0[i]):GRE0[i];if(o!==n&&!EDQ&&m.value.indexOf(o)>=0)m.value=m.value.replace(o,n);g[1]=n;var b=$('gre').children[i];if(b)b.innerHTML='<small>'+g[0]+'</small>'+n})}
 function autoShape(){nyGre();var a=coverArt();if((a&&a.ny)||(ST.cover==='photo'&&nyArt())){ST.shape='basic';return}   /* v4.13 새해 그림은 크리스마스 줄무늬 테두리 없이 */
  ST.shape=((a&&(a.k.charAt(0)==='x'||isImg(a)))||(ST.m!=null&&MOOD[ST.m].k==='xmas'))?'stripe':'basic'}
 function paintCover(){var p=$('coverPic'),cv=$('cover');autoShape();p.className='pic'+(isImg(coverArt())&&ST.cover!=='photo'&&ST.cover!=null?' ia':'');p.style.background='';cv.className='cover'+(ST.cover!=null&&ST.shape==='stripe'?' xmas':'');cv.style.boxShadow=ST.cover==null?'none':'';cv.style.background=ST.cover==null?'transparent':'';
@@ -1034,8 +1035,8 @@ dots();
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=8"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=46':'make-wiz.js?v=45')+'"><\/script>')})();</script>
-<script src="make-edit.js?v=8"></script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!q.get('edit')&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 7단계(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=46':'make-wiz.js?v=46')+'"><\/script>')})();</script>
+<script src="make-edit.js?v=9"></script>
 <script src="/lf/route.js?v=4"></script><script src="/lf/event.js?v=14"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */
