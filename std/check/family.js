@@ -12,6 +12,6 @@ await p.waitForTimeout(800); await p.evaluate(()=>{const a=document.getElementBy
 const r=await p.evaluate(()=>({msg:document.getElementById('msg').value, step:document.body.getAttribute('data-lf-title')}));
 console.log('고른 뒤 인사말 칸:',JSON.stringify(r));
 const w=await p.$('.oS[data-s=who]'); if(w) await w.screenshot({path:'fam2.png'});
-await p.evaluate(()=>{ const h=document.querySelector('.oS[data-s=msg] .oH'); if(h) h.click(); }); await p.waitForTimeout(1200);
-const m=await p.$('.oS[data-s=msg]'); if(m) await m.screenshot({path:'fam3.png'});
+await p.evaluate(()=>{ const h=document.querySelector('.oS[data-s=who] .oH'); if(h&&!document.querySelector('.oS[data-s=who].on')) h.click(); }); await p.waitForTimeout(1200);
+const m=await p.$('.oS[data-s=who]'); if(m) await m.screenshot({path:'fam3.png'});
 console.log('오류',e.length,e[0]||''); await b.close();})();

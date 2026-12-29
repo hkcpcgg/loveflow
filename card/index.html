@@ -1,7 +1,8 @@
 <!-- ★ 현재 버전 ▶ card/index.html · v3.28 · 261215 · [총괄 · 대표 12/15 15:59 · 18:33] 받는 분 카드 아래 「카드와 함께 선물권이 왔어요」(무료로 내 카드 만들기 · 다른 분께도 보내기) · 12월 25일이 지나면 「나도 보내 보기 ›」로 돌아감. [무손] 그 밖 v3.27 전부 -->
 <!-- (이전) card/index.html · v3.27 · 261213 · [상품 공사 · 총괄-1213-33 ② · 총괄-1213-29 ①] 카드를 못 찾음 · 준비 중 · 기간 지남 화면 맨 아래 「사랑흐름 둘러보기 ›」(홈) → 「나도 보내 보기 ›」(마음 카드 입구 /card/home.html · /m/ 과 같은 꼴 · 받는 화면은 단추 하나) · 영어 「Send one too ›」. [무손] 그 밖 v3.26 전부 -->
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.30 · 261227 · 2번 상품창 · 새해 글로 만든 겨울 그림 카드에는 크리스마스 줄무늬 테두리 없음 · [무손] 그 밖 v3.29 -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.31 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드에는 성탄 테두리와 새해 미리 보기 문을 안 씀 · [무손] 그 밖 v3.30 -->
+<!-- (이전) card/index.html · v3.30 · 261227 · 2번 상품창 · 새해 글로 만든 겨울 그림 카드에는 크리스마스 줄무늬 테두리 없음 · [무손] 그 밖 v3.29 -->
 <!-- (이전) card/index.html · v3.29 · 261217 · [상품 공사 · 대표 12/17 16:36 · 16:41] open=1(여러 명에게 보낸 주소 /card/open/)은 봉투 없이 카드가 바로 · 만든 분 보내기 단추 둘 · (이전) v3.26 · 261213 · [상품 공사 · 총괄-1212-47 ⑦ · 설계도 v3 K 받는 화면 꼴 「받은 것만 크게 · 다른 메뉴 · 상품 줄 없음 · 맨 아래 단추 하나 「나도 보내 보기 ›」 → 그 서비스 ① 입구」 · 12월 12일 이사회 121차 대표 OK(11월 21일 · 12월 1일 「나도」 뺌 결정보다 나중)] ① 「💌 나도 카드 만들기」(/card/?from=recv → 만들기) → 「나도 보내 보기 ›」(마음 카드 ① 입구 /card/home.html?from=recv) ② 바닥 위 상품 줄(lf/svc-strip.js season) 걷음 · 보내는 분께만 보이는 「내 카드」 상자 · 결제 상자는 그대로. [무손] 그 밖 v3.25 전부 -->
 <html lang="ko">
 <head>
@@ -247,7 +248,7 @@ function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');do
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
 </script>
 <script src="art.js?v=13"></script>
-<script src="pack.js?v=10"></script>
+<script src="pack.js?v=11"></script>
 <script src="icons.js?v=2"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
 <script src="/lf/route.js?v=4"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=30"></script><script src="/lf/done.js?v=8"></script>
@@ -379,7 +380,7 @@ function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://ww
   try { if (window.Kakao && Kakao.Share) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
     Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:cc.from?cc.from.replace(/\s*드림$/,'')+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]}); return true; } } catch (e2) { }
   cp(); return true; }
-function manyGo(){ var c=(window.__card&&window.__card.card)||{}, T=LFSend.hello(c.from, c.greeting), ny0=(function(){try{var k=c.art,a=(window.ART||[]).filter(function(x){return x.k===k})[0];return !!(a&&(a.ny||a.k==='sunrise'||a.k==='bok'))}catch(e){return false}})(), u0='https://www.loveflow.ai.kr/c/'+(ny0?'n/':'')+'?'+encodeURIComponent(CID);   /* 261220 상품 공사 · 대표 16:01 OK ①② 새해 카드 = 새해 미리 보기 문 */   /* 261219 총괄-1219-33 만들기(make-one v2.9)와 같게 — 카톡 안 = 그림 카드 · 짧은 주소 */
+function manyGo(){ var c=(window.__card&&window.__card.card)||{}, T=LFSend.hello(c.from, c.greeting), ny0=(function(){try{var k=c.art,a=(window.ART||[]).filter(function(x){return x.k===k})[0];return !!(a&&(a.ny||a.k==='sunrise'||a.k==='bok'))&&!/^(bday|joy|grat)$/.test(c.mood||'')}catch(e){return false}})(), u0='https://www.loveflow.ai.kr/c/'+(ny0?'n/':'')+'?'+encodeURIComponent(CID);   /* 261220 상품 공사 · 대표 16:01 OK ①② 새해 카드 = 새해 미리 보기 문 */   /* 261219 총괄-1219-33 만들기(make-one v2.9)와 같게 — 카톡 안 = 그림 카드 · 짧은 주소 */
   if (/KAKAOTALK/i.test(navigator.userAgent) && LFSend.feed) { LFSend.feed({ title:'💌 마음 카드가 도착했어요', desc:T, img:'https://www.loveflow.ai.kr/card/open/'+(ny0?'og-ny.jpg':'og.jpg')+'?v=1', url:u0, b:'카드 보기' }); return true; }
   LFSend.many(T, u0, '카드 보기'); return true; }
 window.LF_SHARE = function(){ if (!CID) { return false; } return OPEN1 ? manyGo() : cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
@@ -394,7 +395,7 @@ function drawArt(){
 }
 function paintFrame(c){
   var A=artOf(), x=(c.mood==='xmas')||(A&&(A.k.charAt(0)==='x'||!!A.img));
-  if ((A && A.ny) || c.mood === 'newyear') { x = false; }   /* v3.30 새해 글로 만든 겨울 그림도 */   /* v3.13 새해 그림은 크리스마스 줄무늬 테두리 없이 */
+  if ((A && A.ny) || /^(newyear|bday|joy|grat)$/.test(c.mood || '')) { x = false; }   /* v3.30 새해 글로 만든 겨울 그림도 */   /* v3.13 새해 그림은 크리스마스 줄무늬 테두리 없이 */
   $('frame').classList.toggle('plain', !x);
   if (A) { var env=$('env'); env.querySelector('.back').style.background='linear-gradient(135deg,'+A.e[1]+','+A.e[2]+')'; env.querySelector('.flap path').setAttribute('fill', A.e[0]); }
   if (window.LFPack && hasPack(c)) { LFPack.dress($('env'), c.pack, {ink:[$('envTo'), $('envFrom')]}); }   /* v3.5 꾸러미 */
