@@ -1,10 +1,11 @@
-/* ★ 현재 버전 ▶ card/howto.js · v4.3 · 261228 · 2번 상품창 · 선물권 길이 아니면 무료 말이 없는 영상 · 새해 카드로 다시 찍은 영상(43초 · 새해가 맨 앞인 지금 화면) · [무손] 그 밖 v4
+/* ★ 현재 버전 ▶ card/howto.js · v4.4 · 261229 · 2번 상품창 · 네 칸으로 다시 찍은 영상(대표 12/29 12:41) · [무손] 그 밖 v4.3
+   (이전) card/howto.js · v4.3 · 261228 · 2번 상품창 · 선물권 길이 아니면 무료 말이 없는 영상 · 새해 카드로 다시 찍은 영상(43초 · 새해가 맨 앞인 지금 화면) · [무손] 그 밖 v4
    (이전) card/howto.js · v4 · 261219 · 총괄-1219-44 · [마케-1219-23 ② ③] 영상 창을 열면 다른 영상 멈춤 · 휴대폰 뒤로 가기 = 창 닫기 · [무손] 그 밖 v3 전부
    (이전) ★ 현재 버전 ▶ card/howto.js · v3 · 261219 · 총괄 · [대표 15:30 「소리 단추 한 자리 · 일관성」] 소리 단추 = 영상 왼쪽 위 「🔊 소리 켜기」(우리 다른 영상 부품과 같은 자리 · 같은 꼴) · 아래 조작 줄 없앰 · 누르면 멈춤/이어서 · LFHowto.snd(video) 로 다른 화면도 같게 · [무손] 그 밖 v2 전부
    (이전) card/howto.js · v2 · 261219 · 총괄 · [대표 15:03 · 15:14 · 15:18] 새 영상(지금 화면 7단계 · 42초 · 손가락 누름 · 작은 소리 — 처음엔 소리 꺼짐) · 제목 「마음 나눔 카드 만들기」(1분 말 뺌) · 옛 영상은 card/video/store/old19_* · [무손] 그 밖 v1 전부
    (이전) card/howto.js · v1 · 261202 · [대표 12월 2일 17시 11분 「카드 영상 잘 만들어 놓은 거 … 카드 쪽에도 붙일 자리 만들고 … 만드는 법 미리 보게」]
    카드 만드는 법 1분 영상(소리 없음 · 큰 자막) 을 띄우는 작은 창.
-   쓰는 법: <script src="/card/howto.js?v=1"></script> 뒤 LFHowto.open()
+   쓰는 법: <script src="/card/howto.js?v=9"></script> 뒤 LFHowto.open()
      · 영상: /card/video/howto.mp4 (720×1280 · 62초 · 소리 없음) · 첫 그림 /card/video/howto.jpg
      · SHORTS: 대표님 유튜브 쇼츠 주소가 오면 적음 · 비어 있으면 「유튜브로 보기」 단추를 보이지 않음(안 되는 것은 보이지 않게)
      · 「퍼가기」는 /card/howto/#share(링크 · 홈페이지 붙임 코드 · 한 줄 코드)
@@ -13,7 +14,7 @@
 (function () {
   var SHORTS = '';
   var FREE = /^\/card\/gift\//.test(location.pathname) || /[?&]ev=gift26\b/.test(location.search);   /* v4.3 무료 선물권 말이 나오는 판은 선물권 길에서만 · 누구나 보는 곳은 그 장면을 뺀 판(대표 12/28 19:22) */
-  var V = FREE ? '/card/video/howto.mp4?v=4' : '/card/video/howto-open.mp4?v=1', P = '/card/video/howto.jpg?v=4';   /* v2 · 261219 새 7단계 영상(대표 15:14 · 15:18) · 옛 19단계는 card/video/store/ */
+  var V = FREE ? '/card/video/howto.mp4?v=5' : '/card/video/howto-open.mp4?v=2', P = '/card/video/howto.jpg?v=5';   /* v2 · 261219 새 7단계 영상(대표 15:14 · 15:18) · 옛 19단계는 card/video/store/ */
   function tag(n, from) { try { if (window.gtag) gtag('event', n, { from: from || '' }); } catch (e) {} }
   function css() {
     if (document.getElementById('lfhtCss')) return;

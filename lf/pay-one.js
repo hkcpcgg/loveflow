@@ -1,6 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.9 · 261229 · 2번 상품창(총괄-1228-24 ⑦ 이 맡긴 두 줄만) · 「결제하신 날부터 1년 보관」(대표 12/28 13:46) · [무손] 그 밖 v6.8
-   (이전) lf/pay-one.js · v6.8 · 261225 · 총괄 · route.js 꼬리표만 ?v=3 · [무손] 그 밖 v6.7
+   현재 버전 ▶ lf/pay-one.js · v6.8 · 261225 · 총괄 · route.js 꼬리표만 ?v=3 · [무손] 그 밖 v6.7
    (이전) lf/pay-one.js · v6.7 · 261220 · 상품-1220-04 ① 큰 단추 글 「동의하고 결제하기 · 금액」 — 360 한 줄
    (이전) lf/pay-one.js · v6.6 · 261220 · 총괄 · 상품-1220-03 — 결제 단추를 크리스마스 7번 보내기 단추(lf/send.js .lfs2) 값 그대로: 큰 단추 높이 54 · 둥글기 12 · 17 · 고르기 단추 = .lfs2.s(48 · 테두리 1.5 감색 · 12 · 14.5) · 고른 것은 감색 채움 · 새로 지은 꼴 없음
    (이전) lf/pay-one.js · v6.5 · 261219 · 총괄-1219-36 · 공통 부품 「길」(lf/route.js)을 스스로 불러 꽂음 — 결제 상자를 쓰는 모든 상품이 같은 무료 · 유료 판정 · render 에 free(상자, 판정) 를 주면 무료 길일 때 그 상자를 대신 그림 · 판매용 주소(?sale=)는 결제 줄 「들어온 길」에 남음 · [무손] 그 밖 v6.4 전부
@@ -307,7 +306,7 @@
       if (o.confirm) {   /* v4 결제 전 확인 상자 */
         el.innerHTML = '<div class="lfpo"><h4>결제 전에 확인해 주세요</h4>'
           + '<ul class="cf"><li>' + esc(nm) + '</li><li><b>' + won(n) + '</b>(부가세 포함)</li><li>링크 하나를 몇 분께나 보낼 수 있어요</li><li>1년 동안 같은 주소로 열려요 · 수정해도 주소는 그대로예요</li></ul>'
-          + '<p class="s">디지털 콘텐츠 · 결제하신 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
+          + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
           + wayHtml(W)
           + '<div class="lfpoEm"></div>'
           + '<div class="wcard">' + (o.kind === 'card' ? '<input type="checkbox" class="ag" checked hidden><p class="s agt">주문 내용과 <a href="/trust.html#terms" target="_blank" rel="noopener">이용약관</a> · <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a> · <a href="/trust.html#privacy" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했고, 결제에 동의합니다</p><button type="button" class="go" style="margin-top:6px">동의하고 결제하기 · ' + won(n) + '</button>'
@@ -321,7 +320,7 @@
         + wayHtml(W)
         + '<div class="lfpoEm"></div>'
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
-        + '<p class="s">디지털 콘텐츠 · 결제하신 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
+        + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 보관 · 환불은 <a href="/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
         + '<button type="button" class="go">결제하기</button>' + grpHtml(W) + '</div>';
       var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
       var EM = null, emBox = el.querySelector('.lfpoEm');   /* v6.4 이메일 한 칸 */

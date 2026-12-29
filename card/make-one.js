@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.2 · 261229 · 2번 상품창 · [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
+/* ★ 현재 버전 ▶ card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
    (이전) card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
    (이전) card/make-one.js · v4.7 · 261229 · 2번 상품창 · 실제 사이트의 v4.4(이름 꼭 적기) · v4.5(직접 적은 받는 분에 맞는 인사말)와 아래 v4.6 을 합침
    (이전) card/make-one.js · v4.6 · 261228 · 2번 상품창 · 「새해 · 생일 · 축하 · 감사」 고르기(주소 ?occ=bday|joy|grat) · 결제하고 돌아왔을 때 봉투 화면이 열리던 것 고침 · 철 지난 갈래를 「내 사진」 뒤로 · 「새해 카드 또 만들기」를 보내기 아래로
@@ -122,7 +122,7 @@
   function row(k) { return one.querySelector('[data-s="' + k + '"]'); }
   function body(k) { return row(k).querySelector('.oB'); }
   function nextK() { var on = false, K = S.map(function (x) { return x[0]; }).concat('send'); for (var i = 0; i < K.length; i++) { if (on && !done[K[i]]) { return K[i]; } if (K[i] === step) { on = true; } } return step === 'send' ? '' : 'send'; }   /* 다음에 누를 줄 = 손가락이 가리키는 줄(단추를 따로 두지 않음) */
-  function ready() { return step === 'env' || (!!done[step] && !(step === 'who' && !wmOk())); }
+  function ready() { return step === 'env' || (step === 'art' && ST.cover != null) || (!!done[step] && !(step === 'who' && !wmOk())); }
   function arrow(t, l, f) { var b = el('button', 'oAn ' + (t === '‹' ? 'l' : 'r'), t); b.type = 'button'; b.setAttribute('aria-label', l); b.onclick = function (e) { e.stopPropagation(); f(); }; return b; }
   function pill(t, f) { var b = el('button', 'oLn', t); b.type = 'button'; b.onclick = f; return b; }
   $('oE').insertBefore($('menv2'), $('oE').firstChild); $('oV').appendChild($('full'));
@@ -259,7 +259,7 @@
   var fix6 = pill('✎ 카드 수정하기', function () { open('art'); });   /* v2.5 대표 13:50 · 총괄-1219-22 ㄴ 6번(마지막 앞)에서도 고칠 길 — 1. 카드 그림부터 다시 열림 · 보내면 같은 카드에 저장 */
   var look = pill('카드 보기', function () { opened = true; all(); $('oV').scrollTop = 0; }); e2.appendChild(look); e2.appendChild(again); e2.appendChild(fix6); e2.appendChild(pr); e2.style.alignItems = 'center'; e2.style.justifyContent = 'center'; b6.appendChild(e2);
   /* v5.0 대표 12/29 10:38 — 보내기 바로 앞 버튼 셋(누른 분만 펼침) · 부품은 그대로 옮겨 씀 */
-  var XS = [['voice', '🎙️', '목소리 넣기', vo], ['shop', '📞', '가게 전화 · 주소 넣기', b5], ['pic', '📷', '사업장 사진 넣기', el('div', 'oXp')]], xb = el('div', 'oX'), xOn = '';
+  var XS = [['voice', '🎙️', '목소리', vo], ['shop', '📞', '전화 주소', b5], ['pic', '📷', '사업장 사진', el('div', 'oXp')]], xb = el('div', 'oX'), xOn = '';
   vo.className = 'oXp'; vo.hidden = false; XS[2][3].appendChild(ph);
   XS.forEach(function (x) { var b = el('button', '', '<i aria-hidden="true">' + x[1] + '</i><span></span>'); b.type = 'button'; b.onclick = function () { extra(xOn === x[0] ? '' : x[0]); }; x.b = b; xb.appendChild(b); });
   b6.appendChild(el('p', 'oLb', '더 넣고 싶은 것만 고르세요')); b6.appendChild(xb); XS.forEach(function (x) { x[3].hidden = true; b6.appendChild(x[3]); });
