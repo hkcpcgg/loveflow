@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/xmas-pop.js · v0.9 · 261218 · 총괄 · [대표 16:33 봉투 원본 하나 · 실수 목록 41 ~ 43] 봉투를 따로 그리지 않고 CardEnv.inline(uriyagi card/env.js v3.9) · 소리도 원본 자리 · [무손] 그 밖 v0.8.1 전부 */
+/* ★ 현재 버전 ▶ lf/xmas-pop.js · v1.0 · 261230 · 0번 총괄창 · 크리스마스가 지난 뒤 /?xpop=1 로 온 분이 닫으면 작은 창과 띠가 다시 안 뜸(운영-1229-16 ⑩) · [무손] 그 밖 v0.9 전부 */
+/* (이전) lf/xmas-pop.js · v0.9 · 261218 · 총괄 · [대표 16:33 봉투 원본 하나 · 실수 목록 41 ~ 43] 봉투를 따로 그리지 않고 CardEnv.inline(uriyagi card/env.js v3.9) · 소리도 원본 자리 · [무손] 그 밖 v0.8.1 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.8.1 · 261205 · [총괄 · 소통 582 ② · 590번 · 대표 12월 5일 13시 47분 「최대한 깔끔하게」] 큰 창 아래 한 줄 「여러 경로로 여러 분께 한 번에 전해요」 › 「그림 고르고 인사 쓰고, 💬 카톡 단추 한 번이면 끝」(카드 받는 화면 v3.24 · done.js v0.5 와 같은 말) · [무손] 그 밖 v0.8 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.8 · 261203 · [대표 19시 8분 「포지션이 일반적이지 않음」 → 고름 「가운데 창」] 작은 팝업을 화면 가운데(너비 82% · 최대 330px · 뒤는 살짝 어둡게 · 어두운 곳 누르면 닫힘) · 맨 아래 「오늘 하루 보지 않기 | 닫기」 한 줄 · 위 ✕ 그대로 · [무손] 그 밖 v0.7.2 전부 */
 /* (이전) ★ 현재 버전 ▶ lf/xmas-pop.js · v0.7.2 · 261203 · 「오늘 하루 보지 않기」 기억 이름을 lfXmasPopOff 로(옛 판이 띄울 때마다 적은 lfXmasPop 때문에 오늘 본 분께 작은 팝업이 안 뜨던 것) */
@@ -389,6 +390,7 @@
     if (today) { set(KEY, kday()); tag('xpop_today'); } else { tag('xpop_close'); }   /* v0.7.1 하루 보지 않기는 손님이 고를 때만 · 그냥 닫으면 작은 팝업으로 */
     w.classList.remove('on'); setTimeout(function () { if (w.parentNode) { w.parentNode.removeChild(w); } }, 260);
     document.removeEventListener('keydown', esc);
+    if (Date.now() >= END) { return; }   /* v1.0 철이 지났으면 닫은 뒤 아무것도 안 띄움 */
     if (today) { band(); } else { setTimeout(mini, 300); }
   }
   function esc(e) { if (e.key === 'Escape') { hide(false); } }
