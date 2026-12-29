@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/wide.py · v0.2 시험판 · 261229 · 0번 총괄창 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치 · 시스템으로」] 고친 것이 닿는 길을 프로그램이 모두 찾아 적음 › 넓은 검토 창이 길마다 답을 적음 › 빈 길이 있으면 자물쇠(intake.py)가 멈춤
+# ★ 현재 버전 ▶ tools/gate/wide.py · v0.3 시험판 · 261230 · 0번 총괄창 · [5번 운영창 운영-1229-16 ④ ~ ⑧] 우리 이야기가 함께 쓰는 부품이면 그 줄 · 조건 세 줄 · r/ 자리도 봄 · 상관없음은 같은 까닭으로 묶어 적음 · 앞 판은 갈라진 자리로 · (이전) [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치 · 시스템으로」] 고친 것이 닿는 길을 프로그램이 모두 찾아 적음 › 넓은 검토 창이 길마다 답을 적음 › 빈 길이 있으면 자물쇠(intake.py)가 멈춤
 #   까닭: 12/28 「이름 꼭 적기」는 새로 만들기 화면(make-one.js)만 고치고, 카드 수정 · 사업용이 쓰는 make-wiz.js 를 빠뜨린 채 검수를 통과해 올라감
 #   쓰는 법: python3 tools/gate/wide.py <앞 판> <고친 판>        길 목록을 찍음(답을 적을 칸이 빈 json)
 #            python3 tools/gate/wide.py <앞 판> <고친 판> 답.json   빈 길이 있으면 1 로 끝남(자물쇠를 켜기 앞에 손으로 올릴 때)
 #   못 잡는 것: 프로그램이 못 읽는 길(서버가 만드는 주소 · 말을 이어 붙여 만든 주소) · 답을 거짓으로 적는 것
 # © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
-import hashlib, json, posixpath, re, subprocess, sys
+import hashlib, json, os, posixpath, re, subprocess, sys
 SKIP = re.compile(r'^(tools/|backup/|\.github/|r/|hq|std/|index_|.*(_v\d|_old|-v\d)[^/]*\.html$)')   # 손님이 안 보는 자리 · 옛 판
 REF = re.compile(r'''["'`(=]\s*((?:https?://(?:www\.)?loveflow\.ai\.kr)?/?[A-Za-z0-9_./-]*)((?:\?[^"'`)\s<>#]*)?)''')
 KEY = re.compile(r'''(?:\.get\(\s*|\bq\(\s*|\bqs\(\s*|\bparam\(\s*)["']([A-Za-z_]{1,16})["']|\[\?&\]\)?\(?([A-Za-z_]{1,16})=''')
-OUT = re.compile(r'^(tools/|backup/|\.github/|r/|std/)')   # 고쳐도 손님과 상관없는 자리
+OUT = re.compile(r'^(tools/|backup/|\.github/|std/)')   # 고쳐도 손님과 상관없는 자리
+URI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'owners.json'), encoding='utf-8')).get('uri', [])   # 우리 이야기(uriyagi)가 주소로 불러 쓰는 부품
 MANY = 12
 
 
@@ -64,6 +65,7 @@ def ways(repo, base, head):   # ({길: 까닭}, 본 파일들의 지문)
                 if p.endswith('.html'): pages.add(p)
                 elif p not in seen: seen.add(p); go.append(p)
         saw |= seen | pages
+        for u in sorted(seen & set(URI)): W.setdefault('우리 이야기 ' + u, '%s 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀' % f)
         if not pages: lost.setdefault(D(f), []).append(f); continue
         if f not in names:
             for p in call(f): W['끊긴 연결 %s › %s' % (p, f)] = '지운 파일을 아직 부름'
@@ -83,6 +85,8 @@ def ways(repo, base, head):   # ({길: 까닭}, 본 파일들의 지문)
             ks = set(tail.get(p, ()))
             for s in [p, *js]: ks |= {a or b for a, b in KEY.findall(T.get(s, ''))}
             for k in ks - {'v', 'from', 'utm_source', 'utm_medium', 'utm_campaign', 't', 'ts', 'lf_go'}: W.setdefault('들어오는 길 %s?%s=' % (p, k), '이 꼬리로 열리는 화면')
+    if any(w.startswith(('화면 ', '묶음 ')) for w in W):
+        for c, y in (('카카오톡 안에서 열 때', '손님 대부분이 이 길로 옴'), ('두 번째로 열 때', '처음과 다르게 보이거나 비지 않나'), ('철이나 행사가 끝난 뒤', '지난 철의 글 · 그림 · 창이 다시 나오지 않나')): W['조건 ' + c] = y
     for d, fs in lost.items():
         for f in (fs if len(fs) <= 5 else [d + '/ 안의 %d개' % len(fs)]): W['길 못 찾음 ' + f] = '어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: ' + ', '.join(fs[:5])
     return W, hashlib.sha256(json.dumps(sorted((f, names.get(f, '')) for f in saw | ch)).encode()).hexdigest()[:16]
@@ -93,7 +97,8 @@ def missing(W, ans):   # 답이 빈 길 · 흠이 있다고 적은 길 · 같은
     for w in sorted(W):
         a = ans.get(w) if isinstance(ans, dict) else None
         t = re.sub(r'[^가-힣A-Za-z0-9]', '', str(a.get('saw', ''))) if isinstance(a, dict) else ''
-        n[t] = n.get(t, 0) + 1
+        free = isinstance(a, dict) and a.get('result') == 'none' and w.startswith(('들어오는 길 ', '여는 곳 ', '묶음 '))   # 상관없는 길은 한 까닭으로 묶어 적어도 됨 · 화면과 짝은 하나씩
+        n[t] = n.get(t, 0) + (not free)
         if not t or a.get('result') not in ('ok', 'none') or len(t) < 8 or len(set(t)) < 5 or n[t] > 3: bad.append(w)
     return bad
 
@@ -102,7 +107,8 @@ def form(W, seal, lid=''): return {'by': '', 'no': '', 'list': lid, 'seal': seal
 
 
 if __name__ == '__main__':
-    W, seal = ways('.', sys.argv[1], sys.argv[2])
+    base = git('.', 'merge-base', sys.argv[1], sys.argv[2]).decode().strip()   # 앞 판에 지금 main 을 주어도 갈라진 자리부터 봄
+    W, seal = ways('.', base, sys.argv[2])
     if len(sys.argv) > 3:
         A = json.load(open(sys.argv[3], encoding='utf-8')); m = missing(W, A.get('ways')); same = A.get('seal') == seal
         print('안 본 길 %d개 · 모두 %d개%s' % (len(m), len(W), '' if same else ' · 본 뒤에 파일이 바뀜'), *m, sep='\n'); sys.exit(bool(m) or not same)
