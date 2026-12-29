@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.0 · 261229 · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
+/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
    (이전) 시안 v0.1 · 261228 · 6번 마케창 · [대표 12/28 18:29 「크리스마스에 메인에 걸었던 것 · 거기서 부품 떼다가」] lf/xmas-pop.js v0.9 의 틀과 부품 그대로 · 새해 옷(청사초롱 밤 · 떡국 그림 · 비단 구름 봉투 · 붉은 양 우표) · 다복 새해 카드 만드는 차례 일곱 · 전화 거는 장면 뺌 · 예약하기 · 무료 · 선물 글자 없음 · 1월 16일 0시에 꺼짐 · ?nypop=1 시험 */
 (function () {
   'use strict';
@@ -318,26 +318,26 @@
     reset(); busy = true; tag('nypop_play');
     cls('lfxpOpen', 'off', true); snd('dingdong');
     at(500, function () { cls('lfxpEnv', 'gone', true); });
-    at(750, function () { step('①', '그림을 골라요', '새해 그림이나 내 사진으로'); cls('lfxpCard', 'on', true); snd('sagak'); });
+    at(750, function () { step('', '그림을 골라요', '새해 그림이나 내 사진으로'); cls('lfxpCard', 'on', true); snd('sagak'); });
     at(1400, function () { ovs('ovP'); });
     at(2000, function () { var p = document.querySelector('#ovP [data-k="p"]'); finger(p, function () { p.classList.add('sel'); }); });
     at(3100, function () { ovs(null); cls('lfxpPh', 'on', true); snd('tok'); });
     at(4200, function () {
-      step('②', '인사말을 적어요', '받는 분을 떠올리며'); cls('lfxpPts', 'dim', false);
+      step('', '인사말을 적어요', '받는 분을 떠올리며'); cls('lfxpPts', 'dim', false);
       var tx = $('lfxpTxt'), i = 0;
       typing = setInterval(function () { i += 1; tx.textContent = GREET.slice(0, i); if (i >= GREET.length) { clearInterval(typing); typing = null; } }, 40);
     });
-    at(7100, function () { step('③', '이름과 도장을 담아요', '다복 도장을 꾹'); });
+    at(7100, function () { step('', '이름과 도장을 담아요', '다복 도장을 꾹'); });
     at(7600, function () { cls('lfxpMeta', 'on', true); snd('kung'); });
     at(8300, function () { cls('lfxpBiz', 'on', true); });
-    at(9500, function () { step('④', '목소리도 담아요', '내 목소리로 새해 인사'); cls('lfxpVc', 'in', true); });
+    at(9500, function () { step('', '목소리도 담아요', '내 목소리로 새해 인사'); cls('lfxpVc', 'in', true); });
     at(10100, function () { finger($('lfxpVc'), function () { cls('lfxpVc', 'play', true); }); });
-    at(12300, function () { cls('lfxpVc', 'play', false); step('⑤', '예약하기를 달아요', '손님이 카드에서 바로 예약'); var ac = document.querySelector('#lfxpCard .acts'); ac.classList.add('in'); });
+    at(12300, function () { cls('lfxpVc', 'play', false); step('', '예약하기를 달아요', '손님이 카드에서 바로 예약'); var ac = document.querySelector('#lfxpCard .acts'); ac.classList.add('in'); });
     at(12900, function () { finger(act('r'), function () { ovs('ovR'); }); });
     at(16300, function () { ovs(null); });
-    at(16800, function () { step('⑥', '봉투에 담아요', '받는 분 이름을 적어서'); cls('lfxpCard', 'fold', true); snd('sagak'); });
+    at(16800, function () { step('', '봉투에 담아요', '받는 분 이름을 적어서'); cls('lfxpCard', 'fold', true); snd('sagak'); });
     at(17300, function () { cls('lfxpEnv', 'gone', false); snd('tok'); });
-    at(19300, function () { cls('lfxpEnv', 'gone', true); step('⑦', '손님께 보내요', '카카오톡 · 문자 · 이메일로'); });
+    at(19300, function () { cls('lfxpEnv', 'gone', true); step('', '손님께 보내요', '카카오톡 · 문자 · 이메일로'); });
     at(19600, function () { cls('lfxpSend', 'on', true); cls('lfxpStage', 'dk', true); snd('tok'); });
     at(20200, function () { cls('lfxpSend', 'go2', true); snd('tok'); });
     at(21000, function () { cls('lfxpSend', 'go3', true); snd('dingdong'); });
