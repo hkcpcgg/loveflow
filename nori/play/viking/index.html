@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ nori/play/viking/index.html · v1.0 · 261227 · 대표 20:43 「이 상태로 올리고」(시안 아티팩트 v0.2) · 「놀이공원」 둘째 「바이킹」 · 맨 끝자리 · 밀기 꾹 · 만세 꾹 · 구름 위까지 · 걸기 · 마당 식구 -->
+<!-- ★ 현재 버전 ▶ nori/play/viking/index.html · v1.1 · 261229 · 대표 12/29 11:25 「박진감이 없어 · 다복이 어떻게 점수를 내는지 알 수가 없어」 › 12:16 「좋아, 올리세요. 재밌어」 · (이전) v1.0 · 261227 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>바이킹 · 놀이공원 게임 · 그때 그 놀이</title>
-<meta name="claude:search" content="휴대폰으로 타는 놀이공원 바이킹 게임입니다. 흔들리는 배의 맨 끝자리에 앉아 내려갈 때 밀기, 꼭대기에서 만세를 꾹 누릅니다. 배가 탑을 타고 구름 위까지 올라가고, 양옆으로 빛의 고리가 스치며 노을과 불꽃놀이가 보입니다. 맞은편 끝자리의 다복과 점수를 겨룹니다.">
-<meta name="description" content="바이킹 게임. 맨 끝자리에서 흔들흔들 구름 위까지! 내려갈 때 밀기, 꼭대기에서 만세를 꾹 누르고, 누른 만큼 점수로 다복과 겨뤄요.">
+<meta name="claude:search" content="휴대폰으로 타는 놀이공원 바이킹 게임입니다. 흔들리는 배의 맨 끝자리에 앉아 내려갈 때 밀기, 꼭대기에서 만세를 누릅니다. 맞은편의 다복과 같은 때에 같은 버튼을 누르고, 두 사람의 점수가 동그라미에서 함께 올라갑니다. 배가 구름 위까지 올라가고 마지막에는 한 바퀴를 돕니다.">
+<meta name="description" content="바이킹 게임. 맨 끝자리에서 흔들흔들 구름 위까지, 마지막엔 한 바퀴! 내려갈 때 밀기, 꼭대기에서 만세를 누르며 다복과 같은 때에 겨뤄요.">
 <link rel="canonical" href="https://www.loveflow.ai.kr/nori/play/viking/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사랑흐름">
 <meta property="og:title" content="바이킹 · 놀이공원 게임 · 그때 그 놀이">
-<meta property="og:description" content="바이킹 게임. 맨 끝자리에서 흔들흔들 구름 위까지! 내려갈 때 밀기, 꼭대기에서 만세를 꾹 누르고, 누른 만큼 점수로 다복과 겨뤄요.">
+<meta property="og:description" content="바이킹 게임. 맨 끝자리에서 흔들흔들 구름 위까지, 마지막엔 한 바퀴! 내려갈 때 밀기, 꼭대기에서 만세를 누르며 다복과 같은 때에 겨뤄요.">
 <meta property="og:image" content="https://www.loveflow.ai.kr/nori/play/viking/og.jpg">
 <meta property="og:url" content="https://www.loveflow.ai.kr/nori/play/viking/">
 <style>
@@ -52,7 +52,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bt button i{position:absolute;left:0;bottom:0;height:8px;width:0;background:#fff;opacity:.85;border-radius:0 8px 8px 0}
 .bt .soon{background:#8AA0B8}.bt #push.on{background:#2F7FC4}.bt #yell.on{background:#E9A100}
 .bt .on{animation:bl .5s infinite alternate}@keyframes bl{to{filter:brightness(1.22)}}
-.bt .dn{transform:translateY(3px);filter:brightness(.9);animation:none}</style>
+.bt .dn{transform:translateY(3px);filter:brightness(.9);animation:none}
+#pop{text-shadow:0 0 5px #143252,0 0 5px #143252,0 2px 3px #143252}#endCat{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:12px 0 0}#endCat span{font-size:16px;padding:9px 4px}#endCat .c0{background:none}#endCat .c1{background:var(--me);color:#fff}#endCat .c2{background:var(--db);color:#fff;overflow:hidden;text-overflow:ellipsis}#endCat p{grid-column:1/-1;margin:4px 0 0;text-align:center;font-size:14px;color:#4b4f57}</style>
 <script src="/nori/count.js?v=1" data-item="nori_viking"></script>
 </head>
 <body>
@@ -62,10 +63,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   <div class="sc"><div id="sMe">나 <b id="vMe">0</b></div><div id="hi">0 m</div><div id="sDb"><span id="opN">다복</span> <b id="vDb">0</b></div></div>
   <div id="board"><canvas id="cv"></canvas><div id="tip" class="hidden"></div><div id="pop"></div>
     <div class="panel" id="pIntro">
-      <div class="story">⛵ <b>바이킹</b> · 누른 만큼 점수 · <b>한 번에 50점까지</b></div>
+      <div class="story">⛵ <b>바이킹</b> · 다복과 같은 때에 같은 버튼 · <b>한 번에 50점까지</b></div>
       <div class="steps">
-        <div><i>1</i><span>배가 내려갈 때 <b>「밀기」 버튼</b>을 누르고 있어요 · 많이 밀수록 더 크게 흔들려요</span></div>
-        <div><i>2</i><span>꼭대기에서 <b>「만세」 버튼</b>을 누르고 있어요 · 구름 위까지 올라가요</span></div>
+        <div><i>1</i><span>내려갈 때 <b>「밀기」 버튼</b> · 앞으로도 뒤로도</span></div>
+        <div><i>2</i><span>꼭대기에서 <b>「만세」 버튼</b> · 양쪽 모두</span></div>
+        <div><i>3</i><span>여러 번 눌러도 돼요 · 왼쪽 동그라미가 내 점수</span></div>
       </div>
       <button class="go2" id="btnStart" type="button">👆 다복과 겨루기</button>
     <img src="/nori/play/viking/viking.jpg" width="1200" height="900" alt="바이킹 게임 화면 · 맨 끝자리에서 구름 위까지 올라가는 놀이공원 배 · 그때 그 놀이" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;margin:14px 0 0">
@@ -74,7 +76,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   </div>
   <div class="bt"><button id="push" type="button">⛵ 밀기<small>내려갈 때 누르기</small><i></i></button><button id="yell" type="button">🙌 만세<small>꼭대기에서 누르기</small><i></i></button></div>
 </div>
-<script src="/nori/play/viking/engine.js?v=2"></script>
+<script src="/nori/play/viking/engine.js?v=3"></script>
 <script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
 <script>/* 틀 v55.3 두 줄: 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 */
 (function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
