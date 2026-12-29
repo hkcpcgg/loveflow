@@ -2,6 +2,7 @@
 # ★ 현재 버전 ▶ tools/gate/wide.py · v0.1 시험판 · 261229 · 0번 총괄창 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치 · 시스템으로」] 고친 것이 닿는 길을 프로그램이 모두 찾아 적음 › 넓은 검토 창이 길마다 답을 적음 › 빈 길이 있으면 자물쇠(intake.py)가 멈춤
 #   까닭: 12/28 「이름 꼭 적기」는 새로 만들기 화면(make-one.js)만 고치고, 카드 수정 · 사업용이 쓰는 make-wiz.js 를 빠뜨린 채 검수를 통과해 올라감
 #   쓰는 법: python3 tools/gate/wide.py <앞 판> <고친 판>        길 목록을 찍음(답을 적을 칸이 빈 json)
+#            python3 tools/gate/wide.py <앞 판> <고친 판> 답.json   빈 길이 있으면 1 로 끝남(자물쇠를 켜기 앞에 손으로 올릴 때)
 #   못 잡는 것: 프로그램이 못 읽는 길(서버가 만드는 주소 · 말을 이어 붙여 만든 주소) · 답을 거짓으로 적는 것
 # © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
 import json, os, posixpath, re, subprocess, sys
@@ -83,4 +84,6 @@ def missing(W, ans):   # 답이 빈 길 · 흠이 있다고 적은 길
 
 if __name__ == '__main__':
     W = ways('.', sys.argv[1], sys.argv[2])
+    if len(sys.argv) > 3:
+        m = missing(W, json.load(open(sys.argv[3], encoding='utf-8')).get('ways')); print('안 본 길 %d개 · 모두 %d개' % (len(m), len(W)), *m, sep='\n'); sys.exit(bool(m))
     print(json.dumps({'by': '', 'no': '', 'list': '', 'ways': {w: {'why': y, 'result': '', 'saw': ''} for w, y in sorted(W.items())}}, ensure_ascii=False, indent=1))

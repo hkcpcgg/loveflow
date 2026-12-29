@@ -8,6 +8,7 @@
 import sys, subprocess, json, re, os, hashlib, importlib.util
 ONLY_ID, ONLY_WAYS = sys.argv[1] == 'id', sys.argv[1] == 'ways'
 REPO, SRC, BODY = (sys.argv[2:4] + [None]) if ONLY_ID or ONLY_WAYS else sys.argv[1:4]
+sys.dont_write_bytecode = True   # 부품을 부를 때 저장소 폴더에 딴 파일을 안 남김
 _s = importlib.util.spec_from_file_location('wide', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wide.py')); wide = importlib.util.module_from_spec(_s); _s.loader.exec_module(wide)
 OWN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'owners.json'), encoding='utf-8'))
 MAXF, MAXB, MAXQ = 2000, 25 * 1024 * 1024, 12
