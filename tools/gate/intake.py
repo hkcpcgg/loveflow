@@ -56,7 +56,7 @@ def queue():
             raise Stop('%s: 번호가 마흔 글자가 아님' % b)
         if not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', r):
             raise Stop('%s: 검수 번호가 없음' % b)
-        if i.get('by') not in OWN['names']:
+        if not isinstance(i.get('by'), str) or i['by'] not in OWN['names']:
             raise Stop('%s: 만든 창 번호(by)가 없음' % b)
         if who(r) is None:
             raise Stop('%s: 검수 번호가 어느 창 것인지 모름' % b)
@@ -76,7 +76,7 @@ def who(no):   # 대장 번호 › 창 번호
     return next((w for w, x in OWN['names'].items() if x == n), None)
 
 
-def broad(q, L, W):   # 넓은 검토: 묶음 전체를 다른 창이 한 번 더 봤는지
+def broad(q, L, W, seal):   # 넓은 검토: 묶음 전체를 다른 창이 한 번 더 봤는지
     try:
         if int(git('cat-file', '-s', q + ':wide.json')) > 200000:
             raise Stop('넓은 검토 글이 너무 큼')
@@ -86,7 +86,7 @@ def broad(q, L, W):   # 넓은 검토: 묶음 전체를 다른 창이 한 번 �
     except Stop as e:
         raise e if '너무 큼' in str(e) else Stop('넓은 검토가 없음 · 다른 창이 묶음 전체를 한 번 더 봐야 함')
     by, no = A.get('by'), str(A.get('no', ''))
-    if by not in OWN['names'] or not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', no) or who(no) != by:
+    if not isinstance(by, str) or by not in OWN['names'] or not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', no) or who(no) != by:
         raise Stop('넓게 본 창과 그 창의 대장 번호가 맞지 않음')
     for i in L:
         if by == i['by']:
@@ -95,10 +95,12 @@ def broad(q, L, W):   # 넓은 검토: 묶음 전체를 다른 창이 한 번 �
             raise Stop('%s: 검수한 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
     if A.get('list') != list_id(L):
         raise Stop('넓은 검토 뒤에 낼 것이 바뀜 · 다시 볼 것')
+    if A.get('seal') != seal:
+        raise Stop('넓은 검토 뒤에 main 에서 같은 화면의 파일이 바뀜 · 다시 볼 것')
     m = wide.missing(W, A.get('ways'))
     if m:
         raise Stop('넓은 검토에서 안 본 길 %d개 · %s' % (len(m), ', '.join(clean(x, 80) for x in m[:6])))
-    return by, no
+    return by, no, A['ways']
 
 
 def list_id(L):   # 가지 · 판 · 검수 번호로만 정함. 본판이 바뀌거나 제목만 고쳐도 그대로임
@@ -202,17 +204,18 @@ def main():
     n = len(git('ls-tree', '-r', '--name-only', main_sha).split('\n'))
     if n - len(live) + 1 > max(50, n // 20):
         raise Stop('지워지는 파일이 너무 많음')
-    W = wide.ways(REPO, main_sha, head)
+    W, seal = wide.ways(REPO, main_sha, head)
     if ONLY_WAYS:
-        print(json.dumps({'by': '', 'no': '', 'list': list_id(L), 'ways': {w: {'why': y, 'result': '', 'saw': ''} for w, y in sorted(W.items())}}, ensure_ascii=False, indent=1)); return
-    wb, wn = broad(q, L, W)
+        print(json.dumps(wide.form(W, seal, list_id(L)), ensure_ascii=False, indent=1)); return
+    wb, wn, wa = broad(q, L, W, seal)
     # 이름은 내용으로 정함: 같은 것을 다시 돌려도 새로 안 만듦
     br = 'bot/release-%s' % git('rev-parse', head + '^{tree}')[:12]
     with open(BODY, 'w', encoding='utf-8') as f:
         f.write('| 무엇 | 만든 창 | 가지 | 판 | 검수 | 바뀐 파일 |\n|---|---|---|---|---|---|\n')
         for i, c, d in rows:
             f.write('| %s | %s번 | %s | %s | %s | %d%s |\n' % (clean(i['title'], 80), i['by'], clean(i['branch'], 80), i['sha'][:8], clean(i['review'], 24), c, ' (지움 %d)' % d if d else ''))
-        f.write('\n넓은 검토: %s번 창 · %s · 닿는 길 %d개를 모두 봄\n' % (wb, clean(wn, 24), len(W)))
+        f.write('\n넓은 검토: %s번 창 · %s · 닿는 길 %d개를 모두 봄\n\n| 닿는 길 | 넓게 본 창이 적은 것 |\n|---|---|\n' % (wb, clean(wn, 24), len(W)))
+        f.write(''.join('| %s | %s |\n' % (clean(x, 100), clean(('상관없음 · ' if wa[x]['result'] == 'none' else '') + wa[x]['saw'], 120)) for x in sorted(W)[:80]))
         f.write('\n시작한 main: %s\n묶은 내용 지문: %s\n목록 지문: %s\n' % (main_sha[:12], git('rev-parse', head + '^{tree}')[:12], list_id(L)))
         if note:
             f.write('\n' + ''.join('+ %s\n' % x for x in note))

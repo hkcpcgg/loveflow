@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/wide.py · v0.1 시험판 · 261229 · 0번 총괄창 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치 · 시스템으로」] 고친 것이 닿는 길을 프로그램이 모두 찾아 적음 › 넓은 검토 창이 길마다 답을 적음 › 빈 길이 있으면 자물쇠(intake.py)가 멈춤
+# ★ 현재 버전 ▶ tools/gate/wide.py · v0.2 시험판 · 261229 · 0번 총괄창 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치 · 시스템으로」] 고친 것이 닿는 길을 프로그램이 모두 찾아 적음 › 넓은 검토 창이 길마다 답을 적음 › 빈 길이 있으면 자물쇠(intake.py)가 멈춤
 #   까닭: 12/28 「이름 꼭 적기」는 새로 만들기 화면(make-one.js)만 고치고, 카드 수정 · 사업용이 쓰는 make-wiz.js 를 빠뜨린 채 검수를 통과해 올라감
 #   쓰는 법: python3 tools/gate/wide.py <앞 판> <고친 판>        길 목록을 찍음(답을 적을 칸이 빈 json)
 #            python3 tools/gate/wide.py <앞 판> <고친 판> 답.json   빈 길이 있으면 1 로 끝남(자물쇠를 켜기 앞에 손으로 올릴 때)
 #   못 잡는 것: 프로그램이 못 읽는 길(서버가 만드는 주소 · 말을 이어 붙여 만든 주소) · 답을 거짓으로 적는 것
 # © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
-import json, os, posixpath, re, subprocess, sys
+import hashlib, json, posixpath, re, subprocess, sys
 SKIP = re.compile(r'^(tools/|backup/|\.github/|r/|hq|std/|index_|.*(_v\d|_old|-v\d)[^/]*\.html$)')   # 손님이 안 보는 자리 · 옛 판
 REF = re.compile(r'''["'`(=]\s*((?:https?://(?:www\.)?loveflow\.ai\.kr)?/?[A-Za-z0-9_./-]*)((?:\?[^"'`)\s<>#]*)?)''')
 KEY = re.compile(r'''(?:\.get\(\s*|\bq\(\s*|\bqs\(\s*|\bparam\(\s*)["']([A-Za-z_]{1,16})["']|\[\?&\]\)?\(?([A-Za-z_]{1,16})=''')
+OUT = re.compile(r'^(tools/|backup/|\.github/|r/|std/)')   # 고쳐도 손님과 상관없는 자리
 MANY = 12
 
 
@@ -19,71 +20,90 @@ def git(repo, *a):
 
 
 def texts(repo, tree):   # 그 판의 화면과 프로그램 글을 한 번에 읽음(실행하지 않음)
-    names, want = set(), []
+    names, want = {}, []
     for x in git(repo, 'ls-tree', '-r', '-z', tree).split(b'\0'):
         if x:
-            h, p = x.split(b'\t', 1); p = p.decode('utf-8', 'replace'); names.add(p)
-            if p.endswith(('.html', '.js')) and not SKIP.match(p): want.append((p, h.split()[2]))
-    out = subprocess.run(['git', '-C', repo, 'cat-file', '--batch'], input=b'\n'.join(h for _, h in want) + b'\n', capture_output=True).stdout
+            h, p = x.split(b'\t', 1); p = p.decode('utf-8', 'replace'); names[p] = h.split()[2].decode()
+            if p.endswith(('.html', '.js')) and not SKIP.match(p): want.append(p)
+    out = subprocess.run(['git', '-C', repo, 'cat-file', '--batch'], input=''.join(names[p] + '\n' for p in want).encode(), capture_output=True).stdout
     T, k = {}, 0
-    for p, _ in want:
+    for p in want:
         e = out.index(b'\n', k); n = int(out[k:e].split()[2]); T[p] = out[e + 1:e + 1 + n].decode('utf-8', 'replace'); k = e + n + 2
     return names, T
 
 
-def refs(p, t, names):   # 이 글이 부르는 파일과 그때 붙인 주소 꼬리
+def refs(p, t, names, dirs):   # 이 글이 부르는 파일과 그때 붙인 주소 꼬리 · 폴더까지만 적고 뒤를 이어 붙이는 것은 폴더로
     for m in REF.finditer(t):
         u, q = re.sub(r'^https?://(www\.)?loveflow\.ai\.kr/?', '/', m[1]), m[2]
         if len(u) < 2 or not ('/' in u or '.' in u): continue
         for c in ([u[1:]] if u[0] == '/' else [posixpath.normpath(posixpath.join(posixpath.dirname(p), u)), u]):
             f = next((x for x in (c, c.rstrip('/') + '/index.html', c + '.html') if x in names), None)
             if f: yield f, re.findall(r'[?&]([A-Za-z_]{1,16})=', q); break
+            if u[-1] == '/' and c.rstrip('/') in dirs: yield c.rstrip('/') + '/', []; break
 
 
-def ways(repo, base, head):   # {길: 까닭}
-    names, T = texts(repo, head); names0 = {p.decode('utf-8', 'replace') for p in git(repo, 'ls-tree', '-r', '-z', '--name-only', base).split(b'\0')}
+def ways(repo, base, head):   # ({길: 까닭}, 본 파일들의 지문)
+    names, T = texts(repo, head)
+    old = {p.decode('utf-8', 'replace') for p in git(repo, 'ls-tree', '-r', '-z', '--name-only', base).split(b'\0') if p}
     ch = {p.decode('utf-8', 'replace') for p in git(repo, 'diff-tree', '-r', '-z', '--name-only', '--no-renames', base, head).split(b'\0') if p}
+    every = old | set(names); dirs = {posixpath.dirname(p) for p in every} - {''}; D = posixpath.dirname
     use, by, tail = {}, {}, {}
     for p, t in T.items():
-        for f, ks in refs(p, t, names | names0):
+        for f, ks in refs(p, t, every, dirs):
+            if f == p: continue
             use.setdefault(p, set()).add(f); by.setdefault(f, set()).add(p)
             for k in ks: tail.setdefault(f, set()).add(k)
-    W = {}
-    for f in sorted(x for x in ch if not SKIP.match(x)):
+    call = lambda f: by.get(f, set()) | (set() if f.endswith(('.html', '.js')) else by.get(D(f) + '/', set()))
+    W, saw, lost = {}, set(), {}
+    for f in sorted(ch):
+        if OUT.match(f): continue
         pages, seen, go = set(), {f}, [f]
-        if f.endswith('.html'): pages.add(f)
-        else:
-            while go:   # 이 파일을 부르는 화면까지 거슬러 올라감(프로그램이 프로그램을 부르는 것 포함)
-                for p in by.get(go.pop(), ()):
-                    if p.endswith('.html'): pages.add(p)
-                    elif p not in seen: seen.add(p); go.append(p)
-        if len(pages) > MANY:
-            for d in sorted({p.split('/')[0] if '/' in p else '첫 화면 자리' for p in pages}):
-                n = sum(1 for p in pages if (p.split('/')[0] if '/' in p else '첫 화면 자리') == d); W.setdefault('묶음 ' + d, '%s 를 쓰는 화면 %d개' % (f, n))
-            continue
-        for p in pages:
-            W.setdefault('화면 ' + p, f + (' 를 고침' if f == p else ' 를 씀'))
-            for s in use.get(p, ()):   # 같은 화면이 부르는 같은 폴더의 다른 프로그램 = 같은 일을 하는 다른 길일 수 있음
-                if f.endswith('.js') and s.endswith('.js') and s != f and s not in ch and posixpath.dirname(s) == posixpath.dirname(f) != 'lf':   # lf/ 는 여러 화면이 함께 쓰는 부품이라 짝이 아님
-                    W.setdefault('안 고친 짝 ' + s, '%s 와 같은 화면(%s)이 씀' % (f, p))
+        if f.endswith('.html') and not SKIP.match(f): pages.add(f)
+        while go and not f.endswith('.html'):   # 이 파일을 부르는 화면까지 거슬러 올라감(프로그램이 프로그램을 부르는 것 포함)
+            for p in call(go.pop()):
+                if p.endswith('.html'): pages.add(p)
+                elif p not in seen: seen.add(p); go.append(p)
+        saw |= seen | pages
+        if not pages: lost.setdefault(D(f), []).append(f); continue
+        if f not in names:
+            for p in call(f): W['끊긴 연결 %s › %s' % (p, f)] = '지운 파일을 아직 부름'
+        elif f.endswith('.html') and by.get(f): W['여는 곳 ' + f] = '이 화면으로 잇는 파일 %d개: %s' % (len(by[f]), ', '.join(sorted(by[f])[:8]))
+        many = len(pages) > MANY
+        if many:
+            top = lambda p: p.split('/')[0] if '/' in p else '첫 화면 자리'
+            for d in sorted({top(p) for p in pages}): W.setdefault('묶음 ' + d, '%s 를 쓰는 화면 %d개' % (f, sum(top(p) == d for p in pages)))
+        for p in sorted(pages):
+            if not many: W.setdefault('화면 ' + p, f + (' 를 고침' if f == p else ' 를 씀'))
+            js = {s for s in use.get(p, ()) if s.endswith('.js') and D(s) == D(p)}; saw |= js
+            if f.endswith(('.html', '.js')) and D(p) == D(f) != 'lf':   # 같은 화면이 부르는 같은 폴더의 다른 프로그램 = 같은 일을 하는 다른 길일 수 있음 · lf/ 는 함께 쓰는 부품이라 아님
+                for s in js - {f}:
+                    if s in ch: W.setdefault('함께 고친 짝 ' + s, '같은 화면(%s)이 씀 · 같은 뜻으로 고쳤는지' % p)
+                    else: W.setdefault('안 고친 짝 ' + s, '%s 와 같은 화면(%s)이 씀 · 여기도 고쳐야 하는지' % (f, p))
+            if many and D(p) != D(f): continue
             ks = set(tail.get(p, ()))
-            for s in [p] + [s for s in use.get(p, ()) if s.endswith('.js') and posixpath.dirname(s) == posixpath.dirname(p)]:
-                ks |= {a or b for a, b in KEY.findall(T.get(s, ''))}
+            for s in [p, *js]: ks |= {a or b for a, b in KEY.findall(T.get(s, ''))}
             for k in ks - {'v', 'from', 'utm_source', 'utm_medium', 'utm_campaign', 't', 'ts', 'lf_go'}: W.setdefault('들어오는 길 %s?%s=' % (p, k), '이 꼬리로 열리는 화면')
-    if ch and not W: W['그 밖'] = '손님 화면에 닿는 길을 못 찾음 · 정말 안 닿는지 볼 것'
-    return W
+    for d, fs in lost.items():
+        for f in (fs if len(fs) <= 5 else [d + '/ 안의 %d개' % len(fs)]): W['길 못 찾음 ' + f] = '어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: ' + ', '.join(fs[:5])
+    return W, hashlib.sha256(json.dumps(sorted((f, names.get(f, '')) for f in saw | ch)).encode()).hexdigest()[:16]
 
 
-def missing(W, ans):   # 답이 빈 길 · 흠이 있다고 적은 길
-    bad = []
+def missing(W, ans):   # 답이 빈 길 · 흠이 있다고 적은 길 · 같은 말을 되풀이한 길
+    bad, n = [], {}
     for w in sorted(W):
         a = ans.get(w) if isinstance(ans, dict) else None
-        if not isinstance(a, dict) or a.get('result') not in ('ok', 'none') or len(str(a.get('saw', '')).strip()) < 8: bad.append(w)
+        t = re.sub(r'[^가-힣A-Za-z0-9]', '', str(a.get('saw', ''))) if isinstance(a, dict) else ''
+        n[t] = n.get(t, 0) + 1
+        if not t or a.get('result') not in ('ok', 'none') or len(t) < 8 or len(set(t)) < 5 or n[t] > 3: bad.append(w)
     return bad
 
 
+def form(W, seal, lid=''): return {'by': '', 'no': '', 'list': lid, 'seal': seal, 'ways': {w: {'why': y, 'result': '', 'saw': ''} for w, y in sorted(W.items())}}
+
+
 if __name__ == '__main__':
-    W = ways('.', sys.argv[1], sys.argv[2])
+    W, seal = ways('.', sys.argv[1], sys.argv[2])
     if len(sys.argv) > 3:
-        m = missing(W, json.load(open(sys.argv[3], encoding='utf-8')).get('ways')); print('안 본 길 %d개 · 모두 %d개' % (len(m), len(W)), *m, sep='\n'); sys.exit(bool(m))
-    print(json.dumps({'by': '', 'no': '', 'list': '', 'ways': {w: {'why': y, 'result': '', 'saw': ''} for w, y in sorted(W.items())}}, ensure_ascii=False, indent=1))
+        A = json.load(open(sys.argv[3], encoding='utf-8')); m = missing(W, A.get('ways')); same = A.get('seal') == seal
+        print('안 본 길 %d개 · 모두 %d개%s' % (len(m), len(W), '' if same else ' · 본 뒤에 파일이 바뀜'), *m, sep='\n'); sys.exit(bool(m) or not same)
+    print(json.dumps(form(W, seal), ensure_ascii=False, indent=1))

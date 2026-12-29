@@ -20,7 +20,7 @@ def form(items):   # 넓은 검토 빈 표를 받음(못 받으면 None)
     put({'queue.json': json.dumps({'items': items}, ensure_ascii=False)}); R = D + '/f'; shutil.rmtree(R, ignore_errors=True); g(D, 'clone', '-q', M, R)
     r = sh([sys.executable, '-I', T, 'ways', R, S], D); return json.loads(r.stdout) if r.returncode == 0 and r.stdout.startswith('{') else None
 def fill(F, by='6', no='마케-1229-50'):
-    F.update(by=by, no=no); [v.update(result='ok', saw='눌러 보니 앞과 같음') for v in F['ways'].values()]; return F
+    F.update(by=by, no=no); [v.update(result='ok', saw='%d 눌러 보니 앞과 같음' % k) for k, v in enumerate(F['ways'].values())]; return F
 def q(items, rawt=None, wide=0):
     F = form(items) if wide == 0 and items else wide
     put({'queue.json': rawt or json.dumps({'items': items}, ensure_ascii=False), **({'wide.json': json.dumps(fill(F) if wide == 0 else F, ensure_ascii=False)} if F else {})})
@@ -100,6 +100,19 @@ t('만든 창이 넓게 보면 막힘', False, I, '만든 창', wide=F2(by='2', 
 t('만든 창이 스스로 검수하면 막힘', False, [it('name', ONE, by='2', r='상품-1229-08')], '스스로 검수'); t('모르는 창의 검수 번호', False, [it('name', ONE, by='2', r='아무-1229-08')], '어느 창')
 NEW = br('name', lambda: w(C, 'card/make-one.js', '3')); t('넓게 본 뒤 내용이 바뀌면 막힘', False, [it('name', NEW, by='2')], '바뀜', wide=F2()); t('넓은 검토 글이 깨짐', False, [it('name', NEW, by='2')], '못 읽음', wide=[1])
 g(C, 'checkout', '-qf', 'main')
+def has(n, f, *want, no=None):
+    F = form([it('h', br('h', f), by='2', ok=['총괄-1229-09'])]); same(n + ' · ' + ', '.join(want), bool(F) and all(x in F['ways'] for x in want) and no not in F['ways'])
+has('화면만 고쳐도 짝이 나옴', lambda: w(C, 'card/make.html', open(C + '/card/make.html').read() + ' '), '안 고친 짝 card/make-wiz.js', '안 고친 짝 card/make-one.js', '여는 곳 card/make.html')
+has('짝에 빈칸만 더해도 나옴', lambda: (w(C, 'card/make-one.js', '9'), w(C, 'card/make-wiz.js', 'var e=p.get("edit") ')), '함께 고친 짝 card/make-wiz.js')
+has('쓰는 화면이 많아도 짝이 나옴', lambda: [w(C, 'card/p%d.html' % k, H % '<script src="make-one.js"></script>') for k in range(15)] + [w(C, 'card/make-one.js', '9')], '묶음 card', '안 고친 짝 card/make-wiz.js')
+has('길 못 찾은 파일은 따로 나옴', lambda: (w(C, 'card/make-one.js', '9'), w(C, 'card/z.css', 'z')), '길 못 찾음 card/z.css')
+has('폴더 주소로 부르는 그림', lambda: (w(C, 'card/make-wiz.js', 'var D="/card/img/"'), w(C, 'card/img/a.png', 'z')), '안 고친 짝 card/make-one.js', no='길 못 찾음 card/img/a.png')
+has('지운 화면을 부르는 곳', lambda: os.remove(C + '/card/make.html'), '끊긴 연결 card/mine.html › card/make.html')
+g(C, 'checkout', '-qf', 'main')
+ONE = br('name', lambda: w(C, 'card/make-one.js', '2')); g(C, 'checkout', '-qf', 'main'); I = [it('name', ONE, by='2')]; F = form(I)
+t('점만 찍으면 막힘', False, I, '안 본 길', wide=F2(lambda x: [v.update(result='none', saw='........') for v in x['ways'].values()])); t('모두 같은 말이면 막힘', False, I, '안 본 길', wide=F2(lambda x: [v.update(saw='눌러 보니 앞과 같음') for v in x['ways'].values()]))
+t('창 번호가 목록 꼴이어도 죽지 않고 막힘', False, I, '맞지 않음', wide=F2(by=['6'])); w(C, 'z.md', 'z'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'md'); g(C, 'push', '-q', M, 'main'); t('상관없는 main 바뀜은 그대로 통과', True, I, wide=F2())
+w(C, 'card/make-wiz.js', 'broken'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'wz'); g(C, 'push', '-q', M, 'main'); t('본 뒤 main 의 짝이 바뀌면 막힘', False, I, '같은 화면의 파일이 바뀜', wide=F2())
 # main 이 앞서 간 뒤
 g(C, 'checkout', '-qf', 'main'); w(C, 'new.txt', 'n'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'm2'); g(C, 'push', '-q', M, 'main')
 t('main 이 앞서 갔어도 그 위에 얹음', True, [it('fix-a', A)], more=lambda R, b: tree(R, b, 'new.txt') == 'n' and 'ONE' in tree(R, b, 'index.html') and '목록 지문: ' + ID in open(D + '/body').read())
