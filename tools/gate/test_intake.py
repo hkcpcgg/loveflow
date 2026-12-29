@@ -16,14 +16,22 @@ g(C, 'add', '-A'); g(C, 'commit', '-qm', '0'); g(C, 'push', '-q', M, 'main'); g(
 def br(n, f, base='main'):
     g(C, 'checkout', '-qfB', n, base); g(C, 'clean', '-fdq'); f(); g(C, 'add', '-A'); g(C, 'commit', '-qm', n, '--allow-empty'); g(C, 'push', '-qf', S, n); return g(C, 'rev-parse', 'HEAD')
 def it(b, s, r='5운영-1227-38', t='시험', by='0', **k): return {'branch': b, 'sha': s, 'review': r, 'title': t, 'by': by, **k}
-def q(items, rawt=None):
-    g(C, 'checkout', '-qf', '--orphan', 'q' + os.urandom(4).hex()); g(C, 'rm', '-rfq', '--ignore-unmatch', '.'); g(C, 'clean', '-fdq'); w(C, 'queue.json', rawt or json.dumps({'items': items}, ensure_ascii=False)); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'q'); g(C, 'push', '-qf', S, 'HEAD:submit'); g(C, 'checkout', '-qf', 'main')
+def form(items):   # 넓은 검토 빈 표를 받음(못 받으면 None)
+    put({'queue.json': json.dumps({'items': items}, ensure_ascii=False)}); R = D + '/f'; shutil.rmtree(R, ignore_errors=True); g(D, 'clone', '-q', M, R)
+    r = sh([sys.executable, '-I', T, 'ways', R, S], D); return json.loads(r.stdout) if r.returncode == 0 and r.stdout.startswith('{') else None
+def fill(F, by='6', no='마케-1229-50'):
+    F.update(by=by, no=no); [v.update(result='ok', saw='눌러 보니 앞과 같음') for v in F['ways'].values()]; return F
+def q(items, rawt=None, wide=0):
+    F = form(items) if wide == 0 and items else wide
+    put({'queue.json': rawt or json.dumps({'items': items}, ensure_ascii=False), **({'wide.json': json.dumps(fill(F) if wide == 0 else F, ensure_ascii=False)} if F else {})})
+def put(files):
+    g(C, 'checkout', '-qf', '--orphan', 'q' + os.urandom(4).hex()); g(C, 'rm', '-rfq', '--ignore-unmatch', '.'); g(C, 'clean', '-fdq'); [w(C, k, v) for k, v in files.items()]; g(C, 'add', '-A'); g(C, 'commit', '-qm', 'q'); g(C, 'push', '-qf', S, 'HEAD:submit'); g(C, 'checkout', '-qf', 'main')
 def run():
     R = D + '/r'; shutil.rmtree(R, ignore_errors=True); g(D, 'clone', '-q', M, R); g(R, 'config', 'user.name', 'b'); g(R, 'config', 'user.email', 'b@b')
     r = sh([sys.executable, '-I', T, R, S, D + '/body'], D); return r.returncode, r.stdout.strip(), r.stderr.strip(), R
-def t(n, ok, items, word='', rawt=None, more=None):
+def t(n, ok, items, word='', rawt=None, more=None, wide=0):
     global good, bad
-    q(items, rawt); c, o, e, R = run(); same = g(R, 'rev-parse', 'refs/remotes/origin/main') == g(M, 'rev-parse', 'main')
+    q(items, rawt, wide); c, o, e, R = run(); same = g(R, 'rev-parse', 'refs/remotes/origin/main') == g(M, 'rev-parse', 'main')
     y = (c == 0) == ok and (word in (o if ok else e)) and same and (not more or more(R, o)) and not (not ok and g(R, 'for-each-ref', 'refs/heads/bot'))
     good += y; bad += not y; print('된다' if y else '안 된다', '|', n, '|', (o or e)[:150])
 A = br('fix-a', lambda: w(C, 'index.html', H % 'ONE\n2\n3\n4\n5\n6\n7\n8\n9')); B = br('fix-b', lambda: w(C, 'index.html', H % '1\n2\n3\n4\n5\n6\n7\n8\nNINE'))
@@ -77,6 +85,20 @@ t('담당 창 확인 번호가 있으면 됨 · 요청 글에 보임', True, [it
 t('여러 창 몫 가운데 하나라도 확인이 없으면 막힘', False, [it('own-mix', MIX, by='2', ok=['총괄-1229-09'])], '3번 창 몫'); t('모두 확인이 있으면 됨', True, [it('own-mix', MIX, by='2', ok=['총괄-1229-09', '그때-1229-02'])])
 t('만든 창 번호가 없으면 막힘', False, [{k: v for k, v in it('own-card', CA).items() if k != 'by'}], '만든 창'); t('없는 창 번호', False, [it('own-card', CA, by='9')], '만든 창'); t('확인 번호가 이상함', False, [it('own-card', CA, ok=['아무거나'])], '대장 번호')
 t('담당 안 적힌 자리는 막지 않고 보임', True, [it('own-fake', FK)], more=lambda R, b: body('담당 안 적힌 파일 1개'))
+g(C, 'checkout', '-qf', 'main')
+# 넓은 검토 (대표 12/29 16:35) · 12/28 「이름 꼭 적기」 꼴: 한 화면이 두 프로그램을 쓰는데 하나만 고침
+def two(): w(C, 'card/make.html', H % '<script src="make-one.js"></script><script src="make-wiz.js"></script>'); w(C, 'card/make-one.js', '1'); w(C, 'card/make-wiz.js', 'var e=p.get("edit")'); w(C, 'card/mine.html', H % '<a href="/card/make.html?biz=1">a</a>')
+two(); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'two'); g(C, 'push', '-q', M, 'main'); BASE = g(C, 'rev-parse', 'HEAD')
+ONE = br('name', lambda: w(C, 'card/make-one.js', '2')); I = [it('name', ONE, by='2')]; F = form(I)
+same('안 고친 짝과 들어오는 길을 스스로 찾음', set(F['ways']) == {'화면 card/make.html', '안 고친 짝 card/make-wiz.js', '들어오는 길 card/make.html?edit=', '들어오는 길 card/make.html?biz='})
+def F2(f=lambda F: None, **k): x = fill(json.loads(json.dumps(F)), **k); f(x); return x
+t('넓은 검토가 없으면 막힘', False, I, '넓은 검토가 없음', wide=None); t('다 보면 됨 · 요청 글에 보임', True, I, wide=F2(), more=lambda R, b: body('넓은 검토: 6번 창 · 마케-1229-50 · 닿는 길 4개'))
+t('안 고친 짝을 안 봤으면 막힘(12/28 일)', False, I, 'make-wiz.js', wide=F2(lambda x: x['ways'].pop('안 고친 짝 card/make-wiz.js')))
+t('빈 표 그대로는 막힘', False, I, '안 본 길 4개', wide={**F, 'by': '6', 'no': '마케-1229-50'}); t('흠이 있다고 적으면 막힘', False, I, '안 본 길 1개', wide=F2(lambda x: x['ways']['화면 card/make.html'].update(result='bad')))
+t('본 것을 안 적으면 막힘', False, I, '안 본 길 1개', wide=F2(lambda x: x['ways']['화면 card/make.html'].update(saw='봄')))
+t('만든 창이 넓게 보면 막힘', False, I, '만든 창', wide=F2(by='2', no='상품-1229-50')); t('검수한 창이 넓게 보면 막힘', False, I, '검수한 창', wide=F2(by='5', no='운영-1229-50')); t('남의 대장 번호로는 안 됨', False, I, '맞지 않음', wide=F2(no='총괄-1229-50'))
+t('만든 창이 스스로 검수하면 막힘', False, [it('name', ONE, by='2', r='상품-1229-08')], '스스로 검수'); t('모르는 창의 검수 번호', False, [it('name', ONE, by='2', r='아무-1229-08')], '어느 창')
+NEW = br('name', lambda: w(C, 'card/make-one.js', '3')); t('넓게 본 뒤 내용이 바뀌면 막힘', False, [it('name', NEW, by='2')], '바뀜', wide=F2()); t('넓은 검토 글이 깨짐', False, [it('name', NEW, by='2')], '못 읽음', wide=[1])
 g(C, 'checkout', '-qf', 'main')
 # main 이 앞서 간 뒤
 g(C, 'checkout', '-qf', 'main'); w(C, 'new.txt', 'n'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'm2'); g(C, 'push', '-q', M, 'main')

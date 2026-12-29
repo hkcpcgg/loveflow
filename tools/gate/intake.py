@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/intake.py · v0.3 시험판 · 261229 · [대표 12/29 10:54 「담당이 정해지면 시스템화」] 만든 창(by)과 파일 담당(owners.json)이 다르면 멈춤 · 담당 창의 대장 번호(ok)가 있으면 그 창 몫까지 받음 · (이전) v0.2 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
+# ★ 현재 버전 ▶ tools/gate/intake.py · v0.4 시험판 · 261229 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치」] 만든 창 · 검수한 창 · 넓게 본 창이 모두 달라야 하고, 고친 것이 닿는 길(wide.py)마다 답이 있어야 묶음 · (이전) v0.3 · [대표 12/29 10:54 「담당이 정해지면 시스템화」] 만든 창(by)과 파일 담당(owners.json)이 다르면 멈춤 · 담당 창의 대장 번호(ok)가 있으면 그 창 몫까지 받음 · (이전) v0.2 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
 # 하는 일: 작업용 저장소에 올라온 것 가운데 「낼 것 목록」에 적힌 가지만 가져와, 지금 main 위에 하나로 묶어 변경안 가지를 만듦.
 # 안 하는 일: main 에 올리지 않음 · 가져온 파일을 실행하지 않음 · 허락 안 된 자리는 하나라도 있으면 통째로 멈춤.
 # 쓰는 법: intake.py <저장소 폴더> <작업용 저장소 주소> <내용 글을 적을 파일>     끝낸 뒤 가지 이름을 한 줄로 찍음
 #          intake.py id <저장소 폴더> <작업용 저장소 주소>     목록 지문만 찍음(비었으면 NOTHING)
-import sys, subprocess, json, re, os, hashlib
-ONLY_ID = sys.argv[1] == 'id'
-REPO, SRC, BODY = (sys.argv[2:4] + [None]) if ONLY_ID else sys.argv[1:4]
+#          intake.py ways <저장소 폴더> <작업용 저장소 주소>   넓은 검토 창이 답을 적을 빈 표를 찍음 › 다 적어 submit 가지에 wide.json 으로 둠
+import sys, subprocess, json, re, os, hashlib, importlib.util
+ONLY_ID, ONLY_WAYS = sys.argv[1] == 'id', sys.argv[1] == 'ways'
+REPO, SRC, BODY = (sys.argv[2:4] + [None]) if ONLY_ID or ONLY_WAYS else sys.argv[1:4]
+_s = importlib.util.spec_from_file_location('wide', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wide.py')); wide = importlib.util.module_from_spec(_s); _s.loader.exec_module(wide)
 OWN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'owners.json'), encoding='utf-8'))
 MAXF, MAXB, MAXQ = 2000, 25 * 1024 * 1024, 12
 LOCK = ('.github/', 'tools/gate/', 'CNAME', '.gitmodules', '.gitattributes')   # 대표만 손으로 바꾸는 자리
@@ -39,7 +41,7 @@ def queue():
     except (ValueError, KeyError, TypeError, AssertionError):
         raise Stop('낼 것 목록을 못 읽음')
     if not L:
-        return []
+        return [], q
     if len(L) > MAXQ:
         raise Stop('한 번에 %d건까지' % MAXQ)
     seen = set()
@@ -55,13 +57,47 @@ def queue():
             raise Stop('%s: 검수 번호가 없음' % b)
         if i.get('by') not in OWN['names']:
             raise Stop('%s: 만든 창 번호(by)가 없음' % b)
+        if who(r) is None:
+            raise Stop('%s: 검수 번호가 어느 창 것인지 모름' % b)
+        if who(r) == i['by']:
+            raise Stop('%s: 만든 창(%s번)이 스스로 검수함' % (b, i['by']))
         o = i.get('ok', [])
         if not isinstance(o, list) or len(o) > 6 or not all(isinstance(x, str) and re.fullmatch(r'(%s)-[0-9]{4}-[0-9]{2,3}' % '|'.join(OWN['names'].values()), x) for x in o):
             raise Stop('%s: 담당 창의 대장 번호(ok)가 이상함' % b)
         if b in seen:
             raise Stop('%s: 두 번 적힘' % b)
         seen.add(b)
-    return L
+    return L, q
+
+
+def who(no):   # 대장 번호 › 창 번호
+    n = re.sub(r'^[0-9]', '', no.split('-')[0])
+    return next((w for w, x in OWN['names'].items() if x == n), None)
+
+
+def broad(q, L, W):   # 넓은 검토: 묶음 전체를 다른 창이 한 번 더 봤는지
+    try:
+        if int(git('cat-file', '-s', q + ':wide.json')) > 200000:
+            raise Stop('넓은 검토 글이 너무 큼')
+        A = json.loads(git('show', q + ':wide.json')); assert isinstance(A, dict)
+    except (ValueError, AssertionError):
+        raise Stop('넓은 검토 글을 못 읽음')
+    except Stop as e:
+        raise e if '너무 큼' in str(e) else Stop('넓은 검토가 없음 · 다른 창이 묶음 전체를 한 번 더 봐야 함')
+    by, no = A.get('by'), str(A.get('no', ''))
+    if by not in OWN['names'] or not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', no) or who(no) != by:
+        raise Stop('넓게 본 창과 그 창의 대장 번호가 맞지 않음')
+    for i in L:
+        if by == i['by']:
+            raise Stop('%s: 만든 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
+        if by == who(i['review']):
+            raise Stop('%s: 검수한 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
+    if A.get('list') != list_id(L):
+        raise Stop('넓은 검토 뒤에 낼 것이 바뀜 · 다시 볼 것')
+    m = wide.missing(W, A.get('ways'))
+    if m:
+        raise Stop('넓은 검토에서 안 본 길 %d개 · %s' % (len(m), ', '.join(clean(x, 80) for x in m[:6])))
+    return by, no
 
 
 def list_id(L):   # 가지 · 판 · 검수 번호로만 정함. 본판이 바뀌거나 제목만 고쳐도 그대로임
@@ -128,7 +164,7 @@ def check(tree, ch):   # 묶은 뒤의 글을 봄 · 실행하지 않음
 
 def main():
     main_sha = git('rev-parse', 'refs/remotes/origin/main')
-    L = queue()
+    L, q = queue()
     if not L:
         print('NOTHING'); return
     if ONLY_ID:
@@ -165,12 +201,17 @@ def main():
     n = len(git('ls-tree', '-r', '--name-only', main_sha).split('\n'))
     if n - len(live) + 1 > max(50, n // 20):
         raise Stop('지워지는 파일이 너무 많음')
+    W = wide.ways(REPO, main_sha, head)
+    if ONLY_WAYS:
+        print(json.dumps({'by': '', 'no': '', 'list': list_id(L), 'ways': {w: {'why': y, 'result': '', 'saw': ''} for w, y in sorted(W.items())}}, ensure_ascii=False, indent=1)); return
+    wb, wn = broad(q, L, W)
     # 이름은 내용으로 정함: 같은 것을 다시 돌려도 새로 안 만듦
     br = 'bot/release-%s' % git('rev-parse', head + '^{tree}')[:12]
     with open(BODY, 'w', encoding='utf-8') as f:
         f.write('| 무엇 | 만든 창 | 가지 | 판 | 검수 | 바뀐 파일 |\n|---|---|---|---|---|---|\n')
         for i, c, d in rows:
             f.write('| %s | %s번 | %s | %s | %s | %d%s |\n' % (clean(i['title'], 80), i['by'], clean(i['branch'], 80), i['sha'][:8], clean(i['review'], 24), c, ' (지움 %d)' % d if d else ''))
+        f.write('\n넓은 검토: %s번 창 · %s · 닿는 길 %d개를 모두 봄\n' % (wb, clean(wn, 24), len(W)))
         f.write('\n시작한 main: %s\n묶은 내용 지문: %s\n목록 지문: %s\n' % (main_sha[:12], git('rev-parse', head + '^{tree}')[:12], list_id(L)))
         if note:
             f.write('\n' + ''.join('+ %s\n' % x for x in note))
