@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
+/* ★ 현재 버전 ▶ card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
+   (이전) card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
    (이전) card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
    (이전) card/make-one.js · v4.7 · 261229 · 2번 상품창 · 실제 사이트의 v4.4(이름 꼭 적기) · v4.5(직접 적은 받는 분에 맞는 인사말)와 아래 v4.6 을 합침
    (이전) card/make-one.js · v4.6 · 261228 · 2번 상품창 · 「새해 · 생일 · 축하 · 감사」 고르기(주소 ?occ=bday|joy|grat) · 결제하고 돌아왔을 때 봉투 화면이 열리던 것 고침 · 철 지난 갈래를 「내 사진」 뒤로 · 「새해 카드 또 만들기」를 보내기 아래로
@@ -45,9 +46,9 @@
   function el(t, c, h) { var e = D.createElement(t); if (c) { e.className = c; } if (h != null) { e.innerHTML = h; } return e; }
   var S = [['art', '1. 카드 그림'], ['who', '2. 받는 분과 인사말'], ['sig', '3. 이름과 서명'], ['env', '4. 확인하고 보내기']];
   var GRP = [
-    ['크리스마스', 'pb07 pa08 pa19 pa18 pa02 pb06 pb01 pb02 pb03 pb04 pb05 pb08 pb09 pb10 pb11 pb12 pa04 pa05 pa07 pa10 pa11 pa13 pa15 pa17 pa20 pm01 pm02 pm03 pm04 pm05 pm06 pm07 pm08 pm09 pm10 pb19 pb20 pb21 pb22 pb23 xtree xsanta xdeer xwreath xsnowman village candle gyul bung yeon'],
-    ['동양풍', 'pa01 pb16 pa03 pa06 pa09 pa14 pa16 pb14 pb17'],
-    ['귀여운', 'pb15 pb13 pb18 pa12 crayon']
+    ['크리스마스', 'pb07 pa08 pa19 pa18 pa02 pb06 pb01 pb02 pb03 pb04 pb05 pb08 pb09 pb10 pb11 pb12 pa04 pa05 pa07 pa10 pa11 pa13 pa15 pa17 pa20 pm01 pm02 pm03 pm04 pm05 pm06 pm07 pm08 pm09 pm10 pb19 pb20 pb21 pb22 pb23 xtree xsanta xdeer xwreath xsnowman village candle gyul bung yeon pb15 pb18 pa12 crayon pb16 pa03 pa06 pa16 pb17'],
+    ['동양풍', 'pb14 pa09 pa14 pa01'],
+    ['귀여운', 'pb13' + (window.LF_NYON ? ' pn09 pn04 pn25 pn23 pn26 pn52 pn02' : '')]   /* v5.4 성탄 트리 · 선물 상자가 든 그림 아홉은 크리스마스 갈래로 */
   ].concat(window.LF_NYON ? [['새해', 'pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn11 pn12 pn13 pn14 pn15 pn16 pn17 pn18 pn19 pn20 pn21 pn22 pn23 pn24 pn25 pn26 pn27 pn28 pn29 pn30 pn31 pn32 pn33 pn34 pn35 pn36 pn37 pn38 pn39 pn40 pn41 pn42 pn43 pn44 pn45 pn46 pn47 pn48 pn49 pn50 pn51 pn52 pn53 pn54 pn55 pn56 pn57 pn58 pn59 pn60 pn61 pn62 pn63 pn64 pn65 pn66 pn67 pn68 pn69 pn70 pn71 pn72 pn73 pn74 pn75 pn76 pn77 sunrise bok']] : []), OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 20일 0시에 저절로 열림(대표 12/15 20:53) */
   var KX = {}, used = {}; ART.forEach(function (a, i) { KX[a.k] = i; });
   var NYF = window.LF_NYON && Date.now() >= Date.UTC(2026, 11, 25, 15, 0, 0);   /* v3.7 대표 16:01 OK ⑤ 12/26 0시(한국)부터 새해 갈래가 먼저 열림 */
@@ -346,7 +347,7 @@
     f.className = 'full f-' + ST.shape + (ST.shape === 'stripe' ? ' xmas' : '') + (pop ? ' pop' : '');
     f.innerHTML = picHtml() + '<div class="bd"><p></p><div class="meta">' + esc($('dt').value || '') + '<div class="frm">' + (fr ? '<span>' + esc(fr) + ' 드림</span>' : '') + hs + '</div></div>' + (MX.voice ? '<button class="vbtn" type="button">▶ 목소리 인사 듣기</button>' : '') + pbiz() + '<div class="oBt"><div class="actsx"></div></div></div><div class="brand"><span><b>사랑흐름</b> 마음 카드</span></div>';
     f.querySelector('p').textContent = step === 'who' && !wmOk() ? '받는 분을 적으면 여기에 인사말이 나와요' : msgFor(R); /* v5.1 적기 전에 가게용 인사말이 먼저 보이던 것 */ var L = actsList(), x = f.querySelector('.actsx');
-    if (L.length && window.LFIcons) { x.appendChild(LFIcons.row(L)); } else if (step === 'env' && xOn === 'shop') { x.innerHTML = '<div class="oEmp">여기에 단추가 생겨요</div>'; }
+    if (L.length && window.LFIcons) { x.appendChild(LFIcons.row(L)); } else if (step === 'env' && xOn === 'shop') { x.innerHTML = '<div class="oEmp">전화 · 길 찾기 버튼이 여기에 나와요</div>'; }
     var v = f.querySelector('.vbtn'); if (v) { v.onclick = function () { new Audio(MX.voice).play()['catch'](function () { }); }; }
     tag({ art: f.querySelector('.pic'), who: f.querySelector('p'), sig: f.querySelector('.meta') }[step], name(step));
   }

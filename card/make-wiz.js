@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-wiz.js · v4.24 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v4.23
+/* ★ 현재 버전 ▶ card/make-wiz.js · v4.25 · 261229 · 2번 상품창 · 성탄 트리가 든 그림을 크리스마스 갈래로 · 「그림 4장 더 보기」의 수를 뺌 · [무손] 그 밖 v4.24
+   (이전) card/make-wiz.js · v4.24 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v4.23
    (이전) card/make-wiz.js · v4.23 · 261229 · 0번 총괄창 · [대표 12/29 09:55 「이름 쓰는 란이 없잖아」 · 12/28 21:47] 카드 수정 · 사업용 길에도 「보내는 분 이름」 칸 · 이름은 꼭 · 손글씨는 한 번 권함(make-one v4.4 와 같게) · [무손] 그 밖 v4.22
    (이전) card/make-wiz.js · v4.22 · 261228 · 2번 상품창 · 갈래 옆 그림 수(○장)를 걷음(대표 12/28 18:21)
    (이전) card/make-wiz.js · v4.21 · 261228 · 2번 상품창 · [대표 12/28 17:05] 새해 갈래와 「내 사진」 먼저 · 철 지난 그림은 뒤로(크리스마스 맨 끝)
@@ -51,10 +52,10 @@
 
   /* ── 그림 갈래 ── */
   var GRP = [
-    { t: '🎄 따뜻한 크리스마스', k: ['pb01','pb02','pb03','pb04','pb05','pb06','pb07','pb08','pb09','pb10','pb11','pb12','pa02','pa04','pa05','pa07','pa08','pa10','pa11','pa13','pa15','pa17','pa18','pa19','pa20'] },
+    { t: '🎄 따뜻한 크리스마스', k: ['pb01','pb02','pb03','pb04','pb05','pb06','pb07','pb08','pb09','pb10','pb11','pb12','pa02','pa04','pa05','pa07','pa08','pa10','pa11','pa13','pa15','pa17','pa18','pa19','pa20','pb15','pb18','pa12','crayon','pb16','pa03','pa06','pa16','pb17'] },
     { t: '✨ 모던', k: ['pm01','pm02','pm03','pm04','pm05','pm06','pm07','pm08','pm09','pm10','pb19','pb20','pb21','pb22','pb23'] },
-    { t: '🏯 우리 멋 · 동양풍', k: ['pa01','pa03','pa06','pa09','pa14','pa16','pb14','pb16','pb17'] },
-    { t: '🧸 귀여운 · 아이', k: ['pb13','pb15','pb18','pa12','crayon'] },
+    { t: '🏯 우리 멋 · 동양풍', k: ['pa01','pa09','pa14','pb14'] },
+    { t: '🧸 귀여운 · 아이', k: ['pb13'] },
     { t: '🖍️ 그린 그림', k: ['xtree','xsanta','xdeer','xwreath','xsnowman','village','gyul','bung','yeon','candle'] },
     /* 대표 12/15 20:53 · 12/17 10:38 새해 카드는 12월 20일에 엶 — 그때까지 갈래와 그림을 안 보임(여는 일은 유료 안내와 함께) */
     { off: !window.LF_NYON, ny: 1, t: '🌅 새해 · 연하장', k: ['pn01','pn02','pn03','pn04','pn05','pn06','pn07','pn08','pn09','pn10','pn11','pn12','pn13','pn14','pn15','pn16','pn17','pn18','pn19','pn20','pn21','pn22','pn23','pn24','pn25','pn26','pn27','pn28','pn29','pn30','pn31','pn32','pn33','pn34','pn35','pn36','pn37','pn38','pn39','pn40','pn41','pn42','pn43','pn44','pn45','pn46','pn47','pn48','pn49','pn50','pn51','pn52','pn53','pn54','pn55','pn56','pn57','pn58','pn59','pn60','pn61','pn62','pn63','pn64','pn65','pn66','pn67','pn68','pn69','pn70','pn71','pn72','pn73','pn74','pn75','pn76','pn77','sunrise','bok'] }
@@ -81,7 +82,7 @@
       if (NYF && gi === 1) { h += PB; }
       var on = !!OPEN[gi];
       var pos = sg === gi ? g.i.indexOf(+ST.cover) : -1, cnt = Math.max(MORE[gi] || STEP, pos >= 0 ? Math.ceil((pos + 1) / STEP) * STEP : 0), rest = g.i.length - cnt;
-      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + '</span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button>' + (on && g.ny && NYP ? '<p style="margin:8px 4px;font-size:14px;font-weight:700;color:#7D1F2A">' + NYP + '</p>' : '') + '<div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 ' + Math.min(STEP, rest) + '장 더 보기 ▼</button>' : '') + '</div>';
+      h += '<div class="wzg' + (on ? ' open' : '') + '"><button type="button" class="wzgh" data-g="' + gi + '"><span>' + g.t + '</span>' + (sg === gi ? '<em>✓ 여기서 골랐어요</em>' : '') + '<i>' + (on ? '접기 ▲' : '펼치기 ▼') + '</i></button>' + (on && g.ny && NYP ? '<p style="margin:8px 4px;font-size:14px;font-weight:700;color:#7D1F2A">' + NYP + '</p>' : '') + '<div class="wzgb">' + (on ? g.i.slice(0, cnt).map(artBtn).join('') : '') + '</div>' + (on && rest > 0 ? '<button type="button" class="wzmore" data-g="' + gi + '">그림 더 보기 ▼</button>' : '') + '</div>';
     });
     if (!NYF) { h += PB; }
     $('arts').innerHTML = h;
