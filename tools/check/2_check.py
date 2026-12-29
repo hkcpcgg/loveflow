@@ -85,7 +85,7 @@ def make_flow(b, base, art, res, cok):
         body = pg.evaluate("[...document.querySelectorAll('#oR [data-s]')].filter(e=>e.dataset.s!=='art').map(e=>e.innerText).join(' ')")
         for w in XMAS:
             if w in body: xm.append(f'{step}:{w}')
-        two = pg.evaluate("""()=>[...document.querySelectorAll('#oR button, .lfpo button')].filter(b=>b.offsetParent&&b.offsetWidth&&!b.classList.contains('oH')&&!b.classList.contains('oNx')).filter(b=>{const r=document.createRange();r.selectNodeContents(b);const ys=[...r.getClientRects()].filter(x=>x.width>1).map(x=>x.top+x.height/2).sort((a,b)=>a-b);const lh=parseFloat(getComputedStyle(b).fontSize)||14;return ys.length>1&&ys[ys.length-1]-ys[0]>lh*0.9}).map(b=>b.innerText.trim().slice(0,16))""")
+        two = pg.evaluate("""()=>[...document.querySelectorAll('#oR button, .lfpo button')].filter(b=>b.offsetParent&&b.offsetWidth&&!b.classList.contains('oH')&&!b.closest('.oNx,.oX')).filter(b=>{const r=document.createRange();r.selectNodeContents(b);const ys=[...r.getClientRects()].filter(x=>x.width>1).map(x=>x.top+x.height/2).sort((a,b)=>a-b);const lh=parseFloat(getComputedStyle(b).fontSize)||14;return ys.length>1&&ys[ys.length-1]-ys[0]>lh*0.9}).map(b=>b.innerText.trim().slice(0,16))""")
         lines.extend(two)
         inf = max(inf, pg.evaluate("[...document.querySelectorAll('*')].filter(e=>e.offsetParent&&getComputedStyle(e).animationIterationCount==='infinite').length"))
     look('1')
