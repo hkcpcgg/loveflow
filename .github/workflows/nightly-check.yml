@@ -1,4 +1,5 @@
-# ★ 현재 버전 ▶ .github/workflows/nightly-check.yml · v1.1 · 261228 · [0번 총괄창 · 대표 12/28 22:21] 상품 시험 셋(카카오톡 길 · 무료와 유료 · 이름 꼭)을 매일 밤 함께 돌림 · 5번 운영창 검수 전
+# ★ 현재 버전 ▶ .github/workflows/nightly-check.yml · v1.2 · 261229 · [0번 총괄창 · 공정 13번] 늦거나 걸러지면 두 시간 뒤와 네 시간 뒤에 다시 봄 · 이 밤에 이미 돌았으면 쉼 · 5번 운영창 검수 전
+# (이전) .github/workflows/nightly-check.yml · v1.1 · 261228 · [0번 총괄창 · 대표 12/28 22:21] 상품 시험 셋(카카오톡 길 · 무료와 유료 · 이름 꼭)을 매일 밤 함께 돌림 · 5번 운영창 검수 전
 # (이전) v1 · 261213 · [총괄-1213-37 ④] 매일 밤 자동 전수 점검
 # 새벽 3시 41분(한국 시각)에 loveflow · uriyagi main 을 받아 tools/check/std21.py(표준 v2.1 전수)를 돌림
 # 결과: 실행 화면 「Summary」에 숫자 · 걸린 곳 · std21.json 은 내려받기(7일 보관) · 화면 오류가 있으면 빨간 표시(실패)
@@ -6,14 +7,40 @@ name: 매일 밤 전수 점검
 on:
   schedule:
     - cron: '41 18 * * *'
+    - cron: '41 20 * * *'
+    - cron: '41 22 * * *'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: nightly-check
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
+  need:   # 이 밤에 이미 돌았으면 쉼 · 알아볼 수 없으면 돎
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      go: ${{ steps.need.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: need
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          r=run
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            r=$( (gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=std21&per_page=20" || true) | python3 tools/check/night_need.py || echo run )
+          fi
+          echo "go=$r" >> "$GITHUB_OUTPUT"
+          echo "밤 점검: $r" >> "$GITHUB_STEP_SUMMARY"
   check:
+    needs: need
+    if: always() && needs.need.outputs.go != 'skip'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -52,6 +79,8 @@ jobs:
           echo "화면 오류 $n"
           test "${n:-1}" = "0"
   product:   # 카카오톡 이름을 단 브라우저로 길 서른넷 + 끝나는 날 여섯 자리 · 무료와 유료 · 이름 꼭 · 하나라도 틀리면 빨간 표시(실패) · 실제 카카오톡은 아님
+    needs: need
+    if: always() && needs.need.outputs.go != 'skip'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
