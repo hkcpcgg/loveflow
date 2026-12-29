@@ -128,7 +128,7 @@ addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowLeft')press(1
 /* 지금 누를 것: 2 만세 = 양쪽 꼭대기 · 1 밀기 = 내려가는 동안(맨 아래를 조금 지날 때까지) · 둘째 = 곧 누를 것 */
 function zone(){if(G.ph!=='ride'||G.i<0||G.i>=NH)return[0,0];const a=Math.abs(G.th),rise=G.th*G.w>0;
  if(G.loop){if(a>112*D)return[2,1];if(!rise)return[1,0];return a<.6?[1,2]:[0,2]}
- const q=a/G.A;return rise?(q>.7?[2,1]:q<.36?[1,2]:[0,2]):q>.84?[2,1]:[1,0]}
+ const q=a/G.A;if(G.i===0&&!rise&&q>.84)return[0,1];return rise?(q>.7?[2,1]:q<.36?[1,2]:[0,2]):q>.84?[2,1]:[1,0]}
 function endZone(){const z=G.cur;if(!z)return;G.cur=null;const j=z.k===2?1:0,g=Math.round(z.pt),f=Math.round(z.fp);G.me[j]+=g;G.db[j]+=f;G.num.push({t:0,m:g,d:f});if(z.k===2)endHalf();show()}
 function endHalf(){}
 /* 상대 솜씨: 버튼마다 조금씩 늦게 누르고, 어떤 때는 덜 누름 · 손님 점수를 보지 않음 */
@@ -169,7 +169,7 @@ function beat(dt){if(!AC||!G.run||G.ph!=='ride')return;bt-=dt;if(bt>0)return;con
 function finish(){G.run=false;G.ph='wait';const m=Math.round(G.me[0]+G.me[1]),d=Math.round(G.db[0]+G.db[1]);$('endTitle').textContent=m>d?'내가 이겼어요! ⛵':m<d?'아쉽게 졌어요':'비겼어요';$('endSub').textContent=`나 ${m}점 · 상대 ${d}점`;$('endCat').innerHTML=[['',' 나',ON],['⛵ 밀기',Math.round(G.me[0])+'점',Math.round(G.db[0])+'점'],['🙌 만세',Math.round(G.me[1])+'점',Math.round(G.db[1])+'점']].flat().map((x,i)=>`<span class="c${i}">${x}</span>`).join('')+`<p>만점은 ${NH*100}점 · 가장 높이 ${Math.round(G.mxh)}m</p>`;$('pEnd').classList.remove('hidden');$('tip').classList.add('hidden');if(m>=d)[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.5,.07,'triangle'),i*150))}
 function ui(){const t=$('tip'),z=G.run?G.z:0,n=G.nx,q=G.cur;$('push').classList.toggle('on',G.run&&z===1);$('yell').classList.toggle('on',G.run&&z===2);$('push').classList.toggle('soon',G.run&&!z&&n===1);$('yell').classList.toggle('soon',G.run&&!z&&n===2);
  [['push',1],['yell',2]].forEach(([i,k])=>$(i).querySelector('i').style.width=(q&&q.k===k?q.sh*100:0)+'%');
- if(!G.run)return;let s='';if(G.ph==='board')s='안전바를 내렸어요 · 출발!';else if(G.ph==='brake'||G.ph==='out')s='천천히 멈춰요';else if(G.i<0)s='살살 흔들흔들 · 곧 높아져요';else if(z===1)s=q&&q.sh>=1?'밀기 만점!':'내려간다! 밀기 버튼';else if(z===2)s=q&&q.sh>=1?'만세 만점!':'꼭대기! 만세 버튼';else s='곧 꼭대기 · 만세 준비';
+ if(!G.run)return;let s='';if(G.ph==='board')s='안전바를 내렸어요 · 출발!';else if(G.ph==='brake'||G.ph==='out')s='천천히 멈춰요';else if(G.i<0)s='살살 흔들흔들 · 곧 높아져요';else if(z===1)s=q&&q.sh>=1?'밀기 만점!':'내려간다! 밀기 버튼';else if(z===2)s=q&&q.sh>=1?'만세 만점!':'꼭대기! 만세 버튼';else s=n===1?'곧 내려가요 · 밀기 준비':'곧 꼭대기 · 만세 준비';
  if(t.textContent!==s)t.textContent=s;t.classList.remove('hidden');$('hi').textContent=Math.max(1,Math.round(B(7.4,vD(7.4)-1.8,0)[1]))+' m'}
 /* ── 보는 자리: 타는 동안은 맨 끝자리 내 눈 · 타기 전과 내린 뒤만 바깥 ── */
 function cam(){const tl=.27,th=G.th,a=th+tl*(1-cl((th-.55)/.75,0,1)*(1-cl((th-2.1)/.9,0,1))*.62),eye=B(8.35,vD(8.35)-2.35,0),k=cl(Math.abs(G.w)/2.6,0,1);
