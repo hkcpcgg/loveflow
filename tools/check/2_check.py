@@ -73,7 +73,10 @@ def make_flow(b, base, art, res, cok):
     pg.on('pageerror', lambda e: errs.append(str(e)[:80]))
     pg.on('response', lambda r: bad.append(r.url) if r.status >= 400 and 'loveflow' in r.url else None)
     pg.goto(f'{base}/card/make.html?one=1&ev=gift26&art={art}', wait_until='domcontentloaded', timeout=45000); pg.wait_for_timeout(4500)
-    def H(k): pg.click(f'#oR [data-s="{k}"] .oH'); pg.wait_for_timeout(900)
+    def H(k):
+        pg.click(f'#oR [data-s="{k}"] .oH'); pg.wait_for_timeout(900)
+        n = pg.locator('.oSq .n')   # 이름만 적으면 뜨는 손글씨 창은 「손글씨 없이 계속하기」
+        if n.count(): n.click(); pg.wait_for_timeout(900)
     won = []; xm = []; lines = []; inf = 0
     def look(step):
         nonlocal inf
@@ -117,7 +120,7 @@ def make_flow(b, base, art, res, cok):
         ev = re.search(r'card/env\.js · v([0-9.]+)', http(envsrc)[1]).group(1) if envsrc else '?'
     except Exception:
         ev = '?'
-    (r['ok'] if ev in ('3.19', '3.20') else r['fail']).append(f'8 봉투 부품 원본 v{ev}({art})')
+    (r['ok'] if ev in ('3.19', '3.20', '3.21') else r['fail']).append(f'8 봉투 부품 원본 v{ev}({art})')
     free = pg.evaluate("Date.now()") < FREE_END; won7 = re.search(r'[0-9,]{3,}\s*원', box['t'])
     if free: ok12 = '선물권 사용하기' in box['go'] and not won7 and '\n' not in box['go'] and 50 <= box['h'] <= 58 and not box['pw']
     else: ok12 = '29,900원' in box['t'] and box['go'] and '\n' not in box['go'] and 50 <= box['h'] <= 58 and any('카드' in x for x in box['pw']) and any('계좌' in x for x in box['pw'])
