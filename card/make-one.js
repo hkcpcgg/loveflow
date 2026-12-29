@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
+/* ★ 현재 버전 ▶ card/make-one.js · v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
+   (이전) card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
    (이전) card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
    (이전) card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
    (이전) card/make-one.js · v4.7 · 261229 · 2번 상품창 · 실제 사이트의 v4.4(이름 꼭 적기) · v4.5(직접 적은 받는 분에 맞는 인사말)와 아래 v4.6 을 합침
@@ -42,6 +43,7 @@
 (function () {
   'use strict';
   if (!window.LF_ONE || !window.ST) { return; }
+  var ED = !!new URLSearchParams(location.search).get('edit');   /* v5.5 이미 만든 카드를 이 네 칸에서 수정 */
   var D = document, Q = new URLSearchParams(location.search), G = '#E3BE74', step = 'art', opened = false, sent = false, done = {}, edit = false, artG = 0, artIn = false, gk = '고객께', gi = 0, auto = '';
   function el(t, c, h) { var e = D.createElement(t); if (c) { e.className = c; } if (h != null) { e.innerHTML = h; } return e; }
   var S = [['art', '1. 카드 그림'], ['who', '2. 받는 분과 인사말'], ['sig', '3. 이름과 서명'], ['env', '4. 확인하고 보내기']];
@@ -284,7 +286,7 @@
   function evOnly() { try { var e = window.LFRoute && LFRoute.ev('card'); return e ? (e.only || '') : 'xmas'; } catch (e2) { return 'xmas'; } }   /* v3.9 지금 열린 마음 카드 행사의 갈래 */
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
   function free7() { try { return !!(window.LFRoute && LFRoute.decide('card', nyArt() ? 'ny' : 'xmas').free); } catch (e) { return false; } }   /* v3.0 총괄-1219-40 D-15 12/25까지 크리스마스 무조건 무료 · 몇 번이든 — 판정은 공통 부품(lf/route.js) · 「이미 쓰셨어요」 · 무료 길의 금액 말 걷음(대표 17:19) */
-  function tell() { var g = $('oG'); if (nyArt() && !free7()) { g.hidden = true; g.textContent = ''; return; }   /* v3.6 D-14 · routes 원칙 1 — 값은 7번 맨 끝 상자에서만(위 띠 · 그림 고르는 자리 · 6번에서 값 걷음) */ if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
+  function tell() { var g = $('oG'); if (ED) { g.hidden = true; return; }   /* v5.5 이미 만든 카드 — 무료 · 값 말 없음 */ if (nyArt() && !free7()) { g.hidden = true; g.textContent = ''; return; }   /* v3.6 D-14 · routes 원칙 1 — 값은 7번 맨 끝 상자에서만(위 띠 · 그림 고르는 자리 · 6번에서 값 걷음) */ if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
   try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { if (!(n > 0)) { return; } NYN = Number(n).toLocaleString('ko-KR'); arts(); tell(); }); } } catch (e) { }
 
   /* 보내기 — 같은 화면에서 */
@@ -407,8 +409,8 @@
 
   /* ── 만들던 것 — 묻는 창 없이 그대로 이어지고, 「새로 만들기」 하나만 ── */
   var KT = 0, NO = false;
-  function keep() { if (NO || sent) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = { at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
-  function wipe() { NO = true; clearTimeout(KT); idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
+  function keep() { if (NO || sent || ED) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = { at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
+  function wipe() { NO = true; clearTimeout(KT); if (ED) { return; }   /* v5.5 수정하는 동안 따로 만들던 카드를 지우지 않음 */ idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
   function start() {
     if (sent || (window.SENT && SENT.length && $('sendp').classList.contains('on'))) { sent = true; done.env = 1; window.cur = 2; mode('group'); open('send'); try { share(); } catch (eS) { } return; }   /* v4.1 결제를 마치고 돌아온 분 — 보내기 단추가 이미 준비됐으면 1번으로 되돌리지 않음(뜨는 차례에 따라 1번으로 가 버리던 것) */
     var a = Q.get('art'); if (a && KX[a] != null) { ST.cover = KX[a]; done.art = 1; artIn = true; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); }
@@ -417,8 +419,19 @@
     var oc0 = Q.get('occ'); if (oc0 && OCC[oc0]) { ST.occ = oc0; try { autoShape(); nyPack(); } catch (eO) { } }   /* v4.4 */
     window.cur = 2; mode('group'); pick(0); open(a && done.art ? 'who' : 'art'); window.scrollTo(0, 0);
   }
+  /* v5.5 카드 수정하기 — make-edit.js 가 저장된 카드를 채운 뒤 부름 · 받는 분 · 인사말 · 서명 · 봉투 · 사진은 저장한 그대로 */
+  window.LFOne = {
+    edit: function (to) {
+      mode('group'); window.cur = 2; ST.fam = 0; ST.whoI = null; if (to) { an.value = to; } gk = kindOf(an.value.trim()); if (!greOf(gk).length) { gk = '가족 · 지인'; }
+      gi = Math.max(0, greOf(gk).indexOf(mine())); sigAsked = true; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } });
+      done = { art: 1, who: 1, msg: 1, sig: hasSig() ? 1 : 0, env: 1 }; go6.innerHTML = '<b>수정한 카드 저장하기 ›</b><small>보낸 주소는 그대로예요</small>';
+      one.style.visibility = ''; open('art'); window.scrollTo(0, 0);
+    },
+    fail: function () { ED = false; one.style.visibility = ''; start(); }
+  };
   function boot() {
     var busy = /lfpay|paymentKey|orderId|cpay=|gno=|gfail=/.test(location.search);
+    if (ED) { one.style.visibility = 'hidden'; return; }   /* v5.5 make-edit.js 가 카드를 받아 온 뒤 LFOne.edit 로 엶 */
     if (typeof idb !== 'function') { start(); return; }
     idb(function (db) {
       if (!db) { start(); return; }
