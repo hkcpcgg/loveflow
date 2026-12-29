@@ -23,6 +23,7 @@ mk day lf/route.js "end: '2027-01-16T00:00:00+09:00'" "end: '2027-01-21T00:00:00
 mk kakao lf/frame.js "if (gU || gS === 'gift26'" "if (gU && gS === 'gift26'"
 mk paid lf/route.js "end: '2027-01-16T00:00:00+09:00', doors: 'ev'" "end: '2027-01-16T00:00:00+09:00', doors: 'all'"
 mk name card/make-one.js "return !!nf.value.trim();" "return !!(ST.hw.sig || named1());"
+mk wiz card/make-wiz.js "show: ['.meta2', '.pad'" "show: ['.pad'"
 mk gone std/check/kakao-gift.js
 printf '8\tgate-1\t%s\n' "${H[day]}" >> "$W/list"
 GITHUB_STEP_SUMMARY="$W/sum" GH_TOKEN=secret bash tools/gate/product.sh "$W/list" "$W/out"
@@ -32,7 +33,8 @@ t "끝나는 날을 한 곳만 바꾸면 막힘(12/25 사고)" "상품 시험 �
 t "카카오톡 안에서 선물 손님께 결제 안내가 뜨면 막힘" "상품 시험 틀림*" "$(g kakao)"
 t "결제할 분이 무료가 되면 막힘" "상품 시험 틀림*" "$(g paid)"
 t "이름 없이 서명만으로 넘어가면 막힘" "상품 시험 틀림*" "$(g name)"
+t "카드 수정 화면에 이름 칸이 없으면 막힘(12/29 일)" "상품 시험 틀림*" "$(g wiz)"
 t "시험을 지우면 막힘" "시험이 없어짐*" "$(g gone)"
-t "묶음만 봄" 6 "$(ls "$W/out" | wc -l)"
+t "묶음만 봄" 7 "$(ls "$W/out" | wc -l)"
 t "돌던 자리를 안 남김" 1 "$(git worktree list | wc -l)"
 echo "된다 $ok · 안 된다 $ng"; rm -rf "$W"; [ $ng = 0 ]

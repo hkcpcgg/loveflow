@@ -5,7 +5,7 @@ t(){ if [ "$2" = "$3" ]; then ok=$((ok+1)); echo "된다    · $1"; else ng=$((n
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 git init -q --bare o.git; git init -q --bare work.git; git -C o.git config uploadpack.allowAnySHA1InWant true
 git init -q -b main w; cd w; git remote add origin ../o.git; git remote add work ../work.git
-mkdir -p tools/gate r/C-01; cp "$G"/*.sh "$G"/*.py tools/gate/
+mkdir -p tools/gate r/C-01; cp "$G"/*.sh "$G"/*.py "$G"/*.json tools/gate/
 cat > tools/rooms.py <<'P'
 import os,shutil
 if os.environ.get('GH_TOKEN'): raise SystemExit('열쇠가 넘어옴')
@@ -28,7 +28,7 @@ run(){ # $1 가지 · $2 판 · $3 낸 이 · $4 bot · $5 다른 저장소
 push(){ git push -q origin "$1:refs/heads/$2"; }
 # 묶음
 git checkout -q -b fix main; echo new > n.txt; git add -A; git commit -qm fix; F=$(git rev-parse HEAD); git push -q work fix
-git checkout -q --orphan sub; git rm -rfq . ; printf '{"items":[{"branch":"fix","sha":"%s","review":"5운영-1228-01","title":"고침"}]}' $F > queue.json; git add queue.json; git commit -qm q; git push -q work sub:submit; git checkout -q -f main
+git checkout -q --orphan sub; git rm -rfq . ; printf '{"items":[{"branch":"fix","sha":"%s","review":"5운영-1228-01","by":"0","title":"고침"}]}' $F > queue.json; git add queue.json; git commit -qm q; git push -q work sub:submit; git checkout -q -f main
 BR=$(python3 -I tools/gate/intake.py . "$SRC" "$W/b"); H=$(git rev-parse $BR); push $BR $BR; git branch -qD $BR
 t "상품 시험 결과가 없으면 묶음은 실패" failure "$(run $BR $H)"
 mkdir -p "$W/product"; echo "상품 시험 틀림 · kakao-gift.js · 끝나는 날" > "$W/product/$H"

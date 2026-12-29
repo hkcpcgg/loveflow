@@ -1,4 +1,5 @@
-/* v1 · 261228 0번 총괄창 · 보내는 분 이름이 비면 카드 만들기가 다음으로 못 넘어가는지(대표 12/28 21:45 「이름을 안 쓰면 안 넘어가게」) · 자물쇠가 저절로 돌림
+/* v1.1 · 261229 0번 총괄창 · [대표 12/29 9:55] 새로 만들기 하나만 보다가 카드 수정 화면의 구멍을 놓침 › 수정 · 사업용이 쓰는 화면(make-wiz)도 함께 봄
+   (이전) v1 · 261228 0번 총괄창 · 보내는 분 이름이 비면 카드 만들기가 다음으로 못 넘어가는지(대표 12/28 21:45 「이름을 안 쓰면 안 넘어가게」) · 자물쇠가 저절로 돌림
    쓰는 법: node std/check/name-must.js  (「틀림 0」 아니면 올리지 않음 · 저장 안 함 · 서버 답은 가짜) */
 const { chromium } = require('playwright'); const path=require('path'), fs=require('fs');
 const ROOT=process.env.LF_ROOT||path.resolve(__dirname,'../..'), L='https://www.loveflow.ai.kr';
@@ -22,4 +23,13 @@ for(const [nm,name,draw] of [['빈칸',''],['빈칸만 여러 개','   '],['서�
  if(!name.trim()){ ok(a0&&await at(),nm+' · 다음으로 안 넘어감'); await head('env'); await p.waitForTimeout(700); await head('send'); await p.waitForTimeout(700); ok(a0&&await at(),nm+' · 봉투 · 보내기를 바로 눌러도 안 넘어감'); }
  else { const w=await p.$('.oSq .n'); ok(!!w,nm+' · 손글씨를 한 번 권함'); if(w)await w.click(); await p.waitForTimeout(900); ok(!(await at()),nm+' · 「손글씨 없이 계속하기」로 넘어감'); }
  ok(!errs.length,nm+' · 화면 오류 0 '+(errs[0]||'')); await ctx.close();}
+/* 카드 수정 · 사업용이 쓰는 화면 — 이름 칸이 보이고, 비면 못 넘어가고, 이름이 있으면 넘어감 */
+for(const q of ['one=0','biz=1']){ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}), p=await ctx.newPage();
+ await p.route('**/*',r=>{const u=new URL(r.request().url()); if(u.hostname!=='www.loveflow.ai.kr')return r.abort(); let x=decodeURIComponent(u.pathname); if(x.endsWith('/'))x+='index.html'; const f=path.join(ROOT,x); return fs.existsSync(f)?r.fulfill({path:f}).catch(()=>{}):r.fulfill({status:404,body:''});});
+ await p.goto(L+'/card/make.html?'+q+'&art=pn01',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(3000);
+ const T=()=>p.evaluate(()=>(document.getElementById('wzT')||{}).textContent||''), nx=async()=>{await p.evaluate(()=>{const n=document.getElementById('wzNext'); if(n)n.click();}); await p.waitForTimeout(700);};
+ for(let i=0;i<10&&!/이름과 서명/.test(await T());i++){ if(i===0&&q==='biz=1')await p.evaluate(()=>{const a=[...document.querySelectorAll('#lfBiz button')].find(x=>/아니/.test(x.textContent)); if(a)a.click();}); await nx(); }
+ const nm='옛 화면 '+q; ok(/이름과 서명/.test(await T()),nm+' · 이름 차례까지 감'); ok(await p.isVisible('#from').catch(()=>false),nm+' · 이름 칸이 보임');
+ await p.evaluate(()=>{const n=document.getElementById('from'); n.value=''; n.dispatchEvent(new Event('input',{bubbles:true}));}); await nx(); ok(/이름과 서명/.test(await T()),nm+' · 빈칸 · 다음으로 안 넘어감');
+ await p.evaluate(()=>{const n=document.getElementById('from'); n.value='홍길동'; n.dispatchEvent(new Event('input',{bubbles:true}));}); await nx(); const w=await p.$('.oSq .n'); if(w){await w.click(); await p.waitForTimeout(700);} ok(!/이름과 서명/.test(await T()),nm+' · 이름이 있으면 넘어감'); await ctx.close(); }
 console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();
