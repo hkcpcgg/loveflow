@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ poster/index.html · v3.10 · 261227 · 2번 상품창 · 결제 전 홍보 페이지: 다른 분께는 「준비하고 있어요」 · 만든 분께는 위에 「지금은 나만 볼 수 있어요 · 결제하고 공개하기」(카드 서버 v24 짝) · [무손] 그 밖 v3.9 -->
+<!-- ★ 현재 버전 ▶ poster/index.html · v3.11 · 261230 · 2번 상품창 · [총괄-1229-14 ⑥] 만든 분 화면을 명함과 같은 구성으로(보내기 · 관리 · 맨 아래 한 줄 · poster/own.js) · 받는 분 화면은 그대로 -->
+<!-- (이전) poster/index.html · v3.10 · 261227 · 2번 상품창 · 결제 전 홍보 페이지: 다른 분께는 「준비하고 있어요」 · 만든 분께는 위에 「지금은 나만 볼 수 있어요 · 결제하고 공개하기」(카드 서버 v24 짝) · [무손] 그 밖 v3.9 -->
 <!-- (이전) poster/index.html · v3.9 · 261225 · 상품 공사 · [총괄-1225-10 끝까지 점검] 견본 날짜가 지나면 같은 요일로 7일씩 뒤로 옮겨 「지난 행사」로 보이지 않게(견본만 · 손님 것은 그대로) · 미리 보기 그림을 홍보 페이지 것으로 · [무손] 그 밖 v3.8 -->
 <!-- (이전) poster/index.html · v3.8 · 261215 00:45 · 총괄 · 대표 00:26 견본 맨 위 띠 걷고 맨 아래 「모바일 홍보 페이지 만들기 ›」 한 줄만 · [무손] v3.7 전부 -->
 <!-- ★ poster/index.html · v3.7 · 261214 · [대표 20:58] 공유하기 · 신고 한 줄 · 아래 단추 홈 = 홈페이지 있으면 그리로 · 단추 줄이 있으면 「홈페이지 보기」 줄 뺌 · [무손] 그 밖 main 판 전부 -->
@@ -51,6 +52,7 @@
     <div id="posterBox"></div>
     <div class="note soft" id="pastNote" style="display:none;margin-top:12px">이 행사는 지났어요. 함께해 주셔서 고마워요.</div>
     <div class="acts" id="acts"></div>
+    <div id="own" style="display:none"><p id="ownT" style="font-size:14px;color:var(--ink2);text-align:center;margin:18px 0 0"></p><div id="ownBar"></div><div id="ownFoot"></div></div>
     <nav class="dock" id="dock" style="display:none" aria-label="바로 연결"></nav>
     <section class="box" id="links"></section>
     <div class="exnote" id="exNote" style="display:none"><a href="/poster/make.html">모바일 홍보 페이지 만들기 ›</a></div>
@@ -77,6 +79,7 @@
 <script src="/my/qrcode.js?v=1"></script>
 <script src="/poster/art.js?v=2.4"></script>
 <script src="/lf/fold.js?v=0.3"></script>
+<script src="/poster/own.js?v=1"></script>
 <script>
 var L=window.LFPoster, e=L.esc;
 var IC2={   /* 우리 이야기 card/pkg.js v2.8 IC2 그대로 옮김(가지 home5-1214 · 우리-1214-18) — UriParts.bar 나오면 그것을 부름 */
@@ -138,7 +141,7 @@ function paint(){
   var l='';
   if(p.home&&!d.length){ l+='<button class="go" type="button" onclick="goOut(\'home\')"><span>홈페이지 보기<small>'+e(hostOf(p.home))+'</small></span><span class="ar">›</span></button>'; }
   $('links').innerHTML=l; $('links').style.display=l?'':'none';   /* v3.2 고객 결과물: 「홍보 페이지 만들기」 우리 유도 걷음 · 맨 아래 두 줄은 공통 틀 */
-  if(mine){ $('mine').style.display='block'; $('mineT').textContent='내가 만든 홍보 페이지예요 · 열어 본 횟수 '+(DATA.opens||0)+'번'; $('editBtn').href='/poster/make.html?p='+PID; if(DATA.unpaid){ [].forEach.call($('mine').querySelectorAll('button'),function(b){ if(/QR/.test(b.textContent)){ b.style.display='none'; } }); } }
+  if(mine){ ownBar(); $('mineT').textContent='내가 만든 홍보 페이지예요 · 열어 본 횟수 '+(DATA.opens||0)+'번'; $('editBtn').href='/poster/make.html?p='+PID; if(DATA.unpaid){ [].forEach.call($('mine').querySelectorAll('button'),function(b){ if(/QR/.test(b.textContent)){ b.style.display='none'; } }); } }
   document.title=(p.title||'모바일 홍보 페이지')+' · 사랑흐름';
 }
 function hostOf(u){var m=/^https?:\/\/([^\/?#]+)/i.exec(u||'');return m?m[1].replace(/^www\./,''):'';}
@@ -161,6 +164,12 @@ function sendRep(){
   fetch(L.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'preport',p:PID,why:why})})
     .then(function(r){return r.json();}).then(function(d){ closeSheet(); toast(d&&d.ok?'신고가 접수됐어요. 고마워요.':'신고를 보내지 못했어요. 잠시 뒤 다시 해 주세요.'); })
     .catch(function(){ toast('신고를 보내지 못했어요. 잠시 뒤 다시 해 주세요.'); });
+}
+function ownBar(){   /* v3.11 부품을 못 받으면 앞의 단추(#mine · 공유하기)를 그대로 보임 */
+  function no(){ $('mine').style.display='block'; }
+  if(!window.LFPosterOwn){ no(); return; }
+  $('ownT').textContent='내가 만든 홍보 페이지예요 · 열어 본 횟수 '+(DATA.opens||0)+'번';
+  LFPosterOwn($('ownBar'),$('ownFoot'),{edit:'/poster/make.html?p='+PID,send:shareIt,copy:copyLink,qr:qrDown,home:1,move:1,unpaid:DATA.unpaid},function(){ $('own').style.display='block'; $('acts').style.display='none'; },no);
 }
 function copyLink(){
   function ok(){toast('링크를 복사했어요');} function fail(){toast('링크를 복사하지 못했어요');}

@@ -1,5 +1,6 @@
 # 모바일 홍보 페이지(poster) 끝까지 점검 v1 · 2상품 · 2026-12-25 (총괄-1225-10 · 틀은 2_check.py)
-# 쓰는 법: python3 tools/check/2_poster.py [--base=https://www.loveflow.ai.kr] [--json=out.json] [--shots=폴더] [--prove]
+# v1.1 261230 만든 분 화면이 공통 구성(poster/own.js · 우리 이야기 card/mini.js)으로 바뀐 것에 맞춤 · 부품을 못 받았을 때(32) 더함 · --uri=<uriyagi 받은 폴더> 를 주면 부품을 그 폴더 것으로
+# 쓰는 법: python3 tools/check/2_poster.py [--uri=폴더] [--base=https://www.loveflow.ai.kr] [--json=out.json] [--shots=폴더] [--prove]
 #   만들기 › 명함 불러오기 › 저장 › 공유 › 받은 분 열기 › 수정 › 옮기기 · 인쇄 QR 까지 한 줄로 돌림
 # 서버는 흉내(loveflow-server card/Code.gs 의 posterClean_ · posterSave_ · posterGet_ 규칙을 그대로 옮김) — 진짜 홍보 페이지를 만들지 않음
 #   script.google.com 으로 가는 것 가운데 흉내에 없는 것은 모두 막음(막은 것은 끝에 적음) · 방문 통계도 막음
@@ -111,6 +112,8 @@ class T:
         c = s.b.new_context(viewport={'width': w, 'height': h}, is_mobile=True, has_touch=True, user_agent=ua, ignore_https_errors=True, accept_downloads=True, locale='ko-KR', timezone_id='Asia/Seoul')
         if when: c.add_init_script(CLK % when)
         c.add_init_script(SHARE); c.add_init_script(SLOW); c.route('**/script.google.com/**', s.f.route)
+        U = next((a[6:] for a in sys.argv if a.startswith('--uri=')), '')
+        if U: c.route('https://uriyagi.kr/card/mini.js*', lambda r: r.fulfill(status=200, content_type='application/javascript', body=open(U + '/card/mini.js', encoding='utf-8').read()))
         c.route(re.compile(r'google-analytics|googletagmanager|analytics\.google'), lambda r: r.abort())
         return c
     def page(s, c, path, wait=2500):
@@ -165,6 +168,10 @@ def to(pg, n):
         if step(pg) == n: return True
         nxt(pg)
     return False
+def own(pg, name):   # 관리를 펼치고 그 줄을 누름
+    if not pg.is_visible('.lfminib .m-pn.on'): pg.click('.lfminib [data-p=m]'); pg.wait_for_timeout(700)
+    pg.click(f'.lfminib .m-rw:has-text("{name}")')
+def durl(pg): return pg.evaluate("document.getElementById('doneUrl').textContent")
 def toast(pg): return pg.evaluate("(document.getElementById('toast').classList.contains('on')?document.getElementById('toast').textContent:'')")
 def qr_read(png):
     import cv2, numpy as np
@@ -242,24 +249,27 @@ def make_all(t):
     pg.evaluate('window.__slow=1500'); pg.click('#nextBtn'); pg.wait_for_timeout(500); hw = pg.evaluate("document.getElementById('hWait').classList.contains('on')&&document.querySelector('#hWait .ht').innerText"); dis = pg.is_disabled('#nextBtn'); pg.wait_for_timeout(2500); pg.evaluate('window.__slow=0')
     t.chk(hw and dis, f'15 저장 기다림 하트 「{hw}」 · 두 번 눌림 막음')
     sv = t.f.log[-1]; pid = 'chkposter1'; url = SITE + '?p=' + pid
-    t.chk(pg.is_visible('#done') and pg.inner_text('#doneUrl') == url and sv['media']['photo'].startswith('data:image/jpeg') and len(t.f.db) == 1, f'16 저장 › 주소 「{pg.inner_text("#doneUrl")}」 · 하나만 만들어짐', str(len(t.f.db)))
+    t.chk(pg.is_visible('#done') and durl(pg) == url and sv['media']['photo'].startswith('data:image/jpeg') and len(t.f.db) == 1, f'16 저장 › 주소 「{durl(pg)}」 · 하나만 만들어짐', str(len(t.f.db)))
     t.shot(pg, '7다만듦', True); t.common(pg, '다 만든 화면')
     pg.wait_for_timeout(1500); t.see.append('결제 상자(값 0): ' + ('안 뜸' if not pg.inner_text('#payOne').strip() else pg.inner_text('#payOne')[:40]))
-    t.chk(qr_read(pg.locator('#bigQr').screenshot()) == url, '17 화면 QR 을 읽으면 그 주소')
-    with pg.expect_download(timeout=8000) as d: pg.click('text=QR 내려받기')
+    rows = pg.evaluate("[...document.querySelectorAll('.lfminib .m-go,.lfminib [data-p],.lfminib .m-rw span,.lfminif .f-l button')].map(b=>b.childNodes[0].textContent)")
+    t.chk(rows == ['내 홍보 페이지 보내기', '내 홍보 페이지 관리 ▾', '홍보 페이지 수정', '링크 복사', 'QR 내려받기', '만든 홍보 페이지 ▾', '함께하는 비즈니스 도구 ▾'] and pg.is_visible('#doneP .pt') and not pg.is_visible('#urlBox') and not pg.is_visible('#myBox'), '17 다 만든 화면 = 홍보 페이지 › 보내기 › 관리 › 맨 아래 한 줄', str(rows))
+    pg.click('.lfminif .f-l button >> nth=0'); pg.wait_for_timeout(500); t.chk(pg.is_visible('#myList a') and pg.is_visible('text=다른 기기로 옮기기'), '17-1 맨 아래 「만든 홍보 페이지」를 펼치면 목록 · 옮기기'); t.shot(pg, '7펼침', True); pg.click('.lfminif .f-l button >> nth=0')
+    with pg.expect_download(timeout=8000) as d: own(pg, 'QR 내려받기')
     raw = open(d.value.path(), 'rb').read(); import struct; w = struct.unpack('>I', raw[16:20])[0]
     t.chk(qr_read(raw) == url, f'18 인쇄 QR 파일(png {w}×{w}) 을 읽으면 그 주소 · 이름 「{d.value.suggested_filename}」')
-    pg.click('#done >> text=공유하기'); sh = pg.evaluate('window.__sh'); pg.click('#done >> text=링크 복사'); pg.wait_for_timeout(400); cp = pg.evaluate('navigator.clipboard.readText()')
+    pg.wait_for_timeout(500); pg.click('.lfminib .m-go'); pg.wait_for_timeout(300); sh = pg.evaluate('window.__sh'); own(pg, '링크 복사'); pg.wait_for_timeout(400); cp = pg.evaluate('navigator.clipboard.readText()')
     t.chk(sh and sh[0]['url'] == url and '개업 1주년' in sh[0]['title'] and cp == url and '복사했어요' in toast(pg), f'19 공유하기 = 「{sh[0]["title"] if sh else ""}」 + 주소 · 링크 복사 = 주소')
     t.see.append(f'카드 장부 이음(bcard) 보냄 {bool(sv["poster"].get("bcard"))} · 서버에 남음 {"bcard" in t.f.db[pid]["p"]}')
     # 만든 분이 다시
-    pg.click('#doneView'); pg.wait_for_timeout(2500); t.chk(pg.is_visible('#mine'), '20 만든 휴대폰에서 열면 「내가 만든 홍보 페이지예요」 · 수정 · QR'); t.shot(pg, '8만든분보기', True)
+    pg.click('#doneP'); pg.wait_for_timeout(2500); t.chk(pg.is_visible('#own .m-go') and '열어 본 횟수' in pg.inner_text('#ownT') and not pg.is_visible('#mine') and not pg.is_visible('#acts'), '20 만든 휴대폰에서 열면 홍보 페이지 › 열어 본 횟수 › 보내기 › 관리'); t.common(pg, '만든 분 화면'); pg.click('.lfminib [data-p=m]'); pg.wait_for_timeout(700); t.shot(pg, '8만든분보기', True)
     receive(t, pid)
     # 수정
-    pg.click('#editBtn'); pg.wait_for_timeout(3000); s0 = step(pg); pg.fill('#f-title', '개업 1주년 행사(시간 바뀜)'); nxt(pg); to(pg, 'when'); pg.fill('#f-time', '오전 11시부터'); to(pg, 'prev'); pg.wait_for_timeout(300)
+    own(pg, '홍보 페이지 수정'); pg.wait_for_timeout(3000); s0 = step(pg); pg.fill('#f-title', '개업 1주년 행사(시간 바뀜)'); nxt(pg); to(pg, 'when'); pg.fill('#f-time', '오전 11시부터'); to(pg, 'prev'); pg.wait_for_timeout(300)
     pin = pg.evaluate("!!document.querySelector('#prev .pa-photo img')"); pg.click('#nextBtn'); pg.wait_for_timeout(1500)
     r = t.f.db[pid]
-    t.chk(s0 == 'title' and len(t.f.db) == 1 and r['p']['time'] == '오전 11시부터' and r['photo'] and r['p']['tel'] == '031-948-2714' and pg.inner_text('#doneUrl') == url and pin, '21 수정 › 같은 주소 · 바꾼 것만 바뀜 · 사진 그대로', str((s0, len(t.f.db), r['p']['time'], bool(r['photo']), pin)))
+    t.chk(s0 == 'title' and len(t.f.db) == 1 and r['p']['time'] == '오전 11시부터' and r['photo'] and r['p']['tel'] == '031-948-2714' and durl(pg) == url and pin, '21 수정 › 같은 주소 · 바꾼 것만 바뀜 · 사진 그대로', str((s0, len(t.f.db), r['p']['time'], bool(r['photo']), pin)))
+    nopart(t, c, pid)
     move(t, c, pid); pg.close(); c.close()
 
 
@@ -267,7 +277,7 @@ def receive(t, pid):
     c = t.ctx(AND); pg = t.page(c, f'/poster/?p={pid}', 3500); tx = pg.evaluate("document.body.textContent"); dk = dock(pg); t.shot(pg, '9받은분', True); t.common(pg, '받은 분 화면')
     want = ['전화=tel:0319482714', '문자=sms:0319482714', '홈=#', '예약 · 신청=#']
     t.chk('개업 1주년 <할인> 행사' in tx and pg.evaluate("(document.querySelector('.pa-photo img')||{}).naturalWidth||0") > 0 and all(w in dk for w in want) and any(x.startswith('내비=https://map.kakao.com/link/search/') for x in dk), f'22-1 받은 분: 제목 · 사진 · 아래 단추 {[x.split("=")[0] for x in dk]}', str(dk))
-    t.chk(not pg.is_visible('#mine'), '22-2 받은 분에게 수정 단추 안 보임')
+    t.chk(not pg.is_visible('#mine') and not pg.is_visible('#own') and pg.is_visible('#acts'), '22-2 받은 분에게 수정 단추 안 보임')
     n = pg.locator('.lff-h, .lff button, [data-fold] button').count()
     qs = pg.evaluate("(()=>{const q=document.querySelector('.pq .qr svg');return q?q.outerHTML:''})()")
     p2 = c.new_page(); p2.set_content('<div id=q style="width:260px;height:260px;background:#fff">' + qs.replace('<svg', '<svg width=260 height=260', 1) + '</div>'); q = qr_read(p2.locator('#q').screenshot()); p2.close(); t.chk(q == SITE + '?p=' + pid, '22-3 받은 분 화면 속 QR 도 그 주소', q)
@@ -283,6 +293,18 @@ def receive(t, pid):
     for code, w in (('hidden', '볼 수 없는'), ('expired', '보관 기간')):
         r['state'] = code; pg = t.page(c, f'/poster/?p={pid}', 1800); out.append(w in pg.inner_text('#err')); pg.close()
     r['state'] = ''; pg = t.page(c, '/poster/?p=zzzzzzzz', 1800); out.append('찾지 못했어요' in pg.inner_text('#err')); t.chk(all(out), '22-9 가림 · 보관 끝 · 없는 주소 말', str(out)); c.close()
+
+
+def nopart(t, c, pid):
+    """공통 부품을 못 받았을 때 = 앞의 단추가 그대로 · 결제 전 = 보낼 단추 없음"""
+    c.route('https://uriyagi.kr/card/mini.js*', lambda r: r.abort()); pg = t.page(c, '/poster/?p=' + pid, 2500)
+    t.chk(pg.is_visible('#mine') and pg.is_visible('#editBtn') and pg.is_visible('#acts') and not pg.is_visible('#own'), '32 부품을 못 받으면 앞의 수정 · QR · 공유 단추가 그대로'); pg.close()
+    c.unroute('https://uriyagi.kr/card/mini.js*')
+    U = next((a[6:] for a in sys.argv if a.startswith('--uri=')), '')
+    if U: c.route('https://uriyagi.kr/card/mini.js*', lambda r: r.fulfill(status=200, content_type='application/javascript', body=open(U + '/card/mini.js', encoding='utf-8').read()))
+    pg = t.page(c, '/poster/?p=' + pid, 2500); pg.evaluate("DATA.unpaid=true;paint()"); pg.wait_for_timeout(500)
+    r = pg.evaluate("[...document.querySelectorAll('.lfminib .m-rw span')].map(b=>b.childNodes[0].textContent)")
+    t.chk(not pg.is_visible('.lfminib .m-go') and r == ['홍보 페이지 수정', '다른 기기로 옮기기'], '33 결제 전에는 보내기 · 링크 · QR 없음', str(r)); pg.close()
 
 
 def move(t, c, pid):

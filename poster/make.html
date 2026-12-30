@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ poster/make.html · v4.9 · 261228 · 2번 상품창 · [AI-1228-02 ③ ④] 결제 단추 바로 위에 환불이 제한되는 때 한 줄 · 결제가 된 뒤 공개를 기다리는 동안에는 「결제하면 주소와 QR이 나와요」를 숨김 · 결제 확인이 늦을 때 결제 단추를 다시 내지 않음 · [무손] 그 밖 v4.8 -->
+<!-- ★ 현재 버전 ▶ poster/make.html · v5.0 · 261230 · 2번 상품창 · [총괄-1229-14 ⑥] 다 만든 화면을 명함과 같은 구성으로: 만든 홍보 페이지 › 보내기 › 관리 › 맨 아래 한 줄(poster/own.js) · 결제 앞 화면과 결제 상자는 그대로 -->
+<!-- (이전) poster/make.html · v4.9 · 261228 · 2번 상품창 · [AI-1228-02 ③ ④] 결제 단추 바로 위에 환불이 제한되는 때 한 줄 · 결제가 된 뒤 공개를 기다리는 동안에는 「결제하면 주소와 QR이 나와요」를 숨김 · 결제 확인이 늦을 때 결제 단추를 다시 내지 않음 · [무손] 그 밖 v4.8 -->
 <!-- (이전) poster/make.html · v4.8 · 261227 · 2번 상품창 · [대표 12/27 22:47 유료 판매 준비 · 총괄-1214-60 ④ 「결제 뒤 공개」] 값이 켜져 있으면 결제 전에는 주소 · QR · 공유를 안 내주고 결제 상자를 먼저 보임 · 결제하면 그 자리에서 나옴 · 나중에 결제하러 오는 길(?pay=번호) · 이미 결제한 것은 다른 휴대폰에서 수정해도 결제 상자 안 나옴(카드 서버 v24 짝 · 옛 서버면 v4.7 그대로) · [무손] 그 밖 v4.7 -->
 <!-- (이전) poster/make.html · v4.7 · 261225 · 총괄 · [상품-1225-05 ④] 명함에서 읽은 홈페이지를 홈페이지 칸에 채움(lf/biz.js v0.8 · 꼬리표 ?v=9) · [무손] 그 밖 v4.6 -->
 <!-- (이전) poster/make.html · v4.6 · 261225 · 상품 공사 · [총괄-1225-10 끝까지 점검] ① 예약 · 홈페이지 칸에 공유 글째 붙이면 링크만 골라 담음 · 링크가 아니면 그 자리에서 알림(전에는 만든 뒤 단추가 말없이 사라짐) ② 다시 들어왔을 때 위 띠 이름 = 지금 화면 ③ 미리 보기 그림을 홍보 페이지 것으로 · [무손] 그 밖 v4.5 -->
@@ -212,6 +213,7 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
   <div id="done" style="display:none">
     <div class="note" id="doneNote" style="background:var(--donebg);color:var(--done);font-weight:600">홍보 페이지를 만들었어요</div>
     <div class="box" id="lockBox" style="display:none;text-align:center"><h3 id="lockT">결제하면 주소와 QR이 나와요</h3><p class="willshow">지금은 이 휴대폰에서만 볼 수 있어요.</p><a class="btn sub" id="lockView" href="#" style="margin-top:12px">미리 보기</a><a class="btn sub" id="lockEdit" href="#" style="margin-top:8px">수정하기</a></div>
+    <a id="doneP" href="#" aria-label="홍보 페이지 보기" style="display:none;overflow:hidden;background:#FFFFFF;border-radius:16px;border:1px solid #D9E2EC;margin-top:14px;color:inherit;text-decoration:none"><span style="display:block;height:262px;overflow:hidden;isolation:isolate;pointer-events:none"><span id="donePi" style="display:block;zoom:.68"></span></span><span style="display:block;padding:12px 0;text-align:center;font-weight:700;font-size:16px;color:#1E4A76;background:#FFFFFF;border-top:1px solid #D9E2EC">홍보 페이지 보기 ›</span></a>
     <div class="box" id="urlBox" style="text-align:center">
       <h3>이 홍보 페이지의 주소와 QR</h3>
       <div class="done-url" id="doneUrl"></div>
@@ -224,7 +226,8 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
       <button class="btn sub" type="button" onclick="qrDown()">QR 내려받기</button>
     </div>
     <div id="payOne"></div>
-    <p class="willshow" style="margin-top:14px;text-align:center">수정은 이 휴대폰에서 할 수 있어요.</p>
+    <p class="willshow" id="doneFix" style="margin-top:14px;text-align:center">수정은 이 휴대폰에서 할 수 있어요.</p>
+    <div id="ownBar"></div><div id="ownFoot"></div>
   </div>
 
   <section class="box" id="myBox" style="display:none"><h3>이 휴대폰에서 만든 홍보 페이지</h3><div class="mylist" id="myList"></div><a class="btn sub" href="/card/move.html" style="margin-top:10px">다른 기기로 옮기기</a></section>
@@ -235,6 +238,7 @@ h2.st{font-family:'Gowun Batang',serif;font-size:22px;color:var(--ink);margin-bo
 <script src="/my/qrcode.js?v=1"></script>
 <script src="/poster/art.js?v=2.4"></script>
 <script src="/lf/fold.js?v=0.3"></script>
+<script src="/poster/own.js?v=1"></script>
 <script src="/lf/kakao.js?v=1"></script>
 <script src="/lf/biz.js?v=9"></script>
 <script src="/lf/pay-one.js?v=16"></script>
@@ -408,7 +412,8 @@ function showDone(p,k,title,d){   /* v4.8 d = 서버 답(grade · unpaid) · 옛
   DONE=L.SITE+'?p='+p; $('wiz').style.display='none'; $('lead').style.display='none'; $('resumeNote').style.display='none';
   $('done').style.display='block'; $('doneUrl').textContent=DONE; $('bigQr').innerHTML=L.qr(DONE,4); $('doneView').href='/poster/?p='+p;
   if(title){ S.p.title=title; }
-  drawMine(); window.scrollTo(0,0); try{ if(window.LFX_crumb){ LFX_crumb('모바일 홍보 페이지 만들기','다 됐어요'); } }catch(x){}
+  drawMine(); if(!lock){ ownDone(p); } else { $('doneP').style.display='none'; }
+  window.scrollTo(0,0); try{ if(window.LFX_crumb){ LFX_crumb('모바일 홍보 페이지 만들기','다 됐어요'); } }catch(x){}
   /* 유료 결제 — 결제 서버에 값이 있을 때만 상자가 보임(/lf/pay-one.js) */
   if(window.LFPayOne&&k&&(lock||!g||LFPayOne.paidIds()[p])){ LFPayOne.render($('payOne'),{kind:'poster',ver:'3-0',back:'/poster/make.html',items:[{id:p,k:k}],name:'모바일 홍보 페이지',note:'홍보 페이지 공개 1건 · 부가세 포함 · 만들기와 미리 보기는 무료예요',extra:{p:p,t:title||''}}); }
   else { $('payOne').innerHTML=''; }
@@ -426,6 +431,16 @@ function payBack(r){
     var n=0; (function again(){ if(++n>3){ var lm='결제는 끝났는데 공개하지 못했어요. 다시 결제하지 마시고 카카오톡으로 주문번호를 알려 주세요 · '+((r.pend||{}).oid||''); toast(lm); $('doneNote').textContent=lm; $('payOne').innerHTML=''; return; }
       setTimeout(function(){ LFPayOne.relink(r.pend,function(y){ if(y.state==='paid'){ if(x&&x.p){ showDone(x.p,pk(),x.t,{grade:'유료'}); } toast('유료 홍보 페이지가 됐어요'); } else { again(); } }); },4000); })(); }
   else { toast(r.msg||'결제가 끝나지 않았어요'); if(r.wait){ paidWait(); $('doneNote').textContent=r.msg+' 다시 결제하지 마세요.'; } else if(!r.pend){ $('doneNote').textContent=r.msg; } }   /* v4.8 사라지는 알림만으로 끝내지 않음 */
+}
+function ownDone(p){   /* v5.0 부품을 못 받으면 앞의 주소 · QR · 단추를 그대로 보임 */
+  if(!window.LFPosterOwn){ return; }
+  var mb=$('myBox'); if($('ownFoot').contains(mb)){ document.querySelector('main').appendChild(mb); }
+  LFPosterOwn($('ownBar'),$('ownFoot'),{edit:'/poster/make.html?p='+p,send:shareIt,copy:copyLink,qr:qrDown,guide:mb,guideT:'만든 홍보 페이지'},function(){
+    var h=mb.querySelector('h3'); if(h){ h.style.display='none'; }
+    $('urlBox').style.display='none'; $('doneFix').style.display='none'; var q=poster();
+    if(q&&q.title&&S.kind){ $('donePi').innerHTML=L.render(q,{photo:S.photo,qr:L.qr(DONE,3)}); $('doneP').href='/poster/?p='+p; $('doneP').style.display='block'; $('doneActs').style.display='none'; }
+    else { $('doneActs').style.display=''; [].forEach.call($('doneActs').querySelectorAll('button'),function(b){ b.style.display='none'; }); }   /* 결제하고 돌아와 내용이 없을 때 = 보기 단추 하나 */
+  });
 }
 function copyLink(){
   function ok(){toast('링크를 복사했어요');} function fail(){toast('링크를 복사하지 못했어요');}
