@@ -135,11 +135,21 @@ window.noriNav=function(o){
     rd:'서로 딱지를 한 장씩 내요. 정한 기준(글자 많기 · 숫자 높기)으로 센 쪽이 딱지를 가져가고, 다섯 판 뒤 많이 딴 사람이 이겨요.'};
   var framed=false; try{ framed=window.parent!==window; }catch(e){ framed=true; }
   function goHome(){ if(framed){ try{ window.parent.postMessage('nori-close','*'); return; }catch(e2){} } try{ window.open(HOME,'_top'); }catch(e3){ location.href=HOME; } }
+  /* 나가기 확인 창이 떠 있는 동안 놀이를 멈춤 (마케-1230-01 ⑧ · 261230): 그리기 · 정한 때에 도는 일 · 놀이 시계 · 소리 */
+  var nPause=(function(){ var on=false,q=[],t0=0,off=0,AL=[],W=window; if(W.__nPause) return W.__nPause;
+    var raf=W.requestAnimationFrame.bind(W), st=W.setTimeout.bind(W), si=W.setInterval.bind(W), pn=W.performance&&performance.now?performance.now.bind(performance):null;
+    if(pn){ try{ performance.now=function(){ return (on?t0:pn())-off; }; }catch(e){} }
+    W.requestAnimationFrame=function(f){ return raf(function(t){ if(on) q.push(function(){ W.requestAnimationFrame(f); }); else f(t-off); }); };
+    W.setTimeout=function(f,ms){ if(typeof f!=='function') return st(f,ms); var a=[].slice.call(arguments,2); return st(function(){ if(on) q.push(function(){ f.apply(W,a); }); else f.apply(W,a); },ms); };
+    W.setInterval=function(f,ms){ if(typeof f!=='function') return si(f,ms); var a=[].slice.call(arguments,2); return si(function(){ if(!on) f.apply(W,a); },ms); };
+    ['AudioContext','webkitAudioContext'].forEach(function(n){ var A=W[n]; if(!A) return; var B=function(o){ var c=o===undefined?new A():new A(o); AL.push(c); return c; }; B.prototype=A.prototype; try{ W[n]=B; }catch(e){} });
+    return W.__nPause=function(v){ v=!!v; if(v===on) return; if(v){ t0=pn?pn():0; on=true; AL.forEach(function(c){ if(c.state==='running'){ c.__np=1; c.suspend(); } }); }
+      else { on=false; if(pn) off+=pn()-t0; AL.forEach(function(c){ if(c.__np){ c.__np=0; c.resume(); } }); var k=q; q=[]; k.forEach(function(g){ try{ g(); }catch(e){ st(function(){ throw e; },0); } }); } }; })();
   /* 나가기 확인 창 (v0.2 6장 4 · 3장 4 · 대표 승인 261124) — 판이 진행 중일 때만 · 「취소 / 나가기」 */
   window.noriAskExit=function(){ if(document.getElementById('nExit')) return; var o=document.createElement('div'); o.id='nExit';
     o.style.cssText='position:fixed;inset:0;z-index:95;background:rgba(46,58,70,.35);display:flex;align-items:center;justify-content:center;font-family:"Noto Sans KR",system-ui,sans-serif';
     o.innerHTML='<div style="background:#fff;border-radius:20px;padding:20px 16px 14px;width:min(300px,86vw);text-align:center"><b style="font-size:17px;color:#2E3A46">놀이에서 나갈까요?</b><p style="margin:8px 0 14px;font-size:14px;line-height:1.6;color:#4A525C">나가면 진행 중인 판은 처음부터 다시 시작해요.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" data-x="no" style="min-height:48px;border:0;border-radius:14px;background:#F4EEE4;font:800 15px \'Noto Sans KR\',sans-serif;color:#2E3A46;cursor:pointer">취소</button><button type="button" data-x="go" style="min-height:48px;border:0;border-radius:14px;background:#1E4A76;font:800 15px \'Noto Sans KR\',sans-serif;color:#fff;cursor:pointer">나가기</button></div></div>';
-    document.body.appendChild(o); o.addEventListener('click',function(e){ var b=e.target.closest('[data-x]'); if(!b&&e.target!==o) return; var go=b&&b.getAttribute('data-x')==='go'; o.remove(); if(go){ window.__noriPlaying=false; goHome(); } }); };
+    document.body.appendChild(o); nPause(true); o.addEventListener('click',function(e){ var b=e.target.closest('[data-x]'); if(!b&&e.target!==o) return; var go=b&&b.getAttribute('data-x')==='go'; o.remove(); nPause(false); if(go){ window.__noriPlaying=false; goHome(); } }); };
   function goStory(){ var S=STORY(); if(!S) return; if(framed){ try{ window.parent.postMessage({nori:'story'},'*'); return; }catch(e){} } try{ window.open(S,'_blank'); }catch(e2){ location.href=S; } }
   window.noriHome=goHome;
   var css=document.createElement('style');
