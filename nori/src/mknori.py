@@ -5,7 +5,8 @@ API='https://script.google.com/macros/s/AKfycbzufDLToOhtkx8_i_bfgyIi-v8QSr0MCnTa
 OUT='loveflow/nori'
 os.makedirs(OUT,exist_ok=True)
 h=open('그때그놀이-017_다복손님용놀이입구_261121.html',encoding='utf-8').read()
-head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.66b · 261230 · 나가 있는 흠 고침(마케-1230-01 ⑤ ⑦ ⑧ ⑨): 결과 카드 글자 겹침 · 나갈까요 창에서 멈춤 · 옛 휴대폰 그림 · 상호 뒤 조사 -->
+head='''<!-- ★ 현재 버전 ▶ nori/index.html · v3.67 · 261229 · 대표 12/29 12:16 「좋아, 올리세요. 재밌어」 : 「다이빙」(/nori/play/dive/) — 산길 자전거 옆 · 놀이 창 안에서 열림 -->
+<!-- (이전) nori/index.html · v3.66b · 261230 · 나가 있는 흠 고침(마케-1230-01 ⑤ ⑦ ⑧ ⑨): 결과 카드 글자 겹침 · 나갈까요 창에서 멈춤 · 옛 휴대폰 그림 · 상호 뒤 조사 -->
 <!-- (이전) nori/index.html · v3.66 · 261228 · 대표 17:16 「올려요. 오케이」 : 「산길 자전거」(/nori/play/bike/) — 통나무배 옆 · 놀이 창 안에서 열림 -->
 <!-- (이전) nori/index.html · v3.65 · 261228 · 대표 16:59 버튼 이름과 안내 말 전수조사(누르는 버튼을 이름으로) · v3.64 = 방문 세기 nori/count.js -->
 <!-- (이전) nori/index.html · v3.63 · 261227 · 대표 22:10 「올리시면 될 것 같아요. 좋습니다」 : 「통나무배」(/nori/play/flume/) — 바이킹 옆 · 놀이 창 안에서 열림 · card.js ?v=16 -->
