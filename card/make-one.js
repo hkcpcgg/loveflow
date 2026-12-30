@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
+/* ★ 현재 버전 ▶ card/make-one.js · v5.6 · 261230 · 2번 상품창 · [운영-1230-03 ①] 저장된 카드의 첫 줄이 「사랑하는 어머니께」면 고치는 칸에도 그대로 보임(전에는 「늘 고마운 어머니께」) · (이전) v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
    (이전) card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
    (이전) card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
    (이전) card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
@@ -180,7 +180,8 @@
   function occs() { each(oc.children, function (b) { var k = b.dataset.o, on = (ST.occ || '') === k; if (!k) { b.textContent = nyArt() ? '새해' : '성탄'; } b.className = on ? 'sel' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     oh.hidden = !(occOn() && ST.cover !== 'photo' && ST.cover != null); if (!oh.hidden) { oh.firstChild.textContent = (nyArt() ? '지금 그림은 새해 그림이에요. ' : '지금 그림은 성탄 그림이에요. ') + ({ bday: '생일', joy: '축하', grat: '감사' })[ST.occ] + ' 카드에는 내 사진이 더 어울려요. '; } }
   b3.appendChild(gt); b3.appendChild(oc); b3.appendChild(oh); b3.appendChild(gl);   /* v5.0 받는 분을 적으면 바로 아래에 어울리는 인사말 */
-  function op() { return ((recipients()[0] || {}).op || RCP().call + ','); }
+  function op() { if (ST.opPre != null && ST.rmode !== 'list') { return ST.opPre + ((recipients()[0] || {}).to || toW()); }   /* v5.6 저장된 카드의 앞말(「사랑하는 」 …)을 지킴 · make.html msgFor 와 같은 규칙(운영-1230-03 ①) */
+    return ((recipients()[0] || {}).op || RCP().call + ','); }
   function mine() { var l = $('msg').value.split('\n'); if (isOp(l[0] || '') && (ST.opKeep == null || l[0] === ST.opKeep)) { l.shift(); } return l.join('\n'); }
   function syncOp() { var l = $('msg').value.split('\n'), o = op(); if (ST.opKeep != null && l[0] === ST.opKeep && o !== l[0]) { l[0] = ST.opKeep = o; $('msg').value = l.join('\n'); } }   /* v4.0 받는 분을 바꾸면 우리가 넣은 첫 줄만 따라감 · 손님이 고친 첫 줄은 그대로 */
   function pick(i) { gi = i; var g = greOf(gk)[i]; if (g) { ST.opKeep = op(); $('msg').value = ST.opKeep + '\n' + g; ST.mode = 'own'; ST.greInit = 1; } }
