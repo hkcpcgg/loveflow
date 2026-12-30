@@ -1,30 +1,32 @@
-# ★ 현재 버전 ▶ .github/workflows/rooms.yml · v1 · 261113 · [572 ⑤ 490 카톡 미리보기 카드] 1시간마다 우리 이야기 공개 목록 시트를 읽어 열린 방마다 r/방번호/index.html(미리보기 머리말 + 그 방으로 넘김)을 다시 지음 — 바뀐 방만 올림 · 닫힌 방은 지움(404.html 이 그 방으로 넘김)
+# ★ 현재 버전 ▶ .github/workflows/rooms.yml · v3 · 261228 · [0번 총괄창] main 에 쓰지 않음 · 바뀐 방 카드를 auto-pages 에 담고 내보냄 · 5번 운영창 검수 전 · v2.1(변경안 방식)을 갈음 = 닫은 방이 대표 OK 를 안 기다리고 바로 사라짐
+# (이전) v1 · 261113 · [572 ⑤ 490 카톡 미리보기 카드] 1시간마다 열린 방마다 r/방번호/index.html 을 다시 지음 · 닫힌 방은 지움
 name: 방 미리보기 카드
 on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/rooms.py']
-permissions:
-  contents: write
-concurrency:
-  group: rooms
-  cancel-in-progress: false
+permissions: { contents: read }
+concurrency: { group: rooms, cancel-in-progress: false }
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions: { contents: write }
+    outputs: { changed: "${{ steps.s.outputs.changed }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          bash tools/gate/save_auto.sh start tools/gate/rules.json
       - name: 방 미리보기 카드 짓기
         run: python3 tools/rooms.py
-      - name: 바뀌었으면 올리기
-        run: |
-          git add -A r
-          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "방 미리보기 카드 — r/ [skip ci]"
-          git pull -q --rebase origin main && git push -q origin HEAD:main
+      - id: s
+        name: 바뀐 것만 담음
+        run: bash tools/gate/save_auto.sh save tools/gate/rules.json "방 미리보기 카드 $(date -u +%FT%H%M)" r
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == '1'
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/publish.yml

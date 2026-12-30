@@ -50,7 +50,7 @@ function days(){ const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'), utc=s=>{
  return {'lf/route.js(원본)':iso((R&&R[0]||'').replace(/start: '[^']*'/,'')),'lf/frame.js(카톡 안)':utc(F[0]),'lf/frame.js(내 카드)':utc((rd('lf/frame.js').match(/mE\.ev === 'gift26' && Date\.now\(\) < Date\.UTC\([^)]*\)/)||[])[0]),'lf/gift-share.js':utc(S&&S[0]),'lf/gift-pop.js':iso(P&&P[0]),'newyear':utc(N&&N[0])}; }
 (async()=>{const b=await chromium.launch(); let bad=0;
  { const d=days(), v=Object.values(d), ok=v.every(x=>x===v[0]&&x>0); if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 끝나는 날 여섯 자리가 같음 | '+Object.keys(d).map(k=>k+' '+(d[k]?new Date(d[k]+324e5).toISOString().slice(0,16):'못 찾음')).join(' · ')); }
-for(const [nm,us,want,at,ls] of T){
+const one=async([nm,us,want,at,ls])=>{
  const ctx=await b.newContext({userAgent:UA,viewport:{width:360,height:780},serviceWorkers:'block'});
  await ctx.addInitScript(t0=>{const D=Date,d=D.parse(t0)-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}},at||NOW);
  if(ls) await ctx.addInitScript(o=>{try{for(const k in o)localStorage.setItem(k,o[k])}catch(e){}},ls);
@@ -59,5 +59,6 @@ for(const [nm,us,want,at,ls] of T){
  let got=IN;
  for(const u of us){ await p.goto(L+u,{waitUntil:'domcontentloaded'}).catch(()=>{}); await p.waitForTimeout(1000);
   got=await p.evaluate(()=>document.getElementById('lfKkOut')?'넘김':(window.LFFrame&&document.body.innerText.length>100?'그대로':'빈 화면')).catch(()=>'못 봄'); if(got===OUT)break; }
- const ok=got===want; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | '+nm+' | 기대 '+want+' · 나옴 '+got+(errs.length?' · 오류 '+errs[0]:'')); await ctx.close(); }
+ const ok=got===want; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | '+nm+' | 기대 '+want+' · 나옴 '+got+(errs.length?' · 오류 '+errs[0]:'')); await ctx.close(); };
+const Q=T.slice(); await Promise.all([0,1,2,3].map(async()=>{while(Q.length)await one(Q.shift());}));   // 한 번에 넷씩
 console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();

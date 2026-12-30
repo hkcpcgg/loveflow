@@ -1,9 +1,9 @@
-const { chromium } = require('playwright'); const path=require('path');
+const { chromium } = require('playwright'); const path=require('path'); const ROOT=process.env.LF_ROOT||path.resolve(__dirname,'../..');
 const cases=[['한 명 · 서버 ok',1,{ok:true}],['세 명 · 서버 ok',3,{ok:true}],['서버 「한 대 한 장」(dv)',1,{ok:false,code:'dv',msg:'이미 받으신 휴대폰이에요'}],['서버 「다 참」(full)',1,{ok:false,code:'full',msg:'선착순이 다 찼어요'}],['서버 「마감」(over · 12/25 뒤)',1,{ok:false,code:'over',msg:'마감됐어요'}]];
 (async()=>{const b=await chromium.launch();
 for (const [nm,n,ans] of cases) { for (const u of ['/card/make.html?ev=gift26&one=1','/card/make.html?from=pop']) {
  const ctx=await b.newContext({serviceWorkers:'block',userAgent:'Mozilla/5.0 Android KAKAOTALK'}); const p=await ctx.newPage(); const e=[]; p.on('pageerror',x=>e.push(x.message));
- await p.route('**/*',r=>{const x0=r.request().url(); if(/^https?:\/\/www\.loveflow\.ai\.kr\//.test(x0)){let x=new URL(x0).pathname; if(x.endsWith('/'))x+='index.html'; return r.fulfill({path:path.join('/home/claude/loveflow',decodeURIComponent(x))}).catch(()=>r.abort());}
+ await p.route('**/*',r=>{const x0=r.request().url(); if(/^https?:\/\/www\.loveflow\.ai\.kr\//.test(x0)){let x=new URL(x0).pathname; if(x.endsWith('/'))x+='index.html'; return r.fulfill({path:path.join(ROOT,decodeURIComponent(x))}).catch(()=>r.abort());}
    if(/script\.google/.test(x0)&&r.request().method()==='POST'){ const bd=r.request().postData()||''; if(/evtake/.test(bd)) return r.fulfill({contentType:'application/json',body:JSON.stringify(ans)}); return r.fulfill({contentType:'application/json',body:'{"ok":true}'}); }
    if(/script\.google|googleusercontent/.test(x0)) return r.continue(); return r.abort();});
  await p.goto('https://www.loveflow.ai.kr'+u,{waitUntil:'domcontentloaded'}); await p.waitForTimeout(8000);
