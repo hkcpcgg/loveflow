@@ -116,8 +116,9 @@ html='''<!DOCTYPE html>
   var T={rd:"'''+T13+'''", om:"'''+T15+'''", pt:"'''+T18+'''", g4:"'''+T22+'''", hd:"'''+T24+'''", pa:"'''+T30+'''", jm:"'''+T52+'''", yn:"'''+T57+'''", bn:"'''+T60+'''", ru:"'''+T71+'''", bk:"'''+T74+'''", gm:"'''+T76+'''", gr:"'''+T80+'''", gl:"'''+T81+'''", bc:"'''+T93+'''", cg:"'''+T095+'''", bm:"'''+T094+'''", tg:"'''+T096+'''", pk:"'''+T097+'''", jr:"'''+T098+'''", jk:"'''+T099+'''", bd:"'''+T100+'''"};
   function dec(b){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++){ u[i]=s.charCodeAt(i); } return new TextDecoder().decode(u); }
   var ov=document.getElementById('ov'), fr=document.getElementById('ovF'), cur='';
+  var RRS='<script>/* 옛 휴대폰: 둥근 네모 그리기가 없으면 대신 그림 (마케-1230-01 ⑨) */(function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P&&!P.roundRect)P.roundRect=function(x,y,w,h,r){if(w<0){x+=w;w=-w}if(h<0){y+=h;h=-h}r=Math.max(0,Math.min(+(r&&r.length?r[0]:r)||0,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}})()<\\/script>';
   function open(k){
-    var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]);
+    var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; });
     var solo={om:'omok',ak:'alkkagi',pt:'putt',bw:'bow',tk:'ttak',th:'tuho',mb:'marble',dt:'dart',rp:'rps',hj:'holjjak',mj:'mjb',br:'bori',aw:'arm',yt:'yeot',sb:'sab',sg:'sug',jg:'jegi',gg:'gong',mg:'mugung',yn:'yut',bn:'bun',ru:'run',bk:'bak',gm:'gomu',gr:'gul',gl:'ball',bc:'brick',cg:'chil',bm:'blk',tg:'pong',pk:'pk',jr:'rope',jk:'jokgu',bd:'badminton'}[k]; if(solo){ doc=doc.replace('</body>','<script>solo("'+solo+'");<\\/script></body>'); }
     
     if(cur!==k){ fr.srcdoc=doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
@@ -125,12 +126,14 @@ html='''<!DOCTYPE html>
     try{ history.pushState({nori:k},''); }catch(e){}
   }
   /* v3.45 골목 놀이 여덟도 놀이 창 안에서(총괄-1217-15): 그 쪽 글을 읽어 사업장 이름으로 바꾸고 결과 카드 부품을 끼워 넣음 · 못 읽으면 전처럼 그 쪽으로 감 */
-  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕',tower:'나무 탑 뽑기',kite:'연날리기',board:'스노보드',ski:'스키 점프',pipe:'하프파이프',tramp:'트램펄린',neol:'널뛰기',swing:'그네 방울 차기',vault:'뜀틀 넘기',sled:'눈썰매 언덕',rope:'긴 줄넘기',bob:'봅슬레이',srace:'눈썰매 경주',slalom:'스키 활강',coaster:'청룡열차',viking:'바이킹',flume:'통나무배',bike:'산길 자전거'}, plB=0;
+  var PL={plane:'종이비행기',skip:'물수제비',jachi:'자치기',top:'팽이치기',biseok:'비석치기',disc:'원반 던지기',ttang:'땅따먹기',jjim:'찜뽕',tower:'나무 탑 뽑기',kite:'연날리기',board:'스노보드',ski:'스키 점프',pipe:'하프파이프',tramp:'트램펄린',neol:'널뛰기',swing:'그네 방울 차기',vault:'뜀틀 넘기',sled:'눈썰매 언덕',rope:'긴 줄넘기',bob:'봅슬레이',srace:'눈썰매 경주',slalom:'스키 활강',coaster:'청룡열차',viking:'바이킹',flume:'통나무배',bike:'산길 자전거',dive:'다이빙'}, plB=0;
+  /* 상호 뒤 「과 · 은 · 이 · 을」을 받침에 맞춤 (마케-1230-01 ⑤ · 카페과 › 카페와) */
+  function josa(w,p){ if(w==='다복') return p; var c=w.charCodeAt(w.length-1)-44032; if(c<0||c>11171||c%28) return p==='이와'?'과':p; return {'과':'와','은':'는','이':'가','을':'를','이나':'나','이와':'와'}[p]; }
   function play(k,href){ if(plB) return; plB=1; fetch('/nori/play/'+k+'/').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){ plB=0;
       var s=(((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim())||'다복', cut='</bo'+'dy>';
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
-      h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').split('다복').join(s);
-      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=17"><\/script>'+cut; });
+      h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').replace(/다복(이나|이와|과|은|이|을)(?![가-힣])/g,function(m,p){ return s+josa(s,p); }).split('다복').join(s);
+      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=19"><\/script>'+cut; });
       fr.srcdoc=h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
     }).catch(function(){ plB=0; location.href=href; }); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });

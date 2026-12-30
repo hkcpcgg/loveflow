@@ -10,4 +10,6 @@ async function go(p, k) {
   if (biz) { await more(p, 1); }
 }
 async function more(p, i) { const b = p.locator('.oX button').nth(i); if (await b.getAttribute('aria-expanded') !== 'true') { await b.click(); await p.waitForTimeout(700); } }   /* 0 목소리 · 1 전화 주소 · 2 사업장 사진 */
-module.exports = { at, next, go, more };
+/* 카드 수정하기(네 칸) — 손님처럼 「4. 확인하고 보내기」 줄을 누르고 「수정한 카드 저장하기」 · 누른 수를 돌려줌 */
+async function save(p) { let n = 0; if (await at(p) !== 'env') { await go(p, 'env'); n++; } await p.click('.oS.on .oNx'); n++; await p.waitForTimeout(1200); await noSig(p); await p.waitForTimeout(4500); return n; }
+module.exports = { at, next, go, more, save };

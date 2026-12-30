@@ -122,6 +122,7 @@ window.noriNav=function(o){
     rope:'줄이 발밑으로 올 때 「뛰기」 버튼을 눌러요. 다섯 번 넘으면 「돌기」 버튼이 켜져요. 줄이 오기 조금 전에 누르면 높이 뛰며 한 바퀴 돌아요. 줄은 점점 빨라져요.',
     bob:'출발할 때 동그라미가 닿을 때마다 「밀기」 버튼을 눌러요. 길이 굽는 쪽으로 「왼쪽」 또는 「오른쪽」 버튼을 누르고, 「속도」 버튼을 누르고 있으면 빨라져요.',
     srace:'「출발!」 소리에 맞춰 「출발」 버튼을 눌러요. 길이 굽는 쪽으로 「왼쪽」 또는 「오른쪽」 버튼을 누르고, 「속도」 버튼을 누르고 있으면 빨라져요. 먼저 도착하면 그 판을 이겨요.',
+    dive:'준비되면 버튼을 눌러 시작해요. 동그라미가 겹칠 때 구르기 버튼을 누르면 높이 뛰어요. 떨어지는 동안 뒤로 돌기 또는 앞으로 돌기 버튼을 누르고 있으면 돌아요. 물에 닿기 조금 전에 입수 버튼을 눌러요. 높이 뛰기 100점까지, 한 바퀴 50점, 입수 200점까지예요.',
     bike:'페달 버튼을 누른 채 「왼쪽」 또는 「오른쪽」 버튼으로 운전해요. 굽은 길에서 벗어나면 매트에 데구루루 굴러요. 언덕에서 날아오르면 왼쪽 또는 오른쪽 버튼을 한 번 눌러 공중에서 한 바퀴 돌아요. 홍시 20점, 한 바퀴 30점, 1m 날 때마다 5점, 먼저 도착하면 100점이에요.',
     flume:'「왼쪽」 또는 「오른쪽」 버튼으로 별 쪽으로 가면서 「속도」 버튼을 같이 눌러요. 별은 10점, 속도 버튼을 누르는 동안에는 20점이에요. 폭포에서 떨어질 때 속도 버튼을 누른 만큼 300점까지, 먼저 도착하면 100점이에요.',
     viking:'배가 내려갈 때 「밀기」 버튼을, 꼭대기에서는 「만세」 버튼을 누르고 있어요. 많이 밀수록 더 크게 흔들려요. 누른 만큼 한 번에 50점까지, 점수가 높은 쪽이 이겨요.',
@@ -135,11 +136,21 @@ window.noriNav=function(o){
     rd:'서로 딱지를 한 장씩 내요. 정한 기준(글자 많기 · 숫자 높기)으로 센 쪽이 딱지를 가져가고, 다섯 판 뒤 많이 딴 사람이 이겨요.'};
   var framed=false; try{ framed=window.parent!==window; }catch(e){ framed=true; }
   function goHome(){ if(framed){ try{ window.parent.postMessage('nori-close','*'); return; }catch(e2){} } try{ window.open(HOME,'_top'); }catch(e3){ location.href=HOME; } }
+  /* 나가기 확인 창이 떠 있는 동안 놀이를 멈춤 (마케-1230-01 ⑧ · 261230): 그리기 · 정한 때에 도는 일 · 놀이 시계 · 소리 */
+  var nPause=(function(){ var on=false,q=[],t0=0,off=0,AL=[],W=window; if(W.__nPause) return W.__nPause;
+    var raf=W.requestAnimationFrame.bind(W), st=W.setTimeout.bind(W), si=W.setInterval.bind(W), pn=W.performance&&performance.now?performance.now.bind(performance):null;
+    if(pn){ try{ performance.now=function(){ return (on?t0:pn())-off; }; }catch(e){} }
+    W.requestAnimationFrame=function(f){ return raf(function(t){ if(on) q.push(function(){ W.requestAnimationFrame(f); }); else f(t-off); }); };
+    W.setTimeout=function(f,ms){ if(typeof f!=='function') return st(f,ms); var a=[].slice.call(arguments,2); return st(function(){ if(on) q.push(function(){ f.apply(W,a); }); else f.apply(W,a); },ms); };
+    W.setInterval=function(f,ms){ if(typeof f!=='function') return si(f,ms); var a=[].slice.call(arguments,2); return si(function(){ if(!on) f.apply(W,a); },ms); };
+    ['AudioContext','webkitAudioContext'].forEach(function(n){ var A=W[n]; if(!A) return; var B=function(o){ var c=o===undefined?new A():new A(o); AL.push(c); return c; }; B.prototype=A.prototype; try{ W[n]=B; }catch(e){} });
+    return W.__nPause=function(v){ v=!!v; if(v===on) return; if(v){ t0=pn?pn():0; on=true; AL.forEach(function(c){ if(c.state==='running'){ c.__np=1; c.suspend(); } }); }
+      else { on=false; if(pn) off+=pn()-t0; AL.forEach(function(c){ if(c.__np){ c.__np=0; c.resume(); } }); var k=q; q=[]; k.forEach(function(g){ try{ g(); }catch(e){ st(function(){ throw e; },0); } }); } }; })();
   /* 나가기 확인 창 (v0.2 6장 4 · 3장 4 · 대표 승인 261124) — 판이 진행 중일 때만 · 「취소 / 나가기」 */
   window.noriAskExit=function(){ if(document.getElementById('nExit')) return; var o=document.createElement('div'); o.id='nExit';
     o.style.cssText='position:fixed;inset:0;z-index:95;background:rgba(46,58,70,.35);display:flex;align-items:center;justify-content:center;font-family:"Noto Sans KR",system-ui,sans-serif';
     o.innerHTML='<div style="background:#fff;border-radius:20px;padding:20px 16px 14px;width:min(300px,86vw);text-align:center"><b style="font-size:17px;color:#2E3A46">놀이에서 나갈까요?</b><p style="margin:8px 0 14px;font-size:14px;line-height:1.6;color:#4A525C">나가면 진행 중인 판은 처음부터 다시 시작해요.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" data-x="no" style="min-height:48px;border:0;border-radius:14px;background:#F4EEE4;font:800 15px \'Noto Sans KR\',sans-serif;color:#2E3A46;cursor:pointer">취소</button><button type="button" data-x="go" style="min-height:48px;border:0;border-radius:14px;background:#1E4A76;font:800 15px \'Noto Sans KR\',sans-serif;color:#fff;cursor:pointer">나가기</button></div></div>';
-    document.body.appendChild(o); o.addEventListener('click',function(e){ var b=e.target.closest('[data-x]'); if(!b&&e.target!==o) return; var go=b&&b.getAttribute('data-x')==='go'; o.remove(); if(go){ window.__noriPlaying=false; goHome(); } }); };
+    document.body.appendChild(o); nPause(true); o.addEventListener('click',function(e){ var b=e.target.closest('[data-x]'); if(!b&&e.target!==o) return; var go=b&&b.getAttribute('data-x')==='go'; o.remove(); nPause(false); if(go){ window.__noriPlaying=false; goHome(); } }); };
   function goStory(){ var S=STORY(); if(!S) return; if(framed){ try{ window.parent.postMessage({nori:'story'},'*'); return; }catch(e){} } try{ window.open(S,'_blank'); }catch(e2){ location.href=S; } }
   window.noriHome=goHome;
   var css=document.createElement('style');

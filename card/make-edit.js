@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.8 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v1.7 */
+/* ★ 현재 버전 ▶ card/make-edit.js · v1.9 · 261229 · 2번 상품창 · 수정도 네 칸 화면(make-one.js)으로 엶 · 결제만 남은 카드(pay=1)는 전과 같음 · [무손] 그 밖 v1.8 */
+/* (이전) card/make-edit.js · v1.8 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v1.7 */
 /* (이전) card/make-edit.js · v1.7 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드를 수정해도 그대로 · [무손] 그 밖 v1.6 */
 /* (이전) card/make-edit.js · v1.6 · 261227 · 2번 상품창 · 겨울 그림 열넷도 사진 카드처럼 새해 우표로 가림 · [무손] 그 밖 v1.5 전부. */
 /* (이전) card/make-edit.js · v1.5 · 261227 · 2번 상품창 · 새해 우표가 붙은 사진 카드인지 적어 둠(phNy) — 수정 때 봉투가 저절로 안 바뀌게 · [무손] 그 밖 v1.4 전부. */
@@ -16,7 +17,7 @@
   var Q = new URLSearchParams(location.search), C = (Q.get('edit') || '').trim();
   if (!C) { return; }
   var K = ''; try { K = (JSON.parse(localStorage.getItem('lfCardKeys') || '{}'))[C] || ''; } catch (e) { K = ''; }
-  function fail(t) { try { toast(t); } catch (e) { } try { history.replaceState(null, '', '/card/make.html'); } catch (e2) { } }
+  function fail(t) { try { toast(t); } catch (e) { } try { history.replaceState(null, '', '/card/make.html'); } catch (e2) { } try { if (window.LFOne) { LFOne.fail(); } } catch (e3) { } }
   if (!K) { setTimeout(function () { fail('이 기기에서 만든 카드가 아니라 수정할 수 없어요. 「다른 기기로 옮기기」로 먼저 옮겨 주세요'); }, 600); return; }
   var EDPAID = false, EDV = '';
   /* 결제 · 영상: 이미 「유료」인 카드는 다시 결제하지 않음 · 화면에 영상 칸이 없어 영상 주소는 그대로 둠 */
@@ -77,6 +78,7 @@
         draftApply(o);
         try { paintV(); } catch (e) { }
         SENT = [{ nm: o.all, to: to, c: C, k: K, url: LF + '/card/?c=' + C }];
+        if (window.LFOne) { LFOne.edit(to); toast('카드를 불러왔어요'); return; }   /* v1.9 네 칸 화면 */
         try { var sb = $('sendBtn'); if (sb) { sb.textContent = (/[?&]pay=1/.test(location.search) ? '💌 이 카드 보내기' : '💌 수정한 카드 저장하기 (주소 그대로)'); } } catch (e) { }
         var PAY1 = /[?&]pay=1/.test(location.search), NONAME = PAY1 && !!(window.LFWiz && LFWiz.name) && !$('from').value.trim();   /* v1.8 이름이 비면 결제 앞에 이름부터 */   /* v1.2 결제만 남은 카드(대표 12/5) — 처음부터 다시 넘기지 않고 마지막 「다 됐어요」 화면으로 */
         try { if (window.LFWiz) { if (NONAME) { LFWiz.name(); } else if (PAY1 && LFWiz.end) { LFWiz.end(); } else { LFWiz.go(0); } } } catch (e) { }
