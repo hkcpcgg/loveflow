@@ -67,17 +67,17 @@ function kid(x,y,h,shirt,mood,t,face){ // 옆에서 세어 주는 친구 · mood
   if(face==='girl'){ X.fillStyle='#2A2A2A'; X.beginPath(); X.arc(-h*.14,-h*.88,h*.05,0,7); X.arc(h*.14,-h*.88,h*.05,0,7); X.fill(); }
   X.restore(); }
 function bubble(x,y,txt,col,below){ if(below){ X.font='900 '+Math.round(H*.03)+'px sans-serif'; const w=X.measureText(txt).width+H*.026, h=H*.046, bx=Math.min(Math.max(x,w/2+4),W-w/2-4);
-    X.fillStyle='#fff'; rr(bx-w/2,y,w,h,h/2); X.fill(); X.beginPath(); X.moveTo(x-6,y+1); X.lineTo(x,y-7); X.lineTo(x+6,y+1); X.fill();
+    X.fillStyle='#fff'; rr(bx-w/2,y,w,h,h/2); X.fill(); X.beginPath(); X.moveTo(x-7,y+1); X.bezierCurveTo(x-3,y-10,x+3,y-10,x+7,y+1); X.fill();
     X.fillStyle=col||'#1E4A76'; X.textAlign='center'; X.textBaseline='middle'; X.fillText(txt,bx,y+h/2); X.textBaseline='alphabetic'; return; }
    X.font='900 '+Math.round(H*.032)+'px sans-serif'; const w=X.measureText(txt).width+H*.03, h=H*.05, bx=Math.min(Math.max(x,w/2+4),W-w/2-4);
-  X.fillStyle='#fff'; rr(bx-w/2,y-h,w,h,h/2); X.fill(); X.beginPath(); X.moveTo(x-6,y-1); X.lineTo(x,y+8); X.lineTo(x+6,y-1); X.fill();
+  X.fillStyle='#fff'; rr(bx-w/2,y-h,w,h,h/2); X.fill(); X.beginPath(); X.moveTo(x-7,y-1); X.bezierCurveTo(x-3,y+11,x+3,y+11,x+7,y-1); X.fill();
   X.fillStyle=col||'#1E4A76'; X.textAlign='center'; X.textBaseline='middle'; X.fillText(txt,bx,y-h/2); X.textBaseline='alphabetic'; }
 
 const T10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'], T1=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'];
 function count(n){ return n<100?T10[Math.floor(n/10)]+T1[n%10]:String(n); }   // 하나 · 둘 … 열하나 · 스물 · 서른 · 마흔 · 쉰
 function rr(x,y,w,h,r){ X.beginPath(); if(X.roundRect) X.roundRect(x,y,w,h,r); else X.rect(x,y,w,h); }
 function tag(x,y,txt,col){ X.font='900 '+Math.round(H*.027)+'px sans-serif'; const w=X.measureText(txt).width+H*.026, h=H*.042;
-  X.fillStyle=col; rr(x-w/2,y-h,w,h,h/2); X.fill(); X.beginPath(); X.moveTo(x-5,y-1); X.lineTo(x,y+6); X.lineTo(x+5,y-1); X.fill();
+  X.fillStyle=col; rr(x-w/2,y-h,w,h,h/2); X.fill(); X.beginPath(); X.moveTo(x-6,y-1); X.bezierCurveTo(x-3,y+9,x+3,y+9,x+6,y-1); X.fill();
   X.fillStyle='#fff'; X.textAlign='center'; X.textBaseline='middle'; X.fillText(txt,x,y-h/2); X.textBaseline='alphabetic'; }
 // 줄넘는 아이 하나 (옆에서 본 모습 · 오른쪽을 봄) · girl 이면 묶은 머리와 치마
 function jumper(p,cx,gy,hh,col,girl,cue){ const j=p.jump, lift=p.dead?0:height(j)*hh*(j&&j.ss?.4:.27);

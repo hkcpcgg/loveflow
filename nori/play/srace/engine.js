@@ -289,7 +289,7 @@ function sledRider(x,y,s,tilt,who,lean,T,tuck,h){
   cx.fillStyle='#ffffffd0';cx.font='900 14px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillText(who==='me'?'나':OPN,0,8);
   cx.restore();
 }
-function label(x,y,t,c){cx.font='800 14px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(t).width+16;cx.fillStyle=c;cx.beginPath();cx.roundRect(x-tw/2,y-16,tw,22,11);cx.fill();cx.beginPath();cx.moveTo(x-5,y+6);cx.lineTo(x+5,y+6);cx.lineTo(x,y+12);cx.fill();cx.fillStyle='#fff';cx.fillText(t,x,y)}
+function label(x,y,t,c){cx.font='800 14px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(t).width+16;cx.fillStyle=c;cx.beginPath();cx.roundRect(x-tw/2,y-16,tw,22,11);cx.fill();cx.beginPath();cx.moveTo(x-6,y+6);cx.bezierCurveTo(x-3,y+15,x+3,y+15,x+6,y+6);cx.fill();cx.fillStyle='#fff';cx.fillText(t,x,y)}
 function draw(){
   const me=G.me,db=G.db,T=G.clock;
   cx.setTransform(DPR,0,0,DPR,0,0);
@@ -328,7 +328,7 @@ function draw(){
     for(const sp2 of s.spr){const sx=a.sx+a.sw*sp2.x,sy=a.sy-(Math.abs(sp2.x)>1.05?a.sc*BANKH*W/2*0.9:0),sc=a.sc*W/2;
       if(sp2.k==='tree'){const r=sc*240;if(r<2||r>H*0.2)continue;cx.fillStyle='#7a5230';cx.beginPath();cx.roundRect(sx-r*0.12,sy-r*1.2,r*0.24,r*1.2,r*0.08);cx.fill();cx.fillStyle='#5e9e78';cx.beginPath();cx.arc(sx,sy-r*1.55,r*0.8,0,TAU);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.ellipse(sx,sy-r*2.1,r*0.5,r*0.22,0,0,TAU);cx.fill()}
       else if(sp2.k==='flag'){const h2=sc*520;if(h2<3)continue;cx.strokeStyle='#8a95a5';cx.lineWidth=Math.max(1,h2*0.04);cx.lineCap='round';cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx,sy-h2);cx.stroke();
-        const wv=Math.sin(T*6+s.i)*h2*0.05;cx.fillStyle=sp2.c;cx.beginPath();cx.moveTo(sx,sy-h2);cx.quadraticCurveTo(sx+(sp2.x>0?-1:1)*h2*0.3,sy-h2*0.92+wv,sx+(sp2.x>0?-1:1)*h2*0.45,sy-h2*0.85+wv);cx.quadraticCurveTo(sx+(sp2.x>0?-1:1)*h2*0.2,sy-h2*0.72,sx,sy-h2*0.7);cx.fill()}
+        const wv=Math.sin(T*6+s.i)*h2*0.05;cx.fillStyle=sp2.c;{const d=(sp2.x>0?-1:1)*h2,y1=sy-h2*.98,y2=sy-h2*.72;cx.beginPath();cx.moveTo(sx,y1);cx.bezierCurveTo(sx+d*.14,y1-h2*.05+wv,sx+d*.24,y1+h2*.05+wv,sx+d*.34,y1+wv);cx.quadraticCurveTo(sx+d*.42,y1+wv,sx+d*.42,y1+h2*.08+wv);cx.lineTo(sx+d*.42,y2-h2*.08+wv);cx.quadraticCurveTo(sx+d*.42,y2+wv,sx+d*.34,y2+wv);cx.bezierCurveTo(sx+d*.24,y2+h2*.05+wv,sx+d*.14,y2-h2*.05+wv,sx,y2);cx.closePath();cx.fill()}}
       else if(sp2.k==='fan'){const f=sc*5;if(f<0.15)continue;const done=G.ph==='after';
         cx.save();cx.translate(sx,sy);cx.scale(f,f);fan(0,0,sp2.c[0],sp2.c[1],sp2.g,T,sp2.i%3===0?'clap':'yay',sp2.i);cx.restore();if(f>0.5)breath(sx+8*f,sy-58*f,f,T,sp2.i);
         if(f>0.45){const ph=(T*0.9+sp2.i*0.37)%2;if(ph<1){const ws=done?['잘했어!','최고!','짝짝짝!']:G.ph==='count'||G.ph==='intro'||G.ph==='idle'?['힘내!','준비!','와아!']:['달려!','힘내!','와아!','멋져!'],w=ws[(sp2.i+Math.floor(T*0.9+sp2.i*0.37))%ws.length];

@@ -182,11 +182,11 @@ function draw(){ if(!X) return; const m=M();
   { const fx=sx(4.4,TY+3.2), fy=sy(TY+3.2), ph=m*1.5,   /* 깃발은 누렁이 뒤 · 산 쪽(대표 18:14) */ dir=wind<0?-1:1, calm=Math.abs(wind)<.15, L=calm?m*.25:m*(.55+Math.abs(wind)*.6), wv=Math.sin(flagT*7)*m*.07;
     X.strokeStyle='#4b4b4b'; X.lineWidth=3; X.beginPath(); X.moveTo(fx,fy); X.lineTo(fx,fy-ph); X.stroke();
     X.fillStyle='#D6333F'; X.strokeStyle='#8E1F28'; X.lineWidth=1.5; X.beginPath(); X.moveTo(fx,fy-ph);
-    if(calm){ X.lineTo(fx+m*.12,fy-ph+m*.5); X.lineTo(fx,fy-ph+m*.45); } else { X.quadraticCurveTo(fx+dir*L*.5,fy-ph-m*.12+wv,fx+dir*L,fy-ph+m*.18+wv); X.lineTo(fx,fy-ph+m*.42); }
+    if(calm){ X.quadraticCurveTo(fx+m*.24,fy-ph+m*.25,fx+m*.12,fy-ph+m*.46); X.quadraticCurveTo(fx+m*.06,fy-ph+m*.54,fx,fy-ph+m*.45); } else { const e=fx+dir*L, r=dir*m*.14; X.quadraticCurveTo(fx+dir*L*.5,fy-ph-m*.12+wv,e-r,fy-ph+wv); X.quadraticCurveTo(e,fy-ph+wv,e,fy-ph+m*.12+wv); X.lineTo(e,fy-ph+m*.3+wv); X.quadraticCurveTo(e,fy-ph+m*.42+wv,e-r,fy-ph+m*.42+wv); X.quadraticCurveTo(fx+dir*L*.5,fy-ph+m*.34+wv,fx,fy-ph+m*.42); }
     X.closePath(); X.fill(); X.stroke();
     if(!calm){ X.strokeStyle='rgba(255,255,255,.85)'; X.lineWidth=2.5; X.lineCap='round'; const n=2+Math.round(Math.abs(wind)*3);
       for(let k=0;k<n;k++){ const t=((flagT*(.25+Math.abs(wind)*.35)+k/n)%1), x=dir>0?W*(-.1+t*1.2):W*(1.1-t*1.2), y=sy(YMAX)+(sy(TY+2.6)-sy(YMAX))*(k+.5)/n; X.beginPath(); X.moveTo(x,y); X.lineTo(x+dir*m*.9,y); X.stroke(); X.beginPath(); X.moveTo(x+dir*m*.9,y); X.lineTo(x+dir*m*.65,y-m*.12); X.stroke(); } }
-    X.font='900 '+Math.round(Math.max(14,m*.38))+'px sans-serif'; X.textAlign='right'; X.fillStyle='#8E1F28'; X.fillText(calm?'바람 없음':(dir<0?'← ':'')+(Math.abs(wind)>.55?'바람 세게':'바람 살살')+(dir>0?' →':''),fx-m*.25,fy-ph*.55); }
+    X.font='900 '+Math.round(Math.max(14,m*.38))+'px sans-serif'; X.textAlign='right'; X.fillStyle='#8E1F28'; X.fillText(calm?'바람 없음':(dir<0?'← ':'')+(Math.abs(wind)>.55?'바람 세게':'바람 살살')+(dir>0?' →':''),fx-m*.25,fy-m*.38); }
   // 지난 자리
   marks.forEach(k=>{ X.fillStyle=k.w?'rgba(214,51,63,.55)':'rgba(47,100,224,.55)'; X.beginPath(); X.ellipse(sx(k.x,k.y),sy(k.y),m*.15*dep(k.y),m*.06*dep(k.y),0,0,7); X.fill(); });
   // 강아지

@@ -26,6 +26,8 @@ FITJS="""()=>{const W=innerWidth,H=innerHeight,r=[];
  document.querySelectorAll('button,[role=button],a.btn,.btn,input[type=button]').forEach(e=>{if(!vis(e)||!anc(e)||e.closest('[data-lf-cr],#lfOwnCr'))return;  /* © 줄 「사랑흐름 서비스」는 맨 끝 안내라 내려서 보는 것 */const b=e.getBoundingClientRect();
    const gone=q=>q.bottom<=0||q.top>=H||q.right<=0||q.left>=W;
    if(gone(b)){let p=e.parentElement,hid=false;while(p&&p!==document.body){const st=getComputedStyle(p);if((st.position=='fixed'||st.position=='absolute')&&gone(p.getBoundingClientRect())){hid=true;break}p=p.parentElement}if(hid)return}
+   /* 옆으로 넘기는 줄(scroll-snap · 아래 점 버튼으로도 넘김)의 다음 쪽에 통째로 있는 것은 넘기면 닿음 — 반쯤 잘린 것은 그대로 실패 (261230 가게 모습) */
+   if(b.left>=W||b.right<=0){let sn=false;for(let q=e.parentElement;q&&q!==document.body;q=q.parentElement){if(getComputedStyle(q).scrollSnapType.indexOf('x')===0){sn=true;break}}if(sn)return}
    const out=[];if(b.left<-2)out.push('왼'+Math.round(-b.left));if(b.right>W+2)out.push('오'+Math.round(b.right-W));
    /* 아래 · 위: 쪽 전체가 내려 보는 쪽(첫 화면 · 목록)은 손가락으로 내리면 닿으므로 괜찮음 — 단추를 가두는 칸(overflow)이 자르면 실패 */
    let clip=null;for(let q=e.parentElement;q&&q!==document.body&&q!==document.documentElement;q=q.parentElement){const st=getComputedStyle(q);if(st.overflowY!='visible'){const qr=q.getBoundingClientRect();if(b.bottom>qr.bottom+2||b.top<qr.top-2){clip=[q,qr];break}}}

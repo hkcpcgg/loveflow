@@ -278,9 +278,8 @@ function medic(M,R){
     cx.fillStyle='#fff';cx.strokeStyle='#D6333F';cx.lineWidth=2;cx.beginPath();cx.roundRect(-tw/2,-18,tw,26,12);cx.fill();cx.stroke();cx.fillStyle='#D6333F';cx.fillText(msg,0,1);cx.restore()}
 }
 function bird(x,y,t,i,s){const f=Math.sin(t*14+i)*5;cx.strokeStyle='#3a3a4a';cx.lineWidth=2.2*s;cx.lineCap='round';cx.beginPath();cx.moveTo(x-8*s,y-f*s);cx.quadraticCurveTo(x-3*s,y-2*s,x,y);cx.quadraticCurveTo(x+3*s,y-2*s,x+8*s,y-f*s);cx.stroke()}
-function tree(x,y,s){cx.fillStyle='#6b4a2e';cx.fillRect(x-2*s,y-8*s,4*s,8*s);cx.fillStyle='#2f6b4f';
-  for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(x,y-(30-i*7)*s-8*s);cx.lineTo(x-(9+i*4)*s,y-(12-i*6)*s-8*s+10*s);cx.lineTo(x+(9+i*4)*s,y-(12-i*6)*s-8*s+10*s);cx.fill()}
-  cx.fillStyle='#fff';cx.beginPath();cx.moveTo(x,y-38*s);cx.lineTo(x-4*s,y-32*s);cx.lineTo(x+4*s,y-32*s);cx.fill()}
+function tree(x,y,s){cx.fillStyle='#6b4a2e';cx.fillRect(x-2*s,y-10*s,4*s,10*s);cx.fillStyle='#4E9075';cx.beginPath();cx.arc(x,y-19*s,12.5*s,0,7);cx.fill();cx.beginPath();cx.arc(x,y-31*s,8.5*s,0,7);cx.fill();
+  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(x,y-37*s,6.4*s,3.4*s,0,0,7);cx.fill()}
 function gy(x){return GND}
 function gang(x){return 0}
 const FANS=[[-TW-25,'#3E7CB1','#E04B4B',1],[-TW-62,'#F2A541','#3E7CB1',0],[-TW-100,'#8E5BB5','#F6E7A8',1],[-TW-138,'#E04B4B','#E8692A',0],[-TW-176,'#E8692A','#E04B4B',1],
@@ -348,7 +347,7 @@ function draw(){
       cx.save();cx.translate(R.x,wy(R.y)-12);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
       cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
-      cx.beginPath();cx.moveTo(-5,ny+7);cx.lineTo(5,ny+7);cx.lineTo(0,ny+13);cx.fill();
+      cx.beginPath();cx.moveTo(-6,ny+7);cx.bezierCurveTo(-3,ny+16,3,ny+16,6,ny+7);cx.fill();
       cx.fillStyle='#fff';cx.fillText(nm,0,ny+1);cx.restore() }
   }
   for(const p of G.parts){cx.fillStyle=p.col||'#fff';cx.globalAlpha=Math.min(1,p.l*1.5);cx.beginPath();cx.arc(p.x,p.y,p.s,0,TAU);cx.fill();cx.globalAlpha=1}

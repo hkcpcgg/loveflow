@@ -279,8 +279,8 @@ function draw(){
   const T=G.clock||0,x0=cam.x-W/cam.z,x1=cam.x+W/cam.z;
   /* 둥근 눈 나무 */
   for(let tx=-400;tx<LEN+RUN+300;tx+=330){if(tx<x0-200||tx>x1+200)continue;const ty=hill(tx)-40;cx.fillStyle='#7a5230';cx.beginPath();cx.roundRect(tx-7,ty-90,14,90,7);cx.fill();
-    cx.fillStyle='#5e9e78';cx.beginPath();cx.arc(tx,ty-120,48,0,TAU);cx.arc(tx-30,ty-96,32,0,TAU);cx.arc(tx+32,ty-98,32,0,TAU);cx.fill();
-    cx.fillStyle='#fff';cx.beginPath();cx.ellipse(tx,ty-160,30,12,0,0,TAU);cx.ellipse(tx-34,ty-118,18,8,0,0,TAU);cx.ellipse(tx+36,ty-120,18,8,0,0,TAU);cx.fill()}
+    cx.fillStyle='#5e9e78';for(const [dx,dy,r] of[[0,120,48],[-30,96,32],[32,98,32]]){cx.beginPath();cx.arc(tx+dx,ty-dy,r,0,TAU);cx.fill()}
+    cx.fillStyle='#fff';for(const [dx,dy,a,b] of[[0,160,30,12],[-34,118,18,8],[36,120,18,8]]){cx.beginPath();cx.ellipse(tx+dx,ty-dy,a,b,0,0,TAU);cx.fill()}}
   /* 울타리(둥근 기둥) · 구경꾼 */
   cx.strokeStyle='#c99a5b';cx.lineWidth=6;cx.beginPath();for(let x=Math.max(-400,x0);x<=Math.min(LEN+RUN+300,x1);x+=20)cx.lineTo(x,hill(x)-46);cx.stroke();
   cx.fillStyle='#b98352';for(let x=Math.ceil(Math.max(-400,x0)/80)*80;x<=Math.min(LEN+RUN+300,x1);x+=80){cx.beginPath();cx.roundRect(x-5,hill(x)-62,10,62,5);cx.fill()}
@@ -331,7 +331,7 @@ function draw(){
     {const nm=R.who==='me'?'나':OPN,z=G.cam.z,y0=-ny*z-16;cx.save();cx.translate(R.x,R.y);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
       cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,y0-17,tw,24,12);cx.fill();
-      cx.beginPath();cx.moveTo(-5,y0+7);cx.lineTo(5,y0+7);cx.lineTo(0,y0+13);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,y0+1);cx.restore()}
+      cx.beginPath();cx.moveTo(-6,y0+7);cx.bezierCurveTo(-3,y0+16,3,y0+16,6,y0+7);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,y0+1);cx.restore()}
   }
   for(const p of G.parts){cx.fillStyle=p.col||'#fff';cx.globalAlpha=Math.min(1,p.l*1.5);cx.beginPath();cx.arc(p.x,p.y,p.s,0,TAU);cx.fill();cx.globalAlpha=1}
   cx.restore();

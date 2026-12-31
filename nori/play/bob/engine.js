@@ -426,7 +426,7 @@ function draw(){
     else{sledBack(W/2,sy,s,tilt,R.who,true,T,R.lean,Math.abs(R.steer)+(R.tuck?0.6:0));
       if(R.v>3000&&G.frame%2===0)G.parts.push({sx:W/2+(Math.random()-0.5)*80*s,sy:sy+6,vx:(Math.random()-0.5)*120,vy:40,l:0.3,s:2.5})}
     const nm=R.who==='me'?'우리 팀':OPN+' 팀';cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18,ny=sy-(R.inSled?200:250)*s;
-    cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(W/2-tw/2,ny-17,tw,24,12);cx.fill();cx.beginPath();cx.moveTo(W/2-5,ny+7);cx.lineTo(W/2+5,ny+7);cx.lineTo(W/2,ny+13);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,W/2,ny+1)}
+    cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(W/2-tw/2,ny-17,tw,24,12);cx.fill();cx.beginPath();cx.moveTo(W/2-6,ny+7);cx.bezierCurveTo(W/2-3,ny+16,W/2+3,ny+16,W/2+6,ny+7);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,W/2,ny+1)}
   for(const p of G.parts){cx.fillStyle='#ffffff';cx.globalAlpha=Math.min(1,p.l*2);cx.beginPath();cx.arc(p.sx,p.sy,p.s,0,TAU);cx.fill();cx.globalAlpha=1}
   cx.restore();
   /* 출발 박자 동그라미 */

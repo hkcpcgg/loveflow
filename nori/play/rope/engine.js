@@ -235,7 +235,7 @@ function draw(){
   const T=G.clock||0,EX=1400;
   cx.fillStyle='#bfe0b4';cx.beginPath();cx.moveTo(-EX,GND);for(let x=-EX;x<=EX;x+=40)cx.lineTo(x,GND-170-40*Math.abs(Math.sin(x*0.004)));cx.lineTo(EX,GND);cx.fill();
   /* 둥근 나무 */
-  for(const tx of[-560,-200,260,600]){cx.fillStyle='#7a5230';cx.beginPath();cx.roundRect(tx-8,GND-150,16,150,8);cx.fill();cx.fillStyle='#6fb27a';cx.beginPath();cx.arc(tx,GND-190,62,0,TAU);cx.arc(tx-40,GND-160,40,0,TAU);cx.arc(tx+42,GND-162,42,0,TAU);cx.fill()}
+  for(const tx of[-560,-200,260,600]){cx.fillStyle='#7a5230';cx.beginPath();cx.roundRect(tx-8,GND-150,16,150,8);cx.fill();cx.fillStyle='#6fb27a';for(const [dx,dy,r] of[[0,190,62],[-40,160,40],[42,162,42]]){cx.beginPath();cx.arc(tx+dx,GND-dy,r,0,TAU);cx.fill()}}
   cx.fillStyle='#d9b77e';for(let x=-EX;x<EX;x+=34){cx.beginPath();cx.roundRect(x,GND-70,22,70,8);cx.fill()}cx.fillRect(-EX,GND-50,EX*2,10);
   cx.fillStyle='#e6cd9e';cx.fillRect(-EX,GND,EX*2,1200);
   /* 구경꾼: 편 가르지 않음(대표 12/20) — 선수가 있는 동안 모두 내내 응원 · 잘하면 「잘했어!」 · 넘어지면 모두 걱정 → 괜찮대면 박수 */
@@ -270,7 +270,7 @@ function draw(){
     {const nm=R.who==='me'?'나':OPN,z=G.cam.z,y0=-100*z-16;cx.save();cx.translate(0,y);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
       cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,y0-17,tw,24,12);cx.fill();
-      cx.beginPath();cx.moveTo(-5,y0+7);cx.lineTo(5,y0+7);cx.lineTo(0,y0+13);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,y0+1);cx.restore()}
+      cx.beginPath();cx.moveTo(-6,y0+7);cx.bezierCurveTo(-3,y0+16,3,y0+16,6,y0+7);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,y0+1);cx.restore()}
   }
   if(!R||R.ph!=='caught')drawRope(phi,true);
   for(const p of G.parts){cx.fillStyle=p.col||'#fff';cx.globalAlpha=Math.min(1,p.l*1.5);cx.beginPath();cx.arc(p.x,p.y,p.s,0,TAU);cx.fill();cx.globalAlpha=1}
