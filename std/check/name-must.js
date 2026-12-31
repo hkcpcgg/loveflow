@@ -1,4 +1,5 @@
-/* v1.2 · 261229 2번 상품창(총괄-1229-04 ⑪ · 총괄-1229-03 ⑬) · 칸 차례를 화면에서 읽음(일곱 칸 · 네 칸 둘 다) · 이름 없이 저장되고 결제만 남은 카드(?edit=번호&pay=1)도 이름부터 묻는지 봄
+/* v1.3 · 261231 0번 총괄창 · 서명 칸이 크게 열리는 창으로 바뀜(.oSb 를 눌러 .oSs 에서 씀) · 이름을 꼭 적게 하는 시험은 그대로
+   (이전) v1.2 · 261229 2번 상품창(총괄-1229-04 ⑪ · 총괄-1229-03 ⑬) · 칸 차례를 화면에서 읽음(일곱 칸 · 네 칸 둘 다) · 이름 없이 저장되고 결제만 남은 카드(?edit=번호&pay=1)도 이름부터 묻는지 봄
    (이전) v1.1 · 261229 0번 총괄창 · [대표 12/29 9:55] 새로 만들기 하나만 보다가 카드 수정 화면의 구멍을 놓침 › 수정 · 사업용이 쓰는 화면(make-wiz)도 함께 봄
    (이전) v1 · 261228 0번 총괄창 · 보내는 분 이름이 비면 카드 만들기가 다음으로 못 넘어가는지(대표 12/28 21:45 「이름을 안 쓰면 안 넘어가게」) · 자물쇠가 저절로 돌림
    쓰는 법: node std/check/name-must.js  (「틀림 0」 아니면 올리지 않음 · 저장 안 함 · 서버 답은 가짜) */
@@ -18,7 +19,7 @@ for(const [nm,name,draw] of [['빈칸',''],['빈칸만 여러 개','   '],['서�
  for(const k of await p.evaluate(()=>{const L=[...document.querySelectorAll('[data-s]')].map(x=>x.dataset.s); return L.slice(L.indexOf('who')+1,L.indexOf('sig')+1);})){ await head(k); await p.waitForTimeout(800); }   // 받는 분 뒤부터 이름까지, 화면에 있는 칸 차례대로
  const a0=await at(); ok(a0,nm+' · 이름 차례까지 감');
  await p.evaluate(v=>{const n=document.getElementById('from'); n.value=v; n.dispatchEvent(new Event('input',{bubbles:true}));},name);
- if(draw){ const cv=p.locator('.oSig canvas').first(); await cv.scrollIntoViewIfNeeded(); const q=await cv.boundingBox(); await p.mouse.move(q.x+30,q.y+30); await p.mouse.down(); for(let i=1;i<9;i++)await p.mouse.move(q.x+30+i*15,q.y+30+(i%2)*25); await p.mouse.up(); await p.waitForTimeout(400); }
+ if(draw){ await p.locator('.oSb').first().click(); await p.waitForTimeout(700); const cv=p.locator('.oSs canvas').first(); const q=await cv.boundingBox(); await p.mouse.move(q.x+30,q.y+30); await p.mouse.down(); for(let i=1;i<9;i++)await p.mouse.move(q.x+30+i*15,q.y+30+(i%2)*25); await p.mouse.up(); await p.waitForTimeout(400); await p.locator('.oSs button',{hasText:'다 썼어요'}).click(); await p.waitForTimeout(600); ok(await p.locator('.oSb img').count()>0,nm+' · 서명이 들어감'); }
  const nx=await p.evaluate(()=>{const L=[...document.querySelectorAll('[data-s]')].map(x=>x.dataset.s); return L[L.indexOf('sig')+1];});
  await head(nx); await p.waitForTimeout(900);
  if(!name.trim()){ ok(a0&&await at(),nm+' · 다음으로 안 넘어감'); await head('env'); await p.waitForTimeout(700); await head('send'); await p.waitForTimeout(700); ok(a0&&await at(),nm+' · 봉투 · 보내기를 바로 눌러도 안 넘어감'); }

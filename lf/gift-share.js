@@ -92,7 +92,7 @@
   function byGift() { if (!ny()) { return true; } try { var R = window.LFRoute, e0 = R && R.ev('card'); if (e0 && !e0.only && e0.doors !== 'ev') { return true; }   /* v29 모든 문이 무료인 때 */ if (R && !R.sale() && R.door() === 'gift26') { return true; } var c = (location.search.match(/[?&]c=([a-z0-9]{6,20})/) || [])[1] || (window.SENT && SENT[0] && SENT[0].c) || ''; return !!c && JSON.parse(localStorage.getItem('lfPaidIds') || '{}')[c] === 'ev:gift26'; } catch (e) { return false; } }
   /* el 안에 칸을 그림 · 기간이 지났으면 비우고 false */
   function used() { try { var o = JSON.parse(localStorage.getItem('lfPaidIds') || '{}'); return Object.keys(o).some(function (k) { return o[k] === 'ev:gift26'; }); } catch (e) { return false; } }
-  function make(w) { return '/card/make.html?ev=gift26&one=1&way=' + w; }
+  function make(w) { return Date.now() < Date.UTC(2027, 0, 15, 15) ? '/newyear/?ev=gift26&way=' + w : '/card/make.html?ev=gift26&one=1&way=' + w; }   /* 261231 2번 · 새해 카드로 가는 문은 테마 고르는 화면 하나(대표 17:49) · 1월 16일부터 전처럼 */
   function mkEv(w) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'make', from: w, src: window.LFG_SRC || '', transport_type: 'beacon' }); } } catch (e) { } }
   /* v27 만든 뒤 화면 — 보내기가 먼저 · 그 아래에 한 장 더 만드는 길(대표 12/25 11:15) */
   function again(el) {

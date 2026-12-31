@@ -33,7 +33,7 @@ async function phone() {
     return rt.fulfill({ contentType: /^\s*\{/.test(out) ? 'application/json' : 'application/javascript', headers: H, body: out });
   }); return c;
 }
-async function open(c, u, w) { const p = await c.newPage(); p.E = []; p.on('pageerror', e => p.E.push(e.message.slice(0, 120))); await p.goto(BASE + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(w || 3000); return p; }
+async function open(c, u, w) { if (/^\/card\/make\.html/.test(u) && !/[?&](edit|art|occ|cpay|old)=/.test(u)) { u += (u.includes('?') ? '&' : '?') + 'old=1'; }   /* 261231 새해 동안 만들기 1번은 테마 화면으로 보냄 · 점검은 네 칸을 그대로 걷게 */ const p = await c.newPage(); p.E = []; p.on('pageerror', e => p.E.push(e.message.slice(0, 120))); await p.goto(BASE + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(w || 3000); return p; }
 const body = p => p.evaluate(() => document.body.innerText), shot = async (p, n) => { if (SHOTS) { await p.screenshot({ path: SHOTS + '/' + String(++sn).padStart(2, '0') + '_' + n + '.png' }); } };
 const over = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 async function part(n, f) { try { return await f(); } catch (e) { BAD.push(n + ' 도중 멈춤 — ' + String(e.message).split('\n')[0].slice(0, 200)); } }

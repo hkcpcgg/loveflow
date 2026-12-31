@@ -379,7 +379,7 @@ function build(root){
   sg.style.cssText='font-family:"Nanum Pen Script",cursive;font-size:40px;color:#2b211c;text-align:right;line-height:1.1;margin-top:8px';
   var again=el('button','again','봉투 다시 보기'); again.type='button'; st.appendChild(again); again.style.display='none';
   /* ★v3 · 261126 19:08 대표 「카드 보다 갑자기 둘러보기가 왜 가운데 · 봉투 다시 보기는 위로 · 둘러보기는 밑으로 · 흐름 이어지게」: 카드 · 봉투 다시 보기 · 나도 카드 보내기. 261126 19:11 「마음 카드 보다 왜 삐뚤빼뚤이 나오냐」 둘러보기 걷음 */
-  var mineB=el('a','mineB','💌 카드 만들기'); mineB.href='/card/make.html'; st.appendChild(mineB); mineB.style.display='none';
+  var mineB=el('a','mineB','💌 카드 만들기'); mineB.href=Date.now()<Date.UTC(2027,0,15,15)?'/newyear/':'/card/make.html'; st.appendChild(mineB); mineB.style.display='none';
   function paint(){
     var t=d.t[L];
     env=EH.el; CardEnv.front(env,{rcv:t.whom||'',name:t.from||''}); var eT=env.querySelector('.esT'), eB=env.querySelector('.wnm b'); if(eT){ eT.textContent=t.whom||''; } if(eB){ var fn=String(t.from||''); eB.textContent=/님이 보낸/.test(fn)?fn.replace(/\s*님이 보낸.*$/,'')+' 드림':fn; } hint.textContent=t.tap;
@@ -446,7 +446,7 @@ document.getElementById('bigX').onclick=function(){ document.getElementById('big
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
 </script>
-<script>window.LF_WAY={home:function(){location.href='/card/make.html';return true}};</script>
+<script>window.LF_WAY={home:function(){location.href=Date.now()<Date.UTC(2027,0,15,15)?'/newyear/':'/card/make.html';return true}};</script>
 <script src="/lf-foot.js?v=18" defer></script>
 <script src="/lf/frame.js?v=17"></script>
 </body>
