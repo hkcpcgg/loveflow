@@ -40,7 +40,7 @@
   LFMine.mount('lfMine',{what:'카드',keys:'lfCardKeys',make:'/card/make.html',move:'/card/move.html',color:'#C8202F',
     resume:function(cb){try{var q=indexedDB.open('lfCard',1);q.onupgradeneeded=function(){q.result.createObjectStore('d')};q.onsuccess=function(){try{var g=q.result.transaction('d').objectStore('d').get('resume');g.onsuccess=function(){var o=g.result;if(!o||!o.ST||!o.w||Date.now()-(o.at||0)>14*864e5){cb(null);return}cb({text:((o.wait&&o.wait.c&&o.wait.c.length)?'끝까지 만들어 두셨어요':(o.wt?'「'+o.wt+'」 화면까지 만들어 두셨어요':'만들던 카드가 있어요'))+(o.all?' · '+o.all:''),href:'/card/make.html?resume=1'})};g.onerror=function(){cb(null)}}catch(e){cb(null)}};q.onerror=function(){cb(null)}}catch(e){cb(null)}},
     load:function(c,k){return fetch(API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json()}).then(function(d){
-      if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/card/?c='+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
+      if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/c/e/?'+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
       if(!d.unpaid)setTimeout(function(){each(c,url)},0);
       return {gift:gf(c),title:cc.to||'받는 분',sub:[cc.from||'',dd(cc.date)].filter(Boolean).join(' · '),img:th(cc.art),state:d.unpaid?'unpaid':(d.grade==='유료'?'paid':'free'),
         note:d.unpaid?((gf(c)||(window.LFRoute&&LFRoute.decide('card','xmas').free))?'「확인하고 보내기」를 누르면 선물권으로 보낼 수 있어요':'받는 분께는 아직 「준비 중」으로 보여요'):(d.opened?'받는 분이 '+d.opened+'에 처음 열어 보셨어요':'아직 받는 분이 열어 보지 않으셨어요'),

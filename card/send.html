@@ -36,7 +36,7 @@ fetch(API+'?a=get&cid='+encodeURIComponent(C)+'&k='+encodeURIComponent(K[C])+'&p
  if(d.unpaid){stop('카드를 먼저 완성해 주세요','/card/make.html?edit='+encodeURIComponent(C)+'&pay=1','카드 완성하기 ›');return}
  var c=d.card,h=d.hands||{},from=String(c.from||'').replace(/\s*드림$/,'').trim(),many=!c.to||/(여러분|분들|들|고객님|회원님|손님|분)(께|에게)?$/.test(c.to);
  S=LFSender.start({go:/[?&]go=1/.test(location.search),title:'마음 카드',id:C,store:'lfSend',home:'/card/home.html',later:'/card/mine.html?kk=0',og:OG,first:many?[]:[c.to],   /* 만들 때 적은 받는 분을 다시 적지 않게 */
-  link:function(r){return LF+'/card/?c='+encodeURIComponent(C)+'&n='+LFSender.b64(r.t)},
+  link:function(r){return LF+'/c/e/?'+encodeURIComponent(C)+'.'+LFSender.b64(r.t)},
   env:c.pack&&typeof c.pack==='object'?function(r){return {what:'카드',rcv:r.t,nn:!c.from,sig:h.me||'',name:from||'사랑흐름',paid:true,pk:c.pack}}:null,
   hello:function(){return LFSend.hello(c.from,c.greeting)},
   pic:function(){var a=(window.ART||[]).filter(function(x){return x.k===c.art})[0]||{},s=PH||a.img||a.th;if(s)return '<img src="'+esc(s)+'" alt="보낼 카드">';try{return a.k&&window.art?'<div class="sv" style="background:'+esc(a.bg)+'">'+art(a.k,a.a)+'</div>':''}catch(e){return ''}},

@@ -1,3 +1,4 @@
+/* v2.2 · 261231 0번 총괄창 · 끝에서 문 시험(doors.js)을 함께 돌림 */
 /* v2.1 · 261228 0번 총괄창 · 늘 이 시험이 든 폴더를 봄(앞에는 /home/claude/loveflow 만 봐서 다른 폴더에서 돌리면 엉뚱한 판을 통과시켰음) · 한 번에 넷씩 · 서버 답은 가짜 · 틀리면 실패로 끝남 */
 /* (이전) v2 · 261225 총괄 · 시계를 12/26 1시로 고정 · 선물 주소 · 받은 카드만 무료(대표 22:41) */
 const { chromium } = require('playwright'); const path=require('path'); const ROOT=process.env.LF_ROOT||path.resolve(__dirname,'../..');
@@ -41,4 +42,7 @@ for (const sale of ['', 'shop']) {
  await p.goto(L+'/poster/home.html'+(sale?'?sale='+sale:''),{waitUntil:'domcontentloaded'}); await p.waitForFunction(()=>window.LFRoute,null,{timeout:15000}).catch(()=>{});
  for (const [k,c,w0] of P) { const w = w0; const r=await p.evaluate(([k,c])=>window.LFRoute?LFRoute.decide(k,c):null,[k,c]); const got=r?(r.free?'무료':'유료'):'부품 없음'; const ok=got===w; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 부품 · '+(sale?'판매용 주소 sale='+sale:'일반 주소')+' · '+k+(c?'('+c+')':'')+' | 기대 '+w+' · 나옴 '+got+(r?' · '+r.why:'')); }
  await ctx.close(); }
-console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();
+await b.close();
+ /* ★ 261231 0번 총괄창 · [대표 12/31 19:39 재발 방지] 문 시험을 여기서 함께 돌림 › 올리는 자물쇠와 매일 밤 점검이 이 시험을 부르므로, 어느 문이든 첫 화면이 갈라지면 올라가지 못함 */
+ const D=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'doors.js')],{stdio:'inherit',env:process.env}); if(D.status!==0)bad++;
+ console.log('틀림',bad); process.exit(bad?1:0);})();
