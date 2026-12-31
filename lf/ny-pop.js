@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
+/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.2 · 261231 · 2번 상품창 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
+   (이전) v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
    (이전) 시안 v0.1 · 261228 · 6번 마케창 · [대표 12/28 18:29 「크리스마스에 메인에 걸었던 것 · 거기서 부품 떼다가」] lf/xmas-pop.js v0.9 의 틀과 부품 그대로 · 새해 옷(청사초롱 밤 · 떡국 그림 · 비단 구름 봉투 · 붉은 양 우표) · 다복 새해 카드 만드는 차례 일곱 · 전화 거는 장면 뺌 · 예약하기 · 무료 · 선물 글자 없음 · 1월 16일 0시에 꺼짐 · ?nypop=1 시험 */
 (function () {
   'use strict';
@@ -32,6 +33,12 @@
     + '@keyframes lfxpPulse{50%{transform:translate(-50%,-50%) scale(1.12)}}'
     + '#lfxpMini b{display:block;margin:10px 10px 2px;font-size:15px}#lfxpMini span{display:block;margin:0 10px;font-size:12.5px;color:#F3E3C0;word-break:keep-all}'
     + '#lfxpMini i{display:inline-block;margin-top:10px;font-style:normal;background:#fff;color:#C8202F;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px}'
+    /* v1.2 영상 창 */
+    + '#lfxpMini.v{width:min(88vw,360px);background:#FFF4E3;border-color:#1E4A76}#lfxpMini.v .hd{background:#1E4A76;font-size:15px;padding:8px 8px 8px 14px}#lfxpMini.v .hd button{width:36px;height:36px;line-height:36px}'
+    + '#lfxpMini.v .bd{position:relative;padding:0}#lfxpMini.v .bd img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;max-height:58vh}#lfxpMini.v .bd i{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);margin:0;background:#1E4A76;color:#fff;font-size:17px;padding:13px 20px;white-space:nowrap;box-shadow:0 6px 18px rgba(20,40,70,.4)}'
+    + '#lfxpMini.v video{display:block;width:100%;height:min(62vh,640px);object-fit:contain;background:#FFF4E3}'
+    + '#lfxpMini.v .mk{display:block;margin:12px 12px 10px;padding:14px 8px;border-radius:13px;background:#1E4A76;color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:17px}'
+    + '#lfxpMini.v .ft{border-color:#E5D8C2}#lfxpMini.v .ft button{color:#4A525C;font-size:15px}#lfxpMini.v .ft button+button{color:#1E4A76;border-color:#E5D8C2}'
     + '#lfxpBand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#14365a,#1E4A76);color:#fff;font-size:14px;box-shadow:0 2px 8px rgba(20,54,90,.18)}'
     + '#lfxpBand button{all:unset;cursor:pointer;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
     + '#lfxpBand a{color:#E7C873;font-weight:800;text-decoration:none;white-space:nowrap}'
@@ -263,16 +270,22 @@
     if ($('lfxpMini') || $('lfxp')) { return; }
     css();
     var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '새해 마음 카드 안내');
-    m.innerHTML = '<div class="hd"><span>🌅 새해 마음 카드</span><button type="button" aria-label="닫기">✕</button></div>'
-      + '<button type="button" class="bd"><div class="pic" style="background-image:url(' + TH + ')"></div><b>💌 카드가 도착했어요</b><span>복요리 맛집 다복에서 카드를 보냈어요</span><i>열어 보기</i></button><div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><button type="button" class="cl">닫기</button></div>';
+    m.className = 'v';
+    m.innerHTML = '<div class="hd"><span>사랑흐름 새해 인사</span><button type="button" aria-label="닫기">✕</button></div>'
+      + '<button type="button" class="bd" aria-label="새해 인사 영상 보기 30초"><img src="/card/video/ny-name.jpg?v=1" alt="소중한 한 분 한 분께 새해 인사를 보내세요"><i>▶ 영상 보기 30초</i></button>'
+      + '<a class="mk" href="' + MAKE.replace('pop', 'popvideo') + '">새해 카드 만들기 ›</a>'
+      + '<div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><button type="button" class="cl">닫기</button></div>';
     var dm = document.createElement('div'); dm.id = 'lfxpDim'; document.body.appendChild(dm);
     document.body.appendChild(m);
-    function gone(mk) { m.classList.remove('on'); dm.classList.remove('on'); setTimeout(function () { [m, dm].forEach(function (x) { if (x.parentNode) { x.parentNode.removeChild(x); } }); }, 350); shutMini = null; if (mk !== false) { band(); free(); } }
+    function gone(mk) { var v = m.querySelector('video'); if (v) { v.pause(); } m.classList.remove('on'); dm.classList.remove('on'); setTimeout(function () { [m, dm].forEach(function (x) { if (x.parentNode) { x.parentNode.removeChild(x); } }); }, 350); shutMini = null; if (mk !== false) { band(); free(); } }
     dm.onclick = function () { tag('nypop_mini_close'); gone(); };
     m.querySelector('.cl').onclick = function () { tag('nypop_mini_close'); gone(); };
     m.querySelector('.hd button').onclick = function () { tag('nypop_mini_close'); gone(); };
     m.querySelector('.td').onclick = function () { set(KEY, kday()); tag('nypop_mini_today'); gone(); };
-    m.querySelector('.bd').onclick = function () { tag('nypop_mini_open'); gone(false); show(); };
+    m.querySelector('.bd').onclick = function () {   /* v1.2 이 창 안에서 소리와 함께 재생 */
+      tag('nypop_video_play'); var v = document.createElement('video'); v.src = '/card/video/ny-name.mp4?v=1'; v.poster = '/card/video/ny-name.jpg?v=1'; v.controls = true; v.autoplay = true; v.setAttribute('playsinline', '');
+      this.parentNode.replaceChild(v, this); var p = v.play(); if (p && p.catch) { p.catch(function () { }); }
+    };
     requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('on'); dm.classList.add('on'); }); });
     shutMini = gone; hold(); tag('nypop_mini_show');
   }
