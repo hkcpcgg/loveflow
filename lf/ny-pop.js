@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.2 · 261231 · 2번 상품창 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
+/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.3 · 261231 · 2번 상품창 · 영상 창 · 맨 위 띠 · 끝 화면의 「새해 카드 만들기」 넷이 테마 고르는 화면으로(밖에 내는 링크와 같은 화면 · 대표 17:44 · 총괄-1231-44 ②) · 무료 길은 안 바꿈 · (이전) v1.2 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
    (이전) v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
    (이전) 시안 v0.1 · 261228 · 6번 마케창 · [대표 12/28 18:29 「크리스마스에 메인에 걸었던 것 · 거기서 부품 떼다가」] lf/xmas-pop.js v0.9 의 틀과 부품 그대로 · 새해 옷(청사초롱 밤 · 떡국 그림 · 비단 구름 봉투 · 붉은 양 우표) · 다복 새해 카드 만드는 차례 일곱 · 전화 거는 장면 뺌 · 예약하기 · 무료 · 선물 글자 없음 · 1월 16일 0시에 꺼짐 · ?nypop=1 시험 */
 (function () {
@@ -8,7 +8,7 @@
   var IMG = '/card/img/ny/ny_36.jpg', TH = IMG, PIC = '/card/img/ny/ny_37.jpg';
   var D = '/card/img/dabok/';
   var FACE = D + 'face1.jpg', LOGO = D + 'logo.png', FOOD = 'https://uriyagi.kr/card/C-1003/p/set3.jpg', CHOP = D + 'chop.png';
-  var MAKE = '/card/make.html?from=pop', SAMPLE = '/card/sample.html?from=pop', HOME = 'https://www.loveflow.ai.kr/card/';
+  var MAKE = '/newyear/?from=pop', SAMPLE = '/card/sample.html?from=pop', HOME = 'https://www.loveflow.ai.kr/card/';
   var GREET = '늘 고마운 다복 손님 여러분께\n새해에도 더 맛있고 반갑게\n맞이하겠습니다.\n새해 복 많이 받으세요.';
   var q = location.search, force = /[?&]nypop=1/.test(q);
   if (/[?&]nypop=0/.test(q)) { return; }

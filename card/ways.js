@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/ways.js · v1 · 261231 · 2번 상품창 · [대표 12/31 9:55 · 10:19 · 10:37 「ok」 · 시안 v1.2] 카드가 완성된 자리의 버튼 한 벌
+/* ★ 현재 버전 ▶ card/ways.js · v1.1 · 261231 · 만들 때 넣은 명단이 있으면 「명단 ○명에게 보내기」 · (이전) v1 · 261231 · 2번 상품창 · [대표 12/31 9:55 · 10:19 · 10:37 「ok」 · 시안 v1.2] 카드가 완성된 자리의 버튼 한 벌
    내 카드 보기 · 카드 수정하기(한 세트) › 한 분 한 분께 / 단체 대화방 · 밴드에  · 만들기(make-one.js)와 받은 카드 화면(card/index.html · 만든 분)이 함께 씀
    「내 카드 보기」 = 봉투 보기(공통 봉투 부품 CardEnv) · 카드 보기(받는 분이 보는 실제 화면 card/index.html?view=1)
    쓰는 법: LFWays.mount(자리, {cid, to:받는 분 글, env:봉투 값 함수, edit, one:한 분께 바로 보내기(있을 때만), each, many}) */
@@ -19,7 +19,7 @@
   function mount(el, o) { css(); var w = document.createElement('div'), T = String(o.to || '').trim().replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/, '$1'), one = o.one && !many(T); w.className = 'lfw';
     w.innerHTML = '<div class="p2"><button type="button" class="sb" data-w="view">내 카드 보기</button><button type="button" class="sb" data-w="edit">카드 수정하기</button></div><div class="hr"></div>'
       + (one ? '<button type="button" class="wy kk" data-w="one">' + ENV + '<span><b>' + esc(T) + '</b>카카오톡으로 보내기</span></button>' : '')
-      + '<button type="button" class="wy' + (one ? ' w2' : '') + '" data-w="each">' + ENV + '<span><b>한 분 한 분께</b>단체나 모임의 한 분 한 분께 이름을 적어서 보내 드려요</span></button>'
+      + '<button type="button" class="wy' + (one ? ' w2' : '') + '" data-w="each">' + ENV + '<span>' + (o.n ? '<b>명단 ' + o.n + '명에게 보내기</b>넣어 두신 이름으로 한 분씩 보내 드려요' : '<b>한 분 한 분께</b>단체나 모임의 한 분 한 분께 이름을 적어서 보내 드려요') + '</span></button>'
       + '<button type="button" class="wy w2" data-w="many">' + TALK + '<span><b>단체 대화방 · 밴드에</b>링크 한 줄로 여러분께 마음을 보내 드려요</span></button>';
     w.addEventListener('click', function (e) { var b = e.target.closest('button'), k = b && b.getAttribute('data-w'); if (!k) { return; } if (k === 'view') { view(o, w); } else if (o[k]) { o[k](); } });
     el.appendChild(w); return w; }
