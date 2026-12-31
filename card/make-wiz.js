@@ -415,7 +415,7 @@
   (function () {
     var f = $('from'), m = f.closest('.meta2'), pad = document.querySelector('.pad');
     m.classList.add('wznm'); $('dt').parentNode.classList.add('wzdt'); pad.parentNode.insertBefore(m, pad);
-    m.querySelector('label[for="from"]').textContent = '보내는 분 이름'; f.placeholder = '예) 홍길동 · 엄마 · 다복';
+    m.querySelector('label[for="from"]').textContent = '보내는 분 이름'; f.placeholder = '예) 김민수 · 엄마 · 다복';
     f.addEventListener('input', function () { wzMark(); });
     /* 이어 만들기 · 결제만 남은 카드로 끝 화면에 바로 온 이름 없는 카드도 그대로 나가지 않게 */
     $('done').addEventListener('click', function (e) { if ((f.value || '').trim()) { return; } e.preventDefault(); e.stopImmediatePropagation(); for (var q = 0; q < N; q++) { if (WZ[q].tab === 'sig') { RET = 1; W = q; apply(); break; } } toast('보내는 분 이름을 적어 주세요'); setTimeout(function () { f.focus(); }, 420); }, true);

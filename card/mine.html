@@ -28,14 +28,18 @@
   function dd(v){v=String(v||'');if(/^\d{4}-\d\d-\d\dT/.test(v)){var t=new Date(new Date(v).getTime()+9*36e5);return t.getUTCFullYear()+'년 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일'}return v}   /* v1.1 옛 카드 날짜(시트 날짜 값) 읽기 좋게 */
   function th(k){try{for(var i=0;i<ART.length;i++){if(ART[i].k===k)return ART[i].th||ART[i].img||''}}catch(e){}return ''}
   function kk(cc,url,msg){return function(){var ogi=LF+'/card/og.jpg?v=1';function cp(){try{navigator.clipboard.writeText(msg)}catch(e){}}
-    try{if(window.CardEnv&&CardEnv.kakao&&cc.pack){CardEnv.kakao({what:'카드',rcv:cc.to||'',nn:!cc.from,name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:cc.pack},url,cp,ogi);return}}catch(e){}
+    try{if(window.CardEnv&&CardEnv.kakao&&cc.pack){CardEnv.kakao({what:'카드',rcv:String(cc.to||'').replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1'),nn:!cc.from,name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름',paid:true,pk:cc.pack},url,cp,ogi);return}}catch(e){}
     if(window.Kakao&&Kakao.Share){if(!Kakao.isInitialized())Kakao.init('0c7493c2a8668712a43ccb9cf17387c8');Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:'눌러서 봉투를 열어 보세요',imageUrl:ogi,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:url,webUrl:url}}]});return}
     throw new Error('no kakao')}}
   try{var ab=document.createElement('div');ab.id='lfAcctBox';var mm=document.getElementById('lfMine');mm.parentNode.insertBefore(ab,mm);LFAcct.box(ab,{what:'카드',back:'/card/mine.html'})}catch(e){}   /* v1.3 내 카카오에 잇기(운영-1212-04) */
+  /* v1.4 261230 2번 상품창 · 카드마다 「한 분 한 분께 보내기」 · 보내다 만 명단이 있으면 「이어서 보내기 · 18명 남음」(card/send.html · 이 휴대폰에만) */
+  function each(c,url){var L=[];try{L=((JSON.parse(localStorage.getItem('lfSend')||'{}')||{})[c]||{}).L||[]}catch(e){}var s=L.filter(function(x){return x.w}).length,r=L.length-s,v=[].filter.call(document.querySelectorAll('#lfMine a.v'),function(a){return a.getAttribute('href')===url})[0];if(!v)return;
+    var a=document.createElement('a');a.href='/card/send.html?kk=0&c='+encodeURIComponent(c);a.className='lfEach';a.style.cssText='display:block;margin-top:6px;border-radius:10px;padding:10px 4px;text-align:center;font:700 14px "Noto Sans KR",sans-serif;text-decoration:none;background:#1E4A76;color:#fff';a.textContent=s&&r?'이어서 보내기 · '+r+'명 남음':'한 분 한 분께 보내기 ›';v.parentNode.parentNode.appendChild(a)}
   LFMine.mount('lfMine',{what:'카드',keys:'lfCardKeys',make:'/card/make.html',move:'/card/move.html',color:'#C8202F',
     resume:function(cb){try{var q=indexedDB.open('lfCard',1);q.onupgradeneeded=function(){q.result.createObjectStore('d')};q.onsuccess=function(){try{var g=q.result.transaction('d').objectStore('d').get('resume');g.onsuccess=function(){var o=g.result;if(!o||!o.ST||!o.w||Date.now()-(o.at||0)>14*864e5){cb(null);return}cb({text:((o.wait&&o.wait.c&&o.wait.c.length)?'끝까지 만들어 두셨어요':(o.wt?'「'+o.wt+'」 화면까지 만들어 두셨어요':'만들던 카드가 있어요'))+(o.all?' · '+o.all:''),href:'/card/make.html?resume=1'})};g.onerror=function(){cb(null)}}catch(e){cb(null)}};q.onerror=function(){cb(null)}}catch(e){cb(null)}},
     load:function(c,k){return fetch(API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json()}).then(function(d){
       if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/card/?c='+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;
+      if(!d.unpaid)setTimeout(function(){each(c,url)},0);
       return {title:cc.to||'받는 분',sub:[cc.from||'',dd(cc.date)].filter(Boolean).join(' · '),img:th(cc.art),state:d.unpaid?'unpaid':(d.grade==='유료'?'paid':'free'),
         note:d.unpaid?((window.LFRoute&&LFRoute.decide('card','xmas').free)?'「확인하고 보내기」를 누르면 선물권으로 보낼 수 있어요':'받는 분께는 아직 「준비 중」으로 보여요'):(d.opened?'받는 분이 '+d.opened+'에 처음 열어 보셨어요':'아직 받는 분이 열어 보지 않으셨어요'),
         url:url,edit:'/card/make.html?edit='+encodeURIComponent(c),msg:msg,kakao:kk(cc,url,msg)}})}});

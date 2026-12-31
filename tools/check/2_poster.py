@@ -214,7 +214,7 @@ def make_all(t):
     t.chk(ph > 1000 and max(dim) == 1600, f'5 내 사진 올리기 2250×3000 → {dim[0]}×{dim[1]} · {round(ph/1024)}KB'); t.shot(pg, '2그림')
     nxt(pg); pg.wait_for_timeout(500); t.shot(pg, '3기본정보')
     b3 = pg.evaluate("[...document.querySelectorAll('#bizBox .c3 b')].map(b=>b.childNodes[0].textContent)"); t.chk(b3 == ['명함으로 입력하기', '내 명함에서 불러오기', '직접 적기'], f'6 채우기 셋 {b3}')
-    pg.click('#bizBox [data-a=open]'); pg.fill('#bizBox .qn', '없는집'); pg.fill('#bizBox .qo', '아무개'); pg.click('#bizBox [data-a=find]'); pg.wait_for_timeout(700)
+    pg.click('#bizBox [data-a=open]'); pg.fill('#bizBox .qn', '없는집'); pg.fill('#bizBox .qo', '정하늘'); pg.click('#bizBox [data-a=find]'); pg.wait_for_timeout(700)
     m0 = pg.evaluate("(document.querySelector('#bizBox .ms')||{}).innerText||''")
     pg.fill('#bizBox .qn', '다복'); pg.fill('#bizBox .qo', '유형숙'); pg.click('#bizBox [data-a=find]'); pg.wait_for_timeout(700); pg.fill('#bizBox .t4', '0000'); pg.click('#bizBox [data-a=pick]'); pg.wait_for_timeout(700)
     m1 = pg.evaluate("(document.querySelector('#bizBox .ms')||{}).innerText||''"); t.shot(pg, '3명함찾기')
@@ -276,7 +276,7 @@ def receive(t, pid):
         pg.evaluate("window.__op=[];window.open=u=>{window.__op.push(u)};0"); pg.click('#outGo'); got = pg.evaluate('window.__op')
         t.chk(got == [dest], f'22-4 {lab} › 안내 › {dest}', str(got))
     pg.click('#acts >> text=공유하기'); t.chk(pg.evaluate('window.__sh.length&&window.__sh[0].url') == SITE + '?p=' + pid, '22-5 받은 분이 다시 공유 = 같은 주소')
-    pg.click('#acts >> text=신고'); pg.fill('#repWhy', '시험'); pg.click('#sheetRep >> text=신고 >> nth=-1'); pg.wait_for_timeout(700); t.chk(t.f.log[-1].get('a') == 'preport' and '접수' in toast(pg), f'22-6 신고 「{toast(pg)}」')
+    pg.click('#acts >> text=신고'); pg.fill('#repWhy', '사진이 달라요'); pg.click('#sheetRep >> text=신고 >> nth=-1'); pg.wait_for_timeout(700); t.chk(t.f.log[-1].get('a') == 'preport' and '접수' in toast(pg), f'22-6 신고 「{toast(pg)}」')
     pg.close(); pg = t.page(c, f'/poster/make.html?p={pid}', 2500); t.chk('이 휴대폰에서 만든 홍보 페이지가 아니에요' in pg.inner_text('#wiz'), '22-7 남의 휴대폰에서 수정 주소를 열면 막힘 · 옮기기 번호 안내'); t.shot(pg, '10남의휴대폰'); c.close()
     c = t.ctx(when='Date.UTC(2027,0,13,3)'); pg = t.page(c, f'/poster/?p={pid}', 2500); t.chk(pg.is_visible('#pastNote') and not any('예약' in x for x in dock(pg)), '22-8 날짜 지나면 「지난 행사」 · 예약 단추 내려감'); t.shot(pg, '11지난행사', True); c.close()
     c = t.ctx(); r = t.f.db[pid]; out = []

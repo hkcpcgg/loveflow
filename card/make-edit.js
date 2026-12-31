@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v1.9 · 261229 · 2번 상품창 · 수정도 네 칸 화면(make-one.js)으로 엶 · 결제만 남은 카드(pay=1)는 전과 같음 · [무손] 그 밖 v1.8 */
+/* ★ 현재 버전 ▶ card/make-edit.js · v2.0 · 261230 · 2번 상품창 · 명함 번호가 든 카드는 수정해도 번호가 그대로(전화 · 주소를 손으로 바꾸면 뗌) · [무손] 그 밖 v1.9 */
+/* (이전) card/make-edit.js · v1.9 · 261229 · 2번 상품창 · 수정도 네 칸 화면(make-one.js)으로 엶 · 결제만 남은 카드(pay=1)는 전과 같음 · [무손] 그 밖 v1.8 */
 /* (이전) card/make-edit.js · v1.8 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v1.7 */
 /* (이전) card/make-edit.js · v1.7 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드를 수정해도 그대로 · [무손] 그 밖 v1.6 */
 /* (이전) card/make-edit.js · v1.6 · 261227 · 2번 상품창 · 겨울 그림 열넷도 사진 카드처럼 새해 우표로 가림 · [무손] 그 밖 v1.5 전부. */
@@ -29,7 +30,7 @@
   var _vid = window.vidUrl; window.vidUrl = vidUrl = function () { return _vid() || EDV; };
 
   /* v1.4 「고객님께」를 수정하면 「고객께」로 존칭이 떨어지던 것 — 끝의 께 · 에게만 걷음(make-one 과 같게) */
-  window.gName = gName = function () { return $('allName').value.trim().replace(/\s*(께|에게)$/, ''); };
+  window.gName = gName = function () { return $('allName').value.trim().replace(/\s*(께|에게)[^가-힣A-Za-z0-9)]*$/, ''); };
 
   function api(p) { return fetch(CARD_API + '?' + Object.keys(p).map(function (k) { return k + '=' + encodeURIComponent(p[k]); }).join('&')).then(function (r) { return r.json(); }); }
   function media(m) { return api({ a: 'media', cid: C, m: m, k: K }).then(function (r) { return (r && r.ok && r.data) || ''; }, function () { return ''; }); }
@@ -73,6 +74,7 @@
         btnsBack(c.buttons, st);
         st.hw = { to: h.to || '', line: h.end || '', sig: h.me || '' };
         st.bizOn = st.att.length > 0; st.bizInfo = st.bizOn ? { name: String(c.from || '').replace(/\s*드림$/, ''), tel: st.av.tel || '', addr: st.av.place || '', book: st.av.book || '', card: st.av.url || '' } : null;   /* v1.1 첫 화면 가게 정보(lf/biz.js) */
+        if (c.pack && /^c-\d{4,6}$/.test(c.pack.biz || '')) { window.LFBiz0 = { no: c.pack.biz, tel: st.av.tel || '', addr: st.av.place || '' }; if (st.bizInfo) { var bi = st.bizInfo; bi.no = c.pack.biz.toUpperCase(); bi.owner = ''; bi.sn = [bi.name, '', bi.tel, bi.addr].join('|'); } }   /* v2.0 lf/biz.js v0.9 의 「불러온 그대로」 표 */
         var o = { v: 1, at: Date.now(), w: 0, ST: st, LIST: [], MX: { photo: M[0], voice: M[1], face: M[2], cover: M[3] },
           msg: c.greeting || '', from: String(c.from || '').replace(/\s*드림$/, ''), dt: c.date || '', all: to.replace(/\s*(께|에게)$/, '') };
         draftApply(o);
