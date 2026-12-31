@@ -60,6 +60,7 @@
     ['귀여운', 'pb13' + (window.LF_NYON ? ' pn09 pn04 pn25 pn23 pn26 pn52 pn02' : '')]   /* v5.4 성탄 트리 · 선물 상자가 든 그림 아홉은 크리스마스 갈래로 */
   ].concat(window.LF_NYON ? [['새해', 'pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn11 pn12 pn13 pn14 pn15 pn16 pn17 pn18 pn19 pn20 pn21 pn22 pn23 pn24 pn25 pn26 pn27 pn28 pn29 pn30 pn31 pn32 pn33 pn34 pn35 pn36 pn37 pn38 pn39 pn40 pn41 pn42 pn43 pn44 pn45 pn46 pn47 pn48 pn49 pn50 pn51 pn52 pn53 pn54 pn55 pn56 pn57 pn58 pn59 pn60 pn61 pn62 pn63 pn64 pn65 pn66 pn67 pn68 pn69 pn70 pn71 pn72 pn73 pn74 pn75 pn76 pn77 sunrise bok']] : []), OFF = / (pn\d+|sunrise|bok) /;   /* 새해 · 연하장은 12월 20일 0시에 저절로 열림(대표 12/15 20:53) */
   var KX = {}, used = {}; ART.forEach(function (a, i) { KX[a.k] = i; });
+  var NY1 = Date.UTC(2026, 11, 31, 15);   /* 2027년 1월 1일 0시(한국) */
   var NYF = window.LF_NYON && Date.now() >= Date.UTC(2026, 11, 25, 15, 0, 0);   /* v3.7 대표 16:01 OK ⑤ 12/26 0시(한국)부터 새해 갈래가 먼저 열림 */
   GRP = GRP.map(function (g) { return [g[0], g[1].split(' ').map(function (k) { used[k] = 1; return KX[k]; }).filter(function (i) { return i != null; })]; });
   ART.forEach(function (a, i) { if (!used[a.k] && !OFF.test(' ' + a.k + ' ')) { GRP[0][1].push(i); } });
@@ -111,7 +112,7 @@
     + '.oNy{margin:0 0 8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.45;color:#7D1F2A;word-break:keep-all}#oG{position:relative;z-index:3;white-space:nowrap;overflow-x:clip;text-overflow:ellipsis;margin:-4px 0 14px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4;color:#7D1F2A}'
     + '.oT b{display:none}.oSeg{max-width:none}'
     + '.oF{position:relative!important;animation:oPu 1.1s ease-in-out 3}.oF::after{content:"👆";position:absolute;left:auto;right:6px;top:50%;bottom:auto;margin-top:-15px;font-size:28px;line-height:1;z-index:8;pointer-events:none;opacity:0;animation:oTa 1.1s ease-in-out 3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}@keyframes oPu{0%,100%{box-shadow:0 0 0 0 rgba(227,190,116,0)}50%{box-shadow:0 0 0 9px rgba(240,180,40,.75)}}@keyframes oTa{0%,100%{transform:translateY(10px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}'
-    + '#oA .oF{overflow:visible}#oA .oF::after{top:auto;bottom:4px;margin-top:0}#oE.oF::after{left:48%;right:auto;top:auto;bottom:35%;margin-top:0;font-size:34px}'
+    + '.oC .oF::after{top:calc(100% - 10px);right:-12px;margin-top:0;font-size:24px}#oA .oF{overflow:visible}#oA .oF::after{top:auto;bottom:4px;margin-top:0}#oE.oF::after{left:48%;right:auto;top:auto;bottom:35%;margin-top:0;font-size:34px}'
     + '.oOld{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}.oPr{margin:0;text-align:center;font-size:15px}'
     + '#one .sendp{display:block;max-width:none;margin:0;padding:4px 0;box-shadow:none;border-radius:0}'
     + '@media(min-width:761px){#oR{height:calc(100vh - var(--ot,52px) - var(--ob,0px));height:calc(100dvh - var(--ot,52px) - var(--ob,0px));overflow:auto;scroll-padding-top:8px}.oS{scroll-margin-top:8px}}'
@@ -201,14 +202,16 @@
   /* 적은 그대로 — 끝에 붙인 님께 · 께 · 에게를 살림 · 안 붙이면 「께」 */
   window.gName = function () { return an.value.trim().replace(/\s*(께|에게)[^가-힣A-Za-z0-9)]*$/, ''); };
   /* v6.1 운영-1231-02 ⑧ 「김민수님께~ ^^」에 「께」가 한 번 더 붙던 것: 끝의 ~ ^^ ! ♥ 를 빼고 봄 · 「엄마~」는 「엄마께~」로 · 손님이 적은 꾸밈은 그대로 */
-  function toW() { var t = an.value.trim(), m; return !t ? '여러분께' : /(께|에게)[^가-힣A-Za-z0-9)]*$/.test(t) ? t : (m = t.match(/^(.*[가-힣A-Za-z0-9)])([^가-힣A-Za-z0-9)]*)$/)) ? m[1] + (window.LFList && /에게$/.test(LFList.to(m[1])) ? '에게' : '께') + m[2] : t + '께'; }   /* v7.0 운영-1231-08 ⑤ 「아들에게」 — 보내기 화면과 같은 규칙(card/list.js) */
+  /* 부르는 말로 적은 이름: 민수야 › 민수에게 · 지은아 › 지은에게 · 서연이 › 서연이에게. 「김민아」처럼 성과 이름일 수 있으면 이름을 줄이지 않고 「에게」만 붙임(운영-1231-50 ④) */
+  function calls(t) { var m = t.match(/^([가-힣]{1,3})([야아이])$/); if (!m) { return t; } var w = m[1], bt = (w.charCodeAt(w.length - 1) - 44032) % 28 > 0; if (m[2] === '야') { return w.length > 1 && !bt ? w + '에게' : t; } if (!bt || (m[2] === '이' && w.length < 2)) { return t; } return m[2] === '아' && w.length === 2 && !/^[김이박최정강조윤장임한오신권황안송류전홍고문양손배백허남심노하곽성차주우구민유나진서]/.test(w) ? w + '에게' : t + '에게'; }
+  function toW() { var t = an.value.trim(), m; t = calls(t); return !t ? '여러분께' : /(께|에게)[^가-힣A-Za-z0-9)]*$/.test(t) ? t : (m = t.match(/^(.*[가-힣A-Za-z0-9)])([^가-힣A-Za-z0-9)]*)$/)) ? m[1] + (window.LFList && /에게$/.test(LFList.to(m[1])) ? '에게' : '께') + m[2] : t + '께'; }   /* v7.0 운영-1231-08 ⑤ 「아들에게」 — 보내기 화면과 같은 규칙(card/list.js) */
   window.RCP = function () { var t = toW(), n = window.gName() || '여러분'; return { to: t, call: n, hon: !/에게[^가-힣A-Za-z0-9)]*$/.test(t), biz: false }; };
-  window.opGroup = function () { return '늘 고마운 ' + toW(); };
+  window.opGroup = function () { var t = toW(); return (/^(늘 |사랑하는|존경하는|고마운|보고 싶은|그리운|소중한)/.test(t) ? '' : '늘 고마운 ') + t; };
   /* v4.5 직접 적으면 가족 · 지인 글이 기본 · 가게용 글은 「고객 · 손님 · 단골」이라 적었거나 「고객님께」를 누른 때만(운영-1228-29 ④ ⑤) */
   function kindOf(t) {
     return !t ? (ST.fam ? '가족 · 지인' : '고객께') : /고객|손님|단골/.test(t) ? '고객께' : /학부모/.test(t) ? '학부모 · 학생' : /선생|스승|은사|교수/.test(t) ? '은사 · 스승님'
-      : /부모|어머|아버|엄마|아빠|할머|할아|장모|장인/.test(t) ? '부모님' : /가족|지인|친구|형|누나|언니|오빠|동생|이모|삼촌|고모/.test(t) ? '가족 · 지인'
-      : /직원|동료|팀/.test(t) ? '직원 · 동료' : /회원|동창|모임/.test(t) ? '모임 회원' : /거래처|대표님|사장/.test(t) ? '거래처' : '가족 · 지인';
+      : /부모|어머|아버|엄마|아빠|할머|할아|장모|장인|어르신|(이모|고모|숙모|삼촌|외숙|큰집|형|형수|매형|처형|누|언니|오라버|아주버)님/.test(t) ? '부모님' :   /* v7.2 웃어른께 「있어 줘서 고마워요」가 나오던 것(대표 12/31 22:32 「오류 분명히 있을 거야」) */ /가족|지인|친구|형|누나|언니|오빠|동생|이모|삼촌|고모/.test(t) ? '가족 · 지인'
+      : /직원|동료|팀(?!장)/.test(t) ? '직원 · 동료' : /회원|동창|동문|모임|종친|향우/.test(t) ? '모임 회원' : /거래처|(님|회장|원장|이사|대표|사장|부장|과장|국장|실장|소장|총무|시장|군수|의원|목사|장로|집사|스님|박사|변호사)(님)?(들)?(께)?[^가-힣A-Za-z0-9)]*$/.test(t) ? '거래처' : '가족 · 지인';
   }
   /* 갈래가 바뀌면 인사말도 바꿈 · 손님이 손수 고친 글은 그대로 둠 */
   function regre(k) { if (k === gk || !greOf(k).length || (done.msg && mine() !== greOf(gk)[gi])) { return; } gk = k; pick(0); }
@@ -389,7 +392,7 @@
   function cnt(w) { try { if (window.gtag) { gtag('event', 'lf_card_send', { way: w }); } } catch (e) { } }
   function share() {
     var d = $('lfDone') && $('lfDone').querySelector('.lfd'); if (!d || d.querySelector('.oSh')) { return; }
-    var U = SENT[0].url, kb = d.querySelector('[data-w=kko]'), w = el('div', 'oSh'), T = LFSend.hello(($('from').value || ''), cardOut(recipients()[0] || {}).greeting);
+    var U = LF + '/c/e/?' + encodeURIComponent(SENT[0].c), kb = d.querySelector('[data-w=kko]'), w = el('div', 'oSh'), T = LFSend.hello(($('from').value || ''), cardOut(recipients()[0] || {}).greeting);
     d.querySelector('.ways').style.display = 'none'; d.querySelector('.mine').style.display = 'none';
     d.querySelector('.sub') && (d.querySelector('.sub').style.display = 'none'); k2.style.display = 'none';   /* v7.0 지적 210 · 214번 — 「카드 수정하기」는 「내 카드 보기」 옆 한 곳 */
     /* v7.0 대표 12/31 10:37 「ok」(시안 v1.2) — 버튼 한 벌은 card/ways.js(받은 카드 화면과 같음) · 한 분만 적은 카드는 그 이름 버튼이 먼저(전처럼 한 번에 카카오톡) */
@@ -509,7 +512,7 @@
 
   /* ── 만들던 것 — 묻는 창 없이 그대로 이어지고, 「새로 만들기」 하나만 ── */
   var KT = 0, NO = false;
-  function snapD() { return { gift: window.LFRoute && !LFRoute.sale() && LFRoute.door() === 'gift26' ? 1 : 0, at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; }
+  function snapD() { return { gift: window.LFRoute && !LFRoute.sale() && LFRoute.door() === 'gift26' ? 1 : 0, at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto, mg: mine() === greOf(gk)[gi] ? 1 : 0 }; }
   function keep() { if (NO || sent || ED) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = snapD(); idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
   function wipe() { NO = true; clearTimeout(KT); if (ED) { return; } if (!sent && !(window.SENT && SENT.length)) { try { var a9 = box(); delete a9['new']; localStorage.setItem('lfSend', JSON.stringify(a9)); } catch (e9) { } }   /* v5.5 수정하는 동안 따로 만들던 카드를 지우지 않음 */ idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
   /* 새해 그림 화면에서 고른 내 사진(이 창 안에서만 건너옴) */
@@ -544,7 +547,7 @@
         var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (!swap && (Q.get('art') || myP) && !busy && (myP || KX[Q.get('art')] !== o.ST.cover))) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
         /* 무료 카드 경로로 만들던 카드는 메인에서 같은 그림을 다시 골라도 그 카드 그대로 무료 길로 이어짐(마케-1231-43 ⑫ · 대표 12/31 19:01 「무료 카드 경로로 들어온 분만 무료」) */
         if (o.gift && !swap && !busy && NYF && Date.now() < Date.UTC(2027, 0, 15, 15) && window.LFRoute && LFRoute.door() !== 'gift26' && Q.get('ev') !== 'gift26') { NO = true; clearTimeout(KT); location.replace('/card/make.html?resume=1&one=1&ev=gift26'); return; }
-        try { draftApply(o); var d0 = new Date(); if (/^\d{4}년 \d+월 \d+일$/.test($('dt').value)) { $('dt').value = d0.getFullYear() + '년 ' + (d0.getMonth() + 1) + '월 ' + d0.getDate() + '일'; } mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
+        try { draftApply(o); var d0 = new Date(); if (/^\d{4}년 \d+월 \d+일$/.test($('dt').value)) { $('dt').value = d0.getFullYear() + '년 ' + (d0.getMonth() + 1) + '월 ' + d0.getDate() + '일'; } mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); if (o.at < NY1 && Date.now() >= NY1 && !(ST.occ)) { if (o.mg) { pick(gi); } else { $('msg').value = $('msg').value.replace('올 한 해', '지난 한 해'); } }   /* v7.2 12월에 만들다 1월에 이으면 날짜는 새해, 글은 「올 한 해」이던 것 */ } catch (e) { start(); return; }
         if (swap) { var a7 = Q.get('art'); if (myP) { MX.photo = myP; ST.cover = 'photo'; } else if (a7 && KX[a7] != null) { ST.cover = KX[a7]; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } done.art = 1; try { autoShape(); } catch (e7) { } tick(); o.step = !done.who || o.step === 'art' ? 'who' : o.step; }   /* 그림만 바꾸고 돌아옴 */
         else if (o.step === 'art' && NYF && !Q.get('old')) { o.step = 'who'; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : ({ send: 'env', biz: 'env', msg: 'who' }[o.step] || o.step || 'art'));   /* v5.0 일곱 칸 때 만들던 카드도 이어짐 */

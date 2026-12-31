@@ -64,7 +64,8 @@
     if (window.CardEnv && CardEnv.kakao) { go(); return; }
     var t = document.createElement('script'); t.src = 'https://uriyagi.kr/card/env.js?v=3.19'; t.onload = function () { if (window.CardEnv && CardEnv.kakao) { go(); } else { old1(u); } }; t.onerror = function () { old1(u); }; document.head.appendChild(t);
   }
-  function url(w, f, t, pv) { f = cut(f); t = cut(t); return LF + (pv ? W().one : '/card/gift/') + '?from=' + w + (f ? '&f=' + encodeURIComponent(f) : '') + (t ? '&t=' + encodeURIComponent(t) : ''); }   /* v11 적은 이름은 주소에 붙어 여는 봉투에 나옴 */
+  function b6(x) { return btoa(unescape(encodeURIComponent(x))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function url(w, f, t, pv) { f = cut(f); t = cut(t); if (W().one === '/card/gift/ny/') { return LF + '/c/g/?' + w + (f || t ? '.' + (f ? b6(f) : '') : '') + (t ? (/ 님께$/.test(t) ? '.n.' + b6(t.slice(0, -3)) : '.' + b6(t)) : ''); }   /* 받는 이름 뒤 「 님께」는 n 한 글자로 · 261231 총괄 · 짧은 주소(대표 18:01) */ return LF + (pv ? W().one : '/card/gift/') + '?from=' + w + (f ? '&f=' + encodeURIComponent(f) : '') + (t ? '&t=' + encodeURIComponent(t) : ''); }   /* v11 적은 이름은 주소에 붙어 여는 봉투에 나옴 */
   function ev(w, k) { try { if (window.gtag) { gtag('event', 'lf_gift', { step: 'share', from: w, way: k, src: window.LFG_SRC || '' }); } } catch (e) { } }
   function css() {
     if (document.getElementById('lfgC')) { return; }

@@ -5,7 +5,8 @@ const g=require(S+'/tools/gas.js').makeGas({props:{LF_EV_gift26_END:'2027-01-16T
 const GET=q=>{g.ctx.__e={parameter:q};return g.run('doGet(__e)').getContent()},POST=s=>{g.ctx.__e={postData:{contents:s}};return g.run('doPost(__e)').getContent()};
 const UAK=process.argv.includes('--kakao');let ok=0,no=0,OUT=[];const ER=[],T=(n,c,x)=>{c?ok++:no++;console.log((c?'된다   ':'안 된다 ')+n+(c?'':' → '+JSON.stringify(x)))};
 const KJ="window.Kakao=(function(){var i=0;return {isInitialized:function(){return i},init:function(){i=1},Share:{uploadImage:function(){return Promise.resolve({infos:{original:{url:'https://k.kakaocdn.net/up.png'}}})},sendDefault:function(o){window.__sent(JSON.stringify([o.content.title,o.content.link.mobileWebUrl,o.content.imageUrl]))}}}})()";
-const name=u=>{const n=new URL(u).searchParams.get('n');return n?Buffer.from(n.replace(/-/g,'+').replace(/_/g,'/'),'base64').toString():''};
+const nOf=u=>new URL(u).searchParams.get('n')||(u.match(/\/c\/e\/\?[a-z0-9]+\.([\w-]+)/)||[])[1]||'';   /* 261231 짧은 주소 */
+const name=u=>{const n=nOf(u);return n?Buffer.from(n.replace(/-/g,'+').replace(/_/g,'/'),'base64').toString():''};
 (async()=>{const b=await chromium.launch(),mk=async w=>{const c=await b.newContext({viewport:{width:w||360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block',locale:'ko-KR',timezoneId:'Asia/Seoul',userAgent:(UAK?'KAKAOTALK ':'')+'Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'});
 await c.exposeFunction('__sent',s=>{OUT.push(JSON.parse(s))});
 await c.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(u.hostname==='localhost')return r.continue();if(/kakao\.min\.js/.test(u.pathname))return r.fulfill({contentType:'application/javascript',body:KJ});
@@ -38,7 +39,7 @@ await p.click('[data-a=list]');await p.waitForTimeout(200);await shot(p,'6_보�
 const m=await pg('/card/mine.html');const e=await m.locator('.lfEach').allInnerTexts();T('18 내 카드 보기: 「이어서 보내기 · 5명 남음」',e.join().includes('이어서 보내기 · 5명 남음'),e);await shot(m,'7_내카드');await m.close();
 const d=await pg('/card/make.html?edit='+CID);await d.waitForTimeout(2500);T('19 수정하기 앞에 함께 바뀜을 알림',/앞서 받은 1명의 카드도 함께 바뀌어요/.test(await d.innerText('body')));await shot(d,'8_수정');await d.close();
 await p.evaluate(()=>{navigator.clipboard.writeText=t=>{window.__cp=t;return Promise.resolve()}});for(let i=0;i<5;i++){await p.click('[data-w="링크"]');await p.waitForTimeout(800)}const cp=await p.evaluate(()=>window.__cp);T('20 링크 복사는 주소 한 줄 · 마지막 분',name(cp)==='윤상철 선생님께',cp);T('21 결과: 6명에게 마음을 전했습니다',/6명에게\s*마음을 전했습니다/.test(await H()),await H());await shot(p,'9_결과');
-const s=await pg('/card/?c='+CID+'&n='+new URL(cp).searchParams.get('n'));T('22 받는 분 봉투에 그 이름',await s.evaluate(()=>(document.querySelector('#cenv .esT')||{}).textContent)==='윤상철 선생님께');const N=async x=>x.evaluate(()=>(document.querySelector('#cenv .esT')||{}).textContent),su=s.url();T('22-1 읽은 뒤 주소에 이름이 안 남음',/[?&]n=1(&|$)/.test(su),su);
+const s=await pg('/card/?c='+CID+'&n='+nOf(cp));T('22 받는 분 봉투에 그 이름',await s.evaluate(()=>(document.querySelector('#cenv .esT')||{}).textContent)==='윤상철 선생님께');const N=async x=>x.evaluate(()=>(document.querySelector('#cenv .esT')||{}).textContent),su=s.url();T('22-1 읽은 뒤 주소에 이름이 안 남음',/[?&]n=1(&|$)/.test(su),su);
 await s.goto(su+'&_lf=9');await s.waitForTimeout(3000);T('22-2 화면이 새 판으로 다시 열려도 그 이름(총괄-1230-44 ②)',await N(s)==='윤상철 선생님께',await N(s));
 {const c3=await mk(),y=await c3.newPage();await y.goto(su);await y.waitForTimeout(3500);T('22-3 다른 브라우저로 열면 남의 이름 대신 「고마운 분께」(③)',await N(y)==='고마운 분께',await N(y));await y.goto(B+'/card/?c='+CID);await y.waitForTimeout(3000);T('22-4 이름 없는 주소는 만들 때 적은 그대로',await N(y)==='회원 여러분께',await N(y))}
 await s.close();

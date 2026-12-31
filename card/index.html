@@ -261,7 +261,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 <script src="pack.js?v=12"></script>
 <script src="icons.js?v=2"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="/lf/route.js?v=4"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=31"></script><script src="/lf/done.js?v=8"></script><script src="list.js?v=2"></script><script src="ways.js?v=2"></script>
+<script src="/lf/route.js?v=4"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=32"></script><script src="/lf/done.js?v=8"></script><script src="list.js?v=2"></script><script src="ways.js?v=2"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -375,7 +375,7 @@ function fillCard(d, again){
   icoPaint();
   var mb=$('mineBox');
   /* v3.19 만드신 분 기기 · 결제 끝난 카드면 「카드가 완성됐어요 · 보내기」 상자(공통 부품 lf/done.js) · 받는 분에게는 안 보임 */
-  try { var dn=$('lfDone'); if (d.mine && !d.unpaid && window.LFDone && dn) { var u0=location.origin+'/card/?c='+encodeURIComponent(CID); dn.style.display='block';
+  try { var dn=$('lfDone'); if (d.mine && !d.unpaid && window.LFDone && dn) { var u0=location.origin+'/c/e/?'+encodeURIComponent(CID); dn.style.display='block';
     LFDone.mount('lfDone',{what:'카드',url:u0,msg:(c.to?c.to+', ':'')+'마음 카드가 도착했어요.',kakao:cardKakao,move:'/card/move.html',mine:'/card/mine.html',noView:true,color:'#C8202F'}); var wy=dn.querySelector('.ways'); if (wy && window.LFSend && window.LFWays) { ['.ways','.how','.u','.sub'].forEach(function(q){ var x=dn.querySelector(q); if(x){ x.style.display='none'; } }); var tb=document.createElement('div'); wy.parentNode.insertBefore(tb, wy);
       LFWays.mount(tb, {cid:CID, to:c.to, env:function(){ return c.pack ? {what:'카드', rcv:String(c.to||'').replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1'), nn:!c.from, sig:h.me||'', name:(c.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:c.pack} : null; },
         edit:function(){ location.href='/card/make.html?edit='+encodeURIComponent(CID); }, one:function(){ cardKakao(u0); LFWays.sent(CID, String(c.to||'').trim().replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1')); }, each:function(){ location.href='/card/send.html?kk=0&c='+encodeURIComponent(CID); }, many:manyGo});   /* 261231 만들기 완성 화면과 같은 버튼 한 벌(card/ways.js) */ } } else if (dn) { dn.style.display='none'; } } catch (eD) { }
@@ -386,7 +386,7 @@ function fillCard(d, again){
 
 /* v3.19 이 카드를 카톡으로 — 공통 봉투(CardEnv)가 있으면 봉투 그림 · 없으면 카카오 공유 · 안 되면 링크 복사 */
 function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://www.loveflow.ai.kr/card/og.jpg?v=1';
-  u=u||(location.origin+'/card/?c='+encodeURIComponent(CID)+(window.LF_NAME?'&n=1':''));   /* 261231 이름 주소로 받은 카드를 다시 전하면 「고마운 분께」로 */
+  u=u||(location.origin+'/c/e/?'+encodeURIComponent(CID)+(window.LF_NAME?'.1':''));   /* 261231 이름 주소로 받은 카드를 다시 전하면 「고마운 분께」로 */
   if(window.LF_NAME){cc=Object.assign({},cc,{to:'고마운 분께'});}
   function cp(){ try{ navigator.clipboard.writeText(u).then(function(){ alert('링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요'); }); }catch(e){ prompt('링크를 복사해 주세요', u); } }
   try { if (window.CardEnv && CardEnv.kakao && cc.pack) { CardEnv.kakao({what:'카드', rcv:String(cc.to||'').replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1'), nn:!cc.from, sig:((window.__card||{}).hands||{}).me||'', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}, u, cp, img); return true; } } catch (e) { }
@@ -394,7 +394,7 @@ function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://ww
     Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:cc.from?cc.from.replace(/\s*드림$/,'')+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]}); return true; } } catch (e2) { }
   cp(); return true; }
 function manyGo(){ var c=(window.__card&&window.__card.card)||{}, T=LFSend.hello(c.from, c.greeting), ny0=(function(){try{var k=c.art,a=(window.ART||[]).filter(function(x){return x.k===k})[0];return !!(a&&(a.ny||a.k==='sunrise'||a.k==='bok'))&&!/^(bday|joy|grat)$/.test(c.mood||'')}catch(e){return false}})(), u0='https://www.loveflow.ai.kr/c/'+(ny0?'n/':'')+'?'+encodeURIComponent(CID);   /* 261220 상품 공사 · 대표 16:01 OK ①② 새해 카드 = 새해 미리 보기 문 */   /* 261219 총괄-1219-33 만들기(make-one v2.9)와 같게 — 카톡 안 = 그림 카드 · 짧은 주소 */
-  if (window.LF_NAME) { u0='https://www.loveflow.ai.kr/card/?c='+encodeURIComponent(CID)+'&n=1&open=1'; }
+  if (window.LF_NAME) { u0+='.1'; }
   if (/KAKAOTALK/i.test(navigator.userAgent) && LFSend.feed) { LFSend.feed({ title:'💌 마음 카드가 도착했어요', desc:T, img:'https://www.loveflow.ai.kr/card/open/'+(ny0?'og-ny.jpg':'og.jpg')+'?v=1', url:u0, b:'카드 보기' }); return true; }
   LFSend.many(T, u0, '카드 보기'); return true; }
 window.LF_SHARE = function(){ if (!CID) { return false; } return OPEN1 ? manyGo() : cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
