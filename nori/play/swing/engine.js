@@ -286,7 +286,7 @@ function draw(){
     {const nm=R.who==='me'?'나':OPN,z=cam.z,ny=-100*z-16;cx.save();cx.translate(p.x,p.y-40);cx.scale(1/z,1/z);
       cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';const tw=cx.measureText(nm).width+18;
       cx.fillStyle=R.who==='me'?'#D9488B':'#E8692A';cx.beginPath();cx.roundRect(-tw/2,ny-17,tw,24,12);cx.fill();
-      cx.beginPath();cx.moveTo(-5,ny+7);cx.lineTo(5,ny+7);cx.lineTo(0,ny+13);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,ny+1);cx.restore()}
+      cx.beginPath();cx.moveTo(-6,ny+7);cx.bezierCurveTo(-3,ny+16,3,ny+16,6,ny+7);cx.fill();cx.fillStyle='#fff';cx.fillText(nm,0,ny+1);cx.restore()}
   }
   for(const p of G.parts){cx.fillStyle=p.col||'#fff';cx.globalAlpha=Math.min(1,p.l*1.5);cx.beginPath();cx.arc(p.x,p.y,p.s,0,TAU);cx.fill();cx.globalAlpha=1}
   cx.restore();

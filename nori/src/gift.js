@@ -24,8 +24,8 @@ window.GIFT=(function(){
   var ASK='https://pf.kakao.com/_ExndxfX/chat', FREE=1, PI={plan:'free',until:'',left:null,ended:false}; /* 상담하기 = 사랑흐름 서비스 이용(/use/) 「문의하기」와 같은 카카오톡 채널 상담 */
   function kday(){ return new Date(Date.now()+9*3600e3).toISOString().slice(0,10); }
   /* 이 폰이 오늘 받은 무료 선물 수 (서버가 정하고, 화면은 이름 적기 전에 미리 알려 주려고만 셈) */
-  function gUsed(){ var G=load('nori-gday',{}); return G.d===kday()?(G.n||0):0; }
-  function gMark(n){ save('nori-gday',{d:kday(),n:n}); }
+  function gUsed(){ var G=load('nori-gday2',{}); return G.d===kday()&&G.n?(G.n[C||'0']||0):0; }   /* 261231 가게마다 따로 셈(서버 v15) */
+  function gMark(n){ var G=load('nori-gday2',{}); if(G.d!==kday()||!G.n) G={d:kday(),n:{}}; G.n[C||'0']=n; save('nori-gday2',G); }
   function devId(){ var dev=load('nori-dev',''); if(!dev){ dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); save('nori-dev',dev); } return dev; }
   function roomFix(){ var r=document.querySelector('.room'); if(!r) return; if(window.NORI_ROOM){ r.setAttribute('href',window.NORI_ROOM); r.style.removeProperty('display'); } else { r.style.setProperty('display','none','important'); } }
   /* v3.12 · 사업장 소개 ›(261129 대표 말씀): 사장님이 고른 우리 이야기 디지털 명함(무료 · 유료)을 잇기만 · 첫 화면 「함께하는 곳」 위 한 줄 · 명함이 없으면 안 보임 */
@@ -37,7 +37,7 @@ window.GIFT=(function(){
   function homeFix(){ var r=document.querySelector('.room:not(#nCard):not(#nHome)'); if(!r) return; var h=document.getElementById('nHome'); var after=document.getElementById('nCard')||r;
     if(!h){ h=rowMk('nHome','📲','홈 화면에 추가',''); h.addEventListener('click',function(e){ e.preventDefault(); if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 버튼)에서 「홈 화면에 추가」를 눌러 주세요'); } }); }
     h.querySelector('small').textContent=(shop()?shop()+'에서 ':'')+'즐긴 놀이, 언제 어디서든'; if(h.previousSibling!==after) after.parentNode.insertBefore(h,after.nextSibling);
-    if(C){ try{ if(!/[?&]c=/.test(location.search)) history.replaceState(null,'',location.pathname+'?c='+C+location.hash); var mf=document.querySelector('link[rel=manifest]'); if(mf&&!mf.__c){ mf.__c=1; var o={name:(shop()||'그때 그 놀이'),short_name:(shop()||'그때 그 놀이'),start_url:location.origin+'/nori/?c='+C,scope:location.origin+'/nori/',display:'standalone',background_color:'#FFF8E6',theme_color:'#FFC93C',lang:'ko',icons:[{src:location.origin+'/nori/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/nori/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]}; mf.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(o)); } }catch(x){} } }
+    if(C){ try{ if(!/[?&]c=/.test(location.search)) history.replaceState(null,'',location.pathname+'?c='+C+location.hash); var mf=document.querySelector('link[rel=manifest]'); if(mf&&!mf.__c){ mf.__c=1; var o={name:(shop().replace(/^가게$/,'')||'그때 그 놀이'),short_name:(shop().replace(/^가게$/,'')||'그때 그 놀이'),start_url:location.origin+'/nori/?c='+C,scope:location.origin+'/nori/',display:'standalone',background_color:'#FFF8E6',theme_color:'#FFC93C',lang:'ko',icons:[{src:location.origin+'/nori/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/nori/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]}; mf.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(o)); } }catch(x){} } }
   /* v3.14 · 명함으로 돌아가기(261202 · 총괄 444번 ④): 명함에서 연 놀이(?from=card)일 때만 첫 화면 맨 위 한 줄 · 돌아갈 곳은 들어온 명함 주소(referrer) › 없으면 이 가게 명함(info.card) · 둘 다 없으면 안 보임 · 같은 창에서 엶 */
   var BACK=(function(){ var v=''; try{ var r=document.referrer||''; if(/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/?$/.test(r.split(/[?#]/)[0])){ v=r.split(/[?#]/)[0].replace(/\/?$/,'/'); sessionStorage.setItem('nori-cardback',v); } else { v=sessionStorage.getItem('nori-cardback')||''; } }catch(e){} return v; })();
   window.noriCardBack=function(){ return FROM==='card'?(BACK||window.NORI_CARD||''):''; };
@@ -58,7 +58,7 @@ window.GIFT=(function(){
     /* v3.9c 261225 총괄-1225-25 ⑤: 본부에서 연 화면(lf_from_hq)은 판 기록 · 누름 셈을 서버로 안 보냄 — 방문 통계(lf/frame.js)와 같은 규칙 · 점검기도 이 표시를 씀 · 선물(put)은 그대로 */
     if(fn==='play'){ try{ if(sessionStorage.getItem('lf_from_hq')) return; }catch(e){} }
     var ac=null; try{ ac=new AbortController(); setTimeout(function(){ try{ ac.abort(); }catch(e){} },9000); }catch(e){}
-    fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args||[],c:C}),signal:ac?ac.signal:undefined}).then(function(x){ return x.json(); }).then(function(j){
+    fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args||[],c:C,dev:devId()}),signal:ac?ac.signal:undefined}).then(function(x){ return x.json(); }).then(function(j){
       /* v7 서버: stop = 잘라내기 스위치 · full = 오늘 한도 — 다시 보내지 않음 */
       if(j&&j.err==='stop'){ STOP=true; if(fn==='put') toast('선물은 잠시 쉬어요 · 놀이는 그대로 즐기세요'); if(lim) lim('stop'); return; }
       /* v9 서버: 관리자 · 직원 번호를 10분에 열 번 넘게 틀리면 잠시 막힘 */
@@ -69,20 +69,30 @@ window.GIFT=(function(){
       if(!j||!j.ok) throw 0; ok&&ok(j.res); }).catch(function(){ bad(); }); }
   function push(){ if(!CL) return; REC.forEach(function(r){ if(!apin && mine.indexOf(r.id)<0) return; var j=JSON.stringify(r); if(sent[r.id]!==j){ sent[r.id]=j; run('put',[r]); } }); }
   /* plan: 무료 · 유료를 가를 칸 (총괄-009 지시 5, 261123) — 지금은 모두 'free'. 결제하면 'paid' 로 켜짐 */
-  var DEF={prizes:{p1:'선물 2',p0:'선물 1',sp:''}, cond:'a', staffPin:'1234', adminPin:'0000', plan:'free'};
+  var DEF={prizes:{p1:'선물 2',p0:'선물 1',sp:''}, days:30, cond:'a', staffPin:'1234', adminPin:'0000', plan:'free'};
   var PRESET=['음료 한 잔','식혜 한 잔','반찬 하나 더','떡볶이 한 접시','뻥튀기 한 봉','10% 할인','다음 방문 쿠폰'];
   var SET=load('nori-gift-set',DEF); SET.prizes=SET.prizes||DEF.prizes; if(SET.prizes.p2!=null&&SET.prizes.sp==null){ SET.prizes={p1:SET.prizes.p1||DEF.prizes.p1,p0:SET.prizes.p0||DEF.prizes.p0,sp:''}; }
   window.noriPlan=function(){ return (SET&&SET.plan)||'free'; };
   var REC=load('nori-recs',[]), last=null, mine=load('nori-mine',[]), MASTER=null;
-  function shop(){ var v=load('nori-shop',null); return (v&&v.s)||'다복'; }
-  var TIER={p1:'이긴 선물',p0:'참가 선물',g1:'포도 한 송이',g2:'포도 두 송이',g3:'포도 세 송이'};
+  function shop(){ if(C){ if(window.NORI_SN==='') return '가게'; if(window.NORI_SN===undefined){ var m=load('nl-shop',null); return m&&m.c===C&&m.s?m.s:'가게'; } } else if(CL&&window.NORI_SN===undefined) return '다복';   /* 261230 이름을 아직 모르거나 안 넣은 가게에 「다복」이나 앞에 간 가게가 나오던 것 */ var v=load('nori-shop',null); return (v&&v.s)||'다복'; }
+  /* 261231 대표 16:30 「선물을 할 수도 있고 쿠폰을 할 수도 있다 이런 것만 보여주는 거」: 가게 번호 없는 견본 놀이판에서는 이름을 안 정했으면 보기 셋을 보여 줌(가게는 그대로 사장님이 정함) · 보여 줄 때만 바꿈 */
+  var SMP={1:'식혜 한 잔 (견본)',2:'다음 방문 쿠폰 (견본)',3:'떡볶이 한 접시 (견본)'};
+  function smp(v){ var m=C?null:/^선물 ?([123])$/.exec(String(v||'').trim()); return m?SMP[m[1]]:v; }
+  /* 261231 놀이를 마치면 받는 선물 하나(대표 OK 12/31 10:27) · 견본 이름은 안 정한 것으로 봄(서버 prizeOf_ 와 같은 규칙) */
+  function onePrize(z){ function f(v){ v=String(v||'').trim(); return /^선물 ?[123]$/.test(v)?'':v; } z=z||{}; return f(z.p0)||f(z.p1); }
+  var INFO=false, V=0, BADC=false;   /* 서버 답이 옴 · 서버 판 · 없는 가게 번호 */
+  function noGift(){ return !!C&&CL&&INFO&&(BADC||(!grapeOn()&&!onePrize(SET.prizes))); }
+  function giftFix(){ window.NORI_NOGIFT=noGift(); document.documentElement.classList.toggle('nori-nogift',window.NORI_NOGIFT); }
+  var TIER={p1:'놀이 선물',p0:'놀이 선물',g1:'포도 한 송이',g2:'포도 두 송이',g3:'포도 세 송이'};
   var GR=null;   /* v3.43 포도송이 선물 — 서버 v14 info.grape 가 올 때만 · 켜진 사업장만 grapeOn() */
-  function grapeOn(){ return !!(GR&&GR.on&&CL&&!window.NORI_EDU&&window.NORI_GRAPE&&GR.go[0]+GR.go[1]+GR.go[2]>0); }
+  /* 송이마다 나가는 선물 칸: 마지막 송이는 늘 p[2] · 견본 이름(선물 1 · 2 · 3)이 남은 사업장은 손님 화면에 포도송이를 안 엶(마케-1231-05 ②) · 다복 견본은 그대로 */
+  function grapeSet(p,n){ for(var k=0;k<n;k++){ if(!onePrize({p0:p[k===n-1?2:k]})) return false; } return true; }
+  function grapeOn(){ if(!(GR&&GR.on&&CL&&!window.NORI_EDU&&window.NORI_GRAPE)) return false; var n=GR.go[0]+GR.go[1]+GR.go[2]; return n>0&&(!C||grapeSet(GR.p,n)); }
   var LVTAG={};
-  function tierOf(r){ return r.win?'p1':'p0'; }
+  function tierOf(){ return 'p0'; }
   function code(){ var a='ACDEFGHJKMNPQRTWXY347', s=''; for(var i=0;i<4;i++){ s+=a[Math.floor(Math.random()*a.length)]; } return s; }
   function hm(t){ var d=new Date(t); return (d.getMonth()+1)+'.'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
-  var ST={ready:['받을 수 있어요','#2E7D46'], wait:['관계자 확인 기다림','#E09A1A'], story:['이야기방 남기면 열림','#7A3E9D'], given:['전달 완료','#8A8A8A']};
+  var ST={ready:['받을 수 있어요','#2E7D46'], wait:['관계자 확인 기다림','#E09A1A'], old:['기한이 지났어요','#8A8A8A'], story:['이야기방 남기면 열림','#7A3E9D'], given:['전달 완료','#8A8A8A']};
 
   /* ── 화면 틀 ── */
   var css=document.createElement('style');
@@ -128,6 +138,7 @@ window.GIFT=(function(){
    +'.menu{position:fixed;z-index:55;top:calc(60px + env(safe-area-inset-top,0px));right:max(10px,calc(50% - 230px));background:#fff;border-radius:14px;display:none;flex-direction:column;overflow:hidden;min-width:170px}'
    +'.menu.on{display:flex}'
    +'.menu button{font:inherit;font-family:"Noto Sans KR",sans-serif;text-align:left;border:0;background:#fff;padding:13px 16px;font-size:15px;font-weight:800;cursor:pointer;color:#1B1A1F;}';
+  css.textContent+='html.nori-nogift .nl-gift,html.nori-nogift .mq{display:none!important}';
   css.textContent+='.gs .cp,.gs label,.gs #gA,.gs #gB{flex:none}.gs label.gO{flex-direction:row;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px;font-size:16px;color:#2E3A46;cursor:pointer;min-height:48px}.gs label.gO.s{font-weight:500;margin-top:6px}.gs label.gO input{width:24px;height:24px;flex:none;accent-color:#1E4A76;padding:0}.gs label.gO small{display:block;font-size:13px;font-weight:500;color:#4A525C}.gs .gH{display:block;font-size:15px;color:#2E3A46;margin:14px 0 0}.gs #gRl{margin-top:10px}.gs label.gR{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;margin-top:8px;font-size:15px;color:#2E3A46}';
   css.textContent+='.gs .sh.adm,.gs .sh.ad2{background:#FFFCF7}.gs .sh.adm{padding-left:4px;padding-right:4px}.gs .sh.adm .x{padding-right:14px}.lfa-sh .bk,.sh .bk{animation:none!important;transform:none!important}.lfa-sh .two .go{background:#1E4A76!important}.lfa-sh .go.w,.lfa-sh .two .go.w{background:#fff!important;border:1.5px solid #1E4A76!important}.lfa .b button{border:1.5px solid #1E4A76!important}.gs .ad2 h3{font-family:inherit;font-weight:800;font-size:19px;color:#2E3A46;text-align:left}.gs .ad2 .go.dark{background:#1E4A76;color:#fff}.gs .ad2 .go.light{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76!important}.gs .ad2 .sum b{color:#2E3A46}.gs .ad2 .sum,.gs .ad2 label,.gs .ad2 .note{color:#4A525C}.gs .ad2 .stat b{color:#1E4A76}.sh .bk{align-self:flex-start;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#1E4A76;cursor:pointer;min-height:44px;padding:0 4px}'
    +'html.nori-gs .lfx-top.pv.cr .lfx-logo,html.nori-gs .lfx-top.pv.cr .lfx-pa:not(.lfx-me){display:none!important}html.nori-gs .lfx-top.pv.cr .lfx-title{display:block!important;flex:1;min-width:0;text-align:left;font:500 14px/1.3 "Noto Sans KR",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
@@ -139,7 +150,10 @@ window.GIFT=(function(){
   function open(h){ gs.innerHTML='<div class="sh">'+h+'</div>'; gs.classList.add('on'); document.documentElement.classList.add('nori-gs'); }   /* v3.35 · 총괄-1214-05 ⑤: 아래 창이 열린 동안 아래 띠를 걷어 「들어가기」 · 「저장」이 안 가림 */
   function close(){ gs.classList.remove('on'); document.documentElement.classList.remove('nori-gs'); crumbOff(); }
   gs.addEventListener('click',function(e){ if(e.target===gs){ close(); } });
-  function prizeName(t){ return SET.prizes[t]||''; }
+  /* 서버 v14 까지는 장부에 이긴 선물 · 참가 선물을 따로 적음 → 손님 쿠폰도 장부와 같은 이름(마케-1231-05 ①) · v15 부터 하나 */
+  function prizeName(){ var z=SET.prizes||{}; if(CL&&V<15&&last&&last.win&&onePrize({p0:z.p1})) return onePrize({p0:z.p1}); return onePrize(z)||(C?'':SMP[last&&Number(String(last.id).slice(1))%2?2:1]); }
+  function isOld(r){ return !!(r.until&&r.status!=='given'&&kday()>r.until); }
+  function untilW(u){ var a=String(u||'').split('-'); return a.length===3?(a[0]!==kday().slice(0,4)?a[0]+'년 ':'')+Number(a[1])+'월 '+Number(a[2])+'일까지':''; }
 
   /* ── 놀이가 끝났을 때 받는 결과 ── */
   function result(r){ r.id='r'+Date.now(); r.claimed=false; last=r; playLog(r); }
@@ -164,8 +178,12 @@ window.GIFT=(function(){
   window.noriEv=ev;
 
   /* ── 선물 받기: 이름 · 자리 적고 쿠폰 받기 ── */
+  function note1(t,again){ open('<button class="x" type="button" data-c="x">닫기 ✕</button><div class="sum" style="text-align:center;font-size:16px">'+esc(t)+'</div>'+(again?'<button class="go" type="button" data-c="re">다시 하기</button>':'')); gs.querySelector('[data-c=x]').addEventListener('click',close); if(again) gs.querySelector('[data-c=re]').addEventListener('click',again); }
   function claim(){
     if(STOP){ open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>선물은 잠시 쉬어요</h3><div class="sum">지금은 선물 받기를 잠시 쉬고 있어요. 놀이는 그대로 즐기세요!</div>'); gs.querySelector('[data-c=x]').addEventListener('click',close); return; }
+    /* 261231 가게 답을 아직 못 받았으면 다시 묻고 이어 감 */
+    if(CL&&!GSR&&!INFO){ note1('선물을 불러오고 있어요'); infoGet(function(){ close(); claim(); },function(){ note1('인터넷이 잠깐 끊겼어요. 이어지면 다시 눌러 주세요',claim); }); return; }
+    if(noGift()){ close(); return; }
     if(grapeOn()){ grapeGo(); return; }
     if(!last){ myBox(); return; }
     if(last.claimed){ coupon(last.rec); return; }
@@ -174,44 +192,48 @@ window.GIFT=(function(){
     var t=tierOf(last), nm=load('nori-name','');
     open('<button class="x" type="button" data-c="x">닫기 ✕</button>'
       +'<h3><b>푸짐한</b> 선물을 드려요</h3>'
-      +'<div class="sum">'+esc(last.gname)+' · '+esc(last.opp||'')+(LVTAG[last.lv]?' ('+LVTAG[last.lv]+')':'')+'<br>'+(last.win?'<b>이겼어요!</b> ':'수고하셨어요 · ')+esc(last.detail||'')+'<br>받을 선물: <b>'+TIER[t]+' · '+esc(prizeName(t))+'</b></div>'
+      +'<div class="sum">'+esc(last.gname)+' · '+esc(last.opp||'')+(LVTAG[last.lv]?' ('+LVTAG[last.lv]+')':'')+'<br>'+(last.win?'<b>이겼어요!</b> ':'수고하셨어요 · ')+esc(last.detail||'')+'<br>받을 선물: <b>'+esc(prizeName())+'</b></div>'
       +'<div class="row2"><label>이름이나 별명<input id="gN" maxlength="10" value="'+esc(nm)+'" placeholder="예: 김다복"></label><label>자리(선택)<input id="gS" maxlength="6" placeholder="예: 3번"></label></div>'
       +'<p class="note">운영하는 분이 누구에게 드릴지 알 수 있게 이름(별명)만 적어요. 전화번호는 받지 않아요.</p>'
       +'<button class="go" type="button" data-c="ok">선물 받기</button>');
     gs.querySelector('[data-c=ok]').addEventListener('click',function(){
       var n=$('gN').value.trim(); if(!n){ $('gN').focus(); $('gN').style.borderColor='#E1262D'; return; }
       save('nori-name',n);
-      var rec={id:last.id,t:Date.now(),name:n,seat:$('gS').value.trim(),game:last.game,gname:last.gname,opp:last.opp,lv:last.lv,win:!!last.win,detail:last.detail,tier:t,prize:prizeName(t),code:code(),
+      var rec={id:last.id,t:Date.now(),name:n,seat:$('gS').value.trim(),game:last.game,gname:last.gname,opp:last.opp,lv:last.lv,win:!!last.win,detail:last.detail,tier:t,prize:prizeName(),code:last.pc||(last.pc=code()),
         status: SET.cond==='a'?'ready':(SET.cond==='b'?'wait':'story'), dev:devId()};
       function keep(){ REC.unshift(rec); save('nori-recs',REC); mine.unshift(rec.id); save('nori-mine',mine);
         last.claimed=true; last.rec=rec;
         if(window.SND){ SND.win(.8); }
         coupon(rec); }
-      /* v3.12 · 서버가 있으면 먼저 넣어 보고(무료 하루 한 건 · 총괄 65번) 쿠폰을 보여 줌 · 연결이 안 되면 전처럼 쿠폰을 보여 주고 나중에 다시 보냄 */
-      if(CL&&!GSR){ var bt=this; bt.disabled=true; sent[rec.id]=JSON.stringify(rec);
-        run('put',[rec],function(){ bt.disabled=false; if(SET.plan!=='paid'){ gMark(gUsed()+1); } keep(); },function(){ bt.disabled=false; delete sent[rec.id]; keep(); },function(e){ bt.disabled=false; delete sent[rec.id]; if(e==='limit'){ gMark(999); limitSheet(); } else close(); });
+      /* 서버 장부에 적힌 뒤에만 쿠폰을 보여 줌(261231 · 끊긴 채 나간 쿠폰은 직원 번호가 안 먹던 것) · 안 되면 같은 자리에서 다시 누름 · 같은 번호로 다시 보내면 서버가 한 줄만 적음 */
+      if(CL&&!GSR){ var bt=this; bt.disabled=true; bt.textContent='적는 중…'; sent[rec.id]=JSON.stringify(rec);
+        function undo(m){ bt.disabled=false; bt.textContent='선물 받기'; delete sent[rec.id]; if(m) toast2(m); }
+        run('put',[rec],function(x){ if(!x||!x.ok){ undo(x&&x.msg==='noset'?'지금은 준비한 선물이 없어요':'선물을 적지 못했어요. 다시 눌러 주세요'); return; } bt.disabled=false; if(SET.plan!=='paid'){ gMark(gUsed()+1); } book(rec,x); keep(); },function(){ undo('인터넷이 잠깐 끊겼어요. 다시 눌러 주세요'); },function(e){ undo(); if(e==='limit'){ gMark(999); limitSheet(); } else close(); });
         return; }
       keep();
     });
     gs.querySelector('[data-c=x]').addEventListener('click',close);
   }
 
+  /* 장부에 적힌 선물 · 번호 · 기한을 그대로 씀(서버 v15) */
+  function book(rec,x){ rec.ok=1; if(!x) return; ['prize','code','until'].forEach(function(k){ if(x[k]) rec[k]=x[k]; }); }
+
   /* ── v3.43 · 포도송이 선물(대표 12/15 20:39) ── 오늘 한 일은 이 폰에 하루만 둠(사업장마다 · 사진은 두지 않음) */
   var GK='nori-grape-'+(C||'0');
   function gLoad(){ var g=load(GK,null); return g&&g.d===kday()?g:{d:kday(),done:[]}; }
   function gURL(){ var u=String(window.NORI_URL||'https://www.loveflow.ai.kr/nori/').replace(/#.*$/,'').replace(/([?&])from=[^&]*&?/,'$1').replace(/[?&]$/,''); return u+(u.indexOf('?')<0?'?':'&')+'from=share'; }
   function gPhoto(){ try{ var f=document.querySelector('iframe'), w=f&&f.contentWindow; return (w&&(w.__noriCardPhoto||w.__noriPhoto))||''; }catch(e){ return ''; } }
-  function gVal(){ return {go:GR.go,p:GR.p,rv:GR.rv||GR.auto||''}; }
+  function gVal(){ return {go:GR.go,p:GR.p.map(smp),rv:GR.rv||GR.auto||''}; }
   function grapeGo(){ var g=gLoad(), rec=g.rec?find(g.rec):null;
     if(rec&&rec.status==='given'){ if(SET.plan==='paid'&&last&&!last.claimed){ g={d:kday(),done:[]}; save(GK,g); rec=null; } else { coupon(rec); return; } }
     if(!rec&&SET.plan!=='paid'&&FREE>0&&gUsed()>=FREE){ limitSheet(); return; }
     if(last&&!g.rec){ g.last={id:last.id,game:last.game,gname:last.gname,opp:last.opp,lv:last.lv,win:!!last.win,detail:last.detail}; save(GK,g); }
     if(!g.last){ myBox(); return; }
     close();
-    NORI_GRAPE.open({shop:shop(),game:g.last.gname,g:gVal(),done:g.done,room:window.NORI_ROOM,url:gURL(),photo:gPhoto(),ev:ev,storyOk:storyOk,
+    NORI_GRAPE.open({demo:!C&&!grapeSet(GR.p,GR.go[0]+GR.go[1]+GR.go[2]),   /* 261231 마케-1231-26 ④ 견본 선물을 보고 진짜 리뷰를 쓰지 않게 */ shop:shop(),game:g.last.gname,g:gVal(),done:g.done,room:window.NORI_ROOM,url:gURL(),photo:gPhoto(),ev:ev,storyOk:storyOk,
       onDone:function(d){ var x=gLoad(); g.done=d; if(x.d===g.d) save(GK,g); },
       onGift:function(d){ var t='g'+d.length, n=GR.go[0]+GR.go[1]+GR.go[2], pz=d.length===n?GR.p[2]:GR.p[d.length-1];
-        function send(r,undo,first){ sent[r.id]=JSON.stringify(r); run('put',[r],function(x){ if(!x||!x.ok){ undo(); toast2('선물을 적지 못했어요. 다시 눌러 주세요'); return; }
+        function send(r,undo,first){ sent[r.id]=JSON.stringify(r); run('put',[r],function(x){ if(!x||!x.ok){ undo(); toast2('선물을 적지 못했어요. 다시 눌러 주세요'); return; } book(r,x);
             if(first){ if(SET.plan!=='paid') gMark(gUsed()+1); REC.unshift(r); mine.unshift(r.id); save('nori-mine',mine); g.rec=r.id; save(GK,g); if(last) { last.claimed=true; last.rec=r; } }
             save('nori-recs',REC); NORI_GRAPE.close(); if(window.SND) SND.win(.8); coupon(r); },
           function(){ delete sent[r.id]; undo(); toast2('서버 연결이 잠깐 안 돼요. 다시 눌러 주세요'); },
@@ -219,38 +241,40 @@ window.GIFT=(function(){
         if(rec){ if(rec.did&&rec.did.length>=d.length){ NORI_GRAPE.close(); coupon(rec); return; } var old={did:rec.did,tier:rec.tier,prize:rec.prize}; rec.did=d; rec.tier=t; rec.prize=pz; send(rec,function(){ rec.did=old.did; rec.tier=old.tier; rec.prize=old.prize; },false); return; }
         NORI_GRAPE.ask(load('nori-name',''),function(nm,seat,undo){ save('nori-name',nm); var L=g.last;
           send({id:L.id,t:Date.now(),name:nm,seat:seat,game:L.game,gname:L.gname,opp:L.opp,lv:L.lv,win:L.win,detail:L.detail,tier:t,prize:pz,code:code(),status:'wait',did:d,dev:devId()},undo,true); }); } }); }
-  function toast2(t){ try{ if(window.NA&&NA.toast){ NA.toast(t); return; } }catch(e){} toast(t); }
+  function toast2(t){ var hb=gs.classList.contains('on')&&gs.querySelector('.sh'); if(hb){ var q=hb.querySelector('.t2')||document.createElement('p'); q.className='t2'; q.setAttribute('role','alert'); q.style.cssText='margin:0;text-align:center;font-size:15px;font-weight:800;color:#C0201F'; q.textContent=t; hb.appendChild(q); return; } try{ if(window.NA&&NA.toast){ NA.toast(t); return; } }catch(e){} toast(t); }
   function gMore(rec){ var g=gLoad(); return grapeOn()&&rec.did&&g.rec===rec.id&&rec.status!=='given'&&rec.did.length<GR.go[0]+GR.go[1]+GR.go[2]; }
   function gArt(rec){ var k=/^g([123])$/.exec(rec.tier||''); if(!k||!window.NORI_GRAPE) return ''; var h=''; for(var i=0;i<Number(k[1]);i++) h+=NORI_GRAPE.bunch(i,1); return '<div class="gp-mini">'+h+'</div>'; }
 
   /* ── v3.12 · 무료 하루 한도에 닿았을 때 (총괄 65번 3장 · 네 방 같은 꼴) — 막지만 끊지 않음 · 받은 쿠폰 · 결과 사진은 그대로 ── */
-  function limitSheet(){
+  function limitSheet(w){ var A=w==='story'?['오늘은 이야기방에 한 번 남기셨어요.','내일 또 남겨 주세요.']:['오늘 선물은 받으셨어요.','내일 또 놀러 오세요.'];   /* 261231 손님께는 가게 신청 상담을 안 보임 · 다복 견본(번호 없는 주소)에서만 보임 */
     open('<button class="x" type="button" data-c="x">닫기 ✕</button>'
-      +'<div class="sum" style="text-align:center;font-size:15px">오늘 무료로 만들 수 있는 한 장을 다 쓰셨어요.<br>내일 다시 만들어 보실 수 있어요.</div>'
-      +'<a class="go dark" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(ASK)+'" target="_blank" rel="noopener">그때 그 놀이 신청 상담 ›</a>');
-    gs.querySelector('[data-c=x]').addEventListener('click',close);
+      +'<div class="sum" style="text-align:center;font-size:16px">'+A[0]+'<br>'+A[1]+'</div>'
+      +(w==='story'?'':'<button class="go" type="button" data-c="my">내 선물함</button>')
+      +(C?'':'<a class="go light" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(ASK)+'" target="_blank" rel="noopener">우리 사업장에도 열기 · 상담 ›</a>'));
+    gs.querySelector('[data-c=x]').addEventListener('click',close); var my=gs.querySelector('[data-c=my]'); if(my) my.addEventListener('click',myBox);
   }
   /* 이야기방에 남기기 전에 서버에 물음 (서버 v9 storyOk) — 서버가 없거나 연결이 안 되면 그냥 열어 줌 */
   function storyOk(cb){ if(!CL||GSR||window.NORI_EDU){ cb(true); return; } var done=false; function fin(v){ if(done) return; done=true; cb(v); }
-    run('storyOk',[devId()],function(r){ fin(!(r&&r.ok===false&&r.err==='limit')); },function(){ fin(true); },function(e){ if(e==='limit'){ limitSheet(); fin(false); } else fin(true); }); }
+    run('storyOk',[devId()],function(r){ fin(!(r&&r.ok===false&&r.err==='limit')); },function(){ fin(true); },function(e){ if(e==='limit'){ limitSheet('story'); fin(false); } else fin(true); }); }
   window.noriStoryOk=storyOk;
 
   /* ── 쿠폰 화면 ── */
   function find(id){ for(var i=0;i<REC.length;i++){ if(REC[i].id===id) return REC[i]; } return null; }
   function coupon(rec){
-    rec=find(rec.id)||rec; var st=ST[rec.status], how='';
-    if(rec.status==='ready'){ how='<p class="note" style="text-align:center">계산대 직원에게 이 화면을 보여 주세요. 받으시면 직원이 아래에 번호를 넣어 「전달 완료」를 눌러요.</p>'; }
-    if(rec.status==='wait'){ how='<p class="note" style="text-align:center">직원이 확인하면 선물을 드려요. 이 화면을 직원에게 보여 주세요.</p>'; }
-    if(rec.status==='wait'&&rec.did){ how='<p class="note" style="text-align:center;font-size:15px;font-weight:700;color:#2E3A46">선물은 '+esc(shop())+'에서 받아가세요<br>'+esc(shop())+' 관계자에게 말씀하세요</p>'+(gMore(rec)?'<button class="go light" type="button" data-c="more">포도 더 채우기 ›</button>':''); }
-    if(rec.status==='story'&&!window.NORI_ROOM){ how='<p class="note" style="text-align:center">직원에게 이 화면을 보여 주시면 확인하고 선물을 드려요.</p>'; }
-    else if(rec.status==='story'){ how='<p class="note" style="text-align:center">'+esc(shop())+' 이야기방에 한 줄 남기시면 선물이 열려요.</p>'
+    rec=find(rec.id)||rec; var old=isOld(rec), st=ST[old?'old':rec.status], how='';
+    if(old){ how='<p class="note" style="text-align:center">쓰는 기한이 지난 쿠폰이에요.</p>'; }
+    else if(rec.status==='ready'){ how='<p class="note" style="text-align:center">계산대 직원에게 이 화면을 보여 주세요. 받으시면 직원이 아래에 번호를 넣어 「전달 완료」를 눌러요.</p>'; }
+    if(!old&&rec.status==='wait'){ how='<p class="note" style="text-align:center">직원이 확인하면 선물을 드려요. 이 화면을 직원에게 보여 주세요.</p>'; }
+    if(!old&&rec.status==='wait'&&rec.did){ how='<p class="note" style="text-align:center;font-size:15px;font-weight:700;color:#2E3A46">선물은 '+esc(shop())+'에서 받아가세요<br>'+esc(shop())+' 관계자에게 말씀하세요</p>'+(gMore(rec)?'<button class="go light" type="button" data-c="more">포도 더 채우기 ›</button>':''); }
+    if(!old&&rec.status==='story'&&!window.NORI_ROOM){ how='<p class="note" style="text-align:center">직원에게 이 화면을 보여 주시면 확인하고 선물을 드려요.</p>'; }
+    else if(!old&&rec.status==='story'){ how='<p class="note" style="text-align:center">'+esc(shop())+' 이야기방에 한 줄 남기시면 선물이 열려요.</p>'
       +'<a class="go dark" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(window.NORI_ROOM||'https://uriyagi.kr/')+'" target="_blank" rel="noopener">이야기방에 남기러 가기</a>'
       +'<button class="go light" type="button" data-c="left">이야기방에 남겼어요</button>'; }
-    var staff = rec.status!=='given' ? '<div class="row2"><label>직원 번호<input id="gP" inputmode="numeric" maxlength="6" placeholder="직원만"></label><label>&nbsp;<button class="go dark" type="button" data-c="staff" style="min-height:46px">'+(rec.status==='ready'?'전달 완료':'확인하고 전달')+'</button></label></div>' : '';
+    var staff = rec.status!=='given'&&!old ? '<div class="row2"><label>직원 번호<input id="gP" inputmode="numeric" maxlength="6" placeholder="직원만"></label><label>&nbsp;<button class="go dark" type="button" data-c="staff" style="min-height:46px">'+(rec.status==='ready'?'전달 완료':'확인하고 전달')+'</button></label></div>' : '';
     open('<button class="x" type="button" data-c="x">닫기 ✕</button>'
-      +'<div class="cp"><div class="shop">'+esc(shop())+'</div>'+gArt(rec)+'<span class="tier">'+TIER[rec.tier]+'</span><div class="pz">'+esc(rec.prize)+'</div>'
+      +'<div class="cp"><div class="shop">'+esc(shop())+'</div>'+gArt(rec)+'<span class="tier">'+(TIER[rec.tier]||'놀이 선물')+'</span><div class="pz">'+esc(smp(rec.prize))+'</div>'
       +'<div class="meta">'+esc(rec.name)+(rec.seat?' · '+esc(rec.seat):'')+' · '+esc(rec.gname)+' · '+hm(rec.t)+'</div>'
-      +'<div class="cd">'+esc(rec.code)+'</div><span class="chip" style="background:'+st[1]+'">'+st[0]+'</span></div>'
+      +'<div class="cd">'+esc(rec.code)+'</div><span class="chip" style="background:'+st[1]+'">'+st[0]+'</span>'+(rec.until&&rec.status!=='given'&&!old?'<div class="meta" style="margin-top:6px;font-weight:800">'+untilW(rec.until)+' 쓰세요</div>':'')+'</div>'
       +how+staff);
     gs.querySelector('[data-c=x]').addEventListener('click',close);
     var mo=gs.querySelector('[data-c=more]'); if(mo) mo.addEventListener('click',grapeGo);
@@ -259,7 +283,12 @@ window.GIFT=(function(){
       var pin=$('gP').value.trim();
       function bad(){ $('gP').style.borderColor='#E1262D'; $('gP').value=''; $('gP').placeholder='번호가 달라요'; }
       function ok(){ rec.status='given'; rec.givenAt=Date.now(); sent[rec.id]=JSON.stringify(rec); save('nori-recs',REC); if(window.SND){ SND.ding?SND.ding():SND.win(); } coupon(rec); }
-      if(CL){ s.disabled=true; run('give',[rec.id,pin],function(r){ s.disabled=false; if(r&&r.ok){ ok(); } else { bad(); } },function(){ s.disabled=false; toast('서버 연결이 잠깐 안 돼요'); }); return; }
+      if(CL){ if(!pin){ $('gP').focus(); return; } s.disabled=true;
+        function net(){ s.disabled=false; toast2('인터넷이 잠깐 끊겼어요. 다시 눌러 주세요'); }
+        function give(){ run('give',[rec.id,pin],function(r){ s.disabled=false; if(r&&r.ok){ ok(); } else if(r&&r.msg==='old'){ toast2('쓰는 기한이 지났어요. 사장님이 참여 기록에서 전달할 수 있어요'); } else if(r&&r.msg==='norec'){ toast2('이 쿠폰은 가게 장부에 없어요. 사장님께 말씀해 주세요'); } else { bad(); } },net,function(e){ s.disabled=false; if(e==='many') toast2('번호를 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요'); }); }
+        /* 앞서 끊긴 채 나간 쿠폰이면 장부에 먼저 적고 전달 */
+        if(!rec.ok&&!GSR){ run('put',[rec],function(x){ if(x&&x.ok) book(rec,x); save('nori-recs',REC); give(); },net,function(){ give(); }); return; }
+        give(); return; }
       if(pin!==String(SET.staffPin)){ bad(); return; }
       ok(); }); }
   }
@@ -267,8 +296,8 @@ window.GIFT=(function(){
   /* ── 내 선물함 (이 폰에서 받은 쿠폰) ── */
   function myBox(){
     var list=REC.filter(function(r){ return mine.indexOf(r.id)>=0; }), h='';
-    list.forEach(function(r){ var st=ST[r.status]; h+='<div class="mi"><b>'+TIER[r.tier]+' · '+esc(r.prize)+'</b><small>'+esc(r.gname)+' · '+hm(r.t)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-id="'+r.id+'">쿠폰 보기</button></div>'; });
-    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>내 선물함</h3>'+(h?'<div class="mlist">'+h+'</div>':'<div class="sum">아직 받은 선물이 없어요. 놀이를 마치면 <b>푸짐한 선물</b>을 드려요!</div>'));
+    list.forEach(function(r){ var st=ST[isOld(r)?'old':r.status]; h+='<div class="mi"><b>'+(r.did?TIER[r.tier]+' · ':'')+esc(smp(r.prize))+'</b><small>'+esc(r.gname)+' · '+hm(r.t)+(r.until&&!isOld(r)&&r.status!=='given'?' · '+untilW(r.until):'')+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-id="'+r.id+'">쿠폰 보기</button></div>'; });
+    open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>내 선물함</h3>'+(h?'<div class="mlist">'+h+'</div>':'<div class="sum">'+(noGift()?'아직 받은 선물이 없어요.':'아직 받은 선물이 없어요. 놀이를 마치면 <b>푸짐한 선물</b>을 드려요!')+'</div>'));
     gs.querySelector('[data-c=x]').addEventListener('click',close);
     gs.querySelectorAll('.mi button').forEach(function(b){ b.addEventListener('click',function(){ coupon(find(b.getAttribute('data-id'))); }); });
   }
@@ -313,7 +342,7 @@ window.GIFT=(function(){
     function kakaoIn(ask){ var mk=MK(); if(!mk){ if(ask) location.href=MINE_IN(); return; }
       run('kakaoIn',[mk],function(r){ if(r&&r.ok){ enter(r.kt); return; } if(!ask) return; var n=$('kkN'); if(!n) return;
         if(r&&r.msg==='kakao'){ location.href=MINE_IN(); return; }
-        n.textContent='이 카카오는 아직 이 사업장에 이어져 있지 않아요. 관리자 번호로 한 번 들어가 「사업장」 칸에서 「내 카카오에 잇기」를 눌러 주세요.'; },function(){}); }
+        n.textContent='이 카카오는 아직 이 사업장에 이어져 있지 않아요. 관리자 번호로 한 번 들어가 「상품별 관리」의 「내 카카오에 잇기」를 눌러 주세요.'; },function(){}); }
     if(CL&&window.NORI_KK&&MK()) kakaoIn(false);
     function enter(p){ run('list',[p],function(r){ if(r&&r.ok){ apin=p; MASTER=null; if(!C){ run('shopsDl',[p],function(d){ if(d&&d.ok){ MASTER=d; var t=gs.querySelector('.tabs2'); if(t&&!t.querySelector('[data-t=shops]')){ admin(gs.querySelector('.tabs2 [aria-selected=true]').getAttribute('data-t')); } } },function(){}); } REC=r.recs; REC.forEach(function(x){ sent[x.id]=JSON.stringify(x); }); try{ localStorage.setItem('nori-recs',JSON.stringify(REC)); }catch(e){} admin('rec'); } else if(String(p).indexOf('k.')!==0){ $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } }); }
     gs.querySelector('[data-c=in]').addEventListener('click',function(){ var p=$('aP').value.trim();
@@ -371,7 +400,7 @@ window.GIFT=(function(){
       if(CL&&apin){ setTimeout(loadStats,0); }
       body=head+'<div class="stat"><div><b>'+td.length+'</b>오늘 참여자</div><div><b>'+td.filter(function(r){return r.win;}).length+'</b>이긴 참여자</div><div><b>'+wait+'</b>줄 선물</div><div><b>'+td.filter(function(r){return r.status==='given';}).length+'</b>전달 완료</div></div><div class="mlist">';
       if(!REC.length){ body+='<div class="sum">아직 기록이 없어요. 참여자가 놀이를 마치고 「선물 받기」를 누르면 여기에 쌓여요.</div>'; }
-      REC.forEach(function(r){ var st=ST[r.status]; body+='<div class="mi"><b>'+esc(r.name)+(r.seat?' · '+esc(r.seat):'')+' — '+TIER[r.tier]+' '+esc(r.prize)+'</b><small>'+hm(r.t)+' · '+esc(r.gname)+' · '+esc(r.opp||'')+(LVTAG[r.lv]?'('+LVTAG[r.lv]+')':'')+' · '+(r.win?'이김':'짐')+' · '+esc(r.detail||'')+' · 번호 '+esc(r.code)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-g="'+r.id+'"'+(r.status==='given'?' disabled':'')+'>'+(r.status==='given'?'전달함':'전달하기')+'</button></div>'; });
+      REC.forEach(function(r){ var st=ST[isOld(r)?'old':r.status]; body+='<div class="mi"><b>'+esc(r.name)+(r.seat?' · '+esc(r.seat):'')+' — '+(r.did||/^g/.test(r.tier)?TIER[r.tier]+' ':'')+esc(smp(r.prize))+'</b><small>'+hm(r.t)+' · '+esc(r.gname)+' · '+esc(r.opp||'')+(LVTAG[r.lv]?'('+LVTAG[r.lv]+')':'')+' · '+(r.win?'이김':'짐')+' · '+esc(r.detail||'')+' · 번호 '+esc(r.code)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-g="'+r.id+'"'+(r.status==='given'?' disabled':'')+'>'+(r.status==='given'?'전달함':'전달하기')+'</button></div>'; });
       body+='</div>'+(REC.length?'<button class="go light" type="button" data-c="clr">이 폰 기록 삭제</button>':'');
     }
     else if(tab==='gift'){
@@ -381,11 +410,12 @@ window.GIFT=(function(){
         +'<div id="gA"><b class="gH">할 일</b>'+['이야기방에 사진 올리기','공유하기','리뷰 쓰기'].map(function(t,i){ return '<label class="gO s"><input type="checkbox" data-gm="'+i+'"'+(gv.m[i]?' checked':'')+(i===0&&!window.NORI_ROOM?' disabled':'')+'><span>'+t+(i===0&&!window.NORI_ROOM?'<small>이어진 이야기방이 있어야 쓸 수 있어요</small>':'')+'</span></label>'; }).join('')
         +'<label id="gRl">우리 가게 리뷰 링크<input id="gRv" type="url" inputmode="url" maxlength="290" placeholder="네이버 지도에서 복사한 주소" value="'+esc(gv.rv||gv.auto||'')+'"><span class="note" id="gRn">'+(gv.auto&&!gv.rv?'명함에 있는 네이버 주소를 불러왔어요. ':'')+'선물을 건 리뷰에는 선물 이벤트로 쓴 글이라는 말이 있어야 해요. 손님 화면 리뷰 버튼 밑에 안내가 나와요.</span></label>'
         +'<b class="gH">포도송이 선물</b><div id="gP"></div><button class="go light" type="button" data-c="gv" style="width:100%;margin-top:10px">손님 화면에서 보기</button></div>':'')
-        +'<div id="gB" style="display:flex;flex-direction:column;gap:11px"><label>이기면 받는 선물'+sel('s1',SET.prizes.p1)+'</label><label>참가 선물 (진 분 · 친구끼리)'+sel('s0',SET.prizes.p0)+'</label><label>오늘의 특별 선물 (비우면 안 보임)<input id="sS" maxlength="30" placeholder="예: 첫 손님 막걸리 한 병" value="'+esc(SET.prizes.sp||'')+'"></label>'
+        +'<div id="gB" style="display:flex;flex-direction:column;gap:11px"><label>놀이를 마치면 받는 선물'+sel('s1',onePrize(SET.prizes))+'</label><p class="note" style="margin:0">이기든 지든 같은 선물을 받아요.'+(onePrize({p0:SET.prizes.p0})&&onePrize({p0:SET.prizes.p1})&&SET.prizes.p0!==SET.prizes.p1?' 앞서 이긴 분께 드리던 「'+esc(SET.prizes.p1)+'」은 이제 안 나가요.':'')+(onePrize(SET.prizes)?'':' 정하시기 앞에는 손님 화면에 선물이 안 나와요.')+'</p><label>오늘의 특별 선물 (비우면 안 보임)<input id="sS" maxlength="30" placeholder="예: 첫 손님 막걸리 한 병" value="'+esc(SET.prizes.sp||'')+'"></label>'
         +'<div class="rad"><b style="font-size:13px;color:#6B5A30">선물 주는 조건</b>'
         +'<label><input type="radio" name="cd" value="a"'+(SET.cond==='a'?' checked':'')+'><span>(가) 놀이만 마치면<small>쿠폰이 바로 열림 · 직원은 전달만 확인</small></span></label>'
         +'<label><input type="radio" name="cd" value="b"'+(SET.cond==='b'?' checked':'')+'><span>(나) 직원이 확인하고<small>직원 번호를 넣어야 전달</small></span></label>'
         +'<label><input type="radio" name="cd" value="c"'+(SET.cond==='c'?' checked':'')+'><span>(다) 이야기방에 남기면<small>참여자가 이야기방에 남긴 뒤 「이야기방에 남겼어요」를 누르면 쿠폰이 열림</small></span></label></div></div>'
+        +(V>=15?'<label>쿠폰 쓰는 기한<select id="sD">'+[[1,'받은 날만'],[7,'7일'],[30,'30일'],[90,'90일'],[0,'기한 없음']].map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===Number(SET.days)?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></label>'+(C?'<label>우리 가게 이야기방 주소 (선택)<input id="sR" type="url" inputmode="url" maxlength="290" placeholder="https://uriyagi.kr/ 로 시작하는 주소" value="'+esc(window.NORI_ROOM||'')+'"></label>':''):'')
         +'<div class="row2"><label>직원 번호'+(CL?' (바꿀 때만)':'')+'<input id="sP" inputmode="numeric" maxlength="6" value="'+(CL?'':esc(SET.staffPin))+'"></label><label>관리자 번호'+(CL?' (바꿀 때만)':'')+'<input id="sA" inputmode="numeric" maxlength="8" value="'+(CL?'':esc(SET.adminPin))+'"></label></div>'
         +'<button class="go dark" type="button" data-c="sv">저장</button>';
     }
@@ -426,21 +456,21 @@ window.GIFT=(function(){
       if(CL){ run('give',[r.id,apin],function(x){ if(x&&x.ok){ r.status='given'; r.givenAt=Date.now(); sent[r.id]=JSON.stringify(r); save('nori-recs',REC); admin('rec'); } }); return; }
       r.status='given'; r.givenAt=Date.now(); save('nori-recs',REC); admin('rec'); }); });
     var c=gs.querySelector('[data-c=clr]'); if(c){ c.addEventListener('click',function(){ if(c.getAttribute('data-sure')){ REC=[]; mine=[]; save('nori-recs',REC); save('nori-mine',mine); admin('rec'); } else { c.setAttribute('data-sure','1'); c.textContent='한 번 더 누르면 지워져요'; } }); }
-    ['s1','s0'].forEach(function(id){ var e=$(id); if(e){ e.addEventListener('change',function(){ $(id+'o').style.display=e.value==='__own'?'':'none'; }); } });
+    ['s1'].forEach(function(id){ var e=$(id); if(e){ e.addEventListener('change',function(){ $(id+'o').style.display=e.value==='__own'?'':'none'; }); } });
     function pv(id){ var e=$(id); return e.value==='__own'?$(id+'o').value.trim():e.value; }
     /* v3.43 포도송이 칸 */
-    var gr=null; if(tab==='gift'&&$('gOn')) (function(){ var P=GR.p.slice(), W=['한','두','세'];
+    var gr=null; if(tab==='gift'&&$('gOn')) (function(){ var P=GR.p.map(function(x){ return C?onePrize({p0:x}):x; }), W=['한','두','세'];
       function ms(){ return [0,1,2].map(function(i){ var e=gs.querySelector('[data-gm="'+i+'"]'); return e.checked&&!e.disabled?1:0; }); }
       function bad(u){ return !u?'':!/^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u)?'https:// 로 시작하는 주소를 넣어 주세요':/^https:\/\/([^\/]*\.)?(google\.|goo\.gl|g\.page|g\.co)/i.test(u)?'구글 지도는 선물을 건 리뷰를 지워요. 네이버 주소를 넣어 주세요':''; }
       function paint(){ var on=$('gOn').checked, m=ms(), n=m[0]+m[1]+m[2], h=''; $('gA').style.display=on?'':'none'; $('gB').style.display=on?'none':'flex'; $('gRl').style.display=m[2]?'':'none';
-        for(var k=0;k<n;k++){ var q=k===n-1?2:k; h+='<label class="gR"><span>'+W[k]+' 송이</span><input data-gp="'+q+'" maxlength="20" value="'+esc(P[q])+'"></label>'; } $('gP').innerHTML=h||'<p class="note">할 일을 하나 이상 켜 주세요</p>'; }
-      gr=function(){ var m=ms(), rv=$('gRv').value.trim(), w=m[2]?(rv?bad(rv):'리뷰 링크를 넣거나 리뷰 쓰기를 꺼 주세요'):''; if(w){ toast2(w); $('gRv').focus(); return null; } if(!(m[0]+m[1]+m[2])){ toast2('할 일을 하나 이상 켜 주세요'); return null; } return {on:$('gOn').checked?1:0,m:m,p:P.slice(),rv:bad(rv)||rv===GR.auto?'':rv}; };
-      gs.querySelector('#gA').addEventListener('input',function(e){ var q=e.target.getAttribute('data-gp'); if(q!=null) P[q]=e.target.value.trim()||GR.p[q]; });
+        for(var k=0;k<n;k++){ var q=k===n-1?2:k; h+='<label class="gR"><span>'+W[k]+' 송이</span><input data-gp="'+q+'" maxlength="20" placeholder="예: '+['음료 한 잔','반찬 하나 더','떡볶이 한 접시'][q]+'" value="'+esc(P[q])+'"></label>'; } $('gP').innerHTML=h||'<p class="note">할 일을 하나 이상 켜 주세요</p>'; }
+      gr=function(){ var m=ms(), rv=$('gRv').value.trim(), w=m[2]?(rv?bad(rv):'리뷰 링크를 넣거나 리뷰 쓰기를 꺼 주세요'):''; if(w){ toast2(w); $('gRv').focus(); return null; } if(!(m[0]+m[1]+m[2])){ toast2('할 일을 하나 이상 켜 주세요'); return null; } if(C&&!grapeSet(P,m[0]+m[1]+m[2])){ toast2('포도송이 선물 이름을 모두 적어 주세요'); var ge=[].filter.call(gs.querySelectorAll('[data-gp]'),function(e){ return !onePrize({p0:e.value}); })[0]; if(ge) ge.focus(); return null; } return {on:$('gOn').checked?1:0,m:m,p:P.slice(),rv:bad(rv)||rv===GR.auto?'':rv}; };
+      gs.querySelector('#gA').addEventListener('input',function(e){ var q=e.target.getAttribute('data-gp'); if(q!=null) P[q]=e.target.value.trim()||(C?'':GR.p[q]); });
       $('gOn').addEventListener('change',paint); gs.querySelectorAll('[data-gm]').forEach(function(e){ e.addEventListener('change',paint); });
       gs.querySelector('[data-c=gv]').addEventListener('click',function(){ var x=gr(); if(!x) return; NORI_GRAPE.open({preview:1,shop:shop(),g:{go:x.m,p:x.p,rv:x.rv||GR.auto},done:[],room:'',url:'',ev:function(){},onClose:function(){ document.documentElement.classList.add('nori-gs'); }}); });
       paint(); })();
-    var v=gs.querySelector('[data-c=sv]'); if(v){ v.addEventListener('click',function(){ var gx; if(gr){ if($('gOn').checked){ gx=gr(); if(!gx) return; } else gx={on:0,m:GR.m,p:GR.p,rv:GR.rv}; } SET.prizes={p1:pv('s1')||DEF.prizes.p1,p0:pv('s0')||DEF.prizes.p0,sp:$('sS').value.trim()}; var r=gs.querySelector('input[name=cd]:checked'); SET.cond=r?r.value:'a'; var sp=$('sP').value.trim(), sa=$('sA').value.trim();
-      if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:load('nori-shop',null)||undefined,grape:gx},sp,sa],function(x){ if(!x||!x.ok){ toast2('저장하지 못했어요. 다시 눌러 주세요'); return; } if(gx){ GR.on=gx.on; GR.m=gx.m; GR.p=gx.p; GR.rv=gx.rv; GR.go=[gx.m[0]&&window.NORI_ROOM?1:0,gx.m[1],gx.m[2]&&(gx.rv||GR.auto)?1:0]; } if(x&&x.ok){ if(sa){ apin=sa; } save('nori-gift-set',{prizes:SET.prizes,cond:SET.cond}); marquee(); v.textContent='저장했어요 ✓ (모든 참여자 폰에 적용)'; } }); return; }
+    var v=gs.querySelector('[data-c=sv]'); if(v){ v.addEventListener('click',function(){ var gx; if(gr){ if($('gOn').checked){ gx=gr(); if(!gx) return; } else gx={on:0,m:GR.m,p:GR.p,rv:GR.rv}; } var rm=$('sR')?$('sR').value.trim():null; if(rm&&!/^https:\/\/uriyagi\.kr\/[^\s"'<>]*$/.test(rm)){ toast2('이야기방 주소는 https://uriyagi.kr/ 로 시작해야 해요'); $('sR').focus(); return; } var one=pv('s1'); SET.prizes={p1:one,p0:one,sp:$('sS').value.trim()}; if($('sD')) SET.days=Number($('sD').value); var r=gs.querySelector('input[name=cd]:checked'); SET.cond=r?r.value:'a'; var sp=$('sP').value.trim(), sa=$('sA').value.trim();
+      if(CL){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:load('nori-shop',null)||undefined,grape:gx,days:$('sD')?SET.days:undefined,room:rm==null?undefined:rm},sp,sa],function(x){ if(!x||!x.ok){ toast2('저장하지 못했어요. 다시 눌러 주세요'); return; } if(gx){ GR.on=gx.on; GR.m=gx.m; GR.p=gx.p; GR.rv=gx.rv; if(rm!=null){ window.NORI_ROOM=rm; roomFix(); } GR.go=[gx.m[0]&&window.NORI_ROOM?1:0,gx.m[1],gx.m[2]&&(gx.rv||GR.auto)?1:0]; } if(x&&x.ok){ if(sa){ apin=sa; } if(rm!=null){ window.NORI_ROOM=rm; roomFix(); } save('nori-gift-set',{prizes:SET.prizes,cond:SET.cond}); marquee(); giftFix(); v.textContent='저장했어요 ✓ (모든 참여자 폰에 적용)'; } }); return; }
       SET.staffPin=sp||'1234'; SET.adminPin=sa||'0000'; save('nori-gift-set',SET); marquee(); v.textContent='저장했어요 ✓'; }); }
     var vs=gs.querySelector('[data-c=svs]'); if(vs&&CL&&!window.NORI_CO){ var vb=vs; vb.addEventListener('click',function(){ var vs=vb, b=bizGet(); if(!b.s){ toast('상호를 넣어 주세요'); return; }
         if(!vs.getAttribute('data-sure')){ vs.setAttribute('data-sure','1'); vs.textContent='이대로 저장할까요? · 저장'; var q=document.createElement('div'); q.className='sum'; q.innerHTML='<b>'+esc(b.s)+'</b>'+(b.t?' · '+esc(b.t):'')+(b.a?'<br>'+esc(b.a):'')+(b.k?'<br>'+esc(b.k):''); vs.parentNode.insertBefore(q,vs); return; }
@@ -460,8 +490,8 @@ window.GIFT=(function(){
     if(window.LFBiz){ go(); return; } var sc=document.createElement('script'); sc.src='https://www.loveflow.ai.kr/lf/biz.js?v=8'; sc.onload=go; sc.onerror=function(){ el.innerHTML='<p class="note">사업장 정보 칸을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; }; document.head.appendChild(sc); }
   function bizGet(){ var g=window.LFBiz?LFBiz.get():{}; ['name','tel','addr','kakao'].forEach(function(k){ var e=gs.querySelector('#lfBiz input[data-k='+k+']'); if(e&&e.value.trim()) g[k]=e.value; });   /* 칸에 적힌 그대로가 먼저 */
     return { s:String(g.name||'').trim(), h:'사장님', t:String(g.tel||'').trim(), a:String(g.addr||'').trim(), k:String(g.kakao||'').trim() }; }
-  function shopSave(b,cb){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:b},'',''],function(x){ var ok=!!(x&&x.ok); if(ok){ save('nori-shop',b); shopText(); } cb(ok); },function(){ cb(false); }); }
-  function shopsList(){ return MASTER.rows.slice(0,5).map(function(r){ return '<div class="mi"><b>'+esc(r[0])+' · '+esc(r[1]||'(상호 아직)')+'</b><small>'+esc(r[2]?'이기면 '+r[2]:'')+(r[7]?' · '+esc(r[7]):'')+'</small></div>'; }).join('')+(MASTER.rows.length>5?'<div class="sum" style="font-size:12.5px">그 밖 '+(MASTER.rows.length-5)+'곳은 「가게 내려받기」로 보세요</div>':''); }
+  function shopSave(b,cb){ run('setSettings',[apin,{prizes:SET.prizes,cond:SET.cond,shop:b},'',''],function(x){ var ok=!!(x&&x.ok); if(ok){ save('nori-shop',b); window.NORI_SN=b.s||''; shopText(); } cb(ok); },function(){ cb(false); }); }
+  function shopsList(){ return MASTER.rows.slice(0,5).map(function(r){ return '<div class="mi"><b>'+esc(r[0])+' · '+esc(r[1]||'(상호 아직)')+'</b><small>'+esc((function(){ var h=MASTER.head||[], a=h.indexOf('놀이를 마치면 선물'), m=h.indexOf('메모'); if(a<0) a=h.indexOf('참가 선물'); return [r[a]||'',r[m]||''].filter(Boolean).join(' · '); })())+'</small></div>'; }).join('')+(MASTER.rows.length>5?'<div class="sum" style="font-size:12.5px">그 밖 '+(MASTER.rows.length-5)+'곳은 「가게 내려받기」로 보세요</div>':''); }
   /* ── 가게 파일 올리기 (261125 · 사랑흐름-총괄-035 파일 올리기 공통 꼴 · 서버 v5) — 대표 번호 · 기본 주소에서만 ── */
   function shopsWire(){ var R=$('fR'), FR=null, FN='', FQ=''; if(!R) return;
     function loadXlsx(cb){ if(window.XLSX) return cb(); var sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload=function(){ cb(); }; sc.onerror=function(){ cb(new Error('x')); }; document.head.appendChild(sc); }
@@ -507,6 +537,7 @@ window.GIFT=(function(){
   }
   /* ── 우리 사업장 QR (261125) ── 가게 번호가 있으면 ?c=번호 · 없으면 기본 주소 */
   function qrURL(){ var b=String(window.NORI_URL||'https://www.loveflow.ai.kr/nori/').replace(/[?#].*$/,''); return C?b+'?c='+C:b; }
+  function prizeLine(){ var p=grapeOn()?'':onePrize(SET.prizes); return p?'놀이를 마치면 '+p:(noGift()?'휴대폰으로 옛날 놀이 한 번':C?'놀이를 마치면 선물':'놀이를 마치면 선물이나 쿠폰'); }
   function qrPoster(){ if(typeof qrcode!=='function') return '';
     var q=qrcode(0,'M'); q.addData(qrURL()); q.make(); var n=q.getModuleCount();
     var W=1080,H=1440, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d'); if(!g) return '';
@@ -521,14 +552,14 @@ window.GIFT=(function(){
     for(var r=0;r<n;r++){ for(var c=0;c<n;c++){ if(q.isDark(r,c)){ g.fillRect(x0+(c+4)*cell,y0+(r+4)*cell,cell,cell); } } }
     var yb=y0+qs+40;
     g.fillStyle='#16181D'; g.font='800 48px '+F; g.fillText('휴대폰 카메라로 비춰 보세요',W/2,yb+20);
-    g.fillStyle='#E1262D'; g.font='900 54px '+F; g.fillText('이기면 '+(SET.prizes.p1||'선물'),W/2,yb+110);
+    g.fillStyle='#E1262D'; g.font='900 54px '+F; g.fillText(prizeLine(),W/2,yb+110);
     g.fillStyle='#6B5A30'; g.font='700 40px '+F; g.fillText('가입 · 앱 설치 없이 바로 놀아요',W/2,yb+190);
     g.fillStyle='#9A8B66'; g.font='600 28px '+F; g.fillText(qrURL().replace(/^https?:\/\//,''),W/2,H-50);
     try{ return cv.toDataURL('image/png'); }catch(e){ return ''; } }
 
   /* ── 메인 화면에 선물 · 상호 반영 ── */
-  function marquee(){ var m=document.querySelector('.mq-in'); if(!m) return;
-    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
+  function marquee(){ giftFix(); var m=document.querySelector('.mq-in'); if(!m) return;
+    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(smp(k===n-1?GR.p[2]:GR.p[k]))+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
     /* v3.44b 대표 12/18 09:24: 「푸짐한 선물」 옆에 사탕 같은 작은 선물 이름을 띄우지 않음 · 서버 답 전에도 같은 글 */
     m.innerHTML='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span><span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
   function shopText(){ var s=shop(); if(!C&&/다복$/.test(s)) s='다복'; document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
@@ -564,10 +595,12 @@ window.GIFT=(function(){
   (function(){ var f=document.querySelector('.grp .games .g:not(.soon)'); if(!f||load('nori-tap',0)) return; f.classList.add('tapme');
     document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.games .g')){ f.classList.remove('tapme'); save('nori-tap',1); } },true); })();
   /* v3.12 · 서버 v9 info.room(남기는 방) · info.ask(상담하기 가는 곳) */
-  function roomSet(x){ if(!x) return; window.NORI_KK=!!x.kakao; window.NORI_OWNER=!!x.owner;   /* v13 주인 계정이 이어진 사업장이면 관리자 번호 칸을 숨김 */ window.NORI_CO=x.nameFrom==='card'?((x.set&&x.set.shop&&x.set.shop.s)||''):'';   /* v12 상호는 명함에서(총괄-1212-21) */   /* v12 서버가 카카오 잇기를 알 때만 단추 */ PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; if(!C&&!window.NORI_CARD) window.NORI_CARD=BASE_CARD; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; if(!C&&(!window.NORI_ROOM||/^https:\/\/uriyagi\.kr\/?$/.test(window.NORI_ROOM))) window.NORI_ROOM=BASE_ROOM; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; GR=x.grape&&x.grape.go&&x.grape.p?x.grape:null; if(GR) marquee(); }
+  function roomSet(x){ if(!x) return; window.NORI_SN=(x.set&&x.set.shop&&x.set.shop.s)||''; if(C) shopText(); window.NORI_KK=!!x.kakao; window.NORI_OWNER=!!x.owner;   /* v13 주인 계정이 이어진 사업장이면 관리자 번호 칸을 숨김 */ window.NORI_CO=x.nameFrom==='card'?((x.set&&x.set.shop&&x.set.shop.s)||''):'';   /* v12 상호는 명함에서(총괄-1212-21) */   /* v12 서버가 카카오 잇기를 알 때만 단추 */ PI={plan:x.plan||'free',until:x.until||'',left:(typeof x.left==='number')?x.left:null,ended:!!x.ended}; window.NORI_CARD=(x.card&&/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/$/.test(x.card))?x.card:''; if(!C&&!window.NORI_CARD) window.NORI_CARD=BASE_CARD; cardFix(); window.NORI_ROOM=(x.room&&/^https:\/\/uriyagi\.kr\//.test(x.room))?x.room:''; if(!C&&(!window.NORI_ROOM||/^https:\/\/uriyagi\.kr\/?$/.test(window.NORI_ROOM))) window.NORI_ROOM=BASE_ROOM; roomFix(); if(x.ask&&/^https:\/\//.test(x.ask)) ASK=x.ask; if(typeof x.free==='number') FREE=x.free; GR=x.grape&&x.grape.go&&x.grape.p?x.grape:null; if(GR) marquee(); }
   /* 시험판(lab)은 기록 서버로 보내지 않음 · 남기는 방을 보려고 info 하나만 읽음(NORI_INFO_API) */
   if(!CL&&window.NORI_INFO_API){ try{ fetch(window.NORI_INFO_API,{method:'POST',body:JSON.stringify({fn:'info',args:[],c:C})}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) roomSet(j.res); }).catch(function(){}); }catch(e){} }
-  run('info',[],function(x){ if(!x) return; if(x.unknown&&C){ C=''; window.NORI_C=''; try{ localStorage.removeItem('nori-c'); }catch(e){} window.NORI_URL=String(window.NORI_URL||'').replace(/[?#].*$/,''); run('info',[],function(y){ roomSet(y); },function(){}); return; } if(!window.NORI_URL){ window.NORI_URL=x.url||''; } if(x.plan){ SET.plan=x.plan; } if(x.stop){ STOP=true; } if(x.set){ if(x.set.prizes){ var xp=x.set.prizes; SET.prizes={p1:xp.p1||DEF.prizes.p1,p0:xp.p0||DEF.prizes.p0,sp:xp.sp||''}; } if(x.set.cond){ SET.cond=x.set.cond; } if(x.set.shop){ save('nori-shop',x.set.shop); } marquee(); shopText(); } roomSet(x); },function(){});
+  function infoGet(ok,bad){ run('info',[],function(x){ if(!x) return; INFO=true; V=Number(x.v)||0; if(x.days!=null) SET.days=x.days; if(x.unknown&&C){ BADC=true; window.NORI_SN=''; window.NORI_ROOM=''; window.NORI_CARD=''; try{ localStorage.removeItem('nori-c'); }catch(e){} shopText(); roomFix(); giftFix(); { var bp=document.getElementById('nBadc')||document.createElement('p'); bp.id='nBadc'; bp.setAttribute('role','status'); bp.style.cssText='margin:8px 16px;text-align:center;font-size:15px;font-weight:700;line-height:1.5'; bp.textContent='이 QR은 지금 쓰지 않는 번호예요. 놀이는 그대로 즐기실 수 있어요.'; var bpAt=function(){ var g=document.querySelector('.nl-gift'), a=document.querySelector('.app'); if(g) g.parentNode.insertBefore(bp,g); else if(!bp.parentNode) a.insertBefore(bp,a.firstChild); }; bpAt(); setTimeout(bpAt,900); setTimeout(bpAt,2600); } if(ok) ok(); /* 261231 없는 번호면 다복 견본을 보이지 않고 사실대로 알림 */ return; } if(!window.NORI_URL){ window.NORI_URL=x.url||''; } if(x.plan){ SET.plan=x.plan; } if(x.stop){ STOP=true; } if(x.set){ if(x.set.prizes){ var xp=x.set.prizes; SET.prizes={p1:xp.p1||'',p0:xp.p0||'',sp:xp.sp||''}; } else if(C){ SET.prizes={p1:'',p0:'',sp:''}; } if(x.set.cond){ SET.cond=x.set.cond; } if(x.set.shop){ save('nori-shop',x.set.shop); } marquee(); shopText(); } else if(C){ SET.prizes={p1:'',p0:'',sp:''}; } roomSet(x); giftFix(); if(ok) ok(); },bad||function(){}); }
+  infoGet();
+  window.addEventListener('online',function(){ if(!INFO) infoGet(); });
   /* 공유 주소(?from=share)로 들어온 첫 화면 — 이 창(세션)에서 한 번만 */
   try{ if(/[?&]from=share(&|$)/.test(location.search)&&!sessionStorage.getItem('nori-opened')){ sessionStorage.setItem('nori-opened','1'); setTimeout(function(){ ev('open'); },1200); } }catch(e){}
   return {claim:claim, myBox:myBox, result:result, ev:ev, storyOk:storyOk, limit:limitSheet};

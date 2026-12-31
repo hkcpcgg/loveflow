@@ -118,10 +118,10 @@ html='''<!DOCTYPE html>
   var ov=document.getElementById('ov'), fr=document.getElementById('ovF'), cur='';
   var RRS='<script>/* 옛 휴대폰: 둥근 네모 그리기가 없으면 대신 그림 (마케-1230-01 ⑨) */(function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P&&!P.roundRect)P.roundRect=function(x,y,w,h,r){if(w<0){x+=w;w=-w}if(h<0){y+=h;h=-h}r=Math.max(0,Math.min(+(r&&r.length?r[0]:r)||0,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}})()<\\/script>';
   function open(k){
-    var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; });
+    var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; }).replace(/function shopName\(\)\{/g,function(m){ return m+' try{ var pn=parent.document.querySelector(".shopN").textContent.trim(); if(pn) return pn; }catch(e){}'; });   /* 261230 가게 이름은 놀이판에 뜬 것과 같게 */ var rn=((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim(); if(rn&&rn!=='다복') doc=doc.replace(/다복(이나|이와|과|은|이|을)(?![가-힣])/g,function(m,p){ return rn+josa(rn,p); }).split('다복').join(rn);   /* 261231 모든 놀이: 다른 가게의 결과 카드 머리 · 상대 이름에 「다복」이 나오던 것(앞은 동그란 딱지만 바꿨음) */
     var solo={om:'omok',ak:'alkkagi',pt:'putt',bw:'bow',tk:'ttak',th:'tuho',mb:'marble',dt:'dart',rp:'rps',hj:'holjjak',mj:'mjb',br:'bori',aw:'arm',yt:'yeot',sb:'sab',sg:'sug',jg:'jegi',gg:'gong',mg:'mugung',yn:'yut',bn:'bun',ru:'run',bk:'bak',gm:'gomu',gr:'gul',gl:'ball',bc:'brick',cg:'chil',bm:'blk',tg:'pong',pk:'pk',jr:'rope',jk:'jokgu',bd:'badminton'}[k]; if(solo){ doc=doc.replace('</body>','<script>solo("'+solo+'");<\\/script></body>'); }
     
-    if(cur!==k){ fr.srcdoc=doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
+    if(cur!==k){ fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(doc,k):doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
     ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov');   /* v3.33 · 261214 대표 08:43 · 총괄-1214-02 ★4③ : 놀이 창이 열린 동안 아래 띠(홈 · 전체 서비스 · 내 서비스)를 내림 → 「시작!」 · 「다시 하기」가 안 가림 */
     try{ history.pushState({nori:k},''); }catch(e){}
   }
@@ -133,8 +133,9 @@ html='''<!DOCTYPE html>
       var s=(((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim())||'다복', cut='</bo'+'dy>';
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
       h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').replace(/다복(이나|이와|과|은|이|을)(?![가-힣])/g,function(m,p){ return s+josa(s,p); }).split('다복').join(s);
-      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=19"><\/script>'+cut; });
-      fr.srcdoc=h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
+      h=h.replace('<bo'+'dy>',function(m){ return m+'<span class="shopN" hidden>'+s+'</span>'; });   /* 이름 칸은 놀이(engine.js)보다 먼저 있어야 첫 점수 칸부터 그 가게 이름 (마케-1230-12 ①) */
+      h=h.replace(cut,function(){ return '<script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=21"><\/script>'+cut; });
+      fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(h,k):h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
     }).catch(function(){ plB=0; location.href=href; }); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });
   function close(){ if(cur.indexOf('p:')===0){ cur=''; fr.srcdoc=''; } ov.classList.remove('on'); document.body.style.overflow=''; document.documentElement.classList.remove('nori-ov'); }
@@ -178,7 +179,7 @@ html='''<!DOCTYPE html>
 /* 디자인 A: 오른쪽 위 「🔈 소리」 · 맨 아래 사장님 줄(관리자 창 · 홈 화면에 추가 — ☰ 대신) */
 (function(){ var r=document.querySelector('.top .topr'); if(r){ NA.sndBtn(r); }
   [].forEach.call(document.querySelectorAll('.own [data-own]'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var k=b.getAttribute('data-own');
-    if(k==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 단추)에서 「홈 화면에 추가」를 눌러 주세요'); } return; }
+    if(k==='home'){ if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 버튼)에서 「홈 화면에 추가」를 눌러 주세요'); } return; }
     var m=document.querySelector('.menu [data-m='+k+']'); if(m){ m.click(); } }); });
   /* 261212 손님 길 표준 v1 자리 8 「수정 · 관리」: /nori/#admin 으로 오면 관리자 창(번호 넣는 곳)을 바로 엶 */
   /* v3.30 놀이 전체 보기(/nori/all/ · 총괄-1212-49 ②)에서 놀이 이름을 누르면 /nori/#g=번호 → 그 놀이를 바로 엶 · 주소의 #g= 는 지워 뒤로 가면 놀이판 */
@@ -187,6 +188,7 @@ html='''<!DOCTYPE html>
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
+<script src="/nori/look.js?v=5"></script>
 </body>
 </html>
 '''

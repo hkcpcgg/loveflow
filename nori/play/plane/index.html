@@ -257,13 +257,13 @@ function draw(){ if(!X) return; X.save(); if(shake>0){ X.translate((Math.random(
   // 바람 깃발
   const fx=sx(cam+7), fy=gy; X.strokeStyle='#666'; X.lineWidth=2; X.beginPath(); X.moveTo(fx,fy); X.lineTo(fx,fy-m*2.4); X.stroke();
   const wv=Math.sin(flagT*6)*.15, len=m*(.4+Math.abs(wind)*.35), dir=wind>=0?1:-1; X.fillStyle=wind?'#D6333F':'#bbb';
-  X.beginPath(); X.moveTo(fx,fy-m*2.4); X.lineTo(fx+dir*len,fy-m*(2.15+wv)); X.lineTo(fx,fy-m*1.9); X.fill();
+  X.beginPath(); X.moveTo(fx,fy-m*2.4); X.quadraticCurveTo(fx+dir*len*.5,fy-m*(2.5+wv),fx+dir*len*.82,fy-m*(2.38+wv)); X.quadraticCurveTo(fx+dir*len*1.05,fy-m*(2.18+wv),fx+dir*len*.82,fy-m*(1.98+wv)); X.quadraticCurveTo(fx+dir*len*.5,fy-m*(1.86+wv),fx,fy-m*1.95); X.fill();
   // 앞서 떨어진 자리
-  marks.forEach(k=>{ const x=sx(k.d); if(x<-30||x>W+30) return; X.fillStyle=k.w?'#D6333F':'#2F64E0'; X.globalAlpha=.85; X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x,gy); X.stroke(); X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x+m*.5*(k.w?-1:1)*-1,gy-m*.55); X.lineTo(x,gy-m*.4); X.fill(); X.globalAlpha=1; });
+  marks.forEach(k=>{ const x=sx(k.d); if(x<-30||x>W+30) return; X.fillStyle=k.w?'#D6333F':'#2F64E0'; X.globalAlpha=.85; X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x,gy); X.stroke(); { const w=m*.46*(k.w?1:-1); X.beginPath(); X.roundRect(Math.min(x,x+w),gy-m*.7,Math.abs(w),m*.28,m*.11); X.fill(); } X.globalAlpha=1; });
   // 던지는 아이
   kid(sx(0)-m*.35,gy-m*.75,who?'#D6333F':'#2F64E0',state==='fly'?1:(drag&&drag.max?-1:0));
   { const nx=sx(0)-m*.35, ny=gy-m*2.35, t=thrower(); X.font='800 '+Math.round(Math.max(12,m*.36))+'px sans-serif'; const tw=X.measureText(t).width+m*.4;
-    X.fillStyle=who?'#D6333F':'#2F64E0'; X.beginPath(); X.roundRect(nx-tw/2,ny-m*.32,tw,m*.56,m*.28); X.fill(); X.beginPath(); X.moveTo(nx-m*.12,ny+m*.24); X.lineTo(nx+m*.12,ny+m*.24); X.lineTo(nx,ny+m*.4); X.fill();
+    X.fillStyle=who?'#D6333F':'#2F64E0'; X.beginPath(); X.roundRect(nx-tw/2,ny-m*.32,tw,m*.56,m*.28); X.fill(); X.beginPath(); X.moveTo(nx-m*.16,ny+m*.22); X.bezierCurveTo(nx-m*.08,ny+m*.46,nx+m*.08,ny+m*.46,nx+m*.16,ny+m*.22); X.fill();
     X.fillStyle='#fff'; X.textAlign='center'; X.fillText(t,nx,ny+m*.1); }
   // 자국
   X.strokeStyle='rgba(122,62,29,.4)'; X.setLineDash([3,5]); X.lineWidth=1.5; X.beginPath(); trail.forEach((p,i)=>{ const a=sx(p[0]),b=sy(p[1]); i?X.lineTo(a,b):X.moveTo(a,b); }); X.stroke(); X.setLineDash([]);

@@ -111,7 +111,7 @@ window.NORI_GRAPE=(function(){
     box('사진과 글을 공유해요',[h,t,sw,g]); }
   /* ③ 리뷰: 중간 화면 없이 가게 리뷰로 바로 */
   function rv(u){ var m=/^https:\/\/(?:map|m\.place|pcmap\.place|place)\.naver\.com\//.test(u)&&/\/(?:place|restaurant|cafe|hairshop|accommodation)\/(\d{5,})/.exec(u); return m?'https://m.place.naver.com/place/'+m[1]+'/review/visitor':u; }
-  function review(){ O.ev('review'); var a=el('a'); a.href=rv(O.g.rv); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); away(2); }
+  function review(){ if(O.demo){ toast('견본이라 리뷰 쓰는 곳은 열지 않아요'); go(2); return; } O.ev('review'); var a=el('a'); a.href=rv(O.g.rv); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); away(2); }
   /* 이름 적기 — 선물 받기 바로 앞 한 번 */
   function ask(name,cb){ var a=el('input','gp-i'),s=el('input','gp-i'); a.maxLength=10; a.value=name||''; a.placeholder='이름이나 별명'; a.setAttribute('aria-label','이름이나 별명'); s.maxLength=6; s.placeholder='자리 (안 적어도 돼요)'; s.setAttribute('aria-label','자리'); var b=btn('gp-big gold','선물 받기',function(){ var n=a.value.trim(); if(!n){ a.focus(); a.style.borderColor='#E1262D'; return; } b.disabled=true; cb(n,s.value.trim(),function(){ b.disabled=false; }); }); box('누구에게 드릴까요?',[a,s,b]); }
   function open(o){ mount(); O=o; run++; busy=0; pend=null; done=(o.done||[]).filter(function(i){ return o.g.go[i]; }); if(o.photo&&!photo){ fetch(o.photo).then(function(r){ return r.blob(); }).then(function(b){ small(b,function(u,g){ if(u&&!photo){ photo=u; pf=g; } }); }).catch(function(){}); }

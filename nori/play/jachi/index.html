@@ -184,7 +184,7 @@ function draw(){ if(!X) return; const m=M(), gy=GY();
   // 알 밑 작은 구멍(옛날엔 땅을 조금 파고 했음 · 대표 14:45)
   X.fillStyle='#8A6A44'; X.beginPath(); X.ellipse(sx(.2-.13),gy+m*.02,m*.16,m*.05,0,0,7); X.fill(); X.fillStyle='#6E5234'; X.beginPath(); X.ellipse(sx(.2-.13),gy+m*.035,m*.12,m*.03,0,0,7); X.fill();
   // 앞서 떨어진 자리 깃발
-  marks.forEach(k=>{ const x=sx(k.d*JA); if(x<-30||x>W+30) return; X.strokeStyle='#666'; X.lineWidth=1.5; X.beginPath(); X.moveTo(x,gy); X.lineTo(x,gy-m*.7); X.stroke(); X.fillStyle=k.w?'#D6333F':'#2F64E0'; X.beginPath(); X.moveTo(x,gy-m*.7); X.lineTo(x+m*.45,gy-m*.58); X.lineTo(x,gy-m*.46); X.fill(); });
+  marks.forEach(k=>{ const x=sx(k.d*JA); if(x<-30||x>W+30) return; X.strokeStyle='#666'; X.lineWidth=1.5; X.beginPath(); X.moveTo(x,gy); X.lineTo(x,gy-m*.7); X.stroke(); X.fillStyle=k.w?'#D6333F':'#2F64E0'; X.beginPath(); X.roundRect(x,gy-m*.7,m*.42,m*.26,m*.1); X.fill(); });
   // 우리 편 친구(뒤) · 앞마당 수비는 없음(대표 14:28 「잡지 마 · 위험해」)
   const ch=state==='fly'||state==='wait';
   { const w=DOGS[1], ox=w.x; w.x=Math.max(2.2,2.5+Math.sin(flagT*1.1)*.7)+cam; const vx=w.x-ox; if(Math.abs(vx)>.002) w.f=vx>0?1:-1; }   /* 흰둥이: 실제로 가는 쪽을 보고 뜀(뒷걸음 없음 · 대표 15:04) */   /* 흰둥이: 치는 사람 앞을 왔다 갔다 */

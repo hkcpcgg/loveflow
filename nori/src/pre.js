@@ -124,7 +124,7 @@ window.NA=(function(){
   /* 시작 전: 무엇을 걸까요? */
   var ps=null, P=null, BET='ttak', WHO='cpu';
   try{ BET=localStorage.getItem('nori-bet')||'ttak'; if(!BETS[BET]) BET='ttak'; }catch(e){}
-  function pre(o){ P=o||{}; window.__noriPlaying=false; if(!ps){ ps=sheet('<h3>무엇을 걸까요?</h3><p class="sub" id="naPreSub">진 쪽이 맞아요 · 이기면 선물도!</p><div class="na-bets" id="naBets">'
+  function pre(o){ P=o||{}; window.__noriPlaying=false; if(!ps){ ps=sheet('<h3>무엇을 걸까요?</h3><p class="sub" id="naPreSub">진 쪽이 맞아요</p><div class="na-bets" id="naBets">'
       +['ttak','kkul','indian','none'].map(function(k){ var B=BETS[k]; return '<button type="button" data-b="'+k+'"><i>'+B.i+'</i>'+B.n+'<small>'+B.s+'</small></button>'; }).join('')
       +'<button type="button" data-b="real" class="real"><i>💥</i><span>진짜 때리기</span><small>현장에서 직접!</small></button></div>'
       +'<div class="na-who" id="naWho"><button type="button" data-w="cpu"><span class="pn"></span>과<small>이곳 운영자와 겨루기</small></button><button type="button" data-w="two">친구와 폰 하나로<small>번갈아 해요</small></button></div>'
@@ -143,7 +143,7 @@ window.NA=(function(){
     paintPre(); open(ps,P.onCancel); }
   function paintPre(){ [].forEach.call(ps.querySelectorAll('[data-b]'),function(b){ b.classList.toggle('on',b.getAttribute('data-b')===BET); });
     [].forEach.call(ps.querySelectorAll('[data-w]'),function(b){ b.classList.toggle('on',b.getAttribute('data-w')===WHO); });
-    ps.querySelector('#naPreSub').textContent= WHO==='two' ? '진 친구가 맞아요 · 이기면 선물도!' : '진 쪽이 맞아요 · 이기면 선물도!'; }
+    ps.querySelector('#naPreSub').textContent= (WHO==='two'?'진 친구가 맞아요':'진 쪽이 맞아요')+((function(){ try{ return window.NORI_NOGIFT||(window.parent&&window.parent!==window&&window.parent.NORI_NOGIFT); }catch(e){ return false; } })()?'':' · 놀이를 마치면 선물!'); }
   /* 반투명 손가락 */
   var pt=null;
   function point(e2,text,fx,fy){ if(!pt){ pt=el('<div class="na-ptr" aria-hidden="true"><span class="f"><svg viewBox="0 0 40 52" width="40" height="52"><path d="M14 8A3.5 3.5 0 0 1 21 8V21A3.5 3.5 0 0 1 28 21V24A3.5 3.5 0 0 1 35 24V33C35 42 29 49 21 49H19C14 49 11 47 8 43L3 35A3.3 3.3 0 0 1 8 31L14 35Z"/></svg><i class="rip"></i></span><b></b></div>'); d.body.appendChild(pt); }
