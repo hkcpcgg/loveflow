@@ -21,7 +21,7 @@ await p.locator('#meGo').click();await p.waitForTimeout(5000);await shot(p,'1그
 const H=async k=>{await p.click('.oS.on .oNx');await p.waitForTimeout(1300)};
 for(const t of ['귀여운','동양풍']){await p.click('#oR .oC button:has-text("'+t+'")');await shot(p,'1갈래_'+t)}await p.click('#oR .oC button:has-text("새해")');await p.locator('#oA button').nth(4).click();
 await H('who');await shot(p,'2받는분',true);await p.fill('#allName','어머니께');await p.evaluate(()=>document.activeElement.blur());await shot(p,'2받는분과인사말',true);
-await H('sig');await shot(p,'3이름',true);await p.fill('#from','황시험');await H('env');const ns=p.getByText('손글씨 없이 계속하기').first();if(await ns.isVisible().catch(()=>0)){await shot(p,'3손글씨창');await ns.click();await p.waitForTimeout(1300)}await shot(p,'4보내기앞');await shot(p,'4보내기앞_전체',true);
+await H('sig');await shot(p,'3이름',true);await p.fill('#from','김민수');await H('env');const ns=p.getByText('손글씨 없이 계속하기').first();if(await ns.isVisible().catch(()=>0)){await shot(p,'3손글씨창');await ns.click();await p.waitForTimeout(1300)}await shot(p,'4보내기앞');await shot(p,'4보내기앞_전체',true);
 const X=async(i,nm)=>{await p.locator('.oX button').nth(i).click();await p.waitForTimeout(1000);await shot(p,nm,true)};
 await X(0,'4목소리');await p.click('#recBtn');await p.waitForTimeout(2200);await p.click('#recBtn');await p.waitForTimeout(900);await shot(p,'4목소리녹음뒤',true);
 await X(1,'4가게');const I=p.locator('#lfBiz input:visible');await I.nth(0).fill('다복');await I.nth(1).fill('031-000-0000');await I.nth(2).fill('경기 파주시 탄현면');await p.evaluate(()=>document.activeElement.blur());await shot(p,'4가게적음',true);await X(2,'4사진');

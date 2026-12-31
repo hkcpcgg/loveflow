@@ -451,11 +451,11 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
 <script src="art.js?v=13"></script>
 <script src="/lf/fx.js?v=5"></script>
 <script src="pack.js?v=11"></script>
-<script src="icons.js?v=2"></script><script src="env-sign.js?v=2"></script>
+<script src="icons.js?v=2"></script><script src="env-sign.js?v=3"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="https://uriyagi.kr/card/parts.js?v=2"></script>
+<script src="https://uriyagi.kr/card/parts.js?v=3"></script>
 <script src="/lf/pay-one.js?v=16"></script>
-<script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=30"></script><script src="/lf/done.js?v=8"></script>
+<script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=30"></script><script src="/lf/done.js?v=8"></script><script src="list.js?v=1"></script><script src="ways.js?v=1"></script>
 <script>
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
 function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open');document.getElementById('lfBackdrop').classList.remove('open');}
@@ -615,8 +615,8 @@ function packRand(){var ny=nyLook(),r=window.LFPack?LFPack.random(ny):{};return 
 var OST={magpie:1,gyul:1,hanok:1,dongbaek:1};   /* 철 없는 우표 · 소나무는 성탄 나무처럼 보여 뺌(운영-1228-06 ④) */
 function occPack(p){if(!p||!window.LFPack)return p;var K=Object.keys(OST);if(!OST[p.stamp])p.stamp=K[Math.floor(Math.random()*K.length)];for(var i=0;i<60&&(/^night-/.test(p.env)||(LFPack.nyEnv&&!LFPack.nyEnv(p.env)));i++)p.env=LFPack.random(true).env;return p}   /* 생일 · 축하 · 감사: 겨울밤 별빛 봉투와 성탄 봉투를 안 씀 */
 var NYD=null;function nyPack(){var p=ST.pack;if(!p||!window.LFPack)return;if(occOn()){NYD=null;occPack(p);return}var ny=nyArt();if(NYD===p&&ny)return;if(!ny){NYD=null;if(LFPack.STAMP.some(function(x){return x.ny&&x.k===p.stamp}))p.stamp=LFPack.random(false).stamp;return}NYD=p;if(!LFPack.STAMP.some(function(x){return x.ny&&x.k===p.stamp}))p.stamp=LFPack.random(true).stamp;if(LFPack.nyEnv&&!LFPack.nyEnv(p.env))p.env=LFPack.random(true).env;if(p.chop!=='lf'&&!LFPack.txtOf(p.chop))p.chop='lf'}   /* 261220 대표 15:02 새해 그림 = 새해 우표 · 새해 봉투 · 사랑흐름 동그란 도장(새해로 처음 들어설 때 한 번만 · 그 뒤 손님이 고른 것은 그대로) / 크리스마스로 바꾸면 크리스마스 우표 */
-function packOut(){nyPack();var fr=(($('from')&&$('from').value)||'').trim(),p=ST.pack;if(!p||fr||(p.chop!=='name'&&p.chop!=='nameh'))return p;var q={};for(var k in p)q[k]=p[k];q.chop='post';return q}   /* v6.4 크로스 점검 짜잔 봉투: 이름 없이 서명만 쓴 카드에 이름 직인이면 「홍길동」이 찍혀 우체국 직인으로 */
-function envC(){var fr=(($('from')&&$('from').value)||'').trim();document.body.classList.toggle('lf-noname',!fr);return {what:'카드',name:fr,nn:!fr,rcv:envTo0(),sig:(ST.hw&&ST.hw.sig)||'',paid:true,pk:packOut()}}
+function packOut(){nyPack();var fr=(($('from')&&$('from').value)||'').trim(),p=ST.pack,bn=window.LFBizNo?LFBizNo():null;if(p&&bn!==null&&(p.biz||'')!==bn){var p2={};for(var k2 in p)if(k2!=='biz')p2[k2]=p[k2];if(bn)p2.biz=bn;p=p2}if(!p||fr||(p.chop!=='name'&&p.chop!=='nameh'))return p;var q={};for(var k in p)q[k]=p[k];q.chop='post';return q}   /* v6.4 크로스 점검 짜잔 봉투: 이름 없이 서명만 쓴 카드에 이름 직인이면 「홍길동」이 찍혀 우체국 직인으로 */
+function envC(){var fr=(($('from')&&$('from').value)||'').trim();document.body.classList.toggle('lf-noname',!fr);return {what:'카드',name:fr,nn:!fr,rcv:String(envTo0()||'').replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1'),sig:(ST.hw&&ST.hw.sig)||'',paid:true,pk:packOut()}}
 function envTo0(){if(ST.rmode==='group'){return $('allName')&&$('allName').value.trim()?RCP().to:''}var L=named(),r=L[0];return r?addr(r)+(L.length>1?' 외 '+(L.length-1)+'분':''):''}   /* 봉투 왼쪽 가운데 · 받는 분(대표 12/15 18:28) */   /* v6.4 크로스 점검(총괄-1215-11): 「보내는 분」 칸 이름을 봉투에 찍지 않음 · 이름이 없으면 짜잔 봉투의 「○○ 님이 보낸 카드」 · 「○○ 드림」 줄을 감춤 */   /* v5.0 이름을 적기 전에는 「홍길동」 대신 「보내는 분」(대표 14시 3분 「여기도 홍길동으로 나오잖아」) · 보내는 분은 이제 꼭 적음 */
 function packDraw(){var b=$('packBox');if(!b)return;b.innerHTML='';if(!window.CardEnv){if(window.LFPack)LFPack.picker(b,ST.pack,function(p){ST.pack=p});return}
  b.insertAdjacentHTML('beforeend','<button type="button" class="mixb" id="mixBtn">다시 섞기</button><div id="packIn"></div>');
@@ -661,7 +661,7 @@ function opOf(r){if(isRel(r))return WHO[r.rel].to;if(ST.tone2==='0')return '보�
 function gName(){return $('allName').value.trim().replace(/\s*(님께|께|에게)$/,'')}   /* v4.11 끝의 께 · 님께 · 에게를 걷음(「여러분께께」 막기) */
 function opGroup(){var n=gName()||'여러분';return ST.tone3==='0'?'사랑하는 '+n+'에게':'늘 고마운 '+n+'께'}
 function callOf(r){if(r.rel!=null&&r.name===WHO[r.rel].k)return WHO[r.rel].call;if(r.title)return r.name+' '+r.title+'님';return r.hon==='에게'?r.name:r.name+' 님'}
-function drawTable(){var tb=$('tbody');tb.innerHTML=LIST.map(function(r,i){return '<tr><td><input data-i="'+i+'" data-c="org" value="'+esc(r.org)+'"'+(i?'':' placeholder="사랑상사"')+'></td><td><input data-i="'+i+'" data-c="name" value="'+esc(r.name)+'"'+(i?'':' placeholder="홍길동"')+'></td><td><input data-i="'+i+'" data-c="title" value="'+esc(r.title)+'"'+(i?'':' placeholder="대표"')+'></td><td><select data-i="'+i+'" data-c="hon">'+['님께','께','귀하','에게'].map(function(h){return '<option'+(r.hon===h?' selected':'')+'>'+h+'</option>'}).join('')+'</select></td><td><button class="x" type="button" data-x="'+i+'" aria-label="빼기">×</button></td></tr>'}).join('');
+function drawTable(){var tb=$('tbody');tb.innerHTML=LIST.map(function(r,i){return '<tr><td><input data-i="'+i+'" data-c="org" value="'+esc(r.org)+'"'+(i?'':' placeholder="사랑상사"')+'></td><td><input data-i="'+i+'" data-c="name" value="'+esc(r.name)+'"'+(i?'':' placeholder="김민수"')+'></td><td><input data-i="'+i+'" data-c="title" value="'+esc(r.title)+'"'+(i?'':' placeholder="대표"')+'></td><td><select data-i="'+i+'" data-c="hon">'+['님께','께','귀하','에게'].map(function(h){return '<option'+(r.hon===h?' selected':'')+'>'+h+'</option>'}).join('')+'</select></td><td><button class="x" type="button" data-x="'+i+'" aria-label="빼기">×</button></td></tr>'}).join('');
  each(tb.querySelectorAll('input,select'),function(e){e.oninput=e.onchange=function(){LIST[+e.dataset.i][e.dataset.c]=e.value.trim();envName(LIST[+e.dataset.i]);countL()}});
  each(tb.querySelectorAll('[data-x]'),function(b){b.onclick=function(){LIST.splice(+b.dataset.x,1);drawTable()}});countL()}
 function countL(){var n=LIST.filter(function(r){return r.name}).length;$('cnt').textContent=n?'받으실 분 '+n+'명':'';ST.msgFor=null;wmCheck()}
@@ -877,7 +877,7 @@ function buttonsOut(R){var out=[],gl=R&&R.gl;if(ST.gift&&gl)out.push({type:'url'
 /* ── 미리보기 (첫 분 기준) ── */
 function GL(i){var k=ST.gkeys[i];return k?LF+'/g/?t='+k:''}
 function recipients(){if(ST.rmode==='list')return named().map(function(r,i){return {to:addr(r),call:callOf(r),op:opOf(r),nm:r.name,warm:isRel(r)&&!WHO[r.rel].biz||ST.tone2==='0',gl:GL(i)}});var w=RCP();return [{to:w.to,call:w.call,op:opGroup(),nm:w.call}]}
-function isOp(x){return x.length<40&&/(,|께|에게)$/.test(x)}
+function isOp(x){return x.length<40&&/(,|(께|에게)[^가-힣A-Za-z0-9)]*)$/.test(x)}
 function msgFor(R){var lines=$('msg').value.split('\n');if(isOp(lines[0])&&(ST.opKeep==null||ST.rmode==='list'||lines[0]===ST.opKeep))lines[0]=ST.opPre!=null&&ST.rmode!=='list'?ST.opPre+R.to:(R.op||R.call+',');return lines.join('\n')}   /* 261225 2상품 · 손님이 첫 줄을 직접 고쳤으면 그대로 둠(전에는 「늘 고마운 ○○께」로 되돌아감) */
 function picHtml(){var a=coverArt(),inner=coverInner();if(ST.shape==='polar')return '<div class="pic" style="position:relative">'+inner+'<div class="pcap">'+esc($('dt').value||'')+'</div></div>';
  if(ST.shape==='poster')return '<div class="pic" style="position:relative;background:'+(a?a.bg:'#fff')+'">'+inner+'<div class="ptop">'+esc(RCP().to)+'</div></div>';
@@ -1045,10 +1045,10 @@ function draftApply(o){ST=o.ST;LIST=o.LIST||[];MX=o.MX||{photo:'',voice:''};$('m
 dots();
 </script>
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
-<script src="/lf/biz.js?v=8"></script>
+<script src="/lf/biz.js?v=9"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!(q.get('edit')&&q.get('pay'))&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 네 칸(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=55':'make-wiz.js?v=49')+'"><\/script>')})();</script>
-<script src="make-edit.js?v=11"></script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!(q.get('edit')&&q.get('pay'))&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 네 칸(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=61':'make-wiz.js?v=50')+'"><\/script>')})();</script>
+<script src="make-edit.js?v=13"></script>
 <script src="/lf/route.js?v=4"></script><script src="/lf/event.js?v=15"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */

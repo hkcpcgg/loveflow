@@ -91,7 +91,7 @@ def make_flow(b, base, art, res, cok):
     look('1')
     H('who'); look('2')
     rc = pg.evaluate("(document.querySelector('#oR [data-s=who] input')||{}).value||''")
-    pg.fill('#oR [data-s=who] input[placeholder*="홍길동"]', '김정훈 대표님께'); pg.wait_for_timeout(300)
+    pg.fill('#oR [data-s=who] input[placeholder*="김민수"]', '김정훈 대표님께'); pg.wait_for_timeout(300)
     look('3')
     gr = pg.evaluate("[...document.querySelectorAll('#oR [data-s=who] textarea')].map(e=>(e.value||'').trim()).filter(Boolean)")
     gr += pg.evaluate("((window.MOOD||[]).find(m=>m.k==='newyear')||{c:[]}).c.map(x=>x+'.')")   # 말투마다 끝인사(편하게 · 공손)
