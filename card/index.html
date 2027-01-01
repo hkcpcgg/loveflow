@@ -1,7 +1,9 @@
 <!-- ★ 현재 버전 ▶ card/index.html · v3.28 · 261215 · [총괄 · 대표 12/15 15:59 · 18:33] 받는 분 카드 아래 「카드와 함께 선물권이 왔어요」(무료로 내 카드 만들기 · 다른 분께도 보내기) · 12월 25일이 지나면 「나도 보내 보기 ›」로 돌아감. [무손] 그 밖 v3.27 전부 -->
 <!-- (이전) card/index.html · v3.27 · 261213 · [상품 공사 · 총괄-1213-33 ② · 총괄-1213-29 ①] 카드를 못 찾음 · 준비 중 · 기간 지남 화면 맨 아래 「사랑흐름 둘러보기 ›」(홈) → 「나도 보내 보기 ›」(마음 카드 입구 /card/home.html · /m/ 과 같은 꼴 · 받는 화면은 단추 하나) · 영어 「Send one too ›」. [무손] 그 밖 v3.26 전부 -->
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/index.html · v3.31 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드에는 성탄 테두리와 새해 미리 보기 문을 안 씀 · [무손] 그 밖 v3.30 -->
+<!-- ★ 현재 버전 ▶ card/index.html · v3.35 · 270101 · 2번 상품창 · [마케-0101-17 ① ② · 대표 1/1 20:01 「완성이 되면 보여줘야지」] 봉투 영상이 짧은 휴대폰에서 위아래로 잘려 보낸 분 성함 줄이 안 보이던 것 고침(화면 안에 다 들어오게) · 영상 위에는 출처 글을 얹지 않음 · [무손] 그 밖 v3.34 -->
+<!-- (이전) card/index.html · v3.34 · 270101 · 2번 상품창(새해 카드 선물권 구성 창) · [대표 1/1 18:35 「새로 짓지 말고 있는 거 갖다 써봐」] 카드의 영상이 우리 사이트 것(/card/video/my/)이면 봉투를 누른 손으로 그림 자리에서 소리와 함께 펼침 = 공통 부품 lf/open-video.js v1.0 그대로 · [무손] 영상이 없거나 유튜브면 전과 같음 -->
+<!-- (이전) card/index.html · v3.31 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드에는 성탄 테두리와 새해 미리 보기 문을 안 씀 · [무손] 그 밖 v3.30 -->
 <!-- (이전) card/index.html · v3.30 · 261227 · 2번 상품창 · 새해 글로 만든 겨울 그림 카드에는 크리스마스 줄무늬 테두리 없음 · [무손] 그 밖 v3.29 -->
 <!-- (이전) card/index.html · v3.29 · 261217 · [상품 공사 · 대표 12/17 16:36 · 16:41] open=1(여러 명에게 보낸 주소 /card/open/)은 봉투 없이 카드가 바로 · 만든 분 보내기 단추 둘 · (이전) v3.26 · 261213 · [상품 공사 · 총괄-1212-47 ⑦ · 설계도 v3 K 받는 화면 꼴 「받은 것만 크게 · 다른 메뉴 · 상품 줄 없음 · 맨 아래 단추 하나 「나도 보내 보기 ›」 → 그 서비스 ① 입구」 · 12월 12일 이사회 121차 대표 OK(11월 21일 · 12월 1일 「나도」 뺌 결정보다 나중)] ① 「💌 나도 카드 만들기」(/card/?from=recv → 만들기) → 「나도 보내 보기 ›」(마음 카드 ① 입구 /card/home.html?from=recv) ② 바닥 위 상품 줄(lf/svc-strip.js season) 걷음 · 보내는 분께만 보이는 「내 카드」 상자 · 결제 상자는 그대로. [무손] 그 밖 v3.25 전부 -->
 <html lang="ko">
@@ -114,6 +116,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(#10294a,#1
 .card{background:#fffaf2;border-radius:12px;overflow:hidden}
 .pic{position:relative;background:linear-gradient(160deg,#dbe8f4,#f6f9fc 55%,#e7eef6);height:290px;overflow:hidden}
 .pic::after{content:'사랑흐름 · loveflow.ai.kr';position:absolute;right:8px;bottom:6px;z-index:4;font:600 10px 'Noto Sans KR',sans-serif;letter-spacing:.2px;color:rgba(255,255,255,.88);text-shadow:0 0 3px rgba(0,0,0,.55);pointer-events:none}   /* v3.23 출처 표시(대표 12/5 11:03) */
+.pic.ov::after{content:none}.pic.ov #lfOV,.pic.ov #lfOV video{background:#F3ECDD}.pic.ov #lfOV video{max-height:calc(100vh - 16px);max-height:calc(100svh - 16px);object-fit:contain}   /* v3.35 영상은 한 군데도 안 잘림 */
 .pic img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .pic img.ph{width:100%;height:auto}
 .pic.hp{height:auto}
@@ -261,7 +264,7 @@ function lfMenuClose(){document.getElementById('lfMenu').classList.remove('open'
 <script src="pack.js?v=12"></script>
 <script src="icons.js?v=2"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="/lf/route.js?v=4"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=32"></script><script src="/lf/done.js?v=8"></script><script src="list.js?v=2"></script><script src="ways.js?v=2"></script>
+<script src="/lf/open-video.js?v=1"></script><script src="/lf/route.js?v=4"></script><script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=32"></script><script src="/lf/done.js?v=8"></script><script src="list.js?v=2"></script><script src="ways.js?v=2"></script>
 <script>
 /* ── 마음 카드 서버 · 「사랑흐름 마음 카드」 Code.gs 3 버전 (hkcpcgg 계정 · 시트 「사랑흐름 마음 카드 대장」) ── */
 var CARD_API = 'https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec';
@@ -346,7 +349,9 @@ function fillCard(d, again){
   if (!again) { paintFrame(c); bizLoad(c, d); }
   if (!again) {
     var pic = $('pic'); pic.innerHTML='';
-    if (d.has && d.has.photo) {
+    var OV = ourVideo(c.video);   /* v3.34 우리 사이트에 있는 영상이면 그림 자리에서 봉투와 함께 소리 내어 펼침(공통 부품 lf/open-video.js) */
+    if (OV) { pic.classList.add('hp','ov'); pic.style.background='#F3ECDD'; pic.innerHTML='<div id="lfOV"></div>'; LFOpenVideo.mount('lfOV', {src:OV+'.mp4', poster:OV+'.jpg', bare:OPEN1, tag:'mcard_open'}); $('lfOV').style.cssText='margin:0;border-radius:0;box-shadow:none'; }
+    else if (d.has && d.has.photo) {
       var w=document.createElement('div'); w.className='art'; w.style.height='220px'; w.textContent='';
       var wt=document.createElement('div'); wt.className='wait'; wt.textContent=t('photoWait'); pic.appendChild(w); pic.appendChild(wt);
       api(mk({a:'media', cid:CID, m:'photo'})).then(function(r){ if(r&&r.ok&&r.data){ pic.innerHTML=''; var im=new Image(); im.alt=''; im.className='ph'; im.src=r.data; pic.classList.add('hp'); pic.style.background='#fff'; pic.appendChild(im); } else { drawArt(); } }).catch(drawArt);
@@ -369,7 +374,7 @@ function fillCard(d, again){
     });
   }
   var list = (c.buttons||[]).slice(0,6);   /* v3.15 셋 › 여섯(만들기가 다섯 + 선물까지 보냄 · 서버 v13 은 아직 셋까지 저장 → 소통 대장 요청) */
-  if (c.video) { list.push({type:'video', label:t('video'), value:c.video, safe:true}); }
+  if (c.video && !ourVideo(c.video)) { list.push({type:'video', label:t('video'), value:c.video, safe:true}); }
   ICO = list.map(function(x){ return {u: x.type==='tel' ? 'tel:'+x.value : x.value, label: x.label || '', type: x.type,
     go: (x.type!=='tel' && !x.safe) ? function(e){ e.preventDefault(); askLeave(x.value); } : null}; });
   icoPaint();
@@ -399,6 +404,7 @@ function manyGo(){ var c=(window.__card&&window.__card.card)||{}, T=LFSend.hello
   LFSend.many(T, u0, '카드 보기'); return true; }
 window.LF_SHARE = function(){ if (!CID) { return false; } return OPEN1 ? manyGo() : cardKakao(); };   /* 떠 있는 공유 단추(frame.js)가 이 화면에서는 이 카드를 보냄 — frame.js 쪽 고리는 총괄 몫 */
 
+function ourVideo(u){ var m=/^https:\/\/www\.loveflow\.ai\.kr(\/card\/video\/my\/[a-z0-9-]+)\.mp4$/.exec(u||''); return m && window.LFOpenVideo ? m[1] : ''; }
 function artOf(){ var k=(window.__card&&window.__card.card&&window.__card.card.art)||''; for(var i=0;i<ART.length;i++){ if(ART[i].k===k) return ART[i]; } return null; }
 function drawArt(){
   var pic=$('pic'); pic.innerHTML=''; var A=artOf();
