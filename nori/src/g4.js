@@ -11,7 +11,7 @@ function fit(){ window.__nfx=0; fit0(); var ov=document.documentElement.scrollHe
 function fit0(){ var cs=getComputedStyle(cv.parentNode), pw=(cv.parentNode.clientWidth||300)-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0), top=cv.getBoundingClientRect().top+(window.scrollY||0), act=$('act'), ah=act?act.offsetHeight+10:0, avail=(window.innerHeight||700)-top-84-10-ah-(window.__nfx||0), ww=Math.max(150,Math.min(pw,avail*W/H)), d=Math.max(1,Math.min(3,window.devicePixelRatio||1));
   cv.style.width=ww+'px'; cv.style.height=(ww*H/W)+'px'; cv.width=Math.round(ww*d); cv.height=Math.round(ww*H/W*d); ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0); }
 var S={g:null,mode:'cpu2',who:0,sc:[0,0],n:[0,0],max:5,over:true,busy:false,sud:false};
-var COL=['#2457D6','#E1262D'];
+var COL=['#2457D6','#E1262D'], NCOL=['#2457D6','#1D2433'];
 function nm(p){ return p===0?'나':opp(S.mode); }
 function tl(p){ return (p===0&&S.mode!=='two')?'내 차례':nm(p)+' 차례'; }
 function cpuTurn(){ return S.who===1&&S.mode!=='two'; }
@@ -21,8 +21,8 @@ function vs(){ var h='';
 function say(h){ $('say').innerHTML=h; }
 function start(){ S.who=0; S.sc=[0,0]; S.n=[0,0]; S.over=false; S.busy=false; S.sud=false; S.max=S.g.max; $('done').classList.remove('on'); S.g.start(); vs(); turn(); }
 function turn(){ vs(); S.g.ready&&S.g.ready();
-  if(cpuTurn()){ say('<b style="color:#E1262D">'+esc(nm(1))+'</b> 차례 · '+(S.n[1]+1)+'번째'); S.busy=true; setTimeout(function(){ S.g.cpu(LVN[S.mode]||0); },900); }
-  else { say('<b style="color:'+COL[S.who]+'">'+esc(tl(S.who))+'</b> · '+(S.n[S.who]+1)+'번째 · '+S.g.how); S.busy=false; } fire(); }
+  if(cpuTurn()){ say('<b style="color:#1D2433">'+esc(nm(1))+'</b> 차례 · '+(S.n[1]+1)+'번째'); S.busy=true; setTimeout(function(){ S.g.cpu(LVN[S.mode]||0); },900); }
+  else { say('<b style="color:'+NCOL[S.who]+'">'+esc(tl(S.who))+'</b> · '+(S.n[S.who]+1)+'번째 · '+S.g.how); S.busy=false; } fire(); }
 /* 한 번 끝났을 때: 점수 더하고 다음 사람 */
 function report(pts,msg){ S.sc[S.who]+=pts; S.n[S.who]++; vs(); S.pop={t:performance.now(),pts:pts,p:S.who}; if(pts>0){ var em=document.querySelectorAll('#vs em')[S.who]; if(em){ em.classList.remove('up'); void em.offsetWidth; em.classList.add('up'); } } if(msg){ say(msg); } S.busy=true;
   setTimeout(function(){

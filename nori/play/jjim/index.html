@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-
 .chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
 .score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
 .score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
-.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FFF0DC;color:var(--ink);justify-content:flex-end}.score .op.on,.score .op.hot{border-color:#E07A1F}
 .score .on{border-color:currentColor}
 .score b{font-size:20px}
 .score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
@@ -184,7 +184,7 @@ function personAt(x,y,c,h,g,sk,up,k){ const m=M()*dep(y); person(sx(x,y),sy(y)-m
 /* 아이 한 명: 모자(편 색) · 이름표 · 저마다 다른 몸짓 */
 function kidAt(K,x,y,up,k,tag){ const kk=(k||1)*(K.k||.85), d=dep(y), m=M()*d*kk, X0=sx(x,y), Y0=sy(y)-m*.75; person(X0,Y0,K.c,K.h,K.g,up,d*kk,K.sk);
   if(K.cap){ X.fillStyle=K.cap; X.beginPath(); X.arc(X0,Y0-m*1.17,m*.22,Math.PI,0); X.fill(); X.fillRect(X0,Y0-m*1.2,m*.36,m*.07); }
-  if(tag!==false){ const t=tag||K.n; X.font='800 '+Math.round(Math.max(9,m*.3))+'px sans-serif'; X.textAlign='center'; const tw=X.measureText(t).width+6; X.fillStyle='rgba(255,255,255,.82)'; X.beginPath(); X.roundRect(X0-tw/2,Y0-m*1.78,tw,Math.max(12,m*.38),5); X.fill(); X.fillStyle=K.cap||K.c; X.fillText(t,X0,Y0-m*1.78+Math.max(9,m*.3)); } }
+  if(tag!==false){ const t=tag||K.n; X.font='800 '+Math.round(Math.max(9,m*.3))+'px sans-serif'; X.textAlign='center'; const tw=X.measureText(t).width+6; X.fillStyle='rgba(255,255,255,.82)'; X.beginPath(); X.roundRect(X0-tw/2,Y0-m*1.78,tw,Math.max(12,m*.38),5); X.fill(); X.fillStyle='#1D2433'; X.fillText(t,X0,Y0-m*1.78+Math.max(9,m*.3)); } }
 function fieldTeam(){ return who===0?1:0; }
 function batKid(){ return KIDS[who][batters%5]; }
 
@@ -313,7 +313,7 @@ window.__jj={get e(){return ball&&state==='pitch'?ball.e():null},hitOf,setCSD(v)
 
 }
 </script>
-<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script src="/nori/play/out.js?v=2"></script>
 <script>/* 틀 v55.3 두 줄(총괄-1213-35 ①): 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 · 다시 하기면 제자리 */
 (function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
 function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}

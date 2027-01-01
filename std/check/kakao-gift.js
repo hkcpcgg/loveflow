@@ -62,4 +62,9 @@ const one=async([nm,us,want,at,ls])=>{
   got=await p.evaluate(()=>document.getElementById('lfKkOut')?'넘김':(window.LFFrame&&document.body.innerText.length>100?'그대로':'빈 화면')).catch(()=>'못 봄'); if(got===OUT)break; }
  const ok=got===want; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | '+nm+' | 기대 '+want+' · 나옴 '+got+(errs.length?' · 오류 '+errs[0]:'')); await ctx.close(); };
 const Q=T.slice(); await Promise.all([0,1,2,3].map(async()=>{while(Q.length)await one(Q.shift());}));   // 한 번에 넷씩
-console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();
+await b.close();
+/* ★ 270101 0번 총괄창 · [운영-0101-08 ⑤] 놀이의 나가는 길 시험 › nori 나 lf 가 본판과 다를 때와 본판 그 자체일 때(매일 밤)만 돎 · 본판을 못 읽으면 돎 */
+const CP=require('child_process'),NB=path.join(__dirname,'nori-back.js'),gt=(...a)=>CP.spawnSync('git',a,{cwd:ROOT,encoding:'utf8'});
+const same=gt('rev-parse','HEAD').stdout===gt('rev-parse','origin/main').stdout, touch=gt('diff','--quiet','origin/main','--','nori','lf').status!==0;
+if(require('fs').existsSync(NB)&&(same||touch)){ if(CP.spawnSync(process.execPath,[NB],{stdio:'inherit',env:process.env}).status!==0)bad++; } else console.log('알림 | 놀이가 안 바뀜 › 나가는 길 시험은 쉼');
+console.log('틀림',bad); process.exit(bad?1:0);})();
