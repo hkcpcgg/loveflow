@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v7.1 · 261231 · 2번 상품창 · [대표 12/31 17:03 ~ 17:04 「선택을 하라고 정확하게 지시」 · 「이 자리에 나타나요 · 보이는 대로 카드가 만들어져요라고 설명」] 위는 「미리 보기」라고 적고 좁힘(적는 칸 같던 굵은 틀 걷음 · 누르면 아래 고르는 곳으로 데려감) · 위와 아래를 가르는 띠 · 칸마다 지시문 한 줄(받는 분을 선택하세요 …) · 받는 분 명단을 2번에서 넣음 · 서명은 움직이지 않는 창에서 · 「선물권으로 만들어요」가 그림을 덮던 것 고침 · [무손] 그 밖 v7.0 전부 */
+/* ★ 현재 버전 ▶ card/make-one.js · v7.2 · 270101 · 2번 상품창 · [대표 1/1 18:24 「ok」] 저장이 안 됐을 때 「카드가 준비됐어요」가 함께 나오던 것 막음(총괄-0101-12 ④) · 서명 글 세 곳을 「손글씨로」로(총괄-0101-11 ⑥ · 지적 104) · [무손] 그 밖 v7.1 전부 */
+/* (이전) card/make-one.js · v7.1 · 261231 · 2번 상품창 · [대표 12/31 17:03 ~ 17:04 「선택을 하라고 정확하게 지시」 · 「이 자리에 나타나요 · 보이는 대로 카드가 만들어져요라고 설명」] 위는 「미리 보기」라고 적고 좁힘(적는 칸 같던 굵은 틀 걷음 · 누르면 아래 고르는 곳으로 데려감) · 위와 아래를 가르는 띠 · 칸마다 지시문 한 줄(받는 분을 선택하세요 …) · 받는 분 명단을 2번에서 넣음 · 서명은 움직이지 않는 창에서 · 「선물권으로 만들어요」가 그림을 덮던 것 고침 · [무손] 그 밖 v7.0 전부 */
 /* (이전) card/make-one.js · v7.0 · 261231 · 2번 상품창 · [대표 12/31 9:55 · 10:19 · 10:37 「ok」] 완성 자리 = 내 카드 보기 · 카드 수정하기 한 세트 › 한 분 한 분께 / 단체 대화방 · 밴드에(공통 card/ways.js) · 만든 카드 모두 보기는 아래로 · [무손] 그 밖 v6.1 전부 */
 /* (이전) card/make-one.js · v6.1 · 261231 · 2번 상품창 · 받는 분 끝에 ~ ^^ 같은 글자가 있으면 「께」가 두 번 붙던 것 고침(운영-1231-02 ⑧) · [무손] 그 밖 v6.0 전부 */
 /* (이전) card/make-one.js · v6.0 · 261230 · 2번 상품창 · [대표 12/30 23:27 「이대로 진행하면 될 것 같아」] 완성 뒤 두 버튼 = 「한 분 한 분께」 · 「여러분께 단체로」(대표 12/18 말) · 「한 분 한 분께」는 여럿을 부르는 말이면 새 화면 card/send.html, 한 분만 적었으면 전처럼 바로 카카오톡 › 「다른 분께도 보내기 ›」 · 내 카드 보기에 「이어서 보내기 · ○명 남음」 · 수정 앞에 함께 바뀜 한 줄 · [무손] 그 밖 v5.9 전부 */
@@ -250,7 +251,7 @@
 
   /* 4. 이름과 서명 · 목소리 */
   var b4 = body('sig'), pad = D.querySelector('.pad'), br = el('div', 'oSg'), sg = el('div', 'oSig'), vo = el('div'); vo.hidden = true;
-  var nf = $('from'); nf.placeholder = '보내는 분 이름  예) 김민수'; nf.setAttribute('aria-label', '보내는 분 이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(say1('보내는 분 이름을 적으세요', '')); b4.appendChild(nfw); b4.appendChild(say1('손가락으로 서명하세요', '아래를 누르면 서명 칸이 크게 열려요', 'g2')); PH.sig = '여기에 손가락으로 쓰세요'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
+  var nf = $('from'); nf.placeholder = '보내는 분 이름  예) 김민수'; nf.setAttribute('aria-label', '보내는 분 이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(say1('보내는 분 이름을 적으세요', '')); b4.appendChild(nfw); b4.appendChild(say1('손글씨로 서명하세요', '아래를 누르면 서명 칸이 크게 열려요', 'g2')); PH.sig = '여기에 손글씨로 쓰세요'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
   function named1() { var t = nf.value.trim(); return t && t !== auto ? t : ''; }
   function hasSig() { return !!nf.value.trim(); }   /* v4.4 이름은 꼭 · 서명은 권함 */
   function noName() { toast('보내는 분 이름을 적어 주세요'); guide(); place('sig'); setTimeout(function () { nf.focus(); }, 420); }
@@ -265,7 +266,7 @@
     w.querySelector('.n').onclick = function () { w.remove(); go(); };
   }
   /* v7.1 대표 12/31 17:05 「서명하려고 하면 서명창이 움직여」 — 서명 칸을 움직이지 않는 창으로 뗌: 뒤 화면을 멈추고 · 칸 크기를 열 때 한 번만 정하고 · 그 안에서는 화면이 밀리지 않음 */
-  var sb = el('button', 'oSb'), ss = el('div', 'oFs oSs', '<div class="hd"><button type="button" aria-label="뒤로">‹</button><span>손가락으로 서명하세요</span><i></i></div><div class="in"></div>'); sb.type = 'button'; ss.hidden = true; ss.setAttribute('role', 'dialog'); ss.setAttribute('aria-modal', 'true'); ss.setAttribute('aria-label', '서명'); D.body.appendChild(ss);
+  var sb = el('button', 'oSb'), ss = el('div', 'oFs oSs', '<div class="hd"><button type="button" aria-label="뒤로">‹</button><span>손글씨로 서명하세요</span><i></i></div><div class="in"></div>'); sb.type = 'button'; ss.hidden = true; ss.setAttribute('role', 'dialog'); ss.setAttribute('aria-modal', 'true'); ss.setAttribute('aria-label', '서명'); D.body.appendChild(ss);
   var ok9 = el('button', 'oN', '다 썼어요'); ok9.type = 'button'; ss.lastChild.appendChild(pad); br.appendChild($('undo')); br.appendChild($('clr')); ss.lastChild.appendChild(br); ss.lastChild.appendChild(ok9); b4.appendChild(sb); sb.onclick = signUp; ok9.onclick = signEnd; ss.querySelector('.hd button').onclick = signEnd;
   ss.addEventListener('touchmove', function (e) { if (e.cancelable) { e.preventDefault(); } }, { passive: false });
   cv.addEventListener('pointerdown', function (e) { try { cv.setPointerCapture(e.pointerId); } catch (x) { } }); addEventListener('pointercancel', function () { if (dn) { dn = false; saveHW(); all(); } });
@@ -371,7 +372,7 @@
   var PD0 = !!(window.SENT && SENT.length && $('sendp').classList.contains('on'));   /* v4.3 이 파일보다 결제가 먼저 끝남 */
   b7.appendChild(wt); b7.appendChild($('sendp')); if (!PD0) { $('sendp').classList.remove('on'); } $('sendp').scrollIntoView = function () { place('send'); };
   var HB = el('div', 'oHb', '♥'), HS = el('small', 'oHs', ''), HT = 0; wt.insertBefore(HB, wt.firstChild); wt.appendChild(HS);   /* v2.5 대표 14:24 「기다릴 땐 사랑으로 기다리는 표시 · 막연하게 기다리게 하지 말 것」 — 뛰는 하트 + 10초 · 25초 안내 */
-  function say7(t, bad) { clearTimeout(HT); wt.hidden = !t; wt.children[1].textContent = t || ''; rt.hidden = !bad; var w = !!t && !bad; HB.hidden = !w; $('sendp').style.display = w ? 'none' : '';   /* 담는 동안 「카드가 준비됐어요」가 같이 뜨던 것 막음 */ HS.textContent = w ? '잠시만 기다려 주세요' : '';
+  function say7(t, bad) { clearTimeout(HT); wt.hidden = !t; wt.children[1].textContent = t || ''; rt.hidden = !bad; var w = !!t && !bad; HB.hidden = !w; $('sendp').style.display = (w || bad) ? 'none' : '';   /* 담는 동안 「카드가 준비됐어요」가 같이 뜨던 것 막음 */ HS.textContent = w ? '잠시만 기다려 주세요' : '';
     if (w) { HT = setTimeout(function () { HS.textContent = '조금 더 걸리고 있어요. 이 화면을 그대로 두세요'; HT = setTimeout(function () { HS.textContent = '인터넷이 느린 것 같아요. 화면을 닫지 말고 와이파이 · 데이터를 확인해 주세요'; }, 15000); }, 10000); } }
   function mark7() { var R = recipients()[0] || {}; try { var c = JSON.parse(JSON.stringify(cardOut(R))); return JSON.stringify([c, ST.hw.sig, (MX.photo || '').length, (MX.voice || '').length, (MX.face || '').length, (MX.cover || '').length]); } catch (e) { return String(Date.now()); } }
   function goSend() {   /* 봉투 보기 다음 바로 — 담기 · 선물권(결제) · 보내기가 모두 7번 안에서 */
