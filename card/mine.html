@@ -37,7 +37,10 @@
     var a=document.createElement('a');a.href='/card/send.html?kk=0&c='+encodeURIComponent(c);a.className='lfEach';a.style.cssText='display:block;margin-top:6px;border-radius:10px;padding:10px 4px;text-align:center;font:700 14px "Noto Sans KR",sans-serif;text-decoration:none;background:#1E4A76;color:#fff';a.textContent=s&&r?'이어서 보내기 · '+r+'명 남음':'한 분 한 분께 보내기 ›';v.parentNode.parentNode.appendChild(a)}
   /* 261231 우리-1231-16 ② 선물로 만든 카드는 나중에 와도 선물권으로 마침(그 카드에만) */
   function gf(c){try{return !!(JSON.parse(localStorage.getItem('lfGiftCards')||'{}')||{})[c]&&Date.now()<Date.UTC(2027,0,15,15)}catch(e){return false}}
-  LFMine.mount('lfMine',{what:'카드',keys:'lfCardKeys',make:'/card/make.html',move:'/card/move.html',color:'#C8202F',
+  /* 270101 2번 상품창 · 무료 링크로 카드를 만든 분은 여기서 새로 만들어도 1월 15일까지 무료(대표 1/1 09:02 「무료」) · 메인으로 온 분은 그대로 결제 · 1월 16일 0시부터 전처럼 */
+  function ga(){try{return Object.keys(JSON.parse(localStorage.getItem('lfGiftCards')||'{}')||{}).length>0&&Date.now()<Date.UTC(2027,0,15,15)}catch(e){return false}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#lfMine a[href="/card/make.html?ev=gift26"]');if(a){try{sessionStorage.setItem('lfAskNo','1')}catch(x){}}});   /* 새로 만든다고 누르신 분께 「만든 카드가 있어요」를 다시 묻지 않음 */
+  LFMine.mount('lfMine',{what:'카드',keys:'lfCardKeys',make:ga()?'/card/make.html?ev=gift26':'/card/make.html',move:'/card/move.html',color:'#C8202F',
     resume:function(cb){try{var q=indexedDB.open('lfCard',1);q.onupgradeneeded=function(){q.result.createObjectStore('d')};q.onsuccess=function(){try{var g=q.result.transaction('d').objectStore('d').get('resume');g.onsuccess=function(){var o=g.result;if(!o||!o.ST||!o.w||Date.now()-(o.at||0)>14*864e5){cb(null);return}cb({text:((o.wait&&o.wait.c&&o.wait.c.length)?'끝까지 만들어 두셨어요':(o.wt?'「'+o.wt+'」 화면까지 만들어 두셨어요':'만들던 카드가 있어요'))+(o.all?' · '+o.all:''),href:'/card/make.html?resume=1'})};g.onerror=function(){cb(null)}}catch(e){cb(null)}};q.onerror=function(){cb(null)}}catch(e){cb(null)}},
     load:function(c,k){return fetch(API+'?a=get&cid='+encodeURIComponent(c)+'&k='+encodeURIComponent(k)+'&pv=1').then(function(r){return r.json()}).then(function(d){
       if(!d||!d.ok||!d.card||!d.mine)return null;var cc=d.card,url=LF+'/c/e/?'+encodeURIComponent(c),msg=(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요. '+url;

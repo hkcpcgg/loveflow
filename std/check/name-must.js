@@ -40,4 +40,6 @@ for(const [nm,from] of [['이름 없음',''],['이름 있음','홍길동 드림'
  await p.goto(L+'/card/make.html?edit=testcard1&pay=1',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(7000);
  const n=await p.isVisible('#from').catch(()=>false), pay=await p.evaluate(()=>[...document.querySelectorAll('.lfpo')].some(e=>e.offsetParent));
  if(!from){ ok(n,'결제만 남은 카드 · '+nm+' · 이름 칸이 먼저'); ok(!pay,'결제만 남은 카드 · '+nm+' · 결제 상자가 아직 안 뜸'); } else { ok(!n&&pay,'결제만 남은 카드 · '+nm+' · 바로 결제 상자'); } await ctx.close(); }
-console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();
+await b.close();
+/* ★ 270101 0번 총괄창 · 지적 시험(said.js)도 함께 › 이 시험은 올리는 자물쇠와 매일 밤 점검이 부름 */ const SD=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'said.js')],{stdio:'inherit',env:process.env}); if(SD.status!==0)bad++;
+console.log('틀림',bad); process.exit(bad?1:0);})();

@@ -34,7 +34,7 @@ function coin(){ var bd=$('board'), o=document.createElement('div'); o.className
   bd.appendChild(o); NK=5;
   o.querySelectorAll('#pkn button').forEach(function(b){ b.onclick=function(){ o.querySelectorAll('#pkn button').forEach(function(x){ x.classList.toggle('on',x===b); }); NK=+b.getAttribute('data-n'); }; });
   o.querySelectorAll('#pkab button').forEach(function(b){ b.onclick=function(){ var pick=b.getAttribute('data-c'), got=Math.random()<.5?'앞':'뒤', c=$('pkcn'); $('pkab').hidden=true; $('pkn').hidden=true; c.classList.add('spin'); c.textContent=''; $('pkcm').textContent='「'+pick+'」 · 동전이 돌아요…'; snd('glass',.4);
-    setTimeout(function(){ c.classList.remove('spin'); c.textContent=got; snd('ding',.4); FIRST=got===pick?'me':'op'; $('pkcm').innerHTML=(got==='앞'?'앞이':'뒤가')+' 나왔어요!<br>'+(FIRST==='me'?'맞혔어요 · '+esc(tn('me'))+'이 먼저 차요':'못 맞혔어요 · '+esc(tn('op'))+'이 먼저 차요'); $('pkgo').hidden=false; },1300); }; });
+    setTimeout(function(){ c.classList.remove('spin'); c.textContent=got; snd('ding',.4); FIRST=got===pick?'me':'op'; if(!$('pkcm')) return; $('pkcm').innerHTML=(got==='앞'?'앞이':'뒤가')+' 나왔어요!<br>'+(FIRST==='me'?'맞혔어요 · '+esc(tn('me'))+'이 먼저 차요':'못 맞혔어요 · '+esc(tn('op'))+'이 먼저 차요'); $('pkgo').hidden=false; },1300); }; });
   $('pkgo').onclick=function(){ o.remove(); go(); }; NA.unpoint(); say('동전을 던져 먼저 찰 편을 정해요'); }
 function go(){ G={gen:S.gen,n:NK,first:FIRST,me:[],op:[],turn:FIRST,st:'walk',t:0,ball:null,keep:{c:0,p:0,who:FIRST==='me'?'op':'me'},res:0,dive:null,pull:null,banner:null,bt:0,L:lv(),saves:0}; dots(); setSay(); }
 /* 차기 */

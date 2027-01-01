@@ -172,7 +172,7 @@ function cpuHit(){ if(two()){ friendHit(); return; } G.myPick=null; const me=G.p
   const T={x:tx,z:tz}; G.opPick=T; shoot(1,tx,tz,kind); G.myMiss=decideMiss(0,T,kind); }
 function cpuServe(){ const T={x:(Math.random()-.5)*CW*.5,z:-L*(.5+Math.random()*.35)}; G.opPick=T; shoot(1,T.x,T.z,'serve'); G.st='play'; G.rally=0; G.myMiss=decideMiss(0,T,'serve'); G.smashNext=false; SAY('셔틀콕이 오는 동안 다복 땅에 떨어질 자리를 찍으세요'); }
 function point(w,why){ if(G.st!=='play') return; G.st='pt'; G.t=0; G.sc[w]++; paint(); G.serve=w; sCheer(); (w?sLose:sPoint)(); (G.log=G.log||[]).push(w+':'+why);
-  fx(w?'다복 점수':'내 점수!',w?'#C0392B':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
+  fx(w?'다복 점수':'내 점수!',w?'#1D2433':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
 function step(dt){ G.t+=dt; G.p.forEach(p=>p.sw=Math.max(0,p.sw-dt*3));
   if(G.st==='pt'){ if(G.t>1.6){ if(G.sc[0]>=GOAL||G.sc[1]>=GOAL) end(); else place(); } return; }
   if(G.st==='wait'){ G.sh={x:G.p[G.serve].x+(G.serve?-.25:.25),z:G.p[G.serve].z+(G.serve?-.35:.35),y:1.0}; if(G.serve===1&&!two()&&G.t>1.2) cpuServe(); info(); return; }
@@ -241,7 +241,7 @@ function draw(){ if(!W||!X) return; X.clearRect(0,0,W,H); const now=performance.
     if(happy) wa(q[0],q[1]-q[2]*2.1,i?['빨강 이겨라!','와아!'][G.sc[1]%2]:['파랑 잘한다!','와아!'][G.sc[0]%2],q[2]*1.7); else if(sad) wa(q[0],q[1]-q[2]*2.1,'아이고',q[2]*1.5); });
   const mark=(x,z,col,label)=>{ if(label) label=label.replace(/다복/g,on); const q=P(x,z,0), r=Math.max(9,q[2]*.22); X.strokeStyle=col; X.lineWidth=Math.max(4,q[2]*.07); X.lineCap='round';
     X.beginPath(); X.moveTo(q[0]-r,q[1]-r*.45); X.lineTo(q[0]+r,q[1]+r*.45); X.moveTo(q[0]+r,q[1]-r*.45); X.lineTo(q[0]-r,q[1]+r*.45); X.stroke();
-    if(label){ X.fillStyle=col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } };
+    if(label){ X.fillStyle=/찍은 곳/.test(label)?'#1D2433':col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } };
   const s=G.sh||{x:0,z:0,y:1};
   const oq=person(G.p[1].x,G.p[1].z,RED,true,false,true,now,G.p[1],1.45); racket(oq,1,G.p[1].sw);
   if(s.z>=0) shuttle(s);
