@@ -46,4 +46,5 @@ await b.close();
  /* ★ 261231 0번 총괄창 · [대표 12/31 19:39 재발 방지] 문 시험을 여기서 함께 돌림 › 올리는 자물쇠와 매일 밤 점검이 이 시험을 부르므로, 어느 문이든 첫 화면이 갈라지면 올라가지 못함 */
  const D=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'doors.js')],{stdio:'inherit',env:process.env}); if(D.status!==0)bad++;
  /* ★ 270101 0번 총괄창 · 증거 걷기도 함께 */ const PW=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'proof.js')],{stdio:'inherit',env:process.env}); if(PW.status!==0)bad++;
+ /* ★ 270101 0번 총괄창 · 정한 것 표(std/decided.json)도 함께 */ const DC=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'decided.js')],{stdio:'inherit',env:process.env}); if(DC.status!==0)bad++;
  console.log('틀림',bad); process.exit(bad?1:0);})();
