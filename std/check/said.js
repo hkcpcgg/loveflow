@@ -1,0 +1,71 @@
+/* ★ 현재 버전 ▶ std/check/said.js · v1 · 270101 · 0번 총괄창 · [대표 1/1 00:19 「한 달 동안 지적받았던 내용들 … 시스템으로 막아버릴 수 있는 방안을 제시하고 보고해」]
+   지적 시험: 대표 지적 가운데 기계가 가릴 수 있는 것을 손님 화면마다 대 봄. 줄마다 지적 번호가 붙음
+   쓰는 법  node std/check/said.js          새로 생긴 것이 하나라도 있으면 틀림(올리기가 잠김)
+            node std/check/said.js list     지금 남아 있는 것 모두 보기
+            node std/check/said.js save     고쳐서 없어진 것을 옛 목록에서 지움(더하지는 못함)
+   옛 목록 std/said-old.json = 이 시험을 짓기 앞부터 있던 것. 줄기만 하고 늘지 못함(본판의 목록과 견줌)
+   새 지적이 오면: 아래 W 나 화면 시험에 한 줄 › 「틀림」을 먼저 봄 › 고친 뒤 「통과」
+   못 보는 것: 예쁜지 · 말이 어울리는지 · 실제 휴대폰 · 누른 뒤에 나오는 화면
+   © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
+'use strict';
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),cp=require('child_process');
+const ROOT=process.env.LF_ROOT||path.resolve(__dirname,'../..'),L='https://www.loveflow.ai.kr',MODE=process.argv[2]||'',OLD=path.join(ROOT,'std/said-old.json');
+/* 말: [지적 번호, 찾을 말, 바꿀 말, 이 화면에서만(없으면 모두)] */
+const W=[
+ ['80·155·200',/홍길동|아무개|가상 ?식당|가상 ?가게|테스트/,'보통 이름(김민수 · 이정희 · 복요리 맛집 다복)'],
+ ['11',/농부넷/,'사랑흐름'],
+ ['74',/미니 ?홈페이지|보급형|최고급/,'모바일 홈페이지 · 국민명함'],
+ ['사전 1-2',/전단지/,'모바일 홍보 페이지'],
+ ['28',/카드 한 장(?!씩)|카드 한 통/,'「한 장 · 한 통」을 뺌'],
+ ['30',/한 해가 저무|저무는 한 해/,'새해가 오는 말'],
+ ['49',/선물권을 나눠 ?드/,'선물로 드립니다'],
+ ['104',/손가락으로 (쓰|써|이름|서명)/,'손글씨'],
+ ['25',/댓글로 (알려|남겨)/,'되는 길만 안내'],
+ ['35·55',/언제 열어 ?(봤|보)|미열람/,'지켜보는 느낌의 말을 뺌'],
+ ['15',/(그림|봉투|인사말|디자인) ?\d{2,} ?(장|가지|종|개)/,'몇 개인지 안 적음'],
+ ['129',/찍으면 (바로 )?열(립|려)/,'보는 분이 할 일로'],
+ ['137',/오늘 할 일|가장 급한 일/,'누르고 싶은 말'],
+ ['143',/연 결산/,'회계연도 결산'],
+ ['139',/비웁니다/,'직책 변경 · 임기 만료'],
+ ['159',/(명함|카드|화면) 하나로/,'「하나로」를 뺌'],
+ ['166',/사탕 (하나|한 개)/,'푸짐한 선물'],
+ ['204',/\d+ ?분(께|에게)/,'○명에게'],
+ ['224',/급하지 않/,'뺌'],
+ ['41',/무료|선물권|15일까지/,'메인에는 무료 글자 0',/^\/$/],
+ ['130',/20(26|27)년/,'광고로 온 소개 화면에 해를 안 적음',/^\/(card\/season|poster\/home)/]];
+const DATE=[['39','크리스마스 카드',Date.parse('2026-12-26T00:00:00+09:00'),Date.parse('2027-10-01T00:00:00+09:00')],['39','새해 카드',Date.parse('2027-02-15T00:00:00+09:00'),Date.parse('2027-11-15T00:00:00+09:00')]];
+/* 손님이 보는 화면만. 만드는 재료 · 본부 · 손님 방은 뺌 */
+const SKIP=/(^|\/)(\.git|node_modules|tools|tpl|src|lab|draft|design|old|proto|hq|settle|kit|og|r|s|std|_[^/]*)(\/|$)|showcase|reenter|_old|test|404/i;
+const TY={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp'};
+const pages=[];(function walk(d){for(const f of fs.readdirSync(path.join(ROOT,d),{withFileTypes:true})){const r=(d?d+'/':'')+f.name;if(SKIP.test(r))continue;if(f.isDirectory())walk(r);else if(f.name.endsWith('.html'))pages.push('/'+r.replace(/(^|\/)index\.html$/,'$1'))}})('');
+/* 꼬리 없이 열면 새해 화면으로 넘어가 건너뛰던 곳(6번 마케창이 찾음 · 마케-0101-02) */
+pages.push('/card/make.html?one=1&art=pn45','/card/make.html?one=1&art=pn45&ev=gift26','/card/gift/?from=pass&f=%ED%99%A9&t=%EA%B9%80%EB%AF%BC%EC%88%98','/card/gift/?from=pass&open=1&go=send','/card/home.html?old=1','/card/photo/?old=1','/card/christmas/?old=1');
+const LOOK=()=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>1&&r.height>1&&c.visibility!=='hidden'&&+c.opacity>.05};const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
+ if(document.documentElement.scrollWidth>362)o.push(['163','옆으로 넘침',document.documentElement.scrollWidth+'px']);
+ const all=[...document.body.querySelectorAll('*')].filter(vis);
+ for(const e of all){const t=own(e);if(!t)continue;const m=getComputedStyle(e).color.match(/[\d.]+/g).map(Number);if(m[0]>150&&m[1]<75&&m[2]<90&&/^[가-힣 ]{2,14}(님|님께|에게|께|드림|올림)$/.test(t))o.push(['125·222','사람 이름이 빨간 글씨',t]);
+  if(/https?:\/\/\S{40,}/.test(t))o.push(['129·232','긴 주소가 글에 보임',t.slice(0,50)])}
+ for(const a of all.filter(e=>e.tagName==='A')){const h=a.getAttribute('href');if((h===''||h==='#')&&!a.onclick&&!a.id&&!a.className&&![...a.attributes].some(x=>/^(on|data-|role)/.test(x.name)))o.push(['70','눌러도 갈 곳이 없는 버튼',(a.innerText||'').trim().slice(0,24)])}
+ return{o,text:document.body.innerText.replace(/[ \t]+/g,' '),title:document.title,noindex:!!document.querySelector('meta[name=robots][content*=noindex]'),og:document.querySelectorAll('meta[property="og:image"]').length}};
+(async()=>{const b=await chromium.launch(),F=[],E=[],SKIPPED=[];const Q=pages.slice();
+const add=(u,no,what,saw,to)=>F.push({k:u+' | '+no+' | '+what+' | '+saw,u,no,what,saw,to});
+const one=async u=>{const c=await b.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:'Asia/Seoul',locale:'ko-KR'});await c.route('**/*',r=>{const x=new URL(r.request().url());if(x.hostname!=='www.loveflow.ai.kr')return r.abort();let f=decodeURIComponent(x.pathname);if(f.endsWith('/'))f+='index.html';const p=path.join(ROOT,f);if(!fs.existsSync(p)||fs.statSync(p).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({body:fs.readFileSync(p),contentType:TY[path.extname(p)]||'application/octet-stream'})});
+ const p=await c.newPage();try{await p.goto(L+u,{waitUntil:'domcontentloaded',timeout:20000});await p.waitForTimeout(2200);
+  if(decodeURIComponent(new URL(p.url()).pathname)!==u.split('?')[0]){SKIPPED.push(u);await c.close();return}   /* 다른 화면으로 넘겨 주는 옛 주소 · 그 화면에서 봄 */
+  const r=await p.evaluate(LOOK);const seen=new Set();
+  for(const [no,what,saw] of r.o){const k=no+what+saw;if(!seen.has(k)){seen.add(k);add(u,no,what,saw)}}
+  for(const [no,re,to,only] of W){if(only&&!only.test(u))continue;const g=new RegExp(re.source,'g');const s=new Set((r.text.match(g)||[]));for(const x of s)add(u,no,'쓰지 않기로 한 말',x.replace(/\s+/g,' '),to)}
+  for(const [no,w,a,z] of DATE)if(Date.now()>=a&&Date.now()<z&&r.text.includes(w)&&u==='/')add(u,no,'철 지난 말',w);
+  if(!r.noindex&&r.og!==1)add(u,'233','링크를 보낼 때 붙는 그림이 하나가 아님',r.og+'개');
+ }catch(e){E.push(u+' '+e.message.split('\n')[0].slice(0,80))}await c.close()};
+await Promise.all([1,2,3,4,5,6].map(async()=>{while(Q.length)await one(Q.shift())}));await b.close();
+F.sort((x,y)=>x.k<y.k?-1:1);const read=t=>{try{return JSON.parse(t)}catch(e){return null}};
+let old=read(fs.existsSync(OLD)?fs.readFileSync(OLD,'utf8'):'');if(MODE==='first'&&!old){fs.writeFileSync(OLD,JSON.stringify(F.map(x=>x.k),null,1)+'\n');old=F.map(x=>x.k)}
+old=old||[];const now=new Set(F.map(x=>x.k)),O=new Set(old);let bad=0;
+const g=cp.spawnSync('git',['show','origin/main:std/said-old.json'],{cwd:ROOT,encoding:'utf8'});const base=g.status===0?read(g.stdout):null;
+if(base){const B=new Set(base),up=old.filter(x=>!B.has(x));if(up.length){bad++;console.log('✗ 틀림 | 옛 목록을 늘림 '+up.length+'건 · 목록은 줄기만 함 | '+up[0])}}
+for(const x of F)if(!O.has(x.k)){bad++;console.log('✗ 틀림 | 지적 '+x.no+' | '+x.what+' 「'+x.saw+'」 | '+x.u+(x.to?' | 바꿀 말: '+x.to:''))}
+if(E.length){bad++;console.log('✗ 틀림 | 못 연 화면 '+E.length+' | '+E[0])}
+if(MODE==='list')F.forEach(x=>console.log(x.k));
+if(MODE==='save')fs.writeFileSync(OLD,JSON.stringify(old.filter(x=>now.has(x)),null,1)+'\n');
+console.log('안 본 화면 '+SKIPPED.length+'(다른 화면으로 넘어감) | '+SKIPPED.sort().join(' '));console.log('지적 시험 | 화면 '+(pages.length-SKIPPED.length)+' | 옛것 남음 '+old.filter(x=>now.has(x)).length+' | 고쳐서 없어짐 '+old.filter(x=>!now.has(x)).length+' | 새로 틀림 '+bad);process.exit(bad?1:0)})().catch(e=>{console.log('✗ Error '+e.message.split('\n')[0]);process.exit(1)});

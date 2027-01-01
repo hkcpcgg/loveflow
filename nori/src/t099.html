@@ -168,7 +168,7 @@ function cpuKick(){ if(two()){ friendKick(); return; } G.myPick=null; const b=G.
   const d=Math.hypot(tx-me.x,tz-me.z); G.myMiss=isIn(tx,tz,0)&&Math.random()<Math.max(0,Math.min(.6,(d-1.4)/2.8))*1.2; }
 function cpuServe(){ launch(1,(Math.random()-.5)*CW*.6,-L*(.35+Math.random()*.4),2.3,false); G.myMiss=false; G.st='play'; G.rally=0; SAY('다복 땅에 공이 떨어질 자리를 찍으세요 · 다복이 없는 곳으로'); }
 function point(w,why){ if(G.st!=='play') return; G.st='pt'; G.t=0; G.sc[w]++; paint(); G.serve=w; sCheer(); (w?sLose:sPoint)(); (G.log=G.log||[]).push(w+':'+why);
-  fx(w?'다복 점수':'내 점수!',w?'#C0392B':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
+  fx(w?'다복 점수':'내 점수!',w?'#1D2433':'#2E7D46'); SAY(why+' · '+G.sc[0]+' : '+G.sc[1]); }
 function landAt(){ const b=G.ball, t=(b.vy+Math.sqrt(b.vy*b.vy+2*GR*Math.max(0,b.y)))/GR; return {x:b.x+b.vx*t, z:b.z+b.vz*t}; }
 function step(dt){ G.t+=dt; const b=G.ball;
   G.p.forEach(p=>p.kick=Math.max(0,p.kick-dt*3.5));
@@ -263,7 +263,7 @@ function draw(){ if(!W) return; X.clearRect(0,0,W,H); const now=performance.now(
   // ✕ 표 그리기
   const mark=(x,z,col,label)=>{ if(label) label=label.replace(/다복/g,OPN()); const q=P(x,z,0), r=Math.max(9,q[2]*.22); X.strokeStyle=col; X.lineWidth=Math.max(4,q[2]*.07); X.lineCap='round';
     X.beginPath(); X.moveTo(q[0]-r,q[1]-r*.45); X.lineTo(q[0]+r,q[1]+r*.45); X.moveTo(q[0]+r,q[1]-r*.45); X.lineTo(q[0]-r,q[1]+r*.45); X.stroke();
-    if(label){ X.fillStyle=col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } };
+    if(label){ X.fillStyle=/찍은 곳/.test(label)?'#1D2433':col; X.font='900 '+Math.round(Math.max(13,q[2]*.2))+'px sans-serif'; X.textAlign='center'; X.fillText(label,q[0],q[1]+r*2.1); } };
   // 고를 때: 다복 땅이 노랗게 반짝 · 맨 위 안내 · 처음 세 번은 손가락
   let back=0; if(canPick()){ const pul=(Math.sin(now*6)+1)/2, cc=(x,z)=>{ const q=P(x,z,0); return [q[0],q[1]]; };
     X.fillStyle='rgba(242,194,48,'+(.12+.14*pul)+')'; poly([cc(-CW/2,.02),cc(CW/2,.02),cc(CW/2,L),cc(-CW/2,L)]); X.fill(); X.strokeStyle='rgba(242,194,48,.9)'; X.lineWidth=3; X.stroke();

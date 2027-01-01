@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#e9e6df;color:var(--ink);font-family:-
 .chips span{font-size:13px;font-weight:700;background:#F1EDE4;border-radius:999px;padding:5px 11px;color:#4b4f57}
 .score{flex:none;display:flex;gap:8px;padding:4px 12px 6px}
 .score div{flex:1;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;font-weight:700;border:2px solid transparent}
-.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FDECEE;color:var(--red);justify-content:flex-end}
+.score .me{background:#E9F0FF;color:var(--blue)}.score .op{background:#FFF0DC;color:var(--ink);justify-content:flex-end}.score .op.on,.score .op.hot{border-color:#E07A1F}
 .score .on{border-color:currentColor}
 .score b{font-size:20px}
 .score i{font-style:normal;font-size:12px;color:var(--sub);font-weight:600}
@@ -193,7 +193,7 @@ function draw(){ if(!X) return; geo(); const m=S;
   X.fillStyle='#A9C98A'; X.fillRect(0,0,W,H);   /* 판 밖은 풀밭(흰둥이 잘 보이게 · 대표 21:54) */
   // 흙바닥 판
   X.fillStyle='#E2CFA6'; X.fillRect(px(0),py(BH),S*BW,S*BH);
-  for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){ const o=grid[j*GW+i]; if(!o||o===9) continue; X.fillStyle=o===1?'rgba(47,100,224,.38)':'rgba(214,51,63,.36)'; X.fillRect(px(i/GR)-.3,py((j+1)/GR)-.3,S/GR+.6,S/GR+.6); }
+  for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){ const o=grid[j*GW+i]; if(!o||o===9) continue; X.fillStyle=o===1?'rgba(47,100,224,.38)':'rgba(224,122,31,.42)'; X.fillRect(px(i/GR)-.3,py((j+1)/GR)-.3,S/GR+.6,S/GR+.6); }
   // 지형: 풀숲 · 웅덩이 · 바위
   HZ.grass.forEach(h=>{ X.fillStyle='rgba(96,150,70,.55)'; X.beginPath(); X.ellipse(px(h.x),py(h.y),h.rx*S,h.ry*S,0,0,7); X.fill(); X.strokeStyle='#4E7F38'; X.lineWidth=2; for(let k=0;k<9;k++){ const a=k*2.4, rr=.55*Math.sqrt((k+1)/9), x=px(h.x+Math.cos(a)*h.rx*rr), y=py(h.y+Math.sin(a)*h.ry*rr); X.beginPath(); X.moveTo(x-4,y+3); X.lineTo(x-2,y-5); X.moveTo(x,y+3); X.lineTo(x+1,y-7); X.moveTo(x+3,y+3); X.lineTo(x+5,y-4); X.stroke(); } });
   HZ.pond.forEach(h=>{ X.fillStyle='#6FA8C9'; X.beginPath(); X.ellipse(px(h.x),py(h.y),h.rx*S,h.ry*S,0,0,7); X.fill(); X.strokeStyle='#3F7FA3'; X.lineWidth=2.5; X.stroke(); X.strokeStyle='rgba(255,255,255,.7)'; X.lineWidth=1.5; for(let k=0;k<2;k++){ const rr=.35+((flagT*.4+k*.5)%1)*.5; X.beginPath(); X.ellipse(px(h.x),py(h.y),h.rx*S*rr,h.ry*S*rr,0,0,7); X.stroke(); } });
@@ -202,7 +202,7 @@ function draw(){ if(!X) return; geo(); const m=S;
   // 집(반달) 테두리
   X.strokeStyle='rgba(30,74,118,.8)'; X.lineWidth=2; X.beginPath(); X.arc(px(0),py(0),HOME*S,-Math.PI/2,0); X.stroke();
   X.strokeStyle='rgba(160,30,40,.8)'; X.beginPath(); X.arc(px(BW),py(BH),HOME*S,Math.PI/2,Math.PI); X.stroke();
-  X.font='900 '+Math.round(Math.max(12,S*.45))+'px sans-serif'; X.textAlign='center'; X.fillStyle='#1E4A76'; X.fillText(two?'나':'내 땅',px(.9),py(.55)); X.fillStyle='#8E1F28'; X.fillText(two?'친구':'다복',px(BW-.9),py(BH-.95));
+  X.font='900 '+Math.round(Math.max(12,S*.45))+'px sans-serif'; X.textAlign='center'; X.fillStyle='#1E4A76'; X.fillText(two?'나':'내 땅',px(.9),py(.55)); X.fillStyle='#5A2E0C'; X.fillText(two?'친구':'다복',px(BW-.9),py(BH-.95));
   // 강아지(판 밖 오른쪽 아래 · 왼쪽 위)
   { const w=DOGS[1]; const ox=w.xx||0; w.xx=Math.sin(flagT*1.1)*S*.8; if(Math.abs(w.xx-ox)>.05) w.f=w.xx>ox?1:-1; }
   dog(px(BW)-S*1.2,py(0)+S*.9,DOGS[0].c,.7*S/M(),DOGS[0].f,0); dog(px(0)+S*1.6+(DOGS[1].xx||0),py(BH)-S*.35,DOGS[1].c,.6*S/M(),DOGS[1].f,1);
@@ -212,7 +212,7 @@ function draw(){ if(!X) return; geo(); const m=S;
       const myC=cheer&&who===0, opC=cheer&&who===1;
       person(mg/2,py(1.6)-hop(myC),'#2F64E0','#3a2a1a',0,myC,k);            // 내 쪽 친구
       person(mg/2,py(4.6)-hop(myC),'#E8A33C','#2a1a10',2,myC,k,1);          // 내 쪽 친구(댕기)
-      person(W-mg/2,py(BH-1.4)-hop(opC),'#D6333F','#2a1a10',0,opC,k);       // 다복 쪽 친구
+      person(W-mg/2,py(BH-1.4)-hop(opC),'#E07A1F','#2a1a10',0,opC,k);       // 다복 쪽 친구
       DOGS[2].jump=cheer; dog(W-mg/2+S*.15,py(BH*.42),DOGS[2].c,.55*S/M(),-1,2);
       if(sad){ X.font='800 '+Math.round(Math.max(11,S*.3))+'px sans-serif'; X.textAlign='center'; X.fillStyle='#7A3E1D'; X.fillText('아이고~',mg/2,py(4.6)-S*1.15); }
       if(cheer){ X.font='900 '+Math.round(Math.max(11,S*.3))+'px sans-serif'; X.textAlign='center'; X.fillStyle=who?'#A01E28':'#1E4A76'; X.fillText('와아!',who?W-mg/2:mg/2,(who?py(BH-1.4):py(1.6))-S*1.3); } } }
@@ -231,7 +231,7 @@ function draw(){ if(!X) return; geo(); const m=S;
     X.fillStyle='rgba(30,74,118,.2)'; X.beginPath(); X.arc(px(x2),py(y2),S*(.35+L*.08),0,7); X.fill(); }
   // 돌
   /* v0.9 대표 15:22 「돌 색이 바위와 똑같아 헷갈려」 → 튕기는 돌은 그 사람 색(나 파랑 · 다복 빨강) + 흰 테두리 · 바위는 회색 그대로 */
-  if(stone){ X.fillStyle='rgba(60,40,20,.25)'; X.beginPath(); X.ellipse(px(stone.x)+2,py(stone.y)+3,S*.24,S*.16,0,0,7); X.fill(); X.fillStyle=who?'#D6333F':'#2F64E0'; X.strokeStyle='#fff'; X.lineWidth=2.5; X.beginPath(); X.ellipse(px(stone.x),py(stone.y),S*.24,S*.18,stone.r||0,0,7); X.fill(); X.stroke(); X.fillStyle='rgba(255,255,255,.35)'; X.beginPath(); X.ellipse(px(stone.x)-S*.06,py(stone.y)-S*.05,S*.08,S*.04,0,0,7); X.fill(); }
+  if(stone){ X.fillStyle='rgba(60,40,20,.25)'; X.beginPath(); X.ellipse(px(stone.x)+2,py(stone.y)+3,S*.24,S*.16,0,0,7); X.fill(); X.fillStyle=who?'#E07A1F':'#2F64E0'; X.strokeStyle='#fff'; X.lineWidth=2.5; X.beginPath(); X.ellipse(px(stone.x),py(stone.y),S*.24,S*.18,stone.r||0,0,7); X.fill(); X.stroke(); X.fillStyle='rgba(255,255,255,.35)'; X.beginPath(); X.ellipse(px(stone.x)-S*.06,py(stone.y)-S*.05,S*.08,S*.04,0,0,7); X.fill(); }
   if(failAt){ X.strokeStyle='#D6333F'; X.lineWidth=4; const x=px(failAt[0]), y=py(failAt[1]), r=S*.35; X.beginPath(); X.moveTo(x-r,y-r); X.lineTo(x+r,y+r); X.moveTo(x+r,y-r); X.lineTo(x-r,y+r); X.stroke(); }
   // 몇 번째 튕김
   if(state==='aim'||state==='move'||state==='cpu'){ X.fillStyle='rgba(255,255,255,.9)'; X.beginPath(); X.roundRect(W-8-S*3.2,6,S*3.2,S*.9,10); X.fill(); X.textAlign='center'; X.fillStyle='#1E4A76'; X.font='800 '+Math.round(Math.max(12,S*.38))+'px sans-serif'; X.fillText(thrower()+' · 튕김 '+Math.min(3,flick+1)+' / 3',W-8-S*1.6,6+S*.6); }
@@ -327,7 +327,7 @@ window.__td={simGame,simCpu,setC(ce,cl,cs){CE=ce;CL=cl;CS=cs},get s(){return {st
 
 }
 </script>
-<script>(function(){var c=(location.search.match(/[?&]c=([^&#]+)/)||[])[1];if(c)document.getElementById("bk").href="/nori/?c="+c;})();</script>
+<script src="/nori/play/out.js?v=2"></script>
 <script>/* 틀 v55.3 두 줄(총괄-1213-35 ①): 첫 안내판 자리 · 끝 판이 뜨면 끝 판으로 옮김 · 다시 하기면 제자리 */
 (function(){var home=document.querySelector('[data-lf-cr]'),end=document.getElementById('pEnd');if(!home||!end)return;
 function put(){var c=document.getElementById('lfOwnCr');if(!c)return;var to=end.classList.contains('hidden')?home:end;if(c.parentNode!==to)to.appendChild(c);}

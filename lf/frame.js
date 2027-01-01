@@ -429,7 +429,7 @@ window.LFKakaoOut = function (u, auto) {
       +   mi('기록관 만들기', 'build', '#3B2F72', 'https://uriyagi.kr/?open=form&kind=hall')
       + '</div>'
       + mi('기관 · 단체 제안', 'group', '#5C7FA6', '/proposal.html')
-      + '<div class="lfx-grp">마음 전하기 (무료)</div>'
+      + '<div class="lfx-grp">마음 전하기</div>'
       + mi('마음 한마디', 'word', '#E59273', '/hanmadi/')
       + mi('삐뚤빼뚤 마음 도화지', 'draw', '#8A6FC9', '/draw/')
       + mi('관계 나침반', 'compass', '#1D9E75', '/compass.html')

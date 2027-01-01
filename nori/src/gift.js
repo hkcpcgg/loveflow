@@ -38,6 +38,9 @@ window.GIFT=(function(){
     if(!h){ h=rowMk('nHome','📲','홈 화면에 추가',''); h.addEventListener('click',function(e){ e.preventDefault(); if(window.LFHomeAdd){ LFHomeAdd(); } else { NA.toast('화면 위 메뉴(⋮ 또는 공유 버튼)에서 「홈 화면에 추가」를 눌러 주세요'); } }); }
     h.querySelector('small').textContent=(shop()?shop()+'에서 ':'')+'즐긴 놀이, 언제 어디서든'; if(h.previousSibling!==after) after.parentNode.insertBefore(h,after.nextSibling);
     if(C){ try{ if(!/[?&]c=/.test(location.search)) history.replaceState(null,'',location.pathname+'?c='+C+location.hash); var mf=document.querySelector('link[rel=manifest]'); if(mf&&!mf.__c){ mf.__c=1; var o={name:(shop().replace(/^가게$/,'')||'그때 그 놀이'),short_name:(shop().replace(/^가게$/,'')||'그때 그 놀이'),start_url:location.origin+'/nori/?c='+C,scope:location.origin+'/nori/',display:'standalone',background_color:'#FFF8E6',theme_color:'#FFC93C',lang:'ko',icons:[{src:location.origin+'/nori/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/nori/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]}; mf.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(o)); } }catch(x){} } }
+  /* v3.72 · 놀이 주소를 바로 열었다가 놀이판으로 온 때(play/out.js 가 알림): 앞 화면이 없으므로 위 띠 「‹」는 메인으로 */
+  try{ if(sessionStorage.getItem('nori-first')){ sessionStorage.removeItem('nori-first'); history.replaceState({noriFirst:1},''); } }catch(e){}
+  window.LF_WAY=window.LF_WAY||{}; if(!LF_WAY.back) LF_WAY.back=function(){ if(history.state&&history.state.noriFirst){ location.href='/'; return true; } return false; };
   /* v3.14 · 명함으로 돌아가기(261202 · 총괄 444번 ④): 명함에서 연 놀이(?from=card)일 때만 첫 화면 맨 위 한 줄 · 돌아갈 곳은 들어온 명함 주소(referrer) › 없으면 이 가게 명함(info.card) · 둘 다 없으면 안 보임 · 같은 창에서 엶 */
   var BACK=(function(){ var v=''; try{ var r=document.referrer||''; if(/^https:\/\/uriyagi\.kr\/card\/C-\d{4}\/?$/.test(r.split(/[?#]/)[0])){ v=r.split(/[?#]/)[0].replace(/\/?$/,'/'); sessionStorage.setItem('nori-cardback',v); } else { v=sessionStorage.getItem('nori-cardback')||''; } }catch(e){} return v; })();
   window.noriCardBack=function(){ return FROM==='card'?(BACK||window.NORI_CARD||''):''; };
@@ -100,7 +103,7 @@ window.GIFT=(function(){
    +'.gs.on{display:flex}'
    +'.gs>.sh{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#FFF8E6;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:11px;font-family:"Noto Sans KR",system-ui,sans-serif;color:#1B1A1F}'
    +'.gs h3{margin:0;text-align:center;font-family:"Song Myung",serif;font-weight:400;font-size:25px}'
-   +'.gs h3 b{font-weight:400;color:#E1262D}'
+   +'.gs h3 b{font-weight:400;color:#1D2433}'
    +'.gs .x{align-self:flex-end;border:0;background:none;font:inherit;font-size:14px;font-weight:800;color:#6B5A30;cursor:pointer;padding:4px}'
    +'.gs label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:800;color:#6B5A30}'
    +'.gs input,.gs select{font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border-radius:12px;border:0;background:#F1ECE2;color:#1B1A1F;width:100%;min-width:0}'
@@ -109,7 +112,7 @@ window.GIFT=(function(){
    +'.gs .go.dark{background:#16181D;color:#FFC21A;box-shadow:none}'
    +'.gs .go.light{background:#EFEAE0;color:#1B1A1F;border:0}'
    +'.gs .sum{background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55}'
-   +'.gs .sum b{color:#E1262D}'
+   +'.gs .sum b{color:#1D2433}'
    +'.gs .note{font-size:12px;color:#8A7A50;margin:0;line-height:1.5}'
    +'.cp{position:relative;background:#fff;border-radius:18px;padding:16px 16px 14px;text-align:center;overflow:hidden}'
    +'.cp:before,.cp:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#FFF8E6;transform:translateY(-50%)}'

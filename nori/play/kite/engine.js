@@ -151,7 +151,7 @@ function kite(p){var x=p.cut||p.fell?p.fx:p.kx,y=p.cut||p.fell?p.fy:p.ky,t=perfo
   cx.restore();
   if(p.ptr!=null&&run&&!over){cx.strokeStyle=p.k===0?'rgba(47,100,224,.55)':'rgba(214,51,63,.55)';cx.lineWidth=2;cx.setLineDash([4,4]);cx.beginPath();cx.arc(x,y,26,0,7);cx.stroke();cx.setLineDash([]);}}
 function hint(){if(!run||over||mode!=='two'||T>3.5)return;cx.fillStyle='rgba(30,74,118,.10)';cx.fillRect(0,0,W/2,GY);cx.fillStyle='rgba(214,51,63,.08)';cx.fillRect(W/2,0,W/2,GY);
-  cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E4A76';cx.fillText('나는 이쪽 하늘을 눌러요',W*.25,H*.42);cx.fillStyle='#B3261E';cx.fillText('친구는 이쪽 하늘을 눌러요',W*.75,H*.42);}
+  cx.font='800 15px "Noto Sans KR",sans-serif';cx.textAlign='center';cx.fillStyle='#1E4A76';cx.fillText('나는 이쪽 하늘을 눌러요',W*.25,H*.42);cx.fillStyle='#1D2433';cx.fillText('친구는 이쪽 하늘을 눌러요',W*.75,H*.42);}
 function draw(){cx.clearRect(0,0,W,H);sky();flags();straw(W*.13,true);straw(W*.87,true);straw(W*.22,false);straw(W*.78,false);doggy();P.forEach(line);P.forEach(kid);P.forEach(kite);P.forEach(bubble);
   if(cross&&run&&!over){var t=performance.now()/1000,hot=T>TUP;if(hot){var rub=P[0].act===1||P[1].act===1;cx.fillStyle='#FFB020';for(var i=0;i<(rub?6:2);i++){var an=Math.random()*7,d=4+Math.random()*(rub?14:6);cx.beginPath();cx.arc(cross.x+Math.cos(an)*d,cross.y+Math.sin(an)*d,1.6,0,7);cx.fill();}
       cx.strokeStyle='#D6333F';cx.lineWidth=3;cx.beginPath();cx.arc(cross.x,cross.y,9+Math.sin(t*14)*3,0,7);cx.stroke();}
