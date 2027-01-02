@@ -1,13 +1,13 @@
 /* ★ 현재 버전 ▶ std/check/banner.js · v1 · 270102 · 2번 상품창 · [대표 1/2 12:14 · 12:51] 메인 배너 시험: 목록(lf/banner.json)이 맞는가, 실제로 걸리는가
    쓰는 법: node std/check/banner.js (이 시험이 든 폴더를 봄 · 서버와 바깥 주소는 막음) · 틀리면 실패로 끝남
-   ① 칸이 다 있고 날짜가 맞는지 · 영상과 그림 파일이 있는지 · 한 번에 넷까지인지  ② 갈 곳이 정해 둔 곳인지(꼬리표로 새 길을 내지 않음)  ③ 누구나 보는 메인이라 무료 · 선물권 · 값이 없는지
+   ① 칸이 다 있고 날짜가 맞는지 · 영상과 그림 파일이 있는지 · 개수는 안 막음(대표 1/2 15:55 「한도를 두지 말라고 · 100개로」 · MAX 100)  ② 갈 곳이 정해 둔 곳인지(꼬리표로 새 길을 내지 않음)  ③ 누구나 보는 메인이라 무료 · 선물권 · 값이 없는지
    ④ 화면 넷(320 · 360 · 390 · 1366)에서 차례마다 그 버튼이 그 갈 곳으로 · 글이 안 잘림 · 눌러서 재생 창이 뜸  ⑤ 끝 날이 지난 것은 빠지고, 하나나 둘만 남아도, 모두 끝나도 오류가 없는지
    ⑥ 큰 창(?nypop=1)을 닫은 뒤에도 배너가 제대로 뜨는지
    © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 'use strict';
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), ROOT = process.env.LF_ROOT || path.resolve(__dirname, '../..'), L = 'https://www.loveflow.ai.kr';
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
-const MAX = 4, GO = [/^\/newyear\/\?from=popvideo$/, /^https:\/\/work\.loveflow\.ai\.kr\/intro\/$/, /^https:\/\/uriyagi\.kr\/card\/my\/$/, /^\/(card\/home\.html|use\/|use\/all\/|nori\/|item\/[a-z]+\/)$/];   /* 상품의 원래 첫 화면만. 새로 잇는 곳은 여기에 더하고 검수를 받음 */
+const MAX = 100, GO = [/^\/newyear\/\?from=popvideo$/, /^https:\/\/work\.loveflow\.ai\.kr\/intro\/$/, /^https:\/\/uriyagi\.kr\/card\/my\/$/, /^\/(card\/home\.html|use\/|use\/all\/|nori\/|item\/[a-z]+\/)$/];   /* 상품의 원래 첫 화면만. 새로 잇는 곳은 여기에 더하고 검수를 받음 */
 let bad = 0; const say = (ok, t) => { if (!ok) { bad++; } console.log((ok ? '통과' : '✗ 틀림') + ' | ' + t); };
 (async () => {
   const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'lf/banner.json'), 'utf8')).items, D = x => x === undefined || (/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00$/.test(x) && Date.parse(x) > 0);
@@ -19,7 +19,7 @@ let bad = 0; const say = (ok, t) => { if (!ok) { bad++; } console.log((ok ? '통
     say(!w.length, '목록 ' + x.id + (w.length ? ' · ' + w.join(' · ') : ' · ' + x.name)); });
   const live = t => A.filter(x => !(x.from && t < Date.parse(x.from)) && !(x.to && t >= Date.parse(x.to)));
   const T = [Date.now()].concat(...A.map(x => [x.from, x.to])).map(x => typeof x === 'number' ? x : x ? Date.parse(x) + 6e4 : 0).filter(x => x >= Date.now() - 1e3).filter((x, i, a) => a.indexOf(x) === i);
-  T.forEach(t => say(live(t).length <= MAX, new Date(t + 324e5).toISOString().slice(5, 16).replace('T', ' ') + ' 에 걸리는 것 ' + live(t).length + '개(넷까지) · ' + live(t).map(x => x.id).join(' ')));
+  T.forEach(t => say(live(t).length <= MAX, new Date(t + 324e5).toISOString().slice(5, 16).replace('T', ' ') + ' 에 걸리는 것 ' + live(t).length + '개(한도 없음) · ' + live(t).map(x => x.id).join(' ')));
   if (bad) { console.log('틀림 ' + bad + ' › 목록부터 고칠 것'); process.exit(1); }
   const b = await chromium.launch();
   const open = async (w, h, t, list, u) => { const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, serviceWorkers: 'block', locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
