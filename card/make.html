@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- ★ 2상품 · 261218 · [대표 18:48 「종교 인사말은 빼」 · 12/14 인계 4-4] 인사말 목록에서 「교회 · 성당」 넷 · 「절 · 불자」 넷을 걷음(대상 목록에 종교 말 없음) -->
-<!-- ★ 현재 버전 ▶ card/make.html · v7.16 · 261231 · 0번 총괄창 · [대표 12/31 17:57 「경로 하나로」] 1월 15일까지 새해 테마 화면(/newyear/)으로 보냄(lf/ny-door.js) · [무손] 그 밖 v7.15 -->
+<!-- ★ 현재 버전 ▶ card/make.html · v7.17 · 270102 · 2번 상품창 · [대표 1/2 17:15 「권고대로」 · 마케-0102-29 ⑥] 값 서버가 답하지 않거나 결제 파일을 못 받으면 무료로 완성되던 것 › 「다시 해 보기」에서 멈춤 · 선물권 길은 그대로 · [무손] 그 밖 v7.16 -->
+<!-- (이전) card/make.html · v7.16 · 261231 · 0번 총괄창 · [대표 12/31 17:57 「경로 하나로」] 1월 15일까지 새해 테마 화면(/newyear/)으로 보냄(lf/ny-door.js) · [무손] 그 밖 v7.15 -->
 <!-- (이전) 현재 버전 ▶ card/make.html · v7.15 · 261229 · 2번 상품창 · 저장한 카드를 수정으로 열 때 인사말이 다른 글로 바뀌던 것 고침(운영-1229-03 ⑥) · [무손] 그 밖 v7.14 -->
 <!-- (이전) card/make.html · v7.14 · 261228 · 2번 상품창 · [대표 12/27 19:55 생일 · 축하 카드 · 마케-1227-17 ⑫ · 21 ⑧] 생일 · 축하 · 감사 인사말 55가지 · 우표와 봉투도 철 없는 것으로 · [무손] 그 밖 v7.13 -->
 <!-- (이전) card/make.html · v7.13 · 261228 · 2번 상품창 · [AI-1228-02 ③] 결제 단추 바로 위에 환불이 제한되는 때 한 줄 · [무손] 그 밖 v7.12 -->
@@ -455,7 +456,7 @@ body.lf-noname #cenv .ct,body.lf-noname #cenv .whom b{visibility:hidden}   /* v6
 <script src="icons.js?v=2"></script><script src="env-sign.js?v=3"></script>
 <script src="/lf/config.js?v=5"></script><script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
 <script src="https://uriyagi.kr/card/parts.js?v=3"></script>
-<script src="/lf/pay-one.js?v=16"></script>
+<script src="/lf/pay-one.js?v=17"></script>
 <script src="/lf/send.js?v=5"></script><script src="/lf/gift-share.js?v=32"></script><script src="/lf/done.js?v=8"></script><script src="list.js?v=2"></script><script src="ways.js?v=2"></script>
 <script>
 function lfMenuOpen(){document.getElementById('lfMenu').classList.add('open');document.getElementById('lfBackdrop').classList.add('open');}
@@ -927,7 +928,7 @@ $('sendBtn').onclick=function(){var b=this;if(b.disabled)return;
  if(SENT.length&&window.LFPayOne&&LFPayOne.paidIds()[SENT[0].c]==='ev:gift26'&&(function(c){var e=window.LFRoute&&LFRoute.ev('card');return !!(e&&e.only&&e.only!==c)})(nyArt()?'ny':'xmas'))SENT=[];   /* v7.10 행사 주소 없이 수정으로 열면(내 카드 › 수정) 새해 카드가 새 카드 + 결제 상자로 가던 것 → 갈래를 가리는 행사가 열려 있을 때만 새 카드로 */   /* 261225 2상품 · 행사 갈래(only)와 다른 그림으로 바꾸면 새 카드로 — 새해 행사 때도 그대로 */   /* 선물권으로 만든 카드를 새해 그림으로 바꾸면 새 카드로(선물권은 크리스마스 그림만) */
  var RS=recipients();if(!RS.length){toast('받으실 분을 먼저 넣어 주세요');return}
  b.disabled=true;var i=0,out=[];if(ST.pack)ST.pack.post=LFPack.today();
- var PW=null;if(!DEMO&&window.LFPayOne){var pr={done:false,cb:null};try{sessionStorage.removeItem('lfPayPrice')}catch(e){}LFPayOne.price('card',function(n){PAYON=n>0;pr.done=true;if(pr.cb){var f=pr.cb;pr.cb=null;f()}});PW=function(f){if(pr.done)f();else pr.cb=f}}   /* v4.12 판매 스위치는 담기 직전에 새로 묻되(v4.3 그대로) 카드 담기와 같이 감 · 담기가 끝나면 답을 기다렸다 보여 줌 · 전에는 묻고 나서야 담기 시작 */
+ var PW=null;if(!DEMO&&window.LFPayOne){var pr={done:false,cb:null};try{sessionStorage.removeItem('lfPayPrice')}catch(e){}LFPayOne.price('card',function(n,na){PAYON=n>0||!!na;pr.done=true;if(pr.cb){var f=pr.cb;pr.cb=null;f()}});PW=function(f){if(pr.done)f();else pr.cb=f}}else if(!DEMO)PAYON=true;   /* 270102 값을 모르거나 결제 파일을 못 받은 때는 무료로 완성되지 않고 결제 상자에서 「다시 해 보기」 */   /* v4.12 판매 스위치는 담기 직전에 새로 묻되(v4.3 그대로) 카드 담기와 같이 감 · 담기가 끝나면 답을 기다렸다 보여 줌 · 전에는 묻고 나서야 담기 시작 */
  function next(){if(i>=RS.length){var fin=function(){hWait(0);b.disabled=false;b.textContent='💌 다시 보내기 (주소 그대로)';SENT=out;drawSent();cheer()};if(PW)PW(fin);else fin();return}
   b.textContent='카드를 담는 중이에요… ('+(i+1)+'/'+RS.length+')';hWait(1,RS.length>1?'카드를 사랑으로 담고 있어요 ('+(i+1)+'/'+RS.length+')':'카드를 사랑으로 담고 있어요');
   saveOne(RS[i],SENT[i]).then(function(d){if(!d||!d.ok){var x=new Error(d&&d.msg||'');x.lf=1;throw x}var url=d.url||LF+'/card/?c='+d.c;keep(d.c,d.k);out.push({nm:RS[i].nm,to:RS[i].to,c:d.c,k:d.k,url:url});i++;next()})
@@ -964,11 +965,13 @@ function PT(){return ''}   /* v4.3 29,900원 하나에 모두 · 「유료」 �
 function paidUsed(){var u=[];if(ST.cover==='photo')u.push('내 사진');if(MX.voice)u.push('목소리');if(ST.hw.line)u.push('끝인사 손글씨');if(ST.hw.sig)u.push('서명');if(ST.att.indexOf('map')>=0)u.push('내비게이션');if(ST.rmode==='group')u.push('단체로 보내기');return u}
 function payTags(){if(!PAYON)return;[$('tabs').querySelector('[data-t="line"]'),$('tabs').querySelector('[data-t="sig"]'),$('recBtn')].forEach(function(b){if(b&&!b.querySelector('.paytag'))b.insertAdjacentHTML('beforeend',PT())});
  var g=$('rmode').querySelector('[data-r="group"] small');if(g&&!$('rmode').querySelector('.paytag'))g.insertAdjacentHTML('beforebegin',PT());drawArts();if(cur===5)drawAtt()}
-if(!DEMO&&window.LFPayOne)LFPayOne.price('card',function(n){PAYON=n>0});
+if(!DEMO&&window.LFPayOne)LFPayOne.price('card',function(n,na){PAYON=n>0||!!na});
 /* 결제 단추 바로 위에 환불이 제한되는 때 한 줄(환불정책 제2조 ② 「결제 전에 알림」 · AI-1228-02 ③) — 공통 결제 상자(lf/pay-one.js)가 그려질 때마다 이 화면이 제 글을 넣음 */
 function payLim(b,t){if(!b)return;function put(){var a=b.querySelector('input.ag'),n=a&&b.querySelector('button.go')&&(b.querySelector('.agt')||a.closest('label'));if(!n||b.querySelector('.payLim'))return;var e=document.createElement('p');e.className='payLim';e.style.cssText='margin:10px 0 6px;font-size:14.5px;line-height:1.55;color:#1D2433;word-break:keep-all';e.textContent=t;n.parentNode.insertBefore(e,n)}put();if(window.MutationObserver)new MutationObserver(put).observe(b,{childList:true,subtree:true})}
 if(!DEMO)payLim($('payOne'),'받는 분이 카드를 여신 뒤에는 환불이 제한돼요. 그 전에는 7일 안에 모두 돌려 드려요.');
-function payBox(){if(DEMO||!window.LFPayOne||!SENT.length)return;try{if(window.LFWiz&&LFWiz.wait)LFWiz.wait(SENT.map(function(x){return x.c}),SENT.length>1?SENT.length+'장':SENT[0].to)}catch(eW){}kpv();
+function payAgain(){var b=$('payOne');b.innerHTML='<div style="padding:18px 16px;border-radius:16px;background:#fff;border:1px solid #E4E0D8;text-align:center"><b style="display:block;font-size:17px;color:#1E4A76">결제 화면을 열지 못했어요</b><p style="margin:8px 0 12px;font-size:15px;line-height:1.6">만든 카드는 그대로 있어요. 인터넷 연결을 확인하고 다시 해 보세요.</p><button type="button" id="payRe" style="width:100%;min-height:54px;border:0;border-radius:12px;background:#1E4A76;color:#fff;font:800 17px/1.3 inherit;cursor:pointer">다시 해 보기</button></div>';
+ $('payRe').onclick=function(){this.disabled=true;this.textContent='다시 여는 중이에요…';var s=document.createElement('script');s.src='/lf/pay-one.js?v=17&t='+Date.now();s.onload=function(){if(window.LFPayOne)payBox();else payAgain()};s.onerror=payAgain;document.head.appendChild(s)}}   /* 270102 결제 파일(lf/pay-one.js)을 못 받은 때 */
+function payBox(){if(DEMO||!SENT.length)return;if(!window.LFPayOne){payAgain();return}try{if(window.LFWiz&&LFWiz.wait)LFWiz.wait(SENT.map(function(x){return x.c}),SENT.length>1?SENT.length+'장':SENT[0].to)}catch(eW){}kpv();
  LFPayOne.render($('payOne'),{kind:'card',ver:'3-8',confirm:true,name:'사랑흐름 마음 카드'+(occOn()?'':nyArt()?' · 새해':' · 크리스마스'),back:'/card/make.html',items:SENT.map(function(s){return {id:s.c,k:s.k}}),extra:{sent:SENT},
   beforeLeave:function(done){draftSave(done)}})}   /* v4.3 결제 전 확인 상자(pay-one v4) · 결제가 끝나야 보내기 단추가 나옴 */
 /* v4.14 결제 전에 「무엇을 사는지」를 보여 줌 — 카드 링크 하나 · 몇 분께나 · 카톡에 가는 그림(봉투 겉면 · 공통 봉투 CardEnv.png) */
@@ -1049,7 +1052,7 @@ dots();
 <script src="/lf/biz.js?v=9"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
 (function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!(q.get('edit')&&q.get('pay'))&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 네 칸(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=75':'make-wiz.js?v=50')+'"><\/script>')})();</script>
-<script src="make-edit.js?v=13"></script>
+<script src="make-edit.js?v=14"></script>
 <script src="/lf/route.js?v=4"></script><script src="/lf/event.js?v=15"></script>
 <script>
 /* v7.1 한 사진은 한 곳에만(소통 645) — 얼굴 · 로고 / 사업장 사진 / 카드 그림 내 사진 */

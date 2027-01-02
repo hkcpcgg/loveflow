@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/pay-one.js · v6.8 · 261225 · 총괄 · route.js 꼬리표만 ?v=3 · [무손] 그 밖 v6.7
+   현재 버전 ▶ lf/pay-one.js · v6.9 · 270102 · 2번 상품창 · [대표 1/2 17:15 「권고대로」 · 마케-0102-29 ⑥] 값 서버가 답하지 않는 것과 판매를 꺼 둔 것(값 0)을 가림 · price 의 답에 둘째 값(true = 답을 못 받음) · 답을 못 받으면 빈 상자 대신 「다시 해 보기」 · 답은 왔는데 그 상품의 값이 빠졌거나 숫자가 아니면 그것도 못 받음(마케-0102-31 ③) · [무손] 그 밖 v6.8
+   (이전) lf/pay-one.js · v6.8 · 261225 · 총괄 · route.js 꼬리표만 ?v=3 · [무손] 그 밖 v6.7
    (이전) lf/pay-one.js · v6.7 · 261220 · 상품-1220-04 ① 큰 단추 글 「동의하고 결제하기 · 금액」 — 360 한 줄
    (이전) lf/pay-one.js · v6.6 · 261220 · 총괄 · 상품-1220-03 — 결제 단추를 크리스마스 7번 보내기 단추(lf/send.js .lfs2) 값 그대로: 큰 단추 높이 54 · 둥글기 12 · 17 · 고르기 단추 = .lfs2.s(48 · 테두리 1.5 감색 · 12 · 14.5) · 고른 것은 감색 채움 · 새로 지은 꼴 없음
    (이전) lf/pay-one.js · v6.5 · 261219 · 총괄-1219-36 · 공통 부품 「길」(lf/route.js)을 스스로 불러 꽂음 — 결제 상자를 쓰는 모든 상품이 같은 무료 · 유료 판정 · render 에 free(상자, 판정) 를 주면 무료 길일 때 그 상자를 대신 그림 · 판매용 주소(?sale=)는 결제 줄 「들어온 길」에 남음 · [무손] 그 밖 v6.4 전부
@@ -75,13 +76,20 @@
     document.body.appendChild(sc);
   }
 
-  /* 값 묻기 — 10분 기억 · 서버가 답하지 않으면 0(상자 안 그림) */
-  function price(kind, cb){
-    try{ var c = JSON.parse(sessionStorage.getItem('lfPayPrice') || 'null'); if (c && Date.now() - c.at < 600000) { return cb(Number(c[kind]) || 0); } }catch(e){}
+  /* 값 묻기 — 10분 기억 · cb(값, 못받음) · v6.9 못받음 = true 면 값 0 은 「판매 안 함」이 아니라 「모름」. 바로 끊긴 때만 한 번 더 물음(오래 기다린 뒤에는 또 기다리게 하지 않음) */
+  var NOANS = 0;
+  function isNum(v){ return (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && isFinite(Number(v)); }   /* 값이 빠진 답을 0원으로 읽지 않음 */
+  function price(kind, cb, second){
+    try{ var c = JSON.parse(sessionStorage.getItem('lfPayPrice') || 'null'); if (c && Date.now() - c.at < 600000 && isNum(c[kind])) { return cb(Number(c[kind])); } }catch(e){}
+    if (Date.now() - NOANS < 3000) { return cb(0, true); }   /* 방금 못 받은 답을 바로 또 기다리지 않음 */
+    var t0 = Date.now();
     jsonp(PAY, { action: 'tossConfirm', op: 'price' }, function(r){
-      if (!r || r.status !== 'ok') { return cb(0); }
-      try{ sessionStorage.setItem('lfPayPrice', JSON.stringify({ at: Date.now(), card: Number(r.card) || 0, poster: Number(r.poster) || 0 })); }catch(e){}
-      cb(Number(r[kind]) || 0);
+      if (!r || r.status !== 'ok' || !isNum(r[kind])) {
+        if (!second && Date.now() - t0 < 8000) { setTimeout(function(){ price(kind, cb, true); }, 1500); return; }
+        NOANS = Date.now(); return cb(0, true);
+      }
+      try{ sessionStorage.setItem('lfPayPrice', JSON.stringify({ at: Date.now(), card: isNum(r.card) ? Number(r.card) : null, poster: isNum(r.poster) ? Number(r.poster) : null })); }catch(e){}
+      cb(Number(r[kind]));
     });
   }
 
@@ -298,7 +306,12 @@
       el.innerHTML = '<div class="lfpo ok"><h4>✓ ' + W.up + '예요</h4><p class="msg">결제가 끝났어요. ' + W.same + '</p></div>';
       return;
     }
-    price(o.kind, function(n){
+    price(o.kind, function(n, noans){
+      if (noans) {   /* v6.9 값을 모르면 무료로 넘기지도, 빈칸으로 두지도 않음 */
+        el.innerHTML = '<div class="lfpo"><h4>결제 화면을 열지 못했어요</h4><p class="s">만든 ' + W.n + '는 그대로 있어요. 인터넷 연결을 확인하고 다시 해 보세요.</p><button type="button" class="go lfpoAgain">다시 해 보기</button></div>';
+        el.querySelector('.lfpoAgain').onclick = function(){ this.disabled = true; this.textContent = '다시 여는 중이에요…'; NOANS = 0; render(el, o); };
+        return;
+      }
       if (!(n > 0)) { el.innerHTML = ''; return; }   /* 판매 스위치 꺼짐 — 아무것도 안 보임 */
       var BQ = (o.confirm && o.kind === 'card') ? bankReq() : {};
       if (o.confirm && o.kind === 'card' && left.every(function(x){ return BQ[x.id]; })) { el.innerHTML = bankDoneHtml(BQ[left[0].id], n); copyAcct(el); return; }   /* v5 이미 입금 신청한 카드 */
