@@ -3,6 +3,7 @@
    ① 문 표(std/doors.json)의 문을 모두 열어 첫 화면과 무료 · 결제를 견줌  ② 제자리에 있어야 하는 것이 끌려가지 않는지  ③ 실제 버튼을 눌러 같은 화면인지
    ④ 첫 화면 › 그림 › 만들기에서 휴대폰의 뒤로와 화면의 「‹」로 나가지는지  ⑤ 저장소를 훑어 표에 없는 새 화면 · 새 꼬리가 있으면 틀림
    ⑥ 행사가 끝난 뒤에는 새해 화면으로 안 가는지
+   ⑧ 무료(free)가 끝나고 화면(until)은 남은 동안: 선물권 봉투만 제자리(기간이 끝났다고 알림), 나머지 문은 모두 그 화면에서 결제인지 [총괄-0102-06 ⑨]
    ⑦ 손님께 나가는 주소가 짧은지(한 분 선물권을 실제로 복사해 길이를 잼 · 카드를 보내는 화면이 긴 주소를 짓지 않는지) [대표 12/31 18:01]
    © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 'use strict';
@@ -24,7 +25,7 @@ const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascri
   const go = async (p, u) => { await p.goto(L + u, { waitUntil: 'domcontentloaded' }).catch(() => { }); await settle(p); };
   const pool = async (list, n, f) => { const Q = list.slice(); await Promise.all(Array.from({ length: n }, async () => { while (Q.length) { await f(Q.shift()); } })); };
   for (const k of Object.keys(DOORS).filter(x => x !== '_')) {
-    const d = DOORS[k], end = Date.parse(d.until), T = Math.min(Date.now(), end - 864e5);
+    const d = DOORS[k], end = Date.parse(d.until), fend = Date.parse(d.free || d.until), T = Math.min(Date.now(), fend - 864e5);
     const over = Date.now() >= end; if (over) { console.log('알림 | ' + d.name + ' · 행사가 끝남 › 문 표의 first 를 지금 첫 화면으로 고칠 것 · 여기서는 새해 화면으로 안 가는지와 새 화면만 봄'); }
     /* ⑤ 저장소 훑기 */
     const files = []; (function walk(x) { fs.readdirSync(path.join(ROOT, x)).forEach(n => { const r = x ? x + '/' + n : n; if (/^(\.git|\.github|backup|node_modules|r|tools|std)$/.test(r)) { return; } const s = fs.statSync(path.join(ROOT, r)); if (s.isDirectory()) { walk(r); } else if (/\.(html|js)$/.test(n)) { files.push(r); } }); })('');
@@ -59,6 +60,8 @@ const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascri
     /* ④ */
     await pool([['뒤로', 390], ['‹', 390], ['‹', 1280]], 3, async ([how, w]) => { const p = await open(T, w); await go(p, '/card/howto/'); await go(p, d.first); await p.locator('.tm').first().click({ timeout: 5000 }).catch(() => { }); await p.waitForTimeout(400); await p.locator('a.mk:visible').first().click({ timeout: 5000 }).catch(() => { }); await settle(p); await p.waitForTimeout(1500); const made = on(p) === '/card/make.html'; let out = false, n = 0; for (; n < 6 && !out; n++) { if (how === '뒤로') { await p.goBack({ timeout: 4000 }).catch(() => { }); } else { await p.locator('.lfx-bk:visible').first().click({ timeout: 4000 }).catch(() => { }); } await settle(p); out = !/^\/(newyear\/|card\/make\.html)/.test(on(p)); } say(made && out, '나가기 「' + how + '」 폭 ' + w + ' › ' + n + '번에 ' + on(p)); await p.context().close(); });
     }
+    /* ⑧ 무료가 끝난 바로 뒤와 화면이 끝나기 앞 */
+    if (fend < end && !over) { for (const t of [Math.max(Date.now(), fend + 6e4), end - 6e5]) { const day = new Date(t + 324e5).toISOString().slice(5, 10); await pool(d.in, 4, async ([u]) => { const p = await open(t); await go(p, u); const s = await p.evaluate(() => { const a = document.querySelector('a.mk'); return { gift: a ? /ev=gift26/.test(a.getAttribute('href')) : null, free: window.LFRoute ? LFRoute.decide('card', 'ny').free : null, t: document.body.innerText }; }).catch(() => ({ t: '' })); const env = /^\/card\/gift\/|^\/c\/g\//.test(u); say(!p.E.length && s.free === false && (env ? /^\/card\/gift\//.test(on(p)) && /기간이 끝났어요/.test(s.t) : on(p) === d.first && s.gift === false && !/무료/.test(s.t)), day + ' 무료 끝난 뒤 ' + u + ' › ' + at(p) + ' · ' + (env ? '끝났다고 알림' : s.gift ? '무료 표시가 남음' : '결제') + (p.E[0] ? ' · 오류 ' + p.E[0] : '')); await p.context().close(); }); } }
     /* ⑥ */
     await pool([d.after, '/card/make.html', '/card/photo/'], 3, async u => { const p = await open(Math.max(Date.now(), end + 6e4)); await go(p, u); say(on(p) !== d.first, '행사 뒤 ' + u + ' › ' + at(p)); await p.context().close(); });
   }
