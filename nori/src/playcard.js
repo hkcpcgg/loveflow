@@ -13,6 +13,8 @@
   st.textContent+='#scOp{display:flex!important;align-items:baseline;justify-content:flex-end;gap:3px;white-space:nowrap;overflow:hidden}#scOp>*{flex:none}#scOp .npN{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}';
   function fitN(){ var n=op&&op.querySelector('.npN'), t=d.getElementById('tOp'); if(!n||!t) return; t.style.display=''; if(n.scrollWidth>n.clientWidth+1) t.style.display='none'; } [60,600].forEach(function(ms){ setTimeout(fitN,ms); }); window.addEventListener('resize',fitN); if(op&&d.getElementById('tOp')) new MutationObserver(fitN).observe(d.getElementById('tOp'),{childList:true,characterData:true,subtree:true});
   var bk=d.getElementById('bk'); if(bk) bk.addEventListener('click',function(e){ e.preventDefault(); if(window.__noriPlaying) noriAskExit(); else noriHome(); });
+  /* 끝 판의 「놀이판으로」(v3.73 · 그때-0101-10 ②): 놀이판 속에 놀이판을 또 열지 않고, 위 「‹ 놀이판」처럼 이 놀이 창을 닫음 */
+  [].forEach.call(pe.querySelectorAll('a[href]'),function(a){ if(!/놀이판으로/.test(a.textContent)) return; a.addEventListener('click',function(e){ e.preventDefault(); noriHome(); }); });
   var tm=0;
   if(pi) new MutationObserver(function(){ window.__noriPlaying=pi.classList.contains('hidden')&&pe.classList.contains('hidden'); }).observe(pi,{attributes:true,attributeFilter:['class']});
   new MutationObserver(function(){ clearTimeout(tm); if(pe.classList.contains('hidden')){ dn.classList.remove('on'); return; }

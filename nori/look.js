@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ nori/look.js · v1.2 · 261230 · 가게 모습 (대표 12/30 17:34 「ok」 · 시안 「가게 색 놀이판」 v0.5 · 지적 모음 192 · 193 · 196 · 198번)
+/* ★ 현재 버전 ▶ nori/look.js · v1.3 · 270101 · 본부에서 연 때 「본부로」 띠가 「명함으로 돌아가기」를 덮던 것(대표 1/1 22:38 OK) · v1.2 · 261230 · 가게 모습 (대표 12/30 17:34 「ok」 · 시안 「가게 색 놀이판」 v0.5 · 지적 모음 192 · 193 · 196 · 198번)
    하는 일: 놀이판 첫 화면 · 놀이 시작 화면 · 결과 카드에 가게 사진과 가게 색을 입힘. 무늬 없음 · 사진 한 장 · 큰 버튼 하나 · 놀이는 셋씩, 열 때마다 섞임.
    원칙: 원래 놀이판(nori/index.html)은 안 바꿈. 이 파일이 안 열리거나 주소에 ?look=0 이 있으면 앞 모습 그대로.
    가게 더하기: SHOPS 에 한 줄(상호 · 사진 · 로고 · 색). 없는 가게는 사진 대신 놀이 장면을 크게 보임. 가게가 스스로 고르는 칸은 놀이 서버가 있어야 함(대표 승인 뒤). */
@@ -31,6 +31,7 @@
     +'html.nl .g{background:var(--nl-pan)!important}html.nl .grp h2,html.nl .g b{color:var(--nl-ink)!important}html.nl nav.fbar{background:var(--nl-bg)!important}html.nl nav.fbar button{background:var(--nl-main)!important;color:var(--nl-on)!important}html.nl nav.fbar button svg{stroke:currentColor!important}html.nl nav.fbar button.home{background:var(--nl-pan)!important;color:var(--nl-ink)!important}'
     +'html.nl .room{background:var(--nl-pan)!important}html.nl .room .ri{background:var(--nl-bg)}'
     +/* 명함에서 온 손님(?from=card)의 「명함으로 돌아가기」: 첫 화면은 사진 왼쪽 위 · 놀이 모두 보기는 맨 위 한 줄(총괄-1230-35) */'html.nl #nBack{color:var(--nl-ink)!important;border-bottom:0!important}html.nl:not(.nl-all) #nBack{position:absolute!important;top:7px;left:8px;z-index:5;min-height:44px!important;padding:0 16px 0 12px!important;border-radius:22px;background:rgba(255,255,255,.92);color:#24201C!important}'
+    +/* 본부에서 연 때: 맨 위 「본부로」 띠가 「명함으로 돌아가기」와 「소리」를 덮지 않게 그만큼 내림(v1.3) */'html.nl #lfHqBack~.app{margin-top:49px}'
     +'.nl-home{display:flex;flex-direction:column;text-align:center;min-height:max(640px,min(100vh,800px));min-height:max(640px,min(100svh,800px));font-size:16px;line-height:1.5;word-break:keep-all}.nl-home *{box-sizing:border-box}'
     +'.nl-home button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}.nl-home button:focus-visible{outline:3px solid var(--nl-main);outline-offset:2px}'
     +'.nl-pic{display:block;width:100%;flex:1 1 190px;min-height:190px;max-height:400px;overflow:hidden;border-radius:0 0 50% 50%/0 0 34px 34px;background:var(--nl-pan)}.nl-pic img{display:block;width:100%;height:100%;object-fit:cover}'
