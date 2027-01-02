@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.3 · 261231 · 2번 상품창 · 영상 창 · 맨 위 띠 · 끝 화면의 「새해 카드 만들기」 넷이 테마 고르는 화면으로(밖에 내는 링크와 같은 화면 · 대표 17:44 · 총괄-1231-44 ②) · 무료 길은 안 바꿈 · (이전) v1.2 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
+/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.4 · 270102 · 2번 상품창 · [대표 1/2 00:07 「랜덤으로 · 옆으로 자동 슬라이딩 · 너무 빨리 말고 · 끝나면 다시 이어지게」 · 01:40 「좌우만 줄이고 세로형 · 센터」 · 01:50 「이대로 걸고」] 처음 뜨는 창 = 세로 직사각형 하나에 영상 셋(羊 새해 인사 · 한 분 한 분께 · 만드는 법)이 옆으로 이어 흐름 · 누르면 가운데에서 크게 재생 · 뒤 메인은 안 덮음 · 맨 위 띠를 걷음(대표 01:24) · [무손] 만드는 법 큰 창(?nypop=1) · 꺼지는 날 · 그 밖 v1.3 전부 */
+/* (이전) v1.3 261231 · 2번 상품창 · 영상 창 · 맨 위 띠 · 끝 화면의 「새해 카드 만들기」 넷이 테마 고르는 화면으로(밖에 내는 링크와 같은 화면 · 대표 17:44 · 총괄-1231-44 ②) · 무료 길은 안 바꿈 · (이전) v1.2 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
    (이전) v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
    (이전) 시안 v0.1 · 261228 · 6번 마케창 · [대표 12/28 18:29 「크리스마스에 메인에 걸었던 것 · 거기서 부품 떼다가」] lf/xmas-pop.js v0.9 의 틀과 부품 그대로 · 새해 옷(청사초롱 밤 · 떡국 그림 · 비단 구름 봉투 · 붉은 양 우표) · 다복 새해 카드 만드는 차례 일곱 · 전화 거는 장면 뺌 · 예약하기 · 무료 · 선물 글자 없음 · 1월 16일 0시에 꺼짐 · ?nypop=1 시험 */
 (function () {
@@ -23,25 +24,22 @@
 
   var CSS = ''
     + '#lfxpDim{position:fixed;inset:0;z-index:9989;background:rgba(10,16,24,.5);opacity:0;transition:opacity .3s}#lfxpDim.on{opacity:1}'
-    + '#lfxpMini{position:fixed;left:50%;top:50%;width:min(82vw,330px);z-index:9990;border-radius:18px;overflow:hidden;background:#13243A;color:#fff;box-shadow:0 18px 44px rgba(10,20,35,.5);border:2px solid #E7C873;transform:translate(-50%,-46%);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
-    + '#lfxpMini.on{transform:translate(-50%,-50%);opacity:1}#lfxpMini .ft{display:flex;border-top:1px solid rgba(255,255,255,.15)}#lfxpMini .ft button{all:unset;flex:1;cursor:pointer;text-align:center;padding:13px 0;font-size:14px;color:#C9D3DF}#lfxpMini .ft button+button{border-left:1px solid rgba(255,255,255,.15);color:#fff;font-weight:800}'
-    + '#lfxpMini .hd{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 12px;background:#C8202F;font:800 12.5px/1.2 inherit}'
-    + '#lfxpMini .hd button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.25);text-align:center;line-height:28px;font-size:15px;font-weight:900}'
-    + '#lfxpMini .bd{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:0 0 12px;text-align:center}'
-    + '#lfxpMini .pic{height:150px;background:#20324A center/cover no-repeat;position:relative}'
-    + '#lfxpMini .pic::after{content:"✉";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;line-height:54px;border-radius:50%;background:rgba(200,32,47,.95);font-size:24px;box-shadow:0 6px 14px rgba(0,0,0,.35);animation:lfxpPulse 1.6s ease-in-out infinite}'
-    + '@keyframes lfxpPulse{50%{transform:translate(-50%,-50%) scale(1.12)}}'
-    + '#lfxpMini b{display:block;margin:10px 10px 2px;font-size:15px}#lfxpMini span{display:block;margin:0 10px;font-size:12.5px;color:#F3E3C0;word-break:keep-all}'
-    + '#lfxpMini i{display:inline-block;margin-top:10px;font-style:normal;background:#fff;color:#C8202F;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px}'
-    /* v1.2 영상 창 */
-    + '#lfxpMini.v{width:min(88vw,360px);background:#FFF4E3;border-color:#1E4A76}#lfxpMini.v .hd{background:#1E4A76;font-size:15px;padding:8px 8px 8px 14px}#lfxpMini.v .hd button{width:36px;height:36px;line-height:36px}'
-    + '#lfxpMini.v .bd{position:relative;padding:0}#lfxpMini.v .bd img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;max-height:58vh}#lfxpMini.v .bd i{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);margin:0;background:#1E4A76;color:#fff;font-size:17px;padding:13px 20px;white-space:nowrap;box-shadow:0 6px 18px rgba(20,40,70,.4)}'
-    + '#lfxpMini.v video{display:block;width:100%;height:min(62vh,640px);object-fit:contain;background:#FFF4E3}'
-    + '#lfxpMini.v .mk{display:block;margin:12px 12px 10px;padding:14px 8px;border-radius:13px;background:#1E4A76;color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:17px}'
-    + '#lfxpMini.v .ft{border-color:#E5D8C2}#lfxpMini.v .ft button{color:#4A525C;font-size:15px}#lfxpMini.v .ft button+button{color:#1E4A76;border-color:#E5D8C2}'
-    + '#lfxpBand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 12px 0;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#14365a,#1E4A76);color:#fff;font-size:14px;box-shadow:0 2px 8px rgba(20,54,90,.18)}'
-    + '#lfxpBand button{all:unset;cursor:pointer;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-    + '#lfxpBand a{color:#E7C873;font-weight:800;text-decoration:none;white-space:nowrap}'
+    /* v1.4 세로 창 하나에 영상 셋 */
+    + '#lfxpMini,#lfxpMini *{box-sizing:border-box}'
+    + '#lfxpMini{position:fixed;left:50%;transform:translateX(-50%) translateY(10px);z-index:9990;border-radius:14px;overflow:hidden;background:#FFF4E3;box-shadow:0 0 0 1.5px #1E4A76,0 12px 30px rgba(10,20,35,.4);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
+    + '#lfxpMini.on{transform:translateX(-50%);opacity:1}#lfxpMini button{all:unset;box-sizing:border-box;cursor:pointer}#lfxpMini button:focus-visible,#lfxpMini a:focus-visible{outline:3px solid #E7A92B;outline-offset:-3px}'
+    + '#lfxpMini .st{position:relative;aspect-ratio:9/16;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}'
+    + '#lfxpMini .it{position:absolute;inset:0;overflow:hidden;background:#FFF4E3}#lfxpMini .it.mv{transition:transform 1.1s cubic-bezier(.65,0,.35,1)}'
+    + '#lfxpMini .it i{position:absolute;inset:-16px;background:center/cover;filter:blur(12px)}#lfxpMini .it img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}'
+    + '#lfxpMini .hl{position:absolute;left:0;right:0;top:0;height:32px;padding-left:10px;display:flex;align-items:center;background:rgba(20,40,70,.74);color:#fff;font-weight:800;font-size:15px;line-height:1;white-space:nowrap;z-index:2}#lfxpMini .hl~img{top:32px;height:calc(100% - 32px)}'
+    + '#lfxpMini video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FFF4E3;z-index:5}'
+    + '#lfxpMini .x{position:absolute;right:0;top:0;width:40px;height:36px;display:grid;place-items:center;z-index:7}#lfxpMini .x span{width:24px;height:24px;border-radius:50%;background:rgba(20,40,70,.72);color:#fff;font-size:13px;line-height:24px;text-align:center}'
+    + '#lfxpMini .ar{position:absolute;top:50%;width:40px;height:56px;margin-top:-28px;display:flex;align-items:center;z-index:4}#lfxpMini .pv{left:0;padding-left:4px}#lfxpMini .nx{right:0;padding-right:4px;justify-content:flex-end}#lfxpMini .ar span{width:24px;height:36px;border-radius:12px;background:rgba(20,40,70,.42);color:#fff;font-size:20px;line-height:33px;text-align:center}'
+    + '#lfxpMini .pl{position:absolute;left:3px;bottom:5px;width:30px;height:30px;border-radius:50%;background:rgba(20,40,70,.74);display:grid;place-items:center;z-index:4}#lfxpMini .pl::after{content:"";margin-left:3px;border:6px solid transparent;border-left:10px solid #fff;border-right:0}'
+    + '#lfxpMini .dt{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:5px;z-index:4;pointer-events:none}#lfxpMini .dt b{width:6px;height:6px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px #1E4A76;transition:width .3s}#lfxpMini .dt b.on{width:14px;background:#1E4A76;box-shadow:0 0 0 1px #fff}'
+    + '#lfxpMini .ft{display:flex;justify-content:space-between;height:40px;padding:0 9px;white-space:nowrap;font-size:13.5px;letter-spacing:-.02em}#lfxpMini .ft button,#lfxpMini .ft a{display:flex;align-items:center;color:#4A525C;text-decoration:none}#lfxpMini .ft a{color:#1E4A76;font-weight:800}#lfxpMini .ft .no{visibility:hidden}#lfxpMini.sm .ft{padding:0 7px;font-size:12px;letter-spacing:-.05em}'
+    + '#lfxpMini.big .ar,#lfxpMini.big .dt,#lfxpMini.big .pl,#lfxpMini.big .ft{display:none}'
+    + '@media(prefers-reduced-motion:reduce){#lfxpMini,#lfxpMini .it.mv{transition-duration:0s}}'
     + '#lfxp{position:fixed;inset:0;z-index:9990;background:rgba(10,18,30,.58);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}'
     + '#lfxp.on{opacity:1}'
     + '#lfxp .pop{position:relative;width:100%;max-width:440px;max-height:94vh;overflow-y:auto;background:#FFFCF7;border-radius:22px 22px 0 0;transform:translateY(40px);transition:transform .3s ease;font-family:"Noto Sans KR",system-ui,sans-serif;color:#1f2933;-webkit-overflow-scrolling:touch}'
@@ -265,37 +263,81 @@
   function free() { if (!held) { return; } held = false; try { history.back(); } catch (e) { } }
   window.addEventListener('popstate', function () { if (!held) { return; } held = false; if ($('lfxp')) { hide(false); } else if (shutMini) { shutMini(); } });
 
-  /* v0.7 작은 팝업(대표 18시 53분 「한 번 열었던 데는 안 뜸 · 그럴 필요 없음 · 들어올 때마다 · 왼쪽 아래 · 팝업인 줄 알게 · 열어 보고 닫게」) */
+  /* v1.4 처음 뜨는 창: 세로 직사각형 · 영상 셋이 5초마다 옆으로 이어 흐름(되감지 않음) · 첫 영상은 들어올 때마다 다름
+     메인은 누구나 보는 곳이라 羊 영상에 선물권을 안 붙임 */
+  var VID = [
+    { v: '/card/video/my/yang27.mp4', p: '/card/video/my/yang27.jpg', t: '사랑흐름 새해 인사', k: 'yang', head: 1 },
+    { v: '/card/video/ny-name.mp4?v=1', p: '/card/video/ny-name-tall.jpg', t: '소중한 한 분 한 분께 새해 인사를 보내세요', k: 'name' },
+    { v: '/card/video/howto-dabok.mp4', p: '/card/video/howto-dabok.jpg', t: '새해 카드 만드는 법', k: 'howto' }
+  ];
   function mini() {
     if ($('lfxpMini') || $('lfxp')) { return; }
     css();
-    var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '새해 마음 카드 안내');
-    m.className = 'v';
-    m.innerHTML = '<div class="hd"><span>사랑흐름 새해 인사</span><button type="button" aria-label="닫기">✕</button></div>'
-      + '<button type="button" class="bd" aria-label="새해 인사 영상 보기 30초"><img src="/card/video/ny-name.jpg?v=1" alt="소중한 한 분 한 분께 새해 인사를 보내세요"><i>▶ 영상 보기 30초</i></button>'
-      + '<a class="mk" href="' + MAKE.replace('pop', 'popvideo') + '">새해 카드 만들기 ›</a>'
-      + '<div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><button type="button" class="cl">닫기</button></div>';
-    var dm = document.createElement('div'); dm.id = 'lfxpDim'; document.body.appendChild(dm);
-    document.body.appendChild(m);
-    function gone(mk) { var v = m.querySelector('video'); if (v) { v.pause(); } m.classList.remove('on'); dm.classList.remove('on'); setTimeout(function () { [m, dm].forEach(function (x) { if (x.parentNode) { x.parentNode.removeChild(x); } }); }, 350); shutMini = null; if (mk !== false) { band(); free(); } }
-    dm.onclick = function () { tag('nypop_mini_close'); gone(); };
-    m.querySelector('.cl').onclick = function () { tag('nypop_mini_close'); gone(); };
-    m.querySelector('.hd button').onclick = function () { tag('nypop_mini_close'); gone(); };
-    m.querySelector('.td').onclick = function () { set(KEY, kday()); tag('nypop_mini_today'); gone(); };
-    m.querySelector('.bd').onclick = function () {   /* v1.2 이 창 안에서 소리와 함께 재생 */
-      tag('nypop_video_play'); var v = document.createElement('video'); v.src = '/card/video/ny-name.mp4?v=1'; v.poster = '/card/video/ny-name.jpg?v=1'; v.controls = true; v.autoplay = true; v.setAttribute('playsinline', '');
-      this.parentNode.replaceChild(v, this); var p = v.play(); if (p && p.catch) { p.catch(function () { }); }
-    };
-    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('on'); dm.classList.add('on'); }); });
-    shutMini = gone; hold(); tag('nypop_mini_show');
-  }
-  function band() {
-    if ($('lfxpBand')) { return; }
-    var b = document.createElement('div'); b.id = 'lfxpBand';
-    b.innerHTML = '<button type="button" id="lfxpBandOpen">🌅 새해 마음 카드</button><a href="' + MAKE.replace('pop', 'popband') + '">카드 만들기 ›</a>';
-    var m = document.querySelector('main.home') || document.querySelector('main') || document.body;
-    m.insertBefore(b, m.firstChild);
-    $('lfxpBandOpen').onclick = function () { tag('nypop_band_open'); show(); };
+    var N = VID.length, pos = Math.floor(Math.random() * N), vid = null, tm = null, rest = false, dx = null, mv = 0;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '새해 인사 영상');
+    m.innerHTML = '<button type="button" class="x" aria-label="닫기"><span>✕</span></button><div class="st">'
+      + VID.map(function (o) { return '<div class="it">' + (o.head ? '<b class="hl">' + o.t + '</b><i style="background-image:url(' + o.p + ')"></i>' : '') + '<img src="' + o.p + '" alt="' + o.t + '" draggable="false"></div>'; }).join('')
+      + '<button type="button" class="ar pv" aria-label="앞 영상"><span>‹</span></button><button type="button" class="ar nx" aria-label="다음 영상"><span>›</span></button>'
+      + '<button type="button" class="pl" aria-label="영상 보기"></button><div class="dt">' + new Array(N + 1).join('<b></b>') + '</div></div>'
+      + '<div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><a class="mk" href="' + MAKE.replace('pop', 'popvideo') + '">카드 만들기 ›</a></div>';
+    var dm = document.createElement('div'); dm.id = 'lfxpDim'; dm.style.display = 'none';
+    document.body.appendChild(dm); document.body.appendChild(m);
+    function one(c) { return m.querySelector(c); }
+    function all(c) { return Array.prototype.slice.call(m.querySelectorAll(c)); }
+    var st = one('.st'), its = all('.it'), dots = all('.dt b'), at3 = its.map(function () { return 0; });
+    function mod(a) { return ((a % N) + N) % N; }
+    /* 자리: 영상 하나가 -1 · 0 · 1 가운데 한 곳에 놓임. 끝에서 반대쪽으로 넘어가는 것은 안 보이는 자리에서 옮기므로 되감기지 않음 */
+    function put(p, glide) {
+      its.forEach(function (e, i) {
+        var k = mod(i - p + N / 2) - N / 2;
+        e.classList.toggle('mv', !!glide && Math.abs(k - at3[i]) < 1.5); at3[i] = k;
+        e.style.transform = 'translate3d(' + (k * 100) + '%,0,0)';
+      });
+      var c = mod(Math.round(p));
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === c); });
+      one('.mk').classList.toggle('no', !!VID[c].head);
+    }
+    function wait() { clearTimeout(tm); if (!still && !vid) { tm = setTimeout(function () { if (rest || dx !== null || document.hidden) { wait(); } else { go(pos + 1); } }, 5000); } }
+    function go(n) { pos = Math.round(n); put(pos, true); wait(); }
+    /* 크기와 자리: 폭은 화면의 56%(넓은 화면 280px) · 사진 중간쯤에서 시작 · 화면 밖으로 안 나가게 줄임 */
+    function place() {
+      var W = window.innerWidth, H = window.innerHeight, w, t;
+      if (vid) { w = Math.min(W * .88, 350, (H - 60) * .5625); t = (H - w / .5625) / 2; }
+      else { w = Math.max(Math.min(176, (H - 50) * .5625), Math.min(W * .56, 280, (H - 190 - 52) * .5625)); t = Math.max(6, Math.min(190, H - w / .5625 - 52)); }
+      m.classList.toggle('sm', w < 198); m.style.width = Math.round(w) + 'px'; m.style.top = Math.round(t) + 'px';
+    }
+    function small() { if (!vid) { return; } vid.pause(); vid.parentNode.removeChild(vid); vid = null; m.classList.remove('big'); dm.classList.remove('on'); dm.style.display = 'none'; place(); wait(); }
+    function play3() {
+      if (vid) { return; }
+      var o = VID[mod(pos)]; clearTimeout(tm); put(pos); tag('nypop_video_play'); tag('nypop_video_' + o.k);
+      vid = document.createElement('video'); vid.src = o.v; vid.poster = o.p; vid.controls = true; vid.autoplay = true; vid.setAttribute('playsinline', ''); vid.onended = small;
+      st.appendChild(vid); m.classList.add('big'); dm.style.display = ''; place(); dm.classList.add('on'); hold();
+      var p = vid.play(); if (p && p.catch) { p.catch(function () { }); }
+    }
+    function gone() {
+      clearTimeout(tm); if (vid) { vid.pause(); } window.removeEventListener('resize', place); document.removeEventListener('keydown', key);
+      m.classList.remove('on'); dm.classList.remove('on'); shutMini = null; free();
+      setTimeout(function () { [m, dm].forEach(function (x) { if (x.parentNode) { x.parentNode.removeChild(x); } }); }, 350);
+    }
+    function shut() { if (vid) { small(); } else { tag('nypop_mini_close'); gone(); } }
+    function key(e) { if (e.key === 'Escape') { shut(); } }
+    dm.onclick = small; one('.x').onclick = shut;
+    one('.td').onclick = function () { set(KEY, kday()); tag('nypop_mini_today'); gone(); };
+    one('.mk').onclick = function () { tag('nypop_mini_make'); };
+    one('.pv').onclick = function () { go(pos - 1); }; one('.nx').onclick = function () { go(pos + 1); };
+    st.addEventListener('click', function (e) { if (vid || Math.abs(mv) > 8 || (e.target.closest && e.target.closest('.ar'))) { return; } play3(); });
+    m.addEventListener('mouseenter', function () { rest = true; }); m.addEventListener('mouseleave', function () { rest = false; });
+    /* 손으로 밀기 */
+    st.addEventListener('touchstart', function (e) { mv = 0; dx = vid ? null : e.touches[0].clientX; }, { passive: true });
+    st.addEventListener('touchmove', function (e) { if (dx !== null) { mv = e.touches[0].clientX - dx; put(pos - mv / st.clientWidth); } }, { passive: true });
+    function up() { if (dx !== null) { dx = null; if (Math.abs(mv) > 8) { go(Math.abs(mv) > 30 ? pos - (mv > 0 ? 1 : -1) : pos); } } }
+    st.addEventListener('touchend', up); st.addEventListener('touchcancel', up);
+    window.addEventListener('resize', place); document.addEventListener('keydown', key);
+    place(); put(pos); wait();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('on'); }); });
+    /* 뒤로 가기: 영상을 보는 중이면 작은 창으로, 아니면 창을 닫음 */
+    shutMini = function () { if (vid) { small(); hold(); } else { gone(); } }; hold(); tag('nypop_mini_show');
   }
 
   /* ── 봉투 열기 장면(손님이 누를 때만) ── */
@@ -393,7 +435,7 @@
     if (today) { set(KEY, kday()); tag('nypop_today'); } else { tag('nypop_close'); }   /* v0.7.1 하루 보지 않기는 손님이 고를 때만 · 그냥 닫으면 작은 팝업으로 */
     w.classList.remove('on'); setTimeout(function () { if (w.parentNode) { w.parentNode.removeChild(w); } }, 260);
     document.removeEventListener('keydown', esc);
-    if (today) { band(); free(); } else { setTimeout(mini, 300); }
+    if (today) { free(); } else { setTimeout(mini, 300); }
   }
   function esc(e) { if (e.key === 'Escape') { hide(false); } }
 
@@ -428,8 +470,8 @@
 
   function start() {
     if (force) { show(); return; }   /* ?nypop=1(홍보 주소 · 카드 입구 「받는 분 화면 보기」)은 바로 큰 창 */
-    if (get(KEY) === kday()) { band(); return; }   /* v0.7.1 손님이 「오늘 하루 보지 않기」를 고른 날만 쉼 */
-    mini();   /* v0.7 들어올 때마다 작은 팝업(왼쪽 아래) */
+    if (get(KEY) === kday()) { return; }   /* v0.7.1 손님이 「오늘 하루 보지 않기」를 고른 날만 쉼 */
+    mini();   /* 들어올 때마다 뜸 */
   }
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(start, { timeout: 2500 }); } else { setTimeout(start, 600); } }
   if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
