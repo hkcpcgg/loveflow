@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-edit.js · v2.0 · 261230 · 2번 상품창 · 명함 번호가 든 카드는 수정해도 번호가 그대로(전화 · 주소를 손으로 바꾸면 뗌) · [무손] 그 밖 v1.9 */
+/* ★ 현재 버전 ▶ card/make-edit.js · v2.1 · 270102 · 2번 상품창 · [대표 1/2 17:15 「권고대로」 · 마케-0102-29 ⑥] 결제만 남은 카드(pay=1): 값이 4초 안에 안 오면 결제한 것처럼 열리던 것 막음 · [무손] 그 밖 v2.0 */
+/* (이전) card/make-edit.js · v2.0 · 261230 · 2번 상품창 · 명함 번호가 든 카드는 수정해도 번호가 그대로(전화 · 주소를 손으로 바꾸면 뗌) · [무손] 그 밖 v1.9 */
 /* (이전) card/make-edit.js · v1.9 · 261229 · 2번 상품창 · 수정도 네 칸 화면(make-one.js)으로 엶 · 결제만 남은 카드(pay=1)는 전과 같음 · [무손] 그 밖 v1.8 */
 /* (이전) card/make-edit.js · v1.8 · 261229 · 2번 상품창 · 이름 없이 저장된 결제 전 카드는 이름 칸부터(운영-1229-03 ④) · [무손] 그 밖 v1.7 */
 /* (이전) card/make-edit.js · v1.7 · 261228 · 2번 상품창 · 생일 · 축하 · 감사 카드를 수정해도 그대로 · [무손] 그 밖 v1.6 */
@@ -89,7 +90,7 @@
         if (NONAME) { toast('보내는 분 이름을 적어 주세요'); }
         else if (PAY1) {   /* v1.3 카드 미리보기 + 결제 상자(전에는 6/6 만들기 화면에서 짜잔 · 봉투 · 만들기를 세 번 더 눌러야 했음) */
           var shown = false, toPay = function () { if (shown) { return; } shown = true; try { show(); } catch (e) { } setTimeout(function () { try { drawSent(); } catch (e) { } }, 1800); };
-          try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n) { try { PAYON = n > 0; } catch (e) { } toPay(); }); setTimeout(toPay, 4000); } else { toPay(); } } catch (e) { toPay(); }
+          try { if (window.LFPayOne && LFPayOne.price) { LFPayOne.price('card', function (n, na) { var was = PAYON; PAYON = n > 0 || !!na; if (shown && was !== PAYON) { try { drawSent(); } catch (e) { } } toPay(); }); setTimeout(function () { if (!shown) { PAYON = true; } toPay(); }, 4000); } else { PAYON = true; toPay(); } } catch (e) { PAYON = true; toPay(); }   /* 270102 2번 · 답이 4초 안에 안 오면 결제한 카드처럼 열리던 것 막음(대표 1/2 17:15) */
           toast('만들어 둔 카드예요. 바꿀 곳이 있으면 「수정」을 눌러 주세요');
         } else { toast('카드를 불러왔어요. 바꿀 곳만 수정하고 끝까지 넘겨 저장하세요'); }
       });
