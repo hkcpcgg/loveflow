@@ -7,7 +7,7 @@
 'use strict';
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), ROOT = process.env.LF_ROOT || path.resolve(__dirname, '../..'), L = 'https://www.loveflow.ai.kr';
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
-const MAX = 100, GO = [/^\/newyear\/\?from=popvideo$/, /^https:\/\/work\.loveflow\.ai\.kr\/intro\/$/, /^https:\/\/uriyagi\.kr\/card\/my\/$/, /^\/(card\/home\.html|use\/|use\/all\/|nori\/|item\/[a-z]+\/)$/];   /* 상품의 원래 첫 화면만. 새로 잇는 곳은 여기에 더하고 검수를 받음 */
+const MAX = 100, GO = [/^\/newyear\/\?from=popvideo$/, /^https:\/\/work\.loveflow\.ai\.kr\/intro\/$/, /^https:\/\/uriyagi\.kr\/card\/my\/$/, /^\/(card\/home\.html|use\/|use\/all\/|nori\/(#g=tk)?|item\/[a-z]+\/)$/];   /* 상품의 원래 첫 화면만. 새로 잇는 곳은 여기에 더하고 검수를 받음 */
 let bad = 0; const say = (ok, t) => { if (!ok) { bad++; } console.log((ok ? '통과' : '✗ 틀림') + ' | ' + t); };
 (async () => {
   const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'lf/banner.json'), 'utf8')).items, D = x => x === undefined || (/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00$/.test(x) && Date.parse(x) > 0);

@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ nori/play/tower/engine.js · v1.0 · 261218 · 나무 탑 뽑기(대표 19:57 OK) — 층마다 엇갈린 토막 셋 · 위 무게 중심이 아래층 받침 안에 있는지 셈 · 돌리기 · 빡빡함 · 힘 막대 · 끝 줄은 playcard.js 꼴(나 n번 · 상대 n번) */
+/* ★ 현재 버전 ▶ nori/play/tower/engine.js · v1.1 · 270102 · 놀이 자리가 0이거나 아주 좁을 때 그리다 멈추던 것(운영-0102-43) | (v1.0) 261218 · 나무 탑 뽑기(대표 19:57 OK) — 층마다 엇갈린 토막 셋 · 위 무게 중심이 아래층 받침 안에 있는지 셈 · 돌리기 · 빡빡함 · 힘 막대 · 끝 줄은 playcard.js 꼴(나 n번 · 상대 n번) */
 (function(){
 var $=function(i){return document.getElementById(i);};
 var cv=$('cv'),cx=cv.getContext('2d'),bd=$('board'),W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
@@ -74,7 +74,8 @@ function loop(t){if(shake>0)shake*=.94;
   if(spin){var u=Math.min(1,(t-spin.t0)/350);yaw=spin.a+(spin.b-spin.a)*(1-Math.pow(1-u,3));if(u>=1)spin=null;}
   if(fall){var now=performance.now(),all=true;fall.forEach(function(b){var u=Math.max(0,Math.min(1,(now-fall.t0-b.d)/b.D));if(u<1)all=false;b.x=b.sx+(b.tx-b.sx)*(1-Math.pow(1-u,2));b.y=b.sy+(b.ty-b.sy)*u*u-Math.sin(u*Math.PI)*b.up;b.a=b.ta*u;});
     if(all&&!fall.done){fall.done=1;setTimeout(end,500);}}
-  draw(t);requestAnimationFrame(loop);}
+  if(W<60||H<120)size();   /* 자리가 아직 안 펴졌으면 다시 재고, 그 장은 그리지 않음(운영-0102-43) */
+  if(W>=60&&H>=120)draw(t);requestAnimationFrame(loop);}
 /* 소리 */
 var AC=null,SND=true;try{SND=localStorage.getItem('nori-tower-snd')!=='0';}catch(e){}
 function ac(){if(!SND)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
