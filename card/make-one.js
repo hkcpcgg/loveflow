@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v7.2 · 270101 · 2번 상품창 · [대표 1/1 18:24 「ok」] 저장이 안 됐을 때 「카드가 준비됐어요」가 함께 나오던 것 막음(총괄-0101-12 ④) · 서명 글 세 곳을 「손글씨로」로(총괄-0101-11 ⑥ · 지적 104) · [무손] 그 밖 v7.1 전부 */
+/* ★ 현재 버전 ▶ card/make-one.js · v7.3 · 270102 · 2번 상품창 · [대표 1/2 10:09 「ok」 · 총괄-0102-06 ⑨] 그림을 다시 고르러 갈 때와 「새로 만들기」가 가는 새해 화면을 설날(2월 7일) 밤 12시까지 · 무료 끝나는 날은 그대로 */
+/* (이전) card/make-one.js · v7.2 · 270101 · 2번 상품창 · [대표 1/1 18:24 「ok」] 저장이 안 됐을 때 「카드가 준비됐어요」가 함께 나오던 것 막음(총괄-0101-12 ④) · 서명 글 세 곳을 「손글씨로」로(총괄-0101-11 ⑥ · 지적 104) · [무손] 그 밖 v7.1 전부 */
 /* (이전) card/make-one.js · v7.1 · 261231 · 2번 상품창 · [대표 12/31 17:03 ~ 17:04 「선택을 하라고 정확하게 지시」 · 「이 자리에 나타나요 · 보이는 대로 카드가 만들어져요라고 설명」] 위는 「미리 보기」라고 적고 좁힘(적는 칸 같던 굵은 틀 걷음 · 누르면 아래 고르는 곳으로 데려감) · 위와 아래를 가르는 띠 · 칸마다 지시문 한 줄(받는 분을 선택하세요 …) · 받는 분 명단을 2번에서 넣음 · 서명은 움직이지 않는 창에서 · 「선물권으로 만들어요」가 그림을 덮던 것 고침 · [무손] 그 밖 v7.0 전부 */
 /* (이전) card/make-one.js · v7.0 · 261231 · 2번 상품창 · [대표 12/31 9:55 · 10:19 · 10:37 「ok」] 완성 자리 = 내 카드 보기 · 카드 수정하기 한 세트 › 한 분 한 분께 / 단체 대화방 · 밴드에(공통 card/ways.js) · 만든 카드 모두 보기는 아래로 · [무손] 그 밖 v6.1 전부 */
 /* (이전) card/make-one.js · v6.1 · 261231 · 2번 상품창 · 받는 분 끝에 ~ ^^ 같은 글자가 있으면 「께」가 두 번 붙던 것 고침(운영-1231-02 ⑧) · [무손] 그 밖 v6.0 전부 */
@@ -480,7 +481,7 @@
   /* 새해 동안 그림은 늘 테마 화면(/newyear/)에서 고름: 뒤로 가기 · 1번 「수정」 · 「내 사진으로 바꾸기」도 같은 화면으로(대표 12/31 17:46 「경로 하나로」 · 18:13) · 적어 둔 이름 · 인사말 · 서명 · 명단은 그대로 두고 그림만 바뀜 */
   addEventListener('pageshow', function (e) { if (e.persisted) { window.LF_GO7 = 0; } });
   function repick() {
-    if (!step || ED || sent || step === 'send' || !NYF || Date.now() >= Date.UTC(2027, 0, 15, 15) || Q.get('old') || Q.get('occ') || !done.art) { return false; }
+    if (!step || ED || sent || step === 'send' || !NYF || Date.now() >= Date.UTC(2027, 1, 7, 15) || Q.get('old') || Q.get('occ') || !done.art) { return false; }
     if (window.LF_GO7) { return true; } window.LF_GO7 = 1;   /* 넘어가는 중 · 뒤로 가기 기록을 더 쌓지 않음(마케-1231-41) */
     clearTimeout(KT); var o = snapD(), go = function () { try { sessionStorage.setItem('lfSwap', '1'); } catch (e) { } var u = new URLSearchParams(); ['ev', 'from', 'sale', 'way'].forEach(function (k) { if (Q.get(k)) { u.set(k, Q.get(k)); } }); location.replace('/newyear/' + (u.toString() ? '?' + u : '')); };
     idb(function (db) { if (!db) { go(); return; } try { var t = db.transaction('d', 'readwrite'); t.objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); t.oncomplete = go; t.onerror = go; } catch (e) { go(); } }); return true;
@@ -553,7 +554,7 @@
         else if (o.step === 'art' && NYF && !Q.get('old')) { o.step = 'who'; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : ({ send: 'env', biz: 'env', msg: 'who' }[o.step] || o.step || 'art'));   /* v5.0 일곱 칸 때 만들던 카드도 이어짐 */
         if (swap) { keep(); } else if (!busy && Q.get('ev') === 'gift26' && !Q.get('resume')) { ask(); }
-        else if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = NYF && Date.now() < Date.UTC(2027, 0, 15, 15) ? '/newyear/' : location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
+        else if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = NYF && Date.now() < Date.UTC(2027, 1, 7, 15) ? '/newyear/' : location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
       }; } catch (e) { start(); }
     });
   }

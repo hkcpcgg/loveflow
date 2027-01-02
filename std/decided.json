@@ -1,0 +1,268 @@
+{
+ "_": "정한 것 표 v1 · 270101 · 0번 총괄창 · [이사회 139차 · 대표 1/1 18:40 「지금 당장 해야 할 일」] 대표가 정하신 것을 시험이 읽는 한 곳 · 한 줄 = 정하신 것 하나 + 시험 하나 · 시험이 없는 줄은 틀림 · 정하신 것이 바뀌면 이 표를 고치고, 화면과 시험이 함께 따라감 · 쓰는 법은 std/check/decided.js",
+ "rows": [
+  {
+   "no": "값-1",
+   "say": "마음 카드는 29,900원. 화면은 숫자를 적지 않고 결제 서버의 값 하나를 씀",
+   "src": "표준 std/routes.md · std/mistakes.md 50번",
+   "repo": "loveflow",
+   "test": {
+    "kind": "same",
+    "files": [
+     "card/home.html",
+     "card/make.html",
+     "card/make-one.js",
+     "card/make-wiz.js",
+     "lf/event.js",
+     "lf/gift-share.js"
+    ],
+    "find": "\\d{1,3},\\d{3}원",
+    "want": "29,900원",
+    "must": {
+     "card/make-one.js": "LFPayOne.price('card'",
+     "card/make.html": "LFPayOne.price('card'"
+    }
+   }
+  },
+  {
+   "no": "날-1",
+   "say": "무료 새해 카드는 1월 15일 밤 12시까지",
+   "src": "std/routes.md 12줄",
+   "repo": "loveflow",
+   "test": {
+    "kind": "same",
+    "files": [
+     "lf/route.js",
+     "lf/gift-pop.js",
+     "std/doors.json"
+    ],
+    "find": "(?<!\"until\": \")2027-\\d\\d-\\d\\dT[0-9:]+\\+09:00",
+    "want": "2027-01-16T00:00:00+09:00"
+   }
+  },
+  {
+   "no": "날-3",
+   "say": "새해 카드 화면은 설날(2월 7일) 밤 12시까지. 1월 16일부터는 같은 화면에서 29,900원",
+   "src": "대표 1/2 10:09 · 총괄-0102-06 ⑨",
+   "repo": "loveflow",
+   "test": {
+    "kind": "same",
+    "files": [
+     "std/doors.json"
+    ],
+    "find": "(?<=\"until\": \")2027-\\d\\d-\\d\\dT[0-9:]+\\+09:00",
+    "want": "2027-02-08T00:00:00+09:00",
+    "must": {"lf/ny-door.js": "Date.UTC(2027, 1, 7, 15)"}
+   }
+  },
+  {
+   "no": "날-2",
+   "say": "손님께 보이는 무료 기한의 글도 1월 15일",
+   "src": "std/routes.md 12줄 · std/mistakes.md 57번",
+   "repo": "loveflow",
+   "test": {
+    "kind": "same",
+    "files": [
+     "c/n/index.html",
+     "card/gift/index.html",
+     "card/gift/ny/index.html",
+     "card/gift/open/index.html",
+     "card/gift/open/ny/index.html",
+     "card/gift/send.html",
+     "lf/gift-share.js"
+    ],
+    "find": "1월 \\d{1,2}일(?=(까지| 밤))",
+    "want": "1월 15일"
+   }
+  },
+  {
+   "no": "차례-1",
+   "say": "카드 만들기는 그림 › 받는 분과 인사말 › 이름과 서명 › 확인하고 보내기",
+   "src": "대표 12/29 12:41 ok (tools/check/2_step.js)",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "steps",
+    "want": [
+     "카드 그림",
+     "받는 분과 인사말",
+     "이름과 서명",
+     "확인하고 보내기"
+    ]
+   }
+  },
+  {
+   "no": "빈칸-1",
+   "say": "보내는 분과 받는 분 이름을 미리 적어 두지 않음",
+   "src": "D-03 · 대표 12/18 20:15",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "blank"
+   }
+  },
+  {
+   "no": "이름-1",
+   "say": "짧은 · 아주 긴 · 한글과 영문을 섞은 · 그림 글자가 든 이름이 봉투 밖으로 안 나감",
+   "src": "대표 1/1 18:24 2번 상품창 ok (상품-0101-10)",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "names",
+    "want": [
+     "김민수",
+     "파주시 장파초등학교 총동문회장 안재영",
+     "김민수 Alexander Christopher Montgomery",
+     "🌸민수네 꽃집🌸"
+    ]
+   }
+  },
+  {
+   "no": "화면-1",
+   "say": "그림 고르는 화면은 사진 위에 「선택」만. 테마를 누르면 펼쳐지고 그 앞에는 안 깔아 놓음",
+   "src": "지적 231번 · 대표 12/31 17:19",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "pick"
+   }
+  },
+  {
+   "no": "화면-2",
+   "say": "받는 분 칸에 이름 적기와 명단 올리기가 함께, 이름 적기가 위",
+   "src": "지적 197 · 207 · 230번",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "flow",
+    "step": "who",
+    "want": [
+     "미리 보기",
+     "받는 분과 인사말",
+     "고객님께",
+     "예\\) 김민수",
+     "명단 올리기",
+     "다음 ›"
+    ],
+    "say": [
+     "받는 분을 선택하세요",
+     "이름을 직접 적으세요"
+    ]
+   }
+  },
+  {
+   "no": "화면-3",
+   "say": "이름과 서명: 이름 적기 › 서명하기 › 다음. 무엇을 할지 적혀 있음",
+   "src": "지적 228번",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "flow",
+    "step": "from",
+    "want": [
+     "미리 보기",
+     "이름과 서명",
+     "예\\) 김민수",
+     "서명하기",
+     "다음 ›"
+    ],
+    "say": [
+     "이름을 적으세요",
+     "서명하세요"
+    ]
+   }
+  },
+  {
+   "no": "화면-4",
+   "say": "마지막 칸은 보기 › 수정 › 완성 차례. 보기와 수정은 나란히",
+   "src": "지적 210번",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "flow",
+    "step": "env",
+    "want": [
+     "미리 보기",
+     "카드 보기",
+     "카드 수정하기",
+     "카드 완성하기"
+    ],
+    "pair": [
+     "카드 보기",
+     "카드 수정하기"
+    ]
+   }
+  },
+  {
+   "no": "화면-5",
+   "say": "미리 보기에 실제로 나갈 이름이 보임. 봉투에 받는 분과 보내는 분, 카드에 보내는 분",
+   "src": "지적 216번",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "real"
+   }
+  },
+  {
+   "no": "화면-6",
+   "say": "진한 큰 버튼은 칸마다 하나, 맨 아래",
+   "src": "지적 149 · 228번 · 말과 흐름 규칙",
+   "repo": "loveflow",
+   "test": {
+    "kind": "screen",
+    "run": "one"
+   }
+  },
+  {
+   "no": "영상-1",
+   "say": "손님 화면이 부르는 영상 파일이 모두 있음",
+   "src": "마케-0101-13 ⑤ · 운영-0101-24",
+   "repo": "loveflow",
+   "test": {
+    "kind": "media",
+    "dirs": [
+     "index.html",
+     "newyear",
+     "card",
+     "lf",
+     "c"
+    ]
+   }
+  },
+  {
+   "no": "명함-1",
+   "say": "명함은 소개와 연락처 다음, 맨 끝에 저장과 보내기",
+   "src": "대표 12/2 18:47 · 19:17 (우리-0101-07 ②)",
+   "repo": "uriyagi",
+   "test": {
+    "kind": "order",
+    "file": "card/look/look.js",
+    "marks": [
+     "h+=nav(d,T)",
+     "T.intro:'소개'",
+     "data-fold=\"'+CT",
+     "data-lk=\"save\"",
+     "data-lk=\"send\""
+    ]
+   }
+  },
+  {
+   "no": "명함-2",
+   "say": "언어 단추는 한국어 · English · 中文 셋",
+   "src": "대표 12/20 15:55 · 15:59 (look.js v13.1 기록 · 우리-0101-10 ⑪) · D-16 을 갈음",
+   "repo": "uriyagi",
+   "test": {
+    "kind": "order",
+    "file": "card/lang.js",
+    "marks": [
+     "한국어",
+     "English",
+     "中文"
+    ],
+    "not": [
+     "日本語"
+    ]
+   }
+  }
+ ]
+}
