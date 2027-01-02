@@ -1,4 +1,5 @@
-/* 현재 ▶ lf/fold.js · v0.4 · 261219 · 총괄-1219-49 · 펼치기 · 접기 글을 화면 말에 맞춤(한국어 · English · 中文) · [무손] v0.3 전부 */
+/* 현재 ▶ lf/fold.js · v0.5 · 270102 · 1번 우리창이 짓고 0번 담당에 동의 청함 · [대표 1/2 22:01 「뒤로 버튼 누르면 확 빠져나가고」 「소개 영상은 빙글빙글 돌기만」] ① 손님 결과물 화면(body data-lf-own)은 펼친 칸이 휴대폰 뒤로 단추로 닫힘 ② 펼칠 때 영상 칸(.vid)의 주소를 먼저 지워 영상이 안 나오던 것 · [무손] v0.4 전부 */
+/* (이전) v0.4 · 261219 · 총괄-1219-49 · 펼치기 · 접기 글을 화면 말에 맞춤(한국어 · English · 中文) · [무손] v0.3 전부 */
 /* ★loveflow lf/fold.js · 261212 11:40 · 총괄이 uriyagi lf/fold.js v0.3(우리 이야기 · 펼치면 그 칸이 화면 안으로 · 하나씩 펼침)을 글자 그대로 옮김 · 지금까지 loveflow 는 v0.1 에 멈춰 두 사이트가 달랐음(대표 11:07 「어디는 옛판 · 어디는 새판」) · 원본 하나 규칙: 앞으로 이 파일이 원본 · uriyagi 는 https://www.loveflow.ai.kr/lf/fold.js 를 부름 */
 /* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.3 · 261212 (펼치면 그 칸이 화면 안으로 부드럽게 · 손님 길 표준 v1 단추 규칙 1 · 총괄 지침 3-1 ④) · v0.2 · 261210 (하나씩 펼침 · 펼치면 재생) · v0.1 · 261203
  * 받는 분 화면 「대표 창 하나 + 나머지는 누르면 펼침」 (대표님 12월 3일 13시 46분 · 소통 대장 510 · 512번)
@@ -30,7 +31,7 @@
     document.head.appendChild(s);
   }
   function wake(box) {
-    [].forEach.call(box.querySelectorAll('[data-src]'), function (e) { e.setAttribute('src', e.getAttribute('data-src')); e.removeAttribute('data-src'); });
+    [].forEach.call(box.querySelectorAll('[data-src]:not(.vid)'), function (e) { e.setAttribute('src', e.getAttribute('data-src')); e.removeAttribute('data-src'); });
     try { window.dispatchEvent(new Event('resize')); } catch (x) {}
   }
   /* v0.2 · 261210 · 대표 「하나씩 펼치고 닫고」: body 에 data-fold-one 이 있으면 하나를 펼칠 때 나머지는 닫힘 · data-fold-play 칸은 펼치는 순간 영상 재생 · 닫히면 영상 멈춤 */
@@ -55,7 +56,16 @@
       if (on) { wake(w); setTimeout(function () { var r = w.getBoundingClientRect(), H = window.innerHeight || 700; if (r.top < 60 || r.bottom > H) { try { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { w.scrollIntoView(); } } }, 60); if (el.hasAttribute('data-fold-play')) { var p = w.querySelector('.play'); if (p) { try { p.click(); } catch (x) {} } } } else { stop(w); } };
     if (open) wake(w);
   }
-  function run() { css(); [].forEach.call(document.querySelectorAll('[data-fold]'), fold); }
+  /* ★v0.5 펼친 칸은 뒤로 단추로 닫힘 · 모바일 홈(card/pkg.js)은 제 것(hmF)이 있어 건드리지 않음 */
+  function back() {
+    if (!document.body.hasAttribute('data-lf-own') || window.__lffBack) return; window.__lffBack = 1;
+    var own = function () { return history.state && history.state.lff; }, any = function () { return document.querySelector('.lff.on,details.ez[open]'); }, mute = false;
+    document.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.lff>button,details.ez>summary') : null; if (!b) return;
+      setTimeout(function () { if (history.state && history.state.hmF) return;
+        if (any()) { if (!own()) { try { history.pushState({ lff: 1 }, '', location.href); } catch (x) {} } } else if (own()) { mute = true; history.back(); } }, 30); });
+    window.addEventListener('popstate', function () { if (mute) { mute = false; return; } if (own() || (history.state && history.state.hmF)) return; [].forEach.call(document.querySelectorAll('.lff.on'), shut); [].forEach.call(document.querySelectorAll('details.ez[open]'), function (d) { d.open = false; }); });
+  }
+  function run() { css(); back(); [].forEach.call(document.querySelectorAll('[data-fold]'), fold); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  window.LFFold = { run: run, ver: '0.4' };
+  window.LFFold = { run: run, ver: '0.5' };
 })();
