@@ -1,10 +1,11 @@
-/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.4 · 270102 · 2번 상품창 · [대표 1/2 00:07 「랜덤으로 · 옆으로 자동 슬라이딩 · 너무 빨리 말고 · 끝나면 다시 이어지게」 · 01:40 「좌우만 줄이고 세로형 · 센터」 · 01:50 「이대로 걸고」] 처음 뜨는 창 = 세로 직사각형 하나에 영상 셋(羊 새해 인사 · 한 분 한 분께 · 만드는 법)이 옆으로 이어 흐름 · 누르면 가운데에서 크게 재생 · 뒤 메인은 안 덮음 · 맨 위 띠를 걷음(대표 01:24) · [무손] 만드는 법 큰 창(?nypop=1) · 꺼지는 날 · 그 밖 v1.3 전부 */
+/* ★ 현재 버전 ▶ lf/ny-pop.js · v2.0 · 270102 · 2번 상품창 · [대표 1/2 12:14 「배너는 계속 올릴 거야」 · 12:51 「각 방에서 다 할 수 있는」] 처음 뜨는 창의 영상을 lf/banner.json 목록에서 읽음(영상마다 버튼 · 갈 곳 · 시작 날 · 끝 날). 배너를 바꿀 때 이 파일과 index.html 은 안 고침 · 큰 창(?nypop=1)은 그대로 */
+/* (이전) lf/ny-pop.js · v1.4 · 270102 · 2번 상품창 · [대표 1/2 00:07 「랜덤으로 · 옆으로 자동 슬라이딩 · 너무 빨리 말고 · 끝나면 다시 이어지게」 · 01:40 「좌우만 줄이고 세로형 · 센터」 · 01:50 「이대로 걸고」] 처음 뜨는 창 = 세로 직사각형 하나에 영상 셋(羊 새해 인사 · 한 분 한 분께 · 만드는 법)이 옆으로 이어 흐름 · 누르면 가운데에서 크게 재생 · 뒤 메인은 안 덮음 · 맨 위 띠를 걷음(대표 01:24) · [무손] 만드는 법 큰 창(?nypop=1) · 꺼지는 날 · 그 밖 v1.3 전부 */
 /* (이전) v1.3 261231 · 2번 상품창 · 영상 창 · 맨 위 띠 · 끝 화면의 「새해 카드 만들기」 넷이 테마 고르는 화면으로(밖에 내는 링크와 같은 화면 · 대표 17:44 · 총괄-1231-44 ②) · 무료 길은 안 바꿈 · (이전) v1.2 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
    (이전) v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
    (이전) 시안 v0.1 · 261228 · 6번 마케창 · [대표 12/28 18:29 「크리스마스에 메인에 걸었던 것 · 거기서 부품 떼다가」] lf/xmas-pop.js v0.9 의 틀과 부품 그대로 · 새해 옷(청사초롱 밤 · 떡국 그림 · 비단 구름 봉투 · 붉은 양 우표) · 다복 새해 카드 만드는 차례 일곱 · 전화 거는 장면 뺌 · 예약하기 · 무료 · 선물 글자 없음 · 1월 16일 0시에 꺼짐 · ?nypop=1 시험 */
 (function () {
   'use strict';
-  var END = Date.UTC(2027, 0, 15, 15, 0, 0);   /* 1월 16일 0시(한국 시각) */
+  var END = Date.UTC(2027, 0, 15, 15, 0, 0);   /* 안 씀(처음 뜨는 창의 날짜는 lf/banner.json) */
   var KEY = 'lfNyPopOff';
   var IMG = '/card/img/ny/ny_36.jpg', TH = IMG, PIC = '/card/img/ny/ny_37.jpg';
   var D = '/card/img/dabok/';
@@ -13,7 +14,6 @@
   var GREET = '늘 고마운 다복 손님 여러분께\n새해에도 더 맛있고 반갑게\n맞이하겠습니다.\n새해 복 많이 받으세요.';
   var q = location.search, force = /[?&]nypop=1/.test(q);
   if (/[?&]nypop=0/.test(q)) { return; }
-  if (!force && Date.now() >= END) { return; }
 
   function kday() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -265,22 +265,27 @@
 
   /* v1.4 처음 뜨는 창: 세로 직사각형 · 영상 셋이 5초마다 옆으로 이어 흐름(되감지 않음) · 첫 영상은 들어올 때마다 다름
      메인은 누구나 보는 곳이라 羊 영상에 선물권을 안 붙임 */
-  var VID = [
-    { v: '/card/video/my/yang27.mp4', p: '/card/video/my/yang27.jpg', t: '사랑흐름 새해 인사', k: 'yang', head: 1 },
-    { v: '/card/video/ny-name.mp4?v=1', p: '/card/video/ny-name-tall.jpg', t: '소중한 한 분 한 분께 새해 인사를 보내세요', k: 'name' },
-    { v: '/card/video/howto-dabok.mp4', p: '/card/video/howto-dabok.jpg', t: '새해 카드 만드는 법', k: 'howto' }
-  ];
+  var VID = [], U = 0;
+  function list(done) {
+    if (!window.fetch) { return; }
+    fetch('/lf/banner.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (o) {
+      var now = Date.now();
+      VID = (o && o.items || []).filter(function (x) { return x.video && x.poster && !(x.from && now < Date.parse(x.from)) && !(x.to && now >= Date.parse(x.to)); });
+      U = VID.length; if (U === 2) { VID = VID.concat(VID); }   /* 둘이면 두 번 이어 놓아야 한쪽으로만 흐름 */
+      if (U) { done(); }
+    }).catch(function () { });
+  }
   function mini() {
     if ($('lfxpMini') || $('lfxp')) { return; }
     css();
     var N = VID.length, pos = Math.floor(Math.random() * N), vid = null, tm = null, rest = false, dx = null, mv = 0;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-    var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '새해 인사 영상');
+    var m = document.createElement('div'); m.id = 'lfxpMini'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '사랑흐름 소식 영상');
     m.innerHTML = '<button type="button" class="x" aria-label="닫기"><span>✕</span></button><div class="st">'
-      + VID.map(function (o) { return '<div class="it">' + (o.head ? '<b class="hl">' + o.t + '</b><i style="background-image:url(' + o.p + ')"></i>' : '') + '<img src="' + o.p + '" alt="' + o.t + '" draggable="false"></div>'; }).join('')
-      + '<button type="button" class="ar pv" aria-label="앞 영상"><span>‹</span></button><button type="button" class="ar nx" aria-label="다음 영상"><span>›</span></button>'
-      + '<button type="button" class="pl" aria-label="영상 보기"></button><div class="dt">' + new Array(N + 1).join('<b></b>') + '</div></div>'
-      + '<div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><a class="mk" href="' + MAKE.replace('pop', 'popvideo') + '">카드 만들기 ›</a></div>';
+      + VID.map(function (o) { return '<div class="it">' + (o.head ? '<b class="hl">' + o.name + '</b><i style="background-image:url(' + o.poster + ')"></i>' : '') + '<img src="' + o.poster + '" alt="' + o.name + '" draggable="false"></div>'; }).join('')
+      + (U > 1 ? '<button type="button" class="ar pv" aria-label="앞 영상"><span>‹</span></button><button type="button" class="ar nx" aria-label="다음 영상"><span>›</span></button>' : '')
+      + '<button type="button" class="pl" aria-label="영상 보기"></button><div class="dt">' + (U > 1 ? new Array(U + 1).join('<b></b>') : '') + '</div></div>'
+      + '<div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><a class="mk" href="/"></a></div>';
     var dm = document.createElement('div'); dm.id = 'lfxpDim'; dm.style.display = 'none';
     document.body.appendChild(dm); document.body.appendChild(m);
     function one(c) { return m.querySelector(c); }
@@ -295,10 +300,10 @@
         e.style.transform = 'translate3d(' + (k * 100) + '%,0,0)';
       });
       var c = mod(Math.round(p));
-      dots.forEach(function (d, i) { d.classList.toggle('on', i === c); });
-      one('.mk').classList.toggle('no', !!VID[c].head);
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === c % U); });
+      var b = one('.mk'), o = VID[c]; b.classList.toggle('no', !o.btn); if (o.btn && b.textContent !== o.btn + ' ›') { b.textContent = o.btn + ' ›'; } if (o.go) { b.href = o.go; }
     }
-    function wait() { clearTimeout(tm); if (!still && !vid) { tm = setTimeout(function () { if (rest || dx !== null || document.hidden) { wait(); } else { go(pos + 1); } }, 5000); } }
+    function wait() { clearTimeout(tm); if (!still && !vid && U > 1) { tm = setTimeout(function () { if (rest || dx !== null || document.hidden) { wait(); } else { go(pos + 1); } }, 5000); } }
     function go(n) { pos = Math.round(n); put(pos, true); wait(); }
     /* 크기와 자리: 폭은 화면의 56%(넓은 화면 280px) · 사진 중간쯤에서 시작 · 화면 밖으로 안 나가게 줄임 */
     function place() {
@@ -310,8 +315,8 @@
     function small() { if (!vid) { return; } vid.pause(); vid.parentNode.removeChild(vid); vid = null; m.classList.remove('big'); dm.classList.remove('on'); dm.style.display = 'none'; place(); wait(); }
     function play3() {
       if (vid) { return; }
-      var o = VID[mod(pos)]; clearTimeout(tm); put(pos); tag('nypop_video_play'); tag('nypop_video_' + o.k);
-      vid = document.createElement('video'); vid.src = o.v; vid.poster = o.p; vid.controls = true; vid.autoplay = true; vid.setAttribute('playsinline', ''); vid.onended = small;
+      var o = VID[mod(pos)]; clearTimeout(tm); put(pos); tag('nypop_video_play'); tag('nypop_video_' + o.id);
+      vid = document.createElement('video'); vid.src = o.video; vid.poster = o.poster; vid.controls = true; vid.autoplay = true; vid.setAttribute('playsinline', ''); vid.onended = small;
       st.appendChild(vid); m.classList.add('big'); dm.style.display = ''; place(); dm.classList.add('on'); hold();
       var p = vid.play(); if (p && p.catch) { p.catch(function () { }); }
     }
@@ -324,13 +329,13 @@
     function key(e) { if (e.key === 'Escape') { shut(); } }
     dm.onclick = small; one('.x').onclick = shut;
     one('.td').onclick = function () { set(KEY, kday()); tag('nypop_mini_today'); gone(); };
-    one('.mk').onclick = function () { tag('nypop_mini_make'); };
-    one('.pv').onclick = function () { go(pos - 1); }; one('.nx').onclick = function () { go(pos + 1); };
+    one('.mk').onclick = function () { var o = VID[mod(pos)]; tag(/^\/newyear\//.test(o.go) ? 'nypop_mini_make' : 'nypop_go_' + o.id); };
+    if (U > 1) { one('.pv').onclick = function () { go(pos - 1); }; one('.nx').onclick = function () { go(pos + 1); }; }
     st.addEventListener('click', function (e) { if (vid || Math.abs(mv) > 8 || (e.target.closest && e.target.closest('.ar'))) { return; } play3(); });
     m.addEventListener('mouseenter', function () { rest = true; }); m.addEventListener('mouseleave', function () { rest = false; });
     /* 손으로 밀기 */
     st.addEventListener('touchstart', function (e) { mv = 0; dx = vid ? null : e.touches[0].clientX; }, { passive: true });
-    st.addEventListener('touchmove', function (e) { if (dx !== null) { mv = e.touches[0].clientX - dx; put(pos - mv / st.clientWidth); } }, { passive: true });
+    st.addEventListener('touchmove', function (e) { if (dx !== null && U > 1) { mv = e.touches[0].clientX - dx; put(pos - mv / st.clientWidth); } }, { passive: true });
     function up() { if (dx !== null) { dx = null; if (Math.abs(mv) > 8) { go(Math.abs(mv) > 30 ? pos - (mv > 0 ? 1 : -1) : pos); } } }
     st.addEventListener('touchend', up); st.addEventListener('touchcancel', up);
     window.addEventListener('resize', place); document.addEventListener('keydown', key);
@@ -435,7 +440,7 @@
     if (today) { set(KEY, kday()); tag('nypop_today'); } else { tag('nypop_close'); }   /* v0.7.1 하루 보지 않기는 손님이 고를 때만 · 그냥 닫으면 작은 팝업으로 */
     w.classList.remove('on'); setTimeout(function () { if (w.parentNode) { w.parentNode.removeChild(w); } }, 260);
     document.removeEventListener('keydown', esc);
-    if (today) { free(); } else { setTimeout(mini, 300); }
+    if (today) { free(); } else { setTimeout(function () { list(mini); }, 300); }
   }
   function esc(e) { if (e.key === 'Escape') { hide(false); } }
 
@@ -471,7 +476,7 @@
   function start() {
     if (force) { show(); return; }   /* ?nypop=1(홍보 주소 · 카드 입구 「받는 분 화면 보기」)은 바로 큰 창 */
     if (get(KEY) === kday()) { return; }   /* v0.7.1 손님이 「오늘 하루 보지 않기」를 고른 날만 쉼 */
-    mini();   /* 들어올 때마다 뜸 */
+    list(mini);   /* 들어올 때마다 뜸 */
   }
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(start, { timeout: 2500 }); } else { setTimeout(start, 600); } }
   if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
